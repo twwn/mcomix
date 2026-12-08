@@ -9,6 +9,7 @@ import errno
 import os
 import shutil
 import tarfile
+import threading
 import unittest.mock
 import zipfile
 
@@ -698,6 +699,69 @@ class EditArchiveDialogTest(MComixTest):
             pump()
         self.assertEqual([self.dialog], asked)
         with open(page, 'rb') as original, open(target, 'rb') as saved:
+            self.assertEqual(original.read(), saved.read())
+
+    def test_a_page_not_out_of_the_archive_yet_is_saved_once_it_is(self):
+        """The editor lists every page of the book, and the one selected
+        may not have been extracted yet: the copy waited for nothing,
+        found no file, and put up an error instead of saving it."""
+        self._load()
+        grid = self.dialog._image_area._grid
+        grid.select_only(1)
+        page = grid.get_item(1).uid
+        handler = self.window.filehandler
+        name = handler._name_table[page]
+        extractor = handler._extractor
+        self.assertTrue(wait_for(lambda: extractor.is_ready(name)))
+        aside = os.path.join(self.tmp_dir, 'aside')
+        target = os.path.join(self.tmp_dir, 'saved.png')
+        with open(page, 'rb') as original:
+            expected = original.read()
+        condition = handler._archive_condition
+        with condition:
+            os.replace(page, aside)
+            extractor._extracted.discard(name)
+
+        def extracted():
+            with condition:
+                os.replace(aside, page)
+                extractor._extracted.add(name)
+                condition.notify_all()
+
+        landing = threading.Timer(0.2, extracted)
+        landing.start()
+        try:
+            with unittest.mock.patch.object(
+                    file_chooser_simple_dialog.SimpleFileChooserDialog,
+                    'run_async',
+                    lambda chooser, on_paths: on_paths([target])):
+                self.dialog._image_area._save_page()
+                pump()
+        finally:
+            landing.join()
+        with open(target, 'rb') as saved:
+            self.assertEqual(expected, saved.read())
+
+    def test_a_page_imported_into_the_book_is_saved(self):
+        """A picture imported into the book is no member of the
+        archive, so there is nothing to fetch out of it first."""
+        self._load()
+        other = os.path.join(self.tmp_dir, 'other')
+        os.makedirs(other)
+        source = os.path.join(other, 'imported.png')
+        shutil.copyfile(self._pages()[0], source)
+        self.assertTrue(self.dialog._image_area._files_dropped([source], 1))
+        grid = self.dialog._image_area._grid
+        grid.select_only(1)
+        page = grid.get_item(1).uid
+        self.assertNotIn(page, self.window.filehandler._name_table)
+        target = os.path.join(self.tmp_dir, 'saved.png')
+        with unittest.mock.patch.object(
+                file_chooser_simple_dialog.SimpleFileChooserDialog,
+                'run_async', lambda chooser, on_paths: on_paths([target])):
+            self.dialog._image_area._save_page()
+            pump()
+        with open(source, 'rb') as original, open(target, 'rb') as saved:
             self.assertEqual(original.read(), saved.read())
 
     def test_pages_dropped_from_another_program_go_in_where_dropped(self):

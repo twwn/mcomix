@@ -1897,8 +1897,11 @@ class FileHandler:
                 # order of extraction to move anything to the front of.
                 return
             pending = set(extractor_files)
+            # A path that names no member of the archive, a picture
+            # imported into the book, has nothing to be extracted.
             first = list(dict.fromkeys(
-                name for name in (self._name_table[path] for path in files)
+                name for name in (self._name_table.get(path)
+                                  for path in files)
                 if name in pending))
             moved = set(first)
             self._extractor.set_files(

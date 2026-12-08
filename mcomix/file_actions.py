@@ -1391,6 +1391,12 @@ class FileActions:
         """
         target = i18n.to_unicode(target)
         final = tools.replaced_path(target)
+        # The archive editor offers every page of the book, and the one
+        # asked for may not be out of the archive yet: it is fetched
+        # first, and the copy waits for it.
+        filehandler = self._window.filehandler
+        filehandler.ask_for_files([file_path])
+        filehandler.wait_on_file(file_path)
         partial = None
         try:
             handle, partial = tempfile.mkstemp(
