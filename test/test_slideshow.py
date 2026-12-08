@@ -90,6 +90,38 @@ class SlideshowTest(MComixTest):
         self.assertTrue(self.slideshow._next())
         self.assertEqual(page + 1, self.window.imagehandler.get_current_page())
 
+    def test_turns_that_go_somewhere_keep_it_going(self):
+        prefs['number of pixels to scroll per slideshow event'] = 0
+        self.action.set_active(True)
+        page = self.window.imagehandler.get_current_page()
+        self.assertTrue(self.slideshow._next())
+        self.assertTrue(self.slideshow._next())
+        self.assertEqual(page + 2, self.window.imagehandler.get_current_page())
+        self.assertTrue(self.slideshow.is_running())
+
+    def test_it_ends_where_a_turn_leads_nowhere(self):
+        """At the last page of the last book it ticked on for good,
+        holding the screen on and saying SLIDESHOW in the title."""
+        prefs['number of pixels to scroll per slideshow event'] = 0
+        prefs['slideshow can go to next archive'] = False
+        prefs['auto open next archive'] = False
+        prefs['auto open next directory'] = False
+        last = self.window.imagehandler.get_number_of_pages()
+        self.window.set_page(last)
+        pump()
+        with unittest.mock.patch.object(
+                self.slideshow._screen, 'release') as released:
+            self.action.set_active(True)
+            # The turn is tried first: the next book may yet open.
+            self.assertTrue(self.slideshow._next())
+            self.assertTrue(self.slideshow.is_running())
+            self.assertFalse(self.slideshow._next())
+            self.assertFalse(self.slideshow.is_running())
+            released.assert_called_once_with()
+        self.assertEqual(last, self.window.imagehandler.get_current_page())
+        self.assertEqual(('media-playback-start-symbolic', 'Start slideshow'),
+                         self._button())
+
     def test_a_tick_waits_while_a_question_is_up(self):
         """With "Delete a.zip?" up, the show went on into the next book
         behind it, and the question named a book no longer shown."""

@@ -21,12 +21,16 @@ class Slideshow:
         self._window = window
         self._running = False
         self._id: int | None = None
+        #: Where the last tick turned the page from, if it did: a tick
+        #: that finds the reader still there knows the turn led nowhere.
+        self._turned_from: tuple[object, ...] | None = None
         #: Keeps the screen on while the slideshow runs: nobody touches
         #: a key then, and the desktop would dim and lock the screen.
         self._screen = screen_saver.ScreenHold(_('Slideshow'))
 
     def _start(self) -> None:
         if not self._running:
+            self._turned_from = None
             self._id = GLib.timeout_add(prefs['slideshow delay'], self._next)
             self._running = True
             self._screen.hold()
@@ -50,10 +54,27 @@ class Slideshow:
         # whatever the wheel's preferences say: "flip with wheel" off
         # kept it on its first page for good, and on, each page's end
         # stood for as many ticks as a reader's key presses are counted.
+        here = self._place()
+        if here == self._turned_from:
+            # The last turn led nowhere: this is the end of the last
+            # book the show could go on to, and it ends there rather
+            # than ticking on and holding the screen on for good.
+            self.stop()
+            return False
         step = prefs['number of pixels to scroll per slideshow event']
         if step == 0 or not self._window.scroll(0, step):
             self._window.flip_page(-1 if step < 0 else +1)
+            self._turned_from = here
+        else:
+            self._turned_from = None
         return True
+
+    def _place(self) -> tuple[object, ...]:
+        """Where the reader is: the book, the page and the view on it."""
+        window = self._window
+        return (window.filehandler.get_path_to_base(),
+                window.imagehandler.get_current_page(),
+                window.page_area.get_position())
 
     def _asking(self) -> bool:
         """Whether a modal window is up over the main window."""
