@@ -107,7 +107,7 @@ _PARTS_SHARED = 3
 #: elsewhere, or a scanner's tag keeps its border from being cut, and
 #: its coarse hash then shares too little with its copy's to bring the
 #: two together, though they are the same page compared
-#: (_moved_difference()).  Of 1,200 copies of 150 drawn pages - cut 2%
+#: (_near_moved()).  Of 1,200 copies of 150 drawn pages - cut 2%
 #: to 8% on each side or on one, tagged, half the size, as JPEG - 699
 #: shared a key with their page, 1,035 with these cuts too; of 44,850
 #: pairs of pages that are not copies, 3 shared one, and 6.  Only the
@@ -713,16 +713,19 @@ def _same_page(page: _Page, other: _Page, turn: int) -> bool:
         return False
     picture = page.turned(turn)
     apart = difference(picture, other.picture)
-    return apart <= NEAR or (apart <= _WORTH_MOVING and _moved_difference(
-        picture, other.picture) <= _NEAR_MOVED)
+    return apart <= NEAR or (apart <= _WORTH_MOVING
+                             and _near_moved(picture, other.picture))
 
 
-def _moved_difference(one: bytes, other: bytes) -> float:
-    """How far apart the pictures <one> and <other> lie at least, with
-    their levels evened out (_evened()), where the sides of either are
-    cut by up to _MOVES times _MOVE of the picture: from no cut, the
-    cut of one side one step further either way that brings them
-    closest, until no step does."""
+def _near_moved(one: bytes, other: bytes) -> bool:
+    """Whether the pictures <one> and <other> lie no more than
+    _NEAR_MOVED apart, with their levels evened out (_evened()), where
+    the sides of either are cut by up to _MOVES times _MOVE of the
+    picture: from no cut, the cut of one side one step further either
+    way that brings them closest, until no step does.  Each step brings
+    them closer, so the first cut within _NEAR_MOVED answers: pages
+    that are copies, and the plain ones alike by chance, mostly stop
+    there long before the closest cut."""
     pictures = [Image.frombytes('L', (PICTURE_SIDE, PICTURE_SIDE), picture)
                 for picture in (one, other)]
     tried: dict[tuple[int, ...], float] = {}
@@ -745,14 +748,25 @@ def _moved_difference(one: bytes, other: bytes) -> float:
 
     cuts: tuple[int, ...] = (0, 0, 0, 0)
     best = apart(cuts)
-    while True:
-        steps = [cuts[:side] + (cuts[side] + step,) + cuts[side + 1:]
-                 for side in range(4) for step in (1, -1)
-                 if abs(cuts[side] + step) <= _MOVES]
-        found, step = min((apart(step), step) for step in steps)
+    while best > _NEAR_MOVED:
+        found, step = best, cuts
+        for side in range(4):
+            for move in (1, -1):
+                if abs(cuts[side] + move) > _MOVES:
+                    continue
+                tried_cuts = cuts[:side] + (cuts[side] + move,) \
+                    + cuts[side + 1:]
+                distance = apart(tried_cuts)
+                if distance <= _NEAR_MOVED:
+                    return True
+                # Ties go to the lesser cuts, as min() of the pairs
+                # took them.
+                if (distance, tried_cuts) < (found, step):
+                    found, step = distance, tried_cuts
         if found >= best:
-            return best
+            return False
         best, cuts = found, step
+    return True
 
 
 def _cut(picture: Image.Image, cuts: tuple[int, ...]) -> bytes:
