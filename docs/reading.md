@@ -99,6 +99,7 @@ On a screen scaled above 100 per cent, such as 200 or 150 per cent, pages, the m
 
 Zooming with the keys or the menu, or resizing the window, keeps the middle of the view on the same part of the page.
 CTRL and the mouse wheel zoom about the pointer: the part of the page under it stays under it.
+Four steps double the page; "Zoom steps to double the size" in the [preferences](preferences.md) sets how many.
 
 Two fingers spread apart or pinched together on a touchpad or a touch screen zoom in or out, in the steps the zoom keys take; in continuous mode they widen or narrow the strip.
 

@@ -20,6 +20,7 @@ from mcomix import keybindings
 from mcomix import keybindings_editor
 from mcomix import theme
 from mcomix import i18n
+from mcomix import zoom
 from mcomix.i18n import _
 from mcomix.dialog import Response
 
@@ -484,6 +485,14 @@ class _PreferencesDialog(Dialog):
                      self._create_pref_spinner(
                          'fit to size height other',
                          1, 10, constants.RENDER_SIZE_LIMIT, 10, 50, 0, None))
+
+        page.new_section(_('Zoom'))
+
+        page.add_row(Gtk.Label(label=_('Zoom steps to double the size:')),
+                     self._create_pref_spinner(
+                         'zoom steps',
+                         1, zoom.MIN_ZOOM_STEPS, zoom.MAX_ZOOM_STEPS, 1, 4, 0,
+                         _('How many steps of the zoom keys, of CTRL and the mouse wheel, or of a pinch double the size of the pages. More steps are smaller.')))
 
         page.new_section(_('Images'))
 
@@ -1256,6 +1265,10 @@ class _PreferencesDialog(Dialog):
 
         elif preference == 'space between two pages':
             self._window.update_space()
+
+        elif preference == 'zoom steps':
+            self._window.zoom.set_steps(prefs['zoom steps'])
+            self._window.draw_image()
 
     def _entry_cb(self, entry: Gtk.Entry, *args: object) -> None:
         """Callback for entry-type preferences."""

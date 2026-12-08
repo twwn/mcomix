@@ -17,6 +17,7 @@ from mcomix import constants
 from mcomix.preferences import prefs
 from mcomix import tools
 from mcomix import box
+import math
 from functools import reduce
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -25,14 +26,24 @@ from dataclasses import dataclass
 IDENTITY_ZOOM = 1.0
 #: The reader's zoom level standing at that scale.
 IDENTITY_ZOOM_LOG = 0
-#: How many steps of the reader's zoom double the size of a page.  The
-#: level is kept as a count of steps rather than as a scale so that
-#: zooming out and back in again lands exactly where it started.
-USER_ZOOM_LOG_SCALE1 = 4.0
-#: How far the reader may zoom: down to a thirty-second of the fitted
-#: size, up to eight times it.
-MIN_USER_ZOOM_LOG = -20
-MAX_USER_ZOOM_LOG = 12
+#: How far the reader may zoom: down to a thirty-second of the size the
+#: fit mode asks for, up to eight times it, in doublings.  The level is
+#: kept as a count of steps, 'zoom steps' of them to a doubling, rather
+#: than as a scale, so that zooming out and back in again lands exactly
+#: where it started.
+MIN_USER_ZOOM_DOUBLINGS = -5
+MAX_USER_ZOOM_DOUBLINGS = 3
+#: The fewest and most steps 'zoom steps' may ask for to a doubling:
+#: one doubles a page at each step, sixteen take it about 4% at a time.
+MIN_ZOOM_STEPS = 1
+MAX_ZOOM_STEPS = 16
+
+
+def _steps_within(steps: int) -> int:
+    """<steps> to a doubling, as far as MIN_ZOOM_STEPS and MAX_ZOOM_STEPS
+    let them go: a preferences file edited by hand may hold any whole
+    number."""
+    return min(max(steps, MIN_ZOOM_STEPS), MAX_ZOOM_STEPS)
 
 
 @dataclass
@@ -82,6 +93,10 @@ class ZoomModel:
     def __init__(self) -> None:
         #: User zoom level.
         self._user_zoom_log = IDENTITY_ZOOM_LOG
+        #: How many steps of the reader's zoom double the size of a page:
+        #: the preference, as it stood when this model last heard of it
+        #: (set_steps()).
+        self._steps = _steps_within(prefs['zoom steps'])
         #: Image fit mode. Determines the base zoom level for an image by
         #: calculating its maximum size.
         self._fitmode = constants.ZoomMode.MANUAL
@@ -105,17 +120,28 @@ class ZoomModel:
 
     def _set_user_zoom_log(self, zoom_log: int) -> None:
         """Put the reader's zoom at <zoom_log>, as far as it will go."""
-        self._user_zoom_log = min(max(zoom_log, MIN_USER_ZOOM_LOG), MAX_USER_ZOOM_LOG)
+        self._user_zoom_log = min(max(zoom_log,
+                                      MIN_USER_ZOOM_DOUBLINGS * self._steps),
+                                  MAX_USER_ZOOM_DOUBLINGS * self._steps)
 
     @property
     def user_zoom_log(self) -> int:
         """The reader's zoom, in steps from the size the fit mode asks
-        for: USER_ZOOM_LOG_SCALE1 of them double it."""
+        for: the preference 'zoom steps' of them double it."""
         return self._user_zoom_log
 
     @user_zoom_log.setter
     def user_zoom_log(self, zoom_log: int) -> None:
         self._set_user_zoom_log(zoom_log)
+
+    def set_steps(self, steps: int) -> None:
+        """Take <steps> steps to a doubling from now on, the pages
+        standing at the nearest step of them to the size they stood
+        at."""
+        steps = _steps_within(steps)
+        self._user_zoom_log = round(self._user_zoom_log * steps / self._steps)
+        self._steps = steps
+        self._set_user_zoom_log(self._user_zoom_log)
 
     def zoom_in(self) -> None:
         """Take the pages one step larger."""
@@ -128,6 +154,12 @@ class ZoomModel:
     def reset_user_zoom(self) -> None:
         """Draw the pages at the size the fit mode alone asks for."""
         self._set_user_zoom_log(IDENTITY_ZOOM_LOG)
+
+    def steps_for_scale(self, scale: float) -> int:
+        """How many steps of the reader's zoom enlarge the pages by
+        <scale>, to the nearest whole number: a pinch reports its
+        spread as a scale and takes the steps the keys take."""
+        return round(math.log2(scale) * self._steps)
 
     def get_zoomed_size(self, image_sizes: Sequence[Sequence[int]],
                         screen_size: Sequence[int],
@@ -200,7 +232,7 @@ class ZoomModel:
                 preferred_scales = distributed_scales
         if not scale_up:
             preferred_scales = [min(x, IDENTITY_ZOOM) for x in preferred_scales]
-        user_scale = 2 ** (self._user_zoom_log / USER_ZOOM_LOG_SCALE1)
+        user_scale = 2 ** (self._user_zoom_log / self._steps)
         res_scales = [scale * (IDENTITY_ZOOM if fixed else user_scale)
                       for scale, fixed in zip(preferred_scales,
                                               do_not_transform)]

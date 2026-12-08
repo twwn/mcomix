@@ -240,4 +240,97 @@ class ZoomedSizeTest(MComixTest):
         self.assertEqual([[632, 308], [151, 308]], drawn)
 
 
+class ZoomStepsTest(MComixTest):
+
+    """'zoom steps', how many steps of the reader's zoom double a page.
+
+    The pages are bigger than the room they have, so that no fit mode
+    scales them: every size below stands on the size the pages came in
+    at."""
+
+    PAGE = (10000, 10000)
+    SCREEN = (9999, 9999)
+
+    def _model(self, steps=None):
+        if steps is not None:
+            prefs['zoom steps'] = steps
+        model = ZoomModel()
+        model.set_fit_mode(int(ZoomMode.MANUAL))
+        return model
+
+    def _drawn_at(self, model):
+        size, distorted = model.get_zoomed_size(
+            [list(self.PAGE)], self.SCREEN, PageAxis.WIDTH, [False],
+            False, False)
+        self.assertFalse(distorted[0])
+        return size[0][0]
+
+    def _as_far_as_it_goes(self, model, zoom):
+        """Zoom with <zoom> until the level stops moving."""
+        while True:
+            before = model.user_zoom_log
+            zoom(model)
+            if model.user_zoom_log == before:
+                return
+
+    def test_four_steps_double_a_page_by_default(self):
+        model = self._model()
+        model.zoom_out()
+        self.assertEqual(8409, self._drawn_at(model))
+        for _ in range(5):
+            model.zoom_in()
+        self.assertEqual(20000, self._drawn_at(model))
+
+    def test_the_steps_set_double_a_page(self):
+        for steps, one in ((1, 20000), (2, 14142), (8, 10905), (16, 10443)):
+            with self.subTest(steps=steps):
+                model = self._model(steps)
+                model.zoom_in()
+                self.assertEqual(one, self._drawn_at(model))
+                for _ in range(steps - 1):
+                    model.zoom_in()
+                self.assertEqual(20000, self._drawn_at(model))
+
+    def test_the_bounds_do_not_move_with_the_steps(self):
+        """Eight times the fitted size, down to a thirty-second of it,
+        however many steps double a page."""
+        for steps in (1, 3, 4, 16):
+            with self.subTest(steps=steps):
+                model = self._model(steps)
+                self._as_far_as_it_goes(model, ZoomModel.zoom_in)
+                self.assertEqual(80000, self._drawn_at(model))
+                self._as_far_as_it_goes(model, ZoomModel.zoom_out)
+                self.assertIn(self._drawn_at(model), (312, 313))
+
+    def test_new_steps_keep_the_pages_at_the_nearest_step(self):
+        model = self._model(4)
+        for _ in range(3):
+            model.zoom_in()
+        self.assertEqual(16818, self._drawn_at(model))
+        model.set_steps(8)
+        self.assertEqual(16818, self._drawn_at(model))
+        model.zoom_in()
+        self.assertEqual(18340, self._drawn_at(model))
+        model.zoom_out()
+        # Six of eight steps are two and a quarter of three.
+        model.set_steps(3)
+        self.assertEqual(2, model.user_zoom_log)
+        self.assertEqual(15874, self._drawn_at(model))
+
+    def test_new_steps_keep_the_pages_within_the_bounds(self):
+        model = self._model(16)
+        self._as_far_as_it_goes(model, ZoomModel.zoom_in)
+        model.set_steps(1)
+        self.assertEqual(3, model.user_zoom_log)
+        self.assertEqual(80000, self._drawn_at(model))
+
+    def test_steps_out_of_range_go_to_the_nearest_allowed(self):
+        """A preferences file edited by hand may hold any number."""
+        for steps, one in ((0, 20000), (-3, 20000), (100, 10443)):
+            with self.subTest(steps=steps):
+                model = self._model(steps)
+                model.zoom_in()
+                self.assertEqual(one, self._drawn_at(model))
+
+
 # vim: expandtab:sw=4:ts=4

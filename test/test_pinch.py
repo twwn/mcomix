@@ -25,25 +25,33 @@ class PinchTest(MainWindowOpenTest):
 
     def test_spreading_the_fingers_to_twice_their_distance_doubles_the_page(self):
         self._pinch(1.5, 2.0)
-        self.assertEqual(zoom.USER_ZOOM_LOG_SCALE1,
-                         self.window.zoom.user_zoom_log)
+        # Four steps double a page by default.
+        self.assertEqual(4, self.window.zoom.user_zoom_log)
 
     def test_bringing_them_together_zooms_out_from_where_it_was(self):
         self.window.zoom.zoom_in()
         self._pinch(0.5)
-        self.assertEqual(1 - zoom.USER_ZOOM_LOG_SCALE1,
-                         self.window.zoom.user_zoom_log)
+        self.assertEqual(1 - 4, self.window.zoom.user_zoom_log)
 
     def test_a_second_pinch_goes_on_from_the_first(self):
         self._pinch(2.0)
         self._pinch(2.0)
-        self.assertEqual(2 * zoom.USER_ZOOM_LOG_SCALE1,
-                         self.window.zoom.user_zoom_log)
+        self.assertEqual(2 * 4, self.window.zoom.user_zoom_log)
 
     def test_it_stops_where_the_zoom_keys_stop(self):
         self._pinch(1000.0)
-        self.assertEqual(zoom.MAX_USER_ZOOM_LOG,
-                         self.window.zoom.user_zoom_log)
+        stopped = self.window.zoom.user_zoom_log
+        self.window.zoom.zoom_in()
+        self.assertEqual(stopped, self.window.zoom.user_zoom_log)
+
+    def test_it_takes_the_steps_set(self):
+        self.window.zoom.set_steps(1)
+        self._pinch(2.0)
+        self.assertEqual(1, self.window.zoom.user_zoom_log)
+        self._pinch(1.3)
+        self.assertEqual(1, self.window.zoom.user_zoom_log)
+        self._pinch(4.0)
+        self.assertEqual(3, self.window.zoom.user_zoom_log)
 
     def test_the_page_is_drawn_again_only_when_the_step_changes(self):
         with unittest.mock.patch.object(self.window, 'draw_image') as draw:
