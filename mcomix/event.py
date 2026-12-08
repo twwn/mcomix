@@ -498,8 +498,10 @@ class EventHandler:
                          ['<Control><Shift>s'],
                          self._window.file_actions.extract_page)
 
+        # No key by default: CTRL+P, which other programs print with,
+        # has been the previous folder's since MComix began.
         manager.register('print_page',
-                         ['<Control>p'],
+                         [],
                          self._window.printer.print_page)
 
         manager.register('refresh_archive',

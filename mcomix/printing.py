@@ -6,6 +6,7 @@ import cairo
 from gi.repository import GdkPixbuf, GLib, Gtk
 from PIL import Image
 
+from mcomix import i18n
 from mcomix import image_tools
 from mcomix import message_dialog
 from mcomix.i18n import _
@@ -50,7 +51,8 @@ class Printer:
         operation.set_allow_async(True)
         path = self._window.imagehandler.get_path_to_page()
         if path:
-            operation.set_job_name(os.path.basename(path))
+            operation.set_job_name(
+                i18n.to_display_string(os.path.basename(path)))
         if self._settings is not None:
             operation.set_print_settings(self._settings)
         setup = (self._page_setup.copy() if self._page_setup is not None

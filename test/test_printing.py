@@ -83,6 +83,15 @@ class PrintTest(MComixTest):
                     orientation,
                     operation.get_default_page_setup().get_orientation())
 
+    def test_a_page_named_in_another_encoding_still_prints(self):
+        """A name that is not UTF-8, read with surrogate escapes, made
+        the print job's name raise, and Print did nothing."""
+        with unittest.mock.patch.object(
+                self.window.imagehandler, 'get_path_to_page',
+                return_value=os.path.join(self.tmp_dir, 'B\udcfcr.png')):
+            operation = self.printer.operation(solid_pixbuf(20, 30, 0))
+        self.assertEqual('B\ufffdr.png', operation.get_property('job-name'))
+
     def test_the_page_prints_into_a_pdf_and_what_was_chosen_is_kept(self):
         target = os.path.join(self.tmp_dir, 'page.pdf')
         operation = self.printer.operation(solid_pixbuf(20, 30, 0xff0000ff))

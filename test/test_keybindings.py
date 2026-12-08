@@ -435,6 +435,18 @@ class DefaultKeybindingsTest(MComixTest):
                       == keybindings.UNREADABLE]
         self.assertEqual([], unreadable)
 
+    def test_no_default_key_is_given_to_two_actions(self):
+        """The action registered first keeps a key given to two, and
+        the other is left without it: Print page took CTRL+P from the
+        previous folder that way."""
+        holders = {}
+        for action, accelerators in self._registered():
+            for accelerator in accelerators or ():
+                holders.setdefault(keybindings.parse_accelerator(accelerator),
+                                   []).append(action)
+        self.assertEqual({}, {key: actions for key, actions in holders.items()
+                              if len(set(actions)) > 1})
+
     def test_every_action_the_editor_offers_is_registered(self):
         """BINDING_INFO is what the shortcuts editor lists, so an action
         in it that nothing registers is a row the reader can give a key

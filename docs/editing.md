@@ -7,7 +7,7 @@ The archive on disk is untouched until the changes are written.
 
 - "Copy page", under "Page" in the right-click menu, copies that page as an image and as its file's path. "Edit → Copy", or CTRL+C, copies the view: both pages, joined, in double page mode.
 - "Save page as…", under "Page" in the right-click menu and the File menu, saves that page to a file of its own.
-- "File → Print…", or CTRL+P, prints what "Edit → Copy" copies, on one sheet, as large as it fits and turned the way the picture is.
+- "File → Print…" prints what "Edit → Copy" copies, on one sheet, as large as it fits and turned the way the picture is.
 - A thumbnail dragged from the sidebar to a file manager copies that page's file there.
 - "Rename page…", in the page's menu or F2, names the page for the next save.
   - The name replaces the whole old one; the entry picks out everything but the extension.
