@@ -455,6 +455,21 @@ def format_byte_size(n: int) -> str:
     return GLib.format_size(n)
 
 
+def format_local_time(seconds: float) -> str | None:
+    """<seconds> since the epoch as a local date and time, such as
+    "2024-05-06, 07:08:09", or None for a time the C library cannot
+    turn into one.
+
+    A damaged or hand-made tar can date a member past what time_t
+    holds, and Windows refuses every time before 1970, which a file
+    dated 1601 by some tools has: time.localtime() raises for both.
+    """
+    try:
+        return time.strftime('%Y-%m-%d, %H:%M:%S', time.localtime(seconds))
+    except (OverflowError, OSError, ValueError):
+        return None
+
+
 def physical_memory() -> int | None:
     """The bytes of physical memory, or None where it cannot be told."""
     if sys.platform == 'win32':

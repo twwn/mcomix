@@ -1613,6 +1613,16 @@ class MainWindowTest(MComixTest):
             self.window._update_page_information()
         self.assertEqual('2024-05-06, 07:08:09', self.window.statusbar._date)
 
+    def test_a_page_dated_past_what_the_system_can_write_shows_no_date(self):
+        """A damaged or hand-made tar can date a member past what time_t
+        holds: time.localtime() raised, and the page was never shown."""
+        self._movable_book()
+        with unittest.mock.patch.object(
+                self.window.filehandler._extractor, 'member_date',
+                return_value=2.0 ** 62):
+            self.window._update_page_information()
+        self.assertEqual('', self.window.statusbar._date)
+
     def test_two_pictures_of_a_folder_are_dated_each(self):
         paths = self._folder_book(2)
         for day, path in enumerate(paths, 1):

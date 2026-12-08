@@ -8,6 +8,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 import types
 import unittest
 import unittest.mock
@@ -261,6 +262,19 @@ class TestAtomicWrite(unittest.TestCase):
         with open(target, 'r') as file:
             self.assertEqual(file.read(), 'new')
         self.assertListEqual(os.listdir(kept), ['preferences.conf'])
+
+
+class TestFormatLocalTime(unittest.TestCase):
+
+    def test_a_time_is_written_as_a_local_date(self):
+        when = time.mktime((2024, 5, 6, 7, 8, 9, 0, 0, -1))
+        self.assertEqual('2024-05-06, 07:08:09', tools.format_local_time(when))
+
+    def test_a_time_the_c_library_cannot_take_is_none(self):
+        """A damaged tar can date a member past what time_t holds."""
+        for seconds in (2 ** 62, float('inf'), float('nan')):
+            with self.subTest(seconds=seconds):
+                self.assertIsNone(tools.format_local_time(seconds))
 
 
 class TestDiskSpelling(unittest.TestCase):

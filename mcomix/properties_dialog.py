@@ -2,7 +2,6 @@
 
 from gi.repository import Gtk
 import os
-import time
 import stat
 import sys
 try:
@@ -294,13 +293,14 @@ def file_rows(location: str) -> list[tuple[str, str]]:
             uid = pwd.getpwuid(stats.st_uid).pw_name
         except KeyError:
             pass
-    rows.extend((
-        (_('Size'), tools.format_byte_size(stats.st_size)),
-        (_('Accessed'), time.strftime('%Y-%m-%d, %H:%M:%S',
-                                      time.localtime(stats.st_atime))),
-        (_('Modified'), time.strftime('%Y-%m-%d, %H:%M:%S',
-                                      time.localtime(stats.st_mtime))),
-    ))
+    rows.append((_('Size'), tools.format_byte_size(stats.st_size)))
+    # A time the system cannot write as a date, such as one before
+    # 1970 on Windows, leaves its row out rather than the dialog.
+    for label, seconds in ((_('Accessed'), stats.st_atime),
+                           (_('Modified'), stats.st_mtime)):
+        written = tools.format_local_time(seconds)
+        if written is not None:
+            rows.append((label, written))
     # Windows keeps neither: os.stat() there gives every file the
     # owner 0, and permission bits made up from the read-only
     # attribute alone, which said nothing true.

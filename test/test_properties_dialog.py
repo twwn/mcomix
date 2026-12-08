@@ -287,6 +287,21 @@ class PropertiesDialogTest(MComixTest):
 
 
 
+class UnwritableDateTest(unittest.TestCase):
+
+    def test_a_time_the_system_cannot_write_leaves_its_row_out(self):
+        """Windows refuses every time before 1970 (Errno 22), which a
+        file dated 1601 by some tools has: building the rows raised and
+        the dialog showed none of them."""
+        path = get_testfile_path('images', 'blue.png')
+        with mock.patch('time.localtime',
+                        side_effect=OSError(22, 'Invalid argument')):
+            rows = dict(properties_dialog.file_rows(path))
+        self.assertIn('Size', rows)
+        self.assertNotIn('Accessed', rows)
+        self.assertNotIn('Modified', rows)
+
+
 class LongTextTest(PropertiesDialogTest):
 
     # Not the tests of the class it borrows its set-up from again.

@@ -1082,9 +1082,10 @@ class MainWindow(Gtk.Window):
         dates = []
         for number in pages:
             modified = self.filehandler.page_date(number)
-            if modified is not None:
-                dates.append(time.strftime('%Y-%m-%d, %H:%M:%S',
-                                           time.localtime(modified)))
+            written = None if modified is None \
+                else tools.format_local_time(modified)
+            if written is not None:
+                dates.append(written)
         return status.join_pages(dates)
 
     def arrive_at_end(self, page: int) -> None:
