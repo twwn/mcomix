@@ -2572,6 +2572,33 @@ class RenameFromLibraryTest(_OneBookAreaTest):
             pump()
         sort.assert_called_once_with()
 
+    def _moved_again(self, path, name):
+        """Move the book at <path> to <name> beside it, and say where."""
+        target = os.path.join(os.path.dirname(path), name)
+        self.assertTrue(self.library.backend.update_book_path(path, target))
+        return target
+
+    def _shown_anew(self, path):
+        """A cover of its own for the book at <path>."""
+        return book_area._BookItem(
+            self.library.backend.get_book_by_path(path))
+
+    def test_a_cover_shown_in_the_place_of_one_moved_is_followed(self):
+        """The covers are looked up by path once a book has moved: a
+        cover put in the place of the one there, as another collection
+        of one book shows, is looked up as well."""
+        moved = self._moved_again(self.book.path, 'One.cbz')
+        other = self._shown_anew(moved)
+        self.area._covers.set_items([other])
+        self.assertEqual(self._moved_again(moved, 'Two.cbz'), other.path)
+
+    def test_a_cover_added_after_one_moved_is_followed(self):
+        moved = self._moved_again(self.book.path, 'One.cbz')
+        self.area._covers.set_items([])
+        other = self._shown_anew(moved)
+        self.area._covers.append_item(other)
+        self.assertEqual(self._moved_again(moved, 'Two.cbz'), other.path)
+
     def test_with_nothing_selected_nothing_is_renamed(self):
         self.area.rename_selected()
         self.ask.assert_not_called()

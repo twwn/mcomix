@@ -253,6 +253,13 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         self._covers.connect('activate', self._book_activated)
         self._covers.selection.connect('selection-changed',
                                        self._selection_changed)
+        #: The covers by the paths of their books, for following a book
+        #: that moves (_book_path_changed()) without walking every
+        #: cover: 1,500 books moved among 8,000 on show took 7 s that
+        #: way.  None until it is asked for, and again once covers come
+        #: or go (_covers_changed()).
+        self._by_path: dict[str, list[_BookItem]] | None = None
+        self._covers.store.connect('items-changed', self._covers_changed)
         clicks = Gtk.GestureClick()
         clicks.set_button(3)
         clicks.connect('pressed', self._button_press)
@@ -1750,14 +1757,38 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         """Bound to the backend's book_moved: show the book that was at
         <old_path> at <new_path>, where its name now puts it, whichever
         window moved or renamed it."""
-        for item in self._each_item():
-            if item.path == old_path:
-                self._book_moved(item, new_path)
+        if self._by_path is None:
+            self._by_path = {}
+            for item in self._each_item():
+                self._by_path.setdefault(item.path, []).append(item)
+        for item in self._by_path.get(old_path, []).copy():
+            self._book_moved(item, new_path)
+
+    def _covers_changed(self,
+                        store: "Gio.ListStore[thumbnail_list.ThumbnailItem]",
+                        position: int, removed: int, added: int) -> None:
+        """Bound to the covers' items-changed: forget the covers by
+        path once covers come or go.  One cover changed for itself
+        (refresh_item()) leaves them, unless it is another cover in
+        the place of the one there."""
+        if self._by_path is None:
+            return
+        if removed == added == 1:
+            item = cast(_BookItem, store.get_item(position))
+            if any(held is item for held in self._by_path.get(item.path, [])):
+                return
+        self._by_path = None
 
     def _book_moved(self, item: _BookItem, target: str) -> None:
         """Show <item>'s book, renamed or moved to <target>."""
         # The library moved its cover to the new name.
         self._cache.invalidate(item.path)
+        if self._by_path is not None:
+            held = self._by_path[item.path]
+            held.remove(item)
+            if not held:
+                del self._by_path[item.path]
+            self._by_path.setdefault(target, []).append(item)
         item.path = target
         self._covers.refresh_item(item)
         # Sorted by name, it may belong elsewhere now.  Once for all the
