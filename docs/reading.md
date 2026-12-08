@@ -141,7 +141,7 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 
 ## Slideshow
 
-- CTRL+S starts it. It works like pressing the Down arrow at intervals.
+- CTRL+S starts it. It scrolls down the page at intervals, and turns to the next page where the page ends.
 - By default it scrolls 50 pixels every three seconds.
 - A delay of 0.05 seconds with a step of 1 pixel scrolls smoothly. Both are preferences.
 - While it runs, MComix asks the desktop to keep the screen on: on Windows, and on Linux through the desktop portal, in the Flatpak too.

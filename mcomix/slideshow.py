@@ -46,12 +46,13 @@ class Slideshow:
             # leave the question about a book no longer shown, or walk
             # on into the next book and ask a second one.
             return True
-        if prefs['number of pixels to scroll per slideshow event'] != 0:
-
-            self._window.scroll_with_flipping(0, prefs['number of pixels to scroll per slideshow event'])
-        else:
-            self._window.flip_page(+1)
-
+        # The page turns where it can scroll no further, at once and
+        # whatever the wheel's preferences say: "flip with wheel" off
+        # kept it on its first page for good, and on, each page's end
+        # stood for as many ticks as a reader's key presses are counted.
+        step = prefs['number of pixels to scroll per slideshow event']
+        if step == 0 or not self._window.scroll(0, step):
+            self._window.flip_page(-1 if step < 0 else +1)
         return True
 
     def _asking(self) -> bool:

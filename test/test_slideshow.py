@@ -109,10 +109,38 @@ class SlideshowTest(MComixTest):
 
     def test_a_tick_scrolls_where_the_preferences_say_so(self):
         prefs['number of pixels to scroll per slideshow event'] = 40
+        page = self.window.imagehandler.get_current_page()
         with unittest.mock.patch.object(
-                self.window, 'scroll_with_flipping') as scrolled:
+                self.window, 'scroll', return_value=True) as scrolled:
             self.assertTrue(self.slideshow._next())
         scrolled.assert_called_once_with(0, 40)
+        self.assertEqual(page, self.window.imagehandler.get_current_page())
+
+    def test_a_tick_turns_where_the_page_ends_whatever_the_wheel_does(self):
+        """With "flip with wheel" off the show stayed on its first page
+        for good, and with it on each page's end stood for as many
+        ticks as key presses are counted before a turn."""
+        prefs['number of pixels to scroll per slideshow event'] = 40
+        prefs['number of key presses before page turn'] = 3
+        for flip in (False, True):
+            with self.subTest(flip_with_wheel=flip):
+                prefs['flip with wheel'] = flip
+                page = self.window.imagehandler.get_current_page()
+                with unittest.mock.patch.object(
+                        self.window, 'scroll', return_value=False):
+                    self.assertTrue(self.slideshow._next())
+                self.assertEqual(
+                    page + 1, self.window.imagehandler.get_current_page())
+
+    def test_a_step_back_turns_back_where_the_page_begins(self):
+        prefs['number of pixels to scroll per slideshow event'] = -40
+        self.window.set_page(2)
+        pump()
+        with unittest.mock.patch.object(
+                self.window, 'scroll', return_value=False) as scrolled:
+            self.assertTrue(self.slideshow._next())
+        scrolled.assert_called_once_with(0, -40)
+        self.assertEqual(1, self.window.imagehandler.get_current_page())
 
     def test_a_new_delay_restarts_a_running_slideshow_on_it(self):
         self.action.set_active(True)
