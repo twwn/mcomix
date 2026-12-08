@@ -23,6 +23,7 @@ from mcomix import image_handler
 from mcomix import image_tools
 from mcomix import lens
 from mcomix import preferences
+from mcomix import printing
 from mcomix import process
 from mcomix.preferences import prefs
 from mcomix import ui
@@ -212,6 +213,7 @@ class MainWindow(Gtk.Window):
 
         self.statusbar = status.Statusbar()
         self.clipboard = clipboard.Clipboard(self)
+        self.printer = printing.Printer(self)
         self.slideshow = slideshow.Slideshow(self)
         self.cursor_handler = cursor_handler.CursorHandler(self)
         self.enhancer = enhance_backend.ImageEnhancer(self)

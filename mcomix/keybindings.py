@@ -170,6 +170,7 @@ BINDING_INFO: "dict[str, dict[str, str]]" = {
     'quit': {'title': _('Quit'), 'group': _('File')},
     'save_and_quit': {'title': _('Save and quit'), 'group': _('File')},
     'extract_page': {'title': _('Save page as'), 'group': _('File')},
+    'print_page': {'title': _('Print page'), 'group': _('File')},
 
     'comments': {'title': _('Archive comments'), 'group': _('File')},
     'properties': {'title': _('Properties'), 'group': _('File')},

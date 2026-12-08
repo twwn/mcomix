@@ -498,6 +498,10 @@ class EventHandler:
                          ['<Control><Shift>s'],
                          self._window.file_actions.extract_page)
 
+        manager.register('print_page',
+                         ['<Control>p'],
+                         self._window.printer.print_page)
+
         manager.register('refresh_archive',
                          ['<control><shift>R', 'F5'],
                          self._window.filehandler.refresh_file)

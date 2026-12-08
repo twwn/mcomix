@@ -54,9 +54,19 @@ class Clipboard:
 
         The path is the current page's either way.
         """
-
-        if not self._window.filehandler.file_loaded:
+        pixbuf = self.page_image()
+        if pixbuf is None:
             return
+        path = self._window.imagehandler.get_path_to_page()
+        # A page that is loaded has a file behind it; there is
+        # nothing to name in the unlikely case that it has not.
+        self.copy(path or '', pixbuf)
+
+    def page_image(self) -> GdkPixbuf.Pixbuf | None:
+        """The open page as copy_page() takes it, which is also what
+        File > Print prints; None without a book open."""
+        if not self._window.filehandler.file_loaded:
+            return None
 
         pixbufs = [
             self._as_shown(pixbuf, transform) for pixbuf, transform in
@@ -66,15 +76,9 @@ class Clipboard:
         ]
 
         if len(pixbufs) == 1:
-            pixbuf = pixbufs[0]
-        else:
-            first, second, axis = self._spread_order(pixbufs)
-            pixbuf = image_tools.combine_pixbufs(first, second, axis)
-
-        path = self._window.imagehandler.get_path_to_page()
-        # A page that is loaded has a file behind it; there is
-        # nothing to name in the unlikely case that it has not.
-        self.copy(path or '', pixbuf)
+            return pixbufs[0]
+        first, second, axis = self._spread_order(pixbufs)
+        return image_tools.combine_pixbufs(first, second, axis)
 
     def copy_popup_page(self, *args: object) -> None:
         """Put the page the right-click menu was opened over on the clipboard.

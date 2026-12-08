@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-08 22:07+0100\n"
+"POT-Creation-Date: 2026-12-08 22:45+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -54,8 +54,8 @@ msgstr "! שגיאת חילוץ: %s"
 msgid "! Could not read %s"
 msgstr "! לא ניתן לקרוא את %s"
 
-#: mcomix/archive_packer.py:752 mcomix/file_actions.py:1666
-#: mcomix/library/book_area.py:1620
+#: mcomix/archive_packer.py:752 mcomix/file_actions.py:1672
+#: mcomix/library/book_area.py:1627
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
 msgstr "! לא ניתן היה למחוק את %(file)s: %(error)s"
@@ -94,12 +94,12 @@ msgid "! Could not parse bookmarks file %s"
 msgstr "! לא ניתן לנתח את קובץ הסימניות %s"
 
 #: mcomix/bookmark_backend.py:497 mcomix/book_store.py:83
-#: mcomix/file_actions.py:1419
+#: mcomix/file_actions.py:1425
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! לא ניתן היה לשמור את %(file)s ב־%(directory)s: %(error)s"
 
-#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1429
+#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1435
 #: mcomix/webp_dialog.py:697
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
@@ -114,8 +114,8 @@ msgid "_No"
 msgstr "_לא"
 
 #: mcomix/bookmark_backend.py:520 mcomix/edit_dialog.py:67
-#: mcomix/file_actions.py:953 mcomix/file_actions.py:1470
-#: mcomix/file_actions.py:1652 mcomix/file_actions.py:2046
+#: mcomix/file_actions.py:953 mcomix/file_actions.py:1476
+#: mcomix/file_actions.py:1658 mcomix/file_actions.py:2052
 #: mcomix/file_chooser_base_dialog.py:237
 #: mcomix/file_chooser_base_dialog.py:242
 #: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
@@ -166,7 +166,7 @@ msgstr "עריכת סימניות"
 msgid "C_lear bookmarks…"
 msgstr "_ניקוי סימניות…"
 
-#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1570 mcomix/openwith.py:429
+#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1573 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:143
 #: mcomix/library/duplicates_dialog.py:319 mcomix/library/watchlist.py:69
 msgid "_Remove"
@@ -174,7 +174,7 @@ msgstr "הס_רה"
 
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
 #: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:106
-#: mcomix/properties_dialog.py:38 mcomix/shrink_dialog.py:370
+#: mcomix/properties_dialog.py:37 mcomix/shrink_dialog.py:370
 #: mcomix/webp_dialog.py:620 mcomix/library/book_check_dialog.py:180
 #: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:413
 #: mcomix/library/watchlist.py:41
@@ -190,12 +190,12 @@ msgstr "טיפוס"
 msgid "Name"
 msgstr "שם"
 
-#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2769 mcomix/ui.py:554
+#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2772 mcomix/ui.py:556
 #: mcomix/library/book_properties.py:107 mcomix/library/control_area.py:158
 msgid "Page"
 msgstr "עמוד"
 
-#: mcomix/bookmark_dialog.py:68 mcomix/properties_dialog.py:279
+#: mcomix/bookmark_dialog.py:68 mcomix/properties_dialog.py:278
 #: mcomix/library/book_properties.py:166
 msgid "Location"
 msgstr "מיקום"
@@ -224,7 +224,7 @@ msgstr "_הסרת הסימניות של חוברת זו…"
 msgid "_Edit bookmarks…"
 msgstr "_עריכת סימניות…"
 
-#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1712
+#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1718
 #, python-format
 msgid "Remove the bookmarks in \"%s\"?"
 msgstr "להסיר את הסימניות ב־\"%s\"?"
@@ -259,7 +259,7 @@ msgstr ""
 "נא לשים לב שהקבצים היחידים שייווספו אוטומטית אל רשימה זו יהיו קבצים "
 "בארכיונים שהיישום MComix מזהם כהערות."
 
-#: mcomix/edit_comment_area.py:42 mcomix/properties_dialog.py:298
+#: mcomix/edit_comment_area.py:42 mcomix/properties_dialog.py:296
 #: mcomix/library/book_properties.py:101
 msgid "Size"
 msgstr "גודל"
@@ -273,12 +273,12 @@ msgid "Remove from archive"
 msgstr "הסר מן ארכיון"
 
 #: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:142
-#: mcomix/ui.py:488
+#: mcomix/ui.py:489
 msgid "_Undo"
 msgstr "_ביטול"
 
 #: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:143
-#: mcomix/ui.py:491
+#: mcomix/ui.py:492
 msgid "_Redo"
 msgstr "בי_צוע חוזר"
 
@@ -292,15 +292,15 @@ msgstr "קובץ אחר בארכיון כבר נקרא „%s”."
 msgid "A page of the book is called \"%s\" already."
 msgstr "עמוד בספר כבר נקרא „%s”."
 
-#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:2107
+#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:2113
 msgid "Rename file?"
 msgstr "לשנות שם קובץ?"
 
-#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:2108
+#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:2114
 msgid "Please enter a new name for this file."
 msgstr "נא להזין שם חדש עבור קובץ זה."
 
-#: mcomix/edit_dialog.py:61 mcomix/keybindings.py:178
+#: mcomix/edit_dialog.py:61 mcomix/keybindings.py:179
 msgid "Edit archive"
 msgstr "עריכת ארכיון"
 
@@ -361,7 +361,7 @@ msgstr "_המשך עריכה"
 msgid "_Close the book"
 msgstr "_סגירת הספר"
 
-#: mcomix/edit_image_area.py:134 mcomix/ui.py:465
+#: mcomix/edit_image_area.py:134 mcomix/ui.py:466
 msgid "Re_name page…"
 msgstr "_שינוי שם עמוד…"
 
@@ -381,7 +381,7 @@ msgstr "ה_דבקה"
 msgid "Select _All"
 msgstr "בחירת ה_כול"
 
-#: mcomix/enhance_dialog.py:40 mcomix/keybindings.py:181
+#: mcomix/enhance_dialog.py:40 mcomix/keybindings.py:182
 msgid "Enhance image"
 msgstr "שיפור תמונה"
 
@@ -458,7 +458,7 @@ msgid ""
 msgstr ""
 "התאם ניגודיות (הן אפילה והן בהירות) אוטומטית, באופן נפרד עבור כל פס צבע."
 
-#: mcomix/enhance_dialog.py:123 mcomix/ui.py:600
+#: mcomix/enhance_dialog.py:123 mcomix/ui.py:602
 msgid "_Invert image colors"
 msgstr "היפוך _צבעי התמונה"
 
@@ -466,8 +466,8 @@ msgstr "היפוך _צבעי התמונה"
 msgid "Invert (negate) image colors."
 msgstr "הופך (מנגיד) את צבעי התמונה."
 
-#: mcomix/file_actions.py:412 mcomix/file_actions.py:1886
-#: mcomix/file_actions.py:2033 mcomix/file_actions.py:2093
+#: mcomix/file_actions.py:412 mcomix/file_actions.py:1892
+#: mcomix/file_actions.py:2039 mcomix/file_actions.py:2099
 msgid "A file of that name is there already."
 msgstr "קובץ בשם הזה כבר נמצא שם."
 
@@ -567,72 +567,72 @@ msgstr "לא ניתן להציג את המדור: %s"
 msgid "Save page as"
 msgstr "שמירת עמוד בשם"
 
-#: mcomix/file_actions.py:1423 mcomix/file_actions.py:2035
+#: mcomix/file_actions.py:1429 mcomix/file_actions.py:2041
 #, python-format
 msgid "There is not enough room there: the file is %s."
 msgstr "אין שם מספיק מקום: גודל הקובץ הוא %s."
 
-#: mcomix/file_actions.py:1460
+#: mcomix/file_actions.py:1466
 msgid "There is no trash for this folder, so it cannot be restored."
 msgstr "למדור זה אין אשפה, ולכן לא ניתן יהיה לשחזר את הקובץ."
 
-#: mcomix/file_actions.py:1468
+#: mcomix/file_actions.py:1474
 #, python-format
 msgid "Delete \"%s\"?"
 msgstr "למחוק את \"%s\"?"
 
-#: mcomix/file_actions.py:1469
+#: mcomix/file_actions.py:1475
 msgid "The file is moved to the trash."
 msgstr "הקובץ יועבר לאשפה."
 
-#: mcomix/file_actions.py:1471
+#: mcomix/file_actions.py:1477
 msgid "_Move to Trash"
 msgstr "ה_עברה לאשפה"
 
-#: mcomix/file_actions.py:1501 mcomix/library/book_area.py:1543
+#: mcomix/file_actions.py:1507 mcomix/library/book_area.py:1550
 msgid "It does not go to the trash and cannot be restored."
 msgstr "הקובץ לא יועבר לאשפה ולא ניתן יהיה לשחזר אותו."
 
-#: mcomix/file_actions.py:1509 mcomix/library/book_area.py:1535
+#: mcomix/file_actions.py:1515 mcomix/library/book_area.py:1542
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "למחוק את \"%s\" לצמיתות?"
 
-#: mcomix/file_actions.py:1625
+#: mcomix/file_actions.py:1631
 #, python-format
 msgid "Could not move \"%s\" to the trash"
 msgstr "לא ניתן היה להעביר את \"%s\" לאשפה"
 
-#: mcomix/file_actions.py:1629 mcomix/library/book_area.py:1634
+#: mcomix/file_actions.py:1635 mcomix/library/book_area.py:1641
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
 msgstr[0] "לא ניתן היה להעביר %d חוברת לאשפה."
 msgstr[1] "לא ניתן היה להעביר %d חוברות לאשפה."
 
-#: mcomix/file_actions.py:1633
+#: mcomix/file_actions.py:1639
 msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "למחוק אותו לצמיתות במקום זאת? לא ניתן יהיה לשחזר אותו."
 msgstr[1] "למחוק אותם לצמיתות במקום זאת? לא ניתן יהיה לשחזר אותם."
 
-#: mcomix/file_actions.py:1653
+#: mcomix/file_actions.py:1659
 msgid "_Delete Permanently"
 msgstr "מחיקה _לצמיתות"
 
-#: mcomix/file_actions.py:1676
+#: mcomix/file_actions.py:1682
 #, python-format
 msgid "Could not delete \"%s\""
 msgstr "לא ניתן היה למחוק את \"%s\""
 
-#: mcomix/file_actions.py:1682
+#: mcomix/file_actions.py:1688
 #, python-format
 msgid "%d book could not be deleted."
 msgid_plural "%d books could not be deleted."
 msgstr[0] "לא ניתן היה למחוק %d חוברת."
 msgstr[1] "לא ניתן היה למחוק %d חוברות."
 
-#: mcomix/file_actions.py:1708
+#: mcomix/file_actions.py:1714
 #, python-format
 msgid "The file is gone, and its %d bookmark cannot be opened any more."
 msgid_plural ""
@@ -640,35 +640,35 @@ msgid_plural ""
 msgstr[0] "הקובץ נמחק, ולא ניתן עוד לפתוח את %d הסימנייה שבו."
 msgstr[1] "הקובץ נמחק, ולא ניתן עוד לפתוח את %d הסימניות שבו."
 
-#: mcomix/file_actions.py:1838 mcomix/file_actions.py:2029
+#: mcomix/file_actions.py:1844 mcomix/file_actions.py:2035
 #: mcomix/thumbnail_tools.py:430
 #, python-format
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! לא ניתן היה להעביר את %(file)s אל %(directory)s: %(error)s"
 
-#: mcomix/file_actions.py:1890 mcomix/file_actions.py:2104
+#: mcomix/file_actions.py:1896 mcomix/file_actions.py:2110
 msgid "Rename archive?"
 msgstr "לשנות שם ארכיון?"
 
-#: mcomix/file_actions.py:1891 mcomix/file_actions.py:2105
+#: mcomix/file_actions.py:1897 mcomix/file_actions.py:2111
 msgid "Please enter a new name for this archive."
 msgstr "נא להזין שם חדש עבור ארכיון זה."
 
-#: mcomix/file_actions.py:2047 mcomix/library/collection_area.py:139
+#: mcomix/file_actions.py:2053 mcomix/library/collection_area.py:139
 msgid "Re_name"
 msgstr "_שינוי שם"
 
-#: mcomix/file_actions.py:2050 mcomix/rename_dialog.py:124
+#: mcomix/file_actions.py:2056 mcomix/rename_dialog.py:124
 msgid "_Replace"
 msgstr "החל_פה"
 
-#: mcomix/file_actions.py:2053
+#: mcomix/file_actions.py:2059
 #, python-format
 msgid "Could not move \"%(file)s\" to \"%(directory)s\""
 msgstr "לא ניתן היה להעביר את \"%(file)s\" אל \"%(directory)s\""
 
 #: mcomix/file_chooser_base_dialog.py:76 mcomix/file_chooser_base_dialog.py:893
-#: mcomix/properties_dialog.py:137 mcomix/library/book_properties.py:95
+#: mcomix/properties_dialog.py:136 mcomix/library/book_properties.py:95
 #: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
 #: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:549
 #, python-format
@@ -677,11 +677,11 @@ msgid_plural "%d pages"
 msgstr[0] "%d עמוד"
 msgstr[1] "%d עמודים"
 
-#: mcomix/file_chooser_base_dialog.py:236 mcomix/keybindings.py:180
+#: mcomix/file_chooser_base_dialog.py:236 mcomix/keybindings.py:181
 msgid "Open"
 msgstr "פתיחה"
 
-#: mcomix/file_chooser_base_dialog.py:238 mcomix/library/book_area.py:354
+#: mcomix/file_chooser_base_dialog.py:238 mcomix/library/book_area.py:361
 msgid "_Open"
 msgstr "_פתיחה"
 
@@ -774,7 +774,7 @@ msgstr ""
 "הפסקת לקרוא כאן בתאריך %(date)s, %(time)s. בבוחרך \"כן\", הקריאה תימשך בעמוד "
 "%(page)d. אחרת, העמוד הראשון יוטען במקום."
 
-#: mcomix/file_handler.py:1954
+#: mcomix/file_handler.py:1957
 #, python-format
 msgid ""
 "! Corrupt file \"%s\", deleting it; the last file read will not be reopened."
@@ -794,7 +794,7 @@ msgstr "טיפוס קובץ לא מוכר"
 msgid "Key %d"
 msgstr "מקש %d"
 
-#: mcomix/keybindings.py:45 mcomix/ui.py:495
+#: mcomix/keybindings.py:45 mcomix/ui.py:496
 msgid "Previous page"
 msgstr "עמוד קודם"
 
@@ -810,7 +810,7 @@ msgstr "עמוד קודם"
 msgid "Navigation"
 msgstr "ניווט"
 
-#: mcomix/keybindings.py:46 mcomix/ui.py:494
+#: mcomix/keybindings.py:46 mcomix/ui.py:495
 msgid "Next page"
 msgstr "עמוד הבא"
 
@@ -854,11 +854,11 @@ msgstr "עמוד בודד שמאלה"
 msgid "Single page to the right"
 msgstr "עמוד בודד ימינה"
 
-#: mcomix/keybindings.py:58 mcomix/ui.py:496
+#: mcomix/keybindings.py:58 mcomix/ui.py:497
 msgid "First page"
 msgstr "עמוד ראשון"
 
-#: mcomix/keybindings.py:59 mcomix/ui.py:497
+#: mcomix/keybindings.py:59 mcomix/ui.py:498
 msgid "Last page"
 msgstr "עמוד אחרון"
 
@@ -868,21 +868,21 @@ msgstr "מעבר לעמוד"
 
 #. TRANSLATORS: Go back to the page a jump (Home, End, Go to
 #. page, a thumbnail, a bookmark) left, as a browser goes back.
-#: mcomix/keybindings.py:61 mcomix/ui.py:501
+#: mcomix/keybindings.py:61 mcomix/ui.py:502
 msgid "Back"
 msgstr "חזרה"
 
 #. TRANSLATORS: Go again to the page "Back" left, as a browser
 #. goes forward.
-#: mcomix/keybindings.py:62 mcomix/ui.py:504
+#: mcomix/keybindings.py:62 mcomix/ui.py:505
 msgid "Forward"
 msgstr "קדימה"
 
-#: mcomix/keybindings.py:64 mcomix/ui.py:507
+#: mcomix/keybindings.py:64 mcomix/ui.py:508
 msgid "Next book"
 msgstr "החוברת הבאה"
 
-#: mcomix/keybindings.py:65 mcomix/ui.py:508
+#: mcomix/keybindings.py:65 mcomix/ui.py:509
 msgid "Previous book"
 msgstr "החוברת הקודמת"
 
@@ -902,11 +902,11 @@ msgstr "ערבוב החוברות"
 msgid "Books in library order"
 msgstr "חוברות בסדר הספרייה"
 
-#: mcomix/keybindings.py:71 mcomix/ui.py:509
+#: mcomix/keybindings.py:71 mcomix/ui.py:510
 msgid "Next folder"
 msgstr "מדור הבא"
 
-#: mcomix/keybindings.py:72 mcomix/ui.py:510
+#: mcomix/keybindings.py:72 mcomix/ui.py:511
 msgid "Previous folder"
 msgstr "מדור קודם"
 
@@ -1005,8 +1005,8 @@ msgstr "השארת השינויים"
 #: mcomix/keybindings.py:100 mcomix/keybindings.py:101
 #: mcomix/keybindings.py:102 mcomix/keybindings.py:103
 #: mcomix/keybindings.py:104 mcomix/keybindings.py:105
-#: mcomix/keybindings.py:106 mcomix/keybindings.py:181
-#: mcomix/keybindings.py:184 mcomix/properties_dialog.py:51 mcomix/ui.py:552
+#: mcomix/keybindings.py:106 mcomix/keybindings.py:182
+#: mcomix/keybindings.py:185 mcomix/properties_dialog.py:50 mcomix/ui.py:554
 msgid "Image"
 msgstr "תמונה"
 
@@ -1044,7 +1044,7 @@ msgstr "סיבוב אוטומטי לפי רוחב"
 msgid "Autorotate by height"
 msgstr "סיבוב אוטומטי לפי גובה"
 
-#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:442 mcomix/ui.py:568
+#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:442 mcomix/ui.py:570
 msgid "Double page mode"
 msgstr "מצב עמוד כפול"
 
@@ -1062,40 +1062,40 @@ msgid "Title page alone"
 msgstr "עמוד שער לבדו"
 
 # Tranlated to: Manga mode (Japanese comic brochure)
-#: mcomix/keybindings.py:115 mcomix/ui.py:585
+#: mcomix/keybindings.py:115 mcomix/ui.py:587
 msgid "Manga mode"
 msgstr "מצב מנגה (חוברת קומיקס יפנית)"
 
-#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:460 mcomix/ui.py:586
+#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:460 mcomix/ui.py:588
 msgid "Continuous mode"
 msgstr "מצב רציף"
 
-#: mcomix/keybindings.py:117 mcomix/ui.py:587
+#: mcomix/keybindings.py:117 mcomix/ui.py:589
 msgid "Invert smart scroll"
 msgstr "היפוך גלילה חכמה"
 
-#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:516 mcomix/ui.py:595
+#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:516 mcomix/ui.py:597
 msgid "Magnifying lens"
 msgstr "עדשת מגדלת"
 
-#: mcomix/keybindings.py:120 mcomix/ui.py:596
+#: mcomix/keybindings.py:120 mcomix/ui.py:598
 msgid "Stretch small images"
 msgstr "מתח תמונות קטנות"
 
-#: mcomix/keybindings.py:121 mcomix/ui.py:598
+#: mcomix/keybindings.py:121 mcomix/ui.py:600
 msgid "Crop borders"
 msgstr "חיתוך שוליים"
 
 # ההתאמה הטובה ביותר
-#: mcomix/keybindings.py:123 mcomix/ui.py:605
+#: mcomix/keybindings.py:123 mcomix/ui.py:607
 msgid "Best fit mode"
 msgstr "מצב התאמה מיטבית"
 
-#: mcomix/keybindings.py:124 mcomix/ui.py:606
+#: mcomix/keybindings.py:124 mcomix/ui.py:608
 msgid "Fit width mode"
 msgstr "מצב התאמה לרוחב"
 
-#: mcomix/keybindings.py:125 mcomix/ui.py:607
+#: mcomix/keybindings.py:125 mcomix/ui.py:609
 msgid "Fit height mode"
 msgstr "מצב התאמה לגובה"
 
@@ -1103,11 +1103,11 @@ msgstr "מצב התאמה לגובה"
 msgid "Fit size mode"
 msgstr "מצב התאמה לגודל"
 
-#: mcomix/keybindings.py:127 mcomix/ui.py:609
+#: mcomix/keybindings.py:127 mcomix/ui.py:611
 msgid "Manual zoom mode"
 msgstr "מצב זום ידני"
 
-#: mcomix/keybindings.py:130 mcomix/osd.py:297 mcomix/ui.py:514
+#: mcomix/keybindings.py:130 mcomix/osd.py:297 mcomix/ui.py:515
 msgid "Leave fullscreen"
 msgstr "צא ממסך מלא"
 
@@ -1171,7 +1171,7 @@ msgstr "תמונות־ציפורן"
 msgid "Hide all"
 msgstr "הסתרת הכל"
 
-#: mcomix/keybindings.py:146 mcomix/slideshow.py:73 mcomix/ui.py:594
+#: mcomix/keybindings.py:146 mcomix/slideshow.py:95 mcomix/ui.py:596
 msgid "Start slideshow"
 msgstr "התחל מצגת"
 
@@ -1197,13 +1197,14 @@ msgstr "מחיקה"
 #: mcomix/keybindings.py:164 mcomix/keybindings.py:168
 #: mcomix/keybindings.py:169 mcomix/keybindings.py:170
 #: mcomix/keybindings.py:171 mcomix/keybindings.py:172
-#: mcomix/keybindings.py:174 mcomix/keybindings.py:175
-#: mcomix/keybindings.py:179 mcomix/keybindings.py:180
-#: mcomix/keybindings.py:182 mcomix/keybindings.py:183
+#: mcomix/keybindings.py:173 mcomix/keybindings.py:175
+#: mcomix/keybindings.py:176 mcomix/keybindings.py:180
+#: mcomix/keybindings.py:181 mcomix/keybindings.py:183
+#: mcomix/keybindings.py:184
 msgid "File"
 msgstr "קובץ"
 
-#: mcomix/keybindings.py:156 mcomix/ui.py:457 mcomix/library/book_area.py:373
+#: mcomix/keybindings.py:156 mcomix/ui.py:458 mcomix/library/book_area.py:380
 #: mcomix/library/duplicates_dialog.py:78
 msgid "Delete permanently"
 msgstr "מחיקה לצמיתות"
@@ -1233,8 +1234,8 @@ msgid "Undo"
 msgstr "ביטול"
 
 #: mcomix/keybindings.py:165 mcomix/keybindings.py:166
-#: mcomix/keybindings.py:167 mcomix/keybindings.py:176
-#: mcomix/keybindings.py:178
+#: mcomix/keybindings.py:167 mcomix/keybindings.py:177
+#: mcomix/keybindings.py:179
 msgid "Edit"
 msgstr "עריכה"
 
@@ -1262,64 +1263,68 @@ msgstr "יציאה"
 msgid "Save and quit"
 msgstr "שמירה ויציאה"
 
-#: mcomix/keybindings.py:174
+#: mcomix/keybindings.py:173
+msgid "Print page"
+msgstr "הדפסת עמוד"
+
+#: mcomix/keybindings.py:175
 msgid "Archive comments"
 msgstr "הערות הארכיון"
 
-#: mcomix/keybindings.py:175 mcomix/properties_dialog.py:37
+#: mcomix/keybindings.py:176 mcomix/properties_dialog.py:36
 #: mcomix/library/book_properties.py:58
 msgid "Properties"
 msgstr "מאפיינים"
 
-#: mcomix/keybindings.py:176 mcomix/preferences_dialog.py:102
+#: mcomix/keybindings.py:177 mcomix/preferences_dialog.py:102
 msgid "Preferences"
 msgstr "העדפות"
 
-#: mcomix/keybindings.py:179 mcomix/ui.py:459 mcomix/ui.py:462
-#: mcomix/library/book_area.py:377
+#: mcomix/keybindings.py:180 mcomix/ui.py:460 mcomix/ui.py:463
+#: mcomix/library/book_area.py:384
 msgid "Open containing folder"
 msgstr "פתיחת המדור המכיל"
 
-#: mcomix/keybindings.py:182 mcomix/library/main_dialog.py:66
+#: mcomix/keybindings.py:183 mcomix/library/main_dialog.py:66
 msgid "Library"
 msgstr "ספרייה"
 
-#: mcomix/keybindings.py:183
+#: mcomix/keybindings.py:184
 msgid "Search the library's covers"
 msgstr "חיפוש בכריכות הספרייה"
 
-#: mcomix/keybindings.py:184 mcomix/ui.py:600
+#: mcomix/keybindings.py:185 mcomix/ui.py:602
 msgid "Invert image colors"
 msgstr "היפוך צבעי התמונה"
 
-#: mcomix/keybindings.py:187
+#: mcomix/keybindings.py:188
 msgid "Add bookmark"
 msgstr "הוסף סימנייה"
 
-#: mcomix/keybindings.py:187 mcomix/keybindings.py:188
+#: mcomix/keybindings.py:188 mcomix/keybindings.py:189
 #: mcomix/library/backend.py:725 mcomix/library/backend_types.py:494
 #: mcomix/library/collection_area.py:209 mcomix/library/shelf.py:236
 msgid "Bookmarks"
 msgstr "סימניות"
 
-#: mcomix/keybindings.py:188
+#: mcomix/keybindings.py:189
 msgid "Edit bookmarks"
 msgstr "עריכת סימניות"
 
-#: mcomix/keybindings.py:196 mcomix/openwith.py:655
+#: mcomix/keybindings.py:197 mcomix/openwith.py:655
 msgid "Command"
 msgstr "פקודה"
 
-#: mcomix/keybindings.py:197
+#: mcomix/keybindings.py:198
 msgid "External commands"
 msgstr "פקודות חיצוניות"
 
-#: mcomix/keybindings.py:274
+#: mcomix/keybindings.py:275
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."
 msgstr "צירוף המקשים עבור \"%(action)s\" דורס את הקיצור של פעולה אחרת."
 
-#: mcomix/keybindings.py:467 mcomix/keybindings.py:475
+#: mcomix/keybindings.py:468 mcomix/keybindings.py:476
 #, python-format
 msgid "Couldn't load keybindings: %s"
 msgstr "לא ניתן לטעון את צירופי המקשים: %s"
@@ -1329,14 +1334,14 @@ msgstr "לא ניתן לטעון את צירופי המקשים: %s"
 msgid "! Could not remove file \"%s\""
 msgstr "! לא ניתן היה למחוק את הקובץ \"%s\""
 
-#: mcomix/main.py:1561
+#: mcomix/main.py:1564
 #, python-format
 msgid "Remove the page picked out of \"%s\"?"
 msgid_plural "Remove the pages picked out of \"%s\"?"
 msgstr[0] "להסיר את העמוד שנבחר מ־„%s”?"
 msgstr[1] "להסיר את העמודים שנבחרו מ־„%s”?"
 
-#: mcomix/main.py:1564
+#: mcomix/main.py:1567
 msgid ""
 "They are taken out of the archive on disk, which is written again at once. "
 "Leaving the book without removing them forgets which pages they were."
@@ -1344,16 +1349,16 @@ msgstr ""
 "הם מוסרים מהארכיון בדיסק, שנכתב מחדש מיד. יציאה מהספר בלי להסיר אותם משכיחה "
 "אילו עמודים היו."
 
-#: mcomix/main.py:1569
+#: mcomix/main.py:1572
 msgid "_Keep them"
 msgstr "_להשאיר"
 
-#: mcomix/main.py:1789
+#: mcomix/main.py:1792
 #, python-format
 msgid "Animation speed: %s"
 msgstr "מהירות ההנפשה: %s"
 
-#: mcomix/main.py:2467
+#: mcomix/main.py:2470
 msgid "SLIDESHOW"
 msgstr "מצגת"
 
@@ -1576,7 +1581,7 @@ msgstr ""
 msgid "! Could not draw the next frame: %s"
 msgstr "! לא ניתן היה לצייר את הפריים הבא: %s"
 
-#: mcomix/pageselect.py:39 mcomix/ui.py:546 mcomix/ui.py:547
+#: mcomix/pageselect.py:39 mcomix/ui.py:548 mcomix/ui.py:549
 msgid "_Go"
 msgstr "מ_עבר"
 
@@ -2031,7 +2036,7 @@ msgstr "סדר קבצים ומדורים לפי:"
 msgid "Sort pages inside an archive by:"
 msgstr "סדר עמודים בתוך ארכיון לפי:"
 
-#: mcomix/preferences_dialog.py:416 mcomix/slideshow.py:26
+#: mcomix/preferences_dialog.py:416 mcomix/slideshow.py:29
 msgid "Slideshow"
 msgstr "מצגת"
 
@@ -2095,7 +2100,7 @@ msgstr ""
 "חוברת שרוב עמודיה הראשונים גבוהים לפחות פי שניים מרוחבם מוצגת במצב רציף. "
 "תפריט התצוגה מכבה אותו עבור אותה חוברת."
 
-#: mcomix/preferences_dialog.py:467 mcomix/ui.py:608
+#: mcomix/preferences_dialog.py:467 mcomix/ui.py:610
 msgid "Fit to size mode"
 msgstr "מצב התאמה לגודל"
 
@@ -2305,7 +2310,7 @@ msgstr ""
 "מחדש. הספר הנקרא, העמוד שבו וגודל החלון יישמרו."
 
 #: mcomix/preferences_dialog.py:769 mcomix/preferences_dialog.py:963
-#: mcomix/preferences_dialog.py:1018 mcomix/ui.py:614
+#: mcomix/preferences_dialog.py:1018 mcomix/ui.py:616
 msgid "Never"
 msgstr "לעולם לא"
 
@@ -2357,7 +2362,7 @@ msgstr "שם קובץ"
 msgid "File name (GLib)"
 msgstr "שם קובץ (GLib)"
 
-#: mcomix/preferences_dialog.py:823 mcomix/library/book_area.py:504
+#: mcomix/preferences_dialog.py:823 mcomix/library/book_area.py:511
 msgid "File size"
 msgstr "גודל קובץ"
 
@@ -2398,11 +2403,11 @@ msgstr ""
 "התקני של C, כלומר 1, 2, 34, 5. סדר GLib ימיין קבצים לפי מפתחות השוואה ש־GLib/"
 "GTK מייצרים, ובהם משתמשים יישומי GTK רבים אחרים."
 
-#: mcomix/preferences_dialog.py:854 mcomix/library/book_area.py:512
+#: mcomix/preferences_dialog.py:854 mcomix/library/book_area.py:519
 msgid "Ascending"
 msgstr "סדר מיון עולה"
 
-#: mcomix/preferences_dialog.py:855 mcomix/library/book_area.py:513
+#: mcomix/preferences_dialog.py:855 mcomix/library/book_area.py:520
 msgid "Descending"
 msgstr "סדר מיון יורד"
 
@@ -2548,7 +2553,7 @@ msgstr ""
 "יכול להציג."
 
 # מקורי
-#: mcomix/preferences_dialog.py:1019 mcomix/library/book_area.py:520
+#: mcomix/preferences_dialog.py:1019 mcomix/library/book_area.py:527
 msgid "Normal"
 msgstr "רגיל"
 
@@ -2578,85 +2583,89 @@ msgstr ""
 "התייחסות אל כל הקבצים הנמצאים בתוך ארכיונים, שלהם יש אחת מסיומות הקבצים "
 "הללו, כהערות."
 
-#: mcomix/properties_dialog.py:110
+#: mcomix/printing.py:101
+msgid "The page could not be printed."
+msgstr "לא ניתן היה להדפיס את העמוד."
+
+#: mcomix/properties_dialog.py:109
 msgid "Archive"
 msgstr "ארכיון"
 
-#: mcomix/properties_dialog.py:138
+#: mcomix/properties_dialog.py:137
 #, python-format
 msgid "%d comment"
 msgid_plural "%d comments"
 msgstr[0] "%d הערה"
 msgstr[1] "%d הערות"
 
-#: mcomix/properties_dialog.py:218
+#: mcomix/properties_dialog.py:217
 msgid "Series"
 msgstr "סדרה"
 
 #. TRANSLATORS: Which issue of its series a comic is, as the
 #. archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:221
+#: mcomix/properties_dialog.py:220
 msgid "Number"
 msgstr "גיליון"
 
-#: mcomix/properties_dialog.py:222
+#: mcomix/properties_dialog.py:221
 msgid "Title"
 msgstr "כותרת"
 
-#: mcomix/properties_dialog.py:223
+#: mcomix/properties_dialog.py:222
 msgid "Writer"
 msgstr "כותב"
 
 #. TRANSLATORS: Which volume of its series a comic is, as the
 #. archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:226
+#: mcomix/properties_dialog.py:225
 msgid "Volume"
 msgstr "כרך"
 
-#: mcomix/properties_dialog.py:227
+#: mcomix/properties_dialog.py:226
 msgid "Year"
 msgstr "שנה"
 
 #. TRANSLATORS: Who drew the comic: ComicInfo.xml's Penciller.
-#: mcomix/properties_dialog.py:229
+#: mcomix/properties_dialog.py:228
 msgid "Artist"
 msgstr "מאייר"
 
-#: mcomix/properties_dialog.py:230
+#: mcomix/properties_dialog.py:229
 msgid "Publisher"
 msgstr "הוצאה לאור"
 
 #. TRANSLATORS: What kind of story a comic is (crime, romance,
 #. science fiction), as the archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:233
+#: mcomix/properties_dialog.py:232
 msgid "Genre"
 msgstr "סוגה"
 
 #. TRANSLATORS: The keywords an archive's ComicInfo.xml gives a
 #. comic.
-#: mcomix/properties_dialog.py:236
+#: mcomix/properties_dialog.py:235
 msgid "Tags"
 msgstr "תגיות"
 
 #. TRANSLATORS: Who appears in a comic, as the archive's
 #. ComicInfo.xml lists them.
-#: mcomix/properties_dialog.py:239
+#: mcomix/properties_dialog.py:238
 msgid "Characters"
 msgstr "דמויות"
 
 #. TRANSLATORS: Which ages a comic is for ("Teen", "Adults Only
 #. 18+"), as the archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:242
+#: mcomix/properties_dialog.py:241
 msgid "Age rating"
 msgstr "סיווג גיל"
 
 #. TRANSLATORS: What happens in a comic, in a paragraph, as the
 #. archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:245
+#: mcomix/properties_dialog.py:244
 msgid "Summary"
 msgstr "תקציר"
 
-#: mcomix/properties_dialog.py:282
+#: mcomix/properties_dialog.py:281
 msgid "Link target"
 msgstr "יעד הקישור"
 
@@ -2665,7 +2674,7 @@ msgstr "יעד הקישור"
 msgid "Accessed"
 msgstr "נוגש לאחרונה"
 
-#: mcomix/properties_dialog.py:301
+#: mcomix/properties_dialog.py:300
 msgid "Modified"
 msgstr "שונה לאחרונה"
 
@@ -2932,7 +2941,7 @@ msgstr ""
 msgid "_Delete Originals Permanently"
 msgstr "מחיקת המקוריים _לצמיתות"
 
-#: mcomix/slideshow.py:69
+#: mcomix/slideshow.py:91
 msgid "Stop slideshow"
 msgstr "הפסק מצגת"
 
@@ -3153,43 +3162,43 @@ msgstr "צלמית וקטורית"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! לא ניתן היה לשמור את תמונת־הציפורן \"%(thumbpath)s\": %(error)s"
 
-#: mcomix/ui.py:450 mcomix/library/book_area.py:376
+#: mcomix/ui.py:451 mcomix/library/book_area.py:383
 msgid "_Copy"
 msgstr "_העתקה"
 
-#: mcomix/ui.py:450
+#: mcomix/ui.py:451
 msgid "Copies the current page to clipboard."
 msgstr "העתקת העמוד הנוכחי אל לוח גזירים."
 
-#: mcomix/ui.py:452
+#: mcomix/ui.py:453
 msgid "_Copy page"
 msgstr "העת_קת עמוד"
 
-#: mcomix/ui.py:453
+#: mcomix/ui.py:454
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "מעתיק אל לוח הגזירים את העמוד שמעליו נפתח התפריט."
 
-#: mcomix/ui.py:455
+#: mcomix/ui.py:456
 msgid "_Delete"
 msgstr "_מחיקה"
 
-#: mcomix/ui.py:455
+#: mcomix/ui.py:456
 msgid "Deletes the current file or archive from disk."
 msgstr "מחיקת הקובץ או הארכיון הנוכחי מן הכונן."
 
-#: mcomix/ui.py:460 mcomix/ui.py:463
+#: mcomix/ui.py:461 mcomix/ui.py:464
 msgid "Shows the open file in the file manager."
 msgstr "הצגת הקובץ הפתוח במנהל הקבצים."
 
-#: mcomix/ui.py:466
+#: mcomix/ui.py:467
 msgid "Renames the page the menu was opened over."
 msgstr "משנה את שם העמוד שמעליו נפתח התפריט."
 
-#: mcomix/ui.py:468
+#: mcomix/ui.py:469
 msgid "Save rotation to _file"
 msgstr "שמירת הסיבוב _לקובץ"
 
-#: mcomix/ui.py:469
+#: mcomix/ui.py:470
 msgid ""
 "Turns the picture in its file as the page is shown turned, without loss. "
 "JPEG pictures only. In an archive, the change is written when the archive is "
@@ -3198,27 +3207,27 @@ msgstr ""
 "מסובב את התמונה בקובץ שלה כפי שהעמוד מוצג מסובב, ללא אובדן. תמונות JPEG "
 "בלבד. בארכיון, השינוי נכתב כשהארכיון נשמר."
 
-#: mcomix/ui.py:471
+#: mcomix/ui.py:472
 msgid "Rename arc_hive…"
 msgstr "שינ_וי שם ארכיון…"
 
-#: mcomix/ui.py:473 mcomix/library/book_area.py:386
+#: mcomix/ui.py:474 mcomix/library/book_area.py:393
 msgid "Make pages smaller _without loss…"
 msgstr "ה_קטנת עמודים ללא אובדן…"
 
-#: mcomix/ui.py:475 mcomix/library/book_area.py:388
+#: mcomix/ui.py:476 mcomix/library/book_area.py:395
 msgid "Shrin_k oversized pages…"
 msgstr "הקטנ_ת עמודים גדולים מדי…"
 
-#: mcomix/ui.py:477 mcomix/library/book_area.py:390
+#: mcomix/ui.py:478 mcomix/library/book_area.py:397
 msgid "Repack as _ZIP…"
 msgstr "אריזה מחדש כ־_ZIP…"
 
-#: mcomix/ui.py:479
+#: mcomix/ui.py:480
 msgid "_Delete page"
 msgstr "_מחיקת עמוד"
 
-#: mcomix/ui.py:480
+#: mcomix/ui.py:481
 msgid ""
 "Removes the page the menu was opened over from the book. The archive on disk "
 "is not changed until it is saved."
@@ -3226,301 +3235,305 @@ msgstr ""
 "מסיר מהספר את העמוד שמעליו נפתחה התפריט. הארכיון בדיסק אינו משתנה עד שהוא "
 "נשמר."
 
-#: mcomix/ui.py:482
+#: mcomix/ui.py:483
 msgid "_Remove bookmark"
 msgstr "הסרת הסימ_נייה"
 
-#: mcomix/ui.py:483
+#: mcomix/ui.py:484
 msgid "Removes the bookmark of the page the menu was opened over."
 msgstr "מסיר את הסימנייה של העמוד שמעליו נפתח התפריט."
 
-#: mcomix/ui.py:485
+#: mcomix/ui.py:486
 msgid "Pu_t back pages picked out"
 msgstr "בי_טול בחירת העמודים"
 
-#: mcomix/ui.py:486
+#: mcomix/ui.py:487
 msgid "Puts back every page picked out with CTRL and a click."
 msgstr "מבטל את בחירת כל העמודים שנבחרו ב־CTRL ולחיצה."
 
-#: mcomix/ui.py:489
+#: mcomix/ui.py:490
 msgid "Takes back the last page removed from the book."
 msgstr "מחזיר את העמוד האחרון שהוסר מהספר."
 
-#: mcomix/ui.py:492
+#: mcomix/ui.py:493
 msgid "Removes again the page the last undo brought back."
 msgstr "מסיר שוב את העמוד שהביטול האחרון החזיר."
 
-#: mcomix/ui.py:494
+#: mcomix/ui.py:495
 msgid "_Next page"
 msgstr "עמוד ה_בא"
 
-#: mcomix/ui.py:495
+#: mcomix/ui.py:496
 msgid "_Previous page"
 msgstr "עמוד _קודם"
 
-#: mcomix/ui.py:496
+#: mcomix/ui.py:497
 msgid "_First page"
 msgstr "עמוד _ראשון"
 
-#: mcomix/ui.py:497
+#: mcomix/ui.py:498
 msgid "_Last page"
 msgstr "עמוד _אחרון"
 
-#: mcomix/ui.py:498
+#: mcomix/ui.py:499
 msgid "_Go to page…"
 msgstr "_מעבר לעמוד…"
 
-#: mcomix/ui.py:498
+#: mcomix/ui.py:499
 msgid "Go to page…"
 msgstr "לך אל עמוד…"
 
-#: mcomix/ui.py:505
+#: mcomix/ui.py:506
 msgid "Re_fresh"
 msgstr "_רענון"
 
-#: mcomix/ui.py:505
+#: mcomix/ui.py:506
 msgid "Reloads the currently opened files or archive."
 msgstr "טעינה מחדש של הקבצים או הארכיון הנוכחיים."
 
-#: mcomix/ui.py:507
+#: mcomix/ui.py:508
 msgid "Next _book"
 msgstr "החוברת _הבאה"
 
-#: mcomix/ui.py:508
+#: mcomix/ui.py:509
 msgid "Previous b_ook"
 msgstr "ה_חוברת הקודמת"
 
-#: mcomix/ui.py:511
+#: mcomix/ui.py:512
 msgid "Zoom _in"
 msgstr "זום _פנימה"
 
-#: mcomix/ui.py:512
+#: mcomix/ui.py:513
 msgid "Zoom _out"
 msgstr "זום ה_חוצה"
 
-#: mcomix/ui.py:513
+#: mcomix/ui.py:514
 msgid "_Normal size"
 msgstr "גודל _מקורי"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
-#: mcomix/ui.py:518
+#: mcomix/ui.py:519
 msgctxt "File menu"
 msgid "_Close"
 msgstr "ס_גירה"
 
-#: mcomix/ui.py:518
+#: mcomix/ui.py:519
 msgid "Closes all opened files."
 msgstr "סגירת כל הקבצים הפתוחים."
 
-#: mcomix/ui.py:519
+#: mcomix/ui.py:520
 msgid "_Quit"
 msgstr "י_ציאה"
 
-#: mcomix/ui.py:520
+#: mcomix/ui.py:521
 msgid "_Save and quit"
 msgstr "_שמירה ויציאה"
 
-#: mcomix/ui.py:520
+#: mcomix/ui.py:521
 msgid ""
 "Quits and restores the currently opened file next time the program starts."
 msgstr "יציאה ושחזור הקובץ שפתוח כעת בפעם הבאה בה התוכנית תופעל."
 
-#: mcomix/ui.py:522 mcomix/ui.py:615 mcomix/ui.py:617
+#: mcomix/ui.py:523 mcomix/ui.py:617 mcomix/ui.py:619
 msgid "_Rotate 90° clockwise"
 msgstr "סיבוב 90 מעלות _עם כיוון השעון"
 
-#: mcomix/ui.py:523
+#: mcomix/ui.py:524
 msgid "Rotate _180°"
 msgstr "_סיבוב 180 מעלות"
 
-#: mcomix/ui.py:524 mcomix/ui.py:616 mcomix/ui.py:618
+#: mcomix/ui.py:525 mcomix/ui.py:618 mcomix/ui.py:620
 msgid "Rotat_e 90° anticlockwise"
 msgstr "סיבוב 90 מעלות _נגד כיוון השעון"
 
-#: mcomix/ui.py:525
+#: mcomix/ui.py:526
 msgid "Fli_p horizontally"
 msgstr "היפוך במאו_זן"
 
-#: mcomix/ui.py:526
+#: mcomix/ui.py:527
 msgid "Flip _vertically"
 msgstr "_היפוך במאונך"
 
-#: mcomix/ui.py:527 mcomix/ui.py:528
+#: mcomix/ui.py:528 mcomix/ui.py:530
 msgid "Save page _as…"
 msgstr "שמירת העמוד _בשם…"
 
-#: mcomix/ui.py:528
+#: mcomix/ui.py:529
+msgid "_Print…"
+msgstr "ה_דפסה…"
+
+#: mcomix/ui.py:530
 msgid "Saves the page the menu was opened over."
 msgstr "שומר את העמוד שמעליו נפתח התפריט."
 
-#: mcomix/ui.py:530
+#: mcomix/ui.py:532
 msgid "_Zoom"
 msgstr "_זום"
 
 # Tranlated to: Recent files
-#: mcomix/ui.py:531
+#: mcomix/ui.py:533
 msgid "_Recent"
 msgstr "קבצים _אחרונים"
 
-#: mcomix/ui.py:532 mcomix/ui.py:533
+#: mcomix/ui.py:534 mcomix/ui.py:535
 msgid "_Bookmarks"
 msgstr "_סימניות"
 
-#: mcomix/ui.py:534
+#: mcomix/ui.py:536
 msgid "T_oolbars"
 msgstr "סרג_לי כלים"
 
-#: mcomix/ui.py:535
+#: mcomix/ui.py:537
 msgid "_Edit"
 msgstr "ע_ריכה"
 
-#: mcomix/ui.py:536 mcomix/ui.py:537
+#: mcomix/ui.py:538 mcomix/ui.py:539
 msgid "Open _with"
 msgstr "פתי_חה באמצעות"
 
-#: mcomix/ui.py:539
+#: mcomix/ui.py:541
 msgid "Mo_ve to"
 msgstr "העברה א_ל"
 
-#: mcomix/ui.py:540 mcomix/ui.py:542
+#: mcomix/ui.py:542 mcomix/ui.py:544
 msgid "Moves the file, or the archive the page is in, to another folder."
 msgstr "מעביר את הקובץ, או את הארכיון שהעמוד נמצא בו, אל מדור אחר."
 
-#: mcomix/ui.py:541
+#: mcomix/ui.py:543
 msgid "_Move to"
 msgstr "העב_רה אל"
 
-#: mcomix/ui.py:543
+#: mcomix/ui.py:545
 msgid "_File"
 msgstr "_קובץ"
 
-#: mcomix/ui.py:544 mcomix/ui.py:545
+#: mcomix/ui.py:546 mcomix/ui.py:547
 msgid "_View"
 msgstr "_תצוגה"
 
-#: mcomix/ui.py:548
+#: mcomix/ui.py:550
 msgid "_Image"
 msgstr "ת_מונה"
 
-#: mcomix/ui.py:557 mcomix/library/book_area.py:492
+#: mcomix/ui.py:559 mcomix/library/book_area.py:499
 msgid "Free up space"
 msgstr "פינוי מקום"
 
-#: mcomix/ui.py:558
+#: mcomix/ui.py:560
 msgid "_Help"
 msgstr "ע_זרה"
 
-#: mcomix/ui.py:559
+#: mcomix/ui.py:561
 msgid "_Manual"
 msgstr "_מדריך"
 
-#: mcomix/ui.py:561
+#: mcomix/ui.py:563
 msgid "_Auto-rotate image"
 msgstr "סיבוב תמונה _אוטומטי"
 
-#: mcomix/ui.py:562
+#: mcomix/ui.py:564
 msgid "…when width exceeds height"
 msgstr "…כאשר רוחב עובר גובה"
 
-#: mcomix/ui.py:563
+#: mcomix/ui.py:565
 msgid "…when height exceeds width"
 msgstr "…כאשר גובה עובר רוחב"
 
-#: mcomix/ui.py:567
+#: mcomix/ui.py:569
 msgid "_Fullscreen"
 msgstr "מ_סך מלא"
 
-#: mcomix/ui.py:567
+#: mcomix/ui.py:569
 msgid "Fullscreen mode"
 msgstr "מצב מסך מלא"
 
 # מצב עמוד _זוגי
-#: mcomix/ui.py:568
+#: mcomix/ui.py:570
 msgid "_Double page mode"
 msgstr "מצב עמוד _כפול"
 
-#: mcomix/ui.py:569
+#: mcomix/ui.py:571
 msgid "_Title page alone"
 msgstr "עמוד _שער לבדו"
 
-#: mcomix/ui.py:570
+#: mcomix/ui.py:572
 msgid "Skip this page"
 msgstr "דילוג על עמוד זה"
 
-#: mcomix/ui.py:571
+#: mcomix/ui.py:573
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "דילוג על עמוד זה בעת דפדוף. הספר אינו משתנה."
 
-#: mcomix/ui.py:573
+#: mcomix/ui.py:575
 msgid "Show this page alone"
 msgstr "הצגת עמוד זה לבדו"
 
-#: mcomix/ui.py:574
+#: mcomix/ui.py:576
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
 "anew."
 msgstr "הצגת עמוד זה לבדו במצב עמוד כפול. העמודים שאחריו מזווגים מחדש."
 
-#: mcomix/ui.py:576
+#: mcomix/ui.py:578
 msgid "Cover in the library"
 msgstr "כריכה בספרייה"
 
-#: mcomix/ui.py:577
+#: mcomix/ui.py:579
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."
 msgstr "הצגת עמוד זה ככריכת הספר בספרייה. הספר אינו משתנה."
 
-#: mcomix/ui.py:579
+#: mcomix/ui.py:581
 msgid "_Toolbar"
 msgstr "סרגל _כלים"
 
-#: mcomix/ui.py:580
+#: mcomix/ui.py:582
 msgid "_Menubar"
 msgstr "שורת _תפריט"
 
-#: mcomix/ui.py:581
+#: mcomix/ui.py:583
 msgid "St_atusbar"
 msgstr "שורת _מצב"
 
-#: mcomix/ui.py:582
+#: mcomix/ui.py:584
 msgid "S_crollbars"
 msgstr "סרגלי _גלילה"
 
-#: mcomix/ui.py:583
+#: mcomix/ui.py:585
 msgid "Th_umbnails"
 msgstr "תמונות־_ציפורן"
 
-#: mcomix/ui.py:584
+#: mcomix/ui.py:586
 msgid "H_ide all"
 msgstr "ה_סתרת הכול"
 
-#: mcomix/ui.py:585
+#: mcomix/ui.py:587
 msgid "_Manga mode"
 msgstr "מצב _מנגה"
 
-#: mcomix/ui.py:586
+#: mcomix/ui.py:588
 msgid "_Continuous mode"
 msgstr "מ_צב רציף"
 
-#: mcomix/ui.py:587
+#: mcomix/ui.py:589
 msgid "Invert smart scrolling direction."
 msgstr "היפוך כיוון גלילה חכמה."
 
-#: mcomix/ui.py:588
+#: mcomix/ui.py:590
 msgid "_Shuffle books"
 msgstr "_ערבוב החוברות"
 
-#: mcomix/ui.py:588
+#: mcomix/ui.py:590
 msgid "Next and Previous book open the books of the folder in random order."
 msgstr "החוברת הבאה והחוברת הקודמת פותחות את החוברות שבתיקייה בסדר אקראי."
 
-#: mcomix/ui.py:590
+#: mcomix/ui.py:592
 msgid "Books in library o_rder"
 msgstr "חוברות בסדר ה_ספרייה"
 
-#: mcomix/ui.py:590
+#: mcomix/ui.py:592
 msgid ""
 "Next and Previous book open the books the library showed, in its order, "
 "instead of the folder's."
@@ -3528,92 +3541,92 @@ msgstr ""
 "החוברת הבאה והחוברת הקודמת פותחות את החוברות שהספרייה הציגה, בסדר שלה, במקום "
 "אלה שבתיקייה."
 
-#: mcomix/ui.py:592
+#: mcomix/ui.py:594
 msgid "_Keep transformation"
 msgstr "ש_מירת השינויים"
 
-#: mcomix/ui.py:592
+#: mcomix/ui.py:594
 msgid "Keeps the currently selected transformation for the next pages."
 msgstr "השארת השינוי הנבחר הנוכחי עבור בעמודים הבאים."
 
-#: mcomix/ui.py:594
+#: mcomix/ui.py:596
 msgid "Start slid_eshow"
 msgstr "ה_תחלת מצגת"
 
-#: mcomix/ui.py:595
+#: mcomix/ui.py:597
 msgid "Magnifying _lens"
 msgstr "_עדשת מגדלת"
 
-#: mcomix/ui.py:596
+#: mcomix/ui.py:598
 msgid "Stretch images to fit to the screen, depending on zoom mode."
 msgstr "מתח תמונות כדי התאמה למסך, תלוי במצב זום."
 
-#: mcomix/ui.py:598
+#: mcomix/ui.py:600
 msgid "Cut off the plain margins around each page."
 msgstr "חותך את השוליים האחידים סביב כל עמוד."
 
 # מצב ההתאמה ה_טובה ביותר
-#: mcomix/ui.py:605
+#: mcomix/ui.py:607
 msgid "_Best fit mode"
 msgstr "מצב התאמה מי_טבית"
 
-#: mcomix/ui.py:606
+#: mcomix/ui.py:608
 msgid "Fit _width mode"
 msgstr "מצב התאמה ל_רוחב"
 
-#: mcomix/ui.py:607
+#: mcomix/ui.py:609
 msgid "Fit _height mode"
 msgstr "מצב התאמה ל_גובה"
 
-#: mcomix/ui.py:608
+#: mcomix/ui.py:610
 msgid "Fit _size mode"
 msgstr "מצב _התאמה לגודל"
 
-#: mcomix/ui.py:609
+#: mcomix/ui.py:611
 msgid "M_anual zoom mode"
 msgstr "מצב זום י_דני"
 
-#: mcomix/ui.py:622
+#: mcomix/ui.py:624
 msgid "A_bout"
 msgstr "א_ודות"
 
-#: mcomix/ui.py:625
+#: mcomix/ui.py:627
 msgid "Co_mments…"
 msgstr "ה_ערות"
 
-#: mcomix/ui.py:628
+#: mcomix/ui.py:630
 msgid "Proper_ties"
 msgstr "מאפיי_נים"
 
-#: mcomix/ui.py:631
+#: mcomix/ui.py:633
 msgid "_Preferences"
 msgstr "הע_דפות"
 
-#: mcomix/ui.py:632
+#: mcomix/ui.py:634
 msgid "_Keyboard shortcuts"
 msgstr "_צירופי מקשים"
 
-#: mcomix/ui.py:637
+#: mcomix/ui.py:639
 msgid "_Edit archive…"
 msgstr "ער_יכת ארכיון…"
 
-#: mcomix/ui.py:637
+#: mcomix/ui.py:639
 msgid "Opens the archive editor."
 msgstr "פתיחת עורך הארכיון."
 
-#: mcomix/ui.py:639
+#: mcomix/ui.py:641
 msgid "_Open…"
 msgstr "_פתיחה…"
 
-#: mcomix/ui.py:640
+#: mcomix/ui.py:642
 msgid "Enha_nce image…"
 msgstr "ש_יפור תמונה…"
 
-#: mcomix/ui.py:643
+#: mcomix/ui.py:645
 msgid "_Library…"
 msgstr "ספריי_ה…"
 
-#: mcomix/ui.py:762
+#: mcomix/ui.py:764
 #, python-format
 msgid "Could not open the manual: %s"
 msgstr "לא ניתן לפתוח את המדריך: %s"
@@ -3980,7 +3993,7 @@ msgstr "לא ניתן היה לקבוע את גרסת מסד הנתונים של
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "שדרוג גרסת מסד הנתונים של הספרייה מ־%(from)d ל־%(to)d."
 
-#: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:532
+#: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:539
 #: mcomix/library/collection_area.py:206 mcomix/library/control_area.py:95
 #: mcomix/library/shelf.py:235
 msgid "All books"
@@ -3991,164 +4004,164 @@ msgstr "כל החוברות"
 msgid "! Could not scan for new books: %s"
 msgstr "! לא ניתן לסרוק חוברות חדשות: %s"
 
-#: mcomix/library/book_area.py:355
+#: mcomix/library/book_area.py:362
 msgid "Open among its fol_der's books"
 msgstr "פתיחה בין הספרים במ_דור שלו"
 
-#: mcomix/library/book_area.py:357
+#: mcomix/library/book_area.py:364
 msgid "Open _without closing library"
 msgstr "פתיחה _ללא סגירת הספרייה"
 
-#: mcomix/library/book_area.py:359
+#: mcomix/library/book_area.py:366
 msgid "Open in a new w_indow"
 msgstr "פתיחה ב_חלון חדש"
 
-#: mcomix/library/book_area.py:361
+#: mcomix/library/book_area.py:368
 msgid "_Mark as read"
 msgstr "סימון כ_נקרא"
 
-#: mcomix/library/book_area.py:362
+#: mcomix/library/book_area.py:369
 msgid "Mark as u_nread"
 msgstr "ס_ימון כלא נקרא"
 
-#: mcomix/library/book_area.py:363 mcomix/library/collection_area.py:135
+#: mcomix/library/book_area.py:370 mcomix/library/collection_area.py:135
 msgid "_Add…"
 msgstr "ה_וספה…"
 
-#: mcomix/library/book_area.py:366
+#: mcomix/library/book_area.py:373
 msgid "Remove _from this collection"
 msgstr "הסרה מ_אוסף זה"
 
-#: mcomix/library/book_area.py:368 mcomix/library/duplicates_dialog.py:76
+#: mcomix/library/book_area.py:375 mcomix/library/duplicates_dialog.py:76
 msgid "Remove from the _library"
 msgstr "הסרה מה_ספרייה"
 
-#: mcomix/library/book_area.py:370 mcomix/library/duplicates_dialog.py:77
+#: mcomix/library/book_area.py:377 mcomix/library/duplicates_dialog.py:77
 msgid "_Remove and move to the trash"
 msgstr "הסרה וה_עברה לאשפה"
 
-#: mcomix/library/book_area.py:375 mcomix/library/collection_area.py:141
+#: mcomix/library/book_area.py:382 mcomix/library/collection_area.py:141
 msgid "Clean _up"
 msgstr "_טיהור"
 
-#: mcomix/library/book_area.py:380
+#: mcomix/library/book_area.py:387
 msgid "R_ename"
 msgstr "_שינוי שם"
 
-#: mcomix/library/book_area.py:383
+#: mcomix/library/book_area.py:390
 msgid "_Properties"
 msgstr "מאפייני_ם"
 
-#: mcomix/library/book_area.py:393
+#: mcomix/library/book_area.py:400
 msgid "Find _duplicates…"
 msgstr "חיפוש _כפילויות…"
 
-#: mcomix/library/book_area.py:461
+#: mcomix/library/book_area.py:468
 msgid "Add to collection"
 msgstr "הוספה לאוסף"
 
-#: mcomix/library/book_area.py:463
+#: mcomix/library/book_area.py:470
 msgid "Move to collection"
 msgstr "העברה לאוסף"
 
-#: mcomix/library/book_area.py:469
+#: mcomix/library/book_area.py:476
 msgid "Move _to"
 msgstr "הע_ברה אל"
 
 # חוברות ספרייה
-#: mcomix/library/book_area.py:473
+#: mcomix/library/book_area.py:480
 msgid "Library books"
 msgstr "ספריית חוברות"
 
-#: mcomix/library/book_area.py:491 mcomix/library/duplicates_dialog.py:503
+#: mcomix/library/book_area.py:498 mcomix/library/duplicates_dialog.py:503
 msgid "Remove"
 msgstr "הסרה"
 
-#: mcomix/library/book_area.py:502
+#: mcomix/library/book_area.py:509
 msgid "Book name"
 msgstr "שם חוברת"
 
-#: mcomix/library/book_area.py:503
+#: mcomix/library/book_area.py:510
 msgid "Full path"
 msgstr "נתיב מלא"
 
-#: mcomix/library/book_area.py:505
+#: mcomix/library/book_area.py:512
 msgid "Pages"
 msgstr "עמודים"
 
-#: mcomix/library/book_area.py:506 mcomix/library/book_properties.py:102
+#: mcomix/library/book_area.py:513 mcomix/library/book_properties.py:102
 msgid "Date added"
 msgstr "תאריך הוספה"
 
-#: mcomix/library/book_area.py:507
+#: mcomix/library/book_area.py:514
 msgid "Date modified"
 msgstr "תאריך שינוי"
 
-#: mcomix/library/book_area.py:508 mcomix/library/book_properties.py:106
+#: mcomix/library/book_area.py:515 mcomix/library/book_properties.py:106
 msgid "Last read"
 msgstr "קריאה אחרונה"
 
-#: mcomix/library/book_area.py:509
+#: mcomix/library/book_area.py:516
 msgid "By hand"
 msgstr "ידני"
 
-#: mcomix/library/book_area.py:518
+#: mcomix/library/book_area.py:525
 msgid "Huge"
 msgstr "ענק"
 
-#: mcomix/library/book_area.py:519
+#: mcomix/library/book_area.py:526
 msgid "Large"
 msgstr "גדול"
 
-#: mcomix/library/book_area.py:521
+#: mcomix/library/book_area.py:528
 msgid "Small"
 msgstr "קטן"
 
-#: mcomix/library/book_area.py:522
+#: mcomix/library/book_area.py:529
 msgid "Tiny"
 msgstr "זעיר"
 
-#: mcomix/library/book_area.py:526
+#: mcomix/library/book_area.py:533
 msgid "Custom…"
 msgstr "מותאם…"
 
-#: mcomix/library/book_area.py:534
+#: mcomix/library/book_area.py:541
 msgid "Books with no pages"
 msgstr "חוברות ללא עמודים"
 
-#: mcomix/library/book_area.py:537
+#: mcomix/library/book_area.py:544
 msgid "Books whose file is not there"
 msgstr "חוברות שהקובץ שלהן אינו שם"
 
-#: mcomix/library/book_area.py:539
+#: mcomix/library/book_area.py:546
 msgid "Books that cannot be read in full…"
 msgstr "ספרים שלא ניתן לקרוא במלואם…"
 
-#: mcomix/library/book_area.py:543
+#: mcomix/library/book_area.py:550
 msgid "Select books"
 msgstr "בחירת חוברות"
 
-#: mcomix/library/book_area.py:544
+#: mcomix/library/book_area.py:551
 msgid "_Sort"
 msgstr "_מיון"
 
-#: mcomix/library/book_area.py:545
+#: mcomix/library/book_area.py:552
 msgid "Cover si_ze"
 msgstr "_גודל כריכה"
 
-#: mcomix/library/book_area.py:1095
+#: mcomix/library/book_area.py:1102
 msgid "Set library cover size"
 msgstr "קבע כריכה עבור הספרייה"
 
 # אולי מוטב יהיה להחליף את המילה from "מן" אל "מהאוסף"
-#: mcomix/library/book_area.py:1406
+#: mcomix/library/book_area.py:1413
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
 msgstr[0] "הוסרה חוברת %(num)d מהאוסף '%(collection)s'."
 msgstr[1] "הוסרו %(num)d חוברות מהאוסף '%(collection)s'."
 
-#: mcomix/library/book_area.py:1435 mcomix/library/collection_area.py:276
+#: mcomix/library/book_area.py:1442 mcomix/library/collection_area.py:276
 #: mcomix/library/main_dialog.py:261
 #, python-format
 msgid "Removed %d book from the library."
@@ -4156,11 +4169,11 @@ msgid_plural "Removed %d books from the library."
 msgstr[0] "הוסרה חוברת %d מן הספרייה."
 msgstr[1] "הוסרו %d חוברות מן הספרייה."
 
-#: mcomix/library/book_area.py:1476 mcomix/library/book_area.py:1498
+#: mcomix/library/book_area.py:1483 mcomix/library/book_area.py:1505
 msgid "Remove books from the library?"
 msgstr "להסיר חוברות מן הספרייה?"
 
-#: mcomix/library/book_area.py:1477
+#: mcomix/library/book_area.py:1484
 msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
@@ -4168,34 +4181,34 @@ msgstr ""
 "החוברות הנבחרות יוסרו מן הספרייה. חוברות במדור ללא אשפה יימחקו לצמיתות ולא "
 "ניתן יהיה לשחזר אותן."
 
-#: mcomix/library/book_area.py:1499
+#: mcomix/library/book_area.py:1506
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
 msgstr "החוברות הנבחרות יוסרו מן הספרייה ויועברו לאשפה."
 
-#: mcomix/library/book_area.py:1539
+#: mcomix/library/book_area.py:1546
 #, python-format
 msgid "Delete %d book permanently?"
 msgid_plural "Delete %d books permanently?"
 msgstr[0] "למחוק ספר %d לצמיתות?"
 msgstr[1] "למחוק %d ספרים לצמיתות?"
 
-#: mcomix/library/book_area.py:1688
+#: mcomix/library/book_area.py:1695
 #, python-format
 msgid "Remove the bookmarks in the deleted book?"
 msgid_plural "Remove the bookmarks in the %(count)d deleted books?"
 msgstr[0] "להסיר את הסימניות בחוברת שנמחקה?"
 msgstr[1] "להסיר את הסימניות ב־%(count)d החוברות שנמחקו?"
 
-#: mcomix/library/book_area.py:1922
+#: mcomix/library/book_area.py:1953
 msgid "New collection…"
 msgstr "אוסף חדש…"
 
-#: mcomix/library/book_area.py:2004
+#: mcomix/library/book_area.py:2035
 msgid "Open with"
 msgstr "פתיחה באמצעות"
 
-#: mcomix/library/book_area.py:2144
+#: mcomix/library/book_area.py:2175
 msgid "Books with errors"
 msgstr "חוברות עם שגיאות"
 

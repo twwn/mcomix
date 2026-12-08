@@ -106,6 +106,7 @@ Archive comments | C
 Properties | ALT+Return, ALT+KeyPadEnter
 Enhance image | E
 Save currently opened image | CTRL+SHIFT+S
+Print page | CTRL+P
 Reload currently opened directory or archive | CTRL+SHIFT+R, F5
 Pick a page out, or put it back | CTRL+LeftMouse
 Mark a page to swap, or swap it with the marked one | CTRL+SHIFT+LeftMouse
