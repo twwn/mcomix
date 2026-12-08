@@ -2286,7 +2286,11 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
     def _move_selected(self, step: int) -> bool:
         """Move the selected books one place earlier (<step> -1) or
         later (1) in the order kept by hand: past the cover shown before
-        the first of them, or after the last.  Says whether they moved."""
+        the first of them, or after the last.  Says whether they moved:
+        never where the covers are not the library's own to change, as
+        on the main window's shelf, which takes no drop either."""
+        if not self._library.manages:
+            return False
         selected = [item.uid for item in self._selected_items()]
         if not selected:
             return False

@@ -169,6 +169,25 @@ class ShelfTest(_ShelfWindowTest):
         self.assertEqual(constants.COLLECTION_RECENT,
                          found._pick.get_state().get_int32())
 
+    def test_alt_and_an_arrow_move_no_book_here(self):
+        """The order kept by hand is the library's to change: the shelf
+        takes no drop, and ALT and an arrow move no book either."""
+        library = backend.LibraryBackend()
+        pile = library.add_collection('Pile')
+        for path in self.books:
+            library.add_book(path, pile)
+        prefs['lib sort key'] = constants.SORT_HAND
+        prefs['shelf collection'] = pile
+        self._window()
+        area = self._shown().book_area
+        shown = area.shown_paths()
+        self.assertCountEqual(self.books, shown)
+        area._covers.select_only(0)
+        self.assertEqual(Gdk.EVENT_PROPAGATE, area._key_press(
+            None, Gdk.KEY_Right, 0, Gdk.ModifierType.ALT_MASK))
+        self.assertEqual(shown, area.shown_paths())
+        self.assertEqual({}, library.get_book_positions(pile))
+
     def test_an_empty_library_says_where_books_come_from(self):
         self._window()
         found = self._shown()
