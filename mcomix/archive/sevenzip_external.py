@@ -350,9 +350,9 @@ class SevenZipArchive(archive_base.ExternalExecutableArchive):
                         '%s: %d of %d bytes' % (filename, len(data), filesize))
                 if filename not in wanted:
                     continue
-                new = self._create_file(os.path.join(destination_dir, filename))
-                new.write(data)
-                new.close()
+                with self._create_file(
+                        os.path.join(destination_dir, filename)) as new:
+                    new.write(data)
                 yield filename
                 wanted.remove(filename)
                 if not wanted:
