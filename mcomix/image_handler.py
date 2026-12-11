@@ -228,8 +228,8 @@ class ImageHandler:
             page = self.get_current_page()
 
         if (page == 1 and
-                prefs['virtual double page for fitting images'] & constants.SHOW_DOUBLE_AS_ONE_TITLE and
-                self._window.filehandler.archive_type is not None):
+                prefs['virtual double page for fitting images']
+                & constants.SHOW_DOUBLE_AS_ONE_TITLE):
             return True
 
         if (prefs['skip broken pages'] and self._window.is_double_page

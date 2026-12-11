@@ -126,12 +126,11 @@ class VirtualDoublePageTest(_HandlerTest):
             constants.SHOW_DOUBLE_AS_ONE_TITLE
         self.assertFalse(self.handler.get_virtual_double_page(2))
 
-    def test_the_title_page_of_an_archive_is_shown_on_its_own(self):
+    def test_the_title_page_is_shown_on_its_own(self):
         self._open('portrait-no-exif.png', 'portrait-no-exif.png',
                    'portrait-no-exif.png')
         prefs['virtual double page for fitting images'] = \
             constants.SHOW_DOUBLE_AS_ONE_TITLE
-        self.assertFalse(self.handler.get_virtual_double_page(1))
         self.handler._window.filehandler.archive_type = constants.ZIP
         self.assertTrue(self.handler.get_virtual_double_page(1))
         self.assertFalse(self.handler.get_virtual_double_page(2))
@@ -140,6 +139,15 @@ class VirtualDoublePageTest(_HandlerTest):
         prefs['virtual double page for fitting images'] = \
             constants.SHOW_DOUBLE_AS_ONE_WIDE
         self.assertFalse(self.handler.get_virtual_double_page(1))
+
+    def test_the_title_page_of_a_folder_of_images_is_shown_on_its_own(self):
+        self._open('portrait-no-exif.png', 'portrait-no-exif.png',
+                   'portrait-no-exif.png')
+        self.handler._window.filehandler.archive_type = None
+        prefs['virtual double page for fitting images'] = \
+            constants.SHOW_DOUBLE_AS_ONE_TITLE
+        self.assertTrue(self.handler.get_virtual_double_page(1))
+        self.assertFalse(self.handler.get_virtual_double_page(2))
 
     def _four_tall_pages(self):
         tall = 'portrait-no-exif.png'

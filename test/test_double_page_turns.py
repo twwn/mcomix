@@ -15,6 +15,7 @@ import zipfile
 
 from . import MainWindowLaterTest, get_testfile_path, pump, wait_for
 
+from mcomix import constants
 from mcomix.preferences import prefs
 
 _PAGES = {'N': get_testfile_path('images', 'portrait-no-exif.png'),
@@ -97,6 +98,8 @@ class DoublePageTurnsTest(MainWindowLaterTest):
         forward from the start of the book would then put the page
         before the one on screen with the page on screen; the turn
         back pairs the two before it instead."""
+        prefs['virtual double page for fitting images'] = \
+            constants.SHOW_DOUBLE_AS_ONE_WIDE
         self._open('NNNNNN')
         self.assertEqual(self._turn(+1), '3+4')
         self.assertEqual(self._turn(+1, single_step=True), '4+5')

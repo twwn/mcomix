@@ -8,7 +8,7 @@ from PIL import Image
 
 from . import MainWindowLaterTest, pump, wait_for
 
-from mcomix import image_tools
+from mcomix import constants, image_tools
 from mcomix.preferences import prefs
 
 
@@ -96,6 +96,10 @@ class DoublePageBackgroundTest(MainWindowLaterTest):
         prefs['smart bg'] = True
         prefs['default double page'] = True
         prefs['default manga mode'] = self.MANGA
+        # The two pages side by side, the first not kept alone as a
+        # title page.
+        prefs['virtual double page for fitting images'] = \
+            constants.SHOW_DOUBLE_AS_ONE_WIDE
         book = os.path.join(self.tmp_dir, 'book')
         os.makedirs(book)
         # The first page green on its left and red on its right, the
