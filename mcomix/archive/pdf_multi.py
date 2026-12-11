@@ -61,7 +61,7 @@ def module_version(module: object) -> str:
 
 #: The names PyMuPDF is installed under.  PyPI's is PyMuPDF; Arch Linux
 #: packages PyMuPDF 2.0 as the distribution pymupdf-lite, which provides
-#: the same pymupdf and fitz modules.
+#: the same pymupdf module.
 PYMUPDF_DISTRIBUTIONS = ("PyMuPDF", "pymupdf-lite")
 
 
@@ -81,13 +81,7 @@ def installed_version() -> str | None:
     try:
         import pymupdf
     except ImportError:
-        try:
-            # PyMuPDF only gained its own name in 1.24.3.  Before that it
-            # was importable as "fitz" alone, a name it shares with an
-            # unrelated package on PyPI.
-            import fitz as pymupdf  # type: ignore[no-redef,import-untyped]
-        except ImportError:
-            return None
+        return None
     return module_version(pymupdf)
 
 

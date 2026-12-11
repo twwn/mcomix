@@ -188,7 +188,7 @@ class RequiredVersionTest(unittest.TestCase):
     def test_no_pymupdf_at_all_has_no_version(self):
         with mock.patch('importlib.metadata.version',
                         side_effect=metadata.PackageNotFoundError('PyMuPDF')), \
-                mock.patch.dict(sys.modules, {'pymupdf': None, 'fitz': None}):
+                mock.patch.dict(sys.modules, {'pymupdf': None}):
             self.assertIsNone(pdf_multi.installed_version())
             self.assertIs(pdf_multi.DisabledFitzArchive, pdf_multi.load_handler())
 
@@ -512,10 +512,10 @@ class PyMuPdfThatCannotLoadTest(MComixTest):
         with mock.patch.dict(sys.modules), \
                 mock.patch.object(manager.WorkerProxy, 'filename', None):
             sys.modules.pop('mcomix.archive.native_pdf.child', None)
-            sys.modules['pymupdf'] = sys.modules['fitz'] = None
+            sys.modules['pymupdf'] = None
             problem = manager.WorkerProxy._open('book.pdf')
         self.assertIsInstance(problem, str)
-        self.assertIn('fitz', problem)
+        self.assertIn('pymupdf', problem)
 
     @unittest.skipIf(pdf_multi.PdfMultiArchive.__name__ != 'FitzArchive',
                      'no PyMuPDF installed to fail')

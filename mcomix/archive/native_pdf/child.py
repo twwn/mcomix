@@ -6,13 +6,7 @@ import multiprocessing as mp
 from PIL import Image, ExifTags
 from collections.abc import Iterator
 
-try:
-    import pymupdf
-except ImportError:
-    # PyMuPDF only gained its own name in 1.24.3.  Before that it was
-    # importable as "fitz" alone, a name it shares with an unrelated
-    # package on PyPI.
-    import fitz as pymupdf  # type: ignore[no-redef,import-untyped]
+import pymupdf
 
 from mcomix.constants import PDF_RENDER_DPI_DEF
 
