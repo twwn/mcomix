@@ -231,7 +231,7 @@ def _closures() -> bool:
     compares them in C: Python comparing the pairs made a folder of
     10,000 books take 315 ms to sort, rather than 17 ms."""
     # Dependency floor: PyGObject 3.48 makes this always true, and
-    # _sorter() needed only where no text or number stands for a key.
+    # _sorter() can go.
     try:
         Gtk.ClosureExpression.new(str, lambda _info: '', None)
     except TypeError:

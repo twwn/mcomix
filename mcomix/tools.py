@@ -478,6 +478,7 @@ def move_to_made_trash(path: str) -> str:
 
 def _gio_unix() -> "types.ModuleType | None":
     """GLib's GioUnix, where there is one: GLib 2.80 on, not Windows."""
+    # Dependency floor: GLib 2.80 leaves only Windows without it.
     if sys.platform == 'win32':
         return None
     try:
@@ -498,6 +499,7 @@ def _mount_has_no_trash(gio_unix: types.ModuleType, top: str) -> bool:
     have only the old ones.  A mount GLib does not know of has no trash
     either.
     """
+    # Dependency floor: GLib 2.84 leaves only mount_entry_at().
     if hasattr(gio_unix, 'mount_entry_at'):
         entry, _changed = gio_unix.mount_entry_at(top)
         return entry is None or bool(entry.is_system_internal())
@@ -597,6 +599,7 @@ def thread_count(chosen: int, memory_each: int = 0) -> int:
     if chosen > 0:
         return chosen
     available: int | None
+    # Dependency floor: Python 3.13 leaves only process_cpu_count().
     if sys.version_info >= (3, 13):
         available = os.process_cpu_count()
     elif hasattr(os, 'sched_getaffinity'):

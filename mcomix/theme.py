@@ -296,7 +296,8 @@ def _prefer_dark(scheme: str) -> None:
         dark = scheme != LIGHT
     if hasattr(Gtk, 'InterfaceColorScheme'):
         # GTK 4.20 and later: the older property still works there but
-        # prints a warning every time it is set.
+        # prints a warning every time it is set.  Dependency floor: GTK
+        # 4.20 leaves only this branch.
         settings.set_property(
             'gtk-interface-color-scheme',
             Gtk.InterfaceColorScheme.DARK if dark

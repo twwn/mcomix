@@ -55,7 +55,8 @@ class _AnimationPaintable(GObject.GObject, Gdk.Paintable):  # type: ignore[misc,
         # GDK_PAINTABLE_STATIC_SIZE by its value: what PyGObject 3.46,
         # the floor, calls the flag depends on the GTK it reads it from
         # - SIZE from GTK 4.14's typelib, STATIC_SIZE from 4.22's - and
-        # only newer PyGObject answers to both.
+        # only newer PyGObject answers to both.  Dependency floor: GTK
+        # 4.22, and Gdk.PaintableFlags.STATIC_SIZE serves.
         return Gdk.PaintableFlags(1)
 
     def do_snapshot(self, snapshot: Gtk.Snapshot, width: float,

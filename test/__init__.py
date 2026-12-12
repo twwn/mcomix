@@ -908,6 +908,7 @@ def skip_without_render_nodes():
     itself never reads a render node, so only this way of looking at
     what was painted is out of reach there.
     """
+    # Dependency floor: PyGObject 3.48 makes this skip nothing.
     if gi.version_info < (3, 48):
         raise unittest.SkipTest('PyGObject %s cannot read render nodes'
                                 % gi.__version__)

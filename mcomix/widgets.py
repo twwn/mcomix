@@ -550,6 +550,7 @@ class Selecting:
             # its own, and the one it inherits goes through
             # set_selection(), which it does not implement either, so
             # it did nothing.  GTK 4.22's is this.
+            # Dependency floor: GTK 4.22, and unselect_all() serves.
             self.selection.unselect_item(self.selection.get_selected())
         else:
             self.selection.unselect_all()
@@ -720,7 +721,8 @@ def formats_match(target: Gtk.DropTarget | Gtk.DropTargetAsync,
     """Whether <drop> carries something <target> takes."""
     # Not get_formats(): before GTK 4.22, Gtk.DropTargetAsync's says the
     # caller owns the formats, which are the target's own, and Python
-    # freed them under it.
+    # freed them under it.  Dependency floor: GTK 4.22, and
+    # get_formats() serves.
     formats: Gdk.ContentFormats | None = target.get_property('formats')
     return formats is not None and formats.match(drop.get_formats())
 

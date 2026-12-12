@@ -1775,6 +1775,8 @@ def _avif_through_plugin() -> bool:
     is still opened wherever gdk-pixbuf has a loader for it, glycin's
     for one.
     """
+    # Dependency floor: from Pillow 11.3 the plugin serves only a Pillow
+    # built without libavif.
     try:
         if features.check_module('avif'):
             return False
