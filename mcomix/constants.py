@@ -19,6 +19,10 @@ BASE_PATH = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 THUMBNAIL_PATH = tools.get_thumbnail_directory()
 LIBRARY_DATABASE_PATH = os.path.join(DATA_DIR, 'library.db')
 LASTPAGE_DATABASE_PATH = os.path.join(DATA_DIR, 'lastreadpage.db')
+# The library's stored covers, in the data folder rather than the cache:
+# a book on a drive unplugged or a share not mounted cannot give its
+# cover again, and the others only at the cost of reading every book, so
+# a cache cleaner must not take them.
 LIBRARY_COVERS_PATH = os.path.join(DATA_DIR, 'library_covers')
 # The library's covers as last drawn: see Thumbnailer.sized().  Named so
 # on Windows too, where the cache is the data directory.
