@@ -402,7 +402,9 @@ class _Options(Gtk.Box):
         #: How many sheets the choice prints, of which the preview shows
         #: the first.
         self.count = Gtk.Label(css_classes=['dim-label'])
-        preview = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        # Halfway down the options, whatever shape the sheet is drawn.
+        preview = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6,
+                          valign=Gtk.Align.CENTER)
         preview.append(self.thumbnail)
         preview.append(self.count)
         self.append(preview)

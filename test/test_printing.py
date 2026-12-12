@@ -308,6 +308,27 @@ class PrintTest(MComixTest):
         tab._first.set_value(4)
         self.assertEqual('1 sheet', tab.count.get_label())
 
+    def test_the_preview_stands_halfway_down_the_options(self):
+        """Landscape paper is drawn less tall than the options: the
+        preview and its count stood at their top."""
+        with unittest.mock.patch.object(self.printer, 'operation'):
+            dialog = self._print_window()
+            self.addCleanup(dialog.destroy)
+            tab = dialog.options
+            preview = tab.count.get_parent()
+            self.assertTrue(wait_for(lambda: tab.thumbnail.get_width() > 0))
+            for what in (What.VIEW, What.RANGE):
+                with self.subTest(what=what):
+                    tab._what[what].set_active(True)
+                    pump()
+                    ok, bounds = preview.compute_bounds(tab)
+                    self.assertTrue(ok)
+                    self.assertLess(bounds.get_height(),
+                                    tab.get_height() - 20)
+                    top = bounds.get_y()
+                    below = tab.get_height() - top - bounds.get_height()
+                    self.assertLessEqual(abs(top - below), 1, (top, below))
+
     def test_the_range_is_set_on_its_own_row_and_never_runs_backwards(self):
         tab = self._options()
         # Beside "These pages:", not across from another option.
