@@ -1,9 +1,9 @@
 import traceback
 import weakref
 import threading
-from gi.repository import GLib
 
 from mcomix import log
+from mcomix import tools
 from mcomix.i18n import _
 
 from collections.abc import Callable
@@ -32,12 +32,7 @@ class CallbackList[T, **P, R]:
         else:
             # Call this method again in the main thread.  Nothing waits
             # on the answer in that case, so there is none to give.
-            def in_main_thread() -> bool:
-                self(*args, **kwargs)
-                # Remove this function from the idle queue.
-                return GLib.SOURCE_REMOVE
-
-            GLib.idle_add(in_main_thread)
+            tools.call_soon(lambda: self(*args, **kwargs))
             return None
 
     def __iadd__(self, function: Callable[..., object]) -> "CallbackList[T, P, R]":  # type: ignore[explicit-any]  # a listener takes what the call it listens to takes

@@ -11,10 +11,11 @@ about a taken name in the same way.
 
 import os
 
-from gi.repository import GLib, Gtk
+from gi.repository import Gtk
 
 from mcomix import message_dialog
 from mcomix.archive import archive_base
+from mcomix import tools
 from mcomix import widgets
 from mcomix.dialog import Response
 from mcomix.i18n import _
@@ -154,7 +155,7 @@ def ask(parent: Gtk.Window, *, title: str, prompt: str, name: str,
     # once the answer has come back.
     dialog.run_async(lambda response: answered(response, entry.get_text()))
 
-    def pick_out_the_name() -> bool:
+    def pick_out_the_name() -> None:
         """Select the part a rename replaces: the name without its
         extension, as a file manager picks it out.
 
@@ -163,8 +164,7 @@ def ask(parent: Gtk.Window, *, title: str, prompt: str, name: str,
         whole of its text selected.
         """
         entry.select_region(0, len(os.path.splitext(name)[0]))
-        return GLib.SOURCE_REMOVE
 
-    GLib.idle_add(pick_out_the_name)
+    tools.call_soon(pick_out_the_name)
 
 # vim: expandtab:sw=4:ts=4

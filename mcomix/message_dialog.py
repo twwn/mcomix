@@ -2,11 +2,12 @@
     supports remembering the dialog result.
 """
 
-from gi.repository import GLib, Gtk
+from gi.repository import Gtk
 
 from mcomix.dialog import Dialog
 from mcomix import widgets
 from mcomix import preferences
+from mcomix import tools
 from mcomix.preferences import prefs
 from mcomix.i18n import _
 from mcomix.dialog import Response
@@ -218,11 +219,7 @@ class MessageDialog(Dialog):
             remembered = prefs['stored dialog choices'][self.dialog_id]
             self.destroy()
 
-            def deliver_remembered() -> bool:
-                on_response(remembered)
-                return False
-
-            GLib.idle_add(deliver_remembered)
+            tools.call_soon(on_response, remembered)
             return
 
         def responded(dialog: "MessageDialog", response: int) -> None:

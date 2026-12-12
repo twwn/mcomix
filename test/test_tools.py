@@ -15,7 +15,7 @@ import unittest.mock
 import warnings
 from unittest import mock
 
-from . import replace_held_once, windows_refusal
+from . import pump, replace_held_once, windows_refusal
 
 from mcomix import tools
 from mcomix.archive import rar
@@ -871,3 +871,16 @@ class TestRemoveTree(unittest.TestCase):
         self.assertEqual(['01.png', '02.png'], sorted(os.listdir(tree)))
         tools.remove_tree(tree)
         self.assertFalse(os.path.exists(tree))
+
+
+class CallSoonTest(unittest.TestCase):
+
+    def test_the_call_comes_once_from_the_main_loop(self):
+        calls = []
+        tools.call_soon(calls.append, 1)
+        self.assertEqual([], calls)
+        pump()
+        self.assertEqual([1], calls)
+        pump()
+        self.assertEqual([1], calls)
+

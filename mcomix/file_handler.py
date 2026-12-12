@@ -148,12 +148,6 @@ def _pick_at_random(files: Sequence[str], leave_out: set[str]) -> str | None:
     return None
 
 
-def _run_once(step: "Callable[[], object]") -> bool:
-    """Run <step> from the main loop, once."""
-    step()
-    return GLib.SOURCE_REMOVE
-
-
 class FileHandler:
 
     """The FileHandler keeps track of the actual files/archives opened.
@@ -579,7 +573,7 @@ class FileHandler:
                 GLib.idle_add(self._window.update_shelf)
             waiting, self._after_opening = self._after_opening, []
             for step in waiting:
-                GLib.idle_add(_run_once, step)
+                tools.call_soon(step)
 
     def wait_for_opening(self, step: "Callable[[], object]") -> bool:
         """Put <step> off until the book being put in the place of
@@ -1346,11 +1340,7 @@ class FileHandler:
             # which is what another window closing the same book does,
             # so there is nothing left to resume to.  The answer still
             # comes from the main loop, as it does from the dialog.
-            def no_record() -> bool:
-                on_answer(False)
-                return GLib.SOURCE_REMOVE
-
-            GLib.idle_add(no_record)
+            tools.call_soon(on_answer, False)
             return
 
         dialog = message_dialog.MessageDialog(

@@ -18,10 +18,22 @@ import tempfile
 import time
 import types
 import urllib.parse
-from collections.abc import Collection, Iterable, Iterator, Mapping, Sequence
+from collections.abc import (Callable, Collection, Iterable, Iterator,
+                             Mapping, Sequence)
 from typing import Any, IO, Protocol, TypeVar
 
 from gi.repository import Gio, GLib
+
+
+def call_soon[*Ts](function: Callable[[*Ts], object], *args: *Ts,
+                   priority: int = GLib.PRIORITY_DEFAULT_IDLE) -> None:
+    """Call <function> with <args> once, from the main loop, when it is
+    next idle at <priority>."""
+    def once() -> bool:
+        function(*args)
+        return GLib.SOURCE_REMOVE
+    GLib.idle_add(once, priority=priority)
+
 
 Numeric = TypeVar('Numeric', int, float)
 #: Whatever a vector happens to hold, where nothing is done to it.

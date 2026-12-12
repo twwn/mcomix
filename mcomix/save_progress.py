@@ -16,6 +16,7 @@ from gi.repository import GLib, Gtk
 
 from mcomix import archive_packer
 from mcomix import i18n
+from mcomix import tools
 from mcomix import widgets
 from mcomix.dialog import Dialog, Response
 from mcomix.i18n import _
@@ -60,12 +61,7 @@ def _run_after_saving() -> None:
     callbacks = list(_after_saving)
     _after_saving.clear()
     for callback in callbacks:
-        GLib.idle_add(_once, callback)
-
-
-def _once(callback: "Callable[[], None]") -> bool:
-    callback()
-    return GLib.SOURCE_REMOVE
+        tools.call_soon(callback)
 
 
 def waiting(parent: Gtk.Window, archive_path: str,

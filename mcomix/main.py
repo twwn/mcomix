@@ -469,13 +469,8 @@ class MainWindow(Gtk.Window):
         button handler reads is not cleared here but from the idle
         queue, which is to say after that button has been dealt with.
         """
-        def _delayed_unset_out_of_focus(_: None) -> bool:
-            self.was_out_of_focus = False
-            return False
-
         if self.was_out_of_focus:
-            GLib.idle_add(_delayed_unset_out_of_focus, None,
-                          priority=GLib.PRIORITY_DEFAULT_IDLE)
+            tools.call_soon(setattr, self, 'was_out_of_focus', False)
 
     def lost_focus(self, *args: object) -> None:
         """Note that the window no longer has the focus."""

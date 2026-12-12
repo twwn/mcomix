@@ -137,12 +137,11 @@ class _EditArchiveDialog(Dialog):
         takes the editor out of that list while it is being walked,
         which would step over whoever subscribed after it.
         """
-        GLib.idle_add(self._close_with_the_book)
+        tools.call_soon(self._close_with_the_book)
 
-    def _close_with_the_book(self) -> bool:
+    def _close_with_the_book(self) -> None:
         _forget_dialog(self)
         self.destroy()
-        return False
 
     def _stop_following(self, *args: object) -> None:
         """Stop hearing about the book once the editor has closed.
