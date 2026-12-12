@@ -1112,6 +1112,26 @@ class RemovedBookFocusTest(_LibraryWindowTest):
         self.assertEqual([1], covers.get_selected_positions())
 
 
+class DeletedFromTheMainWindowTest(_LibraryWindowTest):
+
+    def test_a_book_deleted_in_the_main_window_leaves_the_open_library(self):
+        """Its record went, and its cover stayed on show until the
+        covers were filled again."""
+        dialog = self._open_all()
+        paths = []
+        for index in range(3):
+            path = os.path.join(self.tmp_dir, 'book%d.zip' % index)
+            shutil.copy(NORMAL_ZIP, path)
+            paths.append(path)
+        self._held(dialog, *paths)
+        os.remove(paths[1])
+        self.window.file_actions._forget_deleted_book(paths[1])
+        self.assertIsNone(dialog.backend.get_book_by_path(paths[1]))
+        self.assertEqual([paths[0], paths[2]],
+                         [item.path for item in
+                          dialog.book_area._covers.each_item()])
+
+
 class CustomCoverSizeTest(_LibraryWindowTest):
 
     def test_cancelling_the_custom_size_leaves_the_size_that_was_ticked(self):

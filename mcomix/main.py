@@ -1164,6 +1164,17 @@ class MainWindow(Gtk.Window):
         if self._shelf is not None:
             self._shelf.book_area.load_covers()
 
+    def library_books_gone(self, book_ids: list[int]) -> None:
+        """Take the covers of the books with <book_ids>, which MComix
+        took out of the library from here, out of the library window and
+        the shelf, which went on showing them until they were filled
+        again."""
+        library = main_dialog.get_dialog()
+        if library is not None:
+            library.book_area.drop_books(book_ids)
+        if self._shelf is not None:
+            self._shelf.book_area.drop_books(book_ids)
+
     def shelf_has_focus(self) -> bool:
         """Whether the keyboard is on the library's covers, shown where
         the pages would be."""

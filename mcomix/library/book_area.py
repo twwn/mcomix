@@ -50,7 +50,7 @@ from mcomix.library.pixbuf_cache import get_pixbuf_cache
 from mcomix.i18n import _
 from mcomix.dialog import Response
 
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from typing import TYPE_CHECKING, Literal, cast
 
 if TYPE_CHECKING:
@@ -1435,22 +1435,26 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         """Remove the books with <book_ids> from the library, and those
         shown from the _BookArea, saying so in the status bar."""
         wanted = set(book_ids)
-        selected = [item for item in self._each_item() if item.uid in wanted]
         # As above: the mode has to be put back whatever happens, or the
         # library stops committing anything for the rest of the session.
         with self._library.backend.transaction():
             for book in book_ids:
                 self._library.backend.remove_book(book)
-
-            self._covers.remove_items(selected)
-            for item in selected:
-                self._cache.invalidate(item.path)
+            self.drop_books(wanted)
 
         msg = i18n.get_translation().ngettext(
             'Removed %d book from the library.',
             'Removed %d books from the library.',
             len(book_ids))
         self._library.set_status_message(msg % len(book_ids))
+
+    def drop_books(self, book_ids: Collection[int]) -> None:
+        """Take the covers of the books with <book_ids>, gone from the
+        library, out of those shown."""
+        gone = [item for item in self._each_item() if item.uid in book_ids]
+        self._covers.remove_items(gone)
+        for item in gone:
+            self._cache.invalidate(item.path)
 
     def _selected_books(self) -> dict[int, str]:
         """The books selected, id to path, in the order they are shown."""
