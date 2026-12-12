@@ -1079,9 +1079,8 @@ class LibraryMenuPositionTest(_LibraryWindowTest):
 
 class RemovedBookFocusTest(_LibraryWindowTest):
 
-    def test_the_book_after_those_removed_takes_their_selection_and_focus(self):
-        """The focus stayed on the cell of the book removed, gone from
-        the window, nothing was selected, and the keys did nothing."""
+    def _four_books(self):
+        """The library window on four books, its covers with the focus."""
         dialog = self._open_all()
         paths = []
         for index in range(4):
@@ -1093,6 +1092,17 @@ class RemovedBookFocusTest(_LibraryWindowTest):
         dialog.present()
         covers.grab_focus()
         pump()
+        return dialog, covers
+
+    def _assert_focus_in(self, dialog, covers):
+        focus = dialog.get_focus()
+        self.assertTrue(focus is not None and focus.is_ancestor(covers),
+                        'the focus left the covers')
+
+    def test_the_book_after_those_removed_takes_their_selection_and_focus(self):
+        """The focus stayed on the cell of the book removed, gone from
+        the window, nothing was selected, and the keys did nothing."""
+        dialog, covers = self._four_books()
 
         def remove(position):
             covers.select_and_focus(position)
@@ -1100,9 +1110,7 @@ class RemovedBookFocusTest(_LibraryWindowTest):
             dialog.book_area.remove_from_library(
                 [covers.get_item(position).uid])
             pump()
-            focus = dialog.get_focus()
-            self.assertTrue(focus is not None and focus.is_ancestor(covers),
-                            'the focus left the covers')
+            self._assert_focus_in(dialog, covers)
         shown = [item.path for item in covers.each_item()]
         remove(1)
         self.assertEqual([1], covers.get_selected_positions())
@@ -1110,6 +1118,21 @@ class RemovedBookFocusTest(_LibraryWindowTest):
         # The last one removed: the one before it.
         remove(2)
         self.assertEqual([1], covers.get_selected_positions())
+
+    def test_covers_drawn_anew_keep_the_focus(self):
+        """As Clean up draws them, a book gone: the focus stayed on a
+        cell gone from the window, as it did after a removal."""
+        dialog, covers = self._four_books()
+        covers.select_and_focus(1)
+        pump()
+        dialog.backend.remove_book(dialog.backend.get_book_by_path(
+            covers.get_item(1).path).id)
+        dialog.book_area.display_covers(
+            dialog.collection_area.get_current_collection())
+        pump()
+        self._assert_focus_in(dialog, covers)
+        # On the first, which they are shown from, nothing selected.
+        self.assertEqual([], covers.get_selected_positions())
 
 
 class DeletedFromTheMainWindowTest(_LibraryWindowTest):

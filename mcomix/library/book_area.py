@@ -647,6 +647,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             item.read = read.get(item.uid)
             items.append(item)
         self._place(items, collection_id)
+        root = self.get_root()
+        focus = root.get_focus() if root is not None else None
+        had_focus = focus is not None and focus.is_ancestor(self._covers)
         self._selecting = True
         try:
             # An entry shown again would stay selected.
@@ -660,6 +663,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             # covers from there: the adjustment set above is not enough.
             self._covers.scroll_to(0, Gtk.ListScrollFlags.NONE, None)
             self._select_open_book()
+            if had_focus:
+                self._focus_again()
         for item in redraw:
             self._covers.redraw_item(item)
         self._look_for_files(items)
@@ -667,6 +672,17 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # box speaks for the books on show.
         self._library.control_area.update_info(
             self._covers.get_selected_positions())
+
+    def _focus_again(self) -> None:
+        """Give the covers, drawn anew while they had the focus, a cover
+        to have it on: the open book's, where it is selected, else the
+        first, which they are shown from.  The focus stayed on a cell
+        gone from the window, and the keys did nothing (Clean up, which
+        draws the covers anew, while they had the focus).  Nothing is
+        selected that was not: what is shown again is shown afresh."""
+        selected = self._covers.get_selected_positions()
+        self._covers.grab_focus()
+        self._covers.focus_on(selected[0] if selected else 0)
 
     def _look_for_files(self, items: Sequence[_BookItem]) -> None:
         """Look, on a thread of its own, whether the files of <items>
