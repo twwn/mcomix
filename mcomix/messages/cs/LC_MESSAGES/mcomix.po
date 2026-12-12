@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"POT-Creation-Date: 2026-12-12 22:27+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -2579,9 +2579,6 @@ msgstr "Smazat originály trvale"
 msgid "_Stop"
 msgstr "_Zastavit"
 
-msgid "open in the main window"
-msgstr "otevřeno v hlavním okně"
-
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -3350,6 +3347,9 @@ msgstr "koš ji odmítl: %s"
 msgid "there is no trash for it"
 msgstr "není pro ni k dispozici koš"
 
+msgid "open in the main window"
+msgstr "otevřeno v hlavním okně"
+
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "symbolický odkaz, který by na ni už nevedl"
@@ -4054,6 +4054,9 @@ msgstr[2] "Odebrat %d knih z knihovny?"
 
 msgid "Their files are left where they are."
 msgstr "Jejich soubory zůstanou, kde jsou."
+
+msgid "Stopped before all the books were compared."
+msgstr "Zastaveno dříve, než byly porovnány všechny knihy."
 
 msgid "Put All in a Collection"
 msgstr "Vložit vše do sbírky"

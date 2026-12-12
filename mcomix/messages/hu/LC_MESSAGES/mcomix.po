@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"POT-Creation-Date: 2026-12-12 22:27+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -2279,9 +2279,6 @@ msgstr "Az eredetik végleges törlése"
 msgid "_Stop"
 msgstr "_Leállítás"
 
-msgid "open in the main window"
-msgstr "meg van nyitva a főablakban"
-
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -2923,6 +2920,9 @@ msgstr "a Kuka elutasította: %s"
 msgid "there is no trash for it"
 msgstr "nincs számára Kuka"
 
+msgid "open in the main window"
+msgstr "meg van nyitva a főablakban"
+
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "szimbolikus hivatkozás, amely már nem vezetne hozzá"
@@ -3555,6 +3555,9 @@ msgstr[1] "Eltávolít %d könyvet a könyvtárból?"
 
 msgid "Their files are left where they are."
 msgstr "A fájljaik a helyükön maradnak."
+
+msgid "Stopped before all the books were compared."
+msgstr "Leállítva, mielőtt minden könyv össze lett volna hasonlítva."
 
 msgid "Put All in a Collection"
 msgstr "Mind egy gyűjteménybe"

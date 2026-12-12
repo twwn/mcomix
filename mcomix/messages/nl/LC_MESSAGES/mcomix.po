@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"POT-Creation-Date: 2026-12-12 22:27+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2544,9 +2544,6 @@ msgstr "Originelen definitief verwijderen"
 msgid "_Stop"
 msgstr "_Stoppen"
 
-msgid "open in the main window"
-msgstr "geopend in het hoofdvenster"
-
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -3326,6 +3323,9 @@ msgstr "de prullenbak weigerde het: %s"
 msgid "there is no trash for it"
 msgstr "er is geen prullenbak voor"
 
+msgid "open in the main window"
+msgstr "geopend in het hoofdvenster"
+
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "een symbolische koppeling, die er niet meer heen zou leiden"
@@ -4004,6 +4004,9 @@ msgstr[1] "%d boeken uit de bibliotheek verwijderen?"
 
 msgid "Their files are left where they are."
 msgstr "Hun bestanden blijven waar ze zijn."
+
+msgid "Stopped before all the books were compared."
+msgstr "Gestopt voordat alle boeken vergeleken waren."
 
 msgid "Put All in a Collection"
 msgstr "Alles in een collectie plaatsen"

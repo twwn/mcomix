@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"POT-Creation-Date: 2026-12-12 22:27+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -2621,9 +2621,6 @@ msgstr "Удалить оригиналы безвозвратно"
 msgid "_Stop"
 msgstr "_Остановить"
 
-msgid "open in the main window"
-msgstr "открыта в главном окне"
-
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -3411,6 +3408,9 @@ msgstr "корзина отказалась: %s"
 msgid "there is no trash for it"
 msgstr "для неё нет корзины"
 
+msgid "open in the main window"
+msgstr "открыта в главном окне"
+
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "символическая ссылка, которая больше не вела бы к нему"
@@ -4131,6 +4131,9 @@ msgstr[2] "Удалить %d книг из библиотеки?"
 
 msgid "Their files are left where they are."
 msgstr "Их файлы останутся на месте."
+
+msgid "Stopped before all the books were compared."
+msgstr "Остановлено до того, как все книги были сравнены."
 
 msgid "Put All in a Collection"
 msgstr "Поместить все в коллекцию"

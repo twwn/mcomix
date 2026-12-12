@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"POT-Creation-Date: 2026-12-12 22:27+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -2603,9 +2603,6 @@ msgstr "Ta bort originalen permanent"
 msgid "_Stop"
 msgstr "_Stoppa"
 
-msgid "open in the main window"
-msgstr "öppen i huvudfönstret"
-
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -3383,6 +3380,9 @@ msgstr "papperskorgen vägrade: %s"
 msgid "there is no trash for it"
 msgstr "det finns ingen papperskorg för den"
 
+msgid "open in the main window"
+msgstr "öppen i huvudfönstret"
+
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "en symbolisk länk, som inte längre skulle leda dit"
@@ -4076,6 +4076,9 @@ msgstr[1] "Ta bort %d böcker från biblioteket?"
 
 msgid "Their files are left where they are."
 msgstr "Deras filer stannar där de är."
+
+msgid "Stopped before all the books were compared."
+msgstr "Stoppad innan alla böcker jämförts."
 
 msgid "Put All in a Collection"
 msgstr "Lägg alla i en samling"

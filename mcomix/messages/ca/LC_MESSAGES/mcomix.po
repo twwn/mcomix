@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"POT-Creation-Date: 2026-12-12 22:27+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -2597,9 +2597,6 @@ msgstr "Suprimeix els originals definitivament"
 msgid "_Stop"
 msgstr "_Atura"
 
-msgid "open in the main window"
-msgstr "obert a la finestra principal"
-
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -3377,6 +3374,9 @@ msgstr "la paperera el va rebutjar: %s"
 msgid "there is no trash for it"
 msgstr "no té cap paperera"
 
+msgid "open in the main window"
+msgstr "obert a la finestra principal"
+
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "un enllaç simbòlic, que ja no hi portaria"
@@ -4064,6 +4064,9 @@ msgstr[1] "Voleu treure %d llibres de la biblioteca?"
 
 msgid "Their files are left where they are."
 msgstr "Els fitxers es queden on són."
+
+msgid "Stopped before all the books were compared."
+msgstr "S'ha aturat abans de comparar tots els llibres."
 
 msgid "Put All in a Collection"
 msgstr "Posa-ho tot en una col·lecció"

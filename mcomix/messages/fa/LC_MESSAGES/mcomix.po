@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"POT-Creation-Date: 2026-12-12 22:27+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -2495,9 +2495,6 @@ msgstr "حذف همیشگی اصل‌ها"
 msgid "_Stop"
 msgstr "_توقّف"
 
-msgid "open in the main window"
-msgstr "باز در پنجرهٔ اصلی"
-
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -3263,6 +3260,9 @@ msgstr "سطل زباله آن را نپذیرفت: %s"
 msgid "there is no trash for it"
 msgstr "سطل زباله‌ای برای آن نیست"
 
+msgid "open in the main window"
+msgstr "باز در پنجرهٔ اصلی"
+
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "پیوند نمادینی که دیگر به آن نمی‌رسید"
@@ -3928,6 +3928,9 @@ msgstr[1] "%d کتاب از کتاب‌خانه برداشته شود؟"
 
 msgid "Their files are left where they are."
 msgstr "پرونده‌هایشان سر جایشان می‌مانند."
+
+msgid "Stopped before all the books were compared."
+msgstr "پیش از مقایسهٔ همهٔ کتاب‌ها متوقف شد."
 
 msgid "Put All in a Collection"
 msgstr "همه را در یک مجموعه بگذار"

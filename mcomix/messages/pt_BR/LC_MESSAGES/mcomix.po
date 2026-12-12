@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"POT-Creation-Date: 2026-12-12 22:27+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -2275,9 +2275,6 @@ msgstr "Excluir os originais permanentemente"
 msgid "_Stop"
 msgstr "_Parar"
 
-msgid "open in the main window"
-msgstr "aberto na janela principal"
-
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -2914,6 +2911,9 @@ msgstr "a lixeira o recusou: %s"
 msgid "there is no trash for it"
 msgstr "não há lixeira para ele"
 
+msgid "open in the main window"
+msgstr "aberto na janela principal"
+
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "um link simbólico, que não levaria mais a ele"
@@ -3537,6 +3537,9 @@ msgstr[1] "Remover %d livros da biblioteca?"
 
 msgid "Their files are left where they are."
 msgstr "Os arquivos deles ficam onde estão."
+
+msgid "Stopped before all the books were compared."
+msgstr "Parado antes de comparar todos os livros."
 
 msgid "Put All in a Collection"
 msgstr "Colocar tudo em uma coleção"

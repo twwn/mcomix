@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"POT-Creation-Date: 2026-12-12 22:27+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -2171,9 +2171,6 @@ msgstr "永久刪除原本的書"
 msgid "_Stop"
 msgstr "停止(_S)"
 
-msgid "open in the main window"
-msgstr "已在主視窗中開啟"
-
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -2785,6 +2782,9 @@ msgstr "垃圾桶拒絕了它：%s"
 msgid "there is no trash for it"
 msgstr "沒有可用的垃圾桶"
 
+msgid "open in the main window"
+msgstr "已在主視窗中開啟"
+
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "符號連結，改名後將不再指向它"
@@ -3361,6 +3361,9 @@ msgstr[0] "要從這個書庫中移除 %d 本書嗎？"
 
 msgid "Their files are left where they are."
 msgstr "檔案仍會留在原處。"
+
+msgid "Stopped before all the books were compared."
+msgstr "在比較完所有書之前已停止。"
 
 msgid "Put All in a Collection"
 msgstr "全部放入一個書集"

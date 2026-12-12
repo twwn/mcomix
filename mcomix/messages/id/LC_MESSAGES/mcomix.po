@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"POT-Creation-Date: 2026-12-12 22:27+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -2593,9 +2593,6 @@ msgstr "Hapus aslinya secara permanen"
 msgid "_Stop"
 msgstr "_Hentikan"
 
-msgid "open in the main window"
-msgstr "terbuka di jendela utama"
-
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -3365,6 +3362,9 @@ msgstr "Tong Sampah menolaknya: %s"
 msgid "there is no trash for it"
 msgstr "tidak ada Tong Sampah untuknya"
 
+msgid "open in the main window"
+msgstr "terbuka di jendela utama"
+
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "tautan simbolis, yang tidak akan lagi mengarah ke sana"
@@ -4019,6 +4019,9 @@ msgstr[0] "Hapus %d buku dari perpustakaan?"
 
 msgid "Their files are left where they are."
 msgstr "Berkasnya tetap di tempatnya."
+
+msgid "Stopped before all the books were compared."
+msgstr "Dihentikan sebelum semua buku dibandingkan."
 
 msgid "Put All in a Collection"
 msgstr "Masukkan semua ke koleksi"

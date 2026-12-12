@@ -126,6 +126,9 @@ class DuplicatesDialog(Dialog):
         self._stop = threading.Event()
         #: Set as the window goes: nothing more is done at all.
         self._closing = threading.Event()
+        #: Set by Stop while the books are compared, and as the window
+        #: goes: the comparison ends with the groups found so far.
+        self._compare_stop = threading.Event()
         # Written by the thread, read by the tick.
         self._done = 0
         self._total = 0
@@ -196,6 +199,7 @@ class DuplicatesDialog(Dialog):
 
     def _close(self) -> None:
         self._stop.set()
+        self._compare_stop.set()
         self._closing.set()
 
     def _run(self) -> None:
@@ -209,7 +213,7 @@ class DuplicatesDialog(Dialog):
             self._backend.store_fingerprint, self._stop, self._progress,
             prefs['max threads'])
         self._comparing = True
-        result = duplicates.search(found, self._digest, self._closing)
+        result = duplicates.search(found, self._digest, self._compare_stop)
         covers = {book: self._cover(book)
                   for group in result.with_covers for book in group.books
                   if not self._closing.is_set()}
@@ -225,7 +229,8 @@ class DuplicatesDialog(Dialog):
         if made.digest is not None:
             return made.digest
         try:
-            digest = fingerprint.digest(self._books[book], self._closing)
+            digest = fingerprint.digest(self._books[book],
+                                        self._compare_stop)
         except OSError:
             return None
         if digest is not None:
@@ -271,8 +276,13 @@ class DuplicatesDialog(Dialog):
         elif response == _COLLECT:
             self._collect()
         elif self._thread.is_alive():
+            # Stop while the books are read compares those read, and
+            # stays to stop the comparison too, which went on to its
+            # end however long it took.
             self._stop.set()
-            self.set_response_sensitive(Response.CANCEL, False)
+            if self._comparing:
+                self._compare_stop.set()
+                self.set_response_sensitive(Response.CANCEL, False)
         else:
             self.destroy()
 
@@ -400,12 +410,16 @@ class DuplicatesDialog(Dialog):
         self._bar.set_visible(False)
         # Not every book left out was stopped short: one whose file is
         # gone, or damaged past reading, is left out of a whole search.
+        stopped = []
         if self._stop.is_set() and len(found) < self._searched:
-            self._stopped = i18n.get_translation().ngettext(
+            stopped.append(i18n.get_translation().ngettext(
                 'Stopped with %d book not yet read.',
                 'Stopped with %d books not yet read.',
                 self._searched - len(found)) % (
-                    self._searched - len(found))
+                    self._searched - len(found)))
+        if self._compare_stop.is_set():
+            stopped.append(_('Stopped before all the books were compared.'))
+        self._stopped = ' '.join(stopped)
         self._show_groups()
 
         stop = self.get_widget_for_response(Response.CANCEL)

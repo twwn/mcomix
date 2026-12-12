@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"POT-Creation-Date: 2026-12-12 22:27+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -2554,9 +2554,6 @@ msgstr "Οριστική διαγραφή των πρωτοτύπων"
 msgid "_Stop"
 msgstr "_Διακοπή"
 
-msgid "open in the main window"
-msgstr "ανοιχτό στο κύριο παράθυρο"
-
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -3339,6 +3336,9 @@ msgstr "ο κάδος το απέρριψε: %s"
 msgid "there is no trash for it"
 msgstr "δεν υπάρχει κάδος για αυτό"
 
+msgid "open in the main window"
+msgstr "ανοιχτό στο κύριο παράθυρο"
+
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "συμβολικός σύνδεσμος, που δεν θα οδηγούσε πια σε αυτό"
@@ -4022,6 +4022,9 @@ msgstr[1] "Αφαίρεση %d βιβλίων από τη βιβλιοθήκη;"
 
 msgid "Their files are left where they are."
 msgstr "Τα αρχεία τους μένουν εκεί που είναι."
+
+msgid "Stopped before all the books were compared."
+msgstr "Διακόπηκε πριν συγκριθούν όλα τα βιβλία."
 
 msgid "Put All in a Collection"
 msgstr "Τοποθέτηση όλων σε συλλογή"

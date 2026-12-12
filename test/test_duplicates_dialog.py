@@ -332,6 +332,36 @@ class FindDuplicatesTest(_LibraryWindowTest):
         self.assertIn('Stopped with 1 book not yet read.',
                       found._status.get_text())
 
+    def test_stop_while_comparing_ends_the_comparison(self):
+        """Stop did nothing once the books were read: the comparison went
+        on to its end."""
+        comparing = threading.Event()
+        search = duplicates_dialog.duplicates.search
+        asked = []
+
+        def held(found, digest_of, stop):
+            asked.append(stop)
+            comparing.set()
+            stop.wait(5)
+            return search(found, digest_of, stop)
+        self.enterContext(unittest.mock.patch.object(
+            duplicates_dialog.duplicates, 'search', held))
+        self._held(self.library, self.first, self.same, self.other)
+        self.library.book_area.find_duplicates()
+        found, = [window for window in Gtk.Window.list_toplevels()
+                  if isinstance(window, duplicates_dialog.DuplicatesDialog)]
+        self.addCleanup(found.destroy)
+        self.assertTrue(wait_for(comparing.is_set))
+        self.assertTrue(wait_for(lambda: found._comparing))
+        found.response(Response.CANCEL)
+        self.assertTrue(asked[0].is_set(), 'the comparison not stopped')
+        self.assertFalse(found.get_widget_for_response(
+            Response.CANCEL).get_sensitive())
+        self.assertTrue(wait_for(lambda: found.finished, seconds=4))
+        self.assertIn('Stopped before all the books were compared.',
+                      found._status.get_text())
+        self.assertNotIn('not yet read', found._status.get_text())
+
     def test_a_row_activated_opens_its_book(self):
         found = self._found(self.first, self.same, self.longer, self.other)
         opened = self.enterContext(unittest.mock.patch.object(

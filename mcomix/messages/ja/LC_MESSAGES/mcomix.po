@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"POT-Creation-Date: 2026-12-12 22:27+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -2250,9 +2250,6 @@ msgstr "元の本を完全に削除"
 msgid "_Stop"
 msgstr "停止(_S)"
 
-msgid "open in the main window"
-msgstr "メインウィンドウで開いている"
-
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -2879,6 +2876,9 @@ msgstr "ゴミ箱が拒否しました: %s"
 msgid "there is no trash for it"
 msgstr "使えるゴミ箱がありません"
 
+msgid "open in the main window"
+msgstr "メインウィンドウで開いている"
+
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "シンボリックリンク(名前を変えるとリンク切れになります)"
@@ -3472,6 +3472,9 @@ msgstr[0] "%d 冊の本をライブラリーから削除しますか?"
 
 msgid "Their files are left where they are."
 msgstr "ファイルはそのまま残ります。"
+
+msgid "Stopped before all the books were compared."
+msgstr "すべての本を比較する前に停止しました。"
 
 msgid "Put All in a Collection"
 msgstr "すべてをコレクションに入れる"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"POT-Creation-Date: 2026-12-12 22:27+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -2268,9 +2268,6 @@ msgstr "Вилучити оригінали остаточно"
 msgid "_Stop"
 msgstr "С_топ"
 
-msgid "open in the main window"
-msgstr "відкрита в головному вікні"
-
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -2910,6 +2907,9 @@ msgstr "смітник відмовив: %s"
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "there is no trash for it"
 msgstr "для неї немає смітника"
+
+msgid "open in the main window"
+msgstr "відкрита в головному вікні"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "a symbolic link, which would no longer lead to it"
@@ -3554,6 +3554,9 @@ msgstr[2] "Вилучити %d книжок з бібліотеки?"
 
 msgid "Their files are left where they are."
 msgstr "Їхні файли залишаються на місці."
+
+msgid "Stopped before all the books were compared."
+msgstr "Зупинено до того, як усі книжки було порівняно."
 
 msgid "Put All in a Collection"
 msgstr "Помістити все в колекцію"

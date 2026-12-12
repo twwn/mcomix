@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"POT-Creation-Date: 2026-12-12 22:27+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -2257,9 +2257,6 @@ msgstr "מחיקת המקוריים לצמיתות"
 msgid "_Stop"
 msgstr "_עצירה"
 
-msgid "open in the main window"
-msgstr "פתוחה בחלון הראשי"
-
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -2884,6 +2881,9 @@ msgstr "האשפה דחתה אותו: %s"
 msgid "there is no trash for it"
 msgstr "אין עבורו אשפה"
 
+msgid "open in the main window"
+msgstr "פתוחה בחלון הראשי"
+
 #. TRANSLATORS: Why a book was left as it was, as the others.
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "קישור סמלי, שלא היה מוביל אליו עוד"
@@ -3506,6 +3506,9 @@ msgstr[1] "להסיר %d ספרים מהספרייה?"
 
 msgid "Their files are left where they are."
 msgstr "הקבצים שלהם נשארים במקומם."
+
+msgid "Stopped before all the books were compared."
+msgstr "נעצר לפני שכל הספרים הושוו."
 
 msgid "Put All in a Collection"
 msgstr "הכנס הכול לאוסף"
