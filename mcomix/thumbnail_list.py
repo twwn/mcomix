@@ -179,6 +179,14 @@ def _border(snapshot: Gtk.Snapshot, rect: Graphene.Rect, width: float,
     snapshot.append_border(outline, [width] * 4, [colour] * 4)
 
 
+def _cell_of(widget: Gtk.Widget | None) -> "_ThumbnailCell | None":
+    """The cell <widget>, picked under the pointer, is or lies in."""
+    if widget is None:
+        return None
+    return cast("_ThumbnailCell | None",
+                widget.get_ancestor(_ThumbnailCell))
+
+
 class _ThumbnailCell(Gtk.Box):
 
     """The widget one entry of a thumbnail view is built out of.
@@ -638,11 +646,8 @@ class _ThumbnailViewBase(widgets.Releasable):
     def position_at(self, x: float, y: float) -> int:
         """The position of the entry under (<x>, <y>), or -1 if none is."""
         picked = cast(Gtk.Widget, self).pick(x, y, Gtk.PickFlags.DEFAULT)
-        while picked is not None and not isinstance(picked, _ThumbnailCell):
-            picked = picked.get_parent()
-        if picked is None:
-            return -1
-        return picked.position
+        cell = _cell_of(picked)
+        return -1 if cell is None else cell.position
 
     def refresh(self) -> None:
         """Ask again for the thumbnails the cells on screen are missing.
@@ -1032,11 +1037,9 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
     def _position_at(self, x: float, y: float) -> int:
         """The position of the entry at <x>, <y>, or the end where
         none is."""
-        widget = self.pick(x, y, Gtk.PickFlags.DEFAULT)
-        while widget is not None and widget is not self:
-            if isinstance(widget, _ThumbnailCell) and widget.position >= 0:
-                return widget.position
-            widget = widget.get_parent()
+        cell = _cell_of(self.pick(x, y, Gtk.PickFlags.DEFAULT))
+        if cell is not None and cell.position >= 0:
+            return cell.position
         return self.model.get_n_items()
 
     def insert_item(self, position: int, item: ThumbnailItem) -> None:
