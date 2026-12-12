@@ -456,6 +456,15 @@ def no_trash() -> str:
     return _('there is no trash for it')
 
 
+def skip_if_open(path: str, open_book: str | None) -> None:
+    """Leave the book at <path> as it was where it is <open_book>, the
+    book open in the main window, which reads its pages as it shows
+    them."""
+    if open_book is not None \
+            and os.path.abspath(open_book) == os.path.abspath(path):
+        raise Skipped(_('open in the main window'))
+
+
 def can_repack(archive_type: "int | None") -> bool:
     """Whether a book of <archive_type> is one convert() can repack as
     a ZIP."""

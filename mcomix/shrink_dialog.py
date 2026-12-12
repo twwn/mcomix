@@ -300,10 +300,7 @@ class ShrinkDialog(Dialog):
         try:
             if path in self._left_out:
                 raise webp_books.Skipped(webp_books.no_trash())
-            open_book = self._open_book()
-            if open_book is not None and \
-                    os.path.abspath(open_book) == os.path.abspath(path):
-                raise webp_books.Skipped(_('open in the main window'))
+            webp_books.skip_if_open(path, self._open_book())
             return webp_books.survey(path, shrink, self._stop)
         except archive_packer.Cancelled:
             return None

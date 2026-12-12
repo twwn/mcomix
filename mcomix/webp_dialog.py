@@ -423,10 +423,7 @@ class _ProgressDialog(Dialog):
         def progress(fraction: float) -> None:
             self._fractions[index] = fraction
         try:
-            open_book = self._open_book()
-            if open_book is not None and \
-                    os.path.abspath(open_book) == os.path.abspath(path):
-                raise webp_books.Skipped(_('open in the main window'))
+            webp_books.skip_if_open(path, self._open_book())
             outcome = webp_books.convert(path, self._stop, progress,
                                          self._shrink, self._repack,
                                          self._without_damaged,

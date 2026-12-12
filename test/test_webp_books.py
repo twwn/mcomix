@@ -400,6 +400,18 @@ class DamagedTest(_BookTest):
 
 class SkippedTest(_BookTest):
 
+    def test_the_book_open_in_the_main_window_is_left_alone(self):
+        """The main window reads its pages as it shows them; the same
+        file named another way is the same book."""
+        path = os.path.join(self.tmp_dir, 'open.cbz')
+        with self.assertRaises(webp_books.Skipped) as raised:
+            webp_books.skip_if_open(
+                path, os.path.join(self.tmp_dir, '.', 'open.cbz'))
+        self.assertEqual('open in the main window', str(raised.exception))
+        self.assertFalse(raised.exception.damaged)
+        webp_books.skip_if_open(path, None)
+        webp_books.skip_if_open(path, os.path.join(self.tmp_dir, 'b.cbz'))
+
     def test_a_book_without_png_pages(self):
         """Nor GIF or JPEG pages: only pictures stored as they are."""
         webp = io.BytesIO()
