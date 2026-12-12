@@ -855,6 +855,14 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         """Give the keyboard to the covers."""
         self._covers.grab_focus()
 
+    def take_keyboard(self) -> None:
+        """Give the keyboard to the covers, the first picked out where
+        none is, so that the keys moving among them start from it."""
+        self._covers.grab_focus()
+        if (self._covers.selection.get_selection().is_empty()
+                and next(iter(self._each_item()), None) is not None):
+            self._covers.select_and_focus(0)
+
     def remove_books(self, book_ids: Iterable[int]) -> None:
         """Remove the books with <book_ids> from the _BookArea."""
         wanted = set(book_ids)

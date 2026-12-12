@@ -423,6 +423,16 @@ class ShelfKeysTest(_ShelfWindowTest):
                     self._press(keyval, Gdk.ModifierType.SHIFT_MASK))
         self.assertEqual([], self.executed)
 
+    def test_the_covers_have_the_keyboard_from_the_start(self):
+        """Page Down did nothing on the covers shown at start: nothing
+        had the keyboard, so the window took the key for a page."""
+        self.assertTrue(wait_for(self.window.shelf_has_focus))
+        selection = self.covers.selection
+        self.assertEqual([0], [i for i in range(selection.get_n_items())
+                               if selection.is_selected(i)])
+        self.assertEqual(Gdk.EVENT_PROPAGATE, self._press(Gdk.KEY_Page_Down))
+        self.assertEqual([], self.executed)
+
     def test_the_window_s_shortcuts_still_work_there(self):
         self.covers.grab_focus()
         self._press(Gdk.KEY_o, Gdk.ModifierType.CONTROL_MASK)

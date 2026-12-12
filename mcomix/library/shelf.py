@@ -258,6 +258,18 @@ class Shelf(Gtk.Box):
         self._search_bar.set_search_mode(True)
         self._search.grab_focus()
 
+    def take_keyboard(self) -> None:
+        """Give the keyboard to the covers, if there are any and no text
+        field has it.
+
+        Shown at start or once a book closes, the covers had no focus,
+        and the keys that move among them were the window's, which
+        turned pages there were not.
+        """
+        if (self.book_area.get_visible()
+                and not isinstance(self.main_window.get_focus(), Gtk.Text)):
+            self.book_area.take_keyboard()
+
     def search_has_focus(self) -> bool:
         """Whether the keyboard is on the search field.
 

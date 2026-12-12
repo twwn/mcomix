@@ -1206,6 +1206,7 @@ class MainWindow(Gtk.Window):
             if not self._shelf.get_visible():
                 self._shelf.show_books()
                 self._shelf.set_visible(True)
+                self._shelf.take_keyboard()
         elif self._shelf is not None:
             self._shelf.set_visible(False)
         return False
