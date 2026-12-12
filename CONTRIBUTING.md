@@ -35,6 +35,7 @@ Welcome, and a good first pull request. Issues labelled [help wanted](https://gi
 - Code moved unchanged is said to be moved, in the commit message.
 - The floors hold: Python 3.12, PyGObject 3.46, Pillow 10.1 ([Install](docs/install.md)). CI's `floors` job runs them.
 - No GTK 3 idioms and no deprecated GTK 4 calls.
+- [Finding a clean-up](docs/development.md#finding-a-clean-up) says where earlier ones were found, which tools help, and gives a prompt for an AI assistant.
 - [Writing code](docs/development.md#writing-code) lists what earlier refactors taught.
 
 ## Ask a question

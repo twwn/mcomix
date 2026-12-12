@@ -123,6 +123,38 @@ What the refactors and speed-ups of the program taught, so it is not written aga
 - Keep steps that run in order, such as the preferences' migrations, in that order in the code.
 - A confirmation's two buttons come from `Dialog.add_confirmation_buttons()`: the answer that changes nothing first, pressed by Enter, then the one that acts, drawn as destructive.
 
+## Finding a clean-up
+
+Where earlier clean-ups were found, and how to show one changes nothing.
+
+Where to look:
+
+- Code doing by hand what Python, GLib, GTK or `mcomix/tools.py` and `mcomix/widgets.py` do: GLib source ids kept by hand (`widgets.Timer`), a loop that is `any()` or `all()`, a path built by string.
+- Walks into a GTK widget's internal children, which break when GTK changes them.
+- One state kept in several flags or attributes that must agree.
+- Copies too short for `test/test_copies.py`: lower its `MINIMUM_NODES` (30) for a local run.
+- Code nothing reads, and branches no test reaches.
+
+Tools, none of them dependencies of MComix. Most of what they report is noise (ruff alone reports about 800 here): read it, do not apply it.
+
+```bash
+ruff check --select FURB,SIM,PERF,UP mcomix/ test/
+refurb mcomix/                 # a few minutes
+radon cc -nc -s mcomix/        # the most complex functions
+env -u DISPLAY -u WAYLAND_DISPLAY pylint mcomix/
+pyscn analyze --no-open mcomix/ # duplication, dead code, coupling
+```
+
+Showing it changes nothing:
+
+- Before the change, break the code it touches and see a test fail; where none does, add that test first. mutmut does it for modules whose tests need no display.
+- Code moved unchanged: compare `ast.dump()` of the old and the new body.
+- A speed-up: time it before and after in one process, at a size users have, such as a folder of thousands of files.
+
+An AI assistant finds candidates quickly, and about half of them do not hold. Check each in the code before changing it. A prompt that has worked:
+
+> Read mcomix/FILE and the tests that cover it. Find code that is longer than what it does: hand-written versions of what the Python standard library, GLib/GTK or mcomix/tools.py and mcomix/widgets.py already do; walks through a GTK widget's internal children; one state kept in several flags or attributes that must agree; a function body written twice; code nothing reads; nested main loops or callback chains that one asynchronous call replaces. Leave out style and naming. For each finding give file:line with the code quoted, the simpler form, the oldest version it needs (Python 3.12, PyGObject 3.46, GTK 4.14, Pillow 10.1), and the test that holds the behaviour, or say that none does. Report only what you have traced in the code.
+
 ## Layout
 
 Path | What
