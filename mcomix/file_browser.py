@@ -71,9 +71,15 @@ def recent_files_enabled() -> bool:
     return settings is None or settings.props.gtk_recent_files_enabled
 
 
+#: Read once: each read of an attribute of Gio goes through PyGObject's
+#: module proxy, and the sorters ask is_folder() tens of thousands of
+#: times over a large folder.
+_DIRECTORY = Gio.FileType.DIRECTORY
+
+
 def is_folder(info: Gio.FileInfo) -> bool:
     """Whether <info> describes a folder, or a link to one."""
-    return info.get_file_type() == Gio.FileType.DIRECTORY
+    return info.get_file_type() == _DIRECTORY
 
 
 def thumbnail_of(info: Gio.FileInfo) -> str | None:
@@ -213,8 +219,10 @@ def _sorter(key: Callable[[Gio.FileInfo], "tools.SupportsLessThan"]
     expression.  The keys are cheap to read, and the names' are kept.
     """
     def compare(left: object, right: object, _data: object) -> int:
-        first = key(cast(Gio.FileInfo, left))
-        second = key(cast(Gio.FileInfo, right))
+        # The type named as a string: cast() would otherwise look
+        # Gio.FileInfo up through PyGObject's module proxy at each call.
+        first = key(cast('Gio.FileInfo', left))
+        second = key(cast('Gio.FileInfo', right))
         return int(second < first) - int(first < second)
     return Gtk.CustomSorter.new(compare)
 
