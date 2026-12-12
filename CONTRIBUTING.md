@@ -18,11 +18,24 @@ python -m mypy mcomix
 
 ## Change
 
-- One change per pull request, with a test that fails without it.
+- One change per pull request. A fix comes with a test that fails without it.
 - Docs under `docs/` follow the change.
 - New strings go into every catalogue: [Translations](docs/development.md#translations).
 - Commit subjects start with a type (`fix:`, `feat:`, `perf:`, `refactor:`, `test:`, `docs:`, `i18n:`, `build:`, `chore:`) and say what was wrong.
 - Write briefly: one fact per line.
+
+## Clean up, refactor, speed up
+
+Welcome, and a good first pull request. Issues labelled [help wanted](https://github.com/twwn/mcomix/labels/help%20wanted) or [good first issue](https://github.com/twwn/mcomix/labels/good%20first%20issue) name some; others you find are welcome too.
+
+- What fits: code doing by hand what Python, GLib, GTK or `mcomix/tools.py` already does; walks into a widget's internal children; one state kept in several flags that must agree; a function written twice; code nothing reads; a slow path.
+- Behaviour stays the same: the same tests pass before and after, none removed.
+- Where no test covers the code, first add one that fails when the code is broken, in a commit of its own.
+- A speed-up gives its numbers before and after, and how they were taken.
+- Code moved unchanged is said to be moved, in the commit message.
+- The floors hold: Python 3.12, PyGObject 3.46, Pillow 10.1 ([Install](docs/install.md)). CI's `floors` job runs them.
+- No GTK 3 idioms and no deprecated GTK 4 calls.
+- [Writing code](docs/development.md#writing-code) lists what earlier refactors taught.
 
 ## Ask a question
 

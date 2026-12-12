@@ -84,7 +84,7 @@ The GTK 4 port is offered back upstream.
 
 ## Contributing
 
-Issues and pull requests are welcome: see [Contributing](https://github.com/twwn/mcomix/blob/main/CONTRIBUTING.md) and [Development](https://github.com/twwn/mcomix/blob/main/docs/development.md).
+Issues and pull requests are welcome, clean-ups, refactors and speed-ups among them: see [Contributing](https://github.com/twwn/mcomix/blob/main/CONTRIBUTING.md) and [Development](https://github.com/twwn/mcomix/blob/main/docs/development.md).
 Questions go to [Discussions](https://github.com/twwn/mcomix/discussions).
 
 ## Credits
