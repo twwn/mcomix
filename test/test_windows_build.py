@@ -165,20 +165,20 @@ class SpecDataTest(MComixTest):
 
     def test_every_catalogue_is_packed_compiled(self):
         """Git carries the .po alone; the bundle has the .mo gettext
-        reads, compiled into PyInstaller's work folder."""
+        reads, compiled into PyInstaller's work folder and xz-compressed."""
         top = os.path.dirname(WIN32)
         sources = sorted(glob.glob(os.path.join(
             top, 'mcomix', 'messages', '*', 'LC_MESSAGES', 'mcomix.po')))
         self.assertGreater(len(sources), 20)
         packed = {folder: source for source, folder
                   in self._run_spec()['Analysis']['datas']
-                  if source.endswith('.mo')}
+                  if source.endswith(catalogues.PACKED_NAME)}
         for source in sources:
             folder = os.path.relpath(os.path.dirname(source), top)
             self.assertIn(folder, packed)
             with open(packed[folder], 'rb') as compiled:
                 self.assertEqual(catalogues.compile_po(source),
-                                 compiled.read())
+                                 catalogues.unpack(compiled.read()))
 
     def test_pymupdf_is_packed_with_the_record_of_its_version(self):
         """Without it pdf_multi.installed_version() has to import

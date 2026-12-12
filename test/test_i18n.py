@@ -125,11 +125,13 @@ class LanguageTest(MComixTest):
         self.assertEqual('Bild', i18n._('Image'))
 
     def test_a_build_reads_the_mo_it_carries(self):
-        """A build carries the .mo setup.py compiled and no .po; a .po
-        beside a .mo wins, so a stale .mo in a checkout is never read."""
+        """A build carries the .mo setup.py compiled, xz-compressed, and
+        no .po; a .po beside it wins, so a stale one in a checkout is
+        never read."""
         def mo(text):
-            return catalogues.compile_mo({'': 'Content-Type: text/plain; '
-                                          'charset=UTF-8\n', 'Image': text})
+            return catalogues.pack(catalogues.compile_mo(
+                {'': 'Content-Type: text/plain; charset=UTF-8\n',
+                 'Image': text}))
 
         def resources(found):
             def get_data(package, resource):
@@ -139,7 +141,8 @@ class LanguageTest(MComixTest):
             return unittest.mock.patch.object(pkgutil, 'get_data', get_data)
 
         folder = os.path.join('messages', 'de', 'LC_MESSAGES')
-        built = {os.path.join(folder, 'mcomix.mo'): mo('aus der .mo')}
+        built = {os.path.join(folder, catalogues.PACKED_NAME):
+                 mo('aus der .mo')}
         with resources(built):
             i18n.install_gettext('de')
         self.assertEqual('aus der .mo', i18n._('Image'))

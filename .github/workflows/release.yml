@@ -150,12 +150,12 @@ jobs:
       # it cannot render.  And a wheel short of a file Git has under
       # mcomix/ - a picture, a catalogue - which would install a MComix
       # that fails when it reaches for it.  The wheel carries each
-      # catalogue compiled, as the .mo setup.py makes of the .po Git has,
-      # and neither the .po nor the template.
+      # catalogue compiled, as the .mo.xz setup.py makes of the .po Git
+      # has, and neither the .po nor the template.
       - name: Check the sdist and the wheel
         run: |
           python -m twine check --strict pypi/mcomix-*
-          git ls-files mcomix | grep -v '\.pot$' | sed 's/\.po$/.mo/' | sort > tracked.txt
+          git ls-files mcomix | grep -v '\.pot$' | sed 's/\.po$/.mo.xz/' | sort > tracked.txt
           python -m zipfile -l pypi/mcomix-*.whl | awk 'NR > 1 && $1 ~ /^mcomix\// { print $1 }' | sort > packed.txt
           if missing=$(comm -23 tracked.txt packed.txt) && [ -n "$missing" ]; then
             echo "::error::The wheel leaves out files of mcomix/:"

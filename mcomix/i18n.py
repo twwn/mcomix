@@ -223,9 +223,9 @@ def _catalogue(lang: str, domain: str) -> bytes | None:
 
     Looked up by hand, since gettext does not read packaged resources.
     A checkout carries the .po alone and compiles it here, in a few
-    milliseconds; a build carries the .mo it compiled (setup.py) and no
-    .po. The .po comes first, so a .mo left beside it is never staler
-    than the catalogue."""
+    milliseconds; a build carries the .mo it compiled, xz-compressed
+    (setup.py), and no .po. The .po comes first, so a compiled one left
+    beside it is never staler than the catalogue."""
     folder = os.path.join('messages', lang, 'LC_MESSAGES')
     try:
         source = pkgutil.get_data('mcomix', os.path.join(folder, domain + '.po'))
@@ -234,9 +234,11 @@ def _catalogue(lang: str, domain: str) -> bytes | None:
     if source is not None:
         return catalogues.compile_mo(catalogues.parse(source.decode('utf-8')))
     try:
-        return pkgutil.get_data('mcomix', os.path.join(folder, domain + '.mo'))
+        packed = pkgutil.get_data(
+            'mcomix', os.path.join(folder, catalogues.PACKED_NAME))
     except FileNotFoundError:
         return None
+    return None if packed is None else catalogues.unpack(packed)
 
 
 def get_language() -> str:

@@ -2,8 +2,8 @@
 
 Everything else about the build is in pyproject.toml.  Git carries each
 catalogue as a .po file alone; the wheel carries the .mo gettext reads
-instead, compiled by mcomix/catalogues.py, which is loaded by path
-because MComix is not installed yet when this runs.
+instead, compiled and xz-compressed by mcomix/catalogues.py, which is
+loaded by path because MComix is not installed yet when this runs.
 """
 
 import glob
@@ -24,10 +24,13 @@ def _catalogues():
     return module
 
 
+CATALOGUES = _catalogues()
+
+
 class BuildPy(build_py):
 
-    """Writes mcomix/messages/<lang>/LC_MESSAGES/mcomix.mo into the build
-    for every .po beside it.  An editable install reads the .po
+    """Writes mcomix/messages/<lang>/LC_MESSAGES/mcomix.mo.xz into the
+    build for every .po.  An editable install reads the .po
     instead, as a checkout does."""
 
     def _sources(self):
@@ -35,19 +38,18 @@ class BuildPy(build_py):
             HERE, 'mcomix', 'messages', '*', 'LC_MESSAGES', '*.po')))
 
     def _target(self, source):
-        relative = os.path.relpath(source, HERE)[:-len('.po')] + '.mo'
-        return os.path.join(self.build_lib, relative)
+        folder = os.path.relpath(os.path.dirname(source), HERE)
+        return os.path.join(self.build_lib, folder, CATALOGUES.PACKED_NAME)
 
     def run(self):
         super().run()
         if self.editable_mode:
             return
-        catalogues = _catalogues()
         for source in self._sources():
             target = self._target(source)
             os.makedirs(os.path.dirname(target), exist_ok=True)
             with open(target, 'wb') as compiled:
-                compiled.write(catalogues.compile_po(source))
+                compiled.write(CATALOGUES.pack(CATALOGUES.compile_po(source)))
 
     def get_outputs(self, include_bytecode=True):
         return (super().get_outputs(include_bytecode)

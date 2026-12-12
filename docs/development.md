@@ -145,7 +145,7 @@ Path | What
 
 A new or changed translatable string needs two kinds of file updated: the template `mcomix/messages/mcomix.pot`, and every catalogue, `mcomix/messages/*/LC_MESSAGES/mcomix.po`.
 `test/test_messages.py` fails until they agree with the source.
-Git carries no compiled `.mo`: `mcomix/catalogues.py` compiles each catalogue when MComix is built (`setup.py`, and `win32/mcomix.spec` for the Windows packages), and when it starts from a checkout. It writes what `msgfmt --no-hash` writes, which the tests check.
+Git carries no compiled `.mo`: `mcomix/catalogues.py` compiles each catalogue when MComix is built, and stores it xz-compressed as `mcomix.mo.xz` (`setup.py`, and `win32/mcomix.spec` for the Windows packages). It also compiles them when MComix starts from a checkout. It writes what `msgfmt --no-hash` writes, which the tests check.
 From the repository's root, with GNU gettext:
 
 ```bash
