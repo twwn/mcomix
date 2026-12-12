@@ -21,13 +21,14 @@
 - **Opens everything** – images, folders, CBZ/ZIP, CBR/RAR (split volumes too), CB7/7z, CBT/tar, LHA, CBP/PDF, DjVu, EPUB, AZW3, KFX and TIFFs of several pages.
 - **Reads your way** – single or double page, one continuous strip for webtoons, manga right-to-left, fit to width, height or both, and smart scrolling that walks a page in reading order.
 - **Finds the way** – chapters from an EPUB's contents, a PDF's outline or a ComicInfo.xml; Back and Forward after a jump; with no book open, the covers of the books last read.
+- **Picks books by their covers** – the Open window shows the cover and details of the book picked, lists books or shows their thumbnails, and finds books in the folders below.
 - **Sharp pages** – Lanczos scaling with no moiré on screentones, and the plain margins of scans cropped away.
 - **Edits books** – rename, reorder, swap, turn and delete pages while reading or in the archive editor, with undo. The archive is written back in its own format or as a ZIP, with a ComicInfo.xml.
 - **Library** – collections, reading lists, covers, reading progress and watched folders that follow a moved book. Search word by word, show only unread, started or finished books, rename and move books with their bookmarks.
 - **Frees up space** – finds duplicate books, even scanned again or resized. Makes pages smaller without loss, shrinks oversized scans, and repacks books as ZIPs that read fast.
 - **Looks at home** – follows your light or dark theme, with a pitch-black variant for OLED screens.
 - **Speaks your language** – 24 complete translations.
-- **Plus** bookmarks, a magnifying lens, image enhancement and your own external commands.
+- **Plus** bookmarks, printing, a magnifying lens, image enhancement and your own external commands.
 
 ## Install
 
@@ -75,7 +76,7 @@ All pages: [docs](https://github.com/twwn/mcomix/blob/main/docs/README.md).
 
 MComix continues [Comix](https://comix.sourceforge.net/), which stopped in 2009. This repository takes [MComix 3](https://sourceforge.net/projects/mcomix/) from GTK 3 to GTK 4 and keeps going:
 
-- **Modern code** – Python 3.12+, fully typed (`mypy --strict`), and a large test suite run on every push, at the newest Python and at the oldest supported dependencies.
+- **Modern code** – Python 3.12+, fully typed (`mypy --strict`), no deprecated GTK 4 calls, and a large test suite run on every push, at the newest Python and at the oldest supported dependencies.
 - **Faster** – adding books to the library is hundreds of times quicker, watched-folder scans over ten times, and animated pages play at their full frame rate.
 - **Sturdier** – hundreds of fixes, from lost settings and garbled file names to PDFs past page 9,999.
 
