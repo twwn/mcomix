@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -2316,38 +2316,38 @@ msgstr "_Ispis…"
 msgid "What to print"
 msgstr "Što ispisati"
 
-msgid "The view as shown"
-msgstr "Prikaz onako kako je prikazan"
+msgid "The _view as shown"
+msgstr "_Prikaz onako kako je prikazan"
 
-msgid "The current page"
-msgstr "Trenutna stranica"
+msgid "The current pa_ge"
+msgstr "_Trenutna stranica"
 
-msgid "These pages:"
-msgstr "Ove stranice:"
+msgid "_These pages:"
+msgstr "Ove _stranice:"
 
 msgid "On each sheet"
 msgstr "Na svakom listu"
 
-msgid "One page"
-msgstr "Jedna stranica"
+msgid "_One page"
+msgstr "_Jedna stranica"
 
-msgid "Two facing pages"
-msgstr "Dvije susjedne stranice"
+msgid "T_wo facing pages"
+msgstr "D_vije susjedne stranice"
 
-msgid "The spread as shown"
-msgstr "Dvostruka stranica kako je prikazana"
+msgid "The _spread as shown"
+msgstr "Dvostruka stranica _kako je prikazana"
 
 msgid "Size on the sheet"
 msgstr "Veličina na listu"
 
-msgid "The whole page"
-msgstr "Cijela stranica"
+msgid "The w_hole page"
+msgstr "_Cijela stranica"
 
-msgid "Fill the width"
-msgstr "Ispuni širinu"
+msgid "_Fill the width"
+msgstr "Ispuni _širinu"
 
-msgid "Actual size"
-msgstr "Stvarna veličina"
+msgid "_Actual size"
+msgstr "Stv_arna veličina"
 
 #, python-format
 msgid "%d sheet"
@@ -4204,6 +4204,33 @@ msgstr "S poddirektorijima"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#~ msgid "The view as shown"
+#~ msgstr "Prikaz onako kako je prikazan"
+
+#~ msgid "The current page"
+#~ msgstr "Trenutna stranica"
+
+#~ msgid "These pages:"
+#~ msgstr "Ove stranice:"
+
+#~ msgid "One page"
+#~ msgstr "Jedna stranica"
+
+#~ msgid "Two facing pages"
+#~ msgstr "Dvije susjedne stranice"
+
+#~ msgid "The spread as shown"
+#~ msgstr "Dvostruka stranica kako je prikazana"
+
+#~ msgid "The whole page"
+#~ msgstr "Cijela stranica"
+
+#~ msgid "Fill the width"
+#~ msgstr "Ispuni širinu"
+
+#~ msgid "Actual size"
+#~ msgstr "Stvarna veličina"
 
 #~ msgid "Show hidden files"
 #~ msgstr "Prikaži skrivene datoteke"

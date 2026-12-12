@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -2342,38 +2342,38 @@ msgstr "Пе_чать…"
 msgid "What to print"
 msgstr "Что печатать"
 
-msgid "The view as shown"
-msgstr "Вид как на экране"
+msgid "The _view as shown"
+msgstr "Вид как на _экране"
 
-msgid "The current page"
-msgstr "Текущая страница"
+msgid "The current pa_ge"
+msgstr "Текущая _страница"
 
-msgid "These pages:"
-msgstr "Эти страницы:"
+msgid "_These pages:"
+msgstr "Эт_и страницы:"
 
 msgid "On each sheet"
 msgstr "На каждом листе"
 
-msgid "One page"
-msgstr "Одна страница"
+msgid "_One page"
+msgstr "_Одна страница"
 
-msgid "Two facing pages"
-msgstr "Две соседние страницы"
+msgid "T_wo facing pages"
+msgstr "_Две соседние страницы"
 
-msgid "The spread as shown"
-msgstr "Разворот как на экране"
+msgid "The _spread as shown"
+msgstr "_Разворот как на экране"
 
 msgid "Size on the sheet"
 msgstr "Размер на листе"
 
-msgid "The whole page"
-msgstr "Страница целиком"
+msgid "The w_hole page"
+msgstr "Страница _целиком"
 
-msgid "Fill the width"
-msgstr "По ширине листа"
+msgid "_Fill the width"
+msgstr "По _ширине листа"
 
-msgid "Actual size"
-msgstr "Реальный размер"
+msgid "_Actual size"
+msgstr "Р_еальный размер"
 
 #, python-format
 msgid "%d sheet"
@@ -4256,6 +4256,33 @@ msgstr "С подкаталогами"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#~ msgid "The view as shown"
+#~ msgstr "Вид как на экране"
+
+#~ msgid "The current page"
+#~ msgstr "Текущая страница"
+
+#~ msgid "These pages:"
+#~ msgstr "Эти страницы:"
+
+#~ msgid "One page"
+#~ msgstr "Одна страница"
+
+#~ msgid "Two facing pages"
+#~ msgstr "Две соседние страницы"
+
+#~ msgid "The spread as shown"
+#~ msgstr "Разворот как на экране"
+
+#~ msgid "The whole page"
+#~ msgstr "Страница целиком"
+
+#~ msgid "Fill the width"
+#~ msgstr "По ширине листа"
+
+#~ msgid "Actual size"
+#~ msgstr "Реальный размер"
 
 #~ msgid "Show hidden files"
 #~ msgstr "Показывать скрытые файлы"

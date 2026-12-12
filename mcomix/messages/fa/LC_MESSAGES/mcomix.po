@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -2223,38 +2223,38 @@ msgstr "_چاپ…"
 msgid "What to print"
 msgstr "چه چیزی چاپ شود"
 
-msgid "The view as shown"
-msgstr "نما به‌همان‌صورت که نشان داده می‌شود"
+msgid "The _view as shown"
+msgstr "نما به‌_همان‌صورت که نشان داده می‌شود"
 
-msgid "The current page"
-msgstr "صفحهٔ فعلی"
+msgid "The current pa_ge"
+msgstr "_صفحهٔ فعلی"
 
-msgid "These pages:"
-msgstr "این صفحه‌ها:"
+msgid "_These pages:"
+msgstr "ا_ین صفحه‌ها:"
 
 msgid "On each sheet"
 msgstr "روی هر برگ"
 
-msgid "One page"
-msgstr "یک صفحه"
+msgid "_One page"
+msgstr "ی_ک صفحه"
 
-msgid "Two facing pages"
-msgstr "دو صفحهٔ روبه‌رو"
+msgid "T_wo facing pages"
+msgstr "دو صفحهٔ _روبه‌رو"
 
-msgid "The spread as shown"
-msgstr "دو صفحه‌ای به‌همان‌صورت که نشان داده می‌شود"
+msgid "The _spread as shown"
+msgstr "دو صفحه‌ای به‌همان‌صورت که _نشان داده می‌شود"
 
 msgid "Size on the sheet"
 msgstr "اندازه روی برگ"
 
-msgid "The whole page"
-msgstr "کل صفحه"
+msgid "The w_hole page"
+msgstr "ک_ل صفحه"
 
-msgid "Fill the width"
-msgstr "پر کردن عرض"
+msgid "_Fill the width"
+msgstr "_پر کردن عرض"
 
-msgid "Actual size"
-msgstr "اندازهٔ واقعی"
+msgid "_Actual size"
+msgstr "اندازهٔ _واقعی"
 
 #, python-format
 msgid "%d sheet"
@@ -4044,6 +4044,33 @@ msgstr "همراه با زیرشاخه‌ها"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "The view as shown"
+#~ msgstr "نما به‌همان‌صورت که نشان داده می‌شود"
+
+#~ msgid "The current page"
+#~ msgstr "صفحهٔ فعلی"
+
+#~ msgid "These pages:"
+#~ msgstr "این صفحه‌ها:"
+
+#~ msgid "One page"
+#~ msgstr "یک صفحه"
+
+#~ msgid "Two facing pages"
+#~ msgstr "دو صفحهٔ روبه‌رو"
+
+#~ msgid "The spread as shown"
+#~ msgstr "دو صفحه‌ای به‌همان‌صورت که نشان داده می‌شود"
+
+#~ msgid "The whole page"
+#~ msgstr "کل صفحه"
+
+#~ msgid "Fill the width"
+#~ msgstr "پر کردن عرض"
+
+#~ msgid "Actual size"
+#~ msgstr "اندازهٔ واقعی"
 
 #~ msgid "Show hidden files"
 #~ msgstr "نمایش پرونده‌های مخفی"

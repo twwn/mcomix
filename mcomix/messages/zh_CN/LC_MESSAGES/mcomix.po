@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -1926,38 +1926,38 @@ msgstr "打印(_P)…"
 msgid "What to print"
 msgstr "打印内容"
 
-msgid "The view as shown"
-msgstr "当前显示的视图"
+msgid "The _view as shown"
+msgstr "当前显示的视图(_V)"
 
-msgid "The current page"
-msgstr "当前页面"
+msgid "The current pa_ge"
+msgstr "当前页面(_G)"
 
-msgid "These pages:"
-msgstr "这些页面："
+msgid "_These pages:"
+msgstr "这些页面(_T)："
 
 msgid "On each sheet"
 msgstr "每张纸上"
 
-msgid "One page"
-msgstr "单页"
+msgid "_One page"
+msgstr "单页(_O)"
 
-msgid "Two facing pages"
-msgstr "两个相对页面"
+msgid "T_wo facing pages"
+msgstr "两个相对页面(_W)"
 
-msgid "The spread as shown"
-msgstr "当前显示的双页"
+msgid "The _spread as shown"
+msgstr "当前显示的双页(_S)"
 
 msgid "Size on the sheet"
 msgstr "在纸张上的大小"
 
-msgid "The whole page"
-msgstr "整页"
+msgid "The w_hole page"
+msgstr "整页(_H)"
 
-msgid "Fill the width"
-msgstr "充满宽度"
+msgid "_Fill the width"
+msgstr "充满宽度(_F)"
 
-msgid "Actual size"
-msgstr "实际大小"
+msgid "_Actual size"
+msgstr "实际大小(_A)"
 
 #, python-format
 msgid "%d sheet"
@@ -3481,6 +3481,33 @@ msgstr "包含子目录"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "当打开收藏库时自动扫描新书(_O)"
+
+#~ msgid "The view as shown"
+#~ msgstr "当前显示的视图"
+
+#~ msgid "The current page"
+#~ msgstr "当前页面"
+
+#~ msgid "These pages:"
+#~ msgstr "这些页面："
+
+#~ msgid "One page"
+#~ msgstr "单页"
+
+#~ msgid "Two facing pages"
+#~ msgstr "两个相对页面"
+
+#~ msgid "The spread as shown"
+#~ msgstr "当前显示的双页"
+
+#~ msgid "The whole page"
+#~ msgstr "整页"
+
+#~ msgid "Fill the width"
+#~ msgstr "充满宽度"
+
+#~ msgid "Actual size"
+#~ msgstr "实际大小"
 
 #~ msgid "Show hidden files"
 #~ msgstr "显示隐藏文件"

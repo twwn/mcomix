@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -2006,38 +2006,38 @@ msgstr "Spausdin_ti…"
 msgid "What to print"
 msgstr "Ką spausdinti"
 
-msgid "The view as shown"
-msgstr "Rodinys, kaip rodomas"
+msgid "The _view as shown"
+msgstr "_Rodinys, kaip rodomas"
 
-msgid "The current page"
-msgstr "Dabartinis puslapis"
+msgid "The current pa_ge"
+msgstr "_Dabartinis puslapis"
 
-msgid "These pages:"
-msgstr "Šie puslapiai:"
+msgid "_These pages:"
+msgstr "Šie _puslapiai:"
 
 msgid "On each sheet"
 msgstr "Kiekviename lape"
 
-msgid "One page"
-msgstr "Vienas puslapis"
+msgid "_One page"
+msgstr "_Vienas puslapis"
 
-msgid "Two facing pages"
-msgstr "Du greta esantys puslapiai"
+msgid "T_wo facing pages"
+msgstr "Du _greta esantys puslapiai"
 
-msgid "The spread as shown"
-msgstr "Dviejų puslapių vaizdas, kaip rodomas"
+msgid "The _spread as shown"
+msgstr "Dv_iejų puslapių vaizdas, kaip rodomas"
 
 msgid "Size on the sheet"
 msgstr "Dydis lape"
 
-msgid "The whole page"
-msgstr "Visas puslapis"
+msgid "The w_hole page"
+msgstr "Vi_sas puslapis"
 
-msgid "Fill the width"
-msgstr "Užpildyti plotį"
+msgid "_Fill the width"
+msgstr "_Užpildyti plotį"
 
-msgid "Actual size"
-msgstr "Faktinis dydis"
+msgid "_Actual size"
+msgstr "_Faktinis dydis"
 
 #, python-format
 msgid "%d sheet"
@@ -3667,6 +3667,33 @@ msgstr "Su poaplankiais"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "The view as shown"
+#~ msgstr "Rodinys, kaip rodomas"
+
+#~ msgid "The current page"
+#~ msgstr "Dabartinis puslapis"
+
+#~ msgid "These pages:"
+#~ msgstr "Šie puslapiai:"
+
+#~ msgid "One page"
+#~ msgstr "Vienas puslapis"
+
+#~ msgid "Two facing pages"
+#~ msgstr "Du greta esantys puslapiai"
+
+#~ msgid "The spread as shown"
+#~ msgstr "Dviejų puslapių vaizdas, kaip rodomas"
+
+#~ msgid "The whole page"
+#~ msgstr "Visas puslapis"
+
+#~ msgid "Fill the width"
+#~ msgstr "Užpildyti plotį"
+
+#~ msgid "Actual size"
+#~ msgstr "Faktinis dydis"
 
 #~ msgid "Show hidden files"
 #~ msgstr "Rodyti paslėptus failus"

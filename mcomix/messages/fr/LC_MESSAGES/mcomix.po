@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -2042,38 +2042,38 @@ msgstr "_Imprimer…"
 msgid "What to print"
 msgstr "Contenu à imprimer"
 
-msgid "The view as shown"
-msgstr "La vue telle qu'affichée"
+msgid "The _view as shown"
+msgstr "La vue _telle qu'affichée"
 
-msgid "The current page"
-msgstr "La page actuelle"
+msgid "The current pa_ge"
+msgstr "La _page actuelle"
 
-msgid "These pages:"
-msgstr "Ces pages :"
+msgid "_These pages:"
+msgstr "_Ces pages :"
 
 msgid "On each sheet"
 msgstr "Sur chaque feuille"
 
-msgid "One page"
-msgstr "Une page"
+msgid "_One page"
+msgstr "_Une page"
 
-msgid "Two facing pages"
-msgstr "Deux pages en vis-à-vis"
+msgid "T_wo facing pages"
+msgstr "_Deux pages en vis-à-vis"
 
-msgid "The spread as shown"
-msgstr "La double page telle qu'affichée"
+msgid "The _spread as shown"
+msgstr "_La double page telle qu'affichée"
 
 msgid "Size on the sheet"
 msgstr "Taille sur la feuille"
 
-msgid "The whole page"
-msgstr "La page entière"
+msgid "The w_hole page"
+msgstr "La page _entière"
 
-msgid "Fill the width"
-msgstr "Remplir la largeur"
+msgid "_Fill the width"
+msgstr "_Remplir la largeur"
 
-msgid "Actual size"
-msgstr "Taille réelle"
+msgid "_Actual size"
+msgstr "Taille r_éelle"
 
 #, python-format
 msgid "%d sheet"
@@ -3710,6 +3710,33 @@ msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Rechercher automatiquement les nouveaux livres à l'_ouverture de la "
 "bibliothèque"
+
+#~ msgid "The view as shown"
+#~ msgstr "La vue telle qu'affichée"
+
+#~ msgid "The current page"
+#~ msgstr "La page actuelle"
+
+#~ msgid "These pages:"
+#~ msgstr "Ces pages :"
+
+#~ msgid "One page"
+#~ msgstr "Une page"
+
+#~ msgid "Two facing pages"
+#~ msgstr "Deux pages en vis-à-vis"
+
+#~ msgid "The spread as shown"
+#~ msgstr "La double page telle qu'affichée"
+
+#~ msgid "The whole page"
+#~ msgstr "La page entière"
+
+#~ msgid "Fill the width"
+#~ msgstr "Remplir la largeur"
+
+#~ msgid "Actual size"
+#~ msgstr "Taille réelle"
 
 #~ msgid "Show hidden files"
 #~ msgstr "Afficher les fichiers cachés"

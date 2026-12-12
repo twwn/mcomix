@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -2016,38 +2016,38 @@ msgstr "_Nyomtatás…"
 msgid "What to print"
 msgstr "Nyomtatandó tartalom"
 
-msgid "The view as shown"
-msgstr "A nézet a látottak szerint"
+msgid "The _view as shown"
+msgstr "A nézet a _látottak szerint"
 
-msgid "The current page"
-msgstr "Az aktuális oldal"
+msgid "The current pa_ge"
+msgstr "Az _aktuális oldal"
 
-msgid "These pages:"
-msgstr "Ezek az oldalak:"
+msgid "_These pages:"
+msgstr "_Ezek az oldalak:"
 
 msgid "On each sheet"
 msgstr "Minden lapon"
 
-msgid "One page"
-msgstr "Egy oldal"
+msgid "_One page"
+msgstr "Egy _oldal"
 
-msgid "Two facing pages"
-msgstr "Két szemben lévő oldal"
+msgid "T_wo facing pages"
+msgstr "Két _szemben lévő oldal"
 
-msgid "The spread as shown"
-msgstr "A kétoldalas nézet a látottak szerint"
+msgid "The _spread as shown"
+msgstr "A _kétoldalas nézet a látottak szerint"
 
 msgid "Size on the sheet"
 msgstr "Méret a lapon"
 
-msgid "The whole page"
-msgstr "A teljes oldal"
+msgid "The w_hole page"
+msgstr "A _teljes oldal"
 
-msgid "Fill the width"
-msgstr "Szélesség kitöltése"
+msgid "_Fill the width"
+msgstr "S_zélesség kitöltése"
 
-msgid "Actual size"
-msgstr "Tényleges méret"
+msgid "_Actual size"
+msgstr "Tényleges _méret"
 
 #, python-format
 msgid "%d sheet"
@@ -3672,6 +3672,33 @@ msgstr "Almappákkal együtt"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "The view as shown"
+#~ msgstr "A nézet a látottak szerint"
+
+#~ msgid "The current page"
+#~ msgstr "Az aktuális oldal"
+
+#~ msgid "These pages:"
+#~ msgstr "Ezek az oldalak:"
+
+#~ msgid "One page"
+#~ msgstr "Egy oldal"
+
+#~ msgid "Two facing pages"
+#~ msgstr "Két szemben lévő oldal"
+
+#~ msgid "The spread as shown"
+#~ msgstr "A kétoldalas nézet a látottak szerint"
+
+#~ msgid "The whole page"
+#~ msgstr "A teljes oldal"
+
+#~ msgid "Fill the width"
+#~ msgstr "Szélesség kitöltése"
+
+#~ msgid "Actual size"
+#~ msgstr "Tényleges méret"
 
 #~ msgid "Show hidden files"
 #~ msgstr "Rejtett fájlok megjelenítése"

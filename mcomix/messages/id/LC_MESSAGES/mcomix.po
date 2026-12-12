@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -2319,38 +2319,38 @@ msgstr "_Cetak…"
 msgid "What to print"
 msgstr "Yang dicetak"
 
-msgid "The view as shown"
-msgstr "Tampilan seperti yang ditampilkan"
+msgid "The _view as shown"
+msgstr "Tampilan _seperti yang ditampilkan"
 
-msgid "The current page"
-msgstr "Halaman saat ini"
+msgid "The current pa_ge"
+msgstr "_Halaman saat ini"
 
-msgid "These pages:"
-msgstr "Halaman berikut:"
+msgid "_These pages:"
+msgstr "Halaman _berikut:"
 
 msgid "On each sheet"
 msgstr "Pada setiap lembar"
 
-msgid "One page"
-msgstr "Satu halaman"
+msgid "_One page"
+msgstr "S_atu halaman"
 
-msgid "Two facing pages"
-msgstr "Dua halaman berhadapan"
+msgid "T_wo facing pages"
+msgstr "_Dua halaman berhadapan"
 
-msgid "The spread as shown"
-msgstr "Halaman ganda seperti yang ditampilkan"
+msgid "The _spread as shown"
+msgstr "Halaman _ganda seperti yang ditampilkan"
 
 msgid "Size on the sheet"
 msgstr "Ukuran pada lembar"
 
-msgid "The whole page"
-msgstr "Seluruh halaman"
+msgid "The w_hole page"
+msgstr "S_eluruh halaman"
 
-msgid "Fill the width"
-msgstr "Penuhi lebar"
+msgid "_Fill the width"
+msgstr "_Penuhi lebar"
 
-msgid "Actual size"
-msgstr "Ukuran sebenarnya"
+msgid "_Actual size"
+msgstr "_Ukuran sebenarnya"
 
 #, python-format
 msgid "%d sheet"
@@ -4132,6 +4132,33 @@ msgstr "Dengan subdirektori"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "The view as shown"
+#~ msgstr "Tampilan seperti yang ditampilkan"
+
+#~ msgid "The current page"
+#~ msgstr "Halaman saat ini"
+
+#~ msgid "These pages:"
+#~ msgstr "Halaman berikut:"
+
+#~ msgid "One page"
+#~ msgstr "Satu halaman"
+
+#~ msgid "Two facing pages"
+#~ msgstr "Dua halaman berhadapan"
+
+#~ msgid "The spread as shown"
+#~ msgstr "Halaman ganda seperti yang ditampilkan"
+
+#~ msgid "The whole page"
+#~ msgstr "Seluruh halaman"
+
+#~ msgid "Fill the width"
+#~ msgstr "Penuhi lebar"
+
+#~ msgid "Actual size"
+#~ msgstr "Ukuran sebenarnya"
 
 #~ msgid "Show hidden files"
 #~ msgstr "Tampilkan berkas tersembunyi"

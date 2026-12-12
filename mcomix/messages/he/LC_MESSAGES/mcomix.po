@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -1999,38 +1999,38 @@ msgstr "ה_דפסה…"
 msgid "What to print"
 msgstr "מה להדפיס"
 
-msgid "The view as shown"
-msgstr "התצוגה כפי שהיא מוצגת"
+msgid "The _view as shown"
+msgstr "_התצוגה כפי שהיא מוצגת"
 
-msgid "The current page"
-msgstr "העמוד הנוכחי"
+msgid "The current pa_ge"
+msgstr "ה_עמוד הנוכחי"
 
-msgid "These pages:"
-msgstr "העמודים האלה:"
+msgid "_These pages:"
+msgstr "הע_מודים האלה:"
 
 msgid "On each sheet"
 msgstr "בכל דף"
 
-msgid "One page"
-msgstr "עמוד אחד"
+msgid "_One page"
+msgstr "עמוד _אחד"
 
-msgid "Two facing pages"
-msgstr "שני עמודים מקבילים"
+msgid "T_wo facing pages"
+msgstr "_שני עמודים מקבילים"
 
-msgid "The spread as shown"
-msgstr "העמוד הכפול כפי שהוא מוצג"
+msgid "The _spread as shown"
+msgstr "העמוד הכפול _כפי שהוא מוצג"
 
 msgid "Size on the sheet"
 msgstr "הגודל על הדף"
 
-msgid "The whole page"
-msgstr "העמוד כולו"
+msgid "The w_hole page"
+msgstr "העמ_וד כולו"
 
-msgid "Fill the width"
-msgstr "מילוי הרוחב"
+msgid "_Fill the width"
+msgstr "מ_ילוי הרוחב"
 
-msgid "Actual size"
-msgstr "גודל מקורי"
+msgid "_Actual size"
+msgstr "_גודל מקורי"
 
 #, python-format
 msgid "%d sheet"
@@ -3620,6 +3620,33 @@ msgstr "עם מדורי משנה"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "The view as shown"
+#~ msgstr "התצוגה כפי שהיא מוצגת"
+
+#~ msgid "The current page"
+#~ msgstr "העמוד הנוכחי"
+
+#~ msgid "These pages:"
+#~ msgstr "העמודים האלה:"
+
+#~ msgid "One page"
+#~ msgstr "עמוד אחד"
+
+#~ msgid "Two facing pages"
+#~ msgstr "שני עמודים מקבילים"
+
+#~ msgid "The spread as shown"
+#~ msgstr "העמוד הכפול כפי שהוא מוצג"
+
+#~ msgid "The whole page"
+#~ msgstr "העמוד כולו"
+
+#~ msgid "Fill the width"
+#~ msgstr "מילוי הרוחב"
+
+#~ msgid "Actual size"
+#~ msgstr "גודל מקורי"
 
 #~ msgid "Show hidden files"
 #~ msgstr "הצגת קבצים נסתרים"

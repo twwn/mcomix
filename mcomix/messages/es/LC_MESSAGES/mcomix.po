@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -2323,38 +2323,38 @@ msgstr "_Imprimir…"
 msgid "What to print"
 msgstr "Qué imprimir"
 
-msgid "The view as shown"
-msgstr "La vista tal como se muestra"
+msgid "The _view as shown"
+msgstr "La _vista tal como se muestra"
 
-msgid "The current page"
-msgstr "La página actual"
+msgid "The current pa_ge"
+msgstr "La _página actual"
 
-msgid "These pages:"
-msgstr "Estas páginas:"
+msgid "_These pages:"
+msgstr "_Estas páginas:"
 
 msgid "On each sheet"
 msgstr "En cada hoja"
 
-msgid "One page"
-msgstr "Una página"
+msgid "_One page"
+msgstr "_Una página"
 
-msgid "Two facing pages"
-msgstr "Dos páginas enfrentadas"
+msgid "T_wo facing pages"
+msgstr "_Dos páginas enfrentadas"
 
-msgid "The spread as shown"
-msgstr "La doble página tal como se muestra"
+msgid "The _spread as shown"
+msgstr "La doble página tal _como se muestra"
 
 msgid "Size on the sheet"
 msgstr "Tamaño en la hoja"
 
-msgid "The whole page"
-msgstr "La página completa"
+msgid "The w_hole page"
+msgstr "_La página completa"
 
-msgid "Fill the width"
-msgstr "Ajustar a la anchura"
+msgid "_Fill the width"
+msgstr "_Ajustar a la anchura"
 
-msgid "Actual size"
-msgstr "Tamaño actual"
+msgid "_Actual size"
+msgstr "_Tamaño actual"
 
 #, python-format
 msgid "%d sheet"
@@ -4187,6 +4187,33 @@ msgstr "Con subcarpetas"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
+
+#~ msgid "The view as shown"
+#~ msgstr "La vista tal como se muestra"
+
+#~ msgid "The current page"
+#~ msgstr "La página actual"
+
+#~ msgid "These pages:"
+#~ msgstr "Estas páginas:"
+
+#~ msgid "One page"
+#~ msgstr "Una página"
+
+#~ msgid "Two facing pages"
+#~ msgstr "Dos páginas enfrentadas"
+
+#~ msgid "The spread as shown"
+#~ msgstr "La doble página tal como se muestra"
+
+#~ msgid "The whole page"
+#~ msgstr "La página completa"
+
+#~ msgid "Fill the width"
+#~ msgstr "Ajustar a la anchura"
+
+#~ msgid "Actual size"
+#~ msgstr "Tamaño actual"
 
 #~ msgid "Show hidden files"
 #~ msgstr "Mostrar archivos ocultos"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -2008,38 +2008,38 @@ msgstr "Д_рук…"
 msgid "What to print"
 msgstr "Що друкувати"
 
-msgid "The view as shown"
-msgstr "Вигляд, як показано"
+msgid "The _view as shown"
+msgstr "_Вигляд, як показано"
 
-msgid "The current page"
-msgstr "Поточна сторінка"
+msgid "The current pa_ge"
+msgstr "_Поточна сторінка"
 
-msgid "These pages:"
-msgstr "Ці сторінки:"
+msgid "_These pages:"
+msgstr "_Ці сторінки:"
 
 msgid "On each sheet"
 msgstr "На кожному аркуші"
 
-msgid "One page"
-msgstr "Одна сторінка"
+msgid "_One page"
+msgstr "_Одна сторінка"
 
-msgid "Two facing pages"
-msgstr "Дві сторінки поруч"
+msgid "T_wo facing pages"
+msgstr "_Дві сторінки поруч"
 
-msgid "The spread as shown"
-msgstr "Розворот, як показано"
+msgid "The _spread as shown"
+msgstr "Розворот, _як показано"
 
 msgid "Size on the sheet"
 msgstr "Розмір на аркуші"
 
-msgid "The whole page"
-msgstr "Уся сторінка"
+msgid "The w_hole page"
+msgstr "_Уся сторінка"
 
-msgid "Fill the width"
-msgstr "Заповнити ширину"
+msgid "_Fill the width"
+msgstr "_Заповнити ширину"
 
-msgid "Actual size"
-msgstr "Справжній розмір"
+msgid "_Actual size"
+msgstr "Спр_авжній розмір"
 
 #, python-format
 msgid "%d sheet"
@@ -3677,6 +3677,33 @@ msgstr "З підкаталогами"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#~ msgid "The view as shown"
+#~ msgstr "Вигляд, як показано"
+
+#~ msgid "The current page"
+#~ msgstr "Поточна сторінка"
+
+#~ msgid "These pages:"
+#~ msgstr "Ці сторінки:"
+
+#~ msgid "One page"
+#~ msgstr "Одна сторінка"
+
+#~ msgid "Two facing pages"
+#~ msgstr "Дві сторінки поруч"
+
+#~ msgid "The spread as shown"
+#~ msgstr "Розворот, як показано"
+
+#~ msgid "The whole page"
+#~ msgstr "Уся сторінка"
+
+#~ msgid "Fill the width"
+#~ msgstr "Заповнити ширину"
+
+#~ msgid "Actual size"
+#~ msgstr "Справжній розмір"
 
 #~ msgid "Show hidden files"
 #~ msgstr "Показати приховані файли"

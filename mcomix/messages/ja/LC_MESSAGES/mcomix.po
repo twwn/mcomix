@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -1985,38 +1985,38 @@ msgstr "印刷(_P)…"
 msgid "What to print"
 msgstr "印刷する内容"
 
-msgid "The view as shown"
-msgstr "表示されているとおり"
+msgid "The _view as shown"
+msgstr "表示されているとおり(_V)"
 
-msgid "The current page"
-msgstr "現在のページ"
+msgid "The current pa_ge"
+msgstr "現在のページ(_G)"
 
-msgid "These pages:"
-msgstr "ページ範囲:"
+msgid "_These pages:"
+msgstr "ページ範囲(_T):"
 
 msgid "On each sheet"
 msgstr "1枚あたり"
 
-msgid "One page"
-msgstr "1ページ"
+msgid "_One page"
+msgstr "1ページ(_O)"
 
-msgid "Two facing pages"
-msgstr "向かい合う2ページ"
+msgid "T_wo facing pages"
+msgstr "向かい合う2ページ(_W)"
 
-msgid "The spread as shown"
-msgstr "表示されている見開き"
+msgid "The _spread as shown"
+msgstr "表示されている見開き(_S)"
 
 msgid "Size on the sheet"
 msgstr "用紙上のサイズ"
 
-msgid "The whole page"
-msgstr "ページ全体"
+msgid "The w_hole page"
+msgstr "ページ全体(_H)"
 
-msgid "Fill the width"
-msgstr "幅に合わせる"
+msgid "_Fill the width"
+msgstr "幅に合わせる(_F)"
 
-msgid "Actual size"
-msgstr "実際のサイズ"
+msgid "_Actual size"
+msgstr "実際のサイズ(_A)"
 
 #, python-format
 msgid "%d sheet"
@@ -3586,6 +3586,33 @@ msgstr "サブディレクトリー含む"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid "The view as shown"
+#~ msgstr "表示されているとおり"
+
+#~ msgid "The current page"
+#~ msgstr "現在のページ"
+
+#~ msgid "These pages:"
+#~ msgstr "ページ範囲:"
+
+#~ msgid "One page"
+#~ msgstr "1ページ"
+
+#~ msgid "Two facing pages"
+#~ msgstr "向かい合う2ページ"
+
+#~ msgid "The spread as shown"
+#~ msgstr "表示されている見開き"
+
+#~ msgid "The whole page"
+#~ msgstr "ページ全体"
+
+#~ msgid "Fill the width"
+#~ msgstr "幅に合わせる"
+
+#~ msgid "Actual size"
+#~ msgstr "実際のサイズ"
 
 #~ msgid "Show hidden files"
 #~ msgstr "隠しファイルを表示する"

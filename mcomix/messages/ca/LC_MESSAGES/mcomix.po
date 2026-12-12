@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -2321,38 +2321,38 @@ msgstr "_Imprimeix…"
 msgid "What to print"
 msgstr "Què s'imprimeix"
 
-msgid "The view as shown"
-msgstr "La vista tal com es mostra"
+msgid "The _view as shown"
+msgstr "La _vista tal com es mostra"
 
-msgid "The current page"
-msgstr "La pàgina actual"
+msgid "The current pa_ge"
+msgstr "La _pàgina actual"
 
-msgid "These pages:"
-msgstr "Aquestes pàgines:"
+msgid "_These pages:"
+msgstr "_Aquestes pàgines:"
 
 msgid "On each sheet"
 msgstr "A cada full"
 
-msgid "One page"
-msgstr "Una pàgina"
+msgid "_One page"
+msgstr "_Una pàgina"
 
-msgid "Two facing pages"
-msgstr "Dues pàgines enfrontades"
+msgid "T_wo facing pages"
+msgstr "_Dues pàgines enfrontades"
 
-msgid "The spread as shown"
-msgstr "La doble pàgina tal com es mostra"
+msgid "The _spread as shown"
+msgstr "La doble pàgina tal com es _mostra"
 
 msgid "Size on the sheet"
 msgstr "Mida al full"
 
-msgid "The whole page"
-msgstr "Tota la pàgina"
+msgid "The w_hole page"
+msgstr "_Tota la pàgina"
 
-msgid "Fill the width"
-msgstr "Omple l'amplada"
+msgid "_Fill the width"
+msgstr "_Omple l'amplada"
 
-msgid "Actual size"
-msgstr "Mida real"
+msgid "_Actual size"
+msgstr "Mida _real"
 
 #, python-format
 msgid "%d sheet"
@@ -4186,6 +4186,33 @@ msgstr "Amb subdirectoris"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#~ msgid "The view as shown"
+#~ msgstr "La vista tal com es mostra"
+
+#~ msgid "The current page"
+#~ msgstr "La pàgina actual"
+
+#~ msgid "These pages:"
+#~ msgstr "Aquestes pàgines:"
+
+#~ msgid "One page"
+#~ msgstr "Una pàgina"
+
+#~ msgid "Two facing pages"
+#~ msgstr "Dues pàgines enfrontades"
+
+#~ msgid "The spread as shown"
+#~ msgstr "La doble pàgina tal com es mostra"
+
+#~ msgid "The whole page"
+#~ msgstr "Tota la pàgina"
+
+#~ msgid "Fill the width"
+#~ msgstr "Omple l'amplada"
+
+#~ msgid "Actual size"
+#~ msgstr "Mida real"
 
 #~ msgid "Show hidden files"
 #~ msgstr "Mostra els fitxers ocults"

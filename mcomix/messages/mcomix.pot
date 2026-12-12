@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2462,55 +2462,55 @@ msgstr ""
 msgid "_Print…"
 msgstr ""
 
-#: mcomix/printing.py:377
+#: mcomix/printing.py:378
 msgid "What to print"
 msgstr ""
 
-#: mcomix/printing.py:378
-msgid "The view as shown"
-msgstr ""
-
 #: mcomix/printing.py:379
-msgid "The current page"
+msgid "The _view as shown"
 msgstr ""
 
 #: mcomix/printing.py:380
-msgid "These pages:"
+msgid "The current pa_ge"
 msgstr ""
 
-#: mcomix/printing.py:382
-msgid "On each sheet"
+#: mcomix/printing.py:381
+msgid "_These pages:"
 msgstr ""
 
 #: mcomix/printing.py:383
-msgid "One page"
+msgid "On each sheet"
 msgstr ""
 
 #: mcomix/printing.py:384
-msgid "Two facing pages"
+msgid "_One page"
 msgstr ""
 
 #: mcomix/printing.py:385
-msgid "The spread as shown"
+msgid "T_wo facing pages"
 msgstr ""
 
-#: mcomix/printing.py:387
-msgid "Size on the sheet"
+#: mcomix/printing.py:386
+msgid "The _spread as shown"
 msgstr ""
 
 #: mcomix/printing.py:388
-msgid "The whole page"
+msgid "Size on the sheet"
 msgstr ""
 
 #: mcomix/printing.py:389
-msgid "Fill the width"
+msgid "The w_hole page"
 msgstr ""
 
 #: mcomix/printing.py:390
-msgid "Actual size"
+msgid "_Fill the width"
 msgstr ""
 
-#: mcomix/printing.py:446
+#: mcomix/printing.py:391
+msgid "_Actual size"
+msgstr ""
+
+#: mcomix/printing.py:447
 #, python-format
 msgid "%d sheet"
 msgid_plural "%d sheets"

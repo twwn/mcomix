@@ -215,11 +215,12 @@ class MnemonicTest(MComixTest):
         yield title, [msgids[name] for name in here if name in msgids]
 
     #: The modules that build a menu of their own rather than through
-    #: ui.py.  Each builds exactly one, and every translatable string in
-    #: it that carries a mnemonic is a label of that menu, so the module
-    #: is the scope - which is why a module holding dialog buttons as
-    #: well, where Gtk.ButtonsType shows one set and not another, is not
-    #: on this list.
+    #: ui.py, or a window whose every key is in view at once.  Each
+    #: builds exactly one, and every translatable string in it that
+    #: carries a mnemonic is a label of that menu or window, so the
+    #: module is the scope - which is why a module holding dialog
+    #: buttons as well, where Gtk.ButtonsType shows one set and not
+    #: another, is not on this list.
     MENU_MODULES = (
         'mcomix/bookmark_menu.py',
         'mcomix/edit_image_area.py',
@@ -227,6 +228,7 @@ class MnemonicTest(MComixTest):
         'mcomix/library/book_area.py',
         'mcomix/library/collection_area.py',
         'mcomix/openwith_menu.py',
+        'mcomix/printing.py',
     )
 
     @classmethod

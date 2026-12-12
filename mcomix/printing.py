@@ -362,7 +362,8 @@ class _Options(Gtk.Box):
             buttons: dict[_Option, Gtk.CheckButton] = {}
             group = None
             for name, value in names:
-                button = Gtk.CheckButton(label=name, group=group)
+                button = Gtk.CheckButton(label=name, group=group,
+                                         use_underline=True)
                 button.set_active(value == chosen)
                 group = group or button
                 buttons[value] = button
@@ -375,19 +376,19 @@ class _Options(Gtk.Box):
             return buttons
 
         self._what = section(_('What to print'),
-                             [(_('The view as shown'), What.VIEW),
-                              (_('The current page'), What.PAGE),
-                              (_('These pages:'), What.RANGE)],
+                             [(_('The _view as shown'), What.VIEW),
+                              (_('The current pa_ge'), What.PAGE),
+                              (_('_These pages:'), What.RANGE)],
                              choice.what)
         self._per_sheet = section(_('On each sheet'),
-                                  [(_('One page'), PerSheet.ONE),
-                                   (_('Two facing pages'), PerSheet.FACING),
-                                   (_('The spread as shown'), PerSheet.SPREAD)],
+                                  [(_('_One page'), PerSheet.ONE),
+                                   (_('T_wo facing pages'), PerSheet.FACING),
+                                   (_('The _spread as shown'), PerSheet.SPREAD)],
                                   choice.per_sheet)
         self._fit = section(_('Size on the sheet'),
-                            [(_('The whole page'), Fit.WHOLE),
-                             (_('Fill the width'), Fit.WIDTH),
-                             (_('Actual size'), Fit.ACTUAL)],
+                            [(_('The w_hole page'), Fit.WHOLE),
+                             (_('_Fill the width'), Fit.WIDTH),
+                             (_('_Actual size'), Fit.ACTUAL)],
                             choice.fit)
         # Heard once every option is there to be read.
         for buttons in (self._what, self._per_sheet, self._fit):

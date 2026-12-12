@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2266,38 +2266,38 @@ msgstr "Af_drukken…"
 msgid "What to print"
 msgstr "Wat af te drukken"
 
-msgid "The view as shown"
-msgstr "De weergave zoals getoond"
+msgid "The _view as shown"
+msgstr "De _weergave zoals getoond"
 
-msgid "The current page"
-msgstr "De huidige pagina"
+msgid "The current pa_ge"
+msgstr "De _huidige pagina"
 
-msgid "These pages:"
-msgstr "Deze pagina's:"
+msgid "_These pages:"
+msgstr "Deze _pagina's:"
 
 msgid "On each sheet"
 msgstr "Op elk vel"
 
-msgid "One page"
-msgstr "Eén pagina"
+msgid "_One page"
+msgstr "_Eén pagina"
 
-msgid "Two facing pages"
-msgstr "Twee tegenover elkaar liggende pagina's"
+msgid "T_wo facing pages"
+msgstr "_Twee tegenover elkaar liggende pagina's"
 
-msgid "The spread as shown"
-msgstr "De dubbele pagina zoals getoond"
+msgid "The _spread as shown"
+msgstr "De dubbele pagina _zoals getoond"
 
 msgid "Size on the sheet"
 msgstr "Grootte op het vel"
 
-msgid "The whole page"
-msgstr "De hele pagina"
+msgid "The w_hole page"
+msgstr "De he_le pagina"
 
-msgid "Fill the width"
-msgstr "Breedte vullen"
+msgid "_Fill the width"
+msgstr "_Breedte vullen"
 
-msgid "Actual size"
-msgstr "Eigenlijke grootte"
+msgid "_Actual size"
+msgstr "Eigenlijke _grootte"
 
 #, python-format
 msgid "%d sheet"
@@ -4124,6 +4124,33 @@ msgstr "Met submappen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "The view as shown"
+#~ msgstr "De weergave zoals getoond"
+
+#~ msgid "The current page"
+#~ msgstr "De huidige pagina"
+
+#~ msgid "These pages:"
+#~ msgstr "Deze pagina's:"
+
+#~ msgid "One page"
+#~ msgstr "Eén pagina"
+
+#~ msgid "Two facing pages"
+#~ msgstr "Twee tegenover elkaar liggende pagina's"
+
+#~ msgid "The spread as shown"
+#~ msgstr "De dubbele pagina zoals getoond"
+
+#~ msgid "The whole page"
+#~ msgstr "De hele pagina"
+
+#~ msgid "Fill the width"
+#~ msgstr "Breedte vullen"
+
+#~ msgid "Actual size"
+#~ msgstr "Eigenlijke grootte"
 
 #~ msgid "Show hidden files"
 #~ msgstr "Verborgen bestanden tonen"

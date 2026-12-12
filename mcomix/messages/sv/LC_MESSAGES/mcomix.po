@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -2326,38 +2326,38 @@ msgstr "Sk_riv ut…"
 msgid "What to print"
 msgstr "Vad som ska skrivas ut"
 
-msgid "The view as shown"
-msgstr "Vyn som den visas"
+msgid "The _view as shown"
+msgstr "Vyn som den _visas"
 
-msgid "The current page"
-msgstr "Aktuell sida"
+msgid "The current pa_ge"
+msgstr "Aktuell _sida"
 
-msgid "These pages:"
-msgstr "Dessa sidor:"
+msgid "_These pages:"
+msgstr "_Dessa sidor:"
 
 msgid "On each sheet"
 msgstr "På varje ark"
 
-msgid "One page"
-msgstr "En sida"
+msgid "_One page"
+msgstr "_En sida"
 
-msgid "Two facing pages"
-msgstr "Två motstående sidor"
+msgid "T_wo facing pages"
+msgstr "Två _motstående sidor"
 
-msgid "The spread as shown"
-msgstr "Uppslaget som det visas"
+msgid "The _spread as shown"
+msgstr "_Uppslaget som det visas"
 
 msgid "Size on the sheet"
 msgstr "Storlek på arket"
 
-msgid "The whole page"
-msgstr "Hela sidan"
+msgid "The w_hole page"
+msgstr "_Hela sidan"
 
-msgid "Fill the width"
-msgstr "Fyll bredden"
+msgid "_Fill the width"
+msgstr "_Fyll bredden"
 
-msgid "Actual size"
-msgstr "Faktisk storlek"
+msgid "_Actual size"
+msgstr "Fa_ktisk storlek"
 
 #, python-format
 msgid "%d sheet"
@@ -4195,6 +4195,33 @@ msgstr "Med underkataloger"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "The view as shown"
+#~ msgstr "Vyn som den visas"
+
+#~ msgid "The current page"
+#~ msgstr "Aktuell sida"
+
+#~ msgid "These pages:"
+#~ msgstr "Dessa sidor:"
+
+#~ msgid "One page"
+#~ msgstr "En sida"
+
+#~ msgid "Two facing pages"
+#~ msgstr "Två motstående sidor"
+
+#~ msgid "The spread as shown"
+#~ msgstr "Uppslaget som det visas"
+
+#~ msgid "The whole page"
+#~ msgstr "Hela sidan"
+
+#~ msgid "Fill the width"
+#~ msgstr "Fyll bredden"
+
+#~ msgid "Actual size"
+#~ msgstr "Faktisk storlek"
 
 #~ msgid "Show hidden files"
 #~ msgstr "Visa dolda filer"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -1965,38 +1965,38 @@ msgstr "인쇄(_P)…"
 msgid "What to print"
 msgstr "인쇄 대상"
 
-msgid "The view as shown"
-msgstr "보이는 그대로"
+msgid "The _view as shown"
+msgstr "보이는 그대로(_V)"
 
-msgid "The current page"
-msgstr "현재 페이지"
+msgid "The current pa_ge"
+msgstr "현재 페이지(_G)"
 
-msgid "These pages:"
-msgstr "지정한 페이지:"
+msgid "_These pages:"
+msgstr "지정한 페이지(_T):"
 
 msgid "On each sheet"
 msgstr "용지 한 장당"
 
-msgid "One page"
-msgstr "한 페이지"
+msgid "_One page"
+msgstr "한 페이지(_O)"
 
-msgid "Two facing pages"
-msgstr "마주 보는 두 페이지"
+msgid "T_wo facing pages"
+msgstr "마주 보는 두 페이지(_W)"
 
-msgid "The spread as shown"
-msgstr "보이는 그대로의 양면"
+msgid "The _spread as shown"
+msgstr "보이는 그대로의 양면(_S)"
 
 msgid "Size on the sheet"
 msgstr "용지에서의 크기"
 
-msgid "The whole page"
-msgstr "페이지 전체"
+msgid "The w_hole page"
+msgstr "페이지 전체(_H)"
 
-msgid "Fill the width"
-msgstr "가로 폭 채우기"
+msgid "_Fill the width"
+msgstr "가로 폭 채우기(_F)"
 
-msgid "Actual size"
-msgstr "실제 크기"
+msgid "_Actual size"
+msgstr "실제 크기(_A)"
 
 #, python-format
 msgid "%d sheet"
@@ -3542,6 +3542,33 @@ msgstr "하위 디렉토리 포함"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#~ msgid "The view as shown"
+#~ msgstr "보이는 그대로"
+
+#~ msgid "The current page"
+#~ msgstr "현재 페이지"
+
+#~ msgid "These pages:"
+#~ msgstr "지정한 페이지:"
+
+#~ msgid "One page"
+#~ msgstr "한 페이지"
+
+#~ msgid "Two facing pages"
+#~ msgstr "마주 보는 두 페이지"
+
+#~ msgid "The spread as shown"
+#~ msgstr "보이는 그대로의 양면"
+
+#~ msgid "The whole page"
+#~ msgstr "페이지 전체"
+
+#~ msgid "Fill the width"
+#~ msgstr "가로 폭 채우기"
+
+#~ msgid "Actual size"
+#~ msgstr "실제 크기"
 
 #~ msgid "Show hidden files"
 #~ msgstr "숨긴 파일 표시"

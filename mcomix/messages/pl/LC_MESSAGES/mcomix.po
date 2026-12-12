@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -2328,38 +2328,38 @@ msgstr "D_rukuj…"
 msgid "What to print"
 msgstr "Co drukować"
 
-msgid "The view as shown"
-msgstr "Widok jak wyświetlany"
+msgid "The _view as shown"
+msgstr "_Widok jak wyświetlany"
 
-msgid "The current page"
-msgstr "Bieżąca strona"
+msgid "The current pa_ge"
+msgstr "_Bieżąca strona"
 
-msgid "These pages:"
-msgstr "Te strony:"
+msgid "_These pages:"
+msgstr "Te _strony:"
 
 msgid "On each sheet"
 msgstr "Na każdym arkuszu"
 
-msgid "One page"
-msgstr "Jedna strona"
+msgid "_One page"
+msgstr "_Jedna strona"
 
-msgid "Two facing pages"
-msgstr "Dwie sąsiadujące strony"
+msgid "T_wo facing pages"
+msgstr "_Dwie sąsiadujące strony"
 
-msgid "The spread as shown"
-msgstr "Dwie strony jak wyświetlane"
+msgid "The _spread as shown"
+msgstr "Dw_ie strony jak wyświetlane"
 
 msgid "Size on the sheet"
 msgstr "Rozmiar na arkuszu"
 
-msgid "The whole page"
-msgstr "Cała strona"
+msgid "The w_hole page"
+msgstr "_Cała strona"
 
-msgid "Fill the width"
-msgstr "Wypełnij szerokość"
+msgid "_Fill the width"
+msgstr "W_ypełnij szerokość"
 
-msgid "Actual size"
-msgstr "Rzeczywisty rozmiar"
+msgid "_Actual size"
+msgstr "R_zeczywisty rozmiar"
 
 #, python-format
 msgid "%d sheet"
@@ -4222,6 +4222,33 @@ msgstr "Z podkatalogami"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
+
+#~ msgid "The view as shown"
+#~ msgstr "Widok jak wyświetlany"
+
+#~ msgid "The current page"
+#~ msgstr "Bieżąca strona"
+
+#~ msgid "These pages:"
+#~ msgstr "Te strony:"
+
+#~ msgid "One page"
+#~ msgstr "Jedna strona"
+
+#~ msgid "Two facing pages"
+#~ msgstr "Dwie sąsiadujące strony"
+
+#~ msgid "The spread as shown"
+#~ msgstr "Dwie strony jak wyświetlane"
+
+#~ msgid "The whole page"
+#~ msgstr "Cała strona"
+
+#~ msgid "Fill the width"
+#~ msgstr "Wypełnij szerokość"
+
+#~ msgid "Actual size"
+#~ msgstr "Rzeczywisty rozmiar"
 
 #~ msgid "Show hidden files"
 #~ msgstr "Pokaż ukryte pliki"

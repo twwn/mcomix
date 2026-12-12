@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:48+0100\n"
+"POT-Creation-Date: 2026-12-12 23:53+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -2303,38 +2303,38 @@ msgstr "V_ytisknout…"
 msgid "What to print"
 msgstr "Co tisknout"
 
-msgid "The view as shown"
-msgstr "Zobrazení tak, jak je vidět"
+msgid "The _view as shown"
+msgstr "Zobrazení tak, jak je _vidět"
 
-msgid "The current page"
-msgstr "Aktuální strana"
+msgid "The current pa_ge"
+msgstr "_Aktuální strana"
 
-msgid "These pages:"
-msgstr "Tyto strany:"
+msgid "_These pages:"
+msgstr "_Tyto strany:"
 
 msgid "On each sheet"
 msgstr "Na každém listu"
 
-msgid "One page"
-msgstr "Jedna strana"
+msgid "_One page"
+msgstr "_Jedna strana"
 
-msgid "Two facing pages"
-msgstr "Dvě protilehlé strany"
+msgid "T_wo facing pages"
+msgstr "Dvě _protilehlé strany"
 
-msgid "The spread as shown"
-msgstr "Dvoustrana tak, jak je zobrazena"
+msgid "The _spread as shown"
+msgstr "_Dvoustrana tak, jak je zobrazena"
 
 msgid "Size on the sheet"
 msgstr "Velikost na listu"
 
-msgid "The whole page"
-msgstr "Celá strana"
+msgid "The w_hole page"
+msgstr "_Celá strana"
 
-msgid "Fill the width"
-msgstr "Vyplnit šířku"
+msgid "_Fill the width"
+msgstr "Vyplnit _šířku"
 
-msgid "Actual size"
-msgstr "Skutečná velikost"
+msgid "_Actual size"
+msgstr "_Skutečná velikost"
 
 #, python-format
 msgid "%d sheet"
@@ -4179,6 +4179,33 @@ msgstr "S podadresáři"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "The view as shown"
+#~ msgstr "Zobrazení tak, jak je vidět"
+
+#~ msgid "The current page"
+#~ msgstr "Aktuální strana"
+
+#~ msgid "These pages:"
+#~ msgstr "Tyto strany:"
+
+#~ msgid "One page"
+#~ msgstr "Jedna strana"
+
+#~ msgid "Two facing pages"
+#~ msgstr "Dvě protilehlé strany"
+
+#~ msgid "The spread as shown"
+#~ msgstr "Dvoustrana tak, jak je zobrazena"
+
+#~ msgid "The whole page"
+#~ msgstr "Celá strana"
+
+#~ msgid "Fill the width"
+#~ msgstr "Vyplnit šířku"
+
+#~ msgid "Actual size"
+#~ msgstr "Skutečná velikost"
 
 #~ msgid "Show hidden files"
 #~ msgstr "Zobrazovat skryté soubory"
