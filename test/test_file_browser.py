@@ -2,6 +2,7 @@
 
 import contextlib
 import os
+import random
 import sys
 import threading
 import types
@@ -171,6 +172,44 @@ class FileBrowserTest(_BrowserCase):
             with self.subTest(order=order):
                 self.browser.listing.sort_by_column(size, order)
                 self.assertEqual(['sub'] + files, self.browser.shown_names())
+
+    def _orders(self):
+        """The names shown sorted by each column, both ways, with the
+        folders first and among the files."""
+        orders = []
+        columns = self.browser.listing.get_columns()
+        for first in (True, False):
+            self.browser.set_sort_folders_first(first)
+            for index in range(columns.get_n_items()):
+                for order in (Gtk.SortType.ASCENDING,
+                              Gtk.SortType.DESCENDING):
+                    self.browser.listing.sort_by_column(
+                        columns.get_item(index), order)
+                    orders.append(self.browser.shown_names())
+        return orders
+
+    def test_the_sorters_in_python_sort_as_those_in_c(self):
+        """Where PyGObject cannot build a closure expression, before
+        3.48, the pairs are compared in Python, in the same order."""
+        self._make('alpha/', 'Zed/', 'b10.cbz', 'B2.cbz', 'a.cbz',
+                   'm\u00b2.jpg', 'notes.txt', 'b2.cbz')
+        for number, name in enumerate(sorted(os.listdir(self.folder))):
+            path = os.path.join(self.folder, name)
+            if not os.path.isdir(path):
+                with open(path, 'wb') as stream:
+                    stream.write(b'x' * (number % 3 * 100))
+            os.utime(path, (10 ** 9 + number % 4, 10 ** 9 + number % 4))
+        self._show()
+        if file_browser._closures():
+            self.assertIsInstance(self.browser._tiebreak, Gtk.StringSorter)
+        in_c = self._orders()
+        with mock.patch.object(file_browser, '_closures', return_value=False):
+            self.browser = file_browser.FileBrowser()
+            self.addCleanup(self.browser.release)
+            self.window_holding(self.browser, (500, 400))
+            self._show()
+            self.assertIsInstance(self.browser._tiebreak, Gtk.CustomSorter)
+            self.assertEqual(in_c, self._orders())
 
     def test_a_filter_never_hides_a_folder(self):
         self._make('notes.txt', 'page.jpg', 'docs/')
@@ -2537,3 +2576,40 @@ class ModifiedTextTest(MComixTest):
         with mock.patch.object(file_browser.GLib, 'dgettext',
                                lambda domain, text: domain + ':' + text):
             self.assertEqual('gtk40:Yesterday', file_browser._gtk('Yesterday'))
+
+
+class SortTextTest(MComixTest):
+
+    """The text a key of the file list is sorted by, in C, as strcmp()
+    compares its UTF-8."""
+
+    def _key_sets(self):
+        chosen = random.Random(7)
+        letters = 'aAbZ0129 -_.\x01\x02\u00e4\u00b2\u0100\U0001f600'
+        names = {''.join(chosen.choice(letters)
+                         for _ in range(chosen.randrange(8)))
+                 for _ in range(300)}
+        names |= {'', '0', '00', '007', '7', '1' * 40, '9' * 39, 'a\x01',
+                  'a\x02', 'a\x01b', 'a'}
+        # Of one kind in each place, as the keys the list sorts by are.
+        return ([tools.natural_key(name) for name in names],
+                [tools.glib_order_key(name) for name in names],
+                [(), ('',), ('a',), ('a', ''), ('a', 'b'), ('ab',)],
+                [(), (('a',), 'z'), (('a', ''),), ((), ''), (('',),),
+                 (('a',),)],
+                [(), (0,), (9,), (10,), (10, 'a'), (100,), (10 ** 12,)])
+
+    def test_the_text_of_a_key_sorts_as_the_key(self):
+        for keys in self._key_sets():
+            texts = [file_browser.sort_text(key).encode('utf-8')
+                     for key in keys]
+            backwards = [file_browser.backwards_text(
+                file_browser.sort_text(key)).encode('utf-8') for key in keys]
+            wrong = [(first, second)
+                     for one, first in enumerate(keys)
+                     for other, second in enumerate(keys)
+                     if (first < second) != (texts[one] < texts[other])
+                     or (first == second) != (texts[one] == texts[other])
+                     or (first < second)
+                     != (backwards[one] > backwards[other])]
+            self.assertEqual([], wrong[:5])

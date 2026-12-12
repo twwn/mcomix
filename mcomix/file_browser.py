@@ -209,22 +209,123 @@ def _folder_key(info: Gio.FileInfo) -> bool:
     return not is_folder(info)
 
 
-def _sorter(key: Callable[[Gio.FileInfo], "tools.SupportsLessThan"]
-            ) -> Gtk.CustomSorter:
-    """A sorter by <key>.
+def _sorter(key: Callable[[Gio.FileInfo], "tools.SupportsLessThan"],
+            descending: bool = False) -> Gtk.CustomSorter:
+    """A sorter by <key>, comparing the pairs in Python, where PyGObject
+    cannot build a closure expression."""
+    sign = -1 if descending else 1
 
-    Python compares the pairs, where a Gtk.StringSorter or
-    Gtk.NumericSorter over a Gtk.ClosureExpression would make each key
-    once and compare in C: PyGObject before 3.48 cannot build a closure
-    expression.  The keys are cheap to read, and the names' are kept.
-    """
     def compare(left: object, right: object, _data: object) -> int:
         # The type named as a string: cast() would otherwise look
         # Gio.FileInfo up through PyGObject's module proxy at each call.
         first = key(cast('Gio.FileInfo', left))
         second = key(cast('Gio.FileInfo', right))
-        return int(second < first) - int(first < second)
+        return sign * (int(second < first) - int(first < second))
     return Gtk.CustomSorter.new(compare)
+
+
+@functools.cache
+def _closures() -> bool:
+    """Whether PyGObject can build a Gtk.ClosureExpression, which it can
+    from 3.48 on.  With one a sorter makes each file's key once and
+    compares them in C: Python comparing the pairs made a folder of
+    10,000 books take 315 ms to sort, rather than 17 ms."""
+    # Dependency floor: PyGObject 3.48 makes this always true, and
+    # _sorter() needed only where no text or number stands for a key.
+    try:
+        Gtk.ClosureExpression.new(str, lambda _info: '', None)
+    except TypeError:
+        return False
+    return True
+
+
+#: A key SortBy takes: what Python compares as it compares the
+#: names' natural keys.
+SortKey = str | int | bytes | tuple['SortKey', ...]
+
+
+def sort_text(key: SortKey) -> str:
+    """<key> as text that sorts as Python sorts the key, compared code
+    point by code point (as strcmp() compares UTF-8): two keys give the
+    same text only when they are equal.  The numbers in it are never
+    negative, and wherever two keys are compared the items in the same
+    place are of the same kind, as in tools.natural_key().
+
+    Each item ends with what sorts below anything that can follow it:
+    a text is "\x03" and the text itself, its "\x01" and "\x02" made
+    "\x02\x02" and "\x02\x03", then "\x01"; a tuple is its items, then
+    "\x01"; a number is its digits, after the count of digits and the
+    count of those."""
+    if isinstance(key, tuple):
+        return ''.join([sort_text(item) for item in key]) + '\x01'
+    if isinstance(key, int):
+        digits = str(key)
+        count = str(len(digits))
+        return chr(0x30 + len(count)) + count + digits
+    if isinstance(key, bytes):
+        # Byte by byte, as strcmp() compares GLib's collation keys.
+        key = key.decode('latin-1')
+    elif not key.isascii():
+        # A name in another encoding, as Python reads it on Linux, has
+        # characters no UTF-8 can carry, which PyGObject would refuse.
+        key = key.encode('utf-8', 'surrogatepass').decode('utf-8',
+                                                            'replace')
+    return '\x03' + key.replace('\x02', '\x02\x03').replace(
+        '\x01', '\x02\x02') + '\x01'
+
+
+#: The type of a number key: a size does not fit in Python's int as
+#: PyGObject takes it, a gint.  The annotations take only a Python
+#: type, where PyGObject takes a GType as well.
+_INT64 = cast('type[int]', GObject.TYPE_INT64)
+
+#: Each byte of UTF-8 to the one that sorts in its place backwards.
+_BACKWARDS = bytes([0] + [256 - byte for byte in range(1, 256)])
+
+
+def backwards_text(text: str) -> str:
+    """What sorts, compared as strcmp() compares, in the reverse order
+    of <text>, which holds no NUL: each byte of its UTF-8 is turned
+    round, and what follows a text that another begins with sorts
+    below the end of that text, which comes after it."""
+    return text.encode('utf-8').translate(_BACKWARDS).decode(
+        'latin-1') + '\u0100'
+
+
+class SortBy:
+    """What a column of the file list sorts by: a key of each file,
+    a number where <number>."""
+
+    def __init__(self, key: Callable[[Gio.FileInfo], SortKey],
+                 number: bool = False) -> None:
+        self.key = key
+        self.number = number
+
+    def sorter(self, descending: bool = False) -> Gtk.Sorter:
+        """A sorter by the key, made once for each file and compared in
+        C where PyGObject allows.  One that compares the pairs itself,
+        as Gtk.ColumnViewSorter does, has every pair's keys made again:
+        a folder of 10,000 books took longer to sort than with none."""
+        key = self.key
+        if not _closures():
+            return _sorter(key, descending)
+        if self.number:
+            return Gtk.NumericSorter(
+                expression=Gtk.ClosureExpression.new(
+                    _INT64, key, None),
+                sort_order=Gtk.SortType.DESCENDING if descending
+                else Gtk.SortType.ASCENDING)
+
+        def text(info: Gio.FileInfo) -> str:
+            return sort_text(key(info))
+
+        def backwards(info: Gio.FileInfo) -> str:
+            return backwards_text(sort_text(key(info)))
+        return Gtk.StringSorter(
+            expression=Gtk.ClosureExpression.new(
+                str, backwards if descending else text,
+                None),
+            ignore_case=False, collation=Gtk.Collation.NONE)
 
 
 def modified_text(info: Gio.FileInfo, now: GLib.DateTime,
@@ -1480,15 +1581,17 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         #: in by name.  For the folder shown.
         self._name_keys: dict[
             str, tools.NaturalKey | tuple[bytes, tools.NaturalKey]] = {}
+        #: What each column sorts by.
+        self._sort_by: dict[Gtk.ColumnViewColumn, SortBy] = {}
         name = self._add_column(_('Name'), self._bind_name, self._setup_name,
-                                _sorter(self._name_key))
+                                SortBy(self._name_key))
         name.set_expand(True)
         self.size_column = self._add_column(
             _('Size'), self._bind_size, self._setup_figure,
-            _sorter(_size_key))
+            SortBy(_size_key, number=True))
         self.type_column = self._add_column(
             _('Type'), self._bind_type, self._setup_type,
-            _sorter(lambda info: tools.natural_key(type_text(info))))
+            SortBy(lambda info: tools.natural_key(type_text(info))))
         settings = chooser_settings.store()
         #: Whether the Modified column gives the time beside the date,
         #: and the time on a 12-hour clock.
@@ -1496,7 +1599,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         self._twelve_hour = settings.get_str('clock-format') == '12h'
         modified = self._modified_column = self._add_column(
             _('Modified'), self._bind_modified, self._setup_figure,
-            _sorter(_modified_key))
+            SortBy(_modified_key, number=True))
         #: The columns a sort is kept by, under the names GTK's settings
         #: give them.
         self._sort_columns = {'name': name, 'size': self.size_column,
@@ -1506,27 +1609,23 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         #: Where below the folder shown a search found each file.
         self.folder_column = self._add_column(
             _('Folder'), self._bind_folder, self._setup_folder,
-            _sorter(self._folder_of_key))
+            SortBy(self._folder_of_key))
         self.folder_column.set_visible(False)
         # Folders first, whichever column the files are sorted by,
         # unless the reader chose otherwise.
         self._folders_first = settings.get_bool('sort-directories-first')
-        self._folder_sorter = _sorter(
-            lambda info: self._folders_first and _folder_key(info))
-        sorter = Gtk.MultiSorter()
-        sorter.append(self._folder_sorter)
-        sorter.append(cast(Gtk.Sorter, self.listing.get_sorter()))
+        self._folder_sorter = SortBy(
+            lambda info: int(_folder_key(info)), number=True).sorter()
         # Files of one size or date by name, not in the order the disk
         # lists them, which changes as files come and go.
-        sorter.append(_sorter(self._tiebreak_key))
-        self._sorted.set_sorter(sorter)
-        # A column view sorts nothing until a heading is clicked.
-        self._sort_as_kept()
+        self._tiebreak = SortBy(self._tiebreak_key).sorter()
         #: How the column view sorts: by the heading clicked last.
         self._column_sorter = cast(Gtk.ColumnViewSorter,
                                    self.listing.get_sorter())
         self._sort_handler = self._column_sorter.connect(
             'changed', self._sort_changed)
+        # A column view sorts nothing until a heading is clicked.
+        self._sort_as_kept()
 
         #: Where the folder is: a button for each folder on the way, or
         #: the path typed in place of them.
@@ -1749,12 +1848,16 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         return run
 
     def _add_column(self, title: str, bind: _Factory, setup: _Factory,
-                    sorter: Gtk.Sorter) -> Gtk.ColumnViewColumn:
+                    sort_by: SortBy) -> Gtk.ColumnViewColumn:
         factory = Gtk.SignalListItemFactory()
         factory.connect('setup', setup)
         factory.connect('bind', bind)
+        # The column's sorter makes its heading one to click; the files
+        # are sorted by those _sort_by_heading() puts together.
         column = Gtk.ColumnViewColumn(title=title, factory=factory,
-                                      sorter=sorter, resizable=True)
+                                      sorter=sort_by.sorter(),
+                                      resizable=True)
+        self._sort_by[column] = sort_by
         self.listing.append_column(column)
         return column
 
@@ -1932,7 +2035,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
                 else tools.natural_key(display))
         return key
 
-    def _tiebreak_key(self, info: Gio.FileInfo) -> tuple[object, ...]:
+    def _tiebreak_key(self, info: Gio.FileInfo) -> SortKey:
         # The recent files, until a heading is clicked, stay newest
         # first, as they came.
         if self._showing_recent \
@@ -2035,8 +2138,12 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         self._directory.set_file(None)
         self._filter.set_filter_func(None)
         self._sorted.set_sorter(None)
-        # Its key reads the browser.
-        self._folder_sorter.set_sort_func(None)
+        # The tie-break's key reads the browser, and so do the columns'.
+        if isinstance(self._tiebreak, Gtk.CustomSorter):
+            self._tiebreak.set_sort_func(None)
+        else:
+            cast(Gtk.StringSorter, self._tiebreak).set_expression(None)
+        self._sort_by.clear()
         self.listing.set_model(None)
         self.grid.set_model(None)
         self.grid.set_factory(None)
@@ -3101,7 +3208,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         self._folders_first = first
         chooser_settings.store().set('sort-directories-first', first)
         self._folders_action.set_state(GLib.Variant('b', first))
-        self._folder_sorter.changed(Gtk.SorterChange.DIFFERENT)
+        self._sort_by_heading()
 
     def get_sort_folders_first(self) -> bool:
         return self._folders_first
@@ -3125,11 +3232,32 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
             if settings.get_str('sort-order') == 'descending'
             else Gtk.SortType.ASCENDING)
 
+    def _sort_by_heading(self) -> None:
+        """Sort the files by the heading clicked last, in its order,
+        folders first where the reader chose that, and each set of
+        files alike by name.  The column view's own sorter is not among
+        them: it compares the pairs itself, which makes every pair's
+        keys again."""
+        # A new sorter rather than changed() on one that is there: the
+        # list keeps the keys it has made of a sorter that says it has
+        # changed but makes keys of the same kind.
+        sorter = Gtk.MultiSorter()
+        if self._folders_first:
+            sorter.append(self._folder_sorter)
+        column = self._column_sorter.get_primary_sort_column()
+        if column is not None:
+            sorter.append(self._sort_by[column].sorter(
+                self._column_sorter.get_primary_sort_order()
+                == Gtk.SortType.DESCENDING))
+        sorter.append(self._tiebreak)
+        self._sorted.set_sorter(sorter)
+
     def _sort_changed(self, sorter: Gtk.ColumnViewSorter,
                       _change: Gtk.SorterChange) -> None:
-        """Keep the column and order sorted by for the next browser:
-        not the recent files' order, nor a sort by the Folder column,
-        which GTK's settings have no name for."""
+        """Sort by the heading clicked, and keep the column and order
+        for the next browser: not the recent files' order, nor a sort
+        by the Folder column, which GTK's settings have no name for."""
+        self._sort_by_heading()
         column = sorter.get_primary_sort_column()
         names = [key for key, kept in self._sort_columns.items()
                  if kept is column]
