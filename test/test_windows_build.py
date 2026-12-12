@@ -9,6 +9,7 @@ that reads it here.
 
 import ast
 import contextlib
+import glob
 import hashlib
 import io
 import os
@@ -20,6 +21,7 @@ import types
 import unittest.mock
 from importlib import metadata
 
+from mcomix import catalogues
 from mcomix.archive import pdf_multi
 
 from . import MComixTest
@@ -142,7 +144,7 @@ class SpecDataTest(MComixTest):
             found['COLLECT'] = args, kwargs
 
         names = {'Analysis': analysis, 'PYZ': unittest.mock.Mock(),
-                 'EXE': exe, 'COLLECT': collect}
+                 'EXE': exe, 'COLLECT': collect, 'workpath': self.tmp_dir}
         cwd = os.getcwd()
         os.chdir(os.path.dirname(WIN32))
         self.addCleanup(os.chdir, cwd)
@@ -160,6 +162,23 @@ class SpecDataTest(MComixTest):
                   for filename in filenames
                   if filename.endswith(('.png', '.svg'))}
         self.assertEqual(set(), images - packed)
+
+    def test_every_catalogue_is_packed_compiled(self):
+        """Git carries the .po alone; the bundle has the .mo gettext
+        reads, compiled into PyInstaller's work folder."""
+        top = os.path.dirname(WIN32)
+        sources = sorted(glob.glob(os.path.join(
+            top, 'mcomix', 'messages', '*', 'LC_MESSAGES', 'mcomix.po')))
+        self.assertGreater(len(sources), 20)
+        packed = {folder: source for source, folder
+                  in self._run_spec()['Analysis']['datas']
+                  if source.endswith('.mo')}
+        for source in sources:
+            folder = os.path.relpath(os.path.dirname(source), top)
+            self.assertIn(folder, packed)
+            with open(packed[folder], 'rb') as compiled:
+                self.assertEqual(catalogues.compile_po(source),
+                                 compiled.read())
 
     def test_pymupdf_is_packed_with_the_record_of_its_version(self):
         """Without it pdf_multi.installed_version() has to import

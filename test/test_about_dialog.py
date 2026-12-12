@@ -1,7 +1,6 @@
 """The About dialog's sentence on what MComix reads."""
 
 import ast
-import gettext
 import os
 import unittest
 from unittest import mock
@@ -9,6 +8,8 @@ from unittest import mock
 from mcomix import about_dialog
 from mcomix import archive_tools
 from mcomix import constants
+
+from .test_messages import load_catalogue
 
 MESSAGES_PATH = os.path.join(constants.BASE_PATH, 'mcomix', 'messages')
 
@@ -58,9 +59,7 @@ class FormatsTest(unittest.TestCase):
         self.assertEqual(24, len(languages))
         for language in languages:
             with self.subTest(language=language):
-                text = gettext.translation(
-                    'mcomix', MESSAGES_PATH,
-                    languages=[language]).gettext(description())
+                text = load_catalogue(language).gettext(description())
                 # An untranslated sentence would name them all in English.
                 self.assertNotEqual(description(), text)
                 self.assertEqual([], [name for name in formats()

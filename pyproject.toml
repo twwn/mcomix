@@ -89,6 +89,13 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 include = ["mcomix*"]
 
+# The catalogues' sources stay out of the wheel: setup.py compiles each
+# .po into the .mo MComix reads, and mcomix/i18n.py would rather compile
+# a .po it finds than read the .mo.  The key is every package, since
+# packages.find makes each folder under mcomix/messages one of its own.
+[tool.setuptools.exclude-package-data]
+"*" = ["*.po", "*.pot"]
+
 [tool.setuptools.dynamic]
 version = {attr = "mcomix.constants.VERSION"}
 

@@ -395,7 +395,7 @@ class PreferencesDialogTest(MainWindowOpenTest):
             os.path.dirname(preferences_dialog.__file__), 'messages')
         shipped = {name for name in os.listdir(messages)
                    if os.path.isfile(os.path.join(
-                       messages, name, 'LC_MESSAGES', 'mcomix.mo'))}
+                       messages, name, 'LC_MESSAGES', 'mcomix.po'))}
         self.assertGreater(len(shipped), 20)
         self._open()
         offered = set(self.dialog._language_chooser._values)

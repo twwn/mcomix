@@ -128,7 +128,7 @@ What the refactors and speed-ups of the program taught, so it is not written aga
 Path | What
 -----|-----
 `mcomix/` | The program. `mcomix/archive/` reads and writes archives; `mcomix/library/` is the library.
-`mcomix/messages/` | Translations.
+`mcomix/messages/` | Translations: the template and a `.po` catalogue per language, which `mcomix/catalogues.py` compiles.
 `test/` | The tests; `test/files/` the books they open.
 `share/` | Desktop file, icons, MIME types, AppStream metadata, man page.
 `artwork/` | The icon's source, and the Makefile that draws every size from it: see its [README](../artwork/README.md).
@@ -136,19 +136,17 @@ Path | What
 `flatpak/` | The Flatpak's manifest, and the scripts that write the Flathub manifest from it and keep its format: see [Releasing](releasing.md#flatpak).
 `fuzz/` | The [fuzz targets](#fuzzing) and their seeds.
 `mcomixstarter.py` | The script the Windows build freezes into `MComix.exe`.
+`setup.py` | Compiles the catalogues into the wheel; the rest of the build is in `pyproject.toml`.
 `tools/` | `source_archive.py`, which builds the source archive, and `release_notes.py`, which makes a `ChangeLog.md` section the release notes: see [Releasing](releasing.md).
 `.github/` | The [workflows](#continuous-integration), issue forms, pull request template and Dependabot's settings.
 `docs/` | This documentation. `test/test_wiki.py` checks it against the code.
 
 ## Translations
 
-A new or changed translatable string needs three files updated:
-
-1. the template `mcomix/messages/mcomix.pot`;
-2. every catalogue, `mcomix/messages/*/LC_MESSAGES/mcomix.po`;
-3. each compiled `mcomix.mo` beside it.
-
-All are kept in Git, and `test/test_messages.py` fails until they agree with the source. From the repository's root, with GNU gettext:
+A new or changed translatable string needs two kinds of file updated: the template `mcomix/messages/mcomix.pot`, and every catalogue, `mcomix/messages/*/LC_MESSAGES/mcomix.po`.
+`test/test_messages.py` fails until they agree with the source.
+Git carries no compiled `.mo`: `mcomix/catalogues.py` compiles each catalogue when MComix is built (`setup.py`, and `win32/mcomix.spec` for the Windows packages), and when it starts from a checkout. It writes what `msgfmt --no-hash` writes, which the tests check.
+From the repository's root, with GNU gettext:
 
 ```bash
 #!/bin/sh
@@ -164,9 +162,8 @@ xgettext -LPython -omcomix.pot -pmcomix/messages/ -cTRANSLATORS \
 for pofile in mcomix/messages/*/LC_MESSAGES/*.po
 do
 	# msgmerge marks the old translation of a changed string fuzzy, and
-	# msgfmt leaves fuzzy entries out, so nothing uncertain is shipped.
+	# the compiler leaves fuzzy entries out, so nothing uncertain is shipped.
 	msgmerge -U --backup=none ${pofile} mcomix/messages/mcomix.pot
-	msgfmt ${pofile} -o ${pofile%.*}.mo
 done
 ```
 

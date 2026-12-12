@@ -7,8 +7,10 @@ because nothing about a stale template shows up when the program runs.
 """
 
 import ast
+import functools
 import gettext
 import glob
+import io
 import os
 import shutil
 import subprocess
@@ -16,6 +18,7 @@ import unittest
 
 from . import MComixTest
 
+from mcomix import catalogues
 from mcomix import constants
 from mcomix import ui
 
@@ -44,10 +47,29 @@ def read_msgids(path):
     return msgids
 
 
-def read_catalogue(path):
-    """What a compiled catalogue translates, without its header."""
-    with open(path, 'rb') as catalogue:
-        translations = dict(gettext.GNUTranslations(catalogue)._catalog)
+def catalogue_paths():
+    """Every language's .po, in order."""
+    return sorted(glob.glob(
+        os.path.join(MESSAGES_PATH, '*', 'LC_MESSAGES', 'mcomix.po')))
+
+
+def languages():
+    """The language of every catalogue, in order."""
+    return [os.path.basename(os.path.dirname(os.path.dirname(path)))
+            for path in catalogue_paths()]
+
+
+@functools.cache
+def load_catalogue(language):
+    """What MComix translates with in <language>: its .po compiled, as
+    a checkout compiles it and a build does."""
+    return gettext.GNUTranslations(io.BytesIO(catalogues.compile_po(
+        os.path.join(MESSAGES_PATH, language, 'LC_MESSAGES', 'mcomix.po'))))
+
+
+def read_catalogue(language):
+    """What <language>'s catalogue translates, without its header."""
+    translations = dict(load_catalogue(language)._catalog)
     translations.pop('', None)
     return translations
 
@@ -92,32 +114,9 @@ class TemplateTest(MComixTest):
                          'strings in mcomix.pot the source no longer marks; '
                          'regenerate it as docs/development.md says')
 
-    @unittest.skipIf(shutil.which('msgfmt') is None, 'msgfmt is not installed')
-    def test_every_catalogue_is_compiled(self):
-        """The .mo beside each .po says what the .po says.
-
-        gettext reads the .mo and nothing reads the .po, so a
-        translation that was never compiled is not a translation: it is
-        a file saying what the program would have said if anyone had
-        run msgfmt. The header is left out of the comparison, being
-        stamped with the time it was compiled at."""
-        for path in sorted(glob.glob(
-                os.path.join(MESSAGES_PATH, '*', 'LC_MESSAGES', 'mcomix.po'))):
-            name = os.path.relpath(path, constants.BASE_PATH)
-            compiled = path[:-len('.po')] + '.mo'
-            self.assertTrue(os.path.isfile(compiled),
-                            '%s was never compiled' % name)
-            fresh = os.path.join(self.tmp_dir, 'fresh.mo')
-            subprocess.run(['msgfmt', path, '-o', fresh],
-                           check=True, capture_output=True)
-            self.assertEqual(read_catalogue(fresh), read_catalogue(compiled),
-                             '%s is out of step with its catalogue; compile '
-                             'it as docs/development.md says' % name)
-
     def test_every_catalogue_covers_the_template(self):
         template = read_msgids(TEMPLATE_PATH)
-        for path in sorted(glob.glob(
-                os.path.join(MESSAGES_PATH, '*', 'LC_MESSAGES', 'mcomix.po'))):
+        for path in catalogue_paths():
             missing = template - read_msgids(path)
             self.assertEqual(set(), missing,
                              '%s is behind the template; msgmerge it'
@@ -129,14 +128,10 @@ class TemplateTest(MComixTest):
         dotted = sorted(msgid for msgid in read_msgids(TEMPLATE_PATH)
                         if '...' in msgid)
         self.assertEqual([], dotted, 'write "…" in the source')
-        for path in sorted(glob.glob(
-                os.path.join(MESSAGES_PATH, '*', 'LC_MESSAGES', 'mcomix.mo'))):
-            with open(path, 'rb') as compiled:
-                catalogue = gettext.GNUTranslations(compiled)
-            dotted = sorted(text for text in catalogue._catalog.values()
-                            if isinstance(text, str) and '...' in text)
-            self.assertEqual([], dotted, os.path.relpath(
-                path, constants.BASE_PATH))
+        for language in languages():
+            dotted = sorted(text for text in read_catalogue(language).values()
+                            if '...' in text)
+            self.assertEqual([], dotted, language)
 
 
 class MnemonicTest(MComixTest):
@@ -306,11 +301,8 @@ class MnemonicTest(MComixTest):
         template = [msgid for msgid in read_msgids(TEMPLATE_PATH)
                     if self._mnemonic(msgid) is not None]
         self.assertTrue(template, 'no labels carry a mnemonic')
-        for path in sorted(glob.glob(os.path.join(
-                MESSAGES_PATH, '*', 'LC_MESSAGES', 'mcomix.mo'))):
-            language = os.path.basename(os.path.dirname(os.path.dirname(path)))
-            catalogue = gettext.translation(
-                'mcomix', MESSAGES_PATH, languages=[language])
+        for language in languages():
+            catalogue = load_catalogue(language)
             with self.subTest(language=language):
                 for msgid in template:
                     label = catalogue.gettext(msgid)
@@ -326,14 +318,9 @@ class MnemonicTest(MComixTest):
 
     def test_no_menu_has_two_items_on_one_key(self):
         menus = self._all_menus()
-        languages = sorted(
-            os.path.basename(os.path.dirname(os.path.dirname(path)))
-            for path in glob.glob(os.path.join(
-                MESSAGES_PATH, '*', 'LC_MESSAGES', 'mcomix.mo')))
-        self.assertTrue(languages, 'no catalogues to check')
-        for language in languages:
-            catalogue = gettext.translation(
-                'mcomix', MESSAGES_PATH, languages=[language])
+        self.assertTrue(languages(), 'no catalogues to check')
+        for language in languages():
+            catalogue = load_catalogue(language)
             for menu, msgids in menus.items():
                 with self.subTest(language=language, menu=menu):
                     taken = {}
@@ -362,8 +349,7 @@ class CloseTest(MComixTest):
         for language, word in (('es', 'archivo'), ('sv', 'fil'),
                                ('id', 'berkas')):
             with self.subTest(language=language):
-                catalogue = gettext.translation(
-                    'mcomix', MESSAGES_PATH, languages=[language])
+                catalogue = load_catalogue(language)
                 self.assertNotIn(
                     word, catalogue.gettext('_Close').replace('_', ''))
                 self.assertIn(word, catalogue.pgettext(
@@ -467,12 +453,8 @@ class DialogMnemonicTest(MComixTest):
         script's.  They have all been made, and a new one is a failure
         rather than something to add to a list."""
         found = {}
-        for language in sorted(
-                os.path.basename(os.path.dirname(os.path.dirname(path)))
-                for path in glob.glob(os.path.join(
-                    MESSAGES_PATH, '*', 'LC_MESSAGES', 'mcomix.mo'))):
-            catalogue = gettext.translation(
-                'mcomix', MESSAGES_PATH, languages=[language])
+        for language in languages():
+            catalogue = load_catalogue(language)
             for scope, clashes in self._clashing_scopes(
                     catalogue.gettext).items():
                 found[(language, scope)] = clashes
@@ -497,8 +479,7 @@ class TermTest(unittest.TestCase):
         Shortcuts tab shows the group's name above its keys' titles, so
         the two spellings stood one above the other."""
         for language, spellings in self.REJECTED.items():
-            translations = read_catalogue(os.path.join(
-                MESSAGES_PATH, language, 'LC_MESSAGES', 'mcomix.mo')).values()
+            translations = read_catalogue(language).values()
             for spelling in spellings:
                 with self.subTest(language=language, spelling=spelling):
                     self.assertEqual([], [text for text in translations
@@ -506,3 +487,96 @@ class TermTest(unittest.TestCase):
 
 
 # vim: expandtab:sw=4:ts=4
+
+
+class CompilerTest(MComixTest):
+
+    """mcomix/catalogues.py compiles a .po as GNU msgfmt does."""
+
+    #: What msgfmt leaves out (a fuzzy entry, an obsolete one, an
+    #: untranslated one) and what it keeps in a form of its own (context,
+    #: plural forms, escapes, strings over several lines).
+    SAMPLE = r'''msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-12 14:51+0100\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 ? 1 : 2);\n"
+
+#, fuzzy
+msgid "fuzzy"
+msgstr "unsure"
+
+#, fuzzy
+#~ msgid "old"
+#~ msgstr "gone"
+
+#: mcomix/ui.py:1
+msgid "after the obsolete one"
+msgstr "tab\t\"quoted\" \\ \101\x42"
+
+msgctxt "File menu"
+msgid "_Close"
+msgstr "_Schließen"
+
+msgid "one book"
+msgid_plural "%d books"
+msgstr[0] "a"
+msgstr[1] ""
+msgstr[2] "c"
+
+msgid "none"
+msgid_plural "nones"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "untranslated"
+msgstr ""
+
+#, python-format
+msgid ""
+"over %s "
+"lines"
+msgstr ""
+"über %s "
+"Zeilen"
+'''
+
+    def _msgfmt(self, path):
+        return subprocess.run(['msgfmt', '--no-hash', path, '-o', '-'],
+                              check=True, capture_output=True).stdout
+
+    def test_the_sample_compiles_to_what_it_says(self):
+        compiled = catalogues.compile_mo(catalogues.parse(self.SAMPLE))
+        catalogue = gettext.GNUTranslations(io.BytesIO(compiled))
+        self.assertEqual('_Schließen', catalogue.pgettext('File menu', '_Close'))
+        self.assertEqual('_Close', catalogue.gettext('_Close'))
+        self.assertEqual('tab\t"quoted" \\ AB',
+                         catalogue.gettext('after the obsolete one'))
+        self.assertEqual('c', catalogue.ngettext('one book', '%d books', 5))
+        self.assertEqual('über %s Zeilen', catalogue.gettext('over %s lines'))
+        for msgid in ('fuzzy', 'old', 'untranslated'):
+            self.assertEqual(msgid, catalogue.gettext(msgid))
+        self.assertEqual('nones', catalogue.ngettext('none', 'nones', 5))
+        self.assertNotIn('POT-Creation-Date', catalogue._catalog[''])
+
+    @unittest.skipIf(shutil.which('msgfmt') is None, 'msgfmt is not installed')
+    def test_it_writes_what_msgfmt_writes(self):
+        """Byte for byte, for the sample and every catalogue."""
+        sample = os.path.join(self.tmp_dir, 'sample.po')
+        with open(sample, 'w', encoding='utf-8') as po:
+            po.write(self.SAMPLE)
+        for path in [sample] + catalogue_paths():
+            with self.subTest(catalogue=os.path.relpath(path, MESSAGES_PATH)):
+                self.assertEqual(self._msgfmt(path),
+                                 catalogues.compile_po(path))
+
+    def test_a_message_given_twice_is_refused(self):
+        with self.assertRaises(ValueError):
+            catalogues.parse('msgid "a"\nmsgstr "b"\n\nmsgid "a"\nmsgstr "c"\n')
+
+    def test_a_line_it_cannot_read_is_refused(self):
+        for text in ('msgid "a"\nmsgstr "b\n', 'msgid "a"\nmsgstr[x] "b"\n',
+                     '"stray"\n', 'msgid "a"\nmsgstr "\\q"\n'):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                catalogues.parse(text)

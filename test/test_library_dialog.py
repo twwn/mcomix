@@ -2493,10 +2493,8 @@ class NewBooksMessageTest(MComixTest):
         return library.message
 
     def test_polish_counts_two_books_and_five_books_differently(self):
-        catalogue = os.path.join(os.path.dirname(i18n.__file__), 'messages',
-                                 'pl', 'LC_MESSAGES', 'mcomix.mo')
-        with open(catalogue, 'rb') as mo:
-            polish = gettext.GNUTranslations(mo)
+        polish = gettext.GNUTranslations(io.BytesIO(
+            i18n._catalogue('pl', 'mcomix')))
         with unittest.mock.patch.object(i18n, '_translation', polish):
             self.assertIn('2 nowe książki', self._message(2))
             self.assertIn('5 nowych książek', self._message(5))

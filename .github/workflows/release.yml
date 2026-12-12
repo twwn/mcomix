@@ -35,6 +35,9 @@ on:
       - "tools/source_archive.py"
       - "mcomixstarter.py"
       - "pyproject.toml"
+      - "setup.py"
+      - "MANIFEST.in"
+      - "mcomix/catalogues.py"
       - ".github/requirements/release.txt"
       - ".github/workflows/release.yml"
   pull_request:
@@ -44,6 +47,9 @@ on:
       - "tools/source_archive.py"
       - "mcomixstarter.py"
       - "pyproject.toml"
+      - "setup.py"
+      - "MANIFEST.in"
+      - "mcomix/catalogues.py"
       - ".github/requirements/release.txt"
       - ".github/workflows/release.yml"
   schedule:
@@ -142,22 +148,21 @@ jobs:
       # What PyPI would refuse, found here rather than by the first upload,
       # which cannot be taken back: metadata it does not take, a README
       # it cannot render.  And a wheel short of a file Git has under
-      # mcomix/ - a picture, a compiled catalogue - which would install a
-      # MComix that fails when it reaches for it.  The catalogues'
-      # sources, the .po files and the template, are not packaged
-      # (MANIFEST.in takes the .mo files alone), and are left out of
-      # the comparison.
+      # mcomix/ - a picture, a catalogue - which would install a MComix
+      # that fails when it reaches for it.  The wheel carries each
+      # catalogue compiled, as the .mo setup.py makes of the .po Git has,
+      # and neither the .po nor the template.
       - name: Check the sdist and the wheel
         run: |
           python -m twine check --strict pypi/mcomix-*
-          git ls-files mcomix | grep -v -E '\.pot?$' | sort > tracked.txt
+          git ls-files mcomix | grep -v '\.pot$' | sed 's/\.po$/.mo/' | sort > tracked.txt
           python -m zipfile -l pypi/mcomix-*.whl | awk 'NR > 1 && $1 ~ /^mcomix\// { print $1 }' | sort > packed.txt
           if missing=$(comm -23 tracked.txt packed.txt) && [ -n "$missing" ]; then
             echo "::error::The wheel leaves out files of mcomix/:"
             echo "$missing"
             exit 1
           fi
-          echo "The wheel carries all $(wc -l < tracked.txt) files Git has under mcomix/."
+          echo "The wheel carries all $(wc -l < tracked.txt) files Git has under mcomix/, the catalogues compiled."
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pypi

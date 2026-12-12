@@ -37,3 +37,6 @@ test/tmp/
 /timeout-*
 /oom-*
 /slow-unit-*
+
+# Compiled from the .po catalogues by the build (setup.py)
+mcomix/messages/*/LC_MESSAGES/*.mo

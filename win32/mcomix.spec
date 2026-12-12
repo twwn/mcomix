@@ -2,6 +2,7 @@
 
 
 import glob
+import importlib.util
 import os
 import shutil
 import sys
@@ -24,9 +25,25 @@ def list_files(basedir, *patterns):
     return all_files
 
 
-added_files = [(os.path.join('..', path),
-                os.path.split(path)[0])
-               for path in list_files('mcomix/messages', '*.mo')]
+def compiled_catalogues():
+    """Compiles each mcomix/messages/<lang>/LC_MESSAGES/mcomix.po into
+    PyInstaller's work folder, as setup.py does for the wheel: Git
+    carries no .mo.  Yields (compiled file, folder it goes to in the
+    bundle)."""
+    spec = importlib.util.spec_from_file_location(
+        'mcomix_catalogues', os.path.join('mcomix', 'catalogues.py'))
+    catalogues = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(catalogues)
+    for source in list_files('mcomix/messages', '*.po'):
+        folder = os.path.dirname(source)
+        target = os.path.join(workpath, 'catalogues', folder, 'mcomix.mo')
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, 'wb') as compiled:
+            compiled.write(catalogues.compile_po(source))
+        yield target, folder
+
+
+added_files = list(compiled_catalogues())
 added_files.extend([(os.path.join('..', path),
                      os.path.split(path)[0])
                     for path in list_files('mcomix/images', '*.png', '*.svg')])

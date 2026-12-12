@@ -15,6 +15,7 @@ from mcomix import preferences
 from mcomix import portability
 from mcomix import constants
 from mcomix import log
+from mcomix import catalogues
 
 # Translation instance to enable other modules to use
 # functions other than the global _() if necessary
@@ -205,21 +206,37 @@ def install_gettext(force_lang: str | None = None) -> None:
 
     domain = constants.APPNAME.lower()
 
-    # Search for .mo files manually, since gettext doesn't support packaged resources
     translation: gettext.NullTranslations = gettext.NullTranslations()
     for lang in lang_identifiers:
-        resource = os.path.join('messages', lang, 'LC_MESSAGES', '%s.mo' % domain)
-        try:
-            translation_content = pkgutil.get_data('mcomix', resource)
-        except FileNotFoundError:
-            continue
-        if translation_content is None:
-            continue
-        translation = gettext.GNUTranslations(io.BytesIO(translation_content))
-        break
+        translation_content = _catalogue(lang, domain)
+        if translation_content is not None:
+            translation = gettext.GNUTranslations(
+                io.BytesIO(translation_content))
+            break
 
     global _translation
     _translation = translation
+
+
+def _catalogue(lang: str, domain: str) -> bytes | None:
+    """The compiled catalogue of <lang>, or None where MComix has none.
+
+    Looked up by hand, since gettext does not read packaged resources.
+    A checkout carries the .po alone and compiles it here, in a few
+    milliseconds; a build carries the .mo it compiled (setup.py) and no
+    .po. The .po comes first, so a .mo left beside it is never staler
+    than the catalogue."""
+    folder = os.path.join('messages', lang, 'LC_MESSAGES')
+    try:
+        source = pkgutil.get_data('mcomix', os.path.join(folder, domain + '.po'))
+    except FileNotFoundError:
+        source = None
+    if source is not None:
+        return catalogues.compile_mo(catalogues.parse(source.decode('utf-8')))
+    try:
+        return pkgutil.get_data('mcomix', os.path.join(folder, domain + '.mo'))
+    except FileNotFoundError:
+        return None
 
 
 def get_language() -> str:

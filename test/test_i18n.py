@@ -3,6 +3,7 @@
 import glob
 import locale
 import os
+import pkgutil
 import re
 import subprocess
 import sys
@@ -12,7 +13,7 @@ from gi.repository import Gtk
 
 from . import MComixTest
 
-from mcomix import constants, i18n, portability, run
+from mcomix import catalogues, constants, i18n, portability, run
 from mcomix.preferences import prefs
 
 
@@ -117,6 +118,41 @@ class LanguageTest(MComixTest):
         prefs['language'] = 'auto'
         i18n.install_gettext('he')
         self.assertEqual('he', i18n.get_language_preference())
+
+    def test_a_checkout_translates_from_its_po(self):
+        """Git carries no .mo: the .po is compiled when MComix starts."""
+        i18n.install_gettext('de')
+        self.assertEqual('Bild', i18n._('Image'))
+
+    def test_a_build_reads_the_mo_it_carries(self):
+        """A build carries the .mo setup.py compiled and no .po; a .po
+        beside a .mo wins, so a stale .mo in a checkout is never read."""
+        def mo(text):
+            return catalogues.compile_mo({'': 'Content-Type: text/plain; '
+                                          'charset=UTF-8\n', 'Image': text})
+
+        def resources(found):
+            def get_data(package, resource):
+                if resource not in found:
+                    raise FileNotFoundError(resource)
+                return found[resource]
+            return unittest.mock.patch.object(pkgutil, 'get_data', get_data)
+
+        folder = os.path.join('messages', 'de', 'LC_MESSAGES')
+        built = {os.path.join(folder, 'mcomix.mo'): mo('aus der .mo')}
+        with resources(built):
+            i18n.install_gettext('de')
+        self.assertEqual('aus der .mo', i18n._('Image'))
+        checkout = dict(built)
+        checkout[os.path.join(folder, 'mcomix.po')] = (
+            b'msgid ""\nmsgstr "Content-Type: text/plain; charset=UTF-8\\n"'
+            b'\n\nmsgid "Image"\nmsgstr "aus der .po"\n')
+        with resources(checkout):
+            i18n.install_gettext('de')
+        self.assertEqual('aus der .po', i18n._('Image'))
+        with resources({}):
+            i18n.install_gettext('de')
+        self.assertEqual('Image', i18n._('Image'))
 
     def test_a_locale_the_system_lacks_does_not_stop_startup(self):
         # The environment routinely names a locale that was never

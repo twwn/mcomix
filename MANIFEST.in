@@ -1,6 +1,6 @@
 include ChangeLog.md
 graft docs
-recursive-include mcomix/messages *.mo
+recursive-include mcomix/messages *.po *.pot
 graft mcomix/images
 graft share
 prune test
