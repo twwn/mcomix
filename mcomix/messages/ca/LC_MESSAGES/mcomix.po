@@ -17,12 +17,10 @@ msgstr ""
 "X-Poedit-Country: SPAIN\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: mcomix/about_dialog.py:37
 #, python-format
 msgid "%s is an image viewer specifically designed to handle comic books."
 msgstr "%s és un visualitzador d'imatges dissenyat especialment per a còmics."
 
-#: mcomix/about_dialog.py:39
 msgid ""
 "It reads ZIP, RAR, 7z, tar and LHA archives, PDF, DjVu, EPUB, AZW3 and KFX "
 "files, as well as plain image files."
@@ -30,43 +28,33 @@ msgstr ""
 "Llegeix arxius ZIP, RAR, 7z, tar i LHA, fitxers PDF, DjVu, EPUB, AZW3 i KFX, "
 "així com fitxers d'imatge."
 
-#: mcomix/about_dialog.py:43
 #, python-format
 msgid "%s is licensed under the terms of the GNU General Public License."
 msgstr ""
 "%s es distribueix sota els termes de la Llicència Pública General de GNU."
 
-#: mcomix/about_dialog.py:45
 #, python-format
 msgid "A copy of this license can be obtained from %s"
 msgstr "Podeu obtenir una còpia d'aquesta llicència a %s"
 
-#: mcomix/archive_extractor.py:415
 #, python-format
 msgid "! Extraction error: %s"
 msgstr "! Error d'extracció: %s"
 
-#: mcomix/archive_extractor.py:460 mcomix/archive_tools.py:255
-#: mcomix/book_store.py:66 mcomix/edit_dialog.py:452
-#: mcomix/edit_image_area.py:277 mcomix/image_tools.py:521
 #, python-format
 msgid "! Could not read %s"
 msgstr "! No s'ha pogut llegir %s"
 
 #
 # File: src/comment.py, line: 53
-#: mcomix/archive_packer.py:752 mcomix/file_actions.py:1659
-#: mcomix/library/book_area.py:1627
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
 msgstr "! No s'ha pogut suprimir %(file)s: %(error)s"
 
-#: mcomix/archive_packer.py:1470 mcomix/archive_packer.py:1505
 #, python-format
 msgid "! Could not create archive at path \"%s\""
 msgstr "! No s'ha pogut crear l'arxiu al camí «%s»"
 
-#: mcomix/archive_packer.py:1495
 #, python-format
 msgid ""
 "! Could not add file %(sourcefile)s to archive %(archivefile)s, aborting…"
@@ -74,71 +62,49 @@ msgstr ""
 "! No s'ha pogut afegir el fitxer %(sourcefile)s a l'arxiu %(archivefile)s, "
 "s'interromp…"
 
-#: mcomix/archive_tools.py:131
 #, python-format
 msgid "Could not open %(file)s: it needs %(program)s."
 msgstr "No s'ha pogut obrir %(file)s: necessita %(program)s."
 
-#: mcomix/archive_tools.py:135
 #, python-format
 msgid "Could not open %(file)s: it needs %(first)s or %(second)s."
 msgstr "No s'ha pogut obrir %(file)s: necessita %(first)s o %(second)s."
 
-#: mcomix/archive_tools.py:138
 #, python-format
 msgid "Non-supported archive format: %s"
 msgstr "Format d'arxiu no admès: %s"
 
-#: mcomix/bookmark_backend.py:400
 #, python-format
 msgid "! Could not parse bookmarks file %s"
 msgstr "! No s'ha pogut analitzar el fitxer de marcadors %s"
 
-#: mcomix/bookmark_backend.py:497 mcomix/book_store.py:83
-#: mcomix/file_actions.py:1412
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! No s'ha pogut desar %(file)s a %(directory)s: %(error)s"
 
-#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1422
-#: mcomix/webp_dialog.py:691
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "No s'ha pogut desar «%(file)s» a «%(directory)s»"
 
-#: mcomix/bookmark_backend.py:518 mcomix/message_dialog.py:29
 msgid "_Yes"
 msgstr "_Sí"
 
 #
 # File: src/ui.py, line: 69
-#: mcomix/bookmark_backend.py:519 mcomix/message_dialog.py:28
 msgid "_No"
 msgstr "_No"
 
 #
 # File: src/preferences.py, line: 230
-#: mcomix/bookmark_backend.py:520 mcomix/edit_dialog.py:67
-#: mcomix/file_actions.py:953 mcomix/file_actions.py:1463
-#: mcomix/file_actions.py:1645 mcomix/file_actions.py:2039
-#: mcomix/file_chooser_base_dialog.py:233
-#: mcomix/file_chooser_library_dialog.py:40 mcomix/message_dialog.py:27
-#: mcomix/message_dialog.py:30 mcomix/pageselect.py:38 mcomix/printing.py:282
-#: mcomix/save_progress.py:117 mcomix/shrink_dialog.py:173
-#: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
-#: mcomix/webp_dialog.py:160 mcomix/library/duplicates_dialog.py:318
-#: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "_Cancel·la"
 
-#: mcomix/bookmark_backend.py:528
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
 msgstr[0] "Voleu substituir el marcador existent a la pàgina %s?"
 msgstr[1] "Voleu substituir els marcadors existents a les pàgines %s?"
 
-#: mcomix/bookmark_backend.py:533
 #, python-format
 msgid ""
 "The current book already contains marked pages. Do you want to replace them "
@@ -147,7 +113,6 @@ msgstr ""
 "Aquest llibre ja conté pàgines marcades. Voleu substituir-les per un "
 "marcador nou a la pàgina %d?"
 
-#: mcomix/bookmark_backend.py:536
 msgid ""
 "Selecting \"No\" will create a new bookmark without affecting the other "
 "bookmarks."
@@ -155,130 +120,97 @@ msgstr "Si trieu «No» es crearà un marcador nou sense afectar els altres."
 
 #
 # File: src/bookmark.py, line: 31
-#: mcomix/bookmark_backend.py:556
 msgid "Clear all bookmarks?"
 msgstr "Voleu esborrar tots els marcadors?"
 
 #
 # File: src/bookmark.py, line: 79
-#: mcomix/bookmark_backend.py:557
 msgid ""
 "All stored bookmarks will be removed. Are you sure that you want to continue?"
 msgstr ""
 "S'esborraran tots els marcadors desats. Esteu segur que voleu continuar?"
 
-#: mcomix/bookmark_dialog.py:30
 msgid "Edit Bookmarks"
 msgstr "Edició dels marcadors"
 
 #
 # File: src/bookmark.py, line: 31
-#: mcomix/bookmark_dialog.py:32 mcomix/bookmark_menu.py:44
 msgid "C_lear bookmarks…"
 msgstr "Esborra _tots els marcadors…"
 
-#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1568 mcomix/openwith.py:429
-#: mcomix/library/collection_area.py:143
-#: mcomix/library/duplicates_dialog.py:319 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "E_limina"
 
 #
 # File: src/ui.py, line: 48
-#: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
-#: mcomix/message_dialog.py:26 mcomix/preferences_dialog.py:106
-#: mcomix/properties_dialog.py:37 mcomix/shrink_dialog.py:370
-#: mcomix/webp_dialog.py:620 mcomix/library/book_check_dialog.py:180
-#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:413
-#: mcomix/library/watchlist.py:41
 msgid "_Close"
 msgstr "Tan_ca"
 
-#: mcomix/bookmark_dialog.py:59 mcomix/file_browser.py:1077
 msgid "Type"
 msgstr "Tipus"
 
 #
 # File: src/bookmark.py, line: 255
 # File: src/edit.py, line: 267
-#: mcomix/bookmark_dialog.py:62 mcomix/edit_comment_area.py:41
-#: mcomix/file_browser.py:1070 mcomix/keybindings_editor.py:51
 msgid "Name"
 msgstr "Nom"
 
 #
 # File: src/bookmark.py, line: 256
-#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2767 mcomix/ui.py:556
-#: mcomix/library/book_properties.py:107 mcomix/library/control_area.py:158
 msgid "Page"
 msgstr "Pàgina"
 
 #
 # File: src/properties.py, line: 124
 # File: src/properties.py, line: 159
-#: mcomix/bookmark_dialog.py:68 mcomix/properties_dialog.py:278
-#: mcomix/library/book_properties.py:166
 msgid "Location"
 msgstr "Ubicació"
 
-#: mcomix/bookmark_dialog.py:71
 msgid "Added"
 msgstr "Afegit"
 
-#: mcomix/bookmark_dialog.py:73 mcomix/bookmark_dialog.py:91
 msgid "Note"
 msgstr "Nota"
 
-#: mcomix/bookmark_dialog.py:86
 msgid "A note on the selected bookmark"
 msgstr "Una nota sobre el marcador seleccionat"
 
-#: mcomix/bookmark_menu.py:41
 msgid "Add _bookmark"
 msgstr "Afegeix un _marcador"
 
-#: mcomix/bookmark_menu.py:42
 msgid "_Remove this book's bookmarks…"
 msgstr "_Suprimeix els marcadors d'aquest llibre…"
 
 #
 # File: src/bookmark.py, line: 29
-#: mcomix/bookmark_menu.py:43
 msgid "_Edit bookmarks…"
 msgstr "_Edita els marcadors…"
 
-#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1705
 #, python-format
 msgid "Remove the bookmarks in \"%s\"?"
 msgstr "Voleu suprimir els marcadors de «%s»?"
 
-#: mcomix/callback.py:74
 #, python-format
 msgid "! Callback %(function)r failed: %(error)s"
 msgstr "! Ha fallat la crida de retorn %(function)r: %(error)s"
 
-#: mcomix/column_list.py:16
 msgid "New accelerator…"
 msgstr "Drecera nova…"
 
 #
 # File: src/comment.py, line: 16
 # File: src/preferences.py, line: 288
-#: mcomix/comment_dialog.py:28
 msgid "Comments"
 msgstr "Comentaris"
 
 #
 # File: src/comment.py, line: 53
-#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:658
-#: mcomix/file_handler.py:1253
 #, python-format
 msgid "Could not read %s"
 msgstr "No s'ha pogut llegir %s"
 
 #
 # File: src/edit.py, line: 255
-#: mcomix/edit_comment_area.py:34
 msgid ""
 "Please note that the only files that are automatically added to this list "
 "are those files in archives that MComix recognizes as comments."
@@ -288,189 +220,145 @@ msgstr ""
 
 #
 # File: src/edit.py, line: 270
-#: mcomix/edit_comment_area.py:42 mcomix/file_browser.py:1074
-#: mcomix/properties_dialog.py:296 mcomix/library/book_properties.py:101
 msgid "Size"
 msgstr "Mida"
 
-#: mcomix/edit_comment_area.py:115
 msgid "Re_name file…"
 msgstr "Rea_nomena el fitxer…"
 
 #
 # File: src/edit.py, line: 168
 # File: src/edit.py, line: 285
-#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:138
 msgid "Remove from archive"
 msgstr "Suprimeix del fitxer"
 
-#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:142
-#: mcomix/ui.py:489
 msgid "_Undo"
 msgstr "_Desfés"
 
-#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:143
-#: mcomix/ui.py:492
 msgid "_Redo"
 msgstr "_Refés"
 
-#: mcomix/edit_comment_area.py:208
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
 msgstr "Un altre fitxer de l’arxiu ja es diu «%s»."
 
-#: mcomix/edit_comment_area.py:213
 #, python-format
 msgid "A page of the book is called \"%s\" already."
 msgstr "Una pàgina del llibre ja es diu «%s»."
 
-#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:2100
 msgid "Rename file?"
 msgstr "Voleu reanomenar el fitxer?"
 
-#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:2101
 msgid "Please enter a new name for this file."
 msgstr "Introduïu un nom nou per a aquest fitxer."
 
 #
 # File: src/edit.py, line: 28
-#: mcomix/edit_dialog.py:61 mcomix/keybindings.py:179
 msgid "Edit archive"
 msgstr "Edita l'arxiu"
 
-#: mcomix/edit_dialog.py:65
 msgid "_Import"
 msgstr "_Importa"
 
-#: mcomix/edit_dialog.py:68
 msgid "Save _As"
 msgstr "_Anomena i desa"
 
-#: mcomix/edit_dialog.py:69
 msgid "A_pply"
 msgstr "A_plica"
 
 #
 # File: src/edit.py, line: 50
-#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:497
 msgid "Images"
 msgstr "Imatges"
 
 #
 # File: src/comment.py, line: 16
 # File: src/preferences.py, line: 288
-#: mcomix/edit_dialog.py:114
 msgid "Comment files"
 msgstr "Fitxers de comentaris"
 
 #
 # File: src/library.py, line: 271
-#: mcomix/edit_dialog.py:331 mcomix/file_actions.py:1038
-#: mcomix/webp_dialog.py:444
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! No s'ha pogut desar l'arxiu %(archivefile)s: %(error)s"
 
 #
 # File: src/edit.py, line: 99
-#: mcomix/edit_dialog.py:344 mcomix/file_actions.py:1043
 msgid "The new archive could not be saved!"
 msgstr "No s'ha pogut desar l'arxiu nou!"
 
 #
 # File: src/edit.py, line: 101
-#: mcomix/edit_dialog.py:345 mcomix/file_actions.py:1044
 msgid "The original files have not been removed."
 msgstr "No s'han eliminat els fitxers originals."
 
 #
 # File: src/archive.py, line: 301
-#: mcomix/edit_dialog.py:479
 msgid "Save as a ZIP archive"
 msgstr "Desa com a arxiu ZIP"
 
-#: mcomix/edit_dialog.py:554
 msgid "Close the book the archive editor is working on?"
 msgstr "Voleu tancar el llibre que s’està editant a l’editor d’arxius?"
 
-#: mcomix/edit_dialog.py:555
 msgid ""
 "The editor holds changes that have not been applied or saved. They go with "
 "the book."
 msgstr ""
 "L’editor té canvis que no s’han aplicat ni desat. Es perdran amb el llibre."
 
-#: mcomix/edit_dialog.py:559
 msgid "_Go on editing"
 msgstr "_Continua editant"
 
-#: mcomix/edit_dialog.py:560
 msgid "_Close the book"
 msgstr "Tanca el _llibre"
 
-#: mcomix/edit_image_area.py:134 mcomix/ui.py:466
 msgid "Re_name page…"
 msgstr "Rea_nomena la pàgina…"
 
-#: mcomix/edit_image_area.py:135
 msgid "_Save page as…"
 msgstr "An_omena i desa la pàgina…"
 
-#: mcomix/edit_image_area.py:136
 msgid "_Copy pages"
 msgstr "_Copia les pàgines"
 
-#: mcomix/edit_image_area.py:137
 msgid "_Paste"
 msgstr "_Enganxa"
 
-#: mcomix/edit_image_area.py:139
 msgid "Select _All"
 msgstr "Seleccion_a-ho tot"
 
 #
 # File: src/enhance.py, line: 51
-#: mcomix/enhance_dialog.py:40 mcomix/keybindings.py:182
 msgid "Enhance image"
 msgstr "Millora la imatge"
 
-#: mcomix/enhance_dialog.py:44
 msgid "R_eset"
 msgstr "Res_tableix"
 
-#: mcomix/enhance_dialog.py:45
 msgid "Show the pages as they are, without enhancement."
 msgstr "Mostra les pàgines tal com són, sense millores."
 
-#: mcomix/enhance_dialog.py:48
 msgid "_Revert"
 msgstr "_Restaura"
 
-#: mcomix/enhance_dialog.py:49
 msgid "Go back to the saved values."
 msgstr "Torna als valors desats."
 
 #
 # File: src/filechooser.py, line: 39
-#: mcomix/enhance_dialog.py:51 mcomix/file_actions.py:867
-#: mcomix/file_actions.py:925 mcomix/file_actions.py:954 mcomix/openwith.py:453
 msgid "_Save"
 msgstr "_Desa"
 
-#: mcomix/enhance_dialog.py:52
 msgid "Save the selected values as default for future files."
 msgstr "Desa els valors triats com a predeterminats per als fitxers següents."
 
-#: mcomix/enhance_dialog.py:54 mcomix/message_dialog.py:25
-#: mcomix/message_dialog.py:31
 msgid "_OK"
 msgstr "D'ac_ord"
 
-#: mcomix/enhance_dialog.py:76
 msgid "_Logarithmic scale"
 msgstr "Escala _logarítmica"
 
-#: mcomix/enhance_dialog.py:78
 msgid ""
 "Draw the histogram on a logarithmic scale, where colours few pixels have "
 "still show."
@@ -480,41 +368,34 @@ msgstr ""
 
 #
 # File: src/enhance.py, line: 79
-#: mcomix/enhance_dialog.py:105
 msgid "_Brightness:"
 msgstr "_Brillantor:"
 
 #
 # File: src/enhance.py, line: 90
-#: mcomix/enhance_dialog.py:106
 msgid "_Contrast:"
 msgstr "_Contrast:"
 
 #
 # File: src/enhance.py, line: 101
-#: mcomix/enhance_dialog.py:107
 msgid "Sat_uration:"
 msgstr "S_aturació:"
 
 #
 # File: src/enhance.py, line: 112
-#: mcomix/enhance_dialog.py:108
 msgid "S_harpness:"
 msgstr "Nitide_sa:"
 
-#: mcomix/enhance_dialog.py:111
 msgid "_Gamma:"
 msgstr "_Gamma:"
 
 #
 # File: src/enhance.py, line: 126
-#: mcomix/enhance_dialog.py:116
 msgid "_Automatically adjust contrast"
 msgstr "A_justa automàticament el contrast"
 
 #
 # File: src/enhance.py, line: 128
-#: mcomix/enhance_dialog.py:118
 msgid ""
 "Automatically adjust contrast (both lightness and darkness), separately for "
 "each colour band."
@@ -522,38 +403,29 @@ msgstr ""
 "Ajusta automàticament el contrast (tant la claror com la foscor), de manera "
 "independent per a cada banda de color."
 
-#: mcomix/enhance_dialog.py:123 mcomix/ui.py:602
 msgid "_Invert image colors"
 msgstr "_Inverteix els colors de la imatge"
 
-#: mcomix/enhance_dialog.py:125
 msgid "Invert (negate) image colors."
 msgstr "Inverteix (nega) els colors de la imatge."
 
-#: mcomix/file_actions.py:412 mcomix/file_actions.py:1879
-#: mcomix/file_actions.py:2026 mcomix/file_actions.py:2086
 msgid "A file of that name is there already."
 msgstr "Ja hi ha un fitxer amb aquest nom."
 
-#: mcomix/file_actions.py:438
 #, python-format
 msgid "Could not rename \"%s\""
 msgstr "No s'ha pogut canviar el nom de «%s»"
 
-#: mcomix/file_actions.py:489
 #, python-format
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "La pàgina %(number)d ja es diu «%(name)s»."
 
-#: mcomix/file_actions.py:494
 msgid "Rename page?"
 msgstr "Voleu reanomenar la pàgina?"
 
-#: mcomix/file_actions.py:495
 msgid "Please enter a new name for this page."
 msgstr "Introduïu un nom nou per a aquesta pàgina."
 
-#: mcomix/file_actions.py:597
 #, python-format
 msgid ""
 "At its size, its pixels cannot be turned without loss. Only its Exif "
@@ -564,37 +436,30 @@ msgstr ""
 "podria girar l'orientació Exif, que MComix no segueix mentre «%s» està "
 "desactivat."
 
-#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:500
 msgid "Automatically rotate images according to their metadata"
 msgstr "Gira automàticament les imatges segons les seves metadades"
 
-#: mcomix/file_actions.py:625
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "No s'ha pogut girar «%s»"
 
-#: mcomix/file_actions.py:863
 #, python-format
 msgid "Write \"%s\" again before closing it?"
 msgstr "Voleu tornar a escriure «%s» abans de tancar-lo?"
 
-#: mcomix/file_actions.py:864
 msgid ""
 "The book has changes that the archive on disk does not hold. They are lost "
 "when it closes."
 msgstr ""
 "El llibre té canvis que l'arxiu del disc no conté. Es perdran en tancar-lo."
 
-#: mcomix/file_actions.py:866
 msgid "_Close without saving"
 msgstr "Tan_ca sense desar"
 
-#: mcomix/file_actions.py:920
 #, python-format
 msgid "Write \"%s\" again now?"
 msgstr "Voleu tornar a escriure «%s» ara?"
 
-#: mcomix/file_actions.py:921
 msgid ""
 "The archive on disk will be replaced by the book as it stands: the pages it "
 "holds now, in the order and under the names it shows."
@@ -602,16 +467,13 @@ msgstr ""
 "L'arxiu del disc se substituirà pel llibre tal com és ara: les pàgines que "
 "té, en l'ordre i amb els noms que mostra."
 
-#: mcomix/file_actions.py:924
 msgid "_Not now"
 msgstr "Ara _no"
 
-#: mcomix/file_actions.py:949
 #, python-format
 msgid "\"%s\" has changed since it was opened"
 msgstr "«%s» ha canviat des que es va obrir"
 
-#: mcomix/file_actions.py:950
 msgid ""
 "Another program has written it. Saving replaces it with the book as MComix "
 "shows it, and what that program changed is lost."
@@ -619,86 +481,69 @@ msgstr ""
 "Un altre programa l'ha escrit. En desar-lo se substitueix pel llibre tal com "
 "el mostra MComix, i es perd el que hi ha canviat aquell programa."
 
-#: mcomix/file_actions.py:1094
 #, python-format
 msgid "Saved as %s"
 msgstr "Desat com a %s"
 
-#: mcomix/file_actions.py:1307
 #, python-format
 msgid "Could not show the folder: %s"
 msgstr "No s'ha pogut mostrar la carpeta: %s"
 
-#: mcomix/file_actions.py:1359 mcomix/keybindings.py:172
 msgid "Save page as"
 msgstr "Anomena i desa la pàgina"
 
-#: mcomix/file_actions.py:1416 mcomix/file_actions.py:2028
 #, python-format
 msgid "There is not enough room there: the file is %s."
 msgstr "No hi ha prou espai: el fitxer ocupa %s."
 
-#: mcomix/file_actions.py:1453
 msgid "There is no trash for this folder, so it cannot be restored."
 msgstr "Aquesta carpeta no té paperera, així que no es podrà recuperar."
 
-#: mcomix/file_actions.py:1461
 #, python-format
 msgid "Delete \"%s\"?"
 msgstr "Voleu suprimir «%s»?"
 
-#: mcomix/file_actions.py:1462
 msgid "The file is moved to the trash."
 msgstr "El fitxer es mou a la paperera."
 
-#: mcomix/file_actions.py:1464
 msgid "_Move to Trash"
 msgstr "_Mou a la paperera"
 
-#: mcomix/file_actions.py:1494 mcomix/library/book_area.py:1550
 msgid "It does not go to the trash and cannot be restored."
 msgstr "No va a la paperera i no es podrà recuperar."
 
-#: mcomix/file_actions.py:1502 mcomix/library/book_area.py:1542
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "Voleu suprimir «%s» definitivament?"
 
-#: mcomix/file_actions.py:1618
 #, python-format
 msgid "Could not move \"%s\" to the trash"
 msgstr "No s'ha pogut moure «%s» a la paperera"
 
-#: mcomix/file_actions.py:1622 mcomix/library/book_area.py:1641
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
 msgstr[0] "No s'ha pogut moure %d llibre a la paperera."
 msgstr[1] "No s'han pogut moure %d llibres a la paperera."
 
-#: mcomix/file_actions.py:1626
 msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "Voleu suprimir-lo definitivament? No es podrà recuperar."
 msgstr[1] "Voleu suprimir-los definitivament? No es podran recuperar."
 
-#: mcomix/file_actions.py:1646
 msgid "_Delete Permanently"
 msgstr "_Suprimeix definitivament"
 
-#: mcomix/file_actions.py:1669
 #, python-format
 msgid "Could not delete \"%s\""
 msgstr "No s'ha pogut suprimir «%s»"
 
-#: mcomix/file_actions.py:1675
 #, python-format
 msgid "%d book could not be deleted."
 msgid_plural "%d books could not be deleted."
 msgstr[0] "No s'ha pogut suprimir %d llibre."
 msgstr[1] "No s'han pogut suprimir %d llibres."
 
-#: mcomix/file_actions.py:1701
 #, python-format
 msgid "The file is gone, and its %d bookmark cannot be opened any more."
 msgid_plural ""
@@ -706,72 +551,51 @@ msgid_plural ""
 msgstr[0] "El fitxer ja no hi és, i el seu %d marcador no es pot obrir."
 msgstr[1] "El fitxer ja no hi és, i els seus %d marcadors no es poden obrir."
 
-#: mcomix/file_actions.py:1831 mcomix/file_actions.py:2022
-#: mcomix/thumbnail_tools.py:430
 #, python-format
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! No s'ha pogut moure %(file)s a %(directory)s: %(error)s"
 
-#: mcomix/file_actions.py:1883 mcomix/file_actions.py:2097
 msgid "Rename archive?"
 msgstr "Voleu reanomenar l'arxiu?"
 
-#: mcomix/file_actions.py:1884 mcomix/file_actions.py:2098
 msgid "Please enter a new name for this archive."
 msgstr "Introduïu un nom nou per a aquest arxiu."
 
-#: mcomix/file_actions.py:2040 mcomix/library/collection_area.py:139
 msgid "Re_name"
 msgstr "Canvia el _nom"
 
-#: mcomix/file_actions.py:2043 mcomix/rename_dialog.py:125
 msgid "_Replace"
 msgstr "Substituei_x"
 
-#: mcomix/file_actions.py:2046
 #, python-format
 msgid "Could not move \"%(file)s\" to \"%(directory)s\""
 msgstr "No s'ha pogut moure «%(file)s» a «%(directory)s»"
 
-#: mcomix/file_browser.py:459 mcomix/file_browser.py:759
-#: mcomix/library/backend.py:694 mcomix/library/backend.py:711
-#: mcomix/library/backend.py:727 mcomix/library/backend.py:757
 msgid "Recent"
 msgstr "Utilitzats recentment"
 
-#: mcomix/file_browser.py:498 mcomix/file_browser.py:736
 msgid "Computer"
 msgstr "Ordinador"
 
-#: mcomix/file_browser.py:712
 msgid "Home"
 msgstr "Carpeta de l'usuari"
 
 #
 # File: src/properties.py, line: 128
 # File: src/properties.py, line: 162
-#: mcomix/file_browser.py:1085 mcomix/properties_dialog.py:300
 msgid "Modified"
 msgstr "Modificat"
 
-#: mcomix/file_browser.py:1095 mcomix/library/watchlist.py:52
 msgid "Folder"
 msgstr "Directori"
 
-#: mcomix/file_browser.py:1130 mcomix/file_browser.py:1133
-#: mcomix/file_browser.py:1147
 msgid "Search"
 msgstr "Cerca"
 
-#: mcomix/file_browser.py:1707
 #, python-format
 msgid "The folder could not be read: %s"
 msgstr "No s'ha pogut llegir la carpeta: %s"
 
-#: mcomix/file_chooser_base_dialog.py:68 mcomix/file_chooser_base_dialog.py:586
-#: mcomix/properties_dialog.py:136 mcomix/library/book_properties.py:95
-#: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
-#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:549
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -781,29 +605,24 @@ msgstr[1] "%d pàgines"
 #
 # File: src/filechooser.py, line: 35
 # File: src/library.py, line: 489
-#: mcomix/file_chooser_base_dialog.py:197 mcomix/keybindings.py:181
 msgid "Open"
 msgstr "Obre"
 
-#: mcomix/file_chooser_base_dialog.py:234 mcomix/library/book_area.py:361
 msgid "_Open"
 msgstr "_Obre"
 
 #
 # File: src/filechooser.py, line: 75
-#: mcomix/file_chooser_base_dialog.py:237
 msgid "All files"
 msgstr "Tots els fitxers"
 
 #
 # File: src/filechooser.py, line: 78
-#: mcomix/file_chooser_base_dialog.py:388 mcomix/file_dialogs.py:58
 msgid "All archives"
 msgstr "Tots els arxius"
 
 #
 # File: src/filechooser.py, line: 82
-#: mcomix/file_chooser_base_dialog.py:388 mcomix/file_dialogs.py:58
 #, python-format
 msgid "%s archives"
 msgstr "Arxius %s"
@@ -811,71 +630,57 @@ msgstr "Arxius %s"
 #
 # File: src/filechooser.py, line: 171
 # File: src/filechooser.py, line: 249
-#: mcomix/file_chooser_base_dialog.py:394 mcomix/file_dialogs.py:61
 msgid "All images"
 msgstr "Totes les imatges"
 
 #
 # File: src/filechooser.py, line: 171
 # File: src/filechooser.py, line: 249
-#: mcomix/file_chooser_base_dialog.py:394 mcomix/file_dialogs.py:61
 #, python-format
 msgid "%s images"
 msgstr "Imatges %s"
 
 #
 # File: src/library.py, line: 789
-#: mcomix/file_chooser_library_dialog.py:26
 msgid "Add books"
 msgstr "Afegeix llibres"
 
-#: mcomix/file_chooser_library_dialog.py:41 mcomix/openwith.py:425
-#: mcomix/library/watchlist.py:67
 msgid "_Add"
 msgstr "_Afegeix"
 
-#: mcomix/file_dialogs.py:124
 msgid "The file dialog could not be shown"
 msgstr "No s'ha pogut mostrar el diàleg de fitxers"
 
-#: mcomix/file_handler.py:133
 #, python-format
 msgid "! Could not unpack into %s; the temporary folder is used instead."
 msgstr "! No s'ha pogut desempaquetar a %s; s'usa la carpeta temporal."
 
 #
 # File: src/filehandler.py, line: 285
-#: mcomix/file_handler.py:707 mcomix/library/backend.py:883
 #, python-format
 msgid "No images in '%s'"
 msgstr "No hi ha imatges a '%s'"
 
 #
 # File: src/filehandler.py, line: 213
-#: mcomix/file_handler.py:1042
 #, python-format
 msgid "Could not open %s: No such file."
 msgstr "No s'ha pogut obrir %s: No existeix el fitxer."
 
 #
 # File: src/filehandler.py, line: 217
-#: mcomix/file_handler.py:1045 mcomix/file_provider.py:297
-#: mcomix/file_provider.py:398
 #, python-format
 msgid "Could not open %s: Permission denied."
 msgstr "No s'ha pogut obrir %s: S'ha denegat el permís."
 
-#: mcomix/file_handler.py:1267
 #, python-format
 msgid "There is no room left to unpack the pages in %s."
 msgstr "No queda espai per desempaquetar les pàgines a %s."
 
-#: mcomix/file_handler.py:1350
 #, python-format
 msgid "Continue reading from page %d?"
 msgstr "Voleu continuar llegint des de la pàgina %d?"
 
-#: mcomix/file_handler.py:1351
 #, python-format
 msgid ""
 "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
@@ -886,7 +691,6 @@ msgstr ""
 "lectura continuarà a la pàgina %(page)d. Altrament es carregarà la primera "
 "pàgina."
 
-#: mcomix/file_handler.py:1945
 #, python-format
 msgid ""
 "! Corrupt file \"%s\", deleting it; the last file read will not be reopened."
@@ -894,661 +698,487 @@ msgstr ""
 "! El fitxer «%s» està malmès i se suprimirà; el darrer fitxer llegit no es "
 "tornarà a obrir."
 
-#: mcomix/file_provider.py:256
 #, python-format
 msgid "Invalid path: '%s'"
 msgstr "Camí no vàlid: «%s»"
 
 #
 # File: src/filehandler.py, line: 411
-#: mcomix/image_tools.py:1690
 msgid "Unknown filetype"
 msgstr "Tipus de fitxer desconegut"
 
-#: mcomix/keybindings_editor.py:54
 #, python-format
 msgid "Key %d"
 msgstr "Tecla %d"
 
 #
 # File: src/ui.py, line: 284
-#: mcomix/keybindings.py:45 mcomix/ui.py:496
 msgid "Previous page"
 msgstr "Pàgina anterior"
 
-#: mcomix/keybindings.py:45 mcomix/keybindings.py:46 mcomix/keybindings.py:47
-#: mcomix/keybindings.py:48 mcomix/keybindings.py:49 mcomix/keybindings.py:50
-#: mcomix/keybindings.py:51 mcomix/keybindings.py:52 mcomix/keybindings.py:53
-#: mcomix/keybindings.py:54 mcomix/keybindings.py:55 mcomix/keybindings.py:56
-#: mcomix/keybindings.py:58 mcomix/keybindings.py:59 mcomix/keybindings.py:60
-#: mcomix/keybindings.py:61 mcomix/keybindings.py:62 mcomix/keybindings.py:64
-#: mcomix/keybindings.py:65 mcomix/keybindings.py:66 mcomix/keybindings.py:68
-#: mcomix/keybindings.py:69 mcomix/keybindings.py:70 mcomix/keybindings.py:71
-#: mcomix/keybindings.py:72 mcomix/preferences_dialog.py:130
 msgid "Navigation"
 msgstr "Navegació"
 
 #
 # File: src/ui.py, line: 285
-#: mcomix/keybindings.py:46 mcomix/ui.py:495
 msgid "Next page"
 msgstr "Pàgina següent"
 
 #
 # File: src/ui.py, line: 286
-#: mcomix/keybindings.py:47
 msgid "Back 10 pages"
 msgstr "Enrere 10 pàgines"
 
-#: mcomix/keybindings.py:48
 msgid "Forward 10 pages"
 msgstr "Endavant 10 pàgines"
 
 #
 # File: src/ui.py, line: 284
-#: mcomix/keybindings.py:49
 msgid "Page to the left"
 msgstr "Pàgina a l'esquerra"
 
 #
 # File: src/ui.py, line: 285
-#: mcomix/keybindings.py:50
 msgid "Page to the right"
 msgstr "Pàgina a la dreta"
 
-#: mcomix/keybindings.py:51
 msgid "10 pages to the left"
 msgstr "10 pàgines a l'esquerra"
 
-#: mcomix/keybindings.py:52
 msgid "10 pages to the right"
 msgstr "10 pàgines a la dreta"
 
 #
 # File: src/ui.py, line: 284
-#: mcomix/keybindings.py:53
 msgid "Previous single page"
 msgstr "Pàgina individual anterior"
 
 #
 # File: src/ui.py, line: 285
-#: mcomix/keybindings.py:54
 msgid "Next single page"
 msgstr "Pàgina individual següent"
 
-#: mcomix/keybindings.py:55
 msgid "Single page to the left"
 msgstr "Pàgina individual a l'esquerra"
 
-#: mcomix/keybindings.py:56
 msgid "Single page to the right"
 msgstr "Pàgina individual a la dreta"
 
 #
 # File: src/ui.py, line: 282
-#: mcomix/keybindings.py:58 mcomix/ui.py:497
 msgid "First page"
 msgstr "Primera pàgina"
 
 #
 # File: src/ui.py, line: 286
-#: mcomix/keybindings.py:59 mcomix/ui.py:498
 msgid "Last page"
 msgstr "Última pàgina"
 
 #
 # File: src/ui.py, line: 285
-#: mcomix/keybindings.py:60 mcomix/pageselect.py:35
 msgid "Go to page"
 msgstr "Vés a la pàgina"
 
 #. TRANSLATORS: Go back to the page a jump (Home, End, Go to
 #. page, a thumbnail, a bookmark) left, as a browser goes back.
-#: mcomix/keybindings.py:61 mcomix/ui.py:502
 msgid "Back"
 msgstr "Enrere"
 
 #. TRANSLATORS: Go again to the page "Back" left, as a browser
 #. goes forward.
-#: mcomix/keybindings.py:62 mcomix/ui.py:505
 msgid "Forward"
 msgstr "Endavant"
 
-#: mcomix/keybindings.py:64 mcomix/ui.py:508
 msgid "Next book"
 msgstr "Llibre següent"
 
-#: mcomix/keybindings.py:65 mcomix/ui.py:509
 msgid "Previous book"
 msgstr "Llibre anterior"
 
-#: mcomix/keybindings.py:66
 msgid "Random page"
 msgstr "Pàgina a l'atzar"
 
-#: mcomix/keybindings.py:67
 msgid "Random archive in the folder"
 msgstr "Arxiu a l'atzar de la carpeta"
 
-#: mcomix/keybindings.py:69
 msgid "Shuffle books"
 msgstr "Barreja els llibres"
 
-#: mcomix/keybindings.py:70
 msgid "Books in library order"
 msgstr "Llibres en l'ordre de la biblioteca"
 
-#: mcomix/keybindings.py:71 mcomix/ui.py:510
 msgid "Next folder"
 msgstr "Directori següent"
 
-#: mcomix/keybindings.py:72 mcomix/ui.py:511
 msgid "Previous folder"
 msgstr "Directori anterior"
 
-#: mcomix/keybindings.py:75
 msgid "Align bottom left"
 msgstr "Alinea a baix a l'esquerra"
 
 #
 # File: src/preferences.py, line: 167
-#: mcomix/keybindings.py:75 mcomix/keybindings.py:76 mcomix/keybindings.py:77
-#: mcomix/keybindings.py:79 mcomix/keybindings.py:80 mcomix/keybindings.py:81
-#: mcomix/keybindings.py:83 mcomix/keybindings.py:84 mcomix/keybindings.py:85
-#: mcomix/keybindings.py:87 mcomix/keybindings.py:88 mcomix/keybindings.py:89
-#: mcomix/keybindings.py:90 mcomix/keybindings.py:92 mcomix/keybindings.py:93
-#: mcomix/keybindings.py:117 mcomix/preferences_dialog.py:316
 msgid "Scroll"
 msgstr "Desplaçament"
 
-#: mcomix/keybindings.py:76
 msgid "Align bottom center"
 msgstr "Alinea a baix al centre"
 
-#: mcomix/keybindings.py:77
 msgid "Align bottom right"
 msgstr "Alinea a baix a la dreta"
 
-#: mcomix/keybindings.py:79
 msgid "Align middle left"
 msgstr "Alinea al mig a l'esquerra"
 
-#: mcomix/keybindings.py:80
 msgid "Align center"
 msgstr "Alinea al centre"
 
-#: mcomix/keybindings.py:81
 msgid "Align middle right"
 msgstr "Alinea al mig a la dreta"
 
-#: mcomix/keybindings.py:83
 msgid "Align top left"
 msgstr "Alinea a dalt a l'esquerra"
 
-#: mcomix/keybindings.py:84
 msgid "Align top center"
 msgstr "Alinea a dalt al centre"
 
-#: mcomix/keybindings.py:85
 msgid "Align top right"
 msgstr "Alinea a dalt a la dreta"
 
-#: mcomix/keybindings.py:87
 msgid "Scroll down"
 msgstr "Desplaça avall"
 
-#: mcomix/keybindings.py:88
 msgid "Scroll up"
 msgstr "Desplaça amunt"
 
-#: mcomix/keybindings.py:89
 msgid "Scroll right"
 msgstr "Desplaça a la dreta"
 
-#: mcomix/keybindings.py:90
 msgid "Scroll left"
 msgstr "Desplaça a l'esquerra"
 
-#: mcomix/keybindings.py:92
 msgid "Smart scroll up"
 msgstr "Desplaçament intel·ligent amunt"
 
-#: mcomix/keybindings.py:93
 msgid "Smart scroll down"
 msgstr "Desplaçament intel·ligent avall"
 
-#: mcomix/keybindings.py:96
 msgid "Zoom in"
 msgstr "Amplia"
 
 #
 # File: src/ui.py, line: 42
-#: mcomix/keybindings.py:96 mcomix/keybindings.py:97 mcomix/keybindings.py:98
-#: mcomix/preferences_dialog.py:489
 msgid "Zoom"
 msgstr "Ampliació"
 
-#: mcomix/keybindings.py:97
 msgid "Zoom out"
 msgstr "Redueix"
 
-#: mcomix/keybindings.py:98
 msgid "Normal size"
 msgstr "Mida normal"
 
 #
 # File: src/ui.py, line: 93
-#: mcomix/keybindings.py:100
 msgid "Keep transformation"
 msgstr "Conservació de la transformació"
 
 #
 # File: src/properties.py, line: 169
-#: mcomix/keybindings.py:100 mcomix/keybindings.py:101
-#: mcomix/keybindings.py:102 mcomix/keybindings.py:103
-#: mcomix/keybindings.py:104 mcomix/keybindings.py:105
-#: mcomix/keybindings.py:106 mcomix/keybindings.py:182
-#: mcomix/keybindings.py:185 mcomix/properties_dialog.py:50 mcomix/ui.py:554
 msgid "Image"
 msgstr "Imatge"
 
-#: mcomix/keybindings.py:101 mcomix/keybindings.py:108
-#: mcomix/keybindings.py:110
 msgid "Rotate 90° clockwise"
 msgstr "Gira 90° en sentit horari"
 
 #
 # File: src/ui.py, line: 54
-#: mcomix/keybindings.py:102
 msgid "Rotate 180°"
 msgstr "Gira 180°"
 
-#: mcomix/keybindings.py:103 mcomix/keybindings.py:109
-#: mcomix/keybindings.py:111
 msgid "Rotate 90° anticlockwise"
 msgstr "Gira 90° en sentit antihorari"
 
 #
 # File: src/ui.py, line: 58
-#: mcomix/keybindings.py:104
 msgid "Flip horizontally"
 msgstr "Capgira horitzontalment"
 
 #
 # File: src/ui.py, line: 60
-#: mcomix/keybindings.py:105
 msgid "Flip vertically"
 msgstr "Capgira verticalment"
 
-#: mcomix/keybindings.py:106
 msgid "Never autorotate"
 msgstr "No giris mai automàticament"
 
-#: mcomix/keybindings.py:108 mcomix/keybindings.py:109
 msgid "Autorotate by width"
 msgstr "Gir automàtic per amplada"
 
-#: mcomix/keybindings.py:110 mcomix/keybindings.py:111
 msgid "Autorotate by height"
 msgstr "Gir automàtic per alçada"
 
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
-#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:442 mcomix/ui.py:570
 msgid "Double page mode"
 msgstr "Mode de doble pàgina"
 
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/keybindings.py:113 mcomix/keybindings.py:114
-#: mcomix/keybindings.py:115 mcomix/keybindings.py:116
-#: mcomix/keybindings.py:119 mcomix/keybindings.py:120
-#: mcomix/keybindings.py:121 mcomix/keybindings.py:123
-#: mcomix/keybindings.py:124 mcomix/keybindings.py:125
-#: mcomix/keybindings.py:126 mcomix/keybindings.py:127
 msgid "View mode"
 msgstr "Mode de visualització"
 
-#: mcomix/keybindings.py:114
 msgid "Title page alone"
 msgstr "Pàgina de títol sola"
 
 #
 # File: src/ui.py, line: 297
-#: mcomix/keybindings.py:115 mcomix/ui.py:587
 msgid "Manga mode"
 msgstr "Mode manga"
 
-#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:460 mcomix/ui.py:588
 msgid "Continuous mode"
 msgstr "Mode continu"
 
-#: mcomix/keybindings.py:117 mcomix/ui.py:589
 msgid "Invert smart scroll"
 msgstr "Inversió del desplaçament intel·ligent"
 
 #
 # File: src/ui.py, line: 298
-#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:516 mcomix/ui.py:597
 msgid "Magnifying lens"
 msgstr "Lupa"
 
-#: mcomix/keybindings.py:120 mcomix/ui.py:598
 msgid "Stretch small images"
 msgstr "Ampliació de les imatges petites"
 
-#: mcomix/keybindings.py:121 mcomix/ui.py:600
 msgid "Crop borders"
 msgstr "Retall dels marges"
 
 #
 # File: src/preferences.py, line: 262
 # File: src/ui.py, line: 288
-#: mcomix/keybindings.py:123 mcomix/ui.py:607
 msgid "Best fit mode"
 msgstr "Millor encaix"
 
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/keybindings.py:124 mcomix/ui.py:608
 msgid "Fit width mode"
 msgstr "Ajusta a l'amplada"
 
 #
 # File: src/preferences.py, line: 264
 # File: src/ui.py, line: 292
-#: mcomix/keybindings.py:125 mcomix/ui.py:609
 msgid "Fit height mode"
 msgstr "Ajusta a l'alçada"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/keybindings.py:126
 msgid "Fit size mode"
 msgstr "Mode d'ajust a la mida"
 
 #
 # File: src/preferences.py, line: 265
 # File: src/ui.py, line: 294
-#: mcomix/keybindings.py:127 mcomix/ui.py:611
 msgid "Manual zoom mode"
 msgstr "Zoom manual"
 
-#: mcomix/keybindings.py:130 mcomix/osd.py:297 mcomix/ui.py:515
 msgid "Leave fullscreen"
 msgstr "Surt de la pantalla completa"
 
-#: mcomix/keybindings.py:130 mcomix/keybindings.py:132
-#: mcomix/keybindings.py:133 mcomix/keybindings.py:134
-#: mcomix/keybindings.py:136 mcomix/keybindings.py:137
-#: mcomix/keybindings.py:138 mcomix/keybindings.py:139
-#: mcomix/keybindings.py:141 mcomix/keybindings.py:142
-#: mcomix/keybindings.py:143 mcomix/keybindings.py:144
-#: mcomix/keybindings.py:145 mcomix/keybindings.py:146
-#: mcomix/keybindings.py:148 mcomix/keybindings.py:150
-#: mcomix/keybindings.py:152 mcomix/preferences_dialog.py:163
 msgid "User interface"
 msgstr "Interfície d'usuari"
 
-#: mcomix/keybindings.py:132
 msgid "OSD panel"
 msgstr "Plafó en pantalla"
 
-#: mcomix/keybindings.py:133
 msgid "Minimize"
 msgstr "Minimitza"
 
-#: mcomix/keybindings.py:134
 msgid "Manual"
 msgstr "Manual"
 
-#: mcomix/keybindings.py:135
 msgid "Keyboard shortcuts"
 msgstr "Dreceres de teclat"
 
 #
 # File: src/preferences.py, line: 271
-#: mcomix/keybindings.py:137 mcomix/preferences_dialog.py:219
 msgid "Fullscreen"
 msgstr "Pantalla completa"
 
-#: mcomix/keybindings.py:138
 msgid "Toolbar"
 msgstr "Barra d'eines"
 
-#: mcomix/keybindings.py:139
 msgid "Menubar"
 msgstr "Barra de menú"
 
-#: mcomix/keybindings.py:140
 msgid "Context menu"
 msgstr "Menú contextual"
 
 #
 # File: src/ui.py, line: 83
-#: mcomix/keybindings.py:142
 msgid "Statusbar"
 msgstr "Barra d'estat"
 
 #
 # File: src/ui.py, line: 85
-#: mcomix/keybindings.py:143
 msgid "Scrollbars"
 msgstr "Barres de desplaçament"
 
 #
 # File: src/preferences.py, line: 109
-#: mcomix/keybindings.py:144 mcomix/preferences_dialog.py:193
 msgid "Thumbnails"
 msgstr "Miniatures"
 
 #
 # File: src/ui.py, line: 89
-#: mcomix/keybindings.py:145
 msgid "Hide all"
 msgstr "Amaga-ho tot"
 
 #
 # File: src/preferences.py, line: 279
-#: mcomix/keybindings.py:146 mcomix/slideshow.py:95 mcomix/ui.py:596
 msgid "Start slideshow"
 msgstr "Inicia la projecció"
 
-#: mcomix/keybindings.py:147
 msgid "Pause or resume animation"
 msgstr "Posa en pausa o reprèn l'animació"
 
-#: mcomix/keybindings.py:149
 msgid "Play animation faster"
 msgstr "Reprodueix l'animació més de pressa"
 
-#: mcomix/keybindings.py:151
 msgid "Play animation slower"
 msgstr "Reprodueix l'animació més a poc a poc"
 
-#: mcomix/keybindings.py:155
 msgid "Delete"
 msgstr "Suprimeix"
 
 #
 # File: src/preferences.py, line: 196
-#: mcomix/keybindings.py:155 mcomix/keybindings.py:157
-#: mcomix/keybindings.py:158 mcomix/keybindings.py:159
-#: mcomix/keybindings.py:161 mcomix/keybindings.py:163
-#: mcomix/keybindings.py:164 mcomix/keybindings.py:168
-#: mcomix/keybindings.py:169 mcomix/keybindings.py:170
-#: mcomix/keybindings.py:171 mcomix/keybindings.py:172
-#: mcomix/keybindings.py:173 mcomix/keybindings.py:175
-#: mcomix/keybindings.py:176 mcomix/keybindings.py:180
-#: mcomix/keybindings.py:181 mcomix/keybindings.py:183
-#: mcomix/keybindings.py:184
 msgid "File"
 msgstr "Fitxer"
 
-#: mcomix/keybindings.py:156 mcomix/ui.py:458 mcomix/library/book_area.py:380
-#: mcomix/library/duplicates_dialog.py:78
 msgid "Delete permanently"
 msgstr "Suprimeix definitivament"
 
-#: mcomix/keybindings.py:158
 msgid "Rename page"
 msgstr "Reanomena la pàgina"
 
-#: mcomix/keybindings.py:159
 msgid "Rename archive"
 msgstr "Reanomena l'arxiu"
 
-#: mcomix/keybindings.py:160
 msgid "Make pages smaller without loss"
 msgstr "Optimitza les pàgines sense pèrdua"
 
-#: mcomix/keybindings.py:162 mcomix/shrink_dialog.py:79
 msgid "Shrink oversized pages"
 msgstr "Redueix les pàgines massa grans"
 
-#: mcomix/keybindings.py:164
 msgid "Repack as ZIP"
 msgstr "Torna a empaquetar com a ZIP"
 
-#: mcomix/keybindings.py:165
 msgid "Undo"
 msgstr "Desfés"
 
-#: mcomix/keybindings.py:165 mcomix/keybindings.py:166
-#: mcomix/keybindings.py:167 mcomix/keybindings.py:177
-#: mcomix/keybindings.py:179
 msgid "Edit"
 msgstr "Edició"
 
-#: mcomix/keybindings.py:166
 msgid "Redo"
 msgstr "Refés"
 
-#: mcomix/keybindings.py:167
 msgid "Copy"
 msgstr "Copia"
 
 #
 # File: src/edit.py, line: 51
-#: mcomix/keybindings.py:168
 msgid "Refresh"
 msgstr "Actualitza"
 
 #
 # File: src/ui.py, line: 48
-#: mcomix/keybindings.py:169
 msgid "Close"
 msgstr "Tanca"
 
 #
 # File: src/ui.py, line: 50
-#: mcomix/keybindings.py:170
 msgid "Quit"
 msgstr "Surt"
 
-#: mcomix/keybindings.py:171
 msgid "Save and quit"
 msgstr "Desa i surt"
 
-#: mcomix/keybindings.py:173
 msgid "Print page"
 msgstr "Imprimeix la pàgina"
 
 #
 # File: src/properties.py, line: 135
-#: mcomix/keybindings.py:175
 msgid "Archive comments"
 msgstr "Comentaris de l'arxiu"
 
 #
 # File: src/properties.py, line: 89
-#: mcomix/keybindings.py:176 mcomix/properties_dialog.py:36
-#: mcomix/library/book_properties.py:58
 msgid "Properties"
 msgstr "Propietats"
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/keybindings.py:177 mcomix/preferences_dialog.py:102
 msgid "Preferences"
 msgstr "Preferències"
 
-#: mcomix/keybindings.py:180 mcomix/ui.py:460 mcomix/ui.py:463
-#: mcomix/library/book_area.py:384
 msgid "Open containing folder"
 msgstr "Obre la carpeta contenidora"
 
 #
 # File: src/library.py, line: 38
-#: mcomix/keybindings.py:183 mcomix/library/main_dialog.py:66
 msgid "Library"
 msgstr "Biblioteca"
 
-#: mcomix/keybindings.py:184
 msgid "Search the library's covers"
 msgstr "Cerca a les cobertes de la biblioteca"
 
-#: mcomix/keybindings.py:185 mcomix/ui.py:602
 msgid "Invert image colors"
 msgstr "Inversió dels colors de la imatge"
 
 #
 # File: src/bookmark.py, line: 27
-#: mcomix/keybindings.py:188
 msgid "Add bookmark"
 msgstr "Afegeix un marcador"
 
 #
 # File: src/ui.py, line: 64
-#: mcomix/keybindings.py:188 mcomix/keybindings.py:189
-#: mcomix/library/backend.py:725 mcomix/library/backend_types.py:494
-#: mcomix/library/collection_area.py:209 mcomix/library/shelf.py:236
 msgid "Bookmarks"
 msgstr "Marcadors"
 
-#: mcomix/keybindings.py:189
 msgid "Edit bookmarks"
 msgstr "Edició dels marcadors"
 
 #
 # File: src/comment.py, line: 16
 # File: src/preferences.py, line: 288
-#: mcomix/keybindings.py:197 mcomix/openwith.py:655
 msgid "Command"
 msgstr "Ordre"
 
 #
 # File: src/bookmark.py, line: 229
-#: mcomix/keybindings.py:198
 msgid "External commands"
 msgstr "Ordres externes"
 
-#: mcomix/keybindings.py:275
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."
 msgstr "La drecera de «%(action)s» anul·la la d'una altra acció."
 
-#: mcomix/keybindings.py:468 mcomix/keybindings.py:476
 #, python-format
 msgid "Couldn't load keybindings: %s"
 msgstr "No s'han pogut carregar les dreceres: %s"
 
-#: mcomix/last_read_page.py:241 mcomix/thumbnail_tools.py:404
 #, python-format
 msgid "! Could not remove file \"%s\""
 msgstr "! No s'ha pogut suprimir el fitxer «%s»"
 
-#: mcomix/main.py:1559
 #, python-format
 msgid "Remove the page picked out of \"%s\"?"
 msgid_plural "Remove the pages picked out of \"%s\"?"
 msgstr[0] "Voleu treure la pàgina triada de «%s»?"
 msgstr[1] "Voleu treure les pàgines triades de «%s»?"
 
-#: mcomix/main.py:1562
 msgid ""
 "They are taken out of the archive on disk, which is written again at once. "
 "Leaving the book without removing them forgets which pages they were."
@@ -1556,206 +1186,161 @@ msgstr ""
 "Es treuen de l'arxiu del disc, que s'escriu de nou de seguida. Si deixeu el "
 "llibre sense treure-les, s'oblidarà quines pàgines eren."
 
-#: mcomix/main.py:1567
 msgid "_Keep them"
 msgstr "Man_té-les"
 
-#: mcomix/main.py:1787
 #, python-format
 msgid "Animation speed: %s"
 msgstr "Velocitat de l'animació: %s"
 
 #
 # File: src/main.py, line: 666
-#: mcomix/main.py:2465
 msgid "SLIDESHOW"
 msgstr "PRESENTACIÓ"
 
-#: mcomix/message_dialog.py:73
 msgid "Opening a book that was left part-read:"
 msgstr "En obrir un llibre llegit a mitges:"
 
-#: mcomix/message_dialog.py:74
 msgid "Continue from the last read page"
 msgstr "Continua des de la darrera pàgina llegida"
 
-#: mcomix/message_dialog.py:75
 msgid "Start at the first page"
 msgstr "Comença per la primera pàgina"
 
 #
 # File: src/preferences.py, line: 214
-#: mcomix/message_dialog.py:77
 msgid "Deleting the opened file:"
 msgstr "En suprimir el fitxer obert:"
 
-#: mcomix/message_dialog.py:78
 msgid "Delete it"
 msgstr "Suprimeix"
 
-#: mcomix/message_dialog.py:80
 msgid "Bookmarking a page in a book that has bookmarks already:"
 msgstr "En afegir un marcador a un llibre que ja en té:"
 
-#: mcomix/message_dialog.py:81
 msgid "Replace the existing bookmark"
 msgstr "Substitueix el marcador existent"
 
 #
 # File: src/bookmark.py, line: 77
-#: mcomix/message_dialog.py:82
 msgid "Keep both bookmarks"
 msgstr "Conserva els dos marcadors"
 
 #
 # File: src/library.py, line: 597
-#: mcomix/message_dialog.py:84
 msgid "Deleting books that are removed from the library:"
 msgstr "En suprimir els llibres que es treuen de la biblioteca:"
 
-#: mcomix/message_dialog.py:85
 msgid "Delete them"
 msgstr "Suprimeix"
 
-#: mcomix/message_dialog.py:87
 msgid "Changing the pages of the book being read:"
 msgstr "En canviar les pàgines del llibre que s'està llegint:"
 
-#: mcomix/message_dialog.py:88
 msgid "Write the archive again at once"
 msgstr "Torna a escriure l'arxiu de seguida"
 
-#: mcomix/message_dialog.py:89
 msgid "Leave the archive as it is"
 msgstr "Deixa l'arxiu tal com és"
 
-#: mcomix/message_dialog.py:91
 msgid "Leaving a book with pages still picked out:"
 msgstr "En deixar un llibre amb pàgines encara triades:"
 
-#: mcomix/message_dialog.py:92
 msgid "Remove them and write the archive"
 msgstr "Treu-les i escriu l'arxiu"
 
-#: mcomix/message_dialog.py:93
 msgid "Leave the book as it is"
 msgstr "Deixa el llibre tal com és"
 
-#: mcomix/message_dialog.py:95
 msgid "Deleting a file that is bookmarked:"
 msgstr "En suprimir un fitxer amb marcadors:"
 
-#: mcomix/message_dialog.py:96
 msgid "Remove its bookmarks"
 msgstr "Suprimeix els seus marcadors"
 
-#: mcomix/message_dialog.py:97
 msgid "Keep its bookmarks"
 msgstr "Conserva els seus marcadors"
 
-#: mcomix/message_dialog.py:157
 msgid "Do not ask again."
 msgstr "No ho tornis a preguntar."
 
-#: mcomix/move_menu.py:116
 msgid "Moved to before"
 msgstr "Destinacions recents"
 
-#: mcomix/move_menu.py:117
 msgid "From bookmarks"
 msgstr "Dels marcadors"
 
-#: mcomix/move_menu.py:118
 msgid "Opened before"
 msgstr "Obertes recentment"
 
-#: mcomix/move_menu.py:137
 msgid "Other folder…"
 msgstr "Una altra carpeta…"
 
-#: mcomix/move_menu.py:196
 msgid "Move to folder"
 msgstr "Mou a la carpeta"
 
 #
 # File: src/bookmark.py, line: 229
-#: mcomix/openwith_menu.py:95
 msgid "_Edit commands"
 msgstr "_Edita les ordres"
 
-#: mcomix/openwith.py:164
 #, python-format
 msgid "'%s' is disabled for archives."
 msgstr "«%s» està inhabilitat per als arxius."
 
-#: mcomix/openwith.py:208
 #, python-format
 msgid "Could not run command %(cmdlabel)s: %(exception)s"
 msgstr "No s'ha pogut executar l'ordre %(cmdlabel)s: %(exception)s"
 
-#: mcomix/openwith.py:259
 msgid "Command line is empty."
 msgstr "La línia d'ordres és buida."
 
-#: mcomix/openwith.py:324
 msgid "Incomplete escape sequence. For a literal '%', use '%%'."
 msgstr ""
 "Seqüència d'escapada incompleta. Per al caràcter «%» mateix, useu «%%»."
 
-#: mcomix/openwith.py:328
 msgid "Incomplete quote sequence. For a literal '\"', use '%\"'."
 msgstr "Cometes sense tancar. Per al caràcter «\"» mateix, useu «%\"»."
 
 #
 # File: src/edit.py, line: 115
-#: mcomix/openwith.py:342 mcomix/openwith.py:355 mcomix/openwith.py:387
 msgid "File-related variables can only be used for files."
 msgstr "Les variables relatives als fitxers només es poden usar per a fitxers."
 
 #
 # File: src/edit.py, line: 115
-#: mcomix/openwith.py:346
 msgid "Archive-related variables can only be used for archives."
 msgstr "Les variables relatives als arxius només es poden usar per a arxius."
 
-#: mcomix/openwith.py:405
 #, python-format
 msgid "Invalid escape sequence: %%%s"
 msgstr "Seqüència d'escapada no vàlida: %%%s"
 
-#: mcomix/openwith.py:416
 msgid "Edit external commands"
 msgstr "Edició de les ordres externes"
 
-#: mcomix/openwith.py:427
 msgid "Add _separator"
 msgstr "Afegeix un _separador"
 
-#: mcomix/openwith.py:432
 msgid "_Up"
 msgstr "A_munt"
 
-#: mcomix/openwith.py:435
 msgid "_Down"
 msgstr "A_vall"
 
 #
 # File: src/comment.py, line: 16
 # File: src/preferences.py, line: 288
-#: mcomix/openwith.py:438
 msgid "Run _command"
 msgstr "Executa l'_ordre"
 
-#: mcomix/openwith.py:520
 msgid "This is a separator pseudo-command."
 msgstr "Això és una pseudoordre separadora."
 
-#: mcomix/openwith.py:531
 #, python-format
 msgid "\"%s\" does not have a valid working directory."
 msgstr "«%s» no té un directori de treball vàlid."
 
-#: mcomix/openwith.py:534
 #, python-format
 msgid "\"%s\" does not appear to have a valid executable."
 msgstr "Sembla que «%s» no té un executable vàlid."
@@ -1763,17 +1348,14 @@ msgstr "Sembla que «%s» no té un executable vàlid."
 #
 # File: src/comment.py, line: 16
 # File: src/preferences.py, line: 288
-#: mcomix/openwith.py:543
 msgid "Command label"
 msgstr "Etiqueta de l'ordre"
 
 #
 # File: src/ui.py, line: 36
-#: mcomix/openwith.py:633
 msgid "Preview:"
 msgstr "Vista prèvia:"
 
-#: mcomix/openwith.py:641
 #, python-format
 msgid ""
 "Please refer to the <a href=\"%s\">external command documentation</a> for a "
@@ -1782,27 +1364,22 @@ msgstr ""
 "Consulteu la <a href=\"%s\">documentació de les ordres externes</a> per a la "
 "llista de variables disponibles i altres indicacions."
 
-#: mcomix/openwith.py:654
 msgid "Label"
 msgstr "Etiqueta"
 
 #
 # File: src/thumbremover.py, line: 58
-#: mcomix/openwith.py:656
 msgid "Working directory"
 msgstr "Directori de treball"
 
 #
 # File: src/filechooser.py, line: 86
-#: mcomix/openwith.py:663
 msgid "Disabled in archives"
 msgstr "Inhabilitat als arxius"
 
-#: mcomix/openwith.py:733
 msgid "Save changes to commands?"
 msgstr "Voleu desar els canvis a les ordres?"
 
-#: mcomix/openwith.py:734
 msgid ""
 "You have made changes to the list of external commands that have not been "
 "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
@@ -1812,61 +1389,49 @@ msgstr ""
 
 #
 # File: src/library.py, line: 271
-#: mcomix/page_image.py:279
 #, python-format
 msgid "! Could not draw the next frame: %s"
 msgstr "! No s'ha pogut dibuixar el fotograma següent: %s"
 
 #
 # File: src/ui.py, line: 69
-#: mcomix/pageselect.py:39 mcomix/ui.py:548 mcomix/ui.py:549
 msgid "_Go"
 msgstr "Vé_s"
 
-#: mcomix/pageselect.py:66
 #, python-format
 msgid " of %s"
 msgstr " de %s"
 
 #
 # File: src/preferences.py, line: 161
-#: mcomix/preferences_dialog.py:128
 msgid "Appearance"
 msgstr "Aspecte"
 
 #
 # File: src/preferences.py, line: 237
-#: mcomix/preferences_dialog.py:129
 msgid "Behaviour"
 msgstr "Comportament"
 
 #
 # File: src/preferences.py, line: 297
-#: mcomix/preferences_dialog.py:131
 msgid "Display"
 msgstr "Visualització"
 
-#: mcomix/preferences_dialog.py:132
 msgid "Advanced"
 msgstr "Avançat"
 
-#: mcomix/preferences_dialog.py:149
 msgid "Shortcuts"
 msgstr "Dreceres"
 
-#: mcomix/preferences_dialog.py:165
 msgid "Language (needs restart):"
 msgstr "Idioma (cal reiniciar):"
 
-#: mcomix/preferences_dialog.py:168
 msgid "Theme:"
 msgstr "Tema:"
 
-#: mcomix/preferences_dialog.py:171
 msgid "Hide the pointer after (in seconds):"
 msgstr "Amaga el punter després de (en segons):"
 
-#: mcomix/preferences_dialog.py:175
 msgid ""
 "Once the mouse rests over the page. The Leave fullscreen button goes with "
 "it. 0 keeps both."
@@ -1876,44 +1441,37 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 93
-#: mcomix/preferences_dialog.py:177
 msgid "Background"
 msgstr "Fons"
 
 #
 # File: src/preferences.py, line: 95
-#: mcomix/preferences_dialog.py:180
 msgid "Use this colour as background:"
 msgstr "Usa aquest color com a fons:"
 
 #
 # File: src/preferences.py, line: 97
-#: mcomix/preferences_dialog.py:181
 msgid "Always use this selected colour as the background colour."
 msgstr "Usa sempre aquest color per al fons."
 
 #
 # File: src/preferences.py, line: 102
-#: mcomix/preferences_dialog.py:182 mcomix/preferences_dialog.py:198
 msgid "Use dynamic background colour"
 msgstr "Usa un color de fons dinàmic"
 
 #
 # File: src/preferences.py, line: 106
-#: mcomix/preferences_dialog.py:184
 msgid "Automatically pick a background colour that fits the viewed image."
 msgstr ""
 "Selecciona automàticament un color per al fons que combine amb la imatge."
 
 #
 # File: src/preferences.py, line: 153
-#: mcomix/preferences_dialog.py:189
 msgid "Use checkered background for transparent images"
 msgstr "Usa un fons a quadres per a les imatges transparents"
 
 #
 # File: src/preferences.py, line: 159
-#: mcomix/preferences_dialog.py:191
 msgid ""
 "Use a grey checkered background for transparent images. If this preference "
 "is unset, the background is plain white instead."
@@ -1923,19 +1481,16 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 95
-#: mcomix/preferences_dialog.py:196
 msgid "Use this colour as the thumbnail background:"
 msgstr "Usa aquest color com a fons de les miniatures:"
 
 #
 # File: src/preferences.py, line: 97
-#: mcomix/preferences_dialog.py:197
 msgid "Always use this selected colour as the thumbnail background colour."
 msgstr "Usa sempre el color triat com a color de fons de les miniatures."
 
 #
 # File: src/preferences.py, line: 106
-#: mcomix/preferences_dialog.py:200
 msgid ""
 "Automatically use the colour that fits the viewed image for the thumbnail "
 "background."
@@ -1945,21 +1500,17 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 117
-#: mcomix/preferences_dialog.py:205
 msgid "Show page numbers on thumbnails"
 msgstr "Mostra els números de pàgina a les miniatures"
 
 #
 # File: src/preferences.py, line: 110
-#: mcomix/preferences_dialog.py:208
 msgid "Thumbnail size (in pixels):"
 msgstr "Mida de les miniatures (en píxels):"
 
-#: mcomix/preferences_dialog.py:213
 msgid "Thumbnail border width (in pixels):"
 msgstr "Amplada de la vora de les miniatures (en píxels):"
 
-#: mcomix/preferences_dialog.py:217
 msgid ""
 "The frame round the thumbnails of pages, and round the covers of the "
 "library. 0 draws none."
@@ -1967,35 +1518,28 @@ msgstr ""
 "La vora de les miniatures de les pàgines i de les cobertes de la biblioteca. "
 "Amb 0 no se'n dibuixa cap."
 
-#: mcomix/preferences_dialog.py:222
 msgid "Start in fullscreen"
 msgstr "Usa la pantalla completa per defecte"
 
 #
 # File: src/preferences.py, line: 273
-#: mcomix/preferences_dialog.py:226
 msgid "Automatically hide all toolbars in fullscreen"
 msgstr "Amaga automàticament totes les barres en pantalla completa"
 
-#: mcomix/preferences_dialog.py:229
 msgid "Page number in fullscreen:"
 msgstr "Número de pàgina en pantalla completa:"
 
-#: mcomix/preferences_dialog.py:232
 msgid "Show the time beside the page number"
 msgstr "Mostra l'hora al costat del número de pàgina"
 
-#: mcomix/preferences_dialog.py:247
 msgid "Startup"
 msgstr "Inici"
 
-#: mcomix/preferences_dialog.py:250
 msgid "Reopen the last book read"
 msgstr "Obre automàticament en iniciar el darrer fitxer visualitzat"
 
 #
 # File: src/preferences.py, line: 211
-#: mcomix/preferences_dialog.py:252
 msgid ""
 "Automatically open, on startup, the file that was open when MComix was last "
 "closed."
@@ -2003,15 +1547,12 @@ msgstr ""
 "En iniciar, obre automàticament el fitxer que era obert quan es va tancar "
 "MComix per darrera vegada."
 
-#: mcomix/preferences_dialog.py:255
 msgid "Open the library on startup"
 msgstr "Obre la biblioteca en iniciar"
 
-#: mcomix/preferences_dialog.py:259
 msgid "Show the library while no book is open"
 msgstr "Mostra la biblioteca mentre no hi hagi cap llibre obert"
 
-#: mcomix/preferences_dialog.py:261
 msgid ""
 "The window shows the covers of the books last read, or of every book in the "
 "library, where the pages would be. A double click on one opens it."
@@ -2020,11 +1561,9 @@ msgstr ""
 "llibres de la biblioteca, on hi hauria les pàgines. Un doble clic en una "
 "l'obre."
 
-#: mcomix/preferences_dialog.py:264
 msgid "Open files in the window that is already open"
 msgstr "Obre els fitxers a la finestra que ja és oberta"
 
-#: mcomix/preferences_dialog.py:266
 msgid ""
 "A book opened from a file manager or a command line goes to the MComix that "
 "is running, instead of starting another. Takes effect when MComix is next "
@@ -2036,17 +1575,14 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 196
-#: mcomix/preferences_dialog.py:268
 msgid "Files"
 msgstr "Fitxers"
 
-#: mcomix/preferences_dialog.py:271
 msgid "Remember recently opened files"
 msgstr "Recorda els fitxers oberts recentment"
 
 #
 # File: src/preferences.py, line: 219
-#: mcomix/preferences_dialog.py:273
 msgid ""
 "Add information about all files opened from within MComix to the shared "
 "recent files list."
@@ -2054,24 +1590,19 @@ msgstr ""
 "Afegeix informació sobre tots els fitxers oberts des de MComix a la llista "
 "compartida de fitxers recents."
 
-#: mcomix/preferences_dialog.py:275
 msgid "Save page as opens at the last folder saved into"
 msgstr "«Anomena i desa» s'obre al darrer directori on s'ha desat"
 
-#: mcomix/preferences_dialog.py:277
 msgid "Open the save dialog at the folder the last page was saved into."
 msgstr ""
 "Obre el diàleg «Anomena i desa» al directori on s'ha desat el darrer fitxer."
 
-#: mcomix/preferences_dialog.py:279
 msgid "Save an edited archive as:"
 msgstr "Desa un arxiu editat com a:"
 
-#: mcomix/preferences_dialog.py:283
 msgid "Make pages smaller without loss when saving an archive"
 msgstr "Fes les pàgines més petites sense pèrdua en desar un arxiu"
 
-#: mcomix/preferences_dialog.py:285
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
 "and each JPEG page with optimised tables, where that is smaller and keeps "
@@ -2081,11 +1612,9 @@ msgstr ""
 "pèrdua, i cada pàgina JPEG amb taules optimitzades, quan així és més petita "
 "i conserva cada píxel. Alguns altres lectors de còmics no poden mostrar WebP."
 
-#: mcomix/preferences_dialog.py:288
 msgid "Keep the original dates when saving an archive"
 msgstr "Conserva les dates originals en desar un arxiu"
 
-#: mcomix/preferences_dialog.py:290
 msgid ""
 "A saved archive gets the modification and access dates of the archive it was "
 "made from, instead of the time of saving."
@@ -2093,13 +1622,11 @@ msgstr ""
 "Un arxiu desat rep les dates de modificació i d'accés de l'arxiu a partir "
 "del qual s'ha fet, en lloc de l'hora en què s'ha desat."
 
-#: mcomix/preferences_dialog.py:293
 msgid "Keep empty folders and comments when repacking as ZIP"
 msgstr ""
 "Conserva les carpetes buides i els comentaris en tornar a empaquetar com a "
 "ZIP"
 
-#: mcomix/preferences_dialog.py:295
 msgid ""
 "\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
 "file, its comment and the comments of its files. The folders and comments of "
@@ -2109,23 +1636,19 @@ msgstr ""
 "contenen cap fitxer, el seu comentari i els comentaris dels seus fitxers. "
 "Les carpetes i els comentaris d'altres formats no es llegeixen."
 
-#: mcomix/preferences_dialog.py:297
 msgid "Comment file extensions:"
 msgstr "Extensions dels fitxers de comentaris:"
 
-#: mcomix/preferences_dialog.py:300
 msgid "Prompts answered for good"
 msgstr "Preguntes resoltes d'una vegada per sempre"
 
 #
 # File: src/preferences.py, line: 169
-#: mcomix/preferences_dialog.py:319
 msgid "Use smart scrolling"
 msgstr "Usa el desplaçament intel·ligent"
 
 #
 # File: src/preferences.py, line: 174
-#: mcomix/preferences_dialog.py:321
 msgid ""
 "With this preference set, the space key and mouse wheel do not only scroll "
 "down or up, but also sideways and so try to follow the natural reading order "
@@ -2135,30 +1658,24 @@ msgstr ""
 "només desplacen amunt i avall, sinó també cap als costats, mirant de seguir "
 "l'ordre natural de lectura del còmic."
 
-#: mcomix/preferences_dialog.py:325
 msgid "Arrow key step (in pixels):"
 msgstr "Nombre de píxels de desplaçament per pulsació de tecla de fletxa:"
 
-#: mcomix/preferences_dialog.py:329
 msgid "Set the number of pixels to scroll on a page when using the arrow keys."
 msgstr ""
 "Estableix quants píxels es desplaça una pàgina amb les tecles de fletxa."
 
-#: mcomix/preferences_dialog.py:331
 msgid "Mouse wheel step (in pixels):"
 msgstr "Nombre de píxels de desplaçament per gir de la roda del ratolí:"
 
-#: mcomix/preferences_dialog.py:335
 msgid "Set the number of pixels to scroll on a page when using a mouse wheel."
 msgstr "Estableix quants píxels es desplaça una pàgina amb la roda del ratolí."
 
-#: mcomix/preferences_dialog.py:337
 msgid "Space key step (in percent of the page):"
 msgstr ""
 "Fracció de pàgina desplaçada per pulsació de la barra espaiadora (en "
 "percentatge):"
 
-#: mcomix/preferences_dialog.py:341
 msgid ""
 "Sets the percentage by which the page will be scrolled down or up when the "
 "space key is pressed."
@@ -2166,15 +1683,12 @@ msgstr ""
 "Estableix el percentatge de desplaçament avall o amunt de la pàgina en "
 "prémer la barra espaiadora."
 
-#: mcomix/preferences_dialog.py:344
 msgid "Page turning"
 msgstr "Pas de pàgina"
 
-#: mcomix/preferences_dialog.py:347
 msgid "Turn the page when scrolling past its edge"
 msgstr "Passa de pàgina en desplaçar-se més enllà de la vora"
 
-#: mcomix/preferences_dialog.py:349
 msgid ""
 "Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
 "arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
@@ -2184,11 +1698,9 @@ msgstr ""
 "les tecles de fletxa. Calen n «passos» consecutius amb la roda o les fletxes "
 "perquè es passi de pàgina."
 
-#: mcomix/preferences_dialog.py:351
 msgid "Steps past the edge before the page turns:"
 msgstr "Nombre de «passos» abans de passar de pàgina:"
 
-#: mcomix/preferences_dialog.py:355
 msgid ""
 "Set the number of \"steps\" needed to flip to the next or previous page.  "
 "Less steps will allow for very fast page turning but you might find yourself "
@@ -2198,11 +1710,9 @@ msgstr ""
 "Amb menys passos es passa de pàgina molt de pressa, però és més fàcil fer-ho "
 "sense voler."
 
-#: mcomix/preferences_dialog.py:358
 msgid "Count the steps also when the page fits"
 msgstr "Compta els passos també quan la pàgina hi cap"
 
-#: mcomix/preferences_dialog.py:360
 msgid ""
 "A page that fits the window turns on the first step past it. With this, it "
 "takes as many steps as above."
@@ -2210,21 +1720,17 @@ msgstr ""
 "Una pàgina que cap a la finestra passa al primer pas més enllà. Amb això, "
 "cal fer tants passos com a dalt."
 
-#: mcomix/preferences_dialog.py:362
 msgid "Wheel pause after a page turn (in milliseconds):"
 msgstr "Mil·lisegons que s'ignora la roda després de passar pàgina:"
 
-#: mcomix/preferences_dialog.py:366
 msgid ""
 "Keeps a fast wheel from turning several pages at once. 0 ignores nothing."
 msgstr ""
 "Evita que una roda ràpida passi diverses pàgines alhora. 0 no ignora res."
 
-#: mcomix/preferences_dialog.py:369
 msgid "Flip pages with a left click"
 msgstr "Passa de pàgina amb un clic esquerre"
 
-#: mcomix/preferences_dialog.py:371
 msgid ""
 "A left click on the page turns to the next one. Clicks with SHIFT or ALT "
 "turn pages either way."
@@ -2232,15 +1738,12 @@ msgstr ""
 "Un clic esquerre a la pàgina passa a la següent. Els clics amb MAJÚS o ALT "
 "passen pàgines igualment."
 
-#: mcomix/preferences_dialog.py:373
 msgid "Where a click lands:"
 msgstr "On cau el clic:"
 
-#: mcomix/preferences_dialog.py:377
 msgid "Skip pages that cannot be shown"
 msgstr "Omet les pàgines que no es poden mostrar"
 
-#: mcomix/preferences_dialog.py:379
 msgid ""
 "Turn past a page whose image is damaged or cannot be read, instead of "
 "showing the broken-image icon in its place."
@@ -2248,15 +1751,12 @@ msgstr ""
 "Salta una pàgina amb la imatge malmesa o que no es pot llegir, en lloc de "
 "mostrar-hi la icona d'imatge trencada."
 
-#: mcomix/preferences_dialog.py:381
 msgid "Between books"
 msgstr "Entre llibres"
 
-#: mcomix/preferences_dialog.py:384
 msgid "Open the next book past the last page"
 msgstr "Obre automàticament l'arxiu següent"
 
-#: mcomix/preferences_dialog.py:386
 msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
@@ -2264,11 +1764,9 @@ msgstr ""
 "Obre automàticament el següent arxiu del directori quan passem de l'última "
 "pàgina, o l'arxiu anterior si girem la primera pàgina."
 
-#: mcomix/preferences_dialog.py:389
 msgid "Go on into the next folder"
 msgstr "Obre automàticament el directori següent"
 
-#: mcomix/preferences_dialog.py:391
 msgid ""
 "Automatically open the first file in the next sibling directory when "
 "flipping past the last page of the last file in a directory, or the previous "
@@ -2278,31 +1776,25 @@ msgstr ""
 "de la darrera pàgina del darrer fitxer d'un directori, o el directori "
 "anterior en retrocedir més enllà de la primera pàgina del primer fitxer."
 
-#: mcomix/preferences_dialog.py:394
 msgid "Open the previous book at its first page"
 msgstr "Obre el primer fitxer en anar a l'arxiu anterior"
 
-#: mcomix/preferences_dialog.py:396
 msgid "Open the previous book at its first page rather than at its last."
 msgstr ""
 "En anar a l'arxiu anterior, obre automàticament el seu primer fitxer en "
 "comptes del darrer."
 
-#: mcomix/preferences_dialog.py:399
 msgid "Open the previous folder at its first page"
 msgstr "Obre el primer fitxer en anar al directori anterior"
 
-#: mcomix/preferences_dialog.py:401
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
 "En anar al directori anterior, obre automàticament el seu primer fitxer en "
 "comptes del darrer."
 
-#: mcomix/preferences_dialog.py:404
 msgid "Open a folder with the folders in it as one book"
 msgstr "Obre una carpeta amb les carpetes que conté com un sol llibre"
 
-#: mcomix/preferences_dialog.py:406
 msgid ""
 "The files of the folders in a folder, two levels down, follow its own. The "
 "next directory is then the one beside it."
@@ -2310,37 +1802,30 @@ msgstr ""
 "Els fitxers de les carpetes d'una carpeta, fins a dos nivells avall, "
 "segueixen els seus. El directori següent és llavors el del costat."
 
-#: mcomix/preferences_dialog.py:408
 msgid "File order"
 msgstr "Ordre dels fitxers"
 
-#: mcomix/preferences_dialog.py:410
 msgid "Sort files in a folder by:"
 msgstr "Ordena els fitxers i directoris per:"
 
-#: mcomix/preferences_dialog.py:413
 msgid "Sort pages inside an archive by:"
 msgstr "Ordena les pàgines dins d'un arxiu per:"
 
 #
 # File: src/preferences.py, line: 279
-#: mcomix/preferences_dialog.py:416 mcomix/slideshow.py:29
 msgid "Slideshow"
 msgstr "Projecció de diapositives"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:418
 msgid "Slideshow delay (in seconds):"
 msgstr "Retard de la projecció (en segons):"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:423
 msgid "Slideshow step (in pixels):"
 msgstr "Pas de la projecció (en píxels):"
 
-#: mcomix/preferences_dialog.py:427
 msgid ""
 "Specify the number of pixels to scroll while in slideshow mode. A positive "
 "value will scroll forward, a negative value will scroll backwards, and a "
@@ -2350,47 +1835,38 @@ msgstr ""
 "endavant, un de negatiu endarrere, i el valor 0 fa que la projecció passi "
 "sempre a una pàgina nova."
 
-#: mcomix/preferences_dialog.py:430
 msgid "Let the slideshow go on to the next book"
 msgstr "Durant una projecció, obre automàticament l'arxiu següent"
 
-#: mcomix/preferences_dialog.py:432
 msgid "Past the last page during a slideshow, open the next book."
 msgstr ""
 "Permet que en el mode de projecció s'obri automàticament l'arxiu següent."
 
-#: mcomix/preferences_dialog.py:445
 msgid "Turn two pages at a time"
 msgstr "Passa dues pàgines en el mode de pàgina doble"
 
 #
 # File: src/preferences.py, line: 184
-#: mcomix/preferences_dialog.py:447
 msgid ""
 "Flip two pages, instead of one, each time we flip pages in double page mode."
 msgstr ""
 "Gira dues pàgines, en lloc de una, cada cop que canviem de pàgina en el mode "
 "de doble pàgina."
 
-#: mcomix/preferences_dialog.py:449
 msgid "Show a page alone:"
 msgstr "Mostra només una pàgina quan sigui adequat:"
 
-#: mcomix/preferences_dialog.py:452
 msgid "Page auto-resizing:"
 msgstr "Redimensionament automàtic de les pàgines:"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:455
 msgid "Space between two pages (in pixels):"
 msgstr "Espai entre dues pàgines (en píxels):"
 
-#: mcomix/preferences_dialog.py:463
 msgid "Open long strips in continuous mode"
 msgstr "Obre les tires llargues en mode continu"
 
-#: mcomix/preferences_dialog.py:465
 msgid ""
 "A book most of whose first pages are at least twice as high as wide is shown "
 "in continuous mode. The View menu turns it off for that book."
@@ -2402,40 +1878,33 @@ msgstr ""
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/preferences_dialog.py:467 mcomix/ui.py:610
 msgid "Fit to size mode"
 msgstr "Mode d'ajust a la mida"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:469
 msgid "Fixed width for wide pages:"
 msgstr "Amplada fixa per a les pàgines amples:"
 
 #
 # File: src/preferences.py, line: 264
 # File: src/ui.py, line: 292
-#: mcomix/preferences_dialog.py:474
 msgid "Fixed height for wide pages:"
 msgstr "Alçada fixa per a les pàgines amples:"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:479
 msgid "Fixed width for other pages:"
 msgstr "Amplada fixa per a la resta de pàgines:"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:484
 msgid "Fixed height for other pages:"
 msgstr "Alçada fixa per a la resta de pàgines:"
 
-#: mcomix/preferences_dialog.py:491
 msgid "Zoom steps to double the size:"
 msgstr "Passos de zoom per doblar la mida:"
 
-#: mcomix/preferences_dialog.py:495
 msgid ""
 "How many steps of the zoom keys, of CTRL and the mouse wheel, or of a pinch "
 "double the size of the pages. More steps are smaller."
@@ -2443,7 +1912,6 @@ msgstr ""
 "Quants passos de les tecles de zoom, de CTRL i la roda del ratolí o d'un "
 "pessic dupliquen la mida de les pàgines. Com més passos, més petits són."
 
-#: mcomix/preferences_dialog.py:502
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
 "metadata, such as in an Exif tag."
@@ -2451,29 +1919,23 @@ msgstr ""
 "Rota automàticament les imatges quan s'hi especifique una orientació a les "
 "metadades de la imatge, com per exemple a les etiquetes Exif."
 
-#: mcomix/preferences_dialog.py:504
 msgid "Animation mode:"
 msgstr "Mode d'animació:"
 
-#: mcomix/preferences_dialog.py:507
 msgid "Scaling quality:"
 msgstr "Mode d'escalat:"
 
-#: mcomix/preferences_dialog.py:510
 msgid "Screen colour profile:"
 msgstr "Perfil de color de la pantalla:"
 
-#: mcomix/preferences_dialog.py:513
 msgid "Rendering intent:"
 msgstr "Propòsit de la renderització:"
 
-#: mcomix/preferences_dialog.py:518
 msgid "Lens size (in pixels):"
 msgstr "Mida de la lupa (en píxels):"
 
 #
 # File: src/preferences.py, line: 131
-#: mcomix/preferences_dialog.py:522
 msgid ""
 "Set the size of the magnifying lens. It is a square with a side of this many "
 "pixels."
@@ -2483,25 +1945,20 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 133
-#: mcomix/preferences_dialog.py:524
 msgid "Magnification factor:"
 msgstr "Factor d'ampliació:"
 
 #
 # File: src/preferences.py, line: 140
-#: mcomix/preferences_dialog.py:528
 msgid "Set the magnification factor of the magnifying lens."
 msgstr "Configura el factor d'augment de la lupa."
 
-#: mcomix/preferences_dialog.py:538
 msgid "Extraction and cache"
 msgstr "Extracció i memòria cau"
 
-#: mcomix/preferences_dialog.py:546
 msgid "Extraction threads:"
 msgstr "Nombre màxim de fils d'extracció concurrents:"
 
-#: mcomix/preferences_dialog.py:550
 msgid ""
 "Set the maximum number of concurrent threads for formats that support it. A "
 "value of 0 uses one thread for each processor. For PDFs, 0 also keeps within "
@@ -2511,11 +1968,9 @@ msgstr ""
 "admeten. Un valor de 0 fa servir un fil per a cada processador. Per als PDF, "
 "0 també es limita a una setzena part de la memòria."
 
-#: mcomix/preferences_dialog.py:552
 msgid "Thumbnail threads:"
 msgstr "Nombre màxim de fils concurrents per a les miniatures:"
 
-#: mcomix/preferences_dialog.py:556
 msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. A "
 "value of 0 uses one thread for each processor. Takes effect the next time "
@@ -2525,15 +1980,12 @@ msgstr ""
 "valor de 0 fa servir un fil per a cada processador. Té efecte el proper cop "
 "que s'iniciï MComix."
 
-#: mcomix/preferences_dialog.py:558
 msgid "Unpack books in:"
 msgstr "Desempaqueta els llibres a:"
 
-#: mcomix/preferences_dialog.py:561
 msgid "Pages to keep in the cache:"
 msgstr "Nombre màxim de pàgines desades a la memòria cau:"
 
-#: mcomix/preferences_dialog.py:565
 msgid ""
 "Set the max number of pages to cache. A value of -1 will cache the entire "
 "archive."
@@ -2543,13 +1995,11 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 222
-#: mcomix/preferences_dialog.py:568
 msgid "Store thumbnails for opened files"
 msgstr "Desa les miniatures dels fitxers oberts"
 
 #
 # File: src/preferences.py, line: 227
-#: mcomix/preferences_dialog.py:570
 msgid ""
 "Store thumbnails for opened files according to the freedesktop.org "
 "specification. These thumbnails are shared by many other applications, such "
@@ -2559,19 +2009,15 @@ msgstr ""
 "freedesktop.org. Aquestes miniatures es comparteixen amb moltes altres "
 "aplicacions, com ara bé la majoria de gestors de fitxers."
 
-#: mcomix/preferences_dialog.py:590
 msgid "_Reset keys"
 msgstr "_Restableix les tecles"
 
-#: mcomix/preferences_dialog.py:592
 msgid "Resets all keyboard shortcuts to their default values."
 msgstr "Restableix totes les dreceres de teclat als valors predeterminats."
 
-#: mcomix/preferences_dialog.py:595
 msgid "Clear _dialog choices"
 msgstr "Esborra les tries dels _diàlegs"
 
-#: mcomix/preferences_dialog.py:597
 msgid ""
 "Clears all dialog choices that you have previously chosen not to be asked "
 "again."
@@ -2579,11 +2025,9 @@ msgstr ""
 "Esborra totes les respostes dels diàlegs sobre les quals vau triar no tornar "
 "a ser preguntat."
 
-#: mcomix/preferences_dialog.py:639
 msgid "Ask every time"
 msgstr "Pregunta-ho cada vegada"
 
-#: mcomix/preferences_dialog.py:644
 msgid ""
 "What MComix answers this prompt with instead of asking. This is what the "
 "prompt's \"Do not ask again\" box sets."
@@ -2592,27 +2036,21 @@ msgstr ""
 "el que estableix la casella «No ho tornis a preguntar.» de la pregunta "
 "mateixa."
 
-#: mcomix/preferences_dialog.py:666
 msgid "Auto-detect (Default)"
 msgstr "Detecta automàticament (predeterminat)"
 
-#: mcomix/preferences_dialog.py:708
 msgid "Follow the system"
 msgstr "Segueix el sistema"
 
-#: mcomix/preferences_dialog.py:709
 msgid "Light"
 msgstr "Clar"
 
-#: mcomix/preferences_dialog.py:710
 msgid "Dark"
 msgstr "Fosc"
 
-#: mcomix/preferences_dialog.py:711
 msgid "Pitch black"
 msgstr "Negre absolut"
 
-#: mcomix/preferences_dialog.py:717
 msgid ""
 "How MComix itself is painted, whatever the desktop asks for. Pitch black is "
 "the dark theme with black backgrounds, which a screen that lights its pixels "
@@ -2622,11 +2060,9 @@ msgstr ""
 "l'escriptori. El negre absolut és el tema fosc amb fons negres, que una "
 "pantalla que encén els píxels un a un mostra com a absència total de llum."
 
-#: mcomix/preferences_dialog.py:754
 msgid "Restart MComix in the language you picked?"
 msgstr "Voleu reiniciar el MComix en l'idioma que heu triat?"
 
-#: mcomix/preferences_dialog.py:755
 msgid ""
 "MComix is translated as it starts, so most of the interface stays in the "
 "language it started in until it is started again. The book being read, its "
@@ -2637,24 +2073,18 @@ msgstr ""
 "iniciar. Es conserven el llibre que esteu llegint, la seva pàgina i la mida "
 "de la finestra."
 
-#: mcomix/preferences_dialog.py:769 mcomix/preferences_dialog.py:963
-#: mcomix/preferences_dialog.py:1018 mcomix/ui.py:616
 msgid "Never"
 msgstr "Mai"
 
-#: mcomix/preferences_dialog.py:770
 msgid "Only for title pages"
 msgstr "Només per a les pàgines de títol"
 
-#: mcomix/preferences_dialog.py:771
 msgid "Only for wide images"
 msgstr "Només per a les imatges amples"
 
-#: mcomix/preferences_dialog.py:772 mcomix/preferences_dialog.py:964
 msgid "Always"
 msgstr "Sempre"
 
-#: mcomix/preferences_dialog.py:779
 msgid ""
 "When showing the first page of an archive, or an image's width exceeds its "
 "height, only a single page will be displayed."
@@ -2664,48 +2094,38 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:797
 msgid "Prefer same scale"
 msgstr "Prefereix la mateixa escala"
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:798
 msgid "Prefer same size"
 msgstr "Prefereix la mateixa mida"
 
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/preferences_dialog.py:799
 msgid "Fit to same size"
 msgstr "Ajusta a la mateixa mida"
 
-#: mcomix/preferences_dialog.py:806
 msgid "Maintain relative size or fit to same size."
 msgstr "Manté la mida relativa o ajusta a la mateixa mida."
 
-#: mcomix/preferences_dialog.py:820 mcomix/preferences_dialog.py:832
 msgid "No sorting"
 msgstr "Sense ordenació"
 
-#: mcomix/preferences_dialog.py:821
 msgid "File name"
 msgstr "Nom del fitxer"
 
-#: mcomix/preferences_dialog.py:822
 msgid "File name (GLib)"
 msgstr "Nom del fitxer (GLib)"
 
-#: mcomix/preferences_dialog.py:823 mcomix/library/book_area.py:511
 msgid "File size"
 msgstr "Mida del fitxer"
 
-#: mcomix/preferences_dialog.py:824
 msgid "Last modified"
 msgstr "Data de modificació"
 
-#: mcomix/preferences_dialog.py:826
 msgid ""
 "Files will be opened and displayed according to the sort order specified "
 "here. This option does not affect ordering within archives."
@@ -2713,19 +2133,15 @@ msgstr ""
 "Els fitxers s'obriran i es mostraran en l'ordre que indiqueu aquí. Aquesta "
 "opció no afecta l'ordre dins dels arxius."
 
-#: mcomix/preferences_dialog.py:833
 msgid "Natural order"
 msgstr "Ordre natural"
 
-#: mcomix/preferences_dialog.py:834
 msgid "Literal order"
 msgstr "Ordre literal"
 
-#: mcomix/preferences_dialog.py:835
 msgid "GLib order"
 msgstr "Ordre de GLib"
 
-#: mcomix/preferences_dialog.py:837
 msgid ""
 "Files within archives will be sorted according to the order specified here. "
 "Natural order will sort numbered files based on their natural order, i.e. 1, "
@@ -2739,21 +2155,17 @@ msgstr ""
 "dir 1, 2, 34, 5. L'ordre de GLib ordena els fitxers amb les claus de "
 "comparació que genera GLib/GTK, que usen moltes altres aplicacions GTK."
 
-#: mcomix/preferences_dialog.py:854 mcomix/library/book_area.py:519
 msgid "Ascending"
 msgstr "Ascendent"
 
-#: mcomix/preferences_dialog.py:855 mcomix/library/book_area.py:520
 msgid "Descending"
 msgstr "Descendent"
 
 #
 # File: src/preferences.py, line: 214
-#: mcomix/preferences_dialog.py:884
 msgid "Delete information about recently opened files?"
 msgstr "Voleu suprimir la informació sobre els fitxers oberts recentment?"
 
-#: mcomix/preferences_dialog.py:885
 msgid ""
 "This will remove all entries from the \"Recent\" menu, and clear information "
 "about last read pages."
@@ -2761,27 +2173,21 @@ msgstr ""
 "Això traurà totes les entrades del menú «Recents» i esborrarà la informació "
 "sobre les darreres pàgines llegides."
 
-#: mcomix/preferences_dialog.py:898
 msgid "Nearest (pixel art)"
 msgstr "Veí més proper (pixel art)"
 
-#: mcomix/preferences_dialog.py:899
 msgid "Normal (fast)"
 msgstr "Normal (ràpid)"
 
-#: mcomix/preferences_dialog.py:900
 msgid "Bilinear"
 msgstr "Bilineal"
 
-#: mcomix/preferences_dialog.py:901
 msgid "Bicubic"
 msgstr "Bicúbic"
 
-#: mcomix/preferences_dialog.py:902
 msgid "Lanczos (slow)"
 msgstr "Lanczos (lent)"
 
-#: mcomix/preferences_dialog.py:908
 msgid ""
 "Changes how images are scaled. Slower algorithms result in higher quality "
 "resizing, but longer page loading times."
@@ -2789,19 +2195,15 @@ msgstr ""
 "Canvia com s'escalen les imatges. Els algorismes més lents donen més "
 "qualitat, però les pàgines triguen més a carregar-se."
 
-#: mcomix/preferences_dialog.py:925
 msgid "Anywhere: the next page"
 msgstr "A qualsevol lloc: la pàgina següent"
 
-#: mcomix/preferences_dialog.py:926
 msgid "Halves: back and forward"
 msgstr "Meitats: enrere i endavant"
 
-#: mcomix/preferences_dialog.py:927
 msgid "Thirds: back, fullscreen, forward"
 msgstr "Terços: enrere, pantalla completa, endavant"
 
-#: mcomix/preferences_dialog.py:935
 msgid ""
 "With \"Flip pages with a left click\": the left half or third of the page "
 "turns back and the right one forward; the middle third enters or leaves "
@@ -2811,21 +2213,17 @@ msgstr ""
 "de la pàgina tira enrere i el dret endavant; el terç del mig entra o surt de "
 "la pantalla completa. En mode manga, l'esquerra i la dreta s'intercanvien."
 
-#: mcomix/preferences_dialog.py:941
 msgid "A ZIP, where it is one; others through Save As"
 msgstr "Un ZIP, si ja ho és; els altres amb Desa com a"
 
 #
 # File: src/library.py, line: 769
-#: mcomix/preferences_dialog.py:943
 msgid "The format it was opened in"
 msgstr "El format amb què es va obrir"
 
-#: mcomix/preferences_dialog.py:945
 msgid "Always a ZIP, replacing other formats"
 msgstr "Sempre un ZIP, substituint els altres formats"
 
-#: mcomix/preferences_dialog.py:955
 msgid ""
 "Write an edited archive back as a ZIP, a tar, a 7z or a RAR, whichever it "
 "was read as. The last two need the 7z and rar programs, which MComix does "
@@ -2835,7 +2233,6 @@ msgstr ""
 "Els dos darrers necessiten els programes 7z i rar, que MComix no instal·la; "
 "un format que no pot escriure es desa com a ZIP."
 
-#: mcomix/preferences_dialog.py:956
 msgid ""
 "Every archive is written as a ZIP, and a RAR, 7z or tar book saved in place "
 "is replaced by a ZIP of its name ending in .cbz or .zip."
@@ -2843,17 +2240,14 @@ msgstr ""
 "Cada arxiu s'escriu com a ZIP, i un llibre RAR, 7z o tar desat al seu lloc "
 "se substitueix per un ZIP del seu nom acabat en .cbz o .zip."
 
-#: mcomix/preferences_dialog.py:965
 msgid "For a few seconds after a page turn"
 msgstr "Uns segons després de passar la pàgina"
 
-#: mcomix/preferences_dialog.py:970
 msgid "The pages on screen and the number of pages, in the lower right corner."
 msgstr ""
 "Les pàgines en pantalla i el nombre de pàgines, a la cantonada inferior "
 "dreta."
 
-#: mcomix/preferences_dialog.py:991
 msgid ""
 "The ICC profile of the screen, such as one made by calibrating it. Pages are "
 "converted into it from sRGB. Leave it empty where the desktop already "
@@ -2863,27 +2257,21 @@ msgstr ""
 "pàgines s'hi converteixen des de sRGB. Deixeu-ho buit si l'escriptori ja "
 "converteix per a la pantalla."
 
-#: mcomix/preferences_dialog.py:992
 msgid "None"
 msgstr "Cap"
 
-#: mcomix/preferences_dialog.py:998
 msgid "Perceptual"
 msgstr "Perceptiu"
 
-#: mcomix/preferences_dialog.py:999
 msgid "Relative colorimetric"
 msgstr "Mètrica de color relativa"
 
-#: mcomix/preferences_dialog.py:1000
 msgid "Saturation"
 msgstr "Saturació"
 
-#: mcomix/preferences_dialog.py:1001
 msgid "Absolute colorimetric"
 msgstr "Mètrica de color absoluta"
 
-#: mcomix/preferences_dialog.py:1012
 msgid ""
 "How colours the screen cannot show are brought within its range, when a "
 "screen colour profile is set. Perceptual keeps the colours in proportion; "
@@ -2894,15 +2282,12 @@ msgstr ""
 "proporció; mètrica de color relativa manté exactes els que la pantalla pot "
 "mostrar."
 
-#: mcomix/preferences_dialog.py:1019 mcomix/library/book_area.py:527
 msgid "Normal"
 msgstr "Normal"
 
-#: mcomix/preferences_dialog.py:1025
 msgid "Controls how animated images should be displayed."
 msgstr "Determina com es mostren les imatges animades."
 
-#: mcomix/preferences_dialog.py:1067
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "
 "disk. Empty, the system's temporary folder. Takes effect with the next book "
@@ -2912,13 +2297,11 @@ msgstr ""
 "disc RAM. Buida, la carpeta temporal del sistema. S'aplica al proper llibre "
 "que s'obri."
 
-#: mcomix/preferences_dialog.py:1068
 msgid "The temporary folder"
 msgstr "La carpeta temporal"
 
 #
 # File: src/preferences.py, line: 295
-#: mcomix/preferences_dialog.py:1073
 msgid ""
 "Treat all files found within archives, that have one of these file endings, "
 "as comments."
@@ -2926,216 +2309,170 @@ msgstr ""
 "Tracta tots els fitxers que hi ha dintre dels arxius, que tinguen una "
 "d'aquestes extensions, com a comentaris."
 
-#: mcomix/printing.py:261
 msgid "The page could not be printed."
 msgstr "No s'ha pogut imprimir la pàgina."
 
-#: mcomix/printing.py:277
 msgid "Print"
 msgstr "Imprimeix"
 
-#: mcomix/printing.py:283 mcomix/ui.py:529
 msgid "_Print…"
 msgstr "_Imprimeix…"
 
-#: mcomix/printing.py:332
 msgid "What to print"
 msgstr "Què s'imprimeix"
 
-#: mcomix/printing.py:333
 msgid "The view as shown"
 msgstr "La vista tal com es mostra"
 
-#: mcomix/printing.py:334
 msgid "The current page"
 msgstr "La pàgina actual"
 
-#: mcomix/printing.py:335
 msgid "These pages:"
 msgstr "Aquestes pàgines:"
 
-#: mcomix/printing.py:347
 msgid "On each sheet"
 msgstr "A cada full"
 
-#: mcomix/printing.py:349
 msgid "One page"
 msgstr "Una pàgina"
 
-#: mcomix/printing.py:350
 msgid "Two facing pages"
 msgstr "Dues pàgines enfrontades"
 
-#: mcomix/printing.py:351
 msgid "The spread as shown"
 msgstr "La doble pàgina tal com es mostra"
 
-#: mcomix/printing.py:354
 msgid "Size on the sheet"
 msgstr "Mida al full"
 
-#: mcomix/printing.py:355
 msgid "The whole page"
 msgstr "Tota la pàgina"
 
-#: mcomix/printing.py:356
 msgid "Fill the width"
 msgstr "Omple l'amplada"
 
-#: mcomix/printing.py:357
 msgid "Actual size"
 msgstr "Mida real"
 
 #
 # File: src/properties.py, line: 135
-#: mcomix/properties_dialog.py:109
 msgid "Archive"
 msgstr "Arxiu"
 
-#: mcomix/properties_dialog.py:137
 #, python-format
 msgid "%d comment"
 msgid_plural "%d comments"
 msgstr[0] "%d comentari"
 msgstr[1] "%d comentaris"
 
-#: mcomix/properties_dialog.py:217
 msgid "Series"
 msgstr "Sèrie"
 
 #. TRANSLATORS: Which issue of its series a comic is, as the
 #. archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:220
 msgid "Number"
 msgstr "Número"
 
-#: mcomix/properties_dialog.py:221
 msgid "Title"
 msgstr "Títol"
 
-#: mcomix/properties_dialog.py:222
 msgid "Writer"
 msgstr "Guionista"
 
 #. TRANSLATORS: Which volume of its series a comic is, as the
 #. archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:225
 msgid "Volume"
 msgstr "Volum"
 
-#: mcomix/properties_dialog.py:226
 msgid "Year"
 msgstr "Any"
 
 #. TRANSLATORS: Who drew the comic: ComicInfo.xml's Penciller.
-#: mcomix/properties_dialog.py:228
 msgid "Artist"
 msgstr "Dibuixant"
 
-#: mcomix/properties_dialog.py:229
 msgid "Publisher"
 msgstr "Editorial"
 
 #. TRANSLATORS: What kind of story a comic is (crime, romance,
 #. science fiction), as the archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:232
 msgid "Genre"
 msgstr "Gènere"
 
 #. TRANSLATORS: The keywords an archive's ComicInfo.xml gives a
 #. comic.
-#: mcomix/properties_dialog.py:235
 msgid "Tags"
 msgstr "Etiquetes"
 
 #. TRANSLATORS: Who appears in a comic, as the archive's
 #. ComicInfo.xml lists them.
-#: mcomix/properties_dialog.py:238
 msgid "Characters"
 msgstr "Personatges"
 
 #. TRANSLATORS: Which ages a comic is for ("Teen", "Adults Only
 #. 18+"), as the archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:241
 msgid "Age rating"
 msgstr "Edat recomanada"
 
 #. TRANSLATORS: What happens in a comic, in a paragraph, as the
 #. archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:244
 msgid "Summary"
 msgstr "Resum"
 
-#: mcomix/properties_dialog.py:281
 msgid "Link target"
 msgstr "Destinació de l'enllaç"
 
 #
 # File: src/properties.py, line: 126
 # File: src/properties.py, line: 160
-#: mcomix/properties_dialog.py:299
 msgid "Accessed"
 msgstr "Accedit"
 
 #
 # File: src/properties.py, line: 130
 # File: src/properties.py, line: 164
-#: mcomix/properties_dialog.py:310
 msgid "Permissions"
 msgstr "Permisos"
 
 #
 # File: src/properties.py, line: 131
 # File: src/properties.py, line: 165
-#: mcomix/properties_dialog.py:311
 msgid "Owner"
 msgstr "Propietari"
 
-#: mcomix/recent.py:151
 msgid "No entries found"
 msgstr "No s'ha trobat cap entrada"
 
-#: mcomix/recent.py:158
 msgid "_Clear List"
 msgstr "_Neteja la llista"
 
-#: mcomix/rename_dialog.py:124
 msgid "S_wap the names"
 msgstr "Intercan_via els noms"
 
-#: mcomix/run.py:57
 msgid "[OPTION…] [PATH]"
 msgstr "[OPCIÓ…] [CAMÍ]"
 
-#: mcomix/run.py:58
 msgid "View images and comic book archives."
 msgstr "Visualitza imatges i arxius de còmics."
 
-#: mcomix/run.py:61
 msgid "Show this help and exit."
 msgstr "Mostra aquesta ajuda i surt."
 
-#: mcomix/run.py:63
 msgid "Start the application in slideshow mode."
 msgstr "Inicia l'aplicació en el mode de projecció."
 
-#: mcomix/run.py:65
 msgid "Show the library on startup."
 msgstr "Mostra la biblioteca en iniciar."
 
-#: mcomix/run.py:68
 msgid "Show the version number and exit."
 msgstr "Mostra el número de versió i surt."
 
-#: mcomix/run.py:70
 msgid "Temporarily override the interface language."
 msgstr "Canvia temporalment l'idioma de la interfície."
 
-#: mcomix/run.py:72
 msgid "Open the file at the given page."
 msgstr "Obre el fitxer a la pàgina indicada."
 
-#: mcomix/run.py:80
 msgid ""
 "Open a window of its own, whatever the preferences say about the window that "
 "is already open."
@@ -3143,64 +2480,49 @@ msgstr ""
 "Obre una finestra pròpia, diguin el que diguin les preferències sobre la "
 "finestra que ja és oberta."
 
-#: mcomix/run.py:82
 msgid "View modes"
 msgstr "Modes de visualització"
 
-#: mcomix/run.py:84
 msgid "Start the application in fullscreen mode."
 msgstr "Inicia l'aplicació en el mode de pantalla completa."
 
-#: mcomix/run.py:86
 msgid "Start the application in manga mode."
 msgstr "Inicia l'aplicació en el mode manga."
 
-#: mcomix/run.py:88
 msgid "Start the application in double page mode."
 msgstr "Inicia l'aplicació en el mode de pàgina doble."
 
-#: mcomix/run.py:90
 msgid "Zoom modes"
 msgstr "Modes d'ampliació"
 
-#: mcomix/run.py:93
 msgid "Start the application with zoom set to best fit mode."
 msgstr "Inicia l'aplicació en el mode d'ajust òptim."
 
-#: mcomix/run.py:96
 msgid "Start the application with zoom set to fit width."
 msgstr "Inicia l'aplicació en el mode d'ajust a l'amplada."
 
-#: mcomix/run.py:99
 msgid "Start the application with zoom set to fit height."
 msgstr "Inicia l'aplicació en el mode d'ajust a l'alçada."
 
-#: mcomix/run.py:101
 msgid "Debug options"
 msgstr "Opcions de depuració"
 
-#: mcomix/run.py:105
 msgid "Sets the desired output log level."
 msgstr "Estableix el nivell de detall del registre."
 
-#: mcomix/run.py:108
 msgid "Writes the log to FILE as well."
 msgstr "Escriu el registre també a FILE."
 
-#: mcomix/run.py:143
 msgid ""
 "You do not have the required versions of GTK 4.0 and PyGObject installed."
 msgstr "No teniu instal·lades les versions necessàries de GTK 4.0 i PyGObject."
 
-#: mcomix/run.py:147
 msgid "No version of GObject was found on your system."
 msgstr "No s'ha trobat cap versió de GObject al sistema."
 
-#: mcomix/run.py:148
 msgid "This error might be caused by missing GTK+ libraries."
 msgstr "Aquest error pot ser degut a la manca de biblioteques GTK+."
 
-#: mcomix/run.py:155
 msgid ""
 "You don't have the required version of the Python Imaging Library Fork "
 "(Pillow) installed."
@@ -3208,31 +2530,25 @@ msgstr ""
 "No teniu instal·lada la versió necessària de Python Imaging Library Fork "
 "(Pillow)."
 
-#: mcomix/run.py:156
 #, python-format
 msgid "Installed Pillow version is: %s"
 msgstr "Versió de Pillow instal·lada: %s"
 
-#: mcomix/run.py:157
 #, python-format
 msgid "Required Pillow version is: %s or higher"
 msgstr "Versió de Pillow necessària: %s o superior"
 
-#: mcomix/run.py:161
 #, python-format
 msgid "Python Imaging Library Fork (Pillow) %s or higher is required."
 msgstr "Cal Python Imaging Library Fork (Pillow) %s o superior."
 
-#: mcomix/run.py:162
 msgid "No version of the Python Imaging Library was found on your system."
 msgstr "No s'ha trobat cap versió de Python Imaging Library al sistema."
 
-#: mcomix/save_progress.py:113
 #, python-format
 msgid "Writing \"%s\""
 msgstr "Escrivint «%s»"
 
-#: mcomix/shrink_dialog.py:118
 msgid ""
 "Each page taller than the limit is made as high as the limit and stored as a "
 "WebP at the quality set here. Such pages lose detail. A long strip, far "
@@ -3244,61 +2560,46 @@ msgstr ""
 "llarga, molt més alta que ampla, es jutja només per l'amplada. Cada llibre "
 "escrit va a la paperera tal com era, des d'on es pot recuperar."
 
-#: mcomix/shrink_dialog.py:134
 msgid "Page _height limit, in pixels:"
 msgstr "_Límit d'alçada de pàgina, en píxels:"
 
 #
 # File: src/preferences.py, line: 143
-#: mcomix/shrink_dialog.py:135
 msgid "WebP _quality:"
 msgstr "_Qualitat WebP:"
 
-#: mcomix/shrink_dialog.py:136
 msgid "_Least saving to tick a book, in percent:"
 msgstr "_Estalvi mínim per marcar un llibre, en percentatge:"
 
-#: mcomix/shrink_dialog.py:146
 msgid "Also make the other pages smaller without loss"
 msgstr "Fes també les altres pàgines més petites sense pèrdua"
 
 #
 # File: src/library.py, line: 910
-#: mcomix/shrink_dialog.py:174
 msgid "_Find Books"
 msgstr "_Troba llibres"
 
-#: mcomix/shrink_dialog.py:193
 #, python-format
 msgid "There is no trash for %d of these books."
 msgid_plural "There is no trash for %d of these books."
 msgstr[0] "No hi ha paperera per a %d d’aquests llibres."
 msgstr[1] "No hi ha paperera per a %d d’aquests llibres."
 
-#: mcomix/shrink_dialog.py:200
 msgid "Move the originals to a trash folder MComix makes"
 msgstr "Mou els originals a una paperera creada per MComix"
 
-#: mcomix/shrink_dialog.py:203
 msgid "Do not shrink these books"
 msgstr "No redueixis aquests llibres"
 
-#: mcomix/shrink_dialog.py:205
 msgid "Delete the originals permanently"
 msgstr "Suprimeix els originals definitivament"
 
-#: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:292
-#: mcomix/library/add_progress_dialog.py:57
-#: mcomix/library/book_check_dialog.py:65
-#: mcomix/library/duplicates_dialog.py:166
 msgid "_Stop"
 msgstr "_Atura"
 
-#: mcomix/shrink_dialog.py:306 mcomix/webp_dialog.py:429
 msgid "open in the main window"
 msgstr "obert a la finestra principal"
 
-#: mcomix/shrink_dialog.py:348
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -3312,7 +2613,6 @@ msgstr[1] ""
 "%(book)s: %(pages)d pàgines per sobre del límit, uns %(size)s (%(share)d%%) "
 "més petit"
 
-#: mcomix/shrink_dialog.py:359
 msgid ""
 "Shrinking it saves a smaller share of the book than the least set for a book "
 "to be ticked."
@@ -3320,11 +2620,9 @@ msgstr ""
 "Reduir-lo estalvia una part del llibre més petita que el mínim fixat per "
 "marcar-lo."
 
-#: mcomix/shrink_dialog.py:373
 msgid "_Shrink"
 msgstr "_Redueix"
 
-#: mcomix/shrink_dialog.py:385
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
@@ -3334,18 +2632,15 @@ msgstr[0] ""
 msgstr[1] ""
 "%(count)d llibres tenen pàgines per sobre del límit, uns %(size)s a estalviar"
 
-#: mcomix/shrink_dialog.py:398
 #, python-format
 msgid "%d original will be deleted permanently"
 msgid_plural "%d originals will be deleted permanently"
 msgstr[0] "Se suprimirà definitivament %d original"
 msgstr[1] "Se suprimiran definitivament %d originals"
 
-#: mcomix/shrink_dialog.py:433
 msgid "Not enough room to keep the books as they were"
 msgstr "No hi ha prou espai per conservar els llibres tal com eren"
 
-#: mcomix/shrink_dialog.py:434
 #, python-format
 msgid ""
 "The books shrunk take about %(needed)s on the disk, which has %(free)s free: "
@@ -3358,286 +2653,228 @@ msgstr ""
 "es buidi. Suprimir-los definitivament allibera el seu espai a mesura que "
 "s'escriu cada llibre."
 
-#: mcomix/shrink_dialog.py:442
 msgid "_Delete Originals Permanently"
 msgstr "_Suprimeix els originals definitivament"
 
 #
 # File: src/preferences.py, line: 279
-#: mcomix/slideshow.py:91
 msgid "Stop slideshow"
 msgstr "Atura la projecció"
 
-#: mcomix/status.py:321
 msgid "Show page numbers"
 msgstr "Mostra els números de pàgina"
 
-#: mcomix/status.py:322
 msgid "Show file numbers"
 msgstr "Mostra els números de fitxer"
 
-#: mcomix/status.py:323
 msgid "Show resolution"
 msgstr "Mostra la resolució"
 
-#: mcomix/status.py:324
 msgid "Show path"
 msgstr "Mostra el camí"
 
-#: mcomix/status.py:325
 msgid "Show filename"
 msgstr "Mostra el nom del fitxer"
 
-#: mcomix/status.py:326
 msgid "Show filesize"
 msgstr "Mostra la mida del fitxer"
 
-#: mcomix/status.py:327
 msgid "Show date modified"
 msgstr "Mostra la data de modificació"
 
-#: mcomix/status.py:364
 msgid "Copy file name"
 msgstr "Copia el nom del fitxer"
 
-#: mcomix/status.py:365
 msgid "Copy path"
 msgstr "Copia el camí"
 
 #
 # File: src/archive.py, line: 301
-#: mcomix/strings.py:9 mcomix/strings.py:18
 msgid "ZIP archive"
 msgstr "Arxiu ZIP"
 
 #
 # File: src/archive.py, line: 305
-#: mcomix/strings.py:10
 msgid "RAR archive"
 msgstr "Arxiu RAR"
 
 #
 # File: src/archive.py, line: 302
-#: mcomix/strings.py:11
 msgid "Tar archive"
 msgstr "Arxiu tar"
 
 #
 # File: src/archive.py, line: 303
-#: mcomix/strings.py:12
 msgid "Gzip compressed tar archive"
 msgstr "Arxiu tar comprimit amb gzip"
 
 #
 # File: src/archive.py, line: 304
-#: mcomix/strings.py:13
 msgid "Bzip2 compressed tar archive"
 msgstr "Arxiu tar comprimit amb bzip2"
 
 #
 # File: src/archive.py, line: 303
-#: mcomix/strings.py:14
 msgid "XZ compressed tar archive"
 msgstr "Arxiu tar comprimit amb xz"
 
-#: mcomix/strings.py:15
 msgid "PDF document"
 msgstr "Document PDF"
 
-#: mcomix/strings.py:16
 msgid "7z archive"
 msgstr "Arxiu 7z"
 
-#: mcomix/strings.py:17
 msgid "LHA archive"
 msgstr "Arxiu LHA"
 
-#: mcomix/strings.py:19
 msgid "MobiPocket ebook"
 msgstr "Llibre electrònic MobiPocket"
 
-#: mcomix/strings.py:20
 msgid "DjVu document"
 msgstr "Document DjVu"
 
-#: mcomix/strings.py:21
 msgid "Kindle KFX ebook"
 msgstr "Llibre electrònic Kindle KFX"
 
-#: mcomix/strings.py:22
 msgid "EPUB ebook"
 msgstr "Llibre electrònic EPUB"
 
-#: mcomix/strings.py:23
 msgid "TIFF document"
 msgstr "Document TIFF"
 
-#: mcomix/strings.py:27
 msgid "Original vision/developer of Comix"
 msgstr "Idea original i autor del Comix"
 
-#: mcomix/strings.py:28 mcomix/strings.py:29 mcomix/strings.py:30
-#: mcomix/strings.py:31
 msgid "MComix developer"
 msgstr "Desenvolupador del MComix"
 
 #
 # File: src/about.py, line: 77
-#: mcomix/strings.py:34 mcomix/strings.py:35 mcomix/strings.py:36
-#: mcomix/strings.py:37
 msgid "Simplified Chinese translation"
 msgstr "Traducció al xinès simplificat"
 
 #
 # File: src/about.py, line: 78
-#: mcomix/strings.py:38 mcomix/strings.py:39
 msgid "Spanish translation"
 msgstr "Traducció al castellà"
 
 #
 # File: src/about.py, line: 79
-#: mcomix/strings.py:40
 msgid "Brazilian Portuguese translation"
 msgstr "Traducció al portuguès brasiler"
 
 #
 # File: src/about.py, line: 81
-#: mcomix/strings.py:41
 msgid "German translation and Nautilus thumbnailer"
 msgstr "Traducció a l'alemany i generador de miniatures"
 
 #
 # File: src/about.py, line: 94
-#: mcomix/strings.py:42
 msgid "German translation"
 msgstr "Traducció a l'alemany"
 
 #
 # File: src/about.py, line: 82
-#: mcomix/strings.py:43 mcomix/strings.py:44 mcomix/strings.py:45
 msgid "Italian translation"
 msgstr "Traducció a l'italià"
 
 #
 # File: src/about.py, line: 83
-#: mcomix/strings.py:46
 msgid "Dutch translation"
 msgstr "Traducció a l'holandès"
 
 #
 # File: src/about.py, line: 84
-#: mcomix/strings.py:47 mcomix/strings.py:48 mcomix/strings.py:49
-#: mcomix/strings.py:50
 msgid "French translation"
 msgstr "Traducció al francès"
 
-#: mcomix/strings.py:51 mcomix/strings.py:52
 msgid "Polish translation"
 msgstr "Traducció al polonès"
 
 #
 # File: src/about.py, line: 86
-#: mcomix/strings.py:53
 msgid "Greek translation"
 msgstr "Traducció al grec"
 
 #
 # File: src/about.py, line: 87
-#: mcomix/strings.py:54
 msgid "Catalan translation"
 msgstr "Traducció al català"
 
 #
 # File: src/about.py, line: 88
-#: mcomix/strings.py:55 mcomix/strings.py:56
 msgid "Traditional Chinese translation"
 msgstr "Traducció al xinès tradicional"
 
 #
 # File: src/about.py, line: 89
-#: mcomix/strings.py:57 mcomix/strings.py:58 mcomix/strings.py:59
 msgid "Japanese translation"
 msgstr "Traducció al japonès"
 
 #
 # File: src/about.py, line: 90
-#: mcomix/strings.py:60
 msgid "Hungarian translation"
 msgstr "Traducció a l'hongarès"
 
 #
 # File: src/about.py, line: 91
-#: mcomix/strings.py:61 mcomix/strings.py:62
 msgid "Russian translation"
 msgstr "Traducció al rus"
 
 #
 # File: src/about.py, line: 92
-#: mcomix/strings.py:63
 msgid "Croatian translation"
 msgstr "Traducció al croat"
 
 #
 # File: src/about.py, line: 93
-#: mcomix/strings.py:64 mcomix/strings.py:65 mcomix/strings.py:66
 msgid "Korean translation"
 msgstr "Traducció al coreà"
 
 #
 # File: src/about.py, line: 94
-#: mcomix/strings.py:67
 msgid "Persian translation"
 msgstr "Traducció al persa"
 
 #
 # File: src/about.py, line: 95
-#: mcomix/strings.py:68
 msgid "Indonesian translation"
 msgstr "Traducció a l'indonesi"
 
 #
 # File: src/about.py, line: 96
-#: mcomix/strings.py:69
 msgid "Czech translation"
 msgstr "Traducció al xec"
 
-#: mcomix/strings.py:70
 msgid "Ukrainian translation"
 msgstr "Traducció a l'ucraïnès"
 
 #
 # File: src/about.py, line: 82
-#: mcomix/strings.py:71
 msgid "Galician translation"
 msgstr "Traducció al gallec"
 
-#: mcomix/strings.py:72 mcomix/strings.py:73
 msgid "Swedish translation"
 msgstr "Traducció al suec"
 
 #
 # File: src/about.py, line: 86
-#: mcomix/strings.py:74
 msgid "Hebrew translation"
 msgstr "Traducció a l'hebreu"
 
 #
 # File: src/about.py, line: 82
-#: mcomix/strings.py:75
 msgid "Lithuanian translation"
 msgstr "Traducció al lituà"
 
 #
 # File: src/about.py, line: 97
-#: mcomix/strings.py:78
 msgid "Icon design"
 msgstr "Disseny d'icones"
 
-#: mcomix/strings.py:79
 msgid "Vector icon"
 msgstr "Icona vectorial"
 
-#: mcomix/thumbnail_tools.py:745
 #, python-format
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! No s'ha pogut desar la miniatura «%(thumbpath)s»: %(error)s"
@@ -3645,43 +2882,33 @@ msgstr "! No s'ha pogut desar la miniatura «%(thumbpath)s»: %(error)s"
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
-#: mcomix/ui.py:451 mcomix/library/book_area.py:383
 msgid "_Copy"
 msgstr "Co_pia"
 
-#: mcomix/ui.py:451
 msgid "Copies the current page to clipboard."
 msgstr "Copia la pàgina actual al porta-retalls."
 
-#: mcomix/ui.py:453
 msgid "_Copy page"
 msgstr "Copia la pà_gina"
 
-#: mcomix/ui.py:454
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Copia al porta-retalls la pàgina sobre la qual s'ha obert el menú."
 
-#: mcomix/ui.py:456
 msgid "_Delete"
 msgstr "_Suprimeix"
 
-#: mcomix/ui.py:456
 msgid "Deletes the current file or archive from disk."
 msgstr "Suprimeix del disc el fitxer o arxiu actual."
 
-#: mcomix/ui.py:461 mcomix/ui.py:464
 msgid "Shows the open file in the file manager."
 msgstr "Mostra el fitxer obert al gestor de fitxers."
 
-#: mcomix/ui.py:467
 msgid "Renames the page the menu was opened over."
 msgstr "Reanomena la pàgina sobre la qual s'ha obert el menú."
 
-#: mcomix/ui.py:469
 msgid "Save rotation to _file"
 msgstr "Desa el gir al fi_txer"
 
-#: mcomix/ui.py:470
 msgid ""
 "Turns the picture in its file as the page is shown turned, without loss. "
 "JPEG pictures only. In an archive, the change is written when the archive is "
@@ -3691,27 +2918,21 @@ msgstr ""
 "pèrdua. Només imatges JPEG. En un arxiu, el canvi s'escriu quan es desa "
 "l'arxiu."
 
-#: mcomix/ui.py:472
 msgid "Rename arc_hive…"
 msgstr "Reanomena a_quest arxiu…"
 
-#: mcomix/ui.py:474 mcomix/library/book_area.py:393
 msgid "Make pages smaller _without loss…"
 msgstr "Optimit_za les pàgines sense pèrdua…"
 
-#: mcomix/ui.py:476 mcomix/library/book_area.py:395
 msgid "Shrin_k oversized pages…"
 msgstr "Redueix les pàgines massa _grans…"
 
-#: mcomix/ui.py:478 mcomix/library/book_area.py:397
 msgid "Repack as _ZIP…"
 msgstr "Torna a empa_quetar com a ZIP…"
 
-#: mcomix/ui.py:480
 msgid "_Delete page"
 msgstr "Suprimeix la _pàgina"
 
-#: mcomix/ui.py:481
 msgid ""
 "Removes the page the menu was opened over from the book. The archive on disk "
 "is not changed until it is saved."
@@ -3719,274 +2940,217 @@ msgstr ""
 "Treu del llibre la pàgina sobre la qual s'ha obert el menú. L'arxiu del disc "
 "no canvia fins que es desa."
 
-#: mcomix/ui.py:483
 msgid "_Remove bookmark"
 msgstr "Suprimeix el marca_dor"
 
-#: mcomix/ui.py:484
 msgid "Removes the bookmark of the page the menu was opened over."
 msgstr "Suprimeix el marcador de la pàgina sobre la qual s'ha obert el menú."
 
-#: mcomix/ui.py:486
 msgid "Pu_t back pages picked out"
 msgstr "A_llibera les pàgines triades"
 
-#: mcomix/ui.py:487
 msgid "Puts back every page picked out with CTRL and a click."
 msgstr "Allibera totes les pàgines triades amb CTRL i un clic."
 
-#: mcomix/ui.py:490
 msgid "Takes back the last page removed from the book."
 msgstr "Recupera l'última pàgina treta del llibre."
 
-#: mcomix/ui.py:493
 msgid "Removes again the page the last undo brought back."
 msgstr "Torna a treure la pàgina que l'última acció de desfer ha recuperat."
 
 #
 # File: src/ui.py, line: 34
-#: mcomix/ui.py:495
 msgid "_Next page"
 msgstr "Pàgi_na següent"
 
 #
 # File: src/ui.py, line: 36
-#: mcomix/ui.py:496
 msgid "_Previous page"
 msgstr "_Pàgina anterior"
 
 #
 # File: src/ui.py, line: 38
-#: mcomix/ui.py:497
 msgid "_First page"
 msgstr "Pr_imera pàgina"
 
 #
 # File: src/ui.py, line: 40
-#: mcomix/ui.py:498
 msgid "_Last page"
 msgstr "Ú_ltima pàgina"
 
-#: mcomix/ui.py:499
 msgid "_Go to page…"
 msgstr "_Vés a la pàgina…"
 
-#: mcomix/ui.py:499
 msgid "Go to page…"
 msgstr "Vés a la pàgina…"
 
-#: mcomix/ui.py:506
 msgid "Re_fresh"
 msgstr "Ac_tualitza"
 
-#: mcomix/ui.py:506
 msgid "Reloads the currently opened files or archive."
 msgstr "Torna a carregar els fitxers o l'arxiu oberts."
 
-#: mcomix/ui.py:508
 msgid "Next _book"
 msgstr "Llibre _següent"
 
-#: mcomix/ui.py:509
 msgid "Previous b_ook"
 msgstr "Llibre _anterior"
 
-#: mcomix/ui.py:512
 msgid "Zoom _in"
 msgstr "_Amplia"
 
 #
 # File: src/ui.py, line: 44
-#: mcomix/ui.py:513
 msgid "Zoom _out"
 msgstr "_Redueix"
 
-#: mcomix/ui.py:514
 msgid "_Normal size"
 msgstr "Mida _normal"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
-#: mcomix/ui.py:519
 msgctxt "File menu"
 msgid "_Close"
 msgstr "Tan_ca"
 
-#: mcomix/ui.py:519
 msgid "Closes all opened files."
 msgstr "Tanca tots els fitxers oberts."
 
 #
 # File: src/ui.py, line: 50
-#: mcomix/ui.py:520
 msgid "_Quit"
 msgstr "I_x"
 
-#: mcomix/ui.py:521
 msgid "_Save and quit"
 msgstr "_Desa i surt"
 
-#: mcomix/ui.py:521
 msgid ""
 "Quits and restores the currently opened file next time the program starts."
 msgstr ""
 "Surt i restaura el fitxer obert la propera vegada que s'iniciï el programa."
 
-#: mcomix/ui.py:523 mcomix/ui.py:617 mcomix/ui.py:619
 msgid "_Rotate 90° clockwise"
 msgstr "_Rota 90 graus a la dreta"
 
 #
 # File: src/ui.py, line: 54
-#: mcomix/ui.py:524
 msgid "Rotate _180°"
 msgstr "Rota 180 _graus"
 
-#: mcomix/ui.py:525 mcomix/ui.py:618 mcomix/ui.py:620
 msgid "Rotat_e 90° anticlockwise"
 msgstr "Rota 90 graus a l'_esquerra"
 
 #
 # File: src/ui.py, line: 58
-#: mcomix/ui.py:526
 msgid "Fli_p horizontally"
 msgstr "Inverteix _horitzontalment"
 
 #
 # File: src/ui.py, line: 60
-#: mcomix/ui.py:527
 msgid "Flip _vertically"
 msgstr "Inverteix _verticalment"
 
-#: mcomix/ui.py:528 mcomix/ui.py:530
 msgid "Save page _as…"
 msgstr "_Anomena i desa la pàgina…"
 
-#: mcomix/ui.py:530
 msgid "Saves the page the menu was opened over."
 msgstr "Desa la pàgina sobre la qual s'ha obert el menú."
 
-#: mcomix/ui.py:532
 msgid "_Zoom"
 msgstr "Amplia_ció"
 
-#: mcomix/ui.py:533
 msgid "_Recent"
 msgstr "_Recents"
 
 #
 # File: src/ui.py, line: 64
-#: mcomix/ui.py:534 mcomix/ui.py:535
 msgid "_Bookmarks"
 msgstr "_Marcadors"
 
 #
 # File: src/ui.py, line: 65
-#: mcomix/ui.py:536
 msgid "T_oolbars"
 msgstr "Barres d'_eines"
 
 #
 # File: src/ui.py, line: 66
-#: mcomix/ui.py:537
 msgid "_Edit"
 msgstr "_Edita"
 
 #
 # File: src/ui.py, line: 63
-#: mcomix/ui.py:538 mcomix/ui.py:539
 msgid "Open _with"
 msgstr "Obr_e amb"
 
-#: mcomix/ui.py:541
 msgid "Mo_ve to"
 msgstr "Mo_u a"
 
-#: mcomix/ui.py:542 mcomix/ui.py:544
 msgid "Moves the file, or the archive the page is in, to another folder."
 msgstr "Mou el fitxer, o l'arxiu on és la pàgina, a una altra carpeta."
 
-#: mcomix/ui.py:543
 msgid "_Move to"
 msgstr "Mo_u a"
 
 #
 # File: src/ui.py, line: 67
-#: mcomix/ui.py:545
 msgid "_File"
 msgstr "_Fitxer"
 
 #
 # File: src/ui.py, line: 68
-#: mcomix/ui.py:546 mcomix/ui.py:547
 msgid "_View"
 msgstr "_Visualitza"
 
-#: mcomix/ui.py:550
 msgid "_Image"
 msgstr "_Imatge"
 
-#: mcomix/ui.py:559 mcomix/library/book_area.py:499
 msgid "Free up space"
 msgstr "Allibera espai"
 
 #
 # File: src/ui.py, line: 70
-#: mcomix/ui.py:560
 msgid "_Help"
 msgstr "A_juda"
 
-#: mcomix/ui.py:561
 msgid "_Manual"
 msgstr "_Manual"
 
-#: mcomix/ui.py:563
 msgid "_Auto-rotate image"
 msgstr "Gira _automàticament la imatge"
 
-#: mcomix/ui.py:564
 msgid "…when width exceeds height"
 msgstr "…quan l'amplada superi l'alçada"
 
-#: mcomix/ui.py:565
 msgid "…when height exceeds width"
 msgstr "…quan l'alçada superi l'amplada"
 
 #
 # File: src/ui.py, line: 75
-#: mcomix/ui.py:569
 msgid "_Fullscreen"
 msgstr "_Pantalla completa"
 
-#: mcomix/ui.py:569
 msgid "Fullscreen mode"
 msgstr "Mode de pantalla completa"
 
 #
 # File: src/ui.py, line: 77
-#: mcomix/ui.py:570
 msgid "_Double page mode"
 msgstr "_Doble pàgina"
 
-#: mcomix/ui.py:571
 msgid "_Title page alone"
 msgstr "Pàgina de _títol sola"
 
-#: mcomix/ui.py:572
 msgid "Skip this page"
 msgstr "Omet aquesta pàgina"
 
-#: mcomix/ui.py:573
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr ""
 "Passa per alt aquesta pàgina en girar les pàgines. El llibre no es modifica."
 
-#: mcomix/ui.py:575
 msgid "Show this page alone"
 msgstr "Mostra aquesta pàgina sola"
 
-#: mcomix/ui.py:576
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
 "anew."
@@ -3994,11 +3158,9 @@ msgstr ""
 "Mostra aquesta pàgina sola en el mode de doble pàgina. Les pàgines següents "
 "es tornen a aparellar."
 
-#: mcomix/ui.py:578
 msgid "Cover in the library"
 msgstr "Coberta a la biblioteca"
 
-#: mcomix/ui.py:579
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."
 msgstr ""
@@ -4007,69 +3169,56 @@ msgstr ""
 
 #
 # File: src/ui.py, line: 79
-#: mcomix/ui.py:581
 msgid "_Toolbar"
 msgstr "_Barra d'eines"
 
 #
 # File: src/ui.py, line: 81
-#: mcomix/ui.py:582
 msgid "_Menubar"
 msgstr "Barra de m_enú"
 
 #
 # File: src/ui.py, line: 83
-#: mcomix/ui.py:583
 msgid "St_atusbar"
 msgstr "B_arra d'estat"
 
 #
 # File: src/ui.py, line: 85
-#: mcomix/ui.py:584
 msgid "S_crollbars"
 msgstr "Barres de _desplaçament"
 
 #
 # File: src/ui.py, line: 87
-#: mcomix/ui.py:585
 msgid "Th_umbnails"
 msgstr "Miniat_ures"
 
 #
 # File: src/ui.py, line: 89
-#: mcomix/ui.py:586
 msgid "H_ide all"
 msgstr "Amaga-ho _tot"
 
 #
 # File: src/ui.py, line: 91
-#: mcomix/ui.py:587
 msgid "_Manga mode"
 msgstr "_Mode manga"
 
-#: mcomix/ui.py:588
 msgid "_Continuous mode"
 msgstr "M_ode continu"
 
-#: mcomix/ui.py:589
 msgid "Invert smart scrolling direction."
 msgstr "Inverteix la direcció del desplaçament intel·ligent."
 
-#: mcomix/ui.py:590
 msgid "_Shuffle books"
 msgstr "_Barreja els llibres"
 
-#: mcomix/ui.py:590
 msgid "Next and Previous book open the books of the folder in random order."
 msgstr ""
 "Llibre següent i Llibre anterior obren els llibres de la carpeta en ordre "
 "aleatori."
 
-#: mcomix/ui.py:592
 msgid "Books in library o_rder"
 msgstr "Llibres en l'_ordre de la biblioteca"
 
-#: mcomix/ui.py:592
 msgid ""
 "Next and Previous book open the books the library showed, in its order, "
 "instead of the folder's."
@@ -4079,217 +3228,174 @@ msgstr ""
 
 #
 # File: src/ui.py, line: 93
-#: mcomix/ui.py:594
 msgid "_Keep transformation"
 msgstr "_Manté la transformació"
 
-#: mcomix/ui.py:594
 msgid "Keeps the currently selected transformation for the next pages."
 msgstr "Conserva la transformació triada per a les pàgines següents."
 
 #
 # File: src/ui.py, line: 95
-#: mcomix/ui.py:596
 msgid "Start slid_eshow"
 msgstr "_Inicia la projecció"
 
 #
 # File: src/ui.py, line: 97
-#: mcomix/ui.py:597
 msgid "Magnifying _lens"
 msgstr "L_upa"
 
-#: mcomix/ui.py:598
 msgid "Stretch images to fit to the screen, depending on zoom mode."
 msgstr ""
 "Amplia les imatges fins a la mida de la pantalla, segons el mode d'ampliació."
 
-#: mcomix/ui.py:600
 msgid "Cut off the plain margins around each page."
 msgstr "Retalla els marges llisos al voltant de cada pàgina."
 
 #
 # File: src/ui.py, line: 101
-#: mcomix/ui.py:607
 msgid "_Best fit mode"
 msgstr "Millor ajus_t"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/ui.py:608
 msgid "Fit _width mode"
 msgstr "A_justa a l'amplada"
 
 #
 # File: src/ui.py, line: 105
-#: mcomix/ui.py:609
 msgid "Fit _height mode"
 msgstr "Ajusta a l'al_çada"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/ui.py:610
 msgid "Fit _size mode"
 msgstr "M_ode d'ajust a la mida"
 
 #
 # File: src/ui.py, line: 107
-#: mcomix/ui.py:611
 msgid "M_anual zoom mode"
 msgstr "Zoom m_anual"
 
 #
 # File: src/ui.py, line: 113
-#: mcomix/ui.py:624
 msgid "A_bout"
 msgstr "_Quant a"
 
-#: mcomix/ui.py:627
 msgid "Co_mments…"
 msgstr "Co_mentaris…"
 
-#: mcomix/ui.py:630
 msgid "Proper_ties"
 msgstr "_Propietats"
 
 #
 # File: src/ui.py, line: 128
-#: mcomix/ui.py:633
 msgid "_Preferences"
 msgstr "Pre_ferències"
 
-#: mcomix/ui.py:634
 msgid "_Keyboard shortcuts"
 msgstr "_Dreceres de teclat"
 
 #
 # File: src/ui.py, line: 117
-#: mcomix/ui.py:639
 msgid "_Edit archive…"
 msgstr "Ed_ita l'arxiu…"
 
-#: mcomix/ui.py:639
 msgid "Opens the archive editor."
 msgstr "Obre l'editor de l'arxiu."
 
 #
 # File: src/ui.py, line: 119
-#: mcomix/ui.py:641
 msgid "_Open…"
 msgstr "_Obre…"
 
-#: mcomix/ui.py:642
 msgid "Enha_nce image…"
 msgstr "Mi_llora la imatge…"
 
 #
 # File: src/ui.py, line: 132
-#: mcomix/ui.py:645
 msgid "_Library…"
 msgstr "_Biblioteca…"
 
-#: mcomix/ui.py:764
 #, python-format
 msgid "Could not open the manual: %s"
 msgstr "No s'ha pogut obrir el manual: %s"
 
 #. TRANSLATORS: Why a book was left as it was, after "3 books left as
 #. they were: ". So are the others here and "open in the main window".
-#: mcomix/webp_books.py:174
 msgid "split into volumes"
 msgstr "dividit en volums"
 
-#: mcomix/webp_books.py:177 mcomix/library/book_check.py:34
 msgid "damaged, or not an archive"
 msgstr "malmès, o no és un arxiu"
 
 #. TRANSLATORS: Why a book was left as it was, as the others;
 #. %s is a format, such as "PDF document".
-#: mcomix/webp_books.py:183
 #, python-format
 msgid "not an archive of picture files: %s"
 msgstr "no és un arxiu de fitxers d'imatge: %s"
 
-#: mcomix/webp_books.py:188
 #, python-format
 msgid "a format MComix does not write: %s"
 msgstr "un format que MComix no escriu: %s"
 
-#: mcomix/webp_books.py:192
 #, python-format
 msgid "the %s program that writes the format is not installed"
 msgstr "no hi ha instal·lat el programa %s, que escriu el format"
 
-#: mcomix/webp_books.py:196 mcomix/library/book_check.py:36
 msgid "nothing installed here reads the format"
 msgstr "aquí no hi ha res instal·lat que llegeixi el format"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:217 mcomix/webp_books.py:224 mcomix/webp_books.py:340
 msgid "no page over the limit"
 msgstr "cap pàgina per sobre del límit"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:327 mcomix/webp_books.py:547
 msgid "a ZIP already, no smaller packed again"
 msgstr "ja és un ZIP, no més petit tornat a empaquetar"
 
-#: mcomix/webp_books.py:341
 msgid "no pages"
 msgstr "cap pàgina"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:352
 msgid "a file in it could not be read, and would be lost"
 msgstr "un fitxer no s'ha pogut llegir i es perdria"
 
-#: mcomix/webp_books.py:384
 msgid "no page made smaller"
 msgstr "cap pàgina feta més petita"
 
 #. TRANSLATORS: Why a book was left as it was, as the others; %s is
 #. a file name, such as "Book.cbz".
-#: mcomix/webp_books.py:408 mcomix/webp_books.py:489 mcomix/webp_books.py:553
 #, python-format
 msgid "%s is there already"
 msgstr "%s ja hi és"
 
-#: mcomix/webp_books.py:416
 #, python-format
 msgid "the trash refused it: %s"
 msgstr "la paperera el va rebutjar: %s"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:456
 msgid "there is no trash for it"
 msgstr "no té cap paperera"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:485
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "un enllaç simbòlic, que ja no hi portaria"
 
-#: mcomix/webp_books.py:624 mcomix/webp_books.py:653 mcomix/webp_books.py:659
-#: mcomix/webp_books.py:694 mcomix/library/book_check.py:38
 msgid "encrypted"
 msgstr "xifrat"
 
-#: mcomix/webp_books.py:626
 msgid "archives inside"
 msgstr "arxius a dins"
 
-#: mcomix/webp_books.py:634
 msgid "no PNG, GIF or JPEG pages"
 msgstr "cap pàgina PNG, GIF o JPEG"
 
-#: mcomix/webp_dialog.py:131
 #, python-format
 msgid "Repack %d book as a ZIP?"
 msgid_plural "Repack %d books as ZIP?"
 msgstr[0] "Voleu tornar a empaquetar %d llibre com a ZIP?"
 msgstr[1] "Voleu tornar a empaquetar %d llibres com a ZIP?"
 
-#: mcomix/webp_dialog.py:133
 msgid ""
 "Each book is written again as a ZIP, with every file in it as it was: pages "
 "already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
@@ -4303,18 +3409,15 @@ msgstr ""
 "de .cbr, .cb7 o .cbt, i .zip en lloc de qualsevol altra extensió. Un ZIP se "
 "substitueix si així queda més petit o més ràpid de llegir."
 
-#: mcomix/webp_dialog.py:139
 msgid "_Repack"
 msgstr "_Empaqueta"
 
-#: mcomix/webp_dialog.py:142
 #, python-format
 msgid "Make the pages of %d book smaller?"
 msgid_plural "Make the pages of %d books smaller?"
 msgstr[0] "Voleu fer més petites les pàgines de %d llibre?"
 msgstr[1] "Voleu fer més petites les pàgines de %d llibres?"
 
-#: mcomix/webp_dialog.py:144
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
 "lossless WebP and every JPEG page optimised without loss. Some other comic "
@@ -4324,49 +3427,39 @@ msgstr ""
 "com a WebP sense pèrdua, i cada pàgina JPEG, optimitzada sense pèrdua. "
 "Alguns altres lectors de còmics no poden mostrar pàgines WebP."
 
-#: mcomix/webp_dialog.py:148
 msgid "_Make Smaller"
 msgstr "_Fes-les més petites"
 
-#: mcomix/webp_dialog.py:152
 msgid "Also write books that have damaged files, leaving those files out"
 msgstr "Escriu també els llibres amb fitxers malmesos, sense aquests fitxers"
 
-#: mcomix/webp_dialog.py:183
 msgid "Also make the pages smaller without loss"
 msgstr "Fes també les pàgines més petites sense pèrdua"
 
-#: mcomix/webp_dialog.py:191
 msgid "Also repack each book as a ZIP"
 msgstr "Reempaqueta també cada llibre com a ZIP"
 
-#: mcomix/webp_dialog.py:219
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
 msgid_plural "%(count)d books left as they were: %(reason)s"
 msgstr[0] "%(count)d llibre deixat tal com era: %(reason)s"
 msgstr[1] "%(count)d llibres deixats tal com eren: %(reason)s"
 
-#: mcomix/webp_dialog.py:232
 #, python-format
 msgid "Stopped with %d book not yet looked at"
 msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] "Aturat amb %d llibre encara per mirar"
 msgstr[1] "Aturat amb %d llibres encara per mirar"
 
-#: mcomix/webp_dialog.py:255
 msgid "Shrinking pages"
 msgstr "S'estan reduint les pàgines grans"
 
-#: mcomix/webp_dialog.py:256
 msgid "Repacking books as ZIP"
 msgstr "S'estan tornant a empaquetar els llibres com a ZIP"
 
-#: mcomix/webp_dialog.py:257
 msgid "Making pages smaller"
 msgstr "S'estan fent més petites les pàgines"
 
-#: mcomix/webp_dialog.py:482
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -4374,108 +3467,89 @@ msgstr ""
 "El disc és ple. Els llibres tal com eren són a la paperera, que n'ocupa "
 "l'espai fins que es buidi."
 
-#: mcomix/webp_dialog.py:484
 msgid "The disk is full."
 msgstr "El disc és ple."
 
-#: mcomix/webp_dialog.py:491
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s larger"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
 msgstr[0] "%(count)d llibre empaquetat com a ZIP, %(size)s més gran"
 msgstr[1] "%(count)d llibres empaquetats com a ZIP, %(size)s més grans"
 
-#: mcomix/webp_dialog.py:497
 #, python-format
 msgid "%(count)d book shrunk, %(size)s smaller"
 msgid_plural "%(count)d books shrunk, %(size)s smaller"
 msgstr[0] "%(count)d llibre reduït, %(size)s més petit"
 msgstr[1] "%(count)d llibres reduïts, %(size)s més petits"
 
-#: mcomix/webp_dialog.py:500
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s smaller"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
 msgstr[0] "%(count)d llibre empaquetat com a ZIP, %(size)s més petit"
 msgstr[1] "%(count)d llibres empaquetats com a ZIP, %(size)s més petits"
 
-#: mcomix/webp_dialog.py:505
 #, python-format
 msgid "%(count)d book stored with WebP pages, %(size)s smaller"
 msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
 msgstr[0] "%(count)d llibre desat amb pàgines WebP, %(size)s més petit"
 msgstr[1] "%(count)d llibres desats amb pàgines WebP, %(size)s més petits"
 
-#: mcomix/webp_dialog.py:518
 #, python-format
 msgid "%d book stored without its damaged files"
 msgid_plural "%d books stored without their damaged files"
 msgstr[0] "%d llibre desat sense els seus fitxers danyats"
 msgstr[1] "%d llibres desats sense els seus fitxers danyats"
 
-#: mcomix/webp_dialog.py:532
 #, python-format
 msgid "%(count)d original moved to %(folder)s"
 msgid_plural "%(count)d originals moved to %(folder)s"
 msgstr[0] "%(count)d original mogut a %(folder)s"
 msgstr[1] "%(count)d originals moguts a %(folder)s"
 
-#: mcomix/webp_dialog.py:572
 #, python-format
 msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "Queda %d minut aproximadament"
 msgstr[1] "Queden %d minuts aproximadament"
 
-#: mcomix/webp_dialog.py:605 mcomix/webp_dialog.py:662
 #, python-format
 msgid "Could not be written: %s"
 msgstr "No s'ha pogut escriure: %s"
 
-#: mcomix/webp_dialog.py:623
 msgid "_Save Log…"
 msgstr "_Desa el registre…"
 
-#: mcomix/webp_dialog.py:628
 msgid "Collect Books with _Errors"
 msgstr "Recull els llibres amb _errors"
 
-#: mcomix/webp_dialog.py:676
 msgid "Save the log as"
 msgstr "Desa el registre com a"
 
-#: mcomix/worker_thread.py:132
 #, python-format
 msgid "! Worker thread processing %(function)r failed: %(error)s"
 msgstr "! Ha fallat el fil de treball que processava %(function)r: %(error)s"
 
-#: mcomix/archive/epub.py:283 mcomix/archive/kfx.py:1128
 #, python-format
 msgid "Could not open %s: it is protected by DRM."
 msgstr "No s'ha pogut obrir %s: està protegit amb DRM."
 
-#: mcomix/archive/kfx.py:1132
 #, python-format
 msgid "Could not open %s: it is not a Kindle book MComix can read."
 msgstr ""
 "No s'ha pogut obrir %s: no és un llibre Kindle que MComix pugui llegir."
 
-#: mcomix/archive/password.py:110
 msgid "The archive is password-protected:"
 msgstr "L'arxiu està protegit amb contrasenya:"
 
 #
 # File: src/library.py, line: 856
-#: mcomix/archive/password.py:112
 msgid "Please enter the password to continue:"
 msgstr "Introduïu la contrasenya per a continuar:"
 
-#: mcomix/archive/sevenzip_external.py:321
 #, python-format
 msgid "Extraction of %(archivefile)s might have failed: %(error)s"
 msgstr "És possible que l'extracció de %(archivefile)s hagi fallat: %(error)s"
 
-#: mcomix/archive/zip.py:214
 #, python-format
 msgid ""
 "%(filename)s's extracted size is %(actual_size)d bytes, but should be "
@@ -4486,7 +3560,6 @@ msgstr ""
 "ser de %(expected_size)d bytes. Pot ser que l'arxiu estigui malmès o en un "
 "format no admès."
 
-#: mcomix/library/add_progress_dialog.py:41
 #, python-format
 msgid "Could not add %(count)d book to the library: %(names)s"
 msgid_plural "Could not add %(count)d books to the library: %(names)s"
@@ -4495,56 +3568,45 @@ msgstr[1] "No s'han pogut afegir %(count)d llibres a la biblioteca: %(names)s"
 
 #
 # File: src/library.py, line: 910
-#: mcomix/library/add_progress_dialog.py:56
 msgid "Adding books"
 msgstr "Afegint llibres"
 
 #
 # File: src/library.py, line: 930
-#: mcomix/library/add_progress_dialog.py:78
 msgid "Added books:"
 msgstr "Llibres afegits:"
 
 #
 # File: src/library.py, line: 952
-#: mcomix/library/add_progress_dialog.py:127
 #, python-format
 msgid "Adding '%s'…"
 msgstr "Afegint '%s'…"
 
-#: mcomix/library/backend.py:491
 #, python-format
 msgid "! Non-existent book #%i"
 msgstr "! El llibre #%i no existeix"
 
-#: mcomix/library/backend.py:555
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr "! No s'ha pogut obtenir la coberta del llibre «%s»"
 
-#: mcomix/library/backend.py:858 mcomix/library/backend.py:871
-#: mcomix/library/backend.py:881 mcomix/library/backend.py:919
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
 msgstr "! No s'ha pogut afegir el llibre «%s» a la biblioteca"
 
-#: mcomix/library/backend.py:950 mcomix/library/backend.py:1093
 #, python-format
 msgid "! Could not move book \"%s\" in the library"
 msgstr "! No s'ha pogut moure el llibre «%s» a la biblioteca"
 
-#: mcomix/library/backend.py:1143
 #, python-format
 msgid "! Could not add collection \"%s\""
 msgstr "! No s'ha pogut afegir la col·lecció «%s»"
 
-#: mcomix/library/backend.py:1175
 #, python-format
 msgid "! Could not add book %(book)s to collection %(collection)s"
 msgstr ""
 "! No s'ha pogut afegir el llibre %(book)s a la col·lecció %(collection)s"
 
-#: mcomix/library/backend.py:1202
 #, python-format
 msgid "! Could not rename collection to \"%s\""
 msgstr "! No s'ha pogut canviar el nom de la col·lecció a «%s»"
@@ -4552,16 +3614,13 @@ msgstr "! No s'ha pogut canviar el nom de la col·lecció a «%s»"
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
-#: mcomix/library/backend.py:1219 mcomix/library/backend.py:1221
 msgid "(Copy)"
 msgstr "(Copia)"
 
-#: mcomix/library/backend.py:1713
 msgid "Could not determine library database version!"
 msgstr ""
 "No s'ha pogut determinar la versió de la base de dades de la biblioteca!"
 
-#: mcomix/library/backend.py:1766
 #, python-format
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr ""
@@ -4570,178 +3629,134 @@ msgstr ""
 
 #
 # File: src/library.py, line: 202
-#: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:539
-#: mcomix/library/collection_area.py:206 mcomix/library/control_area.py:95
-#: mcomix/library/shelf.py:235
 msgid "All books"
 msgstr "Tots els llibres"
 
-#: mcomix/library/backend_types.py:681 mcomix/library/backend_types.py:693
 #, python-format
 msgid "! Could not scan for new books: %s"
 msgstr "! No s'han pogut cercar llibres nous: %s"
 
-#: mcomix/library/book_area.py:362
 msgid "Open among its fol_der's books"
 msgstr "Obre entre els _llibres de la seva carpeta"
 
-#: mcomix/library/book_area.py:364
 msgid "Open _without closing library"
 msgstr "Obre _sense tancar la biblioteca"
 
-#: mcomix/library/book_area.py:366
 msgid "Open in a new w_indow"
 msgstr "Obre en una _finestra nova"
 
-#: mcomix/library/book_area.py:368
 msgid "_Mark as read"
 msgstr "_Marca com a llegit"
 
-#: mcomix/library/book_area.py:369
 msgid "Mark as u_nread"
 msgstr "Marca com a _no llegit"
 
-#: mcomix/library/book_area.py:370 mcomix/library/collection_area.py:135
 msgid "_Add…"
 msgstr "_Afegeix…"
 
-#: mcomix/library/book_area.py:373
 msgid "Remove _from this collection"
 msgstr "Treu d'aquesta _col·lecció"
 
-#: mcomix/library/book_area.py:375 mcomix/library/duplicates_dialog.py:76
 msgid "Remove from the _library"
 msgstr "Treu de la _biblioteca"
 
-#: mcomix/library/book_area.py:377 mcomix/library/duplicates_dialog.py:77
 msgid "_Remove and move to the trash"
 msgstr "_Treu i mou a la paperera"
 
-#: mcomix/library/book_area.py:382 mcomix/library/collection_area.py:141
 msgid "Clean _up"
 msgstr "N_eteja"
 
-#: mcomix/library/book_area.py:387
 msgid "R_ename"
 msgstr "Can_via el nom"
 
 #
 # File: src/ui.py, line: 121
-#: mcomix/library/book_area.py:390
 msgid "_Properties"
 msgstr "Prop_ietats"
 
-#: mcomix/library/book_area.py:400
 msgid "Find _duplicates…"
 msgstr "Cerca e_xemplars duplicats…"
 
-#: mcomix/library/book_area.py:468
 msgid "Add to collection"
 msgstr "Afegeix a una col·lecció"
 
-#: mcomix/library/book_area.py:470
 msgid "Move to collection"
 msgstr "Mou a una col·lecció"
 
-#: mcomix/library/book_area.py:476
 msgid "Move _to"
 msgstr "Mo_u a"
 
-#: mcomix/library/book_area.py:480
 msgid "Library books"
 msgstr "Llibres de la biblioteca"
 
-#: mcomix/library/book_area.py:498 mcomix/library/duplicates_dialog.py:503
 msgid "Remove"
 msgstr "Elimina"
 
-#: mcomix/library/book_area.py:509
 msgid "Book name"
 msgstr "Nom del llibre"
 
-#: mcomix/library/book_area.py:510
 msgid "Full path"
 msgstr "Camí complet"
 
-#: mcomix/library/book_area.py:512
 msgid "Pages"
 msgstr "Pàgines"
 
-#: mcomix/library/book_area.py:513 mcomix/library/book_properties.py:102
 msgid "Date added"
 msgstr "Data d'afegiment"
 
-#: mcomix/library/book_area.py:514
 msgid "Date modified"
 msgstr "Data de modificació"
 
-#: mcomix/library/book_area.py:515 mcomix/library/book_properties.py:106
 msgid "Last read"
 msgstr "Última lectura"
 
-#: mcomix/library/book_area.py:516
 msgid "By hand"
 msgstr "Manualment"
 
-#: mcomix/library/book_area.py:525
 msgid "Huge"
 msgstr "Enorme"
 
-#: mcomix/library/book_area.py:526
 msgid "Large"
 msgstr "Gran"
 
-#: mcomix/library/book_area.py:528
 msgid "Small"
 msgstr "Petita"
 
-#: mcomix/library/book_area.py:529
 msgid "Tiny"
 msgstr "Diminuta"
 
-#: mcomix/library/book_area.py:533
 msgid "Custom…"
 msgstr "Personalitzada…"
 
-#: mcomix/library/book_area.py:541
 msgid "Books with no pages"
 msgstr "Llibres sense pàgines"
 
-#: mcomix/library/book_area.py:544
 msgid "Books whose file is not there"
 msgstr "Llibres el fitxer dels quals no hi és"
 
-#: mcomix/library/book_area.py:546
 msgid "Books that cannot be read in full…"
 msgstr "Llibres que no es poden llegir sencers…"
 
-#: mcomix/library/book_area.py:550
 msgid "Select books"
 msgstr "Selecciona llibres"
 
-#: mcomix/library/book_area.py:551
 msgid "_Sort"
 msgstr "Or_dena"
 
-#: mcomix/library/book_area.py:552
 msgid "Cover si_ze"
 msgstr "Mida de les cobe_rtes"
 
-#: mcomix/library/book_area.py:1102
 msgid "Set library cover size"
 msgstr "Estableix la mida de les cobertes a la biblioteca"
 
 #
 # File: src/library.py, line: 588
-#: mcomix/library/book_area.py:1413
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
 msgstr[0] "S'ha tret %(num)d llibre de «%(collection)s»."
 msgstr[1] "S'han tret %(num)d llibres de «%(collection)s»."
 
-#: mcomix/library/book_area.py:1442 mcomix/library/collection_area.py:276
-#: mcomix/library/main_dialog.py:261
 #, python-format
 msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
@@ -4750,11 +3765,9 @@ msgstr[1] "S'han tret %d llibres de la biblioteca."
 
 #
 # File: src/library.py, line: 597
-#: mcomix/library/book_area.py:1483 mcomix/library/book_area.py:1505
 msgid "Remove books from the library?"
 msgstr "Voleu esborrar els llibres de la biblioteca?"
 
-#: mcomix/library/book_area.py:1484
 msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
@@ -4762,83 +3775,67 @@ msgstr ""
 "Els llibres triats es trauran de la biblioteca. Els que siguin en una "
 "carpeta sense paperera se suprimiran definitivament i no es podran recuperar."
 
-#: mcomix/library/book_area.py:1506
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
 msgstr ""
 "Els llibres triats es trauran de la biblioteca i es mouran a la paperera."
 
-#: mcomix/library/book_area.py:1546
 #, python-format
 msgid "Delete %d book permanently?"
 msgid_plural "Delete %d books permanently?"
 msgstr[0] "Voleu suprimir %d llibre definitivament?"
 msgstr[1] "Voleu suprimir %d llibres definitivament?"
 
-#: mcomix/library/book_area.py:1695
 #, python-format
 msgid "Remove the bookmarks in the deleted book?"
 msgid_plural "Remove the bookmarks in the %(count)d deleted books?"
 msgstr[0] "Voleu suprimir els marcadors del llibre suprimit?"
 msgstr[1] "Voleu suprimir els marcadors dels %(count)d llibres suprimits?"
 
-#: mcomix/library/book_area.py:1953
 msgid "New collection…"
 msgstr "Col·lecció nova…"
 
-#: mcomix/library/book_area.py:2035
 msgid "Open with"
 msgstr "Obre amb"
 
-#: mcomix/library/book_area.py:2175
 msgid "Books with errors"
 msgstr "Llibres amb errors"
 
-#: mcomix/library/book_check_dialog.py:50
 msgid "Books that cannot be read in full"
 msgstr "Llibres que no es poden llegir sencers"
 
-#: mcomix/library/book_check_dialog.py:122
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
 msgid_plural "Checking %(done)d of %(count)d books"
 msgstr[0] "S'està comprovant %(done)d de %(count)d llibre"
 msgstr[1] "S'està comprovant %(done)d de %(count)d llibres"
 
-#: mcomix/library/book_check_dialog.py:152
 #, python-format
 msgid "%d book cannot be read in full."
 msgid_plural "%d books cannot be read in full."
 msgstr[0] "%d llibre no es pot llegir sencer."
 msgstr[1] "%d llibres no es poden llegir sencers."
 
-#: mcomix/library/book_check_dialog.py:156
 msgid "Every book can be read in full."
 msgstr "Tots els llibres es poden llegir sencers."
 
-#: mcomix/library/book_check_dialog.py:159
-#: mcomix/library/duplicates_dialog.py:405
 #, python-format
 msgid "Stopped with %d book not yet read."
 msgid_plural "Stopped with %d books not yet read."
 msgstr[0] "S'ha aturat amb %d llibre encara per llegir."
 msgstr[1] "S'ha aturat amb %d llibres encara per llegir."
 
-#: mcomix/library/book_check_dialog.py:164
 #, python-format
 msgid "%d book could not be checked: see the log."
 msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "No s'ha pogut comprovar %d llibre: vegeu el registre."
 msgstr[1] "No s'han pogut comprovar %d llibres: vegeu el registre."
 
-#: mcomix/library/book_check_dialog.py:184
-#: mcomix/library/duplicates_dialog.py:419
 msgid "_Select in Library"
 msgstr "_Selecciona a la biblioteca"
 
 #
 # File: src/edit.py, line: 99
-#: mcomix/library/book_check_dialog.py:198
 #, python-format
 msgid "%d file cannot be read"
 msgid_plural "%d files cannot be read"
@@ -4847,58 +3844,44 @@ msgstr[1] "%d fitxers no es poden llegir"
 
 #
 # File: src/properties.py, line: 169
-#: mcomix/library/book_check.py:39
 msgid "damaged"
 msgstr "malmès"
 
 #
 # File: src/library.py, line: 862
-#: mcomix/library/book_properties.py:111 mcomix/library/shelf.py:147
-#: mcomix/library/watchlist.py:53
 msgid "Collection"
 msgstr "Col·lecció"
 
-#: mcomix/library/book_properties.py:146 mcomix/library/control_area.py:194
-#: mcomix/library/control_area.py:214
 #, python-format
 msgid "%d book"
 msgid_plural "%d books"
 msgstr[0] "%d llibre"
 msgstr[1] "%d llibres"
 
-#: mcomix/library/book_properties.py:152 mcomix/library/control_area.py:218
 #, python-format
 msgid "Pages read: %d"
 msgstr "Pàgines llegides: %d"
 
-#: mcomix/library/book_properties.py:154 mcomix/library/control_area.py:220
 #, python-format
 msgid "last read on %(date)s, %(time)s"
 msgstr "llegit per última vegada el %(date)s a les %(time)s"
 
-#: mcomix/library/book_properties.py:160 mcomix/library/control_area.py:201
-#: mcomix/library/control_area.py:216
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Començats: %(started)d, acabats: %(finished)d"
 
-#: mcomix/library/collection_area.py:138
 msgid "New"
 msgstr "Nova"
 
-#: mcomix/library/collection_area.py:140
 msgid "_Duplicate"
 msgstr "_Duplica"
 
-#: mcomix/library/collection_area.py:142
 msgid "Relocate…"
 msgstr "Reubica…"
 
-#: mcomix/library/collection_area.py:155
 msgid "Library collections"
 msgstr "Col·leccions de la biblioteca"
 
-#: mcomix/library/collection_area.py:281
 #, python-format
 msgid "Kept %d book whose folder is not there, as on a drive not connected."
 msgid_plural ""
@@ -4910,7 +3893,6 @@ msgstr[1] ""
 "S'han conservat %d llibres les carpetes dels quals no hi són, com en una "
 "unitat no connectada."
 
-#: mcomix/library/collection_area.py:302
 #, python-format
 msgid "Joined %d book with the book of its file."
 msgid_plural "Joined %d books with the books of their files."
@@ -4919,38 +3901,32 @@ msgstr[1] "S'han unit %d llibres amb els llibres dels seus fitxers."
 
 #
 # File: src/library.py, line: 251
-#: mcomix/library/collection_area.py:354
 msgid "Rename collection?"
 msgstr "Voleu reanomenar la col·lecció?"
 
 #
 # File: src/library.py, line: 253
-#: mcomix/library/collection_area.py:355
 msgid "Please enter a new name for the selected collection."
 msgstr "Introduïu un nom nou per a la col·lecció seleccionada."
 
 #
 # File: src/library.py, line: 271
-#: mcomix/library/collection_area.py:382
 #, python-format
 msgid "Could not change the name to '%s'."
 msgstr "No s'ha pogut canviar el nom a '%s'."
 
 #
 # File: src/library.py, line: 285
-#: mcomix/library/collection_area.py:400
 msgid "Could not duplicate collection."
 msgstr "No s'ha pogut duplicar la col·lecció."
 
 #
 # File: src/library.py, line: 382
-#: mcomix/library/collection_area.py:591
 msgid "Root"
 msgstr "Arrel"
 
 #
 # File: src/library.py, line: 386
-#: mcomix/library/collection_area.py:594
 #, python-format
 msgid ""
 "Put the collection '%(subcollection)s' in the collection "
@@ -4961,12 +3937,10 @@ msgstr ""
 
 #
 # File: src/library.py, line: 407
-#: mcomix/library/collection_area.py:610
 #, python-format
 msgid "Add books to '%s'."
 msgstr "Afegeix llibres a '%s'."
 
-#: mcomix/library/collection_area.py:613
 #, python-format
 msgid ""
 "Copy books from '%(source collection)s' to '%(destination collection)s'."
@@ -4975,7 +3949,6 @@ msgstr ""
 
 #
 # File: src/library.py, line: 411
-#: mcomix/library/collection_area.py:620
 #, python-format
 msgid ""
 "Move books from '%(source collection)s' to '%(destination collection)s'."
@@ -4984,19 +3957,16 @@ msgstr ""
 
 #
 # File: src/library.py, line: 854
-#: mcomix/library/collection_area.py:675
 msgid "Add new collection?"
 msgstr "Voleu afegir una nova col·lecció?"
 
 #
 # File: src/library.py, line: 856
-#: mcomix/library/collection_area.py:676
 msgid "Please enter a name for the new collection."
 msgstr "Introduïu un nom per a la nova col·lecció."
 
 #
 # File: src/library.py, line: 876
-#: mcomix/library/collection_area.py:712
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "No s'ha pogut afegir una nova col·lecció amb el nom '%s'."
@@ -5004,19 +3974,16 @@ msgstr "No s'ha pogut afegir una nova col·lecció amb el nom '%s'."
 #
 # File: src/library.py, line: 275
 # File: src/library.py, line: 881
-#: mcomix/library/collection_area.py:722
 msgid "A collection by that name already exists."
 msgstr "Ja existeix una col·lecció amb aquest nom."
 
 #
 # File: src/library.py, line: 769
-#: mcomix/library/control_area.py:78
 msgid "_Search:"
 msgstr "_Cerca:"
 
 #
 # File: src/library.py, line: 774
-#: mcomix/library/control_area.py:87 mcomix/library/shelf.py:108
 msgid ""
 "Display only those books that have the specified text string in their full "
 "path. The search is not case sensitive."
@@ -5024,71 +3991,55 @@ msgstr ""
 "Mostra només els llibres que tenen la cadena de text especificada en el nom "
 "complet. Les majúscules i minúscules no es tindran en compte."
 
-#: mcomix/library/control_area.py:96
 msgid "Unread"
 msgstr "No llegits"
 
-#: mcomix/library/control_area.py:97
 msgid "Started"
 msgstr "Començats"
 
-#: mcomix/library/control_area.py:98
 msgid "Finished"
 msgstr "Acabats"
 
-#: mcomix/library/control_area.py:107
 msgid "_Watch list"
 msgstr "Llista de _vigilància"
 
-#: mcomix/library/control_area.py:111
 msgid "Open the watchlist management dialog."
 msgstr "Obre el diàleg de gestió de la llista de vigilància."
 
 #
 # File: src/ui.py, line: 63
-#: mcomix/library/control_area.py:114
 msgid "_Open list"
 msgstr "Obre la _selecció"
 
 #
 # File: src/library.py, line: 806
-#: mcomix/library/control_area.py:117
 msgid "Open the selected book."
 msgstr "Obre el llibre seleccionat."
 
-#: mcomix/library/control_area.py:168
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Llegit del tot el %(date)s a les %(time)s"
 
-#: mcomix/library/duplicates_dialog.py:87
 msgid "The same file"
 msgstr "El mateix fitxer"
 
-#: mcomix/library/duplicates_dialog.py:88
 msgid "The same pages packed again"
 msgstr "Les mateixes pàgines empaquetades de nou"
 
 #
 # File: src/ui.py, line: 284
-#: mcomix/library/duplicates_dialog.py:89
 msgid "Pages that look the same"
 msgstr "Pàgines que semblen iguals"
 
-#: mcomix/library/duplicates_dialog.py:90
 msgid "Covers that look the same"
 msgstr "Cobertes que semblen iguals"
 
-#: mcomix/library/duplicates_dialog.py:115
-#: mcomix/library/duplicates_dialog.py:297
 msgid "Duplicates"
 msgstr "Duplicats"
 
-#: mcomix/library/duplicates_dialog.py:174
 msgid "Also list books whose _covers alone look the same"
 msgstr "Llista també els llibres de què només les _cobertes semblen iguals"
 
-#: mcomix/library/duplicates_dialog.py:176
 msgid ""
 "Such books may be another volume or edition behind the same picture, so none "
 "of them is ticked."
@@ -5096,48 +4047,39 @@ msgstr ""
 "Aquests llibres poden ser un altre volum o una altra edició amb la mateixa "
 "imatge, així que no se'n marca cap."
 
-#: mcomix/library/duplicates_dialog.py:245
 msgid "Comparing the books…"
 msgstr "S'estan comparant els llibres…"
 
-#: mcomix/library/duplicates_dialog.py:250
 #, python-format
 msgid "Reading %(done)d of %(count)d book"
 msgid_plural "Reading %(done)d of %(count)d books"
 msgstr[0] "Lectura: %(done)d de %(count)d llibre"
 msgstr[1] "Lectura: %(done)d de %(count)d llibres"
 
-#: mcomix/library/duplicates_dialog.py:314
 #, python-format
 msgid "Remove %d book from the library?"
 msgid_plural "Remove %d books from the library?"
 msgstr[0] "Voleu treure %d llibre de la biblioteca?"
 msgstr[1] "Voleu treure %d llibres de la biblioteca?"
 
-#: mcomix/library/duplicates_dialog.py:317
 msgid "Their files are left where they are."
 msgstr "Els fitxers es queden on són."
 
-#: mcomix/library/duplicates_dialog.py:420
 msgid "Put All in a Collection"
 msgstr "Posa-ho tot en una col·lecció"
 
-#: mcomix/library/duplicates_dialog.py:445
 msgid "No copies found."
 msgstr "No s'ha trobat cap còpia."
 
-#: mcomix/library/duplicates_dialog.py:448
 #, python-format
 msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
 msgstr[0] "S'ha trobat %d grup de còpies."
 msgstr[1] "S'han trobat %d grups de còpies."
 
-#: mcomix/library/duplicates_dialog.py:477
 msgid "Tick _Recommended"
 msgstr "Marca els _recomanats"
 
-#: mcomix/library/duplicates_dialog.py:479
 msgid ""
 "Tick every copy but the one to keep. A group whose ticks were changed by "
 "hand gets back the ticks given it."
@@ -5145,23 +4087,18 @@ msgstr ""
 "Marca totes les còpies excepte la que cal conservar. Un grup amb marques "
 "canviades a mà recupera les marques que se li van donar."
 
-#: mcomix/library/duplicates_dialog.py:483
 msgid "_Untick All"
 msgstr "_Desmarca-ho tot"
 
-#: mcomix/library/duplicates_dialog.py:555
 msgid "the copy to keep"
 msgstr "la còpia que es conserva"
 
-#: mcomix/library/join_dialog.py:40
 msgid "_Join"
 msgstr "_Uneix"
 
-#: mcomix/library/join_dialog.py:43
 msgid "Join books that are one file?"
 msgstr "Voleu unir els llibres que són un mateix fitxer?"
 
-#: mcomix/library/join_dialog.py:45
 #, python-format
 msgid ""
 "%d book is another path, through a link, to the file of a book the library "
@@ -5180,38 +4117,31 @@ msgstr[1] ""
 "la biblioteca. En unir-los es mantenen els camins afegits primer, amb les "
 "col·leccions de tots dos i la pàgina llegida més tard."
 
-#: mcomix/library/main_dialog.py:169
 msgid "Scanning for new books…"
 msgstr "S'estan cercant llibres nous…"
 
-#: mcomix/library/main_dialog.py:240
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
 msgstr ""
 "S'ha afegit el llibre nou «%(bookname)s» del directori «%(directory)s»."
 
-#: mcomix/library/main_dialog.py:247
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "S'han afegit %(count)d llibres nous del directori «%(directory)s»."
 msgstr[1] "S'han afegit %(count)d llibres nous del directori «%(directory)s»."
 
-#: mcomix/library/main_dialog.py:257
 #, python-format
 msgid "No new books found in folder '%s'."
 msgstr "No s'ha trobat cap llibre nou al directori «%s»."
 
-#: mcomix/library/main_dialog.py:405
 #, python-format
 msgid "Books relocated: %d"
 msgstr "Llibres reubicats: %d"
 
-#: mcomix/library/relocate_dialog.py:62
 msgid "Relocate books?"
 msgstr "Voleu reubicar els llibres?"
 
-#: mcomix/library/relocate_dialog.py:63
 msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
@@ -5220,39 +4150,31 @@ msgstr ""
 "conserven les col·leccions, els marcadors i les pàgines fins on s'havien "
 "llegit."
 
-#: mcomix/library/relocate_dialog.py:71
 msgid "The books were in:"
 msgstr "Els llibres eren a:"
 
-#: mcomix/library/relocate_dialog.py:72
 msgid "They are now in:"
 msgstr "Ara són a:"
 
-#: mcomix/library/relocate_dialog.py:74 mcomix/library/relocate_dialog.py:116
 msgid "Select a Folder"
 msgstr "Selecciona una carpeta"
 
-#: mcomix/library/shelf.py:151
 msgid "The library holds no books yet. Add some in the library window."
 msgstr ""
 "La biblioteca encara no té cap llibre. Afegiu-ne a la finestra de la "
 "biblioteca."
 
-#: mcomix/library/watchlist.py:38
 msgid "Library watch list"
 msgstr "Llista de vigilància de la biblioteca"
 
-#: mcomix/library/watchlist.py:40
 msgid "_Scan now"
 msgstr "_Explora ara"
 
-#: mcomix/library/watchlist.py:57
 msgid "With subfolders"
 msgstr "Amb subdirectoris"
 
 #
 # File: src/filechooser.py, line: 195
-#: mcomix/library/watchlist.py:85
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
 

@@ -17,12 +17,10 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 
-#: mcomix/about_dialog.py:37
 #, python-format
 msgid "%s is an image viewer specifically designed to handle comic books."
 msgstr "%s je preglednik slika osmišljen posebno za stripove."
 
-#: mcomix/about_dialog.py:39
 msgid ""
 "It reads ZIP, RAR, 7z, tar and LHA archives, PDF, DjVu, EPUB, AZW3 and KFX "
 "files, as well as plain image files."
@@ -30,42 +28,32 @@ msgstr ""
 "Čita ZIP, RAR, 7z, tar i LHA arhive, PDF, DjVu, EPUB, AZW3 i KFX datoteke, "
 "kao i obične grafičke datoteke."
 
-#: mcomix/about_dialog.py:43
 #, python-format
 msgid "%s is licensed under the terms of the GNU General Public License."
 msgstr "%s se distribuira pod uvjetima GNU Opće javne licence."
 
-#: mcomix/about_dialog.py:45
 #, python-format
 msgid "A copy of this license can be obtained from %s"
 msgstr "Primjerak ove licence možete dobiti na %s"
 
-#: mcomix/archive_extractor.py:415
 #, python-format
 msgid "! Extraction error: %s"
 msgstr "! Greška pri raspakiravanju: %s"
 
-#: mcomix/archive_extractor.py:460 mcomix/archive_tools.py:255
-#: mcomix/book_store.py:66 mcomix/edit_dialog.py:452
-#: mcomix/edit_image_area.py:277 mcomix/image_tools.py:521
 #, python-format
 msgid "! Could not read %s"
 msgstr "! Nije moguće pročitati %s"
 
 #
 # File: src/comment.py, line: 53
-#: mcomix/archive_packer.py:752 mcomix/file_actions.py:1659
-#: mcomix/library/book_area.py:1627
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
 msgstr "! Nije moguće obrisati %(file)s: %(error)s"
 
-#: mcomix/archive_packer.py:1470 mcomix/archive_packer.py:1505
 #, python-format
 msgid "! Could not create archive at path \"%s\""
 msgstr "! Nije moguće stvoriti arhivu na putanji „%s”"
 
-#: mcomix/archive_packer.py:1495
 #, python-format
 msgid ""
 "! Could not add file %(sourcefile)s to archive %(archivefile)s, aborting…"
@@ -73,64 +61,43 @@ msgstr ""
 "! Nije moguće dodati datoteku %(sourcefile)s u arhivu %(archivefile)s, "
 "prekidam…"
 
-#: mcomix/archive_tools.py:131
 #, python-format
 msgid "Could not open %(file)s: it needs %(program)s."
 msgstr "Nemoguće otvoriti %(file)s: potreban je %(program)s."
 
-#: mcomix/archive_tools.py:135
 #, python-format
 msgid "Could not open %(file)s: it needs %(first)s or %(second)s."
 msgstr "Nemoguće otvoriti %(file)s: potreban je %(first)s ili %(second)s."
 
-#: mcomix/archive_tools.py:138
 #, python-format
 msgid "Non-supported archive format: %s"
 msgstr "Nepodržani format arhive: %s"
 
-#: mcomix/bookmark_backend.py:400
 #, python-format
 msgid "! Could not parse bookmarks file %s"
 msgstr "! Nije moguće obraditi datoteku oznaka %s"
 
-#: mcomix/bookmark_backend.py:497 mcomix/book_store.py:83
-#: mcomix/file_actions.py:1412
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! Nije moguće spremiti %(file)s u %(directory)s: %(error)s"
 
-#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1422
-#: mcomix/webp_dialog.py:691
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Nije moguće spremiti „%(file)s” u „%(directory)s”"
 
-#: mcomix/bookmark_backend.py:518 mcomix/message_dialog.py:29
 msgid "_Yes"
 msgstr "_Da"
 
 #
 # File: src/ui.py, line: 69
-#: mcomix/bookmark_backend.py:519 mcomix/message_dialog.py:28
 msgid "_No"
 msgstr "_Ne"
 
 #
 # File: src/preferences.py, line: 230
-#: mcomix/bookmark_backend.py:520 mcomix/edit_dialog.py:67
-#: mcomix/file_actions.py:953 mcomix/file_actions.py:1463
-#: mcomix/file_actions.py:1645 mcomix/file_actions.py:2039
-#: mcomix/file_chooser_base_dialog.py:233
-#: mcomix/file_chooser_library_dialog.py:40 mcomix/message_dialog.py:27
-#: mcomix/message_dialog.py:30 mcomix/pageselect.py:38 mcomix/printing.py:282
-#: mcomix/save_progress.py:117 mcomix/shrink_dialog.py:173
-#: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
-#: mcomix/webp_dialog.py:160 mcomix/library/duplicates_dialog.py:318
-#: mcomix/library/join_dialog.py:39
 msgid "_Cancel"
 msgstr "O_dustani"
 
-#: mcomix/bookmark_backend.py:528
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -138,7 +105,6 @@ msgstr[0] "Zamijeniti postojeću oznaku na stranici %s?"
 msgstr[1] "Zamijeniti postojeće oznake na stranicama %s?"
 msgstr[2] "Zamijeniti postojeće oznake na stranicama %s?"
 
-#: mcomix/bookmark_backend.py:533
 #, python-format
 msgid ""
 "The current book already contains marked pages. Do you want to replace them "
@@ -147,7 +113,6 @@ msgstr ""
 "Ova knjiga već sadrži označene stranice. Želite li ih zamijeniti novom "
 "oznakom na stranici %d?"
 
-#: mcomix/bookmark_backend.py:536
 msgid ""
 "Selecting \"No\" will create a new bookmark without affecting the other "
 "bookmarks."
@@ -155,129 +120,96 @@ msgstr "Odabir „Ne” stvara novu oznaku bez promjene ostalih."
 
 #
 # File: src/bookmark.py, line: 31
-#: mcomix/bookmark_backend.py:556
 msgid "Clear all bookmarks?"
 msgstr "Očistiti sve oznake?"
 
 #
 # File: src/bookmark.py, line: 79
-#: mcomix/bookmark_backend.py:557
 msgid ""
 "All stored bookmarks will be removed. Are you sure that you want to continue?"
 msgstr "Sve spremljene oznake će biti uklonjene. Sigurno želite nastaviti?"
 
-#: mcomix/bookmark_dialog.py:30
 msgid "Edit Bookmarks"
 msgstr "Uređivanje oznaka"
 
 #
 # File: src/bookmark.py, line: 31
-#: mcomix/bookmark_dialog.py:32 mcomix/bookmark_menu.py:44
 msgid "C_lear bookmarks…"
 msgstr "_Očisti oznake…"
 
-#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1568 mcomix/openwith.py:429
-#: mcomix/library/collection_area.py:143
-#: mcomix/library/duplicates_dialog.py:319 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr "_Ukloni"
 
 #
 # File: src/ui.py, line: 48
-#: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
-#: mcomix/message_dialog.py:26 mcomix/preferences_dialog.py:106
-#: mcomix/properties_dialog.py:37 mcomix/shrink_dialog.py:370
-#: mcomix/webp_dialog.py:620 mcomix/library/book_check_dialog.py:180
-#: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:413
-#: mcomix/library/watchlist.py:41
 msgid "_Close"
 msgstr "_Zatvori"
 
-#: mcomix/bookmark_dialog.py:59 mcomix/file_browser.py:1077
 msgid "Type"
 msgstr "Vrsta"
 
 #
 # File: src/bookmark.py, line: 255
 # File: src/edit.py, line: 267
-#: mcomix/bookmark_dialog.py:62 mcomix/edit_comment_area.py:41
-#: mcomix/file_browser.py:1070 mcomix/keybindings_editor.py:51
 msgid "Name"
 msgstr "Ime"
 
 #
 # File: src/bookmark.py, line: 256
-#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2767 mcomix/ui.py:556
-#: mcomix/library/book_properties.py:107 mcomix/library/control_area.py:158
 msgid "Page"
 msgstr "Stranica"
 
 #
 # File: src/properties.py, line: 124
 # File: src/properties.py, line: 159
-#: mcomix/bookmark_dialog.py:68 mcomix/properties_dialog.py:278
-#: mcomix/library/book_properties.py:166
 msgid "Location"
 msgstr "Lokacija"
 
-#: mcomix/bookmark_dialog.py:71
 msgid "Added"
 msgstr "Dodano"
 
-#: mcomix/bookmark_dialog.py:73 mcomix/bookmark_dialog.py:91
 msgid "Note"
 msgstr "Bilješka"
 
-#: mcomix/bookmark_dialog.py:86
 msgid "A note on the selected bookmark"
 msgstr "Bilješka o odabranoj oznaci"
 
-#: mcomix/bookmark_menu.py:41
 msgid "Add _bookmark"
 msgstr "Dodaj o_znaku"
 
-#: mcomix/bookmark_menu.py:42
 msgid "_Remove this book's bookmarks…"
 msgstr "Ukloni oznake ove _knjige…"
 
 #
 # File: src/bookmark.py, line: 29
-#: mcomix/bookmark_menu.py:43
 msgid "_Edit bookmarks…"
 msgstr "_Uredi oznake…"
 
-#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1705
 #, python-format
 msgid "Remove the bookmarks in \"%s\"?"
 msgstr "Ukloniti oznake u „%s”?"
 
-#: mcomix/callback.py:74
 #, python-format
 msgid "! Callback %(function)r failed: %(error)s"
 msgstr "! Povratni poziv %(function)r nije uspio: %(error)s"
 
-#: mcomix/column_list.py:16
 msgid "New accelerator…"
 msgstr "Novi prečac…"
 
 #
 # File: src/comment.py, line: 16
 # File: src/preferences.py, line: 288
-#: mcomix/comment_dialog.py:28
 msgid "Comments"
 msgstr "Komentari"
 
 #
 # File: src/comment.py, line: 53
-#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:658
-#: mcomix/file_handler.py:1253
 #, python-format
 msgid "Could not read %s"
 msgstr "Neuspješno čitanje %s"
 
 #
 # File: src/edit.py, line: 255
-#: mcomix/edit_comment_area.py:34
 msgid ""
 "Please note that the only files that are automatically added to this list "
 "are those files in archives that MComix recognizes as comments."
@@ -287,112 +219,87 @@ msgstr ""
 
 #
 # File: src/edit.py, line: 270
-#: mcomix/edit_comment_area.py:42 mcomix/file_browser.py:1074
-#: mcomix/properties_dialog.py:296 mcomix/library/book_properties.py:101
 msgid "Size"
 msgstr "Veličina"
 
-#: mcomix/edit_comment_area.py:115
 msgid "Re_name file…"
 msgstr "Pr_eimenuj datoteku…"
 
 #
 # File: src/edit.py, line: 168
 # File: src/edit.py, line: 285
-#: mcomix/edit_comment_area.py:116 mcomix/edit_image_area.py:138
 msgid "Remove from archive"
 msgstr "Ukloni iz arhive"
 
-#: mcomix/edit_comment_area.py:119 mcomix/edit_image_area.py:142
-#: mcomix/ui.py:489
 msgid "_Undo"
 msgstr "_Poništi"
 
-#: mcomix/edit_comment_area.py:120 mcomix/edit_image_area.py:143
-#: mcomix/ui.py:492
 msgid "_Redo"
 msgstr "P_onovi"
 
-#: mcomix/edit_comment_area.py:208
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
 msgstr "Druga datoteka u arhivi već se zove „%s“."
 
-#: mcomix/edit_comment_area.py:213
 #, python-format
 msgid "A page of the book is called \"%s\" already."
 msgstr "Stranica knjige već se zove „%s“."
 
-#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:2100
 msgid "Rename file?"
 msgstr "Preimenuj datoteku?"
 
-#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:2101
 msgid "Please enter a new name for this file."
 msgstr "Unesite novo ime za ovu datoteku."
 
 #
 # File: src/edit.py, line: 28
-#: mcomix/edit_dialog.py:61 mcomix/keybindings.py:179
 msgid "Edit archive"
 msgstr "Uredi arhivu"
 
-#: mcomix/edit_dialog.py:65
 msgid "_Import"
 msgstr "_Uvezi"
 
-#: mcomix/edit_dialog.py:68
 msgid "Save _As"
 msgstr "Spremi _kao"
 
-#: mcomix/edit_dialog.py:69
 msgid "A_pply"
 msgstr "_Primijeni"
 
 #
 # File: src/edit.py, line: 50
-#: mcomix/edit_dialog.py:113 mcomix/preferences_dialog.py:497
 msgid "Images"
 msgstr "Slike"
 
 #
 # File: src/comment.py, line: 16
 # File: src/preferences.py, line: 288
-#: mcomix/edit_dialog.py:114
 msgid "Comment files"
 msgstr "Datoteke s komentarima"
 
 #
 # File: src/library.py, line: 271
-#: mcomix/edit_dialog.py:331 mcomix/file_actions.py:1038
-#: mcomix/webp_dialog.py:444
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Nije moguće spremiti arhivu %(archivefile)s: %(error)s"
 
 #
 # File: src/edit.py, line: 99
-#: mcomix/edit_dialog.py:344 mcomix/file_actions.py:1043
 msgid "The new archive could not be saved!"
 msgstr "Neuspješna pohrana nove arhive!"
 
 #
 # File: src/edit.py, line: 101
-#: mcomix/edit_dialog.py:345 mcomix/file_actions.py:1044
 msgid "The original files have not been removed."
 msgstr "Izvorne datoteke nisu obrisane."
 
 #
 # File: src/archive.py, line: 301
-#: mcomix/edit_dialog.py:479
 msgid "Save as a ZIP archive"
 msgstr "Spremi kao ZIP arhivu"
 
-#: mcomix/edit_dialog.py:554
 msgid "Close the book the archive editor is working on?"
 msgstr "Zatvoriti knjigu na kojoj radi uređivač arhive?"
 
-#: mcomix/edit_dialog.py:555
 msgid ""
 "The editor holds changes that have not been applied or saved. They go with "
 "the book."
@@ -400,77 +307,58 @@ msgstr ""
 "Uređivač ima promjene koje nisu primijenjene ni spremljene. Nestat će s "
 "knjigom."
 
-#: mcomix/edit_dialog.py:559
 msgid "_Go on editing"
 msgstr "_Nastavi uređivanje"
 
-#: mcomix/edit_dialog.py:560
 msgid "_Close the book"
 msgstr "_Zatvori knjigu"
 
-#: mcomix/edit_image_area.py:134 mcomix/ui.py:466
 msgid "Re_name page…"
 msgstr "Pr_eimenuj stranicu…"
 
-#: mcomix/edit_image_area.py:135
 msgid "_Save page as…"
 msgstr "Spremi stranicu _kao…"
 
-#: mcomix/edit_image_area.py:136
 msgid "_Copy pages"
 msgstr "Kopir_aj stranice"
 
-#: mcomix/edit_image_area.py:137
 msgid "_Paste"
 msgstr "_Zalijepi"
 
-#: mcomix/edit_image_area.py:139
 msgid "Select _All"
 msgstr "Odaberi _sve"
 
 #
 # File: src/enhance.py, line: 51
-#: mcomix/enhance_dialog.py:40 mcomix/keybindings.py:182
 msgid "Enhance image"
 msgstr "Poboljšaj sliku"
 
-#: mcomix/enhance_dialog.py:44
 msgid "R_eset"
 msgstr "_Neutralno"
 
-#: mcomix/enhance_dialog.py:45
 msgid "Show the pages as they are, without enhancement."
 msgstr "Prikaži stranice kakve jesu, bez poboljšanja."
 
-#: mcomix/enhance_dialog.py:48
 msgid "_Revert"
 msgstr "_Vrati"
 
-#: mcomix/enhance_dialog.py:49
 msgid "Go back to the saved values."
 msgstr "Vrati na spremljene vrijednosti."
 
 #
 # File: src/filechooser.py, line: 39
-#: mcomix/enhance_dialog.py:51 mcomix/file_actions.py:867
-#: mcomix/file_actions.py:925 mcomix/file_actions.py:954 mcomix/openwith.py:453
 msgid "_Save"
 msgstr "_Spremi"
 
-#: mcomix/enhance_dialog.py:52
 msgid "Save the selected values as default for future files."
 msgstr "Spremi odabrane vrijednosti kao zadane za sljedeće datoteke."
 
-#: mcomix/enhance_dialog.py:54 mcomix/message_dialog.py:25
-#: mcomix/message_dialog.py:31
 msgid "_OK"
 msgstr "_U redu"
 
-#: mcomix/enhance_dialog.py:76
 msgid "_Logarithmic scale"
 msgstr "_Logaritamska ljestvica"
 
-#: mcomix/enhance_dialog.py:78
 msgid ""
 "Draw the histogram on a logarithmic scale, where colours few pixels have "
 "still show."
@@ -480,41 +368,34 @@ msgstr ""
 
 #
 # File: src/enhance.py, line: 79
-#: mcomix/enhance_dialog.py:105
 msgid "_Brightness:"
 msgstr "Sv_jetlina:"
 
 #
 # File: src/enhance.py, line: 90
-#: mcomix/enhance_dialog.py:106
 msgid "_Contrast:"
 msgstr "_Kontrast:"
 
 #
 # File: src/enhance.py, line: 101
-#: mcomix/enhance_dialog.py:107
 msgid "Sat_uration:"
 msgstr "_Zasićenje:"
 
 #
 # File: src/enhance.py, line: 112
-#: mcomix/enhance_dialog.py:108
 msgid "S_harpness:"
 msgstr "O_štrina:"
 
-#: mcomix/enhance_dialog.py:111
 msgid "_Gamma:"
 msgstr "_Gama:"
 
 #
 # File: src/enhance.py, line: 126
-#: mcomix/enhance_dialog.py:116
 msgid "_Automatically adjust contrast"
 msgstr "_Automatski prilagodi kontrast"
 
 #
 # File: src/enhance.py, line: 128
-#: mcomix/enhance_dialog.py:118
 msgid ""
 "Automatically adjust contrast (both lightness and darkness), separately for "
 "each colour band."
@@ -522,38 +403,29 @@ msgstr ""
 "Automatski prilagodi kontrast (osvjetljenje i crninu), posebno za svaki skup "
 "boja."
 
-#: mcomix/enhance_dialog.py:123 mcomix/ui.py:602
 msgid "_Invert image colors"
 msgstr "_Invertiraj boje slike"
 
-#: mcomix/enhance_dialog.py:125
 msgid "Invert (negate) image colors."
 msgstr "Invertira (negira) boje slike."
 
-#: mcomix/file_actions.py:412 mcomix/file_actions.py:1879
-#: mcomix/file_actions.py:2026 mcomix/file_actions.py:2086
 msgid "A file of that name is there already."
 msgstr "Datoteka tog imena već je ondje."
 
-#: mcomix/file_actions.py:438
 #, python-format
 msgid "Could not rename \"%s\""
 msgstr "Nije moguće preimenovati „%s”"
 
-#: mcomix/file_actions.py:489
 #, python-format
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "Stranica %(number)d već se zove „%(name)s“."
 
-#: mcomix/file_actions.py:494
 msgid "Rename page?"
 msgstr "Preimenuj stranicu?"
 
-#: mcomix/file_actions.py:495
 msgid "Please enter a new name for this page."
 msgstr "Unesite novo ime za ovu stranicu."
 
-#: mcomix/file_actions.py:597
 #, python-format
 msgid ""
 "At its size, its pixels cannot be turned without loss. Only its Exif "
@@ -564,21 +436,17 @@ msgstr ""
 "se okrenuti samo njezina Exif orijentacija, koju MComix ne slijedi dok je "
 "„%s” isključeno."
 
-#: mcomix/file_actions.py:600 mcomix/preferences_dialog.py:500
 msgid "Automatically rotate images according to their metadata"
 msgstr "Automatski rotiraj slike prema njihovim metapodacima"
 
-#: mcomix/file_actions.py:625
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "Nije moguće okrenuti „%s”"
 
-#: mcomix/file_actions.py:863
 #, python-format
 msgid "Write \"%s\" again before closing it?"
 msgstr "Zapisati „%s“ ponovno prije zatvaranja?"
 
-#: mcomix/file_actions.py:864
 msgid ""
 "The book has changes that the archive on disk does not hold. They are lost "
 "when it closes."
@@ -586,16 +454,13 @@ msgstr ""
 "Knjiga ima promjene koje arhiv na disku ne sadrži. Zatvaranjem će se "
 "izgubiti."
 
-#: mcomix/file_actions.py:866
 msgid "_Close without saving"
 msgstr "_Zatvori bez spremanja"
 
-#: mcomix/file_actions.py:920
 #, python-format
 msgid "Write \"%s\" again now?"
 msgstr "Zapisati „%s“ ponovno sada?"
 
-#: mcomix/file_actions.py:921
 msgid ""
 "The archive on disk will be replaced by the book as it stands: the pages it "
 "holds now, in the order and under the names it shows."
@@ -603,16 +468,13 @@ msgstr ""
 "Arhiv na disku bit će zamijenjen knjigom kakva je sada: stranicama koje sada "
 "ima, redoslijedom i pod imenima koja prikazuje."
 
-#: mcomix/file_actions.py:924
 msgid "_Not now"
 msgstr "Ne _sada"
 
-#: mcomix/file_actions.py:949
 #, python-format
 msgid "\"%s\" has changed since it was opened"
 msgstr "„%s“ se promijenio otkad je otvoren"
 
-#: mcomix/file_actions.py:950
 msgid ""
 "Another program has written it. Saving replaces it with the book as MComix "
 "shows it, and what that program changed is lost."
@@ -620,57 +482,45 @@ msgstr ""
 "Zapisao ga je drugi program. Spremanje ga zamjenjuje knjigom kakvu prikazuje "
 "MComix, a ono što je taj program promijenio gubi se."
 
-#: mcomix/file_actions.py:1094
 #, python-format
 msgid "Saved as %s"
 msgstr "Spremljeno kao %s"
 
-#: mcomix/file_actions.py:1307
 #, python-format
 msgid "Could not show the folder: %s"
 msgstr "Nije moguće prikazati direktorij: %s"
 
-#: mcomix/file_actions.py:1359 mcomix/keybindings.py:172
 msgid "Save page as"
 msgstr "Spremi stranicu kao"
 
-#: mcomix/file_actions.py:1416 mcomix/file_actions.py:2028
 #, python-format
 msgid "There is not enough room there: the file is %s."
 msgstr "Ondje nema dovoljno mjesta: datoteka je %s."
 
-#: mcomix/file_actions.py:1453
 msgid "There is no trash for this folder, so it cannot be restored."
 msgstr "Ovaj direktorij nema smeće pa se neće moći vratiti."
 
-#: mcomix/file_actions.py:1461
 #, python-format
 msgid "Delete \"%s\"?"
 msgstr "Obrisati „%s”?"
 
-#: mcomix/file_actions.py:1462
 msgid "The file is moved to the trash."
 msgstr "Datoteka se premješta u smeće."
 
-#: mcomix/file_actions.py:1464
 msgid "_Move to Trash"
 msgstr "_Premjesti u smeće"
 
-#: mcomix/file_actions.py:1494 mcomix/library/book_area.py:1550
 msgid "It does not go to the trash and cannot be restored."
 msgstr "Ne premješta se u smeće i neće se moći vratiti."
 
-#: mcomix/file_actions.py:1502 mcomix/library/book_area.py:1542
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "Trajno obrisati „%s”?"
 
-#: mcomix/file_actions.py:1618
 #, python-format
 msgid "Could not move \"%s\" to the trash"
 msgstr "Nije moguće premjestiti „%s” u smeće"
 
-#: mcomix/file_actions.py:1622 mcomix/library/book_area.py:1641
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
@@ -678,23 +528,19 @@ msgstr[0] "%d knjiga nije premještena u smeće."
 msgstr[1] "%d knjige nisu premještene u smeće."
 msgstr[2] "%d knjiga nije premješteno u smeće."
 
-#: mcomix/file_actions.py:1626
 msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "Umjesto toga trajno obrisati? Neće se moći vratiti."
 msgstr[1] "Umjesto toga trajno obrisati? Neće se moći vratiti."
 msgstr[2] "Umjesto toga trajno obrisati? Neće se moći vratiti."
 
-#: mcomix/file_actions.py:1646
 msgid "_Delete Permanently"
 msgstr "_Obriši trajno"
 
-#: mcomix/file_actions.py:1669
 #, python-format
 msgid "Could not delete \"%s\""
 msgstr "Nije moguće obrisati „%s”"
 
-#: mcomix/file_actions.py:1675
 #, python-format
 msgid "%d book could not be deleted."
 msgid_plural "%d books could not be deleted."
@@ -702,7 +548,6 @@ msgstr[0] "%d knjiga nije obrisana."
 msgstr[1] "%d knjige nisu obrisane."
 msgstr[2] "%d knjiga nije obrisano."
 
-#: mcomix/file_actions.py:1701
 #, python-format
 msgid "The file is gone, and its %d bookmark cannot be opened any more."
 msgid_plural ""
@@ -711,72 +556,51 @@ msgstr[0] "Datoteke više nema i njezina %d oznaka se više ne može otvoriti."
 msgstr[1] "Datoteke više nema i njezine %d oznake se više ne mogu otvoriti."
 msgstr[2] "Datoteke više nema i njezinih %d oznaka se više ne može otvoriti."
 
-#: mcomix/file_actions.py:1831 mcomix/file_actions.py:2022
-#: mcomix/thumbnail_tools.py:430
 #, python-format
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! Nije moguće premjestiti %(file)s u %(directory)s: %(error)s"
 
-#: mcomix/file_actions.py:1883 mcomix/file_actions.py:2097
 msgid "Rename archive?"
 msgstr "Preimenuj arhivu?"
 
-#: mcomix/file_actions.py:1884 mcomix/file_actions.py:2098
 msgid "Please enter a new name for this archive."
 msgstr "Unesite novo ime za ovu arhivu."
 
-#: mcomix/file_actions.py:2040 mcomix/library/collection_area.py:139
 msgid "Re_name"
 msgstr "Pre_imenuj"
 
-#: mcomix/file_actions.py:2043 mcomix/rename_dialog.py:125
 msgid "_Replace"
 msgstr "Zami_jeni"
 
-#: mcomix/file_actions.py:2046
 #, python-format
 msgid "Could not move \"%(file)s\" to \"%(directory)s\""
 msgstr "Nije moguće premjestiti „%(file)s” u „%(directory)s”"
 
-#: mcomix/file_browser.py:459 mcomix/file_browser.py:759
-#: mcomix/library/backend.py:694 mcomix/library/backend.py:711
-#: mcomix/library/backend.py:727 mcomix/library/backend.py:757
 msgid "Recent"
 msgstr "Nedavno"
 
-#: mcomix/file_browser.py:498 mcomix/file_browser.py:736
 msgid "Computer"
 msgstr "Računalo"
 
-#: mcomix/file_browser.py:712
 msgid "Home"
 msgstr "Osobna mapa"
 
 #
 # File: src/properties.py, line: 128
 # File: src/properties.py, line: 162
-#: mcomix/file_browser.py:1085 mcomix/properties_dialog.py:300
 msgid "Modified"
 msgstr "Mijenjano"
 
-#: mcomix/file_browser.py:1095 mcomix/library/watchlist.py:52
 msgid "Folder"
 msgstr "Direktorij"
 
-#: mcomix/file_browser.py:1130 mcomix/file_browser.py:1133
-#: mcomix/file_browser.py:1147
 msgid "Search"
 msgstr "Pretraži"
 
-#: mcomix/file_browser.py:1707
 #, python-format
 msgid "The folder could not be read: %s"
 msgstr "Mapu nije moguće pročitati: %s"
 
-#: mcomix/file_chooser_base_dialog.py:68 mcomix/file_chooser_base_dialog.py:586
-#: mcomix/properties_dialog.py:136 mcomix/library/book_properties.py:95
-#: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
-#: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:549
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -787,29 +611,24 @@ msgstr[2] "%d stranica"
 #
 # File: src/filechooser.py, line: 35
 # File: src/library.py, line: 489
-#: mcomix/file_chooser_base_dialog.py:197 mcomix/keybindings.py:181
 msgid "Open"
 msgstr "Otvori"
 
-#: mcomix/file_chooser_base_dialog.py:234 mcomix/library/book_area.py:361
 msgid "_Open"
 msgstr "_Otvori"
 
 #
 # File: src/filechooser.py, line: 75
-#: mcomix/file_chooser_base_dialog.py:237
 msgid "All files"
 msgstr "Sve datoteke"
 
 #
 # File: src/filechooser.py, line: 78
-#: mcomix/file_chooser_base_dialog.py:388 mcomix/file_dialogs.py:58
 msgid "All archives"
 msgstr "Sve arhive"
 
 #
 # File: src/filechooser.py, line: 82
-#: mcomix/file_chooser_base_dialog.py:388 mcomix/file_dialogs.py:58
 #, python-format
 msgid "%s archives"
 msgstr "%s arhive"
@@ -817,71 +636,57 @@ msgstr "%s arhive"
 #
 # File: src/filechooser.py, line: 171
 # File: src/filechooser.py, line: 249
-#: mcomix/file_chooser_base_dialog.py:394 mcomix/file_dialogs.py:61
 msgid "All images"
 msgstr "Sve slike"
 
 #
 # File: src/filechooser.py, line: 171
 # File: src/filechooser.py, line: 249
-#: mcomix/file_chooser_base_dialog.py:394 mcomix/file_dialogs.py:61
 #, python-format
 msgid "%s images"
 msgstr "%s slike"
 
 #
 # File: src/library.py, line: 789
-#: mcomix/file_chooser_library_dialog.py:26
 msgid "Add books"
 msgstr "Dodaj knjige"
 
-#: mcomix/file_chooser_library_dialog.py:41 mcomix/openwith.py:425
-#: mcomix/library/watchlist.py:67
 msgid "_Add"
 msgstr "Doda_j"
 
-#: mcomix/file_dialogs.py:124
 msgid "The file dialog could not be shown"
 msgstr "Dijalog datoteka nije moguće prikazati"
 
-#: mcomix/file_handler.py:133
 #, python-format
 msgid "! Could not unpack into %s; the temporary folder is used instead."
 msgstr "! Raspakiravanje u %s nije uspjelo; koristi se privremena mapa."
 
 #
 # File: src/filehandler.py, line: 285
-#: mcomix/file_handler.py:707 mcomix/library/backend.py:883
 #, python-format
 msgid "No images in '%s'"
 msgstr "Nema slika u '%s'"
 
 #
 # File: src/filehandler.py, line: 213
-#: mcomix/file_handler.py:1042
 #, python-format
 msgid "Could not open %s: No such file."
 msgstr "Nemoguće otvoriti %s: Datoteka ne postoji."
 
 #
 # File: src/filehandler.py, line: 217
-#: mcomix/file_handler.py:1045 mcomix/file_provider.py:297
-#: mcomix/file_provider.py:398
 #, python-format
 msgid "Could not open %s: Permission denied."
 msgstr "Nemoguće otvoriti %s: Pristup odbijen."
 
-#: mcomix/file_handler.py:1267
 #, python-format
 msgid "There is no room left to unpack the pages in %s."
 msgstr "U %s više nema mjesta za raspakiravanje stranica."
 
-#: mcomix/file_handler.py:1350
 #, python-format
 msgid "Continue reading from page %d?"
 msgstr "Nastaviti čitanje od stranice %d?"
 
-#: mcomix/file_handler.py:1351
 #, python-format
 msgid ""
 "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
@@ -891,7 +696,6 @@ msgstr ""
 "Ovdje ste prestali čitati %(date)s u %(time)s. Odaberete li „Da”, čitanje se "
 "nastavlja na stranici %(page)d. Inače će se učitati prva stranica."
 
-#: mcomix/file_handler.py:1945
 #, python-format
 msgid ""
 "! Corrupt file \"%s\", deleting it; the last file read will not be reopened."
@@ -899,654 +703,481 @@ msgstr ""
 "! Datoteka „%s” je oštećena i bit će obrisana; posljednja pročitana datoteka "
 "neće se ponovno otvoriti."
 
-#: mcomix/file_provider.py:256
 #, python-format
 msgid "Invalid path: '%s'"
 msgstr "Neispravna putanja: „%s”"
 
 #
 # File: src/filehandler.py, line: 411
-#: mcomix/image_tools.py:1690
 msgid "Unknown filetype"
 msgstr "Nepoznat tip datoteke"
 
-#: mcomix/keybindings_editor.py:54
 #, python-format
 msgid "Key %d"
 msgstr "Tipka %d"
 
 #
 # File: src/ui.py, line: 284
-#: mcomix/keybindings.py:45 mcomix/ui.py:496
 msgid "Previous page"
 msgstr "Prethodna stranica"
 
-#: mcomix/keybindings.py:45 mcomix/keybindings.py:46 mcomix/keybindings.py:47
-#: mcomix/keybindings.py:48 mcomix/keybindings.py:49 mcomix/keybindings.py:50
-#: mcomix/keybindings.py:51 mcomix/keybindings.py:52 mcomix/keybindings.py:53
-#: mcomix/keybindings.py:54 mcomix/keybindings.py:55 mcomix/keybindings.py:56
-#: mcomix/keybindings.py:58 mcomix/keybindings.py:59 mcomix/keybindings.py:60
-#: mcomix/keybindings.py:61 mcomix/keybindings.py:62 mcomix/keybindings.py:64
-#: mcomix/keybindings.py:65 mcomix/keybindings.py:66 mcomix/keybindings.py:68
-#: mcomix/keybindings.py:69 mcomix/keybindings.py:70 mcomix/keybindings.py:71
-#: mcomix/keybindings.py:72 mcomix/preferences_dialog.py:130
 msgid "Navigation"
 msgstr "Navigacija"
 
 #
 # File: src/ui.py, line: 285
-#: mcomix/keybindings.py:46 mcomix/ui.py:495
 msgid "Next page"
 msgstr "Sljedeća stranica"
 
 #
 # File: src/ui.py, line: 286
-#: mcomix/keybindings.py:47
 msgid "Back 10 pages"
 msgstr "Natrag 10 stranica"
 
-#: mcomix/keybindings.py:48
 msgid "Forward 10 pages"
 msgstr "Naprijed 10 stranica"
 
 #
 # File: src/ui.py, line: 284
-#: mcomix/keybindings.py:49
 msgid "Page to the left"
 msgstr "Stranica lijevo"
 
 #
 # File: src/ui.py, line: 285
-#: mcomix/keybindings.py:50
 msgid "Page to the right"
 msgstr "Stranica desno"
 
-#: mcomix/keybindings.py:51
 msgid "10 pages to the left"
 msgstr "10 stranica lijevo"
 
-#: mcomix/keybindings.py:52
 msgid "10 pages to the right"
 msgstr "10 stranica desno"
 
 #
 # File: src/ui.py, line: 284
-#: mcomix/keybindings.py:53
 msgid "Previous single page"
 msgstr "Prethodna pojedinačna stranica"
 
 #
 # File: src/ui.py, line: 285
-#: mcomix/keybindings.py:54
 msgid "Next single page"
 msgstr "Sljedeća pojedinačna stranica"
 
-#: mcomix/keybindings.py:55
 msgid "Single page to the left"
 msgstr "Pojedinačna stranica lijevo"
 
-#: mcomix/keybindings.py:56
 msgid "Single page to the right"
 msgstr "Pojedinačna stranica desno"
 
 #
 # File: src/ui.py, line: 282
-#: mcomix/keybindings.py:58 mcomix/ui.py:497
 msgid "First page"
 msgstr "Prva stranica"
 
 #
 # File: src/ui.py, line: 286
-#: mcomix/keybindings.py:59 mcomix/ui.py:498
 msgid "Last page"
 msgstr "Zadnja stranica"
 
 #
 # File: src/ui.py, line: 285
-#: mcomix/keybindings.py:60 mcomix/pageselect.py:35
 msgid "Go to page"
 msgstr "Idi na stranicu"
 
 #. TRANSLATORS: Go back to the page a jump (Home, End, Go to
 #. page, a thumbnail, a bookmark) left, as a browser goes back.
-#: mcomix/keybindings.py:61 mcomix/ui.py:502
 msgid "Back"
 msgstr "Natrag"
 
 #. TRANSLATORS: Go again to the page "Back" left, as a browser
 #. goes forward.
-#: mcomix/keybindings.py:62 mcomix/ui.py:505
 msgid "Forward"
 msgstr "Naprijed"
 
-#: mcomix/keybindings.py:64 mcomix/ui.py:508
 msgid "Next book"
 msgstr "Sljedeća knjiga"
 
-#: mcomix/keybindings.py:65 mcomix/ui.py:509
 msgid "Previous book"
 msgstr "Prethodna knjiga"
 
-#: mcomix/keybindings.py:66
 msgid "Random page"
 msgstr "Nasumična stranica"
 
-#: mcomix/keybindings.py:67
 msgid "Random archive in the folder"
 msgstr "Nasumična arhiva u mapi"
 
-#: mcomix/keybindings.py:69
 msgid "Shuffle books"
 msgstr "Nasumičan redoslijed knjiga"
 
-#: mcomix/keybindings.py:70
 msgid "Books in library order"
 msgstr "Knjige redoslijedom biblioteke"
 
-#: mcomix/keybindings.py:71 mcomix/ui.py:510
 msgid "Next folder"
 msgstr "Sljedeći direktorij"
 
-#: mcomix/keybindings.py:72 mcomix/ui.py:511
 msgid "Previous folder"
 msgstr "Prethodni direktorij"
 
-#: mcomix/keybindings.py:75
 msgid "Align bottom left"
 msgstr "Poravnaj dolje lijevo"
 
 #
 # File: src/preferences.py, line: 167
-#: mcomix/keybindings.py:75 mcomix/keybindings.py:76 mcomix/keybindings.py:77
-#: mcomix/keybindings.py:79 mcomix/keybindings.py:80 mcomix/keybindings.py:81
-#: mcomix/keybindings.py:83 mcomix/keybindings.py:84 mcomix/keybindings.py:85
-#: mcomix/keybindings.py:87 mcomix/keybindings.py:88 mcomix/keybindings.py:89
-#: mcomix/keybindings.py:90 mcomix/keybindings.py:92 mcomix/keybindings.py:93
-#: mcomix/keybindings.py:117 mcomix/preferences_dialog.py:316
 msgid "Scroll"
 msgstr "Pomicanje"
 
-#: mcomix/keybindings.py:76
 msgid "Align bottom center"
 msgstr "Poravnaj dolje po sredini"
 
-#: mcomix/keybindings.py:77
 msgid "Align bottom right"
 msgstr "Poravnaj dolje desno"
 
-#: mcomix/keybindings.py:79
 msgid "Align middle left"
 msgstr "Poravnaj po sredini lijevo"
 
-#: mcomix/keybindings.py:80
 msgid "Align center"
 msgstr "Poravnaj po sredini"
 
-#: mcomix/keybindings.py:81
 msgid "Align middle right"
 msgstr "Poravnaj po sredini desno"
 
-#: mcomix/keybindings.py:83
 msgid "Align top left"
 msgstr "Poravnaj gore lijevo"
 
-#: mcomix/keybindings.py:84
 msgid "Align top center"
 msgstr "Poravnaj gore po sredini"
 
-#: mcomix/keybindings.py:85
 msgid "Align top right"
 msgstr "Poravnaj gore desno"
 
-#: mcomix/keybindings.py:87
 msgid "Scroll down"
 msgstr "Pomakni dolje"
 
-#: mcomix/keybindings.py:88
 msgid "Scroll up"
 msgstr "Pomakni gore"
 
-#: mcomix/keybindings.py:89
 msgid "Scroll right"
 msgstr "Pomakni desno"
 
-#: mcomix/keybindings.py:90
 msgid "Scroll left"
 msgstr "Pomakni lijevo"
 
-#: mcomix/keybindings.py:92
 msgid "Smart scroll up"
 msgstr "Pametno pomicanje gore"
 
-#: mcomix/keybindings.py:93
 msgid "Smart scroll down"
 msgstr "Pametno pomicanje dolje"
 
-#: mcomix/keybindings.py:96
 msgid "Zoom in"
 msgstr "Uvećaj"
 
 #
 # File: src/ui.py, line: 42
-#: mcomix/keybindings.py:96 mcomix/keybindings.py:97 mcomix/keybindings.py:98
-#: mcomix/preferences_dialog.py:489
 msgid "Zoom"
 msgstr "Uvećanje"
 
-#: mcomix/keybindings.py:97
 msgid "Zoom out"
 msgstr "Umanji"
 
-#: mcomix/keybindings.py:98
 msgid "Normal size"
 msgstr "Uobičajena veličina"
 
 #
 # File: src/ui.py, line: 93
-#: mcomix/keybindings.py:100
 msgid "Keep transformation"
 msgstr "Zadržavanje transformacije"
 
 #
 # File: src/properties.py, line: 169
-#: mcomix/keybindings.py:100 mcomix/keybindings.py:101
-#: mcomix/keybindings.py:102 mcomix/keybindings.py:103
-#: mcomix/keybindings.py:104 mcomix/keybindings.py:105
-#: mcomix/keybindings.py:106 mcomix/keybindings.py:182
-#: mcomix/keybindings.py:185 mcomix/properties_dialog.py:50 mcomix/ui.py:554
 msgid "Image"
 msgstr "Slika"
 
-#: mcomix/keybindings.py:101 mcomix/keybindings.py:108
-#: mcomix/keybindings.py:110
 msgid "Rotate 90° clockwise"
 msgstr "Rotiraj 90° u smjeru kazaljke na satu"
 
 #
 # File: src/ui.py, line: 54
-#: mcomix/keybindings.py:102
 msgid "Rotate 180°"
 msgstr "Rotiraj 180°"
 
-#: mcomix/keybindings.py:103 mcomix/keybindings.py:109
-#: mcomix/keybindings.py:111
 msgid "Rotate 90° anticlockwise"
 msgstr "Rotiraj 90° suprotno od kazaljke na satu"
 
 #
 # File: src/ui.py, line: 58
-#: mcomix/keybindings.py:104
 msgid "Flip horizontally"
 msgstr "Zrcali vodoravno"
 
 #
 # File: src/ui.py, line: 60
-#: mcomix/keybindings.py:105
 msgid "Flip vertically"
 msgstr "Zrcali okomito"
 
-#: mcomix/keybindings.py:106
 msgid "Never autorotate"
 msgstr "Nikad ne rotiraj automatski"
 
-#: mcomix/keybindings.py:108 mcomix/keybindings.py:109
 msgid "Autorotate by width"
 msgstr "Automatska rotacija prema širini"
 
-#: mcomix/keybindings.py:110 mcomix/keybindings.py:111
 msgid "Autorotate by height"
 msgstr "Automatska rotacija prema visini"
 
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
-#: mcomix/keybindings.py:113 mcomix/preferences_dialog.py:442 mcomix/ui.py:570
 msgid "Double page mode"
 msgstr "Prikaz dvostrukih stranica"
 
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/keybindings.py:113 mcomix/keybindings.py:114
-#: mcomix/keybindings.py:115 mcomix/keybindings.py:116
-#: mcomix/keybindings.py:119 mcomix/keybindings.py:120
-#: mcomix/keybindings.py:121 mcomix/keybindings.py:123
-#: mcomix/keybindings.py:124 mcomix/keybindings.py:125
-#: mcomix/keybindings.py:126 mcomix/keybindings.py:127
 msgid "View mode"
 msgstr "Način prikaza"
 
-#: mcomix/keybindings.py:114
 msgid "Title page alone"
 msgstr "Naslovnica zasebno"
 
 #
 # File: src/ui.py, line: 297
-#: mcomix/keybindings.py:115 mcomix/ui.py:587
 msgid "Manga mode"
 msgstr "Manga prikaz"
 
-#: mcomix/keybindings.py:116 mcomix/preferences_dialog.py:460 mcomix/ui.py:588
 msgid "Continuous mode"
 msgstr "Neprekinuti prikaz"
 
-#: mcomix/keybindings.py:117 mcomix/ui.py:589
 msgid "Invert smart scroll"
 msgstr "Invertiranje pametnog pomicanja"
 
 #
 # File: src/ui.py, line: 298
-#: mcomix/keybindings.py:119 mcomix/preferences_dialog.py:516 mcomix/ui.py:597
 msgid "Magnifying lens"
 msgstr "Povećalo"
 
-#: mcomix/keybindings.py:120 mcomix/ui.py:598
 msgid "Stretch small images"
 msgstr "Rastezanje malih slika"
 
-#: mcomix/keybindings.py:121 mcomix/ui.py:600
 msgid "Crop borders"
 msgstr "Obrezivanje rubova"
 
 #
 # File: src/preferences.py, line: 262
 # File: src/ui.py, line: 288
-#: mcomix/keybindings.py:123 mcomix/ui.py:607
 msgid "Best fit mode"
 msgstr "Najbolje pristajanje"
 
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/keybindings.py:124 mcomix/ui.py:608
 msgid "Fit width mode"
 msgstr "Prilagodi širini"
 
 #
 # File: src/preferences.py, line: 264
 # File: src/ui.py, line: 292
-#: mcomix/keybindings.py:125 mcomix/ui.py:609
 msgid "Fit height mode"
 msgstr "Prilagodi visini"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/keybindings.py:126
 msgid "Fit size mode"
 msgstr "Način prilagodbe veličini"
 
 #
 # File: src/preferences.py, line: 265
 # File: src/ui.py, line: 294
-#: mcomix/keybindings.py:127 mcomix/ui.py:611
 msgid "Manual zoom mode"
 msgstr "Ručno uvećanje"
 
-#: mcomix/keybindings.py:130 mcomix/osd.py:297 mcomix/ui.py:515
 msgid "Leave fullscreen"
 msgstr "Izađi iz cijelog zaslona"
 
-#: mcomix/keybindings.py:130 mcomix/keybindings.py:132
-#: mcomix/keybindings.py:133 mcomix/keybindings.py:134
-#: mcomix/keybindings.py:136 mcomix/keybindings.py:137
-#: mcomix/keybindings.py:138 mcomix/keybindings.py:139
-#: mcomix/keybindings.py:141 mcomix/keybindings.py:142
-#: mcomix/keybindings.py:143 mcomix/keybindings.py:144
-#: mcomix/keybindings.py:145 mcomix/keybindings.py:146
-#: mcomix/keybindings.py:148 mcomix/keybindings.py:150
-#: mcomix/keybindings.py:152 mcomix/preferences_dialog.py:163
 msgid "User interface"
 msgstr "Korisničko sučelje"
 
-#: mcomix/keybindings.py:132
 msgid "OSD panel"
 msgstr "Zaslonska ploča"
 
-#: mcomix/keybindings.py:133
 msgid "Minimize"
 msgstr "Smanji"
 
-#: mcomix/keybindings.py:134
 msgid "Manual"
 msgstr "Priručnik"
 
-#: mcomix/keybindings.py:135
 msgid "Keyboard shortcuts"
 msgstr "Prečaci tipkovnice"
 
 #
 # File: src/preferences.py, line: 271
-#: mcomix/keybindings.py:137 mcomix/preferences_dialog.py:219
 msgid "Fullscreen"
 msgstr "Cijeli zaslon"
 
-#: mcomix/keybindings.py:138
 msgid "Toolbar"
 msgstr "Alatna traka"
 
-#: mcomix/keybindings.py:139
 msgid "Menubar"
 msgstr "Izbornici"
 
-#: mcomix/keybindings.py:140
 msgid "Context menu"
 msgstr "Kontekstni izbornik"
 
 #
 # File: src/ui.py, line: 83
-#: mcomix/keybindings.py:142
 msgid "Statusbar"
 msgstr "Statusna traka"
 
 #
 # File: src/ui.py, line: 85
-#: mcomix/keybindings.py:143
 msgid "Scrollbars"
 msgstr "Trake pomicanja"
 
 #
 # File: src/preferences.py, line: 109
-#: mcomix/keybindings.py:144 mcomix/preferences_dialog.py:193
 msgid "Thumbnails"
 msgstr "Sličice"
 
 #
 # File: src/ui.py, line: 89
-#: mcomix/keybindings.py:145
 msgid "Hide all"
 msgstr "Sakrij sve"
 
 #
 # File: src/preferences.py, line: 279
-#: mcomix/keybindings.py:146 mcomix/slideshow.py:95 mcomix/ui.py:596
 msgid "Start slideshow"
 msgstr "Pokreni prezentaciju"
 
-#: mcomix/keybindings.py:147
 msgid "Pause or resume animation"
 msgstr "Pauziraj ili nastavi animaciju"
 
-#: mcomix/keybindings.py:149
 msgid "Play animation faster"
 msgstr "Brže reproduciraj animaciju"
 
-#: mcomix/keybindings.py:151
 msgid "Play animation slower"
 msgstr "Sporije reproduciraj animaciju"
 
-#: mcomix/keybindings.py:155
 msgid "Delete"
 msgstr "Obriši"
 
 #
 # File: src/preferences.py, line: 196
-#: mcomix/keybindings.py:155 mcomix/keybindings.py:157
-#: mcomix/keybindings.py:158 mcomix/keybindings.py:159
-#: mcomix/keybindings.py:161 mcomix/keybindings.py:163
-#: mcomix/keybindings.py:164 mcomix/keybindings.py:168
-#: mcomix/keybindings.py:169 mcomix/keybindings.py:170
-#: mcomix/keybindings.py:171 mcomix/keybindings.py:172
-#: mcomix/keybindings.py:173 mcomix/keybindings.py:175
-#: mcomix/keybindings.py:176 mcomix/keybindings.py:180
-#: mcomix/keybindings.py:181 mcomix/keybindings.py:183
-#: mcomix/keybindings.py:184
 msgid "File"
 msgstr "Datoteka"
 
-#: mcomix/keybindings.py:156 mcomix/ui.py:458 mcomix/library/book_area.py:380
-#: mcomix/library/duplicates_dialog.py:78
 msgid "Delete permanently"
 msgstr "Obriši trajno"
 
-#: mcomix/keybindings.py:158
 msgid "Rename page"
 msgstr "Preimenuj stranicu"
 
-#: mcomix/keybindings.py:159
 msgid "Rename archive"
 msgstr "Preimenuj arhivu"
 
-#: mcomix/keybindings.py:160
 msgid "Make pages smaller without loss"
 msgstr "Smanji stranice bez gubitka"
 
-#: mcomix/keybindings.py:162 mcomix/shrink_dialog.py:79
 msgid "Shrink oversized pages"
 msgstr "Smanji prevelike stranice"
 
-#: mcomix/keybindings.py:164
 msgid "Repack as ZIP"
 msgstr "Ponovno pakiraj u format ZIP"
 
-#: mcomix/keybindings.py:165
 msgid "Undo"
 msgstr "Poništi"
 
-#: mcomix/keybindings.py:165 mcomix/keybindings.py:166
-#: mcomix/keybindings.py:167 mcomix/keybindings.py:177
-#: mcomix/keybindings.py:179
 msgid "Edit"
 msgstr "Uređivanje"
 
-#: mcomix/keybindings.py:166
 msgid "Redo"
 msgstr "Ponovi"
 
-#: mcomix/keybindings.py:167
 msgid "Copy"
 msgstr "Kopiraj"
 
 #
 # File: src/edit.py, line: 51
-#: mcomix/keybindings.py:168
 msgid "Refresh"
 msgstr "Osvježi"
 
 #
 # File: src/ui.py, line: 48
-#: mcomix/keybindings.py:169
 msgid "Close"
 msgstr "Zatvori"
 
 #
 # File: src/ui.py, line: 50
-#: mcomix/keybindings.py:170
 msgid "Quit"
 msgstr "Izađi"
 
-#: mcomix/keybindings.py:171
 msgid "Save and quit"
 msgstr "Spremi i izađi"
 
-#: mcomix/keybindings.py:173
 msgid "Print page"
 msgstr "Ispis stranice"
 
 #
 # File: src/properties.py, line: 135
-#: mcomix/keybindings.py:175
 msgid "Archive comments"
 msgstr "Komentari arhive"
 
 #
 # File: src/properties.py, line: 89
-#: mcomix/keybindings.py:176 mcomix/properties_dialog.py:36
-#: mcomix/library/book_properties.py:58
 msgid "Properties"
 msgstr "Svojstva"
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/keybindings.py:177 mcomix/preferences_dialog.py:102
 msgid "Preferences"
 msgstr "Postavke"
 
-#: mcomix/keybindings.py:180 mcomix/ui.py:460 mcomix/ui.py:463
-#: mcomix/library/book_area.py:384
 msgid "Open containing folder"
 msgstr "Otvori sadržajni direktorij"
 
 #
 # File: src/library.py, line: 38
-#: mcomix/keybindings.py:183 mcomix/library/main_dialog.py:66
 msgid "Library"
 msgstr "Biblioteka"
 
-#: mcomix/keybindings.py:184
 msgid "Search the library's covers"
 msgstr "Traži među naslovnicama biblioteke"
 
-#: mcomix/keybindings.py:185 mcomix/ui.py:602
 msgid "Invert image colors"
 msgstr "Invertiranje boja slike"
 
 #
 # File: src/bookmark.py, line: 27
-#: mcomix/keybindings.py:188
 msgid "Add bookmark"
 msgstr "Dodaj oznaku"
 
 #
 # File: src/ui.py, line: 64
-#: mcomix/keybindings.py:188 mcomix/keybindings.py:189
-#: mcomix/library/backend.py:725 mcomix/library/backend_types.py:494
-#: mcomix/library/collection_area.py:209 mcomix/library/shelf.py:236
 msgid "Bookmarks"
 msgstr "Oznake"
 
-#: mcomix/keybindings.py:189
 msgid "Edit bookmarks"
 msgstr "Uređivanje oznaka"
 
 #
 # File: src/comment.py, line: 16
 # File: src/preferences.py, line: 288
-#: mcomix/keybindings.py:197 mcomix/openwith.py:655
 msgid "Command"
 msgstr "Naredba"
 
 #
 # File: src/bookmark.py, line: 229
-#: mcomix/keybindings.py:198
 msgid "External commands"
 msgstr "Vanjske naredbe"
 
-#: mcomix/keybindings.py:275
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."
 msgstr "Prečac za „%(action)s” nadjačava prečac druge radnje."
 
-#: mcomix/keybindings.py:468 mcomix/keybindings.py:476
 #, python-format
 msgid "Couldn't load keybindings: %s"
 msgstr "Nije moguće učitati prečace: %s"
 
-#: mcomix/last_read_page.py:241 mcomix/thumbnail_tools.py:404
 #, python-format
 msgid "! Could not remove file \"%s\""
 msgstr "! Nije moguće obrisati datoteku „%s”"
 
-#: mcomix/main.py:1559
 #, python-format
 msgid "Remove the page picked out of \"%s\"?"
 msgid_plural "Remove the pages picked out of \"%s\"?"
@@ -1554,7 +1185,6 @@ msgstr[0] "Ukloniti odabranu stranicu iz „%s“?"
 msgstr[1] "Ukloniti odabrane stranice iz „%s“?"
 msgstr[2] "Ukloniti odabrane stranice iz „%s“?"
 
-#: mcomix/main.py:1562
 msgid ""
 "They are taken out of the archive on disk, which is written again at once. "
 "Leaving the book without removing them forgets which pages they were."
@@ -1562,205 +1192,160 @@ msgstr ""
 "Uklanjaju se iz arhiva na disku, koji se odmah ponovno zapisuje. Napustite "
 "li knjigu bez njihova uklanjanja, zaboravit će se koje su stranice bile."
 
-#: mcomix/main.py:1567
 msgid "_Keep them"
 msgstr "Za_drži"
 
-#: mcomix/main.py:1787
 #, python-format
 msgid "Animation speed: %s"
 msgstr "Brzina animacije: %s"
 
 #
 # File: src/main.py, line: 666
-#: mcomix/main.py:2465
 msgid "SLIDESHOW"
 msgstr "PREZENTACIJA"
 
-#: mcomix/message_dialog.py:73
 msgid "Opening a book that was left part-read:"
 msgstr "Pri otvaranju napola pročitane knjige:"
 
-#: mcomix/message_dialog.py:74
 msgid "Continue from the last read page"
 msgstr "Nastavi od posljednje pročitane stranice"
 
-#: mcomix/message_dialog.py:75
 msgid "Start at the first page"
 msgstr "Počni od prve stranice"
 
 #
 # File: src/preferences.py, line: 214
-#: mcomix/message_dialog.py:77
 msgid "Deleting the opened file:"
 msgstr "Pri brisanju otvorene datoteke:"
 
-#: mcomix/message_dialog.py:78
 msgid "Delete it"
 msgstr "Obriši"
 
-#: mcomix/message_dialog.py:80
 msgid "Bookmarking a page in a book that has bookmarks already:"
 msgstr "Pri označavanju stranice u knjizi koja već ima oznake:"
 
-#: mcomix/message_dialog.py:81
 msgid "Replace the existing bookmark"
 msgstr "Zamijeni postojeću oznaku"
 
 #
 # File: src/bookmark.py, line: 77
-#: mcomix/message_dialog.py:82
 msgid "Keep both bookmarks"
 msgstr "Zadrži obje oznake"
 
 #
 # File: src/library.py, line: 597
-#: mcomix/message_dialog.py:84
 msgid "Deleting books that are removed from the library:"
 msgstr "Pri brisanju knjiga uklonjenih iz biblioteke:"
 
-#: mcomix/message_dialog.py:85
 msgid "Delete them"
 msgstr "Obriši"
 
-#: mcomix/message_dialog.py:87
 msgid "Changing the pages of the book being read:"
 msgstr "Promjena stranica knjige koja se čita:"
 
-#: mcomix/message_dialog.py:88
 msgid "Write the archive again at once"
 msgstr "Odmah ponovno zapisati arhiv"
 
-#: mcomix/message_dialog.py:89
 msgid "Leave the archive as it is"
 msgstr "Ostaviti arhiv kakav jest"
 
-#: mcomix/message_dialog.py:91
 msgid "Leaving a book with pages still picked out:"
 msgstr "Napuštanje knjige s još odabranim stranicama:"
 
-#: mcomix/message_dialog.py:92
 msgid "Remove them and write the archive"
 msgstr "Ukloniti ih i zapisati arhiv"
 
-#: mcomix/message_dialog.py:93
 msgid "Leave the book as it is"
 msgstr "Ostaviti knjigu kakva jest"
 
-#: mcomix/message_dialog.py:95
 msgid "Deleting a file that is bookmarked:"
 msgstr "Pri brisanju datoteke s oznakama:"
 
-#: mcomix/message_dialog.py:96
 msgid "Remove its bookmarks"
 msgstr "Ukloni njezine oznake"
 
-#: mcomix/message_dialog.py:97
 msgid "Keep its bookmarks"
 msgstr "Zadrži njezine oznake"
 
-#: mcomix/message_dialog.py:157
 msgid "Do not ask again."
 msgstr "Ne pitaj ponovno."
 
-#: mcomix/move_menu.py:116
 msgid "Moved to before"
 msgstr "Nedavna odredišta"
 
-#: mcomix/move_menu.py:117
 msgid "From bookmarks"
 msgstr "Iz oznaka"
 
-#: mcomix/move_menu.py:118
 msgid "Opened before"
 msgstr "Nedavno otvoreni"
 
-#: mcomix/move_menu.py:137
 msgid "Other folder…"
 msgstr "Drugi direktorij…"
 
-#: mcomix/move_menu.py:196
 msgid "Move to folder"
 msgstr "Premjesti u direktorij"
 
 #
 # File: src/bookmark.py, line: 229
-#: mcomix/openwith_menu.py:95
 msgid "_Edit commands"
 msgstr "_Uredi naredbe"
 
-#: mcomix/openwith.py:164
 #, python-format
 msgid "'%s' is disabled for archives."
 msgstr "„%s” je onemogućeno za arhive."
 
-#: mcomix/openwith.py:208
 #, python-format
 msgid "Could not run command %(cmdlabel)s: %(exception)s"
 msgstr "Nije moguće pokrenuti naredbu %(cmdlabel)s: %(exception)s"
 
-#: mcomix/openwith.py:259
 msgid "Command line is empty."
 msgstr "Naredbeni redak je prazan."
 
-#: mcomix/openwith.py:324
 msgid "Incomplete escape sequence. For a literal '%', use '%%'."
 msgstr "Nepotpuni izlazni niz. Za sam znak „%” koristite „%%”."
 
-#: mcomix/openwith.py:328
 msgid "Incomplete quote sequence. For a literal '\"', use '%\"'."
 msgstr "Nezatvoreni navodnici. Za sam znak „\"” koristite „%\"”."
 
 #
 # File: src/edit.py, line: 115
-#: mcomix/openwith.py:342 mcomix/openwith.py:355 mcomix/openwith.py:387
 msgid "File-related variables can only be used for files."
 msgstr "Varijable vezane uz datoteke mogu se koristiti samo za datoteke."
 
 #
 # File: src/edit.py, line: 115
-#: mcomix/openwith.py:346
 msgid "Archive-related variables can only be used for archives."
 msgstr "Varijable vezane uz arhive mogu se koristiti samo za arhive."
 
-#: mcomix/openwith.py:405
 #, python-format
 msgid "Invalid escape sequence: %%%s"
 msgstr "Neispravan izlazni niz: %%%s"
 
-#: mcomix/openwith.py:416
 msgid "Edit external commands"
 msgstr "Uređivanje vanjskih naredbi"
 
-#: mcomix/openwith.py:427
 msgid "Add _separator"
 msgstr "Dodaj _razdjelnik"
 
-#: mcomix/openwith.py:432
 msgid "_Up"
 msgstr "_Gore"
 
-#: mcomix/openwith.py:435
 msgid "_Down"
 msgstr "_Dolje"
 
 #
 # File: src/comment.py, line: 16
 # File: src/preferences.py, line: 288
-#: mcomix/openwith.py:438
 msgid "Run _command"
 msgstr "Pokreni _naredbu"
 
-#: mcomix/openwith.py:520
 msgid "This is a separator pseudo-command."
 msgstr "Ovo je pseudonaredba razdjelnika."
 
-#: mcomix/openwith.py:531
 #, python-format
 msgid "\"%s\" does not have a valid working directory."
 msgstr "„%s” nema ispravan radni direktorij."
 
-#: mcomix/openwith.py:534
 #, python-format
 msgid "\"%s\" does not appear to have a valid executable."
 msgstr "Čini se da „%s” nema ispravnu izvršnu datoteku."
@@ -1768,17 +1353,14 @@ msgstr "Čini se da „%s” nema ispravnu izvršnu datoteku."
 #
 # File: src/comment.py, line: 16
 # File: src/preferences.py, line: 288
-#: mcomix/openwith.py:543
 msgid "Command label"
 msgstr "Oznaka naredbe"
 
 #
 # File: src/ui.py, line: 36
-#: mcomix/openwith.py:633
 msgid "Preview:"
 msgstr "Pregled:"
 
-#: mcomix/openwith.py:641
 #, python-format
 msgid ""
 "Please refer to the <a href=\"%s\">external command documentation</a> for a "
@@ -1787,27 +1369,22 @@ msgstr ""
 "Popis dostupnih varijabli i ostale upute potražite u <a "
 "href=\"%s\">dokumentaciji vanjskih naredbi</a>."
 
-#: mcomix/openwith.py:654
 msgid "Label"
 msgstr "Naslov"
 
 #
 # File: src/thumbremover.py, line: 58
-#: mcomix/openwith.py:656
 msgid "Working directory"
 msgstr "Radni direktorij"
 
 #
 # File: src/filechooser.py, line: 86
-#: mcomix/openwith.py:663
 msgid "Disabled in archives"
 msgstr "Onemogućeno u arhivama"
 
-#: mcomix/openwith.py:733
 msgid "Save changes to commands?"
 msgstr "Spremiti promjene naredbi?"
 
-#: mcomix/openwith.py:734
 msgid ""
 "You have made changes to the list of external commands that have not been "
 "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
@@ -1817,61 +1394,49 @@ msgstr ""
 
 #
 # File: src/library.py, line: 271
-#: mcomix/page_image.py:279
 #, python-format
 msgid "! Could not draw the next frame: %s"
 msgstr "! Nije moguće iscrtati sljedeći okvir: %s"
 
 #
 # File: src/ui.py, line: 69
-#: mcomix/pageselect.py:39 mcomix/ui.py:548 mcomix/ui.py:549
 msgid "_Go"
 msgstr "_Idi na"
 
-#: mcomix/pageselect.py:66
 #, python-format
 msgid " of %s"
 msgstr " od %s"
 
 #
 # File: src/preferences.py, line: 161
-#: mcomix/preferences_dialog.py:128
 msgid "Appearance"
 msgstr "Izgled"
 
 #
 # File: src/preferences.py, line: 237
-#: mcomix/preferences_dialog.py:129
 msgid "Behaviour"
 msgstr "Ponašanje"
 
 #
 # File: src/preferences.py, line: 297
-#: mcomix/preferences_dialog.py:131
 msgid "Display"
 msgstr "Prikaz"
 
-#: mcomix/preferences_dialog.py:132
 msgid "Advanced"
 msgstr "Napredno"
 
-#: mcomix/preferences_dialog.py:149
 msgid "Shortcuts"
 msgstr "Prečaci"
 
-#: mcomix/preferences_dialog.py:165
 msgid "Language (needs restart):"
 msgstr "Jezik (potrebno ponovno pokretanje):"
 
-#: mcomix/preferences_dialog.py:168
 msgid "Theme:"
 msgstr "Tema:"
 
-#: mcomix/preferences_dialog.py:171
 msgid "Hide the pointer after (in seconds):"
 msgstr "Sakrij pokazivač nakon (u sekundama):"
 
-#: mcomix/preferences_dialog.py:175
 msgid ""
 "Once the mouse rests over the page. The Leave fullscreen button goes with "
 "it. 0 keeps both."
@@ -1881,43 +1446,36 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 93
-#: mcomix/preferences_dialog.py:177
 msgid "Background"
 msgstr "Pozadina"
 
 #
 # File: src/preferences.py, line: 95
-#: mcomix/preferences_dialog.py:180
 msgid "Use this colour as background:"
 msgstr "Koristi ovu boju kao pozadinu:"
 
 #
 # File: src/preferences.py, line: 97
-#: mcomix/preferences_dialog.py:181
 msgid "Always use this selected colour as the background colour."
 msgstr "Uvijek koristi označenu boju kao boju pozadine."
 
 #
 # File: src/preferences.py, line: 102
-#: mcomix/preferences_dialog.py:182 mcomix/preferences_dialog.py:198
 msgid "Use dynamic background colour"
 msgstr "Koristi dinamičnu boju pozadine"
 
 #
 # File: src/preferences.py, line: 106
-#: mcomix/preferences_dialog.py:184
 msgid "Automatically pick a background colour that fits the viewed image."
 msgstr "Automatski izaberi boju pozadine koja se slaže sa prikazanom slikom."
 
 #
 # File: src/preferences.py, line: 153
-#: mcomix/preferences_dialog.py:189
 msgid "Use checkered background for transparent images"
 msgstr "Koristi kockastu pozadinu za prozirne slike"
 
 #
 # File: src/preferences.py, line: 159
-#: mcomix/preferences_dialog.py:191
 msgid ""
 "Use a grey checkered background for transparent images. If this preference "
 "is unset, the background is plain white instead."
@@ -1927,19 +1485,16 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 95
-#: mcomix/preferences_dialog.py:196
 msgid "Use this colour as the thumbnail background:"
 msgstr "Koristi ovu boju kao pozadinu sličica:"
 
 #
 # File: src/preferences.py, line: 97
-#: mcomix/preferences_dialog.py:197
 msgid "Always use this selected colour as the thumbnail background colour."
 msgstr "Uvijek koristi odabranu boju kao boju pozadine sličica."
 
 #
 # File: src/preferences.py, line: 106
-#: mcomix/preferences_dialog.py:200
 msgid ""
 "Automatically use the colour that fits the viewed image for the thumbnail "
 "background."
@@ -1948,21 +1503,17 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 117
-#: mcomix/preferences_dialog.py:205
 msgid "Show page numbers on thumbnails"
 msgstr "Prikaži brojeve stranica na sličicama"
 
 #
 # File: src/preferences.py, line: 110
-#: mcomix/preferences_dialog.py:208
 msgid "Thumbnail size (in pixels):"
 msgstr "Veličina sličica (u pikselima):"
 
-#: mcomix/preferences_dialog.py:213
 msgid "Thumbnail border width (in pixels):"
 msgstr "Širina obruba sličica (u pikselima):"
 
-#: mcomix/preferences_dialog.py:217
 msgid ""
 "The frame round the thumbnails of pages, and round the covers of the "
 "library. 0 draws none."
@@ -1970,35 +1521,28 @@ msgstr ""
 "Obrub oko sličica stranica i naslovnica u biblioteci. Uz 0 ne crta se "
 "nikakav."
 
-#: mcomix/preferences_dialog.py:222
 msgid "Start in fullscreen"
 msgstr "Zadano koristi cijeli zaslon"
 
 #
 # File: src/preferences.py, line: 273
-#: mcomix/preferences_dialog.py:226
 msgid "Automatically hide all toolbars in fullscreen"
 msgstr "Automatski sakrij sve trake u cijelom zaslonu"
 
-#: mcomix/preferences_dialog.py:229
 msgid "Page number in fullscreen:"
 msgstr "Broj stranice u cijelom zaslonu:"
 
-#: mcomix/preferences_dialog.py:232
 msgid "Show the time beside the page number"
 msgstr "Prikaži vrijeme pokraj broja stranice"
 
-#: mcomix/preferences_dialog.py:247
 msgid "Startup"
 msgstr "Pokretanje"
 
-#: mcomix/preferences_dialog.py:250
 msgid "Reopen the last book read"
 msgstr "Pri pokretanju automatski otvori posljednju gledanu datoteku"
 
 #
 # File: src/preferences.py, line: 211
-#: mcomix/preferences_dialog.py:252
 msgid ""
 "Automatically open, on startup, the file that was open when MComix was last "
 "closed."
@@ -2006,15 +1550,12 @@ msgstr ""
 "Pri pokretanju automatski otvara datoteku koja je bila otvorena pri "
 "posljednjem zatvaranju MComixa."
 
-#: mcomix/preferences_dialog.py:255
 msgid "Open the library on startup"
 msgstr "Otvori biblioteku pri pokretanju"
 
-#: mcomix/preferences_dialog.py:259
 msgid "Show the library while no book is open"
 msgstr "Prikaži biblioteku dok nijedna knjiga nije otvorena"
 
-#: mcomix/preferences_dialog.py:261
 msgid ""
 "The window shows the covers of the books last read, or of every book in the "
 "library, where the pages would be. A double click on one opens it."
@@ -2022,11 +1563,9 @@ msgstr ""
 "Prozor prikazuje naslovnice zadnje čitanih knjiga, ili svih knjiga u "
 "biblioteci, na mjestu stranica. Dvostruki klik na naslovnicu otvara knjigu."
 
-#: mcomix/preferences_dialog.py:264
 msgid "Open files in the window that is already open"
 msgstr "Otvaraj datoteke u prozoru koji je već otvoren"
 
-#: mcomix/preferences_dialog.py:266
 msgid ""
 "A book opened from a file manager or a command line goes to the MComix that "
 "is running, instead of starting another. Takes effect when MComix is next "
@@ -2038,17 +1577,14 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 196
-#: mcomix/preferences_dialog.py:268
 msgid "Files"
 msgstr "Datoteke"
 
-#: mcomix/preferences_dialog.py:271
 msgid "Remember recently opened files"
 msgstr "Pamti nedavno otvorene datoteke"
 
 #
 # File: src/preferences.py, line: 219
-#: mcomix/preferences_dialog.py:273
 msgid ""
 "Add information about all files opened from within MComix to the shared "
 "recent files list."
@@ -2056,25 +1592,20 @@ msgstr ""
 "Dodaje podatke o svim datotekama otvorenima iz MComixa na zajednički popis "
 "nedavnih datoteka."
 
-#: mcomix/preferences_dialog.py:275
 msgid "Save page as opens at the last folder saved into"
 msgstr "„Spremi kao” otvara se u direktoriju u koji se posljednji put spremalo"
 
-#: mcomix/preferences_dialog.py:277
 msgid "Open the save dialog at the folder the last page was saved into."
 msgstr ""
 "Otvara dijalog „Spremi kao” u direktoriju u koji je spremljena posljednja "
 "datoteka."
 
-#: mcomix/preferences_dialog.py:279
 msgid "Save an edited archive as:"
 msgstr "Spremi uređenu arhivu kao:"
 
-#: mcomix/preferences_dialog.py:283
 msgid "Make pages smaller without loss when saving an archive"
 msgstr "Smanji stranice bez gubitka pri spremanju arhive"
 
-#: mcomix/preferences_dialog.py:285
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
 "and each JPEG page with optimised tables, where that is smaller and keeps "
@@ -2084,11 +1615,9 @@ msgstr ""
 "gubitka, a svaku JPEG stranicu s optimiziranim tablicama, gdje je tako manja "
 "i zadržava svaki piksel. Neki drugi čitači stripova ne mogu prikazati WebP."
 
-#: mcomix/preferences_dialog.py:288
 msgid "Keep the original dates when saving an archive"
 msgstr "Zadrži izvorne datume pri spremanju arhive"
 
-#: mcomix/preferences_dialog.py:290
 msgid ""
 "A saved archive gets the modification and access dates of the archive it was "
 "made from, instead of the time of saving."
@@ -2096,11 +1625,9 @@ msgstr ""
 "Spremljena arhiva dobiva datume izmjene i pristupa arhive od koje je nastala "
 "umjesto vremena spremanja."
 
-#: mcomix/preferences_dialog.py:293
 msgid "Keep empty folders and comments when repacking as ZIP"
 msgstr "Zadrži prazne mape i komentare pri ponovnom pakiranju u ZIP"
 
-#: mcomix/preferences_dialog.py:295
 msgid ""
 "\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
 "file, its comment and the comments of its files. The folders and comments of "
@@ -2110,23 +1637,19 @@ msgstr ""
 "datoteka, njegov komentar i komentare njegovih datoteka. Mape i komentari "
 "drugih formata ne čitaju se."
 
-#: mcomix/preferences_dialog.py:297
 msgid "Comment file extensions:"
 msgstr "Nastavci datoteka s komentarima:"
 
-#: mcomix/preferences_dialog.py:300
 msgid "Prompts answered for good"
 msgstr "Pitanja odgovorena jednom zauvijek"
 
 #
 # File: src/preferences.py, line: 169
-#: mcomix/preferences_dialog.py:319
 msgid "Use smart scrolling"
 msgstr "Koristi pametno pomicanje"
 
 #
 # File: src/preferences.py, line: 174
-#: mcomix/preferences_dialog.py:321
 msgid ""
 "With this preference set, the space key and mouse wheel do not only scroll "
 "down or up, but also sideways and so try to follow the natural reading order "
@@ -2136,29 +1659,23 @@ msgstr ""
 "i dolje nego i bočno, pokušavajući slijediti prirodni redoslijed čitanja "
 "stripa."
 
-#: mcomix/preferences_dialog.py:325
 msgid "Arrow key step (in pixels):"
 msgstr "Broj piksela pomaka po pritisku strelice:"
 
-#: mcomix/preferences_dialog.py:329
 msgid "Set the number of pixels to scroll on a page when using the arrow keys."
 msgstr ""
 "Postavlja za koliko se piksela stranica pomiče pri korištenju strelica."
 
-#: mcomix/preferences_dialog.py:331
 msgid "Mouse wheel step (in pixels):"
 msgstr "Broj piksela pomaka po okretaju kotačića miša:"
 
-#: mcomix/preferences_dialog.py:335
 msgid "Set the number of pixels to scroll on a page when using a mouse wheel."
 msgstr ""
 "Postavlja za koliko se piksela stranica pomiče pri korištenju kotačića miša."
 
-#: mcomix/preferences_dialog.py:337
 msgid "Space key step (in percent of the page):"
 msgstr "Dio stranice koji se pomiče po pritisku razmaknice (u postocima):"
 
-#: mcomix/preferences_dialog.py:341
 msgid ""
 "Sets the percentage by which the page will be scrolled down or up when the "
 "space key is pressed."
@@ -2166,15 +1683,12 @@ msgstr ""
 "Postavlja postotak za koji se stranica pomiče dolje ili gore pri pritisku "
 "razmaknice."
 
-#: mcomix/preferences_dialog.py:344
 msgid "Page turning"
 msgstr "Okretanje stranica"
 
-#: mcomix/preferences_dialog.py:347
 msgid "Turn the page when scrolling past its edge"
 msgstr "Okreni stranicu pri pomicanju preko ruba stranice"
 
-#: mcomix/preferences_dialog.py:349
 msgid ""
 "Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
 "arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
@@ -2184,11 +1698,9 @@ msgstr ""
 "strelicama. Za okretanje je potrebno n uzastopnih „koraka” kotačićem ili "
 "strelicama."
 
-#: mcomix/preferences_dialog.py:351
 msgid "Steps past the edge before the page turns:"
 msgstr "Broj „koraka” prije okretanja stranice:"
 
-#: mcomix/preferences_dialog.py:355
 msgid ""
 "Set the number of \"steps\" needed to flip to the next or previous page.  "
 "Less steps will allow for very fast page turning but you might find yourself "
@@ -2198,11 +1710,9 @@ msgstr ""
 "stranicu. Manje koraka omogućuje vrlo brzo okretanje, ali se lakše dogodi "
 "slučajno."
 
-#: mcomix/preferences_dialog.py:358
 msgid "Count the steps also when the page fits"
 msgstr "Brojati korake i kad stranica stane"
 
-#: mcomix/preferences_dialog.py:360
 msgid ""
 "A page that fits the window turns on the first step past it. With this, it "
 "takes as many steps as above."
@@ -2210,22 +1720,18 @@ msgstr ""
 "Stranica koja stane u prozor okreće se prvim korakom preko nje. S ovim treba "
 "onoliko koraka koliko je navedeno gore."
 
-#: mcomix/preferences_dialog.py:362
 msgid "Wheel pause after a page turn (in milliseconds):"
 msgstr "Milisekunde zanemarivanja kotačića nakon okretanja stranice:"
 
-#: mcomix/preferences_dialog.py:366
 msgid ""
 "Keeps a fast wheel from turning several pages at once. 0 ignores nothing."
 msgstr ""
 "Sprječava da brzi kotačić okrene nekoliko stranica odjednom. 0 ništa ne "
 "zanemaruje."
 
-#: mcomix/preferences_dialog.py:369
 msgid "Flip pages with a left click"
 msgstr "Okreni stranicu lijevim klikom"
 
-#: mcomix/preferences_dialog.py:371
 msgid ""
 "A left click on the page turns to the next one. Clicks with SHIFT or ALT "
 "turn pages either way."
@@ -2233,15 +1739,12 @@ msgstr ""
 "Lijevi klik na stranicu prelazi na sljedeću. Klikovi sa SHIFT ili ALT okreću "
 "stranice u svakom slučaju."
 
-#: mcomix/preferences_dialog.py:373
 msgid "Where a click lands:"
 msgstr "Gdje klik padne:"
 
-#: mcomix/preferences_dialog.py:377
 msgid "Skip pages that cannot be shown"
 msgstr "Preskoči stranice koje se ne mogu prikazati"
 
-#: mcomix/preferences_dialog.py:379
 msgid ""
 "Turn past a page whose image is damaged or cannot be read, instead of "
 "showing the broken-image icon in its place."
@@ -2249,15 +1752,12 @@ msgstr ""
 "Preskoči stranicu čija je slika oštećena ili se ne može pročitati, umjesto "
 "da se na njezinu mjestu prikaže ikona oštećene slike."
 
-#: mcomix/preferences_dialog.py:381
 msgid "Between books"
 msgstr "Između knjiga"
 
-#: mcomix/preferences_dialog.py:384
 msgid "Open the next book past the last page"
 msgstr "Automatski otvori sljedeću arhivu"
 
-#: mcomix/preferences_dialog.py:386
 msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
@@ -2265,11 +1765,9 @@ msgstr ""
 "Automatski otvori sljedeću arhivu u direktoriju kod okretanja zadnje "
 "stranice, ili prošlu arhivu kod okretanja prve stranice."
 
-#: mcomix/preferences_dialog.py:389
 msgid "Go on into the next folder"
 msgstr "Automatski otvori sljedeći direktorij"
 
-#: mcomix/preferences_dialog.py:391
 msgid ""
 "Automatically open the first file in the next sibling directory when "
 "flipping past the last page of the last file in a directory, or the previous "
@@ -2279,31 +1777,25 @@ msgstr ""
 "prijeđe posljednja stranica posljednje datoteke u direktoriju, odnosno "
 "prethodni direktorij kad se vrati prije prve stranice prve datoteke."
 
-#: mcomix/preferences_dialog.py:394
 msgid "Open the previous book at its first page"
 msgstr "Otvori prvu datoteku pri prelasku na prethodnu arhivu"
 
-#: mcomix/preferences_dialog.py:396
 msgid "Open the previous book at its first page rather than at its last."
 msgstr ""
 "Pri prelasku na prethodnu arhivu automatski otvara njezinu prvu datoteku, a "
 "ne posljednju."
 
-#: mcomix/preferences_dialog.py:399
 msgid "Open the previous folder at its first page"
 msgstr "Otvori prvu datoteku pri prelasku na prethodni direktorij"
 
-#: mcomix/preferences_dialog.py:401
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
 "Pri prelasku na prethodni direktorij automatski otvara njegovu prvu "
 "datoteku, a ne posljednju."
 
-#: mcomix/preferences_dialog.py:404
 msgid "Open a folder with the folders in it as one book"
 msgstr "Otvori mapu s mapama u njoj kao jednu knjigu"
 
-#: mcomix/preferences_dialog.py:406
 msgid ""
 "The files of the folders in a folder, two levels down, follow its own. The "
 "next directory is then the one beside it."
@@ -2311,37 +1803,30 @@ msgstr ""
 "Datoteke mapa u mapi, dvije razine u dubinu, slijede nakon njezinih. "
 "Sljedeći direktorij tada je onaj pokraj nje."
 
-#: mcomix/preferences_dialog.py:408
 msgid "File order"
 msgstr "Redoslijed datoteka"
 
-#: mcomix/preferences_dialog.py:410
 msgid "Sort files in a folder by:"
 msgstr "Razvrstaj datoteke i direktorije prema:"
 
-#: mcomix/preferences_dialog.py:413
 msgid "Sort pages inside an archive by:"
 msgstr "Razvrstaj stranice u arhivi prema:"
 
 #
 # File: src/preferences.py, line: 279
-#: mcomix/preferences_dialog.py:416 mcomix/slideshow.py:29
 msgid "Slideshow"
 msgstr "Prezentacija"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:418
 msgid "Slideshow delay (in seconds):"
 msgstr "Odgoda prezentacije (u sekundama):"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:423
 msgid "Slideshow step (in pixels):"
 msgstr "Korak prezentacije (u pikselima):"
 
-#: mcomix/preferences_dialog.py:427
 msgid ""
 "Specify the number of pixels to scroll while in slideshow mode. A positive "
 "value will scroll forward, a negative value will scroll backwards, and a "
@@ -2351,46 +1836,37 @@ msgstr ""
 "pomiče naprijed, negativna natrag, a vrijednost 0 čini da prezentacija "
 "uvijek prelazi na novu stranicu."
 
-#: mcomix/preferences_dialog.py:430
 msgid "Let the slideshow go on to the next book"
 msgstr "Tijekom prezentacije automatski otvori sljedeću arhivu"
 
-#: mcomix/preferences_dialog.py:432
 msgid "Past the last page during a slideshow, open the next book."
 msgstr "Dopušta da se u načinu prezentacije sljedeća arhiva otvori automatski."
 
-#: mcomix/preferences_dialog.py:445
 msgid "Turn two pages at a time"
 msgstr "Okreni dvije stranice u dvostranom načinu"
 
 #
 # File: src/preferences.py, line: 184
-#: mcomix/preferences_dialog.py:447
 msgid ""
 "Flip two pages, instead of one, each time we flip pages in double page mode."
 msgstr ""
 "Okreni dvije stranice, umjesto jedne, svaki put kad okrenemo stranicu kod "
 "prikaza dvostrukih stranica."
 
-#: mcomix/preferences_dialog.py:449
 msgid "Show a page alone:"
 msgstr "Prikaži samo jednu stranicu gdje je to prikladno:"
 
-#: mcomix/preferences_dialog.py:452
 msgid "Page auto-resizing:"
 msgstr "Automatska promjena veličine stranica:"
 
 #
 # File: src/preferences.py, line: 280
-#: mcomix/preferences_dialog.py:455
 msgid "Space between two pages (in pixels):"
 msgstr "Razmak između dviju stranica (u pikselima):"
 
-#: mcomix/preferences_dialog.py:463
 msgid "Open long strips in continuous mode"
 msgstr "Otvori duge trake u neprekinutom prikazu"
 
-#: mcomix/preferences_dialog.py:465
 msgid ""
 "A book most of whose first pages are at least twice as high as wide is shown "
 "in continuous mode. The View menu turns it off for that book."
@@ -2402,40 +1878,33 @@ msgstr ""
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/preferences_dialog.py:467 mcomix/ui.py:610
 msgid "Fit to size mode"
 msgstr "Način prilagodbe veličini"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:469
 msgid "Fixed width for wide pages:"
 msgstr "Stalna širina za široke stranice:"
 
 #
 # File: src/preferences.py, line: 264
 # File: src/ui.py, line: 292
-#: mcomix/preferences_dialog.py:474
 msgid "Fixed height for wide pages:"
 msgstr "Stalna visina za široke stranice:"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:479
 msgid "Fixed width for other pages:"
 msgstr "Stalna širina za ostale stranice:"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/preferences_dialog.py:484
 msgid "Fixed height for other pages:"
 msgstr "Stalna visina za ostale stranice:"
 
-#: mcomix/preferences_dialog.py:491
 msgid "Zoom steps to double the size:"
 msgstr "Koraka zumiranja do dvostruke veličine:"
 
-#: mcomix/preferences_dialog.py:495
 msgid ""
 "How many steps of the zoom keys, of CTRL and the mouse wheel, or of a pinch "
 "double the size of the pages. More steps are smaller."
@@ -2443,7 +1912,6 @@ msgstr ""
 "Koliko koraka tipki za zumiranje, CTRL-a s kotačićem miša ili štipanja "
 "udvostručuje veličinu stranica. Više koraka znači manje korake."
 
-#: mcomix/preferences_dialog.py:502
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
 "metadata, such as in an Exif tag."
@@ -2451,29 +1919,23 @@ msgstr ""
 "Automatski rotira slike kad metapodaci slike navode orijentaciju, primjerice "
 "u Exif oznaci."
 
-#: mcomix/preferences_dialog.py:504
 msgid "Animation mode:"
 msgstr "Način animacije:"
 
-#: mcomix/preferences_dialog.py:507
 msgid "Scaling quality:"
 msgstr "Način skaliranja:"
 
-#: mcomix/preferences_dialog.py:510
 msgid "Screen colour profile:"
 msgstr "Profil boje zaslona:"
 
-#: mcomix/preferences_dialog.py:513
 msgid "Rendering intent:"
 msgstr "Namjera prikaza:"
 
-#: mcomix/preferences_dialog.py:518
 msgid "Lens size (in pixels):"
 msgstr "Veličina povećala (u pikselima):"
 
 #
 # File: src/preferences.py, line: 131
-#: mcomix/preferences_dialog.py:522
 msgid ""
 "Set the size of the magnifying lens. It is a square with a side of this many "
 "pixels."
@@ -2483,25 +1945,20 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 133
-#: mcomix/preferences_dialog.py:524
 msgid "Magnification factor:"
 msgstr "Faktor povećanja:"
 
 #
 # File: src/preferences.py, line: 140
-#: mcomix/preferences_dialog.py:528
 msgid "Set the magnification factor of the magnifying lens."
 msgstr "Postavi faktor uvećanja povećala."
 
-#: mcomix/preferences_dialog.py:538
 msgid "Extraction and cache"
 msgstr "Raspakiravanje i predmemorija"
 
-#: mcomix/preferences_dialog.py:546
 msgid "Extraction threads:"
 msgstr "Najveći broj istodobnih dretvi raspakiravanja:"
 
-#: mcomix/preferences_dialog.py:550
 msgid ""
 "Set the maximum number of concurrent threads for formats that support it. A "
 "value of 0 uses one thread for each processor. For PDFs, 0 also keeps within "
@@ -2511,11 +1968,9 @@ msgstr ""
 "Vrijednost 0 koristi jednu dretvu za svaki procesor. Za PDF-ove se 0 također "
 "drži šesnaestine memorije."
 
-#: mcomix/preferences_dialog.py:552
 msgid "Thumbnail threads:"
 msgstr "Najveći broj istodobnih dretvi za sličice:"
 
-#: mcomix/preferences_dialog.py:556
 msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. A "
 "value of 0 uses one thread for each processor. Takes effect the next time "
@@ -2525,15 +1980,12 @@ msgstr ""
 "koristi jednu dretvu za svaki procesor. Primjenjuje se pri sljedećem "
 "pokretanju MComixa."
 
-#: mcomix/preferences_dialog.py:558
 msgid "Unpack books in:"
 msgstr "Raspakiraj knjige u:"
 
-#: mcomix/preferences_dialog.py:561
 msgid "Pages to keep in the cache:"
 msgstr "Najveći broj stranica u predmemoriji:"
 
-#: mcomix/preferences_dialog.py:565
 msgid ""
 "Set the max number of pages to cache. A value of -1 will cache the entire "
 "archive."
@@ -2543,13 +1995,11 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 222
-#: mcomix/preferences_dialog.py:568
 msgid "Store thumbnails for opened files"
 msgstr "Spremaj sličice za otvorene datoteke"
 
 #
 # File: src/preferences.py, line: 227
-#: mcomix/preferences_dialog.py:570
 msgid ""
 "Store thumbnails for opened files according to the freedesktop.org "
 "specification. These thumbnails are shared by many other applications, such "
@@ -2559,19 +2009,15 @@ msgstr ""
 "Ove sličice se dijele između mnogo aplikacija, kao npr. većine upravitelja "
 "datotekama."
 
-#: mcomix/preferences_dialog.py:590
 msgid "_Reset keys"
 msgstr "_Vrati tipke"
 
-#: mcomix/preferences_dialog.py:592
 msgid "Resets all keyboard shortcuts to their default values."
 msgstr "Vraća sve tipkovne prečace na zadane vrijednosti."
 
-#: mcomix/preferences_dialog.py:595
 msgid "Clear _dialog choices"
 msgstr "Očisti odabire u _dijalozima"
 
-#: mcomix/preferences_dialog.py:597
 msgid ""
 "Clears all dialog choices that you have previously chosen not to be asked "
 "again."
@@ -2579,11 +2025,9 @@ msgstr ""
 "Čisti sve odgovore u dijalozima za koje ste ranije odabrali da vas se više "
 "ne pita."
 
-#: mcomix/preferences_dialog.py:639
 msgid "Ask every time"
 msgstr "Pitaj svaki put"
 
-#: mcomix/preferences_dialog.py:644
 msgid ""
 "What MComix answers this prompt with instead of asking. This is what the "
 "prompt's \"Do not ask again\" box sets."
@@ -2591,27 +2035,21 @@ msgstr ""
 "Odgovor koji MComix daje na ovo pitanje umjesto da ga postavi. To postavlja "
 "kućica „Ne pitaj ponovno.” na samom pitanju."
 
-#: mcomix/preferences_dialog.py:666
 msgid "Auto-detect (Default)"
 msgstr "Automatski prepoznaj (zadano)"
 
-#: mcomix/preferences_dialog.py:708
 msgid "Follow the system"
 msgstr "Prati sustav"
 
-#: mcomix/preferences_dialog.py:709
 msgid "Light"
 msgstr "Svijetla"
 
-#: mcomix/preferences_dialog.py:710
 msgid "Dark"
 msgstr "Tamna"
 
-#: mcomix/preferences_dialog.py:711
 msgid "Pitch black"
 msgstr "Potpuno crna"
 
-#: mcomix/preferences_dialog.py:717
 msgid ""
 "How MComix itself is painted, whatever the desktop asks for. Pitch black is "
 "the dark theme with black backgrounds, which a screen that lights its pixels "
@@ -2621,11 +2059,9 @@ msgstr ""
 "crna je tamna tema s crnim pozadinama, koju zaslon što pali piksele jedan po "
 "jedan prikazuje kao potpuni izostanak svjetla."
 
-#: mcomix/preferences_dialog.py:754
 msgid "Restart MComix in the language you picked?"
 msgstr "Ponovo pokrenuti MComix na odabranom jeziku?"
 
-#: mcomix/preferences_dialog.py:755
 msgid ""
 "MComix is translated as it starts, so most of the interface stays in the "
 "language it started in until it is started again. The book being read, its "
@@ -2635,24 +2071,18 @@ msgstr ""
 "je pokrenut sve dok se ponovo ne pokrene. Knjiga koja se čita, njezina "
 "stranica i veličina prozora ostaju sačuvani."
 
-#: mcomix/preferences_dialog.py:769 mcomix/preferences_dialog.py:963
-#: mcomix/preferences_dialog.py:1018 mcomix/ui.py:616
 msgid "Never"
 msgstr "Nikad"
 
-#: mcomix/preferences_dialog.py:770
 msgid "Only for title pages"
 msgstr "Samo za naslovnice"
 
-#: mcomix/preferences_dialog.py:771
 msgid "Only for wide images"
 msgstr "Samo za široke slike"
 
-#: mcomix/preferences_dialog.py:772 mcomix/preferences_dialog.py:964
 msgid "Always"
 msgstr "Uvijek"
 
-#: mcomix/preferences_dialog.py:779
 msgid ""
 "When showing the first page of an archive, or an image's width exceeds its "
 "height, only a single page will be displayed."
@@ -2662,48 +2092,38 @@ msgstr ""
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:797
 msgid "Prefer same scale"
 msgstr "Prednost istom mjerilu"
 
 #
 # File: src/preferences.py, line: 78
-#: mcomix/preferences_dialog.py:798
 msgid "Prefer same size"
 msgstr "Prednost istoj veličini"
 
 #
 # File: src/preferences.py, line: 263
 # File: src/ui.py, line: 290
-#: mcomix/preferences_dialog.py:799
 msgid "Fit to same size"
 msgstr "Prilagodi istoj veličini"
 
-#: mcomix/preferences_dialog.py:806
 msgid "Maintain relative size or fit to same size."
 msgstr "Zadržava relativnu veličinu ili prilagođava istoj veličini."
 
-#: mcomix/preferences_dialog.py:820 mcomix/preferences_dialog.py:832
 msgid "No sorting"
 msgstr "Bez razvrstavanja"
 
-#: mcomix/preferences_dialog.py:821
 msgid "File name"
 msgstr "Nazivu datoteke"
 
-#: mcomix/preferences_dialog.py:822
 msgid "File name (GLib)"
 msgstr "Nazivu datoteke (GLib)"
 
-#: mcomix/preferences_dialog.py:823 mcomix/library/book_area.py:511
 msgid "File size"
 msgstr "Veličini datoteke"
 
-#: mcomix/preferences_dialog.py:824
 msgid "Last modified"
 msgstr "Vremenu izmjene"
 
-#: mcomix/preferences_dialog.py:826
 msgid ""
 "Files will be opened and displayed according to the sort order specified "
 "here. This option does not affect ordering within archives."
@@ -2711,19 +2131,15 @@ msgstr ""
 "Datoteke će se otvarati i prikazivati prema ovdje zadanom redoslijedu. Ova "
 "postavka ne utječe na redoslijed unutar arhiva."
 
-#: mcomix/preferences_dialog.py:833
 msgid "Natural order"
 msgstr "Prirodni redoslijed"
 
-#: mcomix/preferences_dialog.py:834
 msgid "Literal order"
 msgstr "Doslovni redoslijed"
 
-#: mcomix/preferences_dialog.py:835
 msgid "GLib order"
 msgstr "GLib redoslijed"
 
-#: mcomix/preferences_dialog.py:837
 msgid ""
 "Files within archives will be sorted according to the order specified here. "
 "Natural order will sort numbered files based on their natural order, i.e. 1, "
@@ -2738,21 +2154,17 @@ msgstr ""
 "ključeva usporedbe koje stvara GLib/GTK, a koje koriste i mnoge druge GTK "
 "aplikacije."
 
-#: mcomix/preferences_dialog.py:854 mcomix/library/book_area.py:519
 msgid "Ascending"
 msgstr "Uzlazno"
 
-#: mcomix/preferences_dialog.py:855 mcomix/library/book_area.py:520
 msgid "Descending"
 msgstr "Silazno"
 
 #
 # File: src/preferences.py, line: 214
-#: mcomix/preferences_dialog.py:884
 msgid "Delete information about recently opened files?"
 msgstr "Obrisati podatke o nedavno otvorenim datotekama?"
 
-#: mcomix/preferences_dialog.py:885
 msgid ""
 "This will remove all entries from the \"Recent\" menu, and clear information "
 "about last read pages."
@@ -2760,27 +2172,21 @@ msgstr ""
 "Time se uklanjaju sve stavke iz izbornika „Nedavno” i brišu podaci o "
 "posljednje pročitanim stranicama."
 
-#: mcomix/preferences_dialog.py:898
 msgid "Nearest (pixel art)"
 msgstr "Najbliži susjed (pikselna umjetnost)"
 
-#: mcomix/preferences_dialog.py:899
 msgid "Normal (fast)"
 msgstr "Uobičajeno (brzo)"
 
-#: mcomix/preferences_dialog.py:900
 msgid "Bilinear"
 msgstr "Bilinearno"
 
-#: mcomix/preferences_dialog.py:901
 msgid "Bicubic"
 msgstr "Bikubično"
 
-#: mcomix/preferences_dialog.py:902
 msgid "Lanczos (slow)"
 msgstr "Lanczos (sporo)"
 
-#: mcomix/preferences_dialog.py:908
 msgid ""
 "Changes how images are scaled. Slower algorithms result in higher quality "
 "resizing, but longer page loading times."
@@ -2788,19 +2194,15 @@ msgstr ""
 "Mijenja način skaliranja slika. Sporiji algoritmi daju bolju kvalitetu, ali "
 "se stranice dulje učitavaju."
 
-#: mcomix/preferences_dialog.py:925
 msgid "Anywhere: the next page"
 msgstr "Bilo gdje: sljedeća stranica"
 
-#: mcomix/preferences_dialog.py:926
 msgid "Halves: back and forward"
 msgstr "Polovice: natrag i naprijed"
 
-#: mcomix/preferences_dialog.py:927
 msgid "Thirds: back, fullscreen, forward"
 msgstr "Trećine: natrag, cijeli zaslon, naprijed"
 
-#: mcomix/preferences_dialog.py:935
 msgid ""
 "With \"Flip pages with a left click\": the left half or third of the page "
 "turns back and the right one forward; the middle third enters or leaves "
@@ -2810,21 +2212,17 @@ msgstr ""
 "vraća natrag, a desna ide naprijed; srednja trećina uključuje ili isključuje "
 "cijeli zaslon. U manga načinu lijevo i desno zamijene mjesta."
 
-#: mcomix/preferences_dialog.py:941
 msgid "A ZIP, where it is one; others through Save As"
 msgstr "ZIP, gdje to jest; ostale kroz Spremi kao"
 
 #
 # File: src/library.py, line: 769
-#: mcomix/preferences_dialog.py:943
 msgid "The format it was opened in"
 msgstr "Format u kojem je otvorena"
 
-#: mcomix/preferences_dialog.py:945
 msgid "Always a ZIP, replacing other formats"
 msgstr "Uvijek ZIP, umjesto drugih formata"
 
-#: mcomix/preferences_dialog.py:955
 msgid ""
 "Write an edited archive back as a ZIP, a tar, a 7z or a RAR, whichever it "
 "was read as. The last two need the 7z and rar programs, which MComix does "
@@ -2834,7 +2232,6 @@ msgstr ""
 "pročitan. Posljednja dva zahtijevaju programe 7z i rar, koje MComix ne "
 "instalira; format koji se ne može zapisati sprema se kao ZIP."
 
-#: mcomix/preferences_dialog.py:956
 msgid ""
 "Every archive is written as a ZIP, and a RAR, 7z or tar book saved in place "
 "is replaced by a ZIP of its name ending in .cbz or .zip."
@@ -2842,15 +2239,12 @@ msgstr ""
 "Svaka se arhiva zapisuje kao ZIP, a RAR, 7z ili tar knjiga spremljena na "
 "mjestu zamjenjuje se ZIP-om svojeg imena s nastavkom .cbz ili .zip."
 
-#: mcomix/preferences_dialog.py:965
 msgid "For a few seconds after a page turn"
 msgstr "Nekoliko sekundi nakon okretanja stranice"
 
-#: mcomix/preferences_dialog.py:970
 msgid "The pages on screen and the number of pages, in the lower right corner."
 msgstr "Stranice na zaslonu i broj stranica, u donjem desnom kutu."
 
-#: mcomix/preferences_dialog.py:991
 msgid ""
 "The ICC profile of the screen, such as one made by calibrating it. Pages are "
 "converted into it from sRGB. Leave it empty where the desktop already "
@@ -2860,27 +2254,21 @@ msgstr ""
 "njega pretvaraju iz sRGB-a. Ostavite prazno gdje radno okruženje već "
 "pretvara za zaslon."
 
-#: mcomix/preferences_dialog.py:992
 msgid "None"
 msgstr "Nijedan"
 
-#: mcomix/preferences_dialog.py:998
 msgid "Perceptual"
 msgstr "Osjetilno"
 
-#: mcomix/preferences_dialog.py:999
 msgid "Relative colorimetric"
 msgstr "Relativno kolorimetrijski"
 
-#: mcomix/preferences_dialog.py:1000
 msgid "Saturation"
 msgstr "Zasićenje"
 
-#: mcomix/preferences_dialog.py:1001
 msgid "Absolute colorimetric"
 msgstr "Apsolutno kolorimetrijski"
 
-#: mcomix/preferences_dialog.py:1012
 msgid ""
 "How colours the screen cannot show are brought within its range, when a "
 "screen colour profile is set. Perceptual keeps the colours in proportion; "
@@ -2890,15 +2278,12 @@ msgstr ""
 "postavljen profil boje zaslona. Osjetilno čuva omjere boja; relativno "
 "kolorimetrijski točno čuva one koje zaslon može prikazati."
 
-#: mcomix/preferences_dialog.py:1019 mcomix/library/book_area.py:527
 msgid "Normal"
 msgstr "Uobičajeno"
 
-#: mcomix/preferences_dialog.py:1025
 msgid "Controls how animated images should be displayed."
 msgstr "Određuje kako se prikazuju animirane slike."
 
-#: mcomix/preferences_dialog.py:1067
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "
 "disk. Empty, the system's temporary folder. Takes effect with the next book "
@@ -2907,13 +2292,11 @@ msgstr ""
 "Mapa u koju se arhive raspakiravaju tijekom čitanja, npr. RAM disk. Prazno: "
 "privremena mapa sustava. Vrijedi od sljedeće otvorene knjige."
 
-#: mcomix/preferences_dialog.py:1068
 msgid "The temporary folder"
 msgstr "Privremena mapa"
 
 #
 # File: src/preferences.py, line: 295
-#: mcomix/preferences_dialog.py:1073
 msgid ""
 "Treat all files found within archives, that have one of these file endings, "
 "as comments."
@@ -2921,73 +2304,56 @@ msgstr ""
 "Tretiraj sve datoteke unutar arhiva, koje imaju jednu od ovih ekstenzija, "
 "kao komentare."
 
-#: mcomix/printing.py:261
 msgid "The page could not be printed."
 msgstr "Stranicu nije moguće ispisati."
 
-#: mcomix/printing.py:277
 msgid "Print"
 msgstr "Ispis"
 
-#: mcomix/printing.py:283 mcomix/ui.py:529
 msgid "_Print…"
 msgstr "_Ispis…"
 
-#: mcomix/printing.py:332
 msgid "What to print"
 msgstr "Što ispisati"
 
-#: mcomix/printing.py:333
 msgid "The view as shown"
 msgstr "Prikaz onako kako je prikazan"
 
-#: mcomix/printing.py:334
 msgid "The current page"
 msgstr "Trenutna stranica"
 
-#: mcomix/printing.py:335
 msgid "These pages:"
 msgstr "Ove stranice:"
 
-#: mcomix/printing.py:347
 msgid "On each sheet"
 msgstr "Na svakom listu"
 
-#: mcomix/printing.py:349
 msgid "One page"
 msgstr "Jedna stranica"
 
-#: mcomix/printing.py:350
 msgid "Two facing pages"
 msgstr "Dvije susjedne stranice"
 
-#: mcomix/printing.py:351
 msgid "The spread as shown"
 msgstr "Dvostruka stranica kako je prikazana"
 
-#: mcomix/printing.py:354
 msgid "Size on the sheet"
 msgstr "Veličina na listu"
 
-#: mcomix/printing.py:355
 msgid "The whole page"
 msgstr "Cijela stranica"
 
-#: mcomix/printing.py:356
 msgid "Fill the width"
 msgstr "Ispuni širinu"
 
-#: mcomix/printing.py:357
 msgid "Actual size"
 msgstr "Stvarna veličina"
 
 #
 # File: src/properties.py, line: 135
-#: mcomix/properties_dialog.py:109
 msgid "Archive"
 msgstr "Arhiva"
 
-#: mcomix/properties_dialog.py:137
 #, python-format
 msgid "%d comment"
 msgid_plural "%d comments"
@@ -2995,143 +2361,114 @@ msgstr[0] "%d komentar"
 msgstr[1] "%d komentara"
 msgstr[2] "%d komentara"
 
-#: mcomix/properties_dialog.py:217
 msgid "Series"
 msgstr "Serijal"
 
 #. TRANSLATORS: Which issue of its series a comic is, as the
 #. archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:220
 msgid "Number"
 msgstr "Broj"
 
-#: mcomix/properties_dialog.py:221
 msgid "Title"
 msgstr "Naslov"
 
-#: mcomix/properties_dialog.py:222
 msgid "Writer"
 msgstr "Scenarist"
 
 #. TRANSLATORS: Which volume of its series a comic is, as the
 #. archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:225
 msgid "Volume"
 msgstr "Svezak"
 
-#: mcomix/properties_dialog.py:226
 msgid "Year"
 msgstr "Godina"
 
 #. TRANSLATORS: Who drew the comic: ComicInfo.xml's Penciller.
-#: mcomix/properties_dialog.py:228
 msgid "Artist"
 msgstr "Crtač"
 
-#: mcomix/properties_dialog.py:229
 msgid "Publisher"
 msgstr "Izdavač"
 
 #. TRANSLATORS: What kind of story a comic is (crime, romance,
 #. science fiction), as the archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:232
 msgid "Genre"
 msgstr "Žanr"
 
 #. TRANSLATORS: The keywords an archive's ComicInfo.xml gives a
 #. comic.
-#: mcomix/properties_dialog.py:235
 msgid "Tags"
 msgstr "Oznake"
 
 #. TRANSLATORS: Who appears in a comic, as the archive's
 #. ComicInfo.xml lists them.
-#: mcomix/properties_dialog.py:238
 msgid "Characters"
 msgstr "Likovi"
 
 #. TRANSLATORS: Which ages a comic is for ("Teen", "Adults Only
 #. 18+"), as the archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:241
 msgid "Age rating"
 msgstr "Dobna oznaka"
 
 #. TRANSLATORS: What happens in a comic, in a paragraph, as the
 #. archive's ComicInfo.xml gives it.
-#: mcomix/properties_dialog.py:244
 msgid "Summary"
 msgstr "Sažetak"
 
-#: mcomix/properties_dialog.py:281
 msgid "Link target"
 msgstr "Odredište poveznice"
 
 #
 # File: src/properties.py, line: 126
 # File: src/properties.py, line: 160
-#: mcomix/properties_dialog.py:299
 msgid "Accessed"
 msgstr "Pristupljeno"
 
 #
 # File: src/properties.py, line: 130
 # File: src/properties.py, line: 164
-#: mcomix/properties_dialog.py:310
 msgid "Permissions"
 msgstr "Dozvole"
 
 #
 # File: src/properties.py, line: 131
 # File: src/properties.py, line: 165
-#: mcomix/properties_dialog.py:311
 msgid "Owner"
 msgstr "Vlasnik"
 
-#: mcomix/recent.py:151
 msgid "No entries found"
 msgstr "Nije pronađen nijedan unos"
 
-#: mcomix/recent.py:158
 msgid "_Clear List"
 msgstr "_Obriši popis"
 
-#: mcomix/rename_dialog.py:124
 msgid "S_wap the names"
 msgstr "Za_mijeni imena"
 
-#: mcomix/run.py:57
 msgid "[OPTION…] [PATH]"
 msgstr "[OPCIJA…] [PUTANJA]"
 
-#: mcomix/run.py:58
 msgid "View images and comic book archives."
 msgstr "Pregled slika i arhiva sa stripovima."
 
-#: mcomix/run.py:61
 msgid "Show this help and exit."
 msgstr "Prikaži ovu pomoć i izađi."
 
-#: mcomix/run.py:63
 msgid "Start the application in slideshow mode."
 msgstr "Pokreni aplikaciju u načinu prezentacije."
 
-#: mcomix/run.py:65
 msgid "Show the library on startup."
 msgstr "Prikaži biblioteku pri pokretanju."
 
-#: mcomix/run.py:68
 msgid "Show the version number and exit."
 msgstr "Prikaži broj inačice i izađi."
 
-#: mcomix/run.py:70
 msgid "Temporarily override the interface language."
 msgstr "Privremeno mijenja jezik sučelja."
 
-#: mcomix/run.py:72
 msgid "Open the file at the given page."
 msgstr "Otvara datoteku na zadanoj stranici."
 
-#: mcomix/run.py:80
 msgid ""
 "Open a window of its own, whatever the preferences say about the window that "
 "is already open."
@@ -3139,95 +2476,74 @@ msgstr ""
 "Otvori vlastiti prozor, što god postavke govorile o prozoru koji je već "
 "otvoren."
 
-#: mcomix/run.py:82
 msgid "View modes"
 msgstr "Načini prikaza"
 
-#: mcomix/run.py:84
 msgid "Start the application in fullscreen mode."
 msgstr "Pokreni aplikaciju u načinu cijelog zaslona."
 
-#: mcomix/run.py:86
 msgid "Start the application in manga mode."
 msgstr "Pokreni aplikaciju u manga načinu."
 
-#: mcomix/run.py:88
 msgid "Start the application in double page mode."
 msgstr "Pokreni aplikaciju u dvostranom načinu."
 
-#: mcomix/run.py:90
 msgid "Zoom modes"
 msgstr "Načini uvećanja"
 
-#: mcomix/run.py:93
 msgid "Start the application with zoom set to best fit mode."
 msgstr "Pokreni aplikaciju u načinu najbolje prilagodbe."
 
-#: mcomix/run.py:96
 msgid "Start the application with zoom set to fit width."
 msgstr "Pokreni aplikaciju u načinu prilagodbe širini."
 
-#: mcomix/run.py:99
 msgid "Start the application with zoom set to fit height."
 msgstr "Pokreni aplikaciju u načinu prilagodbe visini."
 
-#: mcomix/run.py:101
 msgid "Debug options"
 msgstr "Opcije za ispravljanje grešaka"
 
-#: mcomix/run.py:105
 msgid "Sets the desired output log level."
 msgstr "Postavlja željenu razinu zapisnika."
 
-#: mcomix/run.py:108
 msgid "Writes the log to FILE as well."
 msgstr "Zapisnik piše i u FILE."
 
-#: mcomix/run.py:143
 msgid ""
 "You do not have the required versions of GTK 4.0 and PyGObject installed."
 msgstr "Nemate instalirane potrebne inačice GTK-a 4.0 i PyGObjecta."
 
-#: mcomix/run.py:147
 msgid "No version of GObject was found on your system."
 msgstr "Na sustavu nije pronađena nijedna inačica GObjecta."
 
-#: mcomix/run.py:148
 msgid "This error might be caused by missing GTK+ libraries."
 msgstr "Ovu grešku možda uzrokuju nedostajuće GTK+ biblioteke."
 
-#: mcomix/run.py:155
 msgid ""
 "You don't have the required version of the Python Imaging Library Fork "
 "(Pillow) installed."
 msgstr ""
 "Nemate instaliranu potrebnu inačicu Python Imaging Library Forka (Pillow)."
 
-#: mcomix/run.py:156
 #, python-format
 msgid "Installed Pillow version is: %s"
 msgstr "Instalirana inačica Pillowa: %s"
 
-#: mcomix/run.py:157
 #, python-format
 msgid "Required Pillow version is: %s or higher"
 msgstr "Potrebna inačica Pillowa: %s ili novija"
 
-#: mcomix/run.py:161
 #, python-format
 msgid "Python Imaging Library Fork (Pillow) %s or higher is required."
 msgstr "Potreban je Python Imaging Library Fork (Pillow) %s ili noviji."
 
-#: mcomix/run.py:162
 msgid "No version of the Python Imaging Library was found on your system."
 msgstr "Na sustavu nije pronađena nijedna inačica Python Imaging Libraryja."
 
-#: mcomix/save_progress.py:113
 #, python-format
 msgid "Writing \"%s\""
 msgstr "Zapisivanje „%s“"
 
-#: mcomix/shrink_dialog.py:118
 msgid ""
 "Each page taller than the limit is made as high as the limit and stored as a "
 "WebP at the quality set here. Such pages lose detail. A long strip, far "
@@ -3239,31 +2555,25 @@ msgstr ""
 "Duga traka, mnogo viša nego šira, procjenjuje se samo po širini. Svaka "
 "zapisana knjiga ide u smeće kakva je bila, odakle se može vratiti."
 
-#: mcomix/shrink_dialog.py:134
 msgid "Page _height limit, in pixels:"
 msgstr "Ograničenje _visine stranice, u pikselima:"
 
 #
 # File: src/preferences.py, line: 143
-#: mcomix/shrink_dialog.py:135
 msgid "WebP _quality:"
 msgstr "_Kvaliteta WebP-a:"
 
-#: mcomix/shrink_dialog.py:136
 msgid "_Least saving to tick a book, in percent:"
 msgstr "Najmanja _ušteda za označavanje knjige, u postocima:"
 
-#: mcomix/shrink_dialog.py:146
 msgid "Also make the other pages smaller without loss"
 msgstr "Također smanji ostale stranice bez gubitka"
 
 #
 # File: src/library.py, line: 910
-#: mcomix/shrink_dialog.py:174
 msgid "_Find Books"
 msgstr "_Pronađi knjige"
 
-#: mcomix/shrink_dialog.py:193
 #, python-format
 msgid "There is no trash for %d of these books."
 msgid_plural "There is no trash for %d of these books."
@@ -3271,30 +2581,21 @@ msgstr[0] "Za %d od ovih knjiga nema smeća."
 msgstr[1] "Za %d od ovih knjiga nema smeća."
 msgstr[2] "Za %d od ovih knjiga nema smeća."
 
-#: mcomix/shrink_dialog.py:200
 msgid "Move the originals to a trash folder MComix makes"
 msgstr "Premjesti izvornike u smeće koje izrađuje MComix"
 
-#: mcomix/shrink_dialog.py:203
 msgid "Do not shrink these books"
 msgstr "Ne smanjuj ove knjige"
 
-#: mcomix/shrink_dialog.py:205
 msgid "Delete the originals permanently"
 msgstr "Obriši izvornike trajno"
 
-#: mcomix/shrink_dialog.py:259 mcomix/webp_dialog.py:292
-#: mcomix/library/add_progress_dialog.py:57
-#: mcomix/library/book_check_dialog.py:65
-#: mcomix/library/duplicates_dialog.py:166
 msgid "_Stop"
 msgstr "_Zaustavi"
 
-#: mcomix/shrink_dialog.py:306 mcomix/webp_dialog.py:429
 msgid "open in the main window"
 msgstr "otvoreno u glavnom prozoru"
 
-#: mcomix/shrink_dialog.py:348
 #, python-format
 msgid ""
 "%(book)s: %(pages)d page over the limit, about %(size)s (%(share)d%%) smaller"
@@ -3311,7 +2612,6 @@ msgstr[2] ""
 "%(book)s: %(pages)d stranica iznad ograničenja, oko %(size)s (%(share)d%%) "
 "manje"
 
-#: mcomix/shrink_dialog.py:359
 msgid ""
 "Shrinking it saves a smaller share of the book than the least set for a book "
 "to be ticked."
@@ -3319,11 +2619,9 @@ msgstr ""
 "Smanjivanje štedi manji dio knjige od najmanjeg postavljenog za označavanje "
 "knjige."
 
-#: mcomix/shrink_dialog.py:373
 msgid "_Shrink"
 msgstr "_Smanji"
 
-#: mcomix/shrink_dialog.py:385
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
@@ -3335,7 +2633,6 @@ msgstr[1] ""
 msgstr[2] ""
 "%(count)d knjiga ima stranice iznad ograničenja, oko %(size)s uštede"
 
-#: mcomix/shrink_dialog.py:398
 #, python-format
 msgid "%d original will be deleted permanently"
 msgid_plural "%d originals will be deleted permanently"
@@ -3343,11 +2640,9 @@ msgstr[0] "%d izvornik bit će trajno obrisan"
 msgstr[1] "%d izvornika bit će trajno obrisana"
 msgstr[2] "%d izvornika bit će trajno obrisano"
 
-#: mcomix/shrink_dialog.py:433
 msgid "Not enough room to keep the books as they were"
 msgstr "Nema dovoljno mjesta da se knjige zadrže kakve su bile"
 
-#: mcomix/shrink_dialog.py:434
 #, python-format
 msgid ""
 "The books shrunk take about %(needed)s on the disk, which has %(free)s free: "
@@ -3360,286 +2655,228 @@ msgstr ""
 "se ono ne isprazni. Trajno brisanje oslobađa njihov prostor kako se svaka "
 "knjiga zapiše."
 
-#: mcomix/shrink_dialog.py:442
 msgid "_Delete Originals Permanently"
 msgstr "_Obriši izvornike trajno"
 
 #
 # File: src/preferences.py, line: 279
-#: mcomix/slideshow.py:91
 msgid "Stop slideshow"
 msgstr "Zaustavi prezentaciju"
 
-#: mcomix/status.py:321
 msgid "Show page numbers"
 msgstr "Prikaži brojeve stranica"
 
-#: mcomix/status.py:322
 msgid "Show file numbers"
 msgstr "Prikaži brojeve datoteka"
 
-#: mcomix/status.py:323
 msgid "Show resolution"
 msgstr "Prikaži razlučivost"
 
-#: mcomix/status.py:324
 msgid "Show path"
 msgstr "Prikaži putanju"
 
-#: mcomix/status.py:325
 msgid "Show filename"
 msgstr "Prikaži naziv datoteke"
 
-#: mcomix/status.py:326
 msgid "Show filesize"
 msgstr "Prikaži veličinu datoteke"
 
-#: mcomix/status.py:327
 msgid "Show date modified"
 msgstr "Prikaži datum izmjene"
 
-#: mcomix/status.py:364
 msgid "Copy file name"
 msgstr "Kopiraj naziv datoteke"
 
-#: mcomix/status.py:365
 msgid "Copy path"
 msgstr "Kopiraj putanju"
 
 #
 # File: src/archive.py, line: 301
-#: mcomix/strings.py:9 mcomix/strings.py:18
 msgid "ZIP archive"
 msgstr "ZIP arhiva"
 
 #
 # File: src/archive.py, line: 305
-#: mcomix/strings.py:10
 msgid "RAR archive"
 msgstr "RAR arhiva"
 
 #
 # File: src/archive.py, line: 302
-#: mcomix/strings.py:11
 msgid "Tar archive"
 msgstr "Tar arhiva"
 
 #
 # File: src/archive.py, line: 303
-#: mcomix/strings.py:12
 msgid "Gzip compressed tar archive"
 msgstr "Tar arhiva sažeta programom Gzip"
 
 #
 # File: src/archive.py, line: 304
-#: mcomix/strings.py:13
 msgid "Bzip2 compressed tar archive"
 msgstr "Tar arhiva sažeta programom Bzip2"
 
 #
 # File: src/archive.py, line: 303
-#: mcomix/strings.py:14
 msgid "XZ compressed tar archive"
 msgstr "Tar arhiva sažeta xz-om"
 
-#: mcomix/strings.py:15
 msgid "PDF document"
 msgstr "PDF dokument"
 
-#: mcomix/strings.py:16
 msgid "7z archive"
 msgstr "7z arhiva"
 
-#: mcomix/strings.py:17
 msgid "LHA archive"
 msgstr "LHA arhiva"
 
-#: mcomix/strings.py:19
 msgid "MobiPocket ebook"
 msgstr "MobiPocket e-knjiga"
 
-#: mcomix/strings.py:20
 msgid "DjVu document"
 msgstr "DjVu dokument"
 
-#: mcomix/strings.py:21
 msgid "Kindle KFX ebook"
 msgstr "Kindle KFX e-knjiga"
 
-#: mcomix/strings.py:22
 msgid "EPUB ebook"
 msgstr "EPUB e-knjiga"
 
-#: mcomix/strings.py:23
 msgid "TIFF document"
 msgstr "TIFF dokument"
 
-#: mcomix/strings.py:27
 msgid "Original vision/developer of Comix"
 msgstr "Izvorna zamisao i autor Comixa"
 
-#: mcomix/strings.py:28 mcomix/strings.py:29 mcomix/strings.py:30
-#: mcomix/strings.py:31
 msgid "MComix developer"
 msgstr "Razvijatelj MComixa"
 
 #
 # File: src/about.py, line: 77
-#: mcomix/strings.py:34 mcomix/strings.py:35 mcomix/strings.py:36
-#: mcomix/strings.py:37
 msgid "Simplified Chinese translation"
 msgstr "Pojednostavljeni kineski prijevod"
 
 #
 # File: src/about.py, line: 78
-#: mcomix/strings.py:38 mcomix/strings.py:39
 msgid "Spanish translation"
 msgstr "Španjolski prijevod"
 
 #
 # File: src/about.py, line: 79
-#: mcomix/strings.py:40
 msgid "Brazilian Portuguese translation"
 msgstr "Brazilsko portugalski prijevod"
 
 #
 # File: src/about.py, line: 81
-#: mcomix/strings.py:41
 msgid "German translation and Nautilus thumbnailer"
 msgstr "Njemački prijevod i Nautilus-ov program za prikazivanje sličica"
 
 #
 # File: src/about.py, line: 94
-#: mcomix/strings.py:42
 msgid "German translation"
 msgstr "Njemački prijevod"
 
 #
 # File: src/about.py, line: 82
-#: mcomix/strings.py:43 mcomix/strings.py:44 mcomix/strings.py:45
 msgid "Italian translation"
 msgstr "Talijanski prijevod"
 
 #
 # File: src/about.py, line: 83
-#: mcomix/strings.py:46
 msgid "Dutch translation"
 msgstr "Nizozemski prijevod"
 
 #
 # File: src/about.py, line: 84
-#: mcomix/strings.py:47 mcomix/strings.py:48 mcomix/strings.py:49
-#: mcomix/strings.py:50
 msgid "French translation"
 msgstr "Francuski prijevod"
 
-#: mcomix/strings.py:51 mcomix/strings.py:52
 msgid "Polish translation"
 msgstr "Poljski prijevod"
 
 #
 # File: src/about.py, line: 86
-#: mcomix/strings.py:53
 msgid "Greek translation"
 msgstr "Grčki prijevod"
 
 #
 # File: src/about.py, line: 87
-#: mcomix/strings.py:54
 msgid "Catalan translation"
 msgstr "Katalonski prijevod"
 
 #
 # File: src/about.py, line: 88
-#: mcomix/strings.py:55 mcomix/strings.py:56
 msgid "Traditional Chinese translation"
 msgstr "Tradicionalni kineski prijevod"
 
 #
 # File: src/about.py, line: 89
-#: mcomix/strings.py:57 mcomix/strings.py:58 mcomix/strings.py:59
 msgid "Japanese translation"
 msgstr "Japanski prijevod"
 
 #
 # File: src/about.py, line: 90
-#: mcomix/strings.py:60
 msgid "Hungarian translation"
 msgstr "Mađarski prijevod"
 
 #
 # File: src/about.py, line: 91
-#: mcomix/strings.py:61 mcomix/strings.py:62
 msgid "Russian translation"
 msgstr "Ruski prijevod"
 
 #
 # File: src/about.py, line: 92
-#: mcomix/strings.py:63
 msgid "Croatian translation"
 msgstr "Hrvatski prijevod"
 
 #
 # File: src/about.py, line: 93
-#: mcomix/strings.py:64 mcomix/strings.py:65 mcomix/strings.py:66
 msgid "Korean translation"
 msgstr "Korejski prijevod"
 
 #
 # File: src/about.py, line: 94
-#: mcomix/strings.py:67
 msgid "Persian translation"
 msgstr "Perzijski prijevod"
 
 #
 # File: src/about.py, line: 95
-#: mcomix/strings.py:68
 msgid "Indonesian translation"
 msgstr "Indoneški prijevod"
 
 #
 # File: src/about.py, line: 96
-#: mcomix/strings.py:69
 msgid "Czech translation"
 msgstr "Češki prijevod"
 
-#: mcomix/strings.py:70
 msgid "Ukrainian translation"
 msgstr "Ukrajinski prijevod"
 
 #
 # File: src/about.py, line: 82
-#: mcomix/strings.py:71
 msgid "Galician translation"
 msgstr "Galicijski prijevod"
 
-#: mcomix/strings.py:72 mcomix/strings.py:73
 msgid "Swedish translation"
 msgstr "Švedski prijevod"
 
 #
 # File: src/about.py, line: 86
-#: mcomix/strings.py:74
 msgid "Hebrew translation"
 msgstr "Hebrejski prijevod"
 
 #
 # File: src/about.py, line: 82
-#: mcomix/strings.py:75
 msgid "Lithuanian translation"
 msgstr "Litavski prijevod"
 
 #
 # File: src/about.py, line: 97
-#: mcomix/strings.py:78
 msgid "Icon design"
 msgstr "Dizajn ikona"
 
-#: mcomix/strings.py:79
 msgid "Vector icon"
 msgstr "Vektorska ikona"
 
-#: mcomix/thumbnail_tools.py:745
 #, python-format
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! Nije moguće spremiti sličicu „%(thumbpath)s”: %(error)s"
@@ -3647,43 +2884,33 @@ msgstr "! Nije moguće spremiti sličicu „%(thumbpath)s”: %(error)s"
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
-#: mcomix/ui.py:451 mcomix/library/book_area.py:383
 msgid "_Copy"
 msgstr "_Kopiraj"
 
-#: mcomix/ui.py:451
 msgid "Copies the current page to clipboard."
 msgstr "Kopira trenutnu stranicu u međuspremnik."
 
-#: mcomix/ui.py:453
 msgid "_Copy page"
 msgstr "Kopir_aj stranicu"
 
-#: mcomix/ui.py:454
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Kopira u međuspremnik stranicu nad kojom je izbornik otvoren."
 
-#: mcomix/ui.py:456
 msgid "_Delete"
 msgstr "Ob_riši"
 
-#: mcomix/ui.py:456
 msgid "Deletes the current file or archive from disk."
 msgstr "Briše trenutnu datoteku ili arhivu s diska."
 
-#: mcomix/ui.py:461 mcomix/ui.py:464
 msgid "Shows the open file in the file manager."
 msgstr "Prikazuje otvorenu datoteku u pregledniku datoteka."
 
-#: mcomix/ui.py:467
 msgid "Renames the page the menu was opened over."
 msgstr "Preimenuje stranicu nad kojom je izbornik otvoren."
 
-#: mcomix/ui.py:469
 msgid "Save rotation to _file"
 msgstr "Spremi okretan_je u datoteku"
 
-#: mcomix/ui.py:470
 msgid ""
 "Turns the picture in its file as the page is shown turned, without loss. "
 "JPEG pictures only. In an archive, the change is written when the archive is "
@@ -3692,27 +2919,21 @@ msgstr ""
 "Okreće sliku u njezinoj datoteci kako je stranica prikazana okrenuta, bez "
 "gubitka. Samo JPEG slike. U arhivu se promjena zapisuje kad se arhiv spremi."
 
-#: mcomix/ui.py:472
 msgid "Rename arc_hive…"
 msgstr "Preimenuj ar_hivu…"
 
-#: mcomix/ui.py:474 mcomix/library/book_area.py:393
 msgid "Make pages smaller _without loss…"
 msgstr "Smanji stranice bez _gubitka…"
 
-#: mcomix/ui.py:476 mcomix/library/book_area.py:395
 msgid "Shrin_k oversized pages…"
 msgstr "S_manji prevelike stranice…"
 
-#: mcomix/ui.py:478 mcomix/library/book_area.py:397
 msgid "Repack as _ZIP…"
 msgstr "Ponovno pakiraj u _format ZIP…"
 
-#: mcomix/ui.py:480
 msgid "_Delete page"
 msgstr "Izbri_ši stranicu"
 
-#: mcomix/ui.py:481
 msgid ""
 "Removes the page the menu was opened over from the book. The archive on disk "
 "is not changed until it is saved."
@@ -3720,273 +2941,216 @@ msgstr ""
 "Uklanja iz knjige stranicu iznad koje je izbornik otvoren. Arhiv na disku ne "
 "mijenja se dok se ne spremi."
 
-#: mcomix/ui.py:483
 msgid "_Remove bookmark"
 msgstr "_Makni oznaku"
 
-#: mcomix/ui.py:484
 msgid "Removes the bookmark of the page the menu was opened over."
 msgstr "Uklanja oznaku stranice nad kojom je izbornik otvoren."
 
-#: mcomix/ui.py:486
 msgid "Pu_t back pages picked out"
 msgstr "Poništi o_dabir stranica"
 
-#: mcomix/ui.py:487
 msgid "Puts back every page picked out with CTRL and a click."
 msgstr "Poništava odabir svih stranica odabranih s CTRL i klikom."
 
-#: mcomix/ui.py:490
 msgid "Takes back the last page removed from the book."
 msgstr "Vraća posljednju stranicu uklonjenu iz knjige."
 
-#: mcomix/ui.py:493
 msgid "Removes again the page the last undo brought back."
 msgstr "Ponovno uklanja stranicu koju je posljednje poništavanje vratilo."
 
 #
 # File: src/ui.py, line: 34
-#: mcomix/ui.py:495
 msgid "_Next page"
 msgstr "_Sljedeća stranica"
 
 #
 # File: src/ui.py, line: 36
-#: mcomix/ui.py:496
 msgid "_Previous page"
 msgstr "_Prethodna stranica"
 
 #
 # File: src/ui.py, line: 38
-#: mcomix/ui.py:497
 msgid "_First page"
 msgstr "P_rva stranica"
 
 #
 # File: src/ui.py, line: 40
-#: mcomix/ui.py:498
 msgid "_Last page"
 msgstr "_Zadnja stranica"
 
-#: mcomix/ui.py:499
 msgid "_Go to page…"
 msgstr "_Idi na stranicu…"
 
-#: mcomix/ui.py:499
 msgid "Go to page…"
 msgstr "Idi na stranicu…"
 
-#: mcomix/ui.py:506
 msgid "Re_fresh"
 msgstr "Os_vježi"
 
-#: mcomix/ui.py:506
 msgid "Reloads the currently opened files or archive."
 msgstr "Ponovno učitava otvorene datoteke ili arhivu."
 
-#: mcomix/ui.py:508
 msgid "Next _book"
 msgstr "Sljedeća _knjiga"
 
-#: mcomix/ui.py:509
 msgid "Previous b_ook"
 msgstr "Pr_ethodna knjiga"
 
-#: mcomix/ui.py:512
 msgid "Zoom _in"
 msgstr "_Uvećaj"
 
 #
 # File: src/ui.py, line: 44
-#: mcomix/ui.py:513
 msgid "Zoom _out"
 msgstr "_Smanji"
 
-#: mcomix/ui.py:514
 msgid "_Normal size"
 msgstr "_Normalna veličina"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
-#: mcomix/ui.py:519
 msgctxt "File menu"
 msgid "_Close"
 msgstr "_Zatvori"
 
-#: mcomix/ui.py:519
 msgid "Closes all opened files."
 msgstr "Zatvara sve otvorene datoteke."
 
 #
 # File: src/ui.py, line: 50
-#: mcomix/ui.py:520
 msgid "_Quit"
 msgstr "Iz_laz"
 
-#: mcomix/ui.py:521
 msgid "_Save and quit"
 msgstr "_Spremi i izađi"
 
-#: mcomix/ui.py:521
 msgid ""
 "Quits and restores the currently opened file next time the program starts."
 msgstr "Izlazi i vraća otvorenu datoteku pri sljedećem pokretanju programa."
 
-#: mcomix/ui.py:523 mcomix/ui.py:617 mcomix/ui.py:619
 msgid "_Rotate 90° clockwise"
 msgstr "_Okreni za 90 stupnjeva u smjeru kazaljke na satu"
 
 #
 # File: src/ui.py, line: 54
-#: mcomix/ui.py:524
 msgid "Rotate _180°"
 msgstr "Okreni za 180 _stupnjeva"
 
-#: mcomix/ui.py:525 mcomix/ui.py:618 mcomix/ui.py:620
 msgid "Rotat_e 90° anticlockwise"
 msgstr "Okre_ni za 90 stupnjeva obrnuto od smjera kazaljke na satu"
 
 #
 # File: src/ui.py, line: 58
-#: mcomix/ui.py:526
 msgid "Fli_p horizontally"
 msgstr "Okreni _vodoravno"
 
 #
 # File: src/ui.py, line: 60
-#: mcomix/ui.py:527
 msgid "Flip _vertically"
 msgstr "O_kreni okomito"
 
-#: mcomix/ui.py:528 mcomix/ui.py:530
 msgid "Save page _as…"
 msgstr "Spremi stranicu _kao…"
 
-#: mcomix/ui.py:530
 msgid "Saves the page the menu was opened over."
 msgstr "Sprema stranicu nad kojom je izbornik otvoren."
 
-#: mcomix/ui.py:532
 msgid "_Zoom"
 msgstr "Uve_ćanje"
 
-#: mcomix/ui.py:533
 msgid "_Recent"
 msgstr "_Nedavno"
 
 #
 # File: src/ui.py, line: 64
-#: mcomix/ui.py:534 mcomix/ui.py:535
 msgid "_Bookmarks"
 msgstr "_Oznake"
 
 #
 # File: src/ui.py, line: 65
-#: mcomix/ui.py:536
 msgid "T_oolbars"
 msgstr "Alatne _trake"
 
 #
 # File: src/ui.py, line: 66
-#: mcomix/ui.py:537
 msgid "_Edit"
 msgstr "_Uredi"
 
 #
 # File: src/ui.py, line: 63
-#: mcomix/ui.py:538 mcomix/ui.py:539
 msgid "Open _with"
 msgstr "Otvori pomo_ću"
 
-#: mcomix/ui.py:541
 msgid "Mo_ve to"
 msgstr "_Premjesti u"
 
-#: mcomix/ui.py:542 mcomix/ui.py:544
 msgid "Moves the file, or the archive the page is in, to another folder."
 msgstr ""
 "Premješta datoteku, ili arhivu u kojoj je stranica, u drugi direktorij."
 
-#: mcomix/ui.py:543
 msgid "_Move to"
 msgstr "P_remjesti u"
 
 #
 # File: src/ui.py, line: 67
-#: mcomix/ui.py:545
 msgid "_File"
 msgstr "_Datoteka"
 
 #
 # File: src/ui.py, line: 68
-#: mcomix/ui.py:546 mcomix/ui.py:547
 msgid "_View"
 msgstr "_Prikaz"
 
-#: mcomix/ui.py:550
 msgid "_Image"
 msgstr "_Slika"
 
-#: mcomix/ui.py:559 mcomix/library/book_area.py:499
 msgid "Free up space"
 msgstr "Oslobodi prostor"
 
 #
 # File: src/ui.py, line: 70
-#: mcomix/ui.py:560
 msgid "_Help"
 msgstr "Po_moć"
 
-#: mcomix/ui.py:561
 msgid "_Manual"
 msgstr "_Priručnik"
 
-#: mcomix/ui.py:563
 msgid "_Auto-rotate image"
 msgstr "_Automatski rotiraj sliku"
 
-#: mcomix/ui.py:564
 msgid "…when width exceeds height"
 msgstr "…kad širina premaši visinu"
 
-#: mcomix/ui.py:565
 msgid "…when height exceeds width"
 msgstr "…kad visina premaši širinu"
 
 #
 # File: src/ui.py, line: 75
-#: mcomix/ui.py:569
 msgid "_Fullscreen"
 msgstr "_Preko cijelog zaslona"
 
-#: mcomix/ui.py:569
 msgid "Fullscreen mode"
 msgstr "Način cijelog zaslona"
 
 #
 # File: src/ui.py, line: 77
-#: mcomix/ui.py:570
 msgid "_Double page mode"
 msgstr "Prikaz _dvostrukih stranica"
 
-#: mcomix/ui.py:571
 msgid "_Title page alone"
 msgstr "_Naslovnica zasebno"
 
-#: mcomix/ui.py:572
 msgid "Skip this page"
 msgstr "Preskoči ovu stranicu"
 
-#: mcomix/ui.py:573
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "Preskače ovu stranicu pri listanju. Knjiga se ne mijenja."
 
-#: mcomix/ui.py:575
 msgid "Show this page alone"
 msgstr "Prikaži ovu stranicu samu"
 
-#: mcomix/ui.py:576
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
 "anew."
@@ -3994,11 +3158,9 @@ msgstr ""
 "Prikazuje ovu stranicu samu u prikazu dvostrukih stranica. Stranice nakon "
 "nje sparuju se iznova."
 
-#: mcomix/ui.py:578
 msgid "Cover in the library"
 msgstr "Naslovnica u biblioteci"
 
-#: mcomix/ui.py:579
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."
 msgstr ""
@@ -4007,68 +3169,55 @@ msgstr ""
 
 #
 # File: src/ui.py, line: 79
-#: mcomix/ui.py:581
 msgid "_Toolbar"
 msgstr "_Alatna traka"
 
 #
 # File: src/ui.py, line: 81
-#: mcomix/ui.py:582
 msgid "_Menubar"
 msgstr "_Izbornici"
 
 #
 # File: src/ui.py, line: 83
-#: mcomix/ui.py:583
 msgid "St_atusbar"
 msgstr "S_tanje"
 
 #
 # File: src/ui.py, line: 85
-#: mcomix/ui.py:584
 msgid "S_crollbars"
 msgstr "Kli_zači"
 
 #
 # File: src/ui.py, line: 87
-#: mcomix/ui.py:585
 msgid "Th_umbnails"
 msgstr "Sliči_ce"
 
 #
 # File: src/ui.py, line: 89
-#: mcomix/ui.py:586
 msgid "H_ide all"
 msgstr "_Sakrij sve"
 
 #
 # File: src/ui.py, line: 91
-#: mcomix/ui.py:587
 msgid "_Manga mode"
 msgstr "_Manga prikaz"
 
-#: mcomix/ui.py:588
 msgid "_Continuous mode"
 msgstr "Nep_rekinuti prikaz"
 
-#: mcomix/ui.py:589
 msgid "Invert smart scrolling direction."
 msgstr "Invertira smjer pametnog pomicanja."
 
-#: mcomix/ui.py:590
 msgid "_Shuffle books"
 msgstr "_Nasumičan redoslijed knjiga"
 
-#: mcomix/ui.py:590
 msgid "Next and Previous book open the books of the folder in random order."
 msgstr ""
 "Sljedeća i Prethodna knjiga otvaraju knjige iz mape nasumičnim redoslijedom."
 
-#: mcomix/ui.py:592
 msgid "Books in library o_rder"
 msgstr "Knjige redoslijedom _biblioteke"
 
-#: mcomix/ui.py:592
 msgid ""
 "Next and Previous book open the books the library showed, in its order, "
 "instead of the folder's."
@@ -4078,209 +3227,167 @@ msgstr ""
 
 #
 # File: src/ui.py, line: 93
-#: mcomix/ui.py:594
 msgid "_Keep transformation"
 msgstr "_Zadrži transformaciju"
 
-#: mcomix/ui.py:594
 msgid "Keeps the currently selected transformation for the next pages."
 msgstr "Zadržava odabranu transformaciju za sljedeće stranice."
 
 #
 # File: src/ui.py, line: 95
-#: mcomix/ui.py:596
 msgid "Start slid_eshow"
 msgstr "P_okreni prezentaciju"
 
 #
 # File: src/ui.py, line: 97
-#: mcomix/ui.py:597
 msgid "Magnifying _lens"
 msgstr "Pov_ećalo"
 
-#: mcomix/ui.py:598
 msgid "Stretch images to fit to the screen, depending on zoom mode."
 msgstr "Rasteže slike do veličine zaslona, ovisno o načinu uvećanja."
 
-#: mcomix/ui.py:600
 msgid "Cut off the plain margins around each page."
 msgstr "Obrezuje prazne rubove oko svake stranice."
 
 #
 # File: src/ui.py, line: 101
-#: mcomix/ui.py:607
 msgid "_Best fit mode"
 msgstr "_Najbolje pristajanje"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/ui.py:608
 msgid "Fit _width mode"
 msgstr "Pri_lagodi širini"
 
 #
 # File: src/ui.py, line: 105
-#: mcomix/ui.py:609
 msgid "Fit _height mode"
 msgstr "Prilagodi _visini"
 
 #
 # File: src/ui.py, line: 103
-#: mcomix/ui.py:610
 msgid "Fit _size mode"
 msgstr "N_ačin prilagodbe veličini"
 
 #
 # File: src/ui.py, line: 107
-#: mcomix/ui.py:611
 msgid "M_anual zoom mode"
 msgstr "R_učno uvećanje"
 
 #
 # File: src/ui.py, line: 113
-#: mcomix/ui.py:624
 msgid "A_bout"
 msgstr "O pro_gramu"
 
-#: mcomix/ui.py:627
 msgid "Co_mments…"
 msgstr "Ko_mentari…"
 
-#: mcomix/ui.py:630
 msgid "Proper_ties"
 msgstr "Svo_jstva"
 
 #
 # File: src/ui.py, line: 128
-#: mcomix/ui.py:633
 msgid "_Preferences"
 msgstr "Po_stavke"
 
-#: mcomix/ui.py:634
 msgid "_Keyboard shortcuts"
 msgstr "Prečaci _tipkovnice"
 
 #
 # File: src/ui.py, line: 117
-#: mcomix/ui.py:639
 msgid "_Edit archive…"
 msgstr "_Uredi arhivu…"
 
-#: mcomix/ui.py:639
 msgid "Opens the archive editor."
 msgstr "Otvara uređivač arhive."
 
 #
 # File: src/ui.py, line: 119
-#: mcomix/ui.py:641
 msgid "_Open…"
 msgstr "O_tvori…"
 
-#: mcomix/ui.py:642
 msgid "Enha_nce image…"
 msgstr "_Poboljšaj sliku…"
 
 #
 # File: src/ui.py, line: 132
-#: mcomix/ui.py:645
 msgid "_Library…"
 msgstr "_Biblioteka…"
 
-#: mcomix/ui.py:764
 #, python-format
 msgid "Could not open the manual: %s"
 msgstr "Nije moguće otvoriti priručnik: %s"
 
 #. TRANSLATORS: Why a book was left as it was, after "3 books left as
 #. they were: ". So are the others here and "open in the main window".
-#: mcomix/webp_books.py:174
 msgid "split into volumes"
 msgstr "podijeljeno u sveske"
 
-#: mcomix/webp_books.py:177 mcomix/library/book_check.py:34
 msgid "damaged, or not an archive"
 msgstr "oštećeno ili nije arhiva"
 
 #. TRANSLATORS: Why a book was left as it was, as the others;
 #. %s is a format, such as "PDF document".
-#: mcomix/webp_books.py:183
 #, python-format
 msgid "not an archive of picture files: %s"
 msgstr "nije arhiva slikovnih datoteka: %s"
 
-#: mcomix/webp_books.py:188
 #, python-format
 msgid "a format MComix does not write: %s"
 msgstr "format koji MComix ne zapisuje: %s"
 
-#: mcomix/webp_books.py:192
 #, python-format
 msgid "the %s program that writes the format is not installed"
 msgstr "program %s koji zapisuje taj format nije instaliran"
 
-#: mcomix/webp_books.py:196 mcomix/library/book_check.py:36
 msgid "nothing installed here reads the format"
 msgstr "ovdje nije instalirano ništa što čita taj format"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:217 mcomix/webp_books.py:224 mcomix/webp_books.py:340
 msgid "no page over the limit"
 msgstr "nijedna stranica iznad ograničenja"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:327 mcomix/webp_books.py:547
 msgid "a ZIP already, no smaller packed again"
 msgstr "već je ZIP, ponovno pakiran nije manji"
 
-#: mcomix/webp_books.py:341
 msgid "no pages"
 msgstr "nema stranica"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:352
 msgid "a file in it could not be read, and would be lost"
 msgstr "jedna datoteka u njoj ne može se pročitati i izgubila bi se"
 
-#: mcomix/webp_books.py:384
 msgid "no page made smaller"
 msgstr "nijedna stranica nije smanjena"
 
 #. TRANSLATORS: Why a book was left as it was, as the others; %s is
 #. a file name, such as "Book.cbz".
-#: mcomix/webp_books.py:408 mcomix/webp_books.py:489 mcomix/webp_books.py:553
 #, python-format
 msgid "%s is there already"
 msgstr "%s već postoji"
 
-#: mcomix/webp_books.py:416
 #, python-format
 msgid "the trash refused it: %s"
 msgstr "smeće ju je odbilo: %s"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:456
 msgid "there is no trash for it"
 msgstr "za nju nema smeća"
 
 #. TRANSLATORS: Why a book was left as it was, as the others.
-#: mcomix/webp_books.py:485
 msgid "a symbolic link, which would no longer lead to it"
 msgstr "simbolička poveznica, koja više ne bi vodila do nje"
 
-#: mcomix/webp_books.py:624 mcomix/webp_books.py:653 mcomix/webp_books.py:659
-#: mcomix/webp_books.py:694 mcomix/library/book_check.py:38
 msgid "encrypted"
 msgstr "šifrirano"
 
-#: mcomix/webp_books.py:626
 msgid "archives inside"
 msgstr "sadrži druge arhive"
 
-#: mcomix/webp_books.py:634
 msgid "no PNG, GIF or JPEG pages"
 msgstr "nema PNG, GIF ni JPEG stranica"
 
-#: mcomix/webp_dialog.py:131
 #, python-format
 msgid "Repack %d book as a ZIP?"
 msgid_plural "Repack %d books as ZIP?"
@@ -4288,7 +3395,6 @@ msgstr[0] "Ponovno pakirati %d knjigu kao ZIP?"
 msgstr[1] "Ponovno pakirati %d knjige kao ZIP?"
 msgstr[2] "Ponovno pakirati %d knjiga kao ZIP?"
 
-#: mcomix/webp_dialog.py:133
 msgid ""
 "Each book is written again as a ZIP, with every file in it as it was: pages "
 "already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
@@ -4302,11 +3408,9 @@ msgstr ""
 "i .zip umjesto svakog drugog nastavka. ZIP se zamjenjuje ako time ispadne "
 "manji ili brži za čitanje."
 
-#: mcomix/webp_dialog.py:139
 msgid "_Repack"
 msgstr "_Pakiraj"
 
-#: mcomix/webp_dialog.py:142
 #, python-format
 msgid "Make the pages of %d book smaller?"
 msgid_plural "Make the pages of %d books smaller?"
@@ -4314,7 +3418,6 @@ msgstr[0] "Smanjiti stranice %d knjige?"
 msgstr[1] "Smanjiti stranice %d knjige?"
 msgstr[2] "Smanjiti stranice %d knjiga?"
 
-#: mcomix/webp_dialog.py:144
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
 "lossless WebP and every JPEG page optimised without loss. Some other comic "
@@ -4324,23 +3427,18 @@ msgstr ""
 "manja kao WebP bez gubitka, a svaka JPEG stranica optimizirana bez gubitka. "
 "Neki drugi čitači stripova ne mogu prikazati WebP stranice."
 
-#: mcomix/webp_dialog.py:148
 msgid "_Make Smaller"
 msgstr "_Smanji"
 
-#: mcomix/webp_dialog.py:152
 msgid "Also write books that have damaged files, leaving those files out"
 msgstr "Zapiši i knjige s oštećenim datotekama, bez tih datoteka"
 
-#: mcomix/webp_dialog.py:183
 msgid "Also make the pages smaller without loss"
 msgstr "Također smanji stranice bez gubitka"
 
-#: mcomix/webp_dialog.py:191
 msgid "Also repack each book as a ZIP"
 msgstr "Također prepakiraj svaku knjigu kao ZIP"
 
-#: mcomix/webp_dialog.py:219
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
 msgid_plural "%(count)d books left as they were: %(reason)s"
@@ -4348,7 +3446,6 @@ msgstr[0] "%(count)d knjiga ostavljena nepromijenjena: %(reason)s"
 msgstr[1] "%(count)d knjige ostavljene nepromijenjene: %(reason)s"
 msgstr[2] "%(count)d knjiga ostavljeno nepromijenjeno: %(reason)s"
 
-#: mcomix/webp_dialog.py:232
 #, python-format
 msgid "Stopped with %d book not yet looked at"
 msgid_plural "Stopped with %d books not yet looked at"
@@ -4356,19 +3453,15 @@ msgstr[0] "Zaustavljeno, %d knjiga još nije pregledana"
 msgstr[1] "Zaustavljeno, %d knjige još nisu pregledane"
 msgstr[2] "Zaustavljeno, %d knjiga još nije pregledano"
 
-#: mcomix/webp_dialog.py:255
 msgid "Shrinking pages"
 msgstr "Smanjivanje velikih stranica"
 
-#: mcomix/webp_dialog.py:256
 msgid "Repacking books as ZIP"
 msgstr "Ponovno pakiranje knjiga kao ZIP"
 
-#: mcomix/webp_dialog.py:257
 msgid "Making pages smaller"
 msgstr "Smanjivanje stranica"
 
-#: mcomix/webp_dialog.py:482
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -4376,11 +3469,9 @@ msgstr ""
 "Disk je pun. Knjige kakve su bile nalaze se u smeću, koje zauzima njihov "
 "prostor dok se ne isprazni."
 
-#: mcomix/webp_dialog.py:484
 msgid "The disk is full."
 msgstr "Disk je pun."
 
-#: mcomix/webp_dialog.py:491
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s larger"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
@@ -4388,7 +3479,6 @@ msgstr[0] "%(count)d knjiga pakirana kao ZIP, %(size)s veća"
 msgstr[1] "%(count)d knjige pakirane kao ZIP, %(size)s veće"
 msgstr[2] "%(count)d knjiga pakirano kao ZIP, %(size)s veće"
 
-#: mcomix/webp_dialog.py:497
 #, python-format
 msgid "%(count)d book shrunk, %(size)s smaller"
 msgid_plural "%(count)d books shrunk, %(size)s smaller"
@@ -4396,7 +3486,6 @@ msgstr[0] "%(count)d knjiga smanjena, %(size)s manje"
 msgstr[1] "%(count)d knjige smanjene, %(size)s manje"
 msgstr[2] "%(count)d knjiga smanjeno, %(size)s manje"
 
-#: mcomix/webp_dialog.py:500
 #, python-format
 msgid "%(count)d book repacked as ZIP, %(size)s smaller"
 msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
@@ -4404,7 +3493,6 @@ msgstr[0] "%(count)d knjiga pakirana kao ZIP, %(size)s manja"
 msgstr[1] "%(count)d knjige pakirane kao ZIP, %(size)s manje"
 msgstr[2] "%(count)d knjiga pakirano kao ZIP, %(size)s manje"
 
-#: mcomix/webp_dialog.py:505
 #, python-format
 msgid "%(count)d book stored with WebP pages, %(size)s smaller"
 msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
@@ -4412,7 +3500,6 @@ msgstr[0] "%(count)d knjiga spremljena s WebP stranicama, %(size)s manja"
 msgstr[1] "%(count)d knjige spremljene s WebP stranicama, %(size)s manje"
 msgstr[2] "%(count)d knjiga spremljeno s WebP stranicama, %(size)s manje"
 
-#: mcomix/webp_dialog.py:518
 #, python-format
 msgid "%d book stored without its damaged files"
 msgid_plural "%d books stored without their damaged files"
@@ -4420,7 +3507,6 @@ msgstr[0] "%d knjiga spremljena bez svojih oštećenih datoteka"
 msgstr[1] "%d knjige spremljene bez svojih oštećenih datoteka"
 msgstr[2] "%d knjiga spremljeno bez svojih oštećenih datoteka"
 
-#: mcomix/webp_dialog.py:532
 #, python-format
 msgid "%(count)d original moved to %(folder)s"
 msgid_plural "%(count)d originals moved to %(folder)s"
@@ -4428,7 +3514,6 @@ msgstr[0] "%(count)d izvornik premješten u %(folder)s"
 msgstr[1] "%(count)d izvornika premještena u %(folder)s"
 msgstr[2] "%(count)d izvornika premješteno u %(folder)s"
 
-#: mcomix/webp_dialog.py:572
 #, python-format
 msgid "About %d minute left"
 msgid_plural "About %d minutes left"
@@ -4436,54 +3521,43 @@ msgstr[0] "Preostala je otprilike %d minuta"
 msgstr[1] "Preostale su otprilike %d minute"
 msgstr[2] "Preostalo je otprilike %d minuta"
 
-#: mcomix/webp_dialog.py:605 mcomix/webp_dialog.py:662
 #, python-format
 msgid "Could not be written: %s"
 msgstr "Nije bilo moguće zapisati: %s"
 
-#: mcomix/webp_dialog.py:623
 msgid "_Save Log…"
 msgstr "_Spremi zapisnik…"
 
-#: mcomix/webp_dialog.py:628
 msgid "Collect Books with _Errors"
 msgstr "Skupi knjige s _greškama"
 
-#: mcomix/webp_dialog.py:676
 msgid "Save the log as"
 msgstr "Spremi zapisnik kao"
 
-#: mcomix/worker_thread.py:132
 #, python-format
 msgid "! Worker thread processing %(function)r failed: %(error)s"
 msgstr "! Radna dretva koja je obrađivala %(function)r nije uspjela: %(error)s"
 
-#: mcomix/archive/epub.py:283 mcomix/archive/kfx.py:1128
 #, python-format
 msgid "Could not open %s: it is protected by DRM."
 msgstr "Nemoguće otvoriti %s: zaštićena je DRM-om."
 
-#: mcomix/archive/kfx.py:1132
 #, python-format
 msgid "Could not open %s: it is not a Kindle book MComix can read."
 msgstr "Nemoguće otvoriti %s: nije Kindle knjiga koju MComix može čitati."
 
-#: mcomix/archive/password.py:110
 msgid "The archive is password-protected:"
 msgstr "Arhiva je zaštićena lozinkom:"
 
 #
 # File: src/library.py, line: 856
-#: mcomix/archive/password.py:112
 msgid "Please enter the password to continue:"
 msgstr "Unesite lozinku za nastavak:"
 
-#: mcomix/archive/sevenzip_external.py:321
 #, python-format
 msgid "Extraction of %(archivefile)s might have failed: %(error)s"
 msgstr "Raspakiravanje %(archivefile)s možda nije uspjelo: %(error)s"
 
-#: mcomix/archive/zip.py:214
 #, python-format
 msgid ""
 "%(filename)s's extracted size is %(actual_size)d bytes, but should be "
@@ -4494,7 +3568,6 @@ msgstr ""
 "bi biti %(expected_size)d bajtova. Arhiva je možda oštećena ili u "
 "nepodržanom formatu."
 
-#: mcomix/library/add_progress_dialog.py:41
 #, python-format
 msgid "Could not add %(count)d book to the library: %(names)s"
 msgid_plural "Could not add %(count)d books to the library: %(names)s"
@@ -4504,55 +3577,44 @@ msgstr[2] "U biblioteku nije moguće dodati %(count)d knjiga: %(names)s"
 
 #
 # File: src/library.py, line: 910
-#: mcomix/library/add_progress_dialog.py:56
 msgid "Adding books"
 msgstr "Dodajem knjige"
 
 #
 # File: src/library.py, line: 930
-#: mcomix/library/add_progress_dialog.py:78
 msgid "Added books:"
 msgstr "Dodane knjige:"
 
 #
 # File: src/library.py, line: 952
-#: mcomix/library/add_progress_dialog.py:127
 #, python-format
 msgid "Adding '%s'…"
 msgstr "Dodajem '%s'…"
 
-#: mcomix/library/backend.py:491
 #, python-format
 msgid "! Non-existent book #%i"
 msgstr "! Knjiga #%i ne postoji"
 
-#: mcomix/library/backend.py:555
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr "! Nije moguće dohvatiti naslovnicu knjige „%s”"
 
-#: mcomix/library/backend.py:858 mcomix/library/backend.py:871
-#: mcomix/library/backend.py:881 mcomix/library/backend.py:919
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
 msgstr "! Nije moguće dodati knjigu „%s” u biblioteku"
 
-#: mcomix/library/backend.py:950 mcomix/library/backend.py:1093
 #, python-format
 msgid "! Could not move book \"%s\" in the library"
 msgstr "! Nije moguće premjestiti knjigu „%s” u biblioteci"
 
-#: mcomix/library/backend.py:1143
 #, python-format
 msgid "! Could not add collection \"%s\""
 msgstr "! Nije moguće dodati zbirku „%s”"
 
-#: mcomix/library/backend.py:1175
 #, python-format
 msgid "! Could not add book %(book)s to collection %(collection)s"
 msgstr "! Nije moguće dodati knjigu %(book)s u zbirku %(collection)s"
 
-#: mcomix/library/backend.py:1202
 #, python-format
 msgid "! Could not rename collection to \"%s\""
 msgstr "! Nije moguće preimenovati zbirku u „%s”"
@@ -4560,185 +3622,140 @@ msgstr "! Nije moguće preimenovati zbirku u „%s”"
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
-#: mcomix/library/backend.py:1219 mcomix/library/backend.py:1221
 msgid "(Copy)"
 msgstr "(Kopiranje)"
 
-#: mcomix/library/backend.py:1713
 msgid "Could not determine library database version!"
 msgstr "Nije moguće utvrditi inačicu baze podataka biblioteke!"
 
-#: mcomix/library/backend.py:1766
 #, python-format
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Nadogradnja inačice baze podataka biblioteke s %(from)d na %(to)d."
 
 #
 # File: src/library.py, line: 202
-#: mcomix/library/backend_types.py:434 mcomix/library/book_area.py:539
-#: mcomix/library/collection_area.py:206 mcomix/library/control_area.py:95
-#: mcomix/library/shelf.py:235
 msgid "All books"
 msgstr "Sve knjige"
 
-#: mcomix/library/backend_types.py:681 mcomix/library/backend_types.py:693
 #, python-format
 msgid "! Could not scan for new books: %s"
 msgstr "! Nije moguće tražiti nove knjige: %s"
 
-#: mcomix/library/book_area.py:362
 msgid "Open among its fol_der's books"
 msgstr "Otvori među knjigama njegovog dir_ektorija"
 
-#: mcomix/library/book_area.py:364
 msgid "Open _without closing library"
 msgstr "Otvori _bez zatvaranja biblioteke"
 
-#: mcomix/library/book_area.py:366
 msgid "Open in a new w_indow"
 msgstr "Ot_vori u novom prozoru"
 
-#: mcomix/library/book_area.py:368
 msgid "_Mark as read"
 msgstr "Ozn_ači kao pročitano"
 
-#: mcomix/library/book_area.py:369
 msgid "Mark as u_nread"
 msgstr "Ozna_či kao nepročitano"
 
-#: mcomix/library/book_area.py:370 mcomix/library/collection_area.py:135
 msgid "_Add…"
 msgstr "_Dodaj…"
 
-#: mcomix/library/book_area.py:373
 msgid "Remove _from this collection"
 msgstr "Ukloni iz ove _zbirke"
 
-#: mcomix/library/book_area.py:375 mcomix/library/duplicates_dialog.py:76
 msgid "Remove from the _library"
 msgstr "Ukloni iz bib_lioteke"
 
-#: mcomix/library/book_area.py:377 mcomix/library/duplicates_dialog.py:77
 msgid "_Remove and move to the trash"
 msgstr "Ukloni i _premjesti u smeće"
 
-#: mcomix/library/book_area.py:382 mcomix/library/collection_area.py:141
 msgid "Clean _up"
 msgstr "Očis_ti"
 
-#: mcomix/library/book_area.py:387
 msgid "R_ename"
 msgstr "Pre_imenuj"
 
 #
 # File: src/ui.py, line: 121
-#: mcomix/library/book_area.py:390
 msgid "_Properties"
 msgstr "Svo_jstva"
 
-#: mcomix/library/book_area.py:400
 msgid "Find _duplicates…"
 msgstr "Pronađi d_uplikate…"
 
-#: mcomix/library/book_area.py:468
 msgid "Add to collection"
 msgstr "Dodaj u zbirku"
 
-#: mcomix/library/book_area.py:470
 msgid "Move to collection"
 msgstr "Premjesti u zbirku"
 
-#: mcomix/library/book_area.py:476
 msgid "Move _to"
 msgstr "P_remjesti u"
 
-#: mcomix/library/book_area.py:480
 msgid "Library books"
 msgstr "Knjige biblioteke"
 
-#: mcomix/library/book_area.py:498 mcomix/library/duplicates_dialog.py:503
 msgid "Remove"
 msgstr "Ukloni"
 
-#: mcomix/library/book_area.py:509
 msgid "Book name"
 msgstr "Naziv knjige"
 
-#: mcomix/library/book_area.py:510
 msgid "Full path"
 msgstr "Puna putanja"
 
-#: mcomix/library/book_area.py:512
 msgid "Pages"
 msgstr "Stranice"
 
-#: mcomix/library/book_area.py:513 mcomix/library/book_properties.py:102
 msgid "Date added"
 msgstr "Datum dodavanja"
 
-#: mcomix/library/book_area.py:514
 msgid "Date modified"
 msgstr "Datum izmjene"
 
-#: mcomix/library/book_area.py:515 mcomix/library/book_properties.py:106
 msgid "Last read"
 msgstr "Zadnje čitano"
 
-#: mcomix/library/book_area.py:516
 msgid "By hand"
 msgstr "Ručno"
 
-#: mcomix/library/book_area.py:525
 msgid "Huge"
 msgstr "Ogromna"
 
-#: mcomix/library/book_area.py:526
 msgid "Large"
 msgstr "Velika"
 
-#: mcomix/library/book_area.py:528
 msgid "Small"
 msgstr "Mala"
 
-#: mcomix/library/book_area.py:529
 msgid "Tiny"
 msgstr "Sitna"
 
-#: mcomix/library/book_area.py:533
 msgid "Custom…"
 msgstr "Prilagođena…"
 
-#: mcomix/library/book_area.py:541
 msgid "Books with no pages"
 msgstr "Knjige bez stranica"
 
-#: mcomix/library/book_area.py:544
 msgid "Books whose file is not there"
 msgstr "Knjige čija datoteka nije tamo"
 
-#: mcomix/library/book_area.py:546
 msgid "Books that cannot be read in full…"
 msgstr "Knjige koje se ne mogu pročitati u cijelosti…"
 
-#: mcomix/library/book_area.py:550
 msgid "Select books"
 msgstr "Odaberi knjige"
 
-#: mcomix/library/book_area.py:551
 msgid "_Sort"
 msgstr "Razvr_staj"
 
-#: mcomix/library/book_area.py:552
 msgid "Cover si_ze"
 msgstr "Veličina _naslovnica"
 
-#: mcomix/library/book_area.py:1102
 msgid "Set library cover size"
 msgstr "Postavlja veličinu naslovnica u biblioteci"
 
 #
 # File: src/library.py, line: 588
-#: mcomix/library/book_area.py:1413
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
@@ -4746,8 +3763,6 @@ msgstr[0] "Iz zbirke „%(collection)s” uklonjena je %(num)d knjiga."
 msgstr[1] "Iz zbirke „%(collection)s” uklonjene su %(num)d knjige."
 msgstr[2] "Iz zbirke „%(collection)s” uklonjeno je %(num)d knjiga."
 
-#: mcomix/library/book_area.py:1442 mcomix/library/collection_area.py:276
-#: mcomix/library/main_dialog.py:261
 #, python-format
 msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
@@ -4757,11 +3772,9 @@ msgstr[2] "Iz biblioteke je uklonjeno %d knjiga."
 
 #
 # File: src/library.py, line: 597
-#: mcomix/library/book_area.py:1483 mcomix/library/book_area.py:1505
 msgid "Remove books from the library?"
 msgstr "Obrisati knjige iz biblioteke?"
 
-#: mcomix/library/book_area.py:1484
 msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
@@ -4769,12 +3782,10 @@ msgstr ""
 "Odabrane knjige bit će uklonjene iz biblioteke. One u direktoriju bez smeća "
 "bit će trajno obrisane i neće se moći vratiti."
 
-#: mcomix/library/book_area.py:1506
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
 msgstr "Odabrane knjige bit će uklonjene iz biblioteke i premještene u smeće."
 
-#: mcomix/library/book_area.py:1546
 #, python-format
 msgid "Delete %d book permanently?"
 msgid_plural "Delete %d books permanently?"
@@ -4782,7 +3793,6 @@ msgstr[0] "Trajno obrisati %d knjigu?"
 msgstr[1] "Trajno obrisati %d knjige?"
 msgstr[2] "Trajno obrisati %d knjiga?"
 
-#: mcomix/library/book_area.py:1695
 #, python-format
 msgid "Remove the bookmarks in the deleted book?"
 msgid_plural "Remove the bookmarks in the %(count)d deleted books?"
@@ -4790,23 +3800,18 @@ msgstr[0] "Ukloniti oznake u %(count)d obrisanoj knjizi?"
 msgstr[1] "Ukloniti oznake u %(count)d obrisane knjige?"
 msgstr[2] "Ukloniti oznake u %(count)d obrisanih knjiga?"
 
-#: mcomix/library/book_area.py:1953
 msgid "New collection…"
 msgstr "Nova zbirka…"
 
-#: mcomix/library/book_area.py:2035
 msgid "Open with"
 msgstr "Otvori pomoću"
 
-#: mcomix/library/book_area.py:2175
 msgid "Books with errors"
 msgstr "Knjige s greškama"
 
-#: mcomix/library/book_check_dialog.py:50
 msgid "Books that cannot be read in full"
 msgstr "Knjige koje se ne mogu pročitati u cijelosti"
 
-#: mcomix/library/book_check_dialog.py:122
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
 msgid_plural "Checking %(done)d of %(count)d books"
@@ -4814,7 +3819,6 @@ msgstr[0] "Provjerava se %(done)d od %(count)d knjige"
 msgstr[1] "Provjerava se %(done)d od %(count)d knjige"
 msgstr[2] "Provjerava se %(done)d od %(count)d knjiga"
 
-#: mcomix/library/book_check_dialog.py:152
 #, python-format
 msgid "%d book cannot be read in full."
 msgid_plural "%d books cannot be read in full."
@@ -4822,12 +3826,9 @@ msgstr[0] "%d knjiga ne može se pročitati u cijelosti."
 msgstr[1] "%d knjige ne mogu se pročitati u cijelosti."
 msgstr[2] "%d knjiga ne može se pročitati u cijelosti."
 
-#: mcomix/library/book_check_dialog.py:156
 msgid "Every book can be read in full."
 msgstr "Sve se knjige mogu pročitati u cijelosti."
 
-#: mcomix/library/book_check_dialog.py:159
-#: mcomix/library/duplicates_dialog.py:405
 #, python-format
 msgid "Stopped with %d book not yet read."
 msgid_plural "Stopped with %d books not yet read."
@@ -4835,7 +3836,6 @@ msgstr[0] "Zaustavljeno, %d knjiga još nije pročitana."
 msgstr[1] "Zaustavljeno, %d knjige još nisu pročitane."
 msgstr[2] "Zaustavljeno, %d knjiga još nije pročitano."
 
-#: mcomix/library/book_check_dialog.py:164
 #, python-format
 msgid "%d book could not be checked: see the log."
 msgid_plural "%d books could not be checked: see the log."
@@ -4843,14 +3843,11 @@ msgstr[0] "%d knjiga nije se mogla provjeriti: pogledajte zapisnik."
 msgstr[1] "%d knjige nisu se mogle provjeriti: pogledajte zapisnik."
 msgstr[2] "%d knjiga nije se moglo provjeriti: pogledajte zapisnik."
 
-#: mcomix/library/book_check_dialog.py:184
-#: mcomix/library/duplicates_dialog.py:419
 msgid "_Select in Library"
 msgstr "_Odaberi u biblioteci"
 
 #
 # File: src/edit.py, line: 99
-#: mcomix/library/book_check_dialog.py:198
 #, python-format
 msgid "%d file cannot be read"
 msgid_plural "%d files cannot be read"
@@ -4860,19 +3857,14 @@ msgstr[2] "%d datoteka ne može se pročitati"
 
 #
 # File: src/properties.py, line: 169
-#: mcomix/library/book_check.py:39
 msgid "damaged"
 msgstr "oštećena"
 
 #
 # File: src/library.py, line: 862
-#: mcomix/library/book_properties.py:111 mcomix/library/shelf.py:147
-#: mcomix/library/watchlist.py:53
 msgid "Collection"
 msgstr "Zbirka"
 
-#: mcomix/library/book_properties.py:146 mcomix/library/control_area.py:194
-#: mcomix/library/control_area.py:214
 #, python-format
 msgid "%d book"
 msgid_plural "%d books"
@@ -4880,39 +3872,30 @@ msgstr[0] "%d knjiga"
 msgstr[1] "%d knjige"
 msgstr[2] "%d knjiga"
 
-#: mcomix/library/book_properties.py:152 mcomix/library/control_area.py:218
 #, python-format
 msgid "Pages read: %d"
 msgstr "Pročitane stranice: %d"
 
-#: mcomix/library/book_properties.py:154 mcomix/library/control_area.py:220
 #, python-format
 msgid "last read on %(date)s, %(time)s"
 msgstr "zadnje čitano %(date)s u %(time)s"
 
-#: mcomix/library/book_properties.py:160 mcomix/library/control_area.py:201
-#: mcomix/library/control_area.py:216
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Započeto: %(started)d, pročitano: %(finished)d"
 
-#: mcomix/library/collection_area.py:138
 msgid "New"
 msgstr "Nova"
 
-#: mcomix/library/collection_area.py:140
 msgid "_Duplicate"
 msgstr "Udvo_struči"
 
-#: mcomix/library/collection_area.py:142
 msgid "Relocate…"
 msgstr "Novo mjesto knjiga…"
 
-#: mcomix/library/collection_area.py:155
 msgid "Library collections"
 msgstr "Zbirke biblioteke"
 
-#: mcomix/library/collection_area.py:281
 #, python-format
 msgid "Kept %d book whose folder is not there, as on a drive not connected."
 msgid_plural ""
@@ -4924,7 +3907,6 @@ msgstr[1] ""
 msgstr[2] ""
 "Zadržano je %d knjiga čije mape nedostaju, kao na nepovezanom disku."
 
-#: mcomix/library/collection_area.py:302
 #, python-format
 msgid "Joined %d book with the book of its file."
 msgid_plural "Joined %d books with the books of their files."
@@ -4934,38 +3916,32 @@ msgstr[2] "Spojeno je %d knjiga s knjigama svojih datoteka."
 
 #
 # File: src/library.py, line: 251
-#: mcomix/library/collection_area.py:354
 msgid "Rename collection?"
 msgstr "Preimenuj kolekciju?"
 
 #
 # File: src/library.py, line: 253
-#: mcomix/library/collection_area.py:355
 msgid "Please enter a new name for the selected collection."
 msgstr "Unesite novo ime za označenu kolekciju."
 
 #
 # File: src/library.py, line: 271
-#: mcomix/library/collection_area.py:382
 #, python-format
 msgid "Could not change the name to '%s'."
 msgstr "Nemoguće promijeniti ime u '%s'."
 
 #
 # File: src/library.py, line: 285
-#: mcomix/library/collection_area.py:400
 msgid "Could not duplicate collection."
 msgstr "Nemoguće udvostručiti kolekciju."
 
 #
 # File: src/library.py, line: 382
-#: mcomix/library/collection_area.py:591
 msgid "Root"
 msgstr "Korijen"
 
 #
 # File: src/library.py, line: 386
-#: mcomix/library/collection_area.py:594
 #, python-format
 msgid ""
 "Put the collection '%(subcollection)s' in the collection "
@@ -4974,12 +3950,10 @@ msgstr "Stavi kolekciju '%(subcollection)s' u kolekciju '%(supercollection)s'."
 
 #
 # File: src/library.py, line: 407
-#: mcomix/library/collection_area.py:610
 #, python-format
 msgid "Add books to '%s'."
 msgstr "Dodaj knjige u '%s'."
 
-#: mcomix/library/collection_area.py:613
 #, python-format
 msgid ""
 "Copy books from '%(source collection)s' to '%(destination collection)s'."
@@ -4988,7 +3962,6 @@ msgstr ""
 
 #
 # File: src/library.py, line: 411
-#: mcomix/library/collection_area.py:620
 #, python-format
 msgid ""
 "Move books from '%(source collection)s' to '%(destination collection)s'."
@@ -4997,19 +3970,16 @@ msgstr ""
 
 #
 # File: src/library.py, line: 854
-#: mcomix/library/collection_area.py:675
 msgid "Add new collection?"
 msgstr "Dodaj novu kolekciju?"
 
 #
 # File: src/library.py, line: 856
-#: mcomix/library/collection_area.py:676
 msgid "Please enter a name for the new collection."
 msgstr "Unesite ime za novu kolekciju."
 
 #
 # File: src/library.py, line: 876
-#: mcomix/library/collection_area.py:712
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Nemoguće dodati novu kolekciju imena '%s'."
@@ -5017,19 +3987,16 @@ msgstr "Nemoguće dodati novu kolekciju imena '%s'."
 #
 # File: src/library.py, line: 275
 # File: src/library.py, line: 881
-#: mcomix/library/collection_area.py:722
 msgid "A collection by that name already exists."
 msgstr "Kolekcija s tim imenom već postoji."
 
 #
 # File: src/library.py, line: 769
-#: mcomix/library/control_area.py:78
 msgid "_Search:"
 msgstr "_Traži:"
 
 #
 # File: src/library.py, line: 774
-#: mcomix/library/control_area.py:87 mcomix/library/shelf.py:108
 msgid ""
 "Display only those books that have the specified text string in their full "
 "path. The search is not case sensitive."
@@ -5037,71 +4004,55 @@ msgstr ""
 "Prikaži samo one knjige koje imaju naznačeni tekst u njihovoj punoj putanji. "
 "Pretraga nije osjetljiva na velika i mala slova."
 
-#: mcomix/library/control_area.py:96
 msgid "Unread"
 msgstr "Nepročitano"
 
-#: mcomix/library/control_area.py:97
 msgid "Started"
 msgstr "Započeto"
 
-#: mcomix/library/control_area.py:98
 msgid "Finished"
 msgstr "Pročitano"
 
-#: mcomix/library/control_area.py:107
 msgid "_Watch list"
 msgstr "Popis _praćenja"
 
-#: mcomix/library/control_area.py:111
 msgid "Open the watchlist management dialog."
 msgstr "Otvara dijalog za upravljanje popisom praćenja."
 
 #
 # File: src/ui.py, line: 63
-#: mcomix/library/control_area.py:114
 msgid "_Open list"
 msgstr "Otvori _odabrano"
 
 #
 # File: src/library.py, line: 806
-#: mcomix/library/control_area.py:117
 msgid "Open the selected book."
 msgstr "Otvori označenu knjigu."
 
-#: mcomix/library/control_area.py:168
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Pročitano %(date)s u %(time)s"
 
-#: mcomix/library/duplicates_dialog.py:87
 msgid "The same file"
 msgstr "Ista datoteka"
 
-#: mcomix/library/duplicates_dialog.py:88
 msgid "The same pages packed again"
 msgstr "Iste stranice ponovno pakirane"
 
 #
 # File: src/ui.py, line: 284
-#: mcomix/library/duplicates_dialog.py:89
 msgid "Pages that look the same"
 msgstr "Stranice koje izgledaju isto"
 
-#: mcomix/library/duplicates_dialog.py:90
 msgid "Covers that look the same"
 msgstr "Naslovnice koje izgledaju isto"
 
-#: mcomix/library/duplicates_dialog.py:115
-#: mcomix/library/duplicates_dialog.py:297
 msgid "Duplicates"
 msgstr "Duplikati"
 
-#: mcomix/library/duplicates_dialog.py:174
 msgid "Also list books whose _covers alone look the same"
 msgstr "Navedi i knjige kojima samo _naslovnice izgledaju isto"
 
-#: mcomix/library/duplicates_dialog.py:176
 msgid ""
 "Such books may be another volume or edition behind the same picture, so none "
 "of them is ticked."
@@ -5109,11 +4060,9 @@ msgstr ""
 "Takve knjige mogu biti drugi svezak ili izdanje s istom slikom, pa nijedna "
 "nije označena."
 
-#: mcomix/library/duplicates_dialog.py:245
 msgid "Comparing the books…"
 msgstr "Uspoređivanje knjiga…"
 
-#: mcomix/library/duplicates_dialog.py:250
 #, python-format
 msgid "Reading %(done)d of %(count)d book"
 msgid_plural "Reading %(done)d of %(count)d books"
@@ -5121,7 +4070,6 @@ msgstr[0] "Čitanje %(done)d od %(count)d knjige"
 msgstr[1] "Čitanje %(done)d od %(count)d knjige"
 msgstr[2] "Čitanje %(done)d od %(count)d knjiga"
 
-#: mcomix/library/duplicates_dialog.py:314
 #, python-format
 msgid "Remove %d book from the library?"
 msgid_plural "Remove %d books from the library?"
@@ -5129,19 +4077,15 @@ msgstr[0] "Ukloniti %d knjigu iz biblioteke?"
 msgstr[1] "Ukloniti %d knjige iz biblioteke?"
 msgstr[2] "Ukloniti %d knjiga iz biblioteke?"
 
-#: mcomix/library/duplicates_dialog.py:317
 msgid "Their files are left where they are."
 msgstr "Njihove datoteke ostaju gdje jesu."
 
-#: mcomix/library/duplicates_dialog.py:420
 msgid "Put All in a Collection"
 msgstr "Stavi sve u zbirku"
 
-#: mcomix/library/duplicates_dialog.py:445
 msgid "No copies found."
 msgstr "Nisu pronađene kopije."
 
-#: mcomix/library/duplicates_dialog.py:448
 #, python-format
 msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
@@ -5149,11 +4093,9 @@ msgstr[0] "Pronađena je %d grupa kopija."
 msgstr[1] "Pronađene su %d grupe kopija."
 msgstr[2] "Pronađeno je %d grupa kopija."
 
-#: mcomix/library/duplicates_dialog.py:477
 msgid "Tick _Recommended"
 msgstr "Označi _preporučene"
 
-#: mcomix/library/duplicates_dialog.py:479
 msgid ""
 "Tick every copy but the one to keep. A group whose ticks were changed by "
 "hand gets back the ticks given it."
@@ -5161,23 +4103,18 @@ msgstr ""
 "Označava svaku kopiju osim one koju treba zadržati. Skupina čije su oznake "
 "promijenjene ručno dobiva natrag oznake koje su joj dane."
 
-#: mcomix/library/duplicates_dialog.py:483
 msgid "_Untick All"
 msgstr "Poništi _sve oznake"
 
-#: mcomix/library/duplicates_dialog.py:555
 msgid "the copy to keep"
 msgstr "kopija koja se zadržava"
 
-#: mcomix/library/join_dialog.py:40
 msgid "_Join"
 msgstr "_Spoji"
 
-#: mcomix/library/join_dialog.py:43
 msgid "Join books that are one file?"
 msgstr "Spojiti knjige koje su ista datoteka?"
 
-#: mcomix/library/join_dialog.py:45
 #, python-format
 msgid ""
 "%d book is another path, through a link, to the file of a book the library "
@@ -5200,16 +4137,13 @@ msgstr[2] ""
 "Spajanje zadržava prve dodane putanje, sa zbirkama obje i kasnije pročitanom "
 "stranicom."
 
-#: mcomix/library/main_dialog.py:169
 msgid "Scanning for new books…"
 msgstr "Traženje novih knjiga…"
 
-#: mcomix/library/main_dialog.py:240
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
 msgstr "Dodana nova knjiga „%(bookname)s” iz direktorija „%(directory)s”."
 
-#: mcomix/library/main_dialog.py:247
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
@@ -5217,21 +4151,17 @@ msgstr[0] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
 msgstr[1] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
 msgstr[2] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
 
-#: mcomix/library/main_dialog.py:257
 #, python-format
 msgid "No new books found in folder '%s'."
 msgstr "U direktoriju „%s” nije pronađena nijedna nova knjiga."
 
-#: mcomix/library/main_dialog.py:405
 #, python-format
 msgid "Books relocated: %d"
 msgstr "Knjiga s novim mjestom: %d"
 
-#: mcomix/library/relocate_dialog.py:62
 msgid "Relocate books?"
 msgstr "Navesti novo mjesto knjiga?"
 
-#: mcomix/library/relocate_dialog.py:63
 msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
@@ -5239,37 +4169,29 @@ msgstr ""
 "Kaže biblioteci kamo je premješten direktorij s knjigama. Knjige zadržavaju "
 "svoje zbirke, oznake i stranice do kojih su pročitane."
 
-#: mcomix/library/relocate_dialog.py:71
 msgid "The books were in:"
 msgstr "Knjige su bile u:"
 
-#: mcomix/library/relocate_dialog.py:72
 msgid "They are now in:"
 msgstr "Sada su u:"
 
-#: mcomix/library/relocate_dialog.py:74 mcomix/library/relocate_dialog.py:116
 msgid "Select a Folder"
 msgstr "Odaberi direktorij"
 
-#: mcomix/library/shelf.py:151
 msgid "The library holds no books yet. Add some in the library window."
 msgstr "Biblioteka još nema knjiga. Dodajte ih u prozoru biblioteke."
 
-#: mcomix/library/watchlist.py:38
 msgid "Library watch list"
 msgstr "Popis praćenja biblioteke"
 
-#: mcomix/library/watchlist.py:40
 msgid "_Scan now"
 msgstr "_Pretraži sada"
 
-#: mcomix/library/watchlist.py:57
 msgid "With subfolders"
 msgstr "S poddirektorijima"
 
 #
 # File: src/filechooser.py, line: 195
-#: mcomix/library/watchlist.py:85
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
 

@@ -163,7 +163,8 @@ for pofile in mcomix/messages/*/LC_MESSAGES/*.po
 do
 	# msgmerge marks the old translation of a changed string fuzzy, and
 	# the compiler leaves fuzzy entries out, so nothing uncertain is shipped.
-	msgmerge -U --backup=none ${pofile} mcomix/messages/mcomix.pot
+	# The catalogues carry no source references: the template has them.
+	msgmerge -U --backup=none --no-location ${pofile} mcomix/messages/mcomix.pot
 done
 ```
 

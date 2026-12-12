@@ -122,6 +122,18 @@ class TemplateTest(MComixTest):
                              '%s is behind the template; msgmerge it'
                              % os.path.relpath(path, constants.BASE_PATH))
 
+    def test_catalogues_carry_no_references(self):
+        """Where a msgid is used is in mcomix.pot. In a catalogue the
+        references' line numbers changed with every edit of the source,
+        and so did all 24 catalogues; merge as docs/development.md says.
+        The obsolete entries stay: test_wiki reads them as the labels
+        MComix has dropped."""
+        for path in catalogue_paths():
+            with open(path, encoding='utf-8') as catalogue:
+                kept = [line for line in catalogue if line.startswith('#:')]
+            self.assertEqual([], kept[:3], os.path.relpath(
+                path, constants.BASE_PATH))
+
     def test_an_ellipsis_is_one_character(self):
         """Labels and messages write "…", not three full stops, in the
         source and in every translation."""
