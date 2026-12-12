@@ -1077,6 +1077,41 @@ class LibraryMenuPositionTest(_LibraryWindowTest):
                          self._right_click(area, area._list, 30.0, 60.0))
 
 
+class RemovedBookFocusTest(_LibraryWindowTest):
+
+    def test_the_book_after_those_removed_takes_their_selection_and_focus(self):
+        """The focus stayed on the cell of the book removed, gone from
+        the window, nothing was selected, and the keys did nothing."""
+        dialog = self._open_all()
+        paths = []
+        for index in range(4):
+            path = os.path.join(self.tmp_dir, 'book%d.zip' % index)
+            shutil.copy(NORMAL_ZIP, path)
+            paths.append(path)
+        self._held(dialog, *paths)
+        covers = dialog.book_area._covers
+        dialog.present()
+        covers.grab_focus()
+        pump()
+
+        def remove(position):
+            covers.select_and_focus(position)
+            pump()
+            dialog.book_area.remove_from_library(
+                [covers.get_item(position).uid])
+            pump()
+            focus = dialog.get_focus()
+            self.assertTrue(focus is not None and focus.is_ancestor(covers),
+                            'the focus left the covers')
+        shown = [item.path for item in covers.each_item()]
+        remove(1)
+        self.assertEqual([1], covers.get_selected_positions())
+        self.assertEqual(shown[2], covers.get_item(1).path)
+        # The last one removed: the one before it.
+        remove(2)
+        self.assertEqual([1], covers.get_selected_positions())
+
+
 class CustomCoverSizeTest(_LibraryWindowTest):
 
     def test_cancelling_the_custom_size_leaves_the_size_that_was_ticked(self):

@@ -748,12 +748,49 @@ class _ThumbnailViewBase(widgets.Releasable):
             self._stale.add(item)
 
     def remove_items(self, items: Iterable[ThumbnailItem]) -> None:
-        """Drop <items>, wherever the store happens to hold them."""
+        """Drop <items>, wherever the store happens to hold them.
+
+        Where one of them was selected, the entry that comes to stand
+        where the first of those stood is selected in their place, and
+        given the focus where the view had it, as a file manager does
+        after a delete: the focus stayed on a cell gone from the window,
+        the keys did nothing, and Tab went to the collections.
+        """
+        items = list(items)
+        neighbour = self._neighbour_of(items)
+        root = cast(Gtk.Widget, self).get_root()
+        focus = root.get_focus() if root is not None else None
+        had_focus = focus is not None and focus.is_ancestor(
+            cast(Gtk.Widget, self))
         for item in items:
             self._stale.discard(item)
             found, position = self.store.find(item)
             if found:
                 self.store.remove(position)
+        if neighbour is None or not isinstance(self, widgets.Selecting):
+            return
+        count = self.model.get_n_items()
+        if not count or self.get_selected_positions():
+            return
+        if had_focus:
+            cast(Gtk.Widget, self).grab_focus()
+        self.select_and_focus(min(neighbour, count - 1))
+
+    def _neighbour_of(self, items: list[ThumbnailItem]) -> int | None:
+        """Where the first of <items> that is selected will stand once
+        <items> are gone from the view, or None where none is."""
+        if not isinstance(self, widgets.Selecting):
+            return None
+        gone = set(items)
+        selected = set(self.get_selected_positions())
+        before = 0
+        for position in range(self.model.get_n_items()):
+            if self.model.get_item(position) not in gone:
+                continue
+            if position in selected:
+                return position - before
+            before += 1
+        return None
 
 
 class ThumbnailListView(Gtk.ListView, _ThumbnailViewBase):
