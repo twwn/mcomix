@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -589,6 +589,11 @@ msgstr "Komputer"
 
 msgid "Home"
 msgstr "Katalog domowy"
+
+#
+# File: src/preferences.py, line: 196
+msgid "Files"
+msgstr "Pliki"
 
 #
 # File: src/properties.py, line: 128
@@ -1581,11 +1586,6 @@ msgstr ""
 "działającego MComix, zamiast uruchamiać kolejny. Obowiązuje od następnego "
 "uruchomienia MComix."
 
-#
-# File: src/preferences.py, line: 196
-msgid "Files"
-msgstr "Pliki"
-
 msgid "Remember recently opened files"
 msgstr "Zapamiętuj ostatnio otwierane pliki"
 
@@ -2360,6 +2360,13 @@ msgstr "Wypełnij szerokość"
 
 msgid "Actual size"
 msgstr "Rzeczywisty rozmiar"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d arkusz"
+msgstr[1] "%d arkusze"
+msgstr[2] "%d arkuszy"
 
 #
 # File: src/properties.py, line: 135

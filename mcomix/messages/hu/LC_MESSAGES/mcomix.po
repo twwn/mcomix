@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -511,6 +511,9 @@ msgstr "Számítógép"
 
 msgid "Home"
 msgstr "Saját mappa"
+
+msgid "Files"
+msgstr "Fájlok"
 
 msgid "Modified"
 msgstr "Módosítva"
@@ -1322,9 +1325,6 @@ msgstr ""
 "kerül, ahelyett hogy egy másik indulna. Az MComix következő indításától "
 "érvényes."
 
-msgid "Files"
-msgstr "Fájlok"
-
 msgid "Remember recently opened files"
 msgstr "A legutóbb megnyitott fájlok megjegyzése"
 
@@ -2048,6 +2048,12 @@ msgstr "Szélesség kitöltése"
 
 msgid "Actual size"
 msgstr "Tényleges méret"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d lap"
+msgstr[1] "%d lap"
 
 msgid "Archive"
 msgstr "Archívum"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -559,6 +559,11 @@ msgstr "رایانه"
 
 msgid "Home"
 msgstr "خانه"
+
+#
+# File: src/preferences.py, line: 196
+msgid "Files"
+msgstr "پرونده‌ها"
 
 #
 # File: src/properties.py, line: 128
@@ -1515,11 +1520,6 @@ msgstr ""
 "کتابی که از مدیر پرونده یا خط فرمان باز می‌شود به MComix در حال اجرا می‌رود و "
 "MComix دیگری آغاز نمی‌شود. از آغاز بعدی MComix اعمال می‌شود."
 
-#
-# File: src/preferences.py, line: 196
-msgid "Files"
-msgstr "پرونده‌ها"
-
 msgid "Remember recently opened files"
 msgstr "به خاطر سپردن پرونده‌های اخیراً گشوده"
 
@@ -2255,6 +2255,12 @@ msgstr "پر کردن عرض"
 
 msgid "Actual size"
 msgstr "اندازهٔ واقعی"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d برگ"
+msgstr[1] "%d برگ"
 
 #
 # File: src/properties.py, line: 135

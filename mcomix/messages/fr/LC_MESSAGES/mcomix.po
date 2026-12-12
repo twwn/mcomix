@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -521,6 +521,9 @@ msgstr "Ordinateur"
 
 msgid "Home"
 msgstr "Dossier personnel"
+
+msgid "Files"
+msgstr "Fichiers"
 
 # Do not remove extra blank space at the end of the fr translation. It is needed before ":"
 msgid "Modified"
@@ -1341,9 +1344,6 @@ msgstr ""
 "va au MComix en cours d'exécution, au lieu d'en démarrer un autre. "
 "S'applique au prochain démarrage de MComix."
 
-msgid "Files"
-msgstr "Fichiers"
-
 msgid "Remember recently opened files"
 msgstr "Se souvenir des fichiers récemment ouverts"
 
@@ -2074,6 +2074,12 @@ msgstr "Remplir la largeur"
 
 msgid "Actual size"
 msgstr "Taille réelle"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d feuille"
+msgstr[1] "%d feuilles"
 
 msgid "Archive"
 msgstr "Archive"

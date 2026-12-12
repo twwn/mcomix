@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -592,6 +592,11 @@ msgstr "Equipo"
 
 msgid "Home"
 msgstr "Carpeta personal"
+
+#
+# File: src/preferences.py, line: 196
+msgid "Files"
+msgstr "Archivos"
 
 #
 # File: src/properties.py, line: 128
@@ -1569,11 +1574,6 @@ msgstr ""
 "al MComix que se está ejecutando, en lugar de iniciar otro. Se aplica la "
 "próxima vez que se inicie MComix."
 
-#
-# File: src/preferences.py, line: 196
-msgid "Files"
-msgstr "Archivos"
-
 msgid "Remember recently opened files"
 msgstr "Recordar los últimos archivos abiertos"
 
@@ -2355,6 +2355,12 @@ msgstr "Ajustar a la anchura"
 
 msgid "Actual size"
 msgstr "Tamaño actual"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d hoja"
+msgstr[1] "%d hojas"
 
 #
 # File: src/properties.py, line: 135

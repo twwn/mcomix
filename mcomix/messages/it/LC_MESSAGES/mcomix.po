@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -522,6 +522,9 @@ msgstr "Computer"
 
 msgid "Home"
 msgstr "Home"
+
+msgid "Files"
+msgstr "File"
 
 msgid "Modified"
 msgstr "Modificata"
@@ -1338,9 +1341,6 @@ msgstr ""
 "in esecuzione, invece di avviarne un altro. Vale dal prossimo avvio di "
 "MComix."
 
-msgid "Files"
-msgstr "File"
-
 msgid "Remember recently opened files"
 msgstr "Ricorda i file aperti di recente"
 
@@ -2072,6 +2072,12 @@ msgstr "Riempi la larghezza"
 
 msgid "Actual size"
 msgstr "Dimensione reale"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d foglio"
+msgstr[1] "%d fogli"
 
 msgid "Archive"
 msgstr "Archivio"

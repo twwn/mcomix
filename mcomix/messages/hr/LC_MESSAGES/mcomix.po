@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -584,6 +584,11 @@ msgstr "Računalo"
 
 msgid "Home"
 msgstr "Osobna mapa"
+
+#
+# File: src/preferences.py, line: 196
+msgid "Files"
+msgstr "Datoteke"
 
 #
 # File: src/properties.py, line: 128
@@ -1575,11 +1580,6 @@ msgstr ""
 "koji je već pokrenut, umjesto da se pokrene još jedan. Vrijedi od sljedećeg "
 "pokretanja MComixa."
 
-#
-# File: src/preferences.py, line: 196
-msgid "Files"
-msgstr "Datoteke"
-
 msgid "Remember recently opened files"
 msgstr "Pamti nedavno otvorene datoteke"
 
@@ -2348,6 +2348,13 @@ msgstr "Ispuni širinu"
 
 msgid "Actual size"
 msgstr "Stvarna veličina"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d list"
+msgstr[1] "%d lista"
+msgstr[2] "%d listova"
 
 #
 # File: src/properties.py, line: 135

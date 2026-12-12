@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -517,6 +517,9 @@ msgstr "Kompiuteris"
 
 msgid "Home"
 msgstr "Asmeninis aplankas"
+
+msgid "Files"
+msgstr "Failai"
 
 msgid "Modified"
 msgstr "Modifikuota"
@@ -1321,9 +1324,6 @@ msgstr ""
 "Iš failų tvarkytuvės ar komandų eilutės atverta knyga perduodama jau "
 "veikiančiam MComix, užuot paleidus kitą. Galioja nuo kito MComix paleidimo."
 
-msgid "Files"
-msgstr "Failai"
-
 msgid "Remember recently opened files"
 msgstr "Įsiminti neseniai atvertus failus"
 
@@ -2038,6 +2038,13 @@ msgstr "Užpildyti plotį"
 
 msgid "Actual size"
 msgstr "Faktinis dydis"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d lapas"
+msgstr[1] "%d lapai"
+msgstr[2] "%d lapų"
 
 msgid "Archive"
 msgstr "Archyvas"

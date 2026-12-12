@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -498,6 +498,9 @@ msgstr "電腦"
 
 msgid "Home"
 msgstr "家目錄"
+
+msgid "Files"
+msgstr "檔案"
 
 msgid "Modified"
 msgstr "修改時間"
@@ -1286,9 +1289,6 @@ msgstr ""
 "從檔案管理員或命令列開啟的書會交給正在執行的 MComix，而不是再啟動一個。下次啟"
 "動 MComix 時生效。"
 
-msgid "Files"
-msgstr "檔案"
-
 msgid "Remember recently opened files"
 msgstr "記住最近開啟過的檔案"
 
@@ -1949,6 +1949,11 @@ msgstr "填滿寬度"
 
 msgid "Actual size"
 msgstr "實際大小"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d 張"
 
 msgid "Archive"
 msgstr "壓縮檔"

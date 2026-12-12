@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -582,6 +582,11 @@ msgstr "Počítač"
 
 msgid "Home"
 msgstr "Domů"
+
+#
+# File: src/preferences.py, line: 196
+msgid "Files"
+msgstr "Soubory"
 
 #
 # File: src/properties.py, line: 128
@@ -1573,11 +1578,6 @@ msgstr ""
 "běžícím MComixu, místo aby se spustil další. Platí od příštího spuštění "
 "MComixu."
 
-#
-# File: src/preferences.py, line: 196
-msgid "Files"
-msgstr "Soubory"
-
 msgid "Remember recently opened files"
 msgstr "Pamatovat si nedávno otevřené soubory"
 
@@ -2335,6 +2335,13 @@ msgstr "Vyplnit šířku"
 
 msgid "Actual size"
 msgstr "Skutečná velikost"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d list"
+msgstr[1] "%d listy"
+msgstr[2] "%d listů"
 
 #
 # File: src/properties.py, line: 135

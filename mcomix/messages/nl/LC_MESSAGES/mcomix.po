@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -568,6 +568,11 @@ msgstr "Computer"
 
 msgid "Home"
 msgstr "Persoonlijke map"
+
+#
+# File: src/preferences.py, line: 196
+msgid "Files"
+msgstr "Bestanden"
 
 #
 # File: src/properties.py, line: 128
@@ -1533,11 +1538,6 @@ msgstr ""
 "gaat naar de MComix die al draait, in plaats van een tweede te starten. "
 "Geldt vanaf de volgende start van MComix."
 
-#
-# File: src/preferences.py, line: 196
-msgid "Files"
-msgstr "Bestanden"
-
 msgid "Remember recently opened files"
 msgstr "Recent geopende bestanden onthouden"
 
@@ -2298,6 +2298,12 @@ msgstr "Breedte vullen"
 
 msgid "Actual size"
 msgstr "Eigenlijke grootte"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d vel"
+msgstr[1] "%d vellen"
 
 #
 # File: src/properties.py, line: 135

@@ -296,6 +296,18 @@ class PrintTest(MComixTest):
             dialog.destroy()
             pump()
 
+    def test_the_preview_says_how_many_sheets_are_printed(self):
+        tab = self._options()
+        self.assertEqual('1 sheet', tab.count.get_label())
+        tab._what[What.RANGE].set_active(True)
+        self.assertEqual('4 sheets', tab.count.get_label())
+        tab._per_sheet[PerSheet.FACING].set_active(True)
+        self.assertEqual('2 sheets', tab.count.get_label())
+        tab._first.set_value(2)
+        self.assertEqual('2 sheets', tab.count.get_label())
+        tab._first.set_value(4)
+        self.assertEqual('1 sheet', tab.count.get_label())
+
     def test_the_range_is_set_on_its_own_row_and_never_runs_backwards(self):
         tab = self._options()
         # Beside "These pages:", not across from another option.

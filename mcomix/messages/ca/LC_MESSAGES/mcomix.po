@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -579,6 +579,11 @@ msgstr "Ordinador"
 
 msgid "Home"
 msgstr "Carpeta de l'usuari"
+
+#
+# File: src/preferences.py, line: 196
+msgid "Files"
+msgstr "Fitxers"
 
 #
 # File: src/properties.py, line: 128
@@ -1573,11 +1578,6 @@ msgstr ""
 "l'MComix que s'està executant, en lloc d'iniciar-ne un altre. S'aplica la "
 "propera vegada que s'iniciï l'MComix."
 
-#
-# File: src/preferences.py, line: 196
-msgid "Files"
-msgstr "Fitxers"
-
 msgid "Remember recently opened files"
 msgstr "Recorda els fitxers oberts recentment"
 
@@ -2353,6 +2353,12 @@ msgstr "Omple l'amplada"
 
 msgid "Actual size"
 msgstr "Mida real"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d full"
+msgstr[1] "%d fulls"
 
 #
 # File: src/properties.py, line: 135

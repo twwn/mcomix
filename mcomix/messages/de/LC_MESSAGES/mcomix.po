@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -533,6 +533,9 @@ msgstr "Rechner"
 
 msgid "Home"
 msgstr "Persönlicher Ordner"
+
+msgid "Files"
+msgstr "Dateien"
 
 msgid "Modified"
 msgstr "Geändert"
@@ -1347,9 +1350,6 @@ msgstr ""
 "wird, geht an das laufende MComix, statt ein weiteres zu starten. Gilt ab "
 "dem nächsten Start von MComix."
 
-msgid "Files"
-msgstr "Dateien"
-
 msgid "Remember recently opened files"
 msgstr "Zuletzt geöffnete Dateien merken"
 
@@ -2086,6 +2086,12 @@ msgstr "Breite füllen"
 
 msgid "Actual size"
 msgstr "Tatsächliche Größe"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d Blatt"
+msgstr[1] "%d Blätter"
 
 msgid "Archive"
 msgstr "Archiv"

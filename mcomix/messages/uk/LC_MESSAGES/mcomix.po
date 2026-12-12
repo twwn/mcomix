@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -516,6 +516,9 @@ msgstr "Комп'ютер"
 
 msgid "Home"
 msgstr "Домівка"
+
+msgid "Files"
+msgstr "Файли"
 
 msgid "Modified"
 msgstr "Змінений"
@@ -1324,9 +1327,6 @@ msgstr ""
 "вже запущеному MComix, а не запускає ще один. Діє з наступного запуску "
 "MComix."
 
-msgid "Files"
-msgstr "Файли"
-
 msgid "Remember recently opened files"
 msgstr "Пам’ятати нещодавно відкриті файли"
 
@@ -2040,6 +2040,13 @@ msgstr "Заповнити ширину"
 
 msgid "Actual size"
 msgstr "Справжній розмір"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d аркуш"
+msgstr[1] "%d аркуші"
+msgstr[2] "%d аркушів"
 
 msgid "Archive"
 msgstr "Архів"

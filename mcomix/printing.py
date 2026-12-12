@@ -364,7 +364,6 @@ class _Options(Gtk.Box):
             for name, value in names:
                 button = Gtk.CheckButton(label=name, group=group)
                 button.set_active(value == chosen)
-                button.connect('toggled', self._changed)
                 group = group or button
                 buttons[value] = button
                 row = Gtk.Box(spacing=6, margin_start=12)
@@ -390,12 +389,22 @@ class _Options(Gtk.Box):
                              (_('Fill the width'), Fit.WIDTH),
                              (_('Actual size'), Fit.ACTUAL)],
                             choice.fit)
+        # Heard once every option is there to be read.
+        for buttons in (self._what, self._per_sheet, self._fit):
+            for button in buttons.values():
+                button.connect('toggled', self._toggled)
 
         self.thumbnail = Gtk.DrawingArea(content_width=self.THUMBNAIL,
                                          content_height=self.THUMBNAIL,
                                          valign=Gtk.Align.START)
         self.thumbnail.set_draw_func(self._draw_thumbnail)
-        self.append(self.thumbnail)
+        #: How many sheets the choice prints, of which the preview shows
+        #: the first.
+        self.count = Gtk.Label(css_classes=['dim-label'])
+        preview = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        preview.append(self.thumbnail)
+        preview.append(self.count)
+        self.append(preview)
         self._changed()
         # A page on the first sheet that is not extracted yet is drawn
         # once it is.
@@ -403,7 +412,9 @@ class _Options(Gtk.Box):
         self.connect('unrealize', self._stop_following)
 
     def _page_available(self, page: int) -> None:
-        self.thumbnail.queue_draw()
+        # A wide page extracted can change how many sheets a range of
+        # spreads takes.
+        self._changed()
 
     def _stop_following(self, *args: object) -> None:
         """Stop hearing about pages, which a closed window shows none
@@ -419,11 +430,24 @@ class _Options(Gtk.Box):
                       per_sheet=_chosen(self._per_sheet),
                       fit=_chosen(self._fit))
 
+    def _toggled(self, button: Gtk.CheckButton) -> None:
+        # The option left goes off before the one chosen goes on: only
+        # then do the options say what to print.
+        if button.get_active():
+            self._changed()
+
     def _changed(self, *args: object) -> None:
         ranged = self._what[What.RANGE].get_active()
         for widget in (self._first, self._last,
                        *self._per_sheet.values()):
             widget.set_sensitive(ranged)
+        sheets = len(self._printer.sheets(self.choice()))
+        self.count.set_label(i18n.get_translation().ngettext(
+            '%d sheet', '%d sheets', sheets) % sheets)
+        # As tall as the sheet is drawn, so the count stands under it.
+        width, height = self._paper()[2]
+        self.thumbnail.set_content_height(
+            min(self.THUMBNAIL, round(self.THUMBNAIL * height / width)))
         self.thumbnail.queue_draw()
 
     def _first_sheet(self) -> cairo.ImageSurface | None:
@@ -448,17 +472,23 @@ class _Options(Gtk.Box):
         self._shown = (sheet, picture)
         return picture
 
+    def _paper(self) -> tuple[cairo.ImageSurface | None, Gtk.PageSetup,
+                              tuple[float, float]]:
+        """The picture of the first sheet, small, its page setup and the
+        size of its paper in points, turned the way the setup is."""
+        points = Gtk.Unit.POINTS
+        picture = self._first_sheet()
+        setup = self._printer.page_setup(
+            self._job.view if picture is None else picture)
+        return picture, setup, (setup.get_paper_width(points),
+                                setup.get_paper_height(points))
+
     def _draw_thumbnail(self, area: Gtk.DrawingArea, cr: "cairo.Context[cairo.Surface]",
                         width: int, height: int) -> None:
         """The sheet in the paper's shape, turned as it will be printed,
         its margins left blank."""
         points = Gtk.Unit.POINTS
-        picture = self._first_sheet()
-        setup = self._printer.page_setup(
-            self._job.view if picture is None else picture)
-        # Both already turned the way the setup is.
-        paper = (setup.get_paper_width(points),
-                 setup.get_paper_height(points))
+        picture, setup, paper = self._paper()
         scale = min((width - 2) / paper[0], (height - 2) / paper[1])
         cr.translate((width - paper[0] * scale) / 2, 1)
         cr.scale(scale, scale)

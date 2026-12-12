@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -512,6 +512,9 @@ msgstr "מחשב"
 
 msgid "Home"
 msgstr "תיקיית הבית"
+
+msgid "Files"
+msgstr "קבצים"
 
 msgid "Modified"
 msgstr "שונה לאחרונה"
@@ -1322,9 +1325,6 @@ msgstr ""
 "חוברת שנפתחת ממנהל קבצים או משורת הפקודה עוברת אל MComix שכבר פועל, במקום "
 "להפעיל עוד אחד. חל מההפעלה הבאה של MComix."
 
-msgid "Files"
-msgstr "קבצים"
-
 msgid "Remember recently opened files"
 msgstr "זכירת קבצים שנפתחו לאחרונה"
 
@@ -2031,6 +2031,12 @@ msgstr "מילוי הרוחב"
 
 msgid "Actual size"
 msgstr "גודל מקורי"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d דף"
+msgstr[1] "%d דפים"
 
 msgid "Archive"
 msgstr "ארכיון"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -573,6 +573,11 @@ msgstr "Υπολογιστής"
 
 msgid "Home"
 msgstr "Προσωπικός φάκελος"
+
+#
+# File: src/preferences.py, line: 196
+msgid "Files"
+msgstr "Αρχεία"
 
 #
 # File: src/properties.py, line: 128
@@ -1538,11 +1543,6 @@ msgstr ""
 "πηγαίνει στο MComix που εκτελείται, αντί να ξεκινά άλλο. Ισχύει από την "
 "επόμενη εκκίνηση του MComix."
 
-#
-# File: src/preferences.py, line: 196
-msgid "Files"
-msgstr "Αρχεία"
-
 msgid "Remember recently opened files"
 msgstr "Απομνημόνευση των πρόσφατα ανοιγμένων αρχείων"
 
@@ -2307,6 +2307,12 @@ msgstr "Πλήρωση πλάτους"
 
 msgid "Actual size"
 msgstr "Πραγματικό μέγεθος"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d φύλλο"
+msgstr[1] "%d φύλλα"
 
 #
 # File: src/properties.py, line: 135

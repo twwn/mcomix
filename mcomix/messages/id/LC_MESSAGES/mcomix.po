@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -578,6 +578,11 @@ msgstr "Komputer"
 
 msgid "Home"
 msgstr "Rumah"
+
+#
+# File: src/preferences.py, line: 196
+msgid "Files"
+msgstr "Berkas"
 
 #
 # File: src/properties.py, line: 128
@@ -1574,11 +1579,6 @@ msgstr ""
 "yang sedang berjalan, alih-alih memulai yang lain. Berlaku saat MComix "
 "dijalankan berikutnya."
 
-#
-# File: src/preferences.py, line: 196
-msgid "Files"
-msgstr "Berkas"
-
 msgid "Remember recently opened files"
 msgstr "Ingat berkas yang baru dibuka"
 
@@ -2351,6 +2351,11 @@ msgstr "Penuhi lebar"
 
 msgid "Actual size"
 msgstr "Ukuran sebenarnya"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d lembar"
 
 #
 # File: src/properties.py, line: 135

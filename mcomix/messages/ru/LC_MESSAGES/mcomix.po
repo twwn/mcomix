@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -604,6 +604,11 @@ msgstr "Компьютер"
 
 msgid "Home"
 msgstr "Домашняя папка"
+
+#
+# File: src/preferences.py, line: 196
+msgid "Files"
+msgstr "Файлы"
 
 #
 # File: src/properties.py, line: 128
@@ -1605,11 +1610,6 @@ msgstr ""
 "уже запущенному MComix, а не запускает еще один. Действует со следующего "
 "запуска MComix."
 
-#
-# File: src/preferences.py, line: 196
-msgid "Files"
-msgstr "Файлы"
-
 msgid "Remember recently opened files"
 msgstr "Запоминать недавно открытые файлы"
 
@@ -2374,6 +2374,13 @@ msgstr "По ширине листа"
 
 msgid "Actual size"
 msgstr "Реальный размер"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d лист"
+msgstr[1] "%d листа"
+msgstr[2] "%d листов"
 
 #
 # File: src/properties.py, line: 135

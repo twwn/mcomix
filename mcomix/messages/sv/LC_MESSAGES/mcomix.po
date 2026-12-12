@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 22:27+0100\n"
+"POT-Creation-Date: 2026-12-12 23:48+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -597,6 +597,11 @@ msgstr "Dator"
 
 msgid "Home"
 msgstr "Hem"
+
+#
+# File: src/preferences.py, line: 196
+msgid "Files"
+msgstr "Filer"
 
 #
 # File: src/properties.py, line: 128
@@ -1591,11 +1596,6 @@ msgstr ""
 "MComix som redan körs, i stället för att starta en till. Gäller från nästa "
 "gång MComix startas."
 
-#
-# File: src/preferences.py, line: 196
-msgid "Files"
-msgstr "Filer"
-
 msgid "Remember recently opened files"
 msgstr "Kom ihåg de senast öppnade filerna"
 
@@ -2358,6 +2358,12 @@ msgstr "Fyll bredden"
 
 msgid "Actual size"
 msgstr "Faktisk storlek"
+
+#, python-format
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d ark"
+msgstr[1] "%d ark"
 
 #
 # File: src/properties.py, line: 135
