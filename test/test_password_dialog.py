@@ -51,7 +51,7 @@ class PasswordDialogTest(MComixTest):
         """Find the password entry. GTK4 has no Gtk.Container to ask for
         a list of children; every widget walks its own."""
         return next((entry for entry in (widget, *descendants(widget))
-                     if isinstance(entry, Gtk.Entry)), None)
+                     if isinstance(entry, Gtk.PasswordEntry)), None)
 
     def test_asking_does_not_wait_for_the_answer(self):
         # Gtk.Dialog.run() did wait, in a nested main loop that kept the
@@ -71,6 +71,20 @@ class PasswordDialogTest(MComixTest):
         pump()
         self.assertEqual(answers, ['hunter2'])
         self.assertEqual(visible_prompts(), [])
+
+    def test_enter_in_the_box_answers_and_what_is_typed_can_be_shown(self):
+        """GTK's password entry: it can show what was typed, and warns
+        of Caps Lock, which a hidden Gtk.Entry did not."""
+        answers = []
+        self.real_ask_for_password('/nowhere/archive.zip', answers.append)
+        prompt = self._wait_for_prompt()
+        entry = self._entry_in(prompt)
+        self.assertTrue(entry.get_show_peek_icon())
+        entry.set_text('hunter2')
+        # Enter goes to the text field inside.
+        entry.get_delegate().emit('activate')
+        self.assertTrue(wait_for(lambda: answers))
+        self.assertEqual(answers, ['hunter2'])
 
     def test_cancelling_answers_with_no_password(self):
         answers = []
