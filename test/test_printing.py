@@ -1,7 +1,9 @@
-"""File > Print: the page on screen on a sheet of its own."""
+"""File > Print: the view on screen, or pages of the book, on paper."""
 
 import os
+import re
 import unittest.mock
+import zlib
 
 import cairo
 from gi.repository import GLib, Gtk
@@ -9,7 +11,11 @@ from gi.repository import GLib, Gtk
 from . import (MComixTest, label_texts, pump, prompts_over, solid_pixbuf,
                wait_for)
 
+from mcomix import constants
 from mcomix import printing
+from mcomix.preferences import prefs
+from mcomix.dialog import Response
+from mcomix.printing import Choice, Fit, PerSheet, What
 
 
 class _Sheet:
@@ -40,10 +46,14 @@ class _Sheet:
 
 class DrawTest(MComixTest):
 
+    @staticmethod
+    def _paint(sheet, pixbuf, fit=Fit.WHOLE):
+        printing.paint(sheet.get_cairo_context(), sheet.get_width(),
+                       sheet.get_height(), printing.surface(pixbuf), fit)
+
     def test_the_picture_fills_the_sheet_one_way_and_is_centred_the_other(self):
         sheet = _Sheet(200, 100)
-        printing.Printer._draw_page(None, sheet, 0,
-                                    solid_pixbuf(10, 10, 0xff0000ff))
+        self._paint(sheet, solid_pixbuf(10, 10, 0xff0000ff))
         # Ten times as large: 100 by 100, from 50 to 150 across, its
         # edges as sharp as the paper's.
         self.assertEqual((255, 0, 0), sheet.colour(100, 50))
@@ -54,9 +64,24 @@ class DrawTest(MComixTest):
 
     def test_transparency_prints_as_paper(self):
         sheet = _Sheet(20, 20)
-        printing.Printer._draw_page(
-            None, sheet, 0, solid_pixbuf(4, 4, 0x00ff0000, has_alpha=True))
+        self._paint(sheet, solid_pixbuf(4, 4, 0x00ff0000, has_alpha=True))
         self.assertEqual((255, 255, 255), sheet.colour(10, 10))
+
+    def test_filling_the_width_runs_off_the_bottom(self):
+        sheet = _Sheet(100, 100)
+        self._paint(sheet, solid_pixbuf(10, 20, 0xff0000ff), Fit.WIDTH)
+        # 100 by 200, from the top.
+        self.assertEqual((255, 0, 0), sheet.colour(0, 0))
+        self.assertEqual((255, 0, 0), sheet.colour(99, 99))
+
+    def test_actual_size_is_the_size_at_100_percent_on_a_96_dpi_screen(self):
+        sheet = _Sheet(100, 100)
+        self._paint(sheet, solid_pixbuf(40, 40, 0xff0000ff), Fit.ACTUAL)
+        # 30 by 30 points, centred: from 35 to 65.
+        self.assertEqual((255, 0, 0), sheet.colour(36, 50))
+        self.assertEqual((255, 0, 0), sheet.colour(64, 50))
+        self.assertEqual((0, 0, 255), sheet.colour(33, 50))
+        self.assertEqual((0, 0, 255), sheet.colour(67, 50))
 
 
 class PrintTest(MComixTest):
@@ -106,9 +131,30 @@ class PrintTest(MComixTest):
         self.assertIs(kept, self.printer.operation(
             solid_pixbuf(20, 30, 0)).get_print_settings())
 
-    def test_print_asks_over_the_window_for_the_page_on_screen(self):
+    def _print_windows(self):
+        return [window for window in Gtk.Window.list_toplevels()
+                if isinstance(window, printing.PrintDialog)
+                and window.get_transient_for() is self.window]
+
+    def _print_window(self):
+        """The Print window, over the main window."""
+        self.window.actiongroup.get_action('print_page').activate()
+        pump()
+        windows = self._print_windows()
+        self.assertEqual(1, len(windows))
+        return windows[0]
+
+    def test_print_asks_what_and_then_where_for_the_page_on_screen(self):
+        """The desktop's print dialog comes second: shown by the portal,
+        as GTK shows it wherever one runs, it leaves a tab of MComix'
+        own out."""
         with unittest.mock.patch.object(self.printer, 'operation') as made:
-            self.window.actiongroup.get_action('print_page').activate()
+            dialog = self._print_window()
+            self.assertTrue(dialog.get_modal())
+            made.assert_not_called()
+            dialog.get_widget_for_response(Response.OK).emit('clicked')
+            pump()
+        self.assertFalse(self._print_windows())
         pixbuf = made.call_args.args[0]
         shown = self.window.clipboard.page_image()
         self.assertEqual((shown.get_width(), shown.get_height()),
@@ -116,12 +162,206 @@ class PrintTest(MComixTest):
         made.return_value.run.assert_called_once_with(
             Gtk.PrintOperationAction.PRINT_DIALOG, self.window)
 
+    def test_cancel_prints_nothing_and_keeps_nothing(self):
+        with unittest.mock.patch.object(self.printer, 'operation') as made:
+            dialog = self._print_window()
+            dialog.options._what[What.PAGE].set_active(True)
+            dialog.response(Response.CANCEL)
+            pump()
+        self.assertFalse(self._print_windows())
+        made.assert_not_called()
+        self.assertEqual(What.VIEW, self.printer.choice.what)
+
+    def test_a_range_of_tall_pages_is_printed_upright(self):
+        """The sheet is turned the way its first picture is, not the
+        way the view was when Print was chosen."""
+        self.printer.choice = Choice(What.RANGE, 1, 1)
+        with unittest.mock.patch.object(
+                self.printer, '_page', return_value=solid_pixbuf(20, 30, 0)):
+            operation = self.printer.operation(solid_pixbuf(60, 30, 0))
+        self.assertEqual(Gtk.PageOrientation.PORTRAIT,
+                         operation.get_default_page_setup().get_orientation())
+
     def test_nothing_is_printed_without_a_book(self):
         self.window.filehandler.close_file()
         pump()
         with unittest.mock.patch.object(self.printer, 'operation') as made:
             self.printer.print_page()
         made.assert_not_called()
+
+    def _sheets(self, what=What.RANGE, first=1, last=4,
+                per_sheet=PerSheet.ONE):
+        return self.printer.sheets(Choice(what, first, last, per_sheet))
+
+    def test_the_view_and_the_current_page_are_one_sheet(self):
+        self.window.set_page(2)
+        pump()
+        self.assertEqual([()], self._sheets(What.VIEW))
+        self.assertEqual([(2,)], self._sheets(What.PAGE))
+
+    def test_a_range_is_a_page_or_two_facing_pages_to_a_sheet(self):
+        self.assertEqual([(2,), (3,), (4,)], self._sheets(first=2))
+        self.assertEqual([(1, 2), (3, 4)],
+                         self._sheets(per_sheet=PerSheet.FACING))
+        self.assertEqual([(2, 3), (4,)],
+                         self._sheets(first=2, per_sheet=PerSheet.FACING))
+
+    def test_a_range_given_backwards_or_past_the_end_is_the_book(self):
+        self.assertEqual([(1,), (2,), (3,), (4,)],
+                         self._sheets(first=9, last=0))
+
+    def test_spreads_are_paired_as_double_page_mode_pairs_them(self):
+        prefs['virtual double page for fitting images'] = \
+            constants.SHOW_DOUBLE_AS_ONE_TITLE
+        prefs['default double page'] = True
+        self.assertEqual([(1,), (2, 3), (4,)],
+                         self._sheets(per_sheet=PerSheet.SPREAD))
+        prefs['default double page'] = False
+        self.assertEqual([(1,), (2,), (3,), (4,)],
+                         self._sheets(per_sheet=PerSheet.SPREAD))
+
+    def test_two_pages_read_left_to_right_or_in_manga_mode_right_to_left(self):
+        red, blue = (solid_pixbuf(10, 10, colour)
+                     for colour in (0xff0000ff, 0x0000ffff))
+        with unittest.mock.patch.object(
+                self.printer, '_page', side_effect=lambda page:
+                red if page == 1 else blue):
+            for manga, left in ((False, (255, 0, 0)), (True, (0, 0, 255))):
+                with self.subTest(manga=manga):
+                    self.window.is_manga_mode = manga
+                    pixbuf = self.printer.sheet_pixbuf((1, 2), None)
+                    self.assertEqual(20, pixbuf.get_width())
+                    self.assertEqual(left, tuple(pixbuf.get_pixels()[:3]))
+
+    def test_a_range_prints_a_sheet_each(self):
+        target = os.path.join(self.tmp_dir, 'pages.pdf')
+        self.printer.choice = Choice(What.RANGE, 2, 4)
+        operation = self.printer.operation(solid_pixbuf(20, 30, 0))
+        operation.set_export_filename(target)
+        operation.run(Gtk.PrintOperationAction.EXPORT, self.window)
+        pump()
+        self.assertEqual(3, operation.get_property('n-pages'))
+        with open(target, 'rb') as pdf:
+            self.assertEqual(b'%PDF', pdf.read(4))
+
+    def test_a_sheet_shaped_unlike_the_first_is_turned_the_other_way(self):
+        """A wide spread among tall pages is printed across the sheet,
+        not small on one turned for the tall ones."""
+        target = os.path.join(self.tmp_dir, 'pages.pdf')
+        self.printer.choice = Choice(What.RANGE, 1, 3)
+        sizes = {1: (20, 30), 2: (60, 30), 3: (20, 30)}
+        with unittest.mock.patch.object(
+                self.printer, '_page',
+                side_effect=lambda page: solid_pixbuf(*sizes[page], 0)):
+            operation = self.printer.operation(solid_pixbuf(20, 30, 0))
+            operation.set_export_filename(target)
+            operation.run(Gtk.PrintOperationAction.EXPORT, self.window)
+            pump()
+        # Cairo keeps the pages' dictionaries in compressed streams.
+        with open(target, 'rb') as pdf:
+            streams = re.findall(rb'stream\r?\n(.*?)endstream', pdf.read(),
+                                 re.DOTALL)
+        boxes = [box for stream in streams
+                 for box in re.findall(rb'/MediaBox *\[ *0 0 ([\d.]+) ([\d.]+)',
+                                       zlib.decompress(stream))]
+        across = sorted(float(width) > float(height)
+                        for width, height in boxes)
+        # Two tall pages upright, the wide one across.
+        self.assertEqual([False, False, True], across)
+
+    def _options(self):
+        return printing._Options(self.printer, printing._Job(
+            self.window.clipboard.page_image(), self.printer.choice))
+
+    def test_the_options_offer_pages_and_sheets_and_say_what_was_chosen(self):
+        with unittest.mock.patch.object(self.printer, 'operation'):
+            dialog = self._print_window()
+            tab = dialog.options
+            self.assertEqual(Choice(What.VIEW, 1, 4), tab.choice())
+        # One or two pages to a sheet are for a range alone.
+            self.assertFalse(
+                tab._per_sheet[PerSheet.FACING].get_sensitive())
+            tab._what[What.RANGE].set_active(True)
+            self.assertTrue(tab._per_sheet[PerSheet.FACING].get_sensitive())
+            tab._first.set_value(3)
+            tab._per_sheet[PerSheet.FACING].set_active(True)
+            tab._fit[Fit.WIDTH].set_active(True)
+            dialog.response(Response.OK)
+            pump()
+            chosen = Choice(What.RANGE, 3, 4, PerSheet.FACING, Fit.WIDTH)
+            self.assertEqual(chosen, self.printer.choice)
+            # And the next print offers it again.
+            dialog = self._print_window()
+            self.assertEqual(chosen, dialog.options.choice())
+            dialog.destroy()
+            pump()
+
+    def test_the_range_is_set_on_its_own_row_and_never_runs_backwards(self):
+        tab = self._options()
+        # Beside "These pages:", not across from another option.
+        row = tab._first.get_parent()
+        self.assertIs(row, tab._what[What.RANGE].get_parent())
+        self.assertIsNot(row, tab._what[What.PAGE].get_parent())
+        tab._last.set_value(2)
+        tab._first.set_value(3)
+        self.assertEqual((3, 3), (tab._first.get_value_as_int(),
+                                  tab._last.get_value_as_int()))
+        tab._last.set_value(1)
+        self.assertEqual(3, tab._last.get_value_as_int())
+        # Enter in either prints.
+        self.assertTrue(tab._first.get_activates_default())
+        self.assertTrue(tab._last.get_activates_default())
+
+    @staticmethod
+    def _drawn(tab, width=220, height=220):
+        """The colours of the first sheet as <tab> draws it, by row."""
+        image = cairo.ImageSurface(cairo.FORMAT_RGB24, width, height)
+        tab._draw_thumbnail(tab.thumbnail, cairo.Context(image),
+                            width, height)
+        image.flush()
+        data, stride = bytes(image.get_data()), image.get_stride()
+        return [[data[row * stride + 4 * x:row * stride + 4 * x + 3]
+                 for x in range(width)] for row in range(height)]
+
+    def test_the_options_show_the_first_sheet_on_the_paper(self):
+        rows = self._drawn(self._options())
+        pixels = {pixel for row in rows for pixel in row}
+        # The background, the paper's white and the page drawn on it.
+        self.assertIn(b'\xff\xff\xff', pixels)
+        self.assertGreater(len(pixels), 3)
+
+    def test_the_first_sheet_is_shown_once_its_page_is_extracted(self):
+        handler = self.window.imagehandler
+        page = handler.get_current_page()
+        # As it was before the page was extracted.
+        handler._available_images.discard(page - 1)
+        self.printer.choice = Choice(What.PAGE)
+        with unittest.mock.patch.object(self.printer, 'operation'):
+            dialog = self._print_window()
+            self.addCleanup(dialog.destroy)
+            tab = dialog.options
+            self.assertTrue(wait_for(lambda: tab.thumbnail.get_width() > 0))
+            pump()
+            self.assertIsNone(tab._shown)
+            handler.page_available(page)
+            self.assertTrue(wait_for(lambda: tab._shown is not None))
+
+    def test_the_sheet_shown_is_turned_the_way_it_will_print(self):
+        """A wide picture is shown on landscape paper.  The tab of
+        before turned the paper's size, which GTK had turned already, so
+        landscape paper was drawn upright."""
+        tab = self._options()
+        for size, wide in (((60, 30), True), ((20, 30), False)):
+            with self.subTest(size=size), unittest.mock.patch.object(
+                    tab, '_first_sheet', return_value=printing.surface(
+                        solid_pixbuf(*size, 0))):
+                white = [[x for x, pixel in enumerate(row)
+                          if pixel == b'\xff\xff\xff']
+                         for row in self._drawn(tab)]
+                papered = [row for row in white if row]
+                across = max(row[-1] - row[0] for row in papered)
+                self.assertEqual(wide, across > len(papered), (across,
+                                                               len(papered)))
 
     def test_a_failed_print_says_why(self):
         operation = unittest.mock.Mock()

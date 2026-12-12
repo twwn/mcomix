@@ -159,6 +159,9 @@ class MainWindowDialogsFreedTest(MComixTest):
     def test_properties(self):
         self.assertFreedOnClose(self._ui_action('properties'))
 
+    def test_print(self):
+        self.assertFreedOnClose(self._ui_action('print_page'))
+
     def test_preferences(self):
         """And its Shortcuts tab: each of its cells kept the list item
         it sat in, which in C holds the cell, so neither was freed, nor

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 09:27+0100\n"
+"POT-Creation-Date: 2026-12-12 14:51+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -45,7 +45,7 @@ msgid "! Extraction error: %s"
 msgstr "! Chyba při rozbalování: %s"
 
 #: mcomix/archive_extractor.py:460 mcomix/archive_tools.py:255
-#: mcomix/book_store.py:66 mcomix/edit_dialog.py:453
+#: mcomix/book_store.py:66 mcomix/edit_dialog.py:452
 #: mcomix/edit_image_area.py:277 mcomix/image_tools.py:521
 #, python-format
 msgid "! Could not read %s"
@@ -104,13 +104,13 @@ msgstr "! Nepodařilo se uložit %(file)s do %(directory)s: %(error)s"
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Nepodařilo se uložit „%(file)s“ do „%(directory)s“"
 
-#: mcomix/bookmark_backend.py:518 mcomix/message_dialog.py:28
+#: mcomix/bookmark_backend.py:518 mcomix/message_dialog.py:29
 msgid "_Yes"
 msgstr "_Ano"
 
 #
 # File: src/ui.py, line: 69
-#: mcomix/bookmark_backend.py:519 mcomix/message_dialog.py:27
+#: mcomix/bookmark_backend.py:519 mcomix/message_dialog.py:28
 msgid "_No"
 msgstr "_Ne"
 
@@ -120,9 +120,9 @@ msgstr "_Ne"
 #: mcomix/file_actions.py:953 mcomix/file_actions.py:1463
 #: mcomix/file_actions.py:1645 mcomix/file_actions.py:2039
 #: mcomix/file_chooser_base_dialog.py:233
-#: mcomix/file_chooser_library_dialog.py:40 mcomix/message_dialog.py:26
-#: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
-#: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
+#: mcomix/file_chooser_library_dialog.py:40 mcomix/message_dialog.py:27
+#: mcomix/message_dialog.py:30 mcomix/pageselect.py:38 mcomix/printing.py:282
+#: mcomix/save_progress.py:117 mcomix/shrink_dialog.py:173
 #: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
 #: mcomix/webp_dialog.py:160 mcomix/library/duplicates_dialog.py:318
 #: mcomix/library/join_dialog.py:39
@@ -177,7 +177,7 @@ msgstr "Úprava záložek"
 msgid "C_lear bookmarks…"
 msgstr "_Vymazat záložky…"
 
-#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1573 mcomix/openwith.py:429
+#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1568 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:143
 #: mcomix/library/duplicates_dialog.py:319 mcomix/library/watchlist.py:69
 msgid "_Remove"
@@ -186,7 +186,7 @@ msgstr "Odst_ranit"
 #
 # File: src/ui.py, line: 48
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
-#: mcomix/message_dialog.py:25 mcomix/preferences_dialog.py:106
+#: mcomix/message_dialog.py:26 mcomix/preferences_dialog.py:106
 #: mcomix/properties_dialog.py:37 mcomix/shrink_dialog.py:370
 #: mcomix/webp_dialog.py:620 mcomix/library/book_check_dialog.py:180
 #: mcomix/library/book_properties.py:60 mcomix/library/duplicates_dialog.py:413
@@ -194,7 +194,7 @@ msgstr "Odst_ranit"
 msgid "_Close"
 msgstr "Zavř_ít"
 
-#: mcomix/bookmark_dialog.py:59 mcomix/file_browser.py:885
+#: mcomix/bookmark_dialog.py:59 mcomix/file_browser.py:1077
 msgid "Type"
 msgstr "Typ"
 
@@ -202,13 +202,13 @@ msgstr "Typ"
 # File: src/bookmark.py, line: 255
 # File: src/edit.py, line: 267
 #: mcomix/bookmark_dialog.py:62 mcomix/edit_comment_area.py:41
-#: mcomix/file_browser.py:878 mcomix/keybindings_editor.py:51
+#: mcomix/file_browser.py:1070 mcomix/keybindings_editor.py:51
 msgid "Name"
 msgstr "Jméno"
 
 #
 # File: src/bookmark.py, line: 256
-#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2772 mcomix/ui.py:556
+#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2767 mcomix/ui.py:556
 #: mcomix/library/book_properties.py:107 mcomix/library/control_area.py:158
 msgid "Page"
 msgstr "Strana"
@@ -252,7 +252,7 @@ msgstr "_Upravit záložky…"
 msgid "Remove the bookmarks in \"%s\"?"
 msgstr "Smazat záložky v „%s“?"
 
-#: mcomix/callback.py:79
+#: mcomix/callback.py:74
 #, python-format
 msgid "! Callback %(function)r failed: %(error)s"
 msgstr "! Zpětné volání %(function)r selhalo: %(error)s"
@@ -270,8 +270,8 @@ msgstr "Komentáře"
 
 #
 # File: src/comment.py, line: 53
-#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:664
-#: mcomix/file_handler.py:1259
+#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:658
+#: mcomix/file_handler.py:1253
 #, python-format
 msgid "Could not read %s"
 msgstr "%s nelze načíst"
@@ -288,7 +288,7 @@ msgstr ""
 
 #
 # File: src/edit.py, line: 270
-#: mcomix/edit_comment_area.py:42 mcomix/file_browser.py:882
+#: mcomix/edit_comment_area.py:42 mcomix/file_browser.py:1074
 #: mcomix/properties_dialog.py:296 mcomix/library/book_properties.py:101
 msgid "Size"
 msgstr "Velikost"
@@ -365,7 +365,7 @@ msgstr "Soubory s komentáři"
 
 #
 # File: src/library.py, line: 271
-#: mcomix/edit_dialog.py:332 mcomix/file_actions.py:1038
+#: mcomix/edit_dialog.py:331 mcomix/file_actions.py:1038
 #: mcomix/webp_dialog.py:444
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -373,38 +373,38 @@ msgstr "! Nepodařilo se uložit archiv %(archivefile)s: %(error)s"
 
 #
 # File: src/edit.py, line: 99
-#: mcomix/edit_dialog.py:345 mcomix/file_actions.py:1043
+#: mcomix/edit_dialog.py:344 mcomix/file_actions.py:1043
 msgid "The new archive could not be saved!"
 msgstr "Nelze uložit nový archiv!"
 
 #
 # File: src/edit.py, line: 101
-#: mcomix/edit_dialog.py:346 mcomix/file_actions.py:1044
+#: mcomix/edit_dialog.py:345 mcomix/file_actions.py:1044
 msgid "The original files have not been removed."
 msgstr "Původní soubory nebyly odstraněny."
 
 #
 # File: src/archive.py, line: 301
-#: mcomix/edit_dialog.py:480
+#: mcomix/edit_dialog.py:479
 msgid "Save as a ZIP archive"
 msgstr "Uložit jako archiv ZIP"
 
-#: mcomix/edit_dialog.py:555
+#: mcomix/edit_dialog.py:554
 msgid "Close the book the archive editor is working on?"
 msgstr "Zavřít knihu, na které pracuje editor archivu?"
 
-#: mcomix/edit_dialog.py:556
+#: mcomix/edit_dialog.py:555
 msgid ""
 "The editor holds changes that have not been applied or saved. They go with "
 "the book."
 msgstr ""
 "Editor má změny, které nebyly použity ani uloženy. Zmizí spolu s knihou."
 
-#: mcomix/edit_dialog.py:560
+#: mcomix/edit_dialog.py:559
 msgid "_Go on editing"
 msgstr "_Pokračovat v úpravách"
 
-#: mcomix/edit_dialog.py:561
+#: mcomix/edit_dialog.py:560
 msgid "_Close the book"
 msgstr "Zavří_t knihu"
 
@@ -461,8 +461,8 @@ msgstr "_Uložit"
 msgid "Save the selected values as default for future files."
 msgstr "Uložit vybrané hodnoty jako výchozí pro další soubory."
 
-#: mcomix/enhance_dialog.py:54 mcomix/message_dialog.py:24
-#: mcomix/message_dialog.py:30
+#: mcomix/enhance_dialog.py:54 mcomix/message_dialog.py:25
+#: mcomix/message_dialog.py:31
 msgid "_OK"
 msgstr "_Budiž"
 
@@ -727,7 +727,7 @@ msgstr "Zadejte nové jméno tohoto archivu."
 msgid "Re_name"
 msgstr "Pře_jmenovat"
 
-#: mcomix/file_actions.py:2043 mcomix/rename_dialog.py:124
+#: mcomix/file_actions.py:2043 mcomix/rename_dialog.py:125
 msgid "_Replace"
 msgstr "Nahra_dit"
 
@@ -736,36 +736,37 @@ msgstr "Nahra_dit"
 msgid "Could not move \"%(file)s\" to \"%(directory)s\""
 msgstr "Nepodařilo se přesunout „%(file)s“ do „%(directory)s“"
 
-#: mcomix/file_browser.py:566
-msgid "Home"
-msgstr "Domů"
+#: mcomix/file_browser.py:459 mcomix/file_browser.py:759
+#: mcomix/library/backend.py:694 mcomix/library/backend.py:711
+#: mcomix/library/backend.py:727 mcomix/library/backend.py:757
+msgid "Recent"
+msgstr "Naposledy použité"
 
-#: mcomix/file_browser.py:588
+#: mcomix/file_browser.py:498 mcomix/file_browser.py:736
 msgid "Computer"
 msgstr "Počítač"
 
-#: mcomix/file_browser.py:608 mcomix/library/backend.py:694
-#: mcomix/library/backend.py:711 mcomix/library/backend.py:727
-#: mcomix/library/backend.py:757
-msgid "Recent"
-msgstr "Naposledy použité"
+#: mcomix/file_browser.py:712
+msgid "Home"
+msgstr "Domů"
 
 #
 # File: src/properties.py, line: 128
 # File: src/properties.py, line: 162
-#: mcomix/file_browser.py:893 mcomix/properties_dialog.py:300
+#: mcomix/file_browser.py:1085 mcomix/properties_dialog.py:300
 msgid "Modified"
 msgstr "Změněný"
 
-#: mcomix/file_browser.py:903 mcomix/library/watchlist.py:52
+#: mcomix/file_browser.py:1095 mcomix/library/watchlist.py:52
 msgid "Folder"
 msgstr "Adresář"
 
-#: mcomix/file_browser.py:934 mcomix/file_browser.py:949
+#: mcomix/file_browser.py:1130 mcomix/file_browser.py:1133
+#: mcomix/file_browser.py:1147
 msgid "Search"
 msgstr "Hledat"
 
-#: mcomix/file_browser.py:1376
+#: mcomix/file_browser.py:1707
 #, python-format
 msgid "The folder could not be read: %s"
 msgstr "Složku nelze načíst: %s"
@@ -848,37 +849,37 @@ msgstr "! Do %s nelze rozbalit; použije se dočasná složka."
 
 #
 # File: src/filehandler.py, line: 285
-#: mcomix/file_handler.py:713 mcomix/library/backend.py:883
+#: mcomix/file_handler.py:707 mcomix/library/backend.py:883
 #, python-format
 msgid "No images in '%s'"
 msgstr "„%s“ neobsahuje žádné obrázky"
 
 #
 # File: src/filehandler.py, line: 213
-#: mcomix/file_handler.py:1048
+#: mcomix/file_handler.py:1042
 #, python-format
 msgid "Could not open %s: No such file."
 msgstr "Nelze otevřít %s: Soubor neexistuje."
 
 #
 # File: src/filehandler.py, line: 217
-#: mcomix/file_handler.py:1051 mcomix/file_provider.py:297
+#: mcomix/file_handler.py:1045 mcomix/file_provider.py:297
 #: mcomix/file_provider.py:398
 #, python-format
 msgid "Could not open %s: Permission denied."
 msgstr "Nelze otevřít %s: Přístup odmítnut."
 
-#: mcomix/file_handler.py:1273
+#: mcomix/file_handler.py:1267
 #, python-format
 msgid "There is no room left to unpack the pages in %s."
 msgstr "V %s už není místo na rozbalení stránek."
 
-#: mcomix/file_handler.py:1360
+#: mcomix/file_handler.py:1350
 #, python-format
 msgid "Continue reading from page %d?"
 msgstr "Pokračovat ve čtení od strany %d?"
 
-#: mcomix/file_handler.py:1361
+#: mcomix/file_handler.py:1351
 #, python-format
 msgid ""
 "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
@@ -888,7 +889,7 @@ msgstr ""
 "Čtení jste zde přerušili %(date)s v %(time)s. Zvolíte-li „Ano“, čtení bude "
 "pokračovat od strany %(page)d. Jinak se načte první strana."
 
-#: mcomix/file_handler.py:1955
+#: mcomix/file_handler.py:1945
 #, python-format
 msgid ""
 "! Corrupt file \"%s\", deleting it; the last file read will not be reopened."
@@ -1543,7 +1544,7 @@ msgstr "Nepodařilo se načíst klávesové zkratky: %s"
 msgid "! Could not remove file \"%s\""
 msgstr "! Nepodařilo se smazat soubor „%s“"
 
-#: mcomix/main.py:1564
+#: mcomix/main.py:1559
 #, python-format
 msgid "Remove the page picked out of \"%s\"?"
 msgid_plural "Remove the pages picked out of \"%s\"?"
@@ -1551,7 +1552,7 @@ msgstr[0] "Odebrat vybranou stránku z „%s“?"
 msgstr[1] "Odebrat vybrané stránky z „%s“?"
 msgstr[2] "Odebrat vybrané stránky z „%s“?"
 
-#: mcomix/main.py:1567
+#: mcomix/main.py:1562
 msgid ""
 "They are taken out of the archive on disk, which is written again at once. "
 "Leaving the book without removing them forgets which pages they were."
@@ -1559,104 +1560,104 @@ msgstr ""
 "Budou odebrány z archivu na disku, který se ihned zapíše znovu. Opustíte-li "
 "knihu bez jejich odebrání, zapomene se, které stránky to byly."
 
-#: mcomix/main.py:1572
+#: mcomix/main.py:1567
 msgid "_Keep them"
 msgstr "Po_nechat"
 
-#: mcomix/main.py:1792
+#: mcomix/main.py:1787
 #, python-format
 msgid "Animation speed: %s"
 msgstr "Rychlost animace: %s"
 
 #
 # File: src/main.py, line: 666
-#: mcomix/main.py:2470
+#: mcomix/main.py:2465
 msgid "SLIDESHOW"
 msgstr "PROMÍTÁNÍ OBRÁZKŮ"
 
-#: mcomix/message_dialog.py:72
+#: mcomix/message_dialog.py:73
 msgid "Opening a book that was left part-read:"
 msgstr "Při otevírání rozečtené knihy:"
 
-#: mcomix/message_dialog.py:73
+#: mcomix/message_dialog.py:74
 msgid "Continue from the last read page"
 msgstr "Pokračovat od naposledy čtené strany"
 
-#: mcomix/message_dialog.py:74
+#: mcomix/message_dialog.py:75
 msgid "Start at the first page"
 msgstr "Začít od první strany"
 
 #
 # File: src/preferences.py, line: 214
-#: mcomix/message_dialog.py:76
+#: mcomix/message_dialog.py:77
 msgid "Deleting the opened file:"
 msgstr "Při mazání otevřeného souboru:"
 
-#: mcomix/message_dialog.py:77
+#: mcomix/message_dialog.py:78
 msgid "Delete it"
 msgstr "Smazat"
 
-#: mcomix/message_dialog.py:79
+#: mcomix/message_dialog.py:80
 msgid "Bookmarking a page in a book that has bookmarks already:"
 msgstr "Při přidávání záložky do knihy, která už nějaké má:"
 
-#: mcomix/message_dialog.py:80
+#: mcomix/message_dialog.py:81
 msgid "Replace the existing bookmark"
 msgstr "Nahradit stávající záložku"
 
 #
 # File: src/bookmark.py, line: 77
-#: mcomix/message_dialog.py:81
+#: mcomix/message_dialog.py:82
 msgid "Keep both bookmarks"
 msgstr "Ponechat obě záložky"
 
 #
 # File: src/library.py, line: 597
-#: mcomix/message_dialog.py:83
+#: mcomix/message_dialog.py:84
 msgid "Deleting books that are removed from the library:"
 msgstr "Při mazání knih odebraných z knihovny:"
 
-#: mcomix/message_dialog.py:84
+#: mcomix/message_dialog.py:85
 msgid "Delete them"
 msgstr "Smazat"
 
-#: mcomix/message_dialog.py:86
+#: mcomix/message_dialog.py:87
 msgid "Changing the pages of the book being read:"
 msgstr "Změna stránek čtené knihy:"
 
-#: mcomix/message_dialog.py:87
+#: mcomix/message_dialog.py:88
 msgid "Write the archive again at once"
 msgstr "Ihned archiv zapsat znovu"
 
-#: mcomix/message_dialog.py:88
+#: mcomix/message_dialog.py:89
 msgid "Leave the archive as it is"
 msgstr "Ponechat archiv beze změny"
 
-#: mcomix/message_dialog.py:90
+#: mcomix/message_dialog.py:91
 msgid "Leaving a book with pages still picked out:"
 msgstr "Opuštění knihy s dosud vybranými stránkami:"
 
-#: mcomix/message_dialog.py:91
+#: mcomix/message_dialog.py:92
 msgid "Remove them and write the archive"
 msgstr "Odebrat je a zapsat archiv"
 
-#: mcomix/message_dialog.py:92
+#: mcomix/message_dialog.py:93
 msgid "Leave the book as it is"
 msgstr "Ponechat knihu beze změny"
 
-#: mcomix/message_dialog.py:94
+#: mcomix/message_dialog.py:95
 msgid "Deleting a file that is bookmarked:"
 msgstr "Při mazání souboru se záložkami:"
 
-#: mcomix/message_dialog.py:95
+#: mcomix/message_dialog.py:96
 msgid "Remove its bookmarks"
 msgstr "Smazat jeho záložky"
 
-#: mcomix/message_dialog.py:96
+#: mcomix/message_dialog.py:97
 msgid "Keep its bookmarks"
 msgstr "Ponechat jeho záložky"
 
-#: mcomix/message_dialog.py:156
+#: mcomix/message_dialog.py:157
 msgid "Do not ask again."
 msgstr "Příště se neptat."
 
@@ -2907,9 +2908,65 @@ msgid ""
 "as comments."
 msgstr "Zacházet se soubory s jednou z těchto přípon v názvu jako s komentáři."
 
-#: mcomix/printing.py:103
+#: mcomix/printing.py:261
 msgid "The page could not be printed."
 msgstr "Stránku nelze vytisknout."
+
+#: mcomix/printing.py:277
+msgid "Print"
+msgstr "Tisk"
+
+#: mcomix/printing.py:283 mcomix/ui.py:529
+msgid "_Print…"
+msgstr "V_ytisknout…"
+
+#: mcomix/printing.py:332
+msgid "What to print"
+msgstr "Co tisknout"
+
+#: mcomix/printing.py:333
+msgid "The view as shown"
+msgstr "Zobrazení tak, jak je vidět"
+
+#: mcomix/printing.py:334
+msgid "The current page"
+msgstr "Aktuální strana"
+
+#: mcomix/printing.py:335
+msgid "These pages:"
+msgstr "Tyto strany:"
+
+#: mcomix/printing.py:347
+msgid "On each sheet"
+msgstr "Na každém listu"
+
+#: mcomix/printing.py:349
+msgid "One page"
+msgstr "Jedna strana"
+
+#: mcomix/printing.py:350
+msgid "Two facing pages"
+msgstr "Dvě protilehlé strany"
+
+#: mcomix/printing.py:351
+msgid "The spread as shown"
+msgstr "Dvoustrana tak, jak je zobrazena"
+
+#: mcomix/printing.py:354
+msgid "Size on the sheet"
+msgstr "Velikost na listu"
+
+#: mcomix/printing.py:355
+msgid "The whole page"
+msgstr "Celá strana"
+
+#: mcomix/printing.py:356
+msgid "Fill the width"
+msgstr "Vyplnit šířku"
+
+#: mcomix/printing.py:357
+msgid "Actual size"
+msgstr "Skutečná velikost"
 
 #
 # File: src/properties.py, line: 135
@@ -3025,7 +3082,7 @@ msgstr "Nenalezeny žádné položky"
 msgid "_Clear List"
 msgstr "Vy_mazat seznam"
 
-#: mcomix/rename_dialog.py:123
+#: mcomix/rename_dialog.py:124
 msgid "S_wap the names"
 msgstr "Pro_hodit názvy"
 
@@ -3151,7 +3208,7 @@ msgstr ""
 msgid "No version of the Python Imaging Library was found on your system."
 msgstr "V systému nebyla nalezena žádná verze Python Imaging Library."
 
-#: mcomix/save_progress.py:117
+#: mcomix/save_progress.py:113
 #, python-format
 msgid "Writing \"%s\""
 msgstr "Zapisuje se „%s“"
@@ -3782,10 +3839,6 @@ msgstr "Převrátit _svisle"
 #: mcomix/ui.py:528 mcomix/ui.py:530
 msgid "Save page _as…"
 msgstr "Uložit stránku _jako…"
-
-#: mcomix/ui.py:529
-msgid "_Print…"
-msgstr "V_ytisknout…"
 
 #: mcomix/ui.py:530
 msgid "Saves the page the menu was opened over."
