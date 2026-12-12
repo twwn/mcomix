@@ -106,6 +106,9 @@ Preferences = TypedDict('Preferences', {
     'zoom mode': int,
     # How many steps of the reader's zoom double the size of a page.
     'zoom steps': int,
+    # The reader's zoom, in those steps from the size the zoom mode asks
+    # for, kept for the next start.
+    'user zoom': int,
     'default manga mode': bool,
     # The dialog's spinner for this one has a decimal place.
     'lens magnification': float,
@@ -286,6 +289,7 @@ _DEFAULTS: Preferences = {
     'default fullscreen': False,
     'zoom mode': constants.ZoomMode.BEST,
     'zoom steps': 4,
+    'user zoom': 0,
     'default manga mode': False,
     'lens magnification': 2,
     'lens size': 200,

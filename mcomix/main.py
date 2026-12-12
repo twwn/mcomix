@@ -433,7 +433,14 @@ class MainWindow(Gtk.Window):
         else:
             zoom_action = zoom_actions[constants.ZoomMode(prefs['zoom mode'])]
 
+        # The zoom of the last session, on top of the mode it was in,
+        # which choosing that mode would otherwise put back to none.
+        user_zoom = prefs['user zoom']
         self.actiongroup.get_action(zoom_action).activate()
+        if zoom_mode is None:
+            self.zoom.user_zoom_log = user_zoom
+        else:
+            self.zoom.reset_user_zoom()
 
         if prefs['stretch']:
             self.actiongroup.get_action('stretch').activate()
@@ -457,7 +464,8 @@ class MainWindow(Gtk.Window):
         preferences.for_this_session(*[
             name for name, asked in (('default double page', double_page),
                                      ('default manga mode', manga_mode),
-                                     ('zoom mode', zoom_mode is not None))
+                                     ('zoom mode', zoom_mode is not None),
+                                     ('user zoom', zoom_mode is not None))
             if asked])
 
     def gained_focus(self, *args: object) -> None:
@@ -1954,8 +1962,9 @@ class MainWindow(Gtk.Window):
         """Fit pages by width, by height, to the window, or not at all.
 
         Called with no action to put the zoom back to what the
-        preference says, which is what a book being opened wants; any
-        zooming the reader had done by hand is dropped either way.
+        preference says, which a change to the sizes Fit to size fits
+        to wants; any zooming the reader had done by hand is dropped
+        either way.
         """
         if radioaction:
             prefs['zoom mode'] = radioaction.get_current_value()

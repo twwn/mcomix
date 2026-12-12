@@ -7082,6 +7082,27 @@ class StartUpOptionsTest(MComixTest):
         self.assertEqual(constants.ZoomMode.HEIGHT,
                          self._written()['zoom mode'])
 
+    def test_the_zoom_is_kept_for_the_next_start(self):
+        """The zoom held from book to book and was dropped at the end
+        of the session, while the zoom mode it stood on was kept."""
+        prefs['user zoom'] = 2
+        self._start()
+        self.assertEqual(2, self.window.zoom.user_zoom_log)
+        self.window.manual_zoom_in()
+        self.assertEqual(3, self._written()['user zoom'])
+        # Choosing a fit mode puts it back, as it always did.
+        self.window.actiongroup.get_action('fit_height_mode').activate()
+        pump()
+        self.assertEqual(0, self._written()['user zoom'])
+
+    def test_a_zoom_mode_asked_for_starts_without_the_kept_zoom(self):
+        """The kept zoom belongs to the mode of the last session, and
+        what the command line asked for is for this start alone."""
+        prefs['user zoom'] = 2
+        self._start(zoom_mode=constants.ZoomMode.WIDTH)
+        self.assertEqual(0, self.window.zoom.user_zoom_log)
+        self.assertNotIn('user zoom', self._written())
+
     def test_a_slideshow_asked_for_starts_once_the_book_is_open(self):
         """"mcomix --slideshow book.cbz" started no slideshow: the action
         was activated as the window was built, while the book was still

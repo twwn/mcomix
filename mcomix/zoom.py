@@ -123,6 +123,7 @@ class ZoomModel:
         self._user_zoom_log = min(max(zoom_log,
                                       MIN_USER_ZOOM_DOUBLINGS * self._steps),
                                   MAX_USER_ZOOM_DOUBLINGS * self._steps)
+        prefs['user zoom'] = self._user_zoom_log
 
     @property
     def user_zoom_log(self) -> int:
