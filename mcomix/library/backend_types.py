@@ -365,25 +365,12 @@ class _Collection(_BackendObject):
         """
 
         collections = [self] + self.get_all_collections()
-        sql = '''SELECT book.id, book.name, book.path, book.pages,
-                        book.format, book.size, book.added
-                 FROM book
-                 WHERE book.id IN (SELECT book FROM contain
-                                   WHERE collection IN (%s))
-              ''' % ', '.join('?' * len(collections))
-
-        sql_args: "list[str | int | None]" = [collection.id
-                                              for collection in collections]
-        if filter_string:
-            sql += ' AND mcomix_matches(?, book.name, book.path) '
-            sql_args.append(filter_string)
-        if read_state in _READ_STATE_SQL:
-            sql += ' AND %s ' % _READ_STATE_SQL[read_state]
-        sql += ' ORDER BY book.id'
-
-        rows = self.get_backend().fetchall(sql, sql_args)
-
-        return [_Book(*cols) for cols in rows]
+        return _books(
+            self.get_backend(),
+            ['book.id IN (SELECT book FROM contain WHERE collection IN (%s))'
+             % ', '.join('?' * len(collections))],
+            [collection.id for collection in collections],
+            filter_string, read_state, ordered=True)
 
     def get_collections(self) -> list['_Collection']:
         """ Returns a list of all direct subcollections of this instance. """
@@ -438,24 +425,7 @@ class _DefaultCollection(_Collection):
                   read_state: ReadState = ReadState.ANY) -> list['_Book']:
         """Every book in the library, or the ones whose name or path
         <filter_string> matches and that are in <read_state>."""
-        sql = '''SELECT book.id, book.name, book.path, book.pages, book.format,
-                        book.size, book.added
-                 FROM book
-              '''
-
-        sql_args = []
-        conditions = []
-        if filter_string:
-            conditions.append('mcomix_matches(?, book.name, book.path)')
-            sql_args.append(filter_string)
-        if read_state in _READ_STATE_SQL:
-            conditions.append(_READ_STATE_SQL[read_state])
-        if conditions:
-            sql += ' WHERE %s ' % ' AND '.join(conditions)
-
-        rows = self.get_backend().fetchall(sql, sql_args)
-
-        return [_Book(*cols) for cols in rows]
+        return _books(self.get_backend(), [], [], filter_string, read_state, ordered=False)
 
     def get_collections(self) -> list['_Collection']:
         """ Returns a list of all root collections. """
@@ -474,6 +444,30 @@ DefaultCollection = _DefaultCollection()
 #: The condition on book that a bookmark is in it, with the argument
 #: bookmarked_paths() for the one placeholder.
 BOOKMARKED_SQL = 'book.path IN (SELECT value FROM json_each(?))'
+
+
+def _books(library: '_LibraryBackend', conditions: list[str],
+           sql_args: "list[str | int | None]", filter_string: str | None,
+           read_state: ReadState, ordered: bool) -> list['_Book']:
+    """The books of <library> that meet every one of <conditions>, which
+    take <sql_args>, and whose name or path <filter_string> matches and
+    that are in <read_state>; in the order they were added if
+    <ordered>."""
+    conditions = list(conditions)
+    sql_args = list(sql_args)
+    if filter_string:
+        conditions.append('mcomix_matches(?, book.name, book.path)')
+        sql_args.append(filter_string)
+    if read_state in _READ_STATE_SQL:
+        conditions.append(_READ_STATE_SQL[read_state])
+    sql = '''SELECT book.id, book.name, book.path, book.pages,
+                    book.format, book.size, book.added
+             FROM book'''
+    if conditions:
+        sql += ' WHERE ' + ' AND '.join(conditions)
+    if ordered:
+        sql += ' ORDER BY book.id'
+    return [_Book(*cols) for cols in library.fetchall(sql, sql_args)]
 
 
 def bookmarked_paths() -> str:
@@ -497,19 +491,9 @@ class _BookmarksCollection(_Collection):
                   read_state: ReadState = ReadState.ANY) -> list['_Book']:
         """Every book a bookmark is in, or the ones whose name or path
         <filter_string> matches and that are in <read_state>."""
-        conditions = [BOOKMARKED_SQL]
-        sql_args = [bookmarked_paths()]
-        if filter_string:
-            conditions.append('mcomix_matches(?, book.name, book.path)')
-            sql_args.append(filter_string)
-        if read_state in _READ_STATE_SQL:
-            conditions.append(_READ_STATE_SQL[read_state])
-        rows = self.get_backend().fetchall(
-            '''SELECT book.id, book.name, book.path, book.pages,
-                      book.format, book.size, book.added
-               FROM book WHERE %s ORDER BY book.id'''
-            % ' AND '.join(conditions), sql_args)
-        return [_Book(*cols) for cols in rows]
+        return _books(self.get_backend(), [BOOKMARKED_SQL],
+                      [bookmarked_paths()], filter_string, read_state,
+                      ordered=True)
 
 
 #: What stops each scan for new books that is running: the scan thread
