@@ -18,12 +18,12 @@ import threading
 import zipfile
 import time
 import unittest.mock
-import warnings
 
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk
 from PIL import Image
 
-from . import (MComixTest, MainWindowLaterTest, NORMAL_ZIP, children,
+from . import (FileDialogStub, MComixTest, MainWindowLaterTest, NORMAL_ZIP,
+               children,
                close_a_main_window, copy_rar_set, descendants, drawn_page,
                encoded,
                fresh_bookmarks_store, get_testfile_path,
@@ -40,7 +40,6 @@ from mcomix import page_marks
 from mcomix import reading_directions
 from mcomix import dialog as dialog_module
 from mcomix import edit_dialog
-from mcomix import file_chooser_simple_dialog as simple_chooser
 from mcomix import image_tools
 from mcomix import keybindings
 from mcomix import layout
@@ -379,16 +378,9 @@ class MainWindowTest(MComixTest):
         self.assertEqual(self.window.get_window_size(),
                          (self.window.get_width(), self.window.get_height()))
 
-    def test_saving_a_page_opens_a_chooser(self):
-        """It is MComix' own chooser, so it follows MComix' theme.
-
-        A Gtk.FileDialog asks the desktop for a chooser, which is drawn
-        by the file chooser portal where one is installed - another
-        program, which nothing MComix states about its colours reaches.
-
-        What the user picks is left out: the answer comes back through
-        a callback that only the real chooser can fire.
-        """
+    def test_saving_a_page_asks_the_desktop_where(self):
+        """Gtk.FileDialog: the file chooser portal where one is installed,
+        the system's dialog on Windows."""
         target_dir = self._save_folder()
         prefs['path of last saved in filechooser'] = target_dir
 
@@ -402,25 +394,11 @@ class MainWindowTest(MComixTest):
         self.window.file_actions.extract_page()
         self._pump()
         dialog = self._the_save_dialog()
-        try:
-            self.assertIsInstance(dialog, dialog_module.Dialog,
-                                  'the chooser is not one MComix paints')
-            with warnings.catch_warnings():
-                # Gtk.FileChooserWidget is what MComix' own chooser is
-                # built around, and reading it back is deprecated with
-                # the rest of the interface.
-                warnings.simplefilter('ignore', DeprecationWarning)
-                self.assertEqual(dialog.filechooser.get_current_name(),
-                                 '01-ZIP-Normal_01-JPG-Indexed.jpg')
-                # GTK asks for the folder on a thread and takes it as
-                # the current one only when the answer comes back.
-                self.assertTrue(wait_for(
-                    lambda: widgets.chooser_folder(dialog.filechooser)
-                    == target_dir), widgets.chooser_folder(
-                        dialog.filechooser))
-        finally:
-            dialog.destroy()
-            self._pump()
+        self.assertEqual(('save', 'Save page as', target_dir,
+                          '01-ZIP-Normal_01-JPG-Indexed.jpg'),
+                         (dialog.kind, dialog.title, dialog.folder,
+                          dialog.save_name))
+        dialog.destroy()
 
     def test_deleting_a_file_asks_before_it_does_and_defaults_to_cancel(self):
         """The dialog deletes a file from the disk, so Enter must answer
@@ -779,9 +757,8 @@ class MainWindowTest(MComixTest):
         Whose it is matters: the suite is sharded, and a chooser
         another test left on screen is a toplevel like any other.
         """
-        return [window for window in Gtk.Window.list_toplevels()
-                if isinstance(window, simple_chooser.SimpleFileChooserDialog)
-                and window.get_transient_for() is self.window]
+        return [dialog for dialog in FileDialogStub.standing
+                if dialog.get_transient_for() is self.window]
 
     def test_where_a_saved_page_went_is_remembered(self):
         """The folder for the next save is the one the page went into.
@@ -6134,14 +6111,8 @@ class MainWindowTest(MComixTest):
         self.window.file_actions.extract_popup_page()
         self._pump()
         dialog = self._the_save_dialog()
-        try:
-            with warnings.catch_warnings():
-                warnings.simplefilter('ignore', DeprecationWarning)
-                self.assertEqual(dialog.filechooser.get_current_name(),
-                                 '01-ZIP-Normal_02-JPG-RGB.jpg')
-        finally:
-            dialog.destroy()
-            self._pump()
+        self.assertEqual(dialog.save_name, '01-ZIP-Normal_02-JPG-RGB.jpg')
+        dialog.destroy()
 
     def test_which_page_a_click_landed_on_is_answered_by_where_it_was(self):
         """Two pages stand side by side in double page mode, and only

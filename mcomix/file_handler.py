@@ -1289,9 +1289,7 @@ class FileHandler:
         elif prefs['sort archive by'] == constants.SORT_NAME_GLIB:
             # Names the collation cannot tell apart are put in natural
             # order, rather than left in the order the archive lists them.
-            filelist.sort(key=lambda filename: (
-                GLib.utf8_collate_key_for_filename(os.path.basename(filename), -1),
-                tools.natural_key(filename)))
+            filelist.sort(key=tools.glib_order_key)
         else:
             # No sorting
             pass

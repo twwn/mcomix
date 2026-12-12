@@ -9,14 +9,11 @@ from unittest import mock
 from gi.repository import GLib, Gtk
 
 from . import (MComixTest, StubFileHandler, posix_byte_names, pump,
-               simple_file_chooser, wait_for)
+               file_dialog_standing)
 
 from mcomix import bookmark_backend
 from mcomix import constants
-from mcomix import file_chooser_simple_dialog
 from mcomix import move_menu
-from mcomix import widgets
-from mcomix.dialog import Response
 from mcomix.preferences import prefs
 
 
@@ -76,15 +73,6 @@ class _MoveMenuTest(MComixTest):
         self.store = bookmark_backend.BookmarksStore
         self.window.imagehandler.path = self._file('here', 'book.cbz')
 
-    def tearDown(self):
-        # Anything left on screen would be answered by the next test
-        # that goes looking for a dialog.
-        for window in Gtk.Window.list_toplevels():
-            if isinstance(window, file_chooser_simple_dialog
-                          .SimpleFileChooserDialog):
-                window.destroy()
-        pump()
-        super().tearDown()
 
     def _menu(self):
         return move_menu.MoveToMenu(self.window, self.recent)
@@ -342,16 +330,15 @@ class MoveToMenuTest(_MoveMenuTest):
 
         menu._actions.activate_action('other', None)
         pump()
-        dialog = simple_file_chooser()
+        dialog = file_dialog_standing()
         self.assertIsNotNone(dialog, 'no chooser was opened')
-        widgets.set_chooser_folder(dialog.filechooser, destination)
-        wait_for(lambda: widgets.chooser_folder(dialog.filechooser)
-                 == destination)
-        dialog.response(Response.OK)
+        self.assertEqual(('folder', self.tmp_dir, 'Move to folder'),
+                         (dialog.kind, dialog.folder, dialog.title))
+        dialog.files_chosen([destination])
         pump()
 
         self.assertEqual(self.window.moved_to, [destination])
-        self.assertIsNone(simple_file_chooser())
+        self.assertIsNone(file_dialog_standing())
 
     def test_there_is_nothing_to_move_with_no_file_open(self):
         menu = self._menu()

@@ -10,7 +10,6 @@ purpose - and get_file_provider() picks one.
 import os
 import stat
 import sys
-from gi.repository import GLib
 
 from mcomix import image_tools
 from mcomix import archive_tools
@@ -184,9 +183,7 @@ class FileProvider:
         if preferences.prefs['sort by'] == constants.SORT_NAME:
             tools.alphanumeric_sort(files)
         elif preferences.prefs['sort by'] == constants.SORT_NAME_GLIB:
-            files.sort(key=lambda filename: (
-                GLib.utf8_collate_key_for_filename(os.path.basename(filename), -1),
-                tools.natural_key(filename)))
+            files.sort(key=tools.glib_order_key)
         elif preferences.prefs['sort by'] == constants.SORT_LAST_MODIFIED:
             # Most recently modified file first
             files.sort(key=lambda filename: (

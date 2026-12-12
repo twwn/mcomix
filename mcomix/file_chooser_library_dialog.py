@@ -27,18 +27,15 @@ class _LibraryFileChooserDialog(file_chooser_base_dialog._BaseFileChooserDialog)
 
         self._library = library
 
-        self.filechooser.set_select_multiple(True)
         self.add_archive_filters()
         self.add_pending_filters()
 
         filters = self.list_filters()
         index = prefs['last filter in library filechooser'] - 1
-        self.filechooser.set_filter(
+        self.browser.set_filter(
             filters[index] if 0 <= index < len(filters) else filters[0])
 
-        # Buttons that make more sense here than Open.  Gtk.Dialog has
-        # no action area to empty in GTK4; place_buttons() puts the row
-        # back wherever it went the first time.
+        # Buttons that make more sense here than Open.
         self.place_buttons((_('_Cancel'), Response.CANCEL,
                             _('_Add'), Response.OK))
 
@@ -53,7 +50,7 @@ class _LibraryFileChooserDialog(file_chooser_base_dialog._BaseFileChooserDialog)
             # came first here: its default, 1, is "All archives", and so
             # is the value every preferences file holds that was written
             # with the default in it.
-            chosen = self.filechooser.get_filter()
+            chosen = self.browser.get_filter()
             filters = self.list_filters()
             if chosen in filters:
                 prefs['last filter in library filechooser'] = \

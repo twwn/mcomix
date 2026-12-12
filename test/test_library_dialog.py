@@ -248,7 +248,7 @@ class LibraryDialogTest(_LibraryWindowTest):
     def test_the_window_lets_go_of_the_focus_before_its_surface(self):
         # See DialogTest's test of the same name.
         dialog = self._open()
-        entry = next(widget for widget in widgets._descendants(dialog)
+        entry = next(widget for widget in widgets.descendants(dialog)
                      if isinstance(widget, Gtk.Entry))
         entry.grab_focus()
         self.assertIs(dialog.get_focus().get_parent(), entry)

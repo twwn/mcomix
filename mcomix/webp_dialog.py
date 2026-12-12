@@ -37,7 +37,7 @@ from gi.repository import GLib, Gtk, Pango
 
 from mcomix import archive_packer
 from mcomix import constants
-from mcomix import file_chooser_simple_dialog
+from mcomix import file_dialogs
 from mcomix import i18n
 from mcomix import log
 from mcomix import message_dialog
@@ -671,20 +671,14 @@ class _ProgressDialog(Dialog):
         return '\n\n'.join('\n'.join(section) for section in sections) + '\n'
 
     def _ask_where_to_save_the_log(self) -> None:
-        chooser = file_chooser_simple_dialog.SimpleFileChooserDialog(
-            Gtk.FileChooserAction.SAVE, self,
-            folder=prefs['path of last saved in filechooser'])
-        chooser.set_title(_('Save the log as'))
-        chooser.set_save_name(time.strftime(
-            'mcomix-shrink-%Y-%m-%d-%H%M.txt' if self._shrink is not None
-            else 'mcomix-repack-%Y-%m-%d-%H%M.txt' if self._repack
-            else 'mcomix-webp-%Y-%m-%d-%H%M.txt'))
-
-        def chosen(paths: list[str]) -> None:
-            chooser.destroy()
-            if paths:
-                self.save_log(paths[0])
-        chooser.run_async(chosen)
+        file_dialogs.ask(
+            self, file_dialogs.SAVE, lambda paths: self.save_log(paths[0]),
+            title=_('Save the log as'),
+            folder=prefs['path of last saved in filechooser'],
+            name=time.strftime(
+                'mcomix-shrink-%Y-%m-%d-%H%M.txt' if self._shrink is not None
+                else 'mcomix-repack-%Y-%m-%d-%H%M.txt' if self._repack
+                else 'mcomix-webp-%Y-%m-%d-%H%M.txt'))
 
     def save_log(self, path: str) -> None:
         """Write log_text() to <path>, or say why it could not be."""

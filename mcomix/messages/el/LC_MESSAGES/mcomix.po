@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-08 22:45+0100\n"
+"POT-Creation-Date: 2026-12-12 09:27+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -53,7 +53,7 @@ msgid "! Could not read %s"
 msgstr "! Δεν ήταν δυνατή η ανάγνωση του %s"
 
 #
-#: mcomix/archive_packer.py:752 mcomix/file_actions.py:1672
+#: mcomix/archive_packer.py:752 mcomix/file_actions.py:1659
 #: mcomix/library/book_area.py:1627
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
@@ -95,14 +95,14 @@ msgid "! Could not parse bookmarks file %s"
 msgstr "! Δεν ήταν δυνατή η ανάλυση του αρχείου σελιδοδεικτών %s"
 
 #: mcomix/bookmark_backend.py:497 mcomix/book_store.py:83
-#: mcomix/file_actions.py:1425
+#: mcomix/file_actions.py:1412
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr ""
 "! Δεν ήταν δυνατή η αποθήκευση του %(file)s στο %(directory)s: %(error)s"
 
-#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1435
-#: mcomix/webp_dialog.py:697
+#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1422
+#: mcomix/webp_dialog.py:691
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Δεν ήταν δυνατή η αποθήκευση του «%(file)s» στο «%(directory)s»"
@@ -117,11 +117,10 @@ msgid "_No"
 msgstr "Ό_χι"
 
 #: mcomix/bookmark_backend.py:520 mcomix/edit_dialog.py:67
-#: mcomix/file_actions.py:953 mcomix/file_actions.py:1476
-#: mcomix/file_actions.py:1658 mcomix/file_actions.py:2052
-#: mcomix/file_chooser_base_dialog.py:237
-#: mcomix/file_chooser_base_dialog.py:242
-#: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
+#: mcomix/file_actions.py:953 mcomix/file_actions.py:1463
+#: mcomix/file_actions.py:1645 mcomix/file_actions.py:2039
+#: mcomix/file_chooser_base_dialog.py:233
+#: mcomix/file_chooser_library_dialog.py:40 mcomix/message_dialog.py:26
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
 #: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
@@ -193,7 +192,7 @@ msgstr "Α_φαίρεση"
 msgid "_Close"
 msgstr "_Κλείσιμο"
 
-#: mcomix/bookmark_dialog.py:59
+#: mcomix/bookmark_dialog.py:59 mcomix/file_browser.py:885
 msgid "Type"
 msgstr "Τύπος"
 
@@ -201,7 +200,7 @@ msgstr "Τύπος"
 # File: src/bookmark.py, line: 255
 # File: src/edit.py, line: 267
 #: mcomix/bookmark_dialog.py:62 mcomix/edit_comment_area.py:41
-#: mcomix/keybindings_editor.py:51
+#: mcomix/file_browser.py:878 mcomix/keybindings_editor.py:51
 msgid "Name"
 msgstr "Όνομα"
 
@@ -244,7 +243,7 @@ msgstr "_Αφαίρεση σελιδοδεικτών αυτού του βιβλ�
 msgid "_Edit bookmarks…"
 msgstr "_Επεξεργασία σελιδοδεικτών…"
 
-#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1718
+#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1705
 #, python-format
 msgid "Remove the bookmarks in \"%s\"?"
 msgstr "Αφαίρεση των σελιδοδεικτών στο «%s»;"
@@ -283,8 +282,8 @@ msgstr ""
 
 #
 # File: src/edit.py, line: 270
-#: mcomix/edit_comment_area.py:42 mcomix/properties_dialog.py:296
-#: mcomix/library/book_properties.py:101
+#: mcomix/edit_comment_area.py:42 mcomix/file_browser.py:882
+#: mcomix/properties_dialog.py:296 mcomix/library/book_properties.py:101
 msgid "Size"
 msgstr "Μέγεθος"
 
@@ -319,11 +318,11 @@ msgstr "Ένα άλλο αρχείο μέσα στο αρχείο ονομάζε
 msgid "A page of the book is called \"%s\" already."
 msgstr "Μια σελίδα του βιβλίου ονομάζεται ήδη «%s»."
 
-#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:2113
+#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:2100
 msgid "Rename file?"
 msgstr "Μετονομασία αρχείου;"
 
-#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:2114
+#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:2101
 msgid "Please enter a new name for this file."
 msgstr "Δώστε ένα νέο όνομα για αυτό το αρχείο."
 
@@ -376,16 +375,16 @@ msgid "The original files have not been removed."
 msgstr "Τα αρχικά αρχεία δεν αφαιρέθηκαν."
 
 #
-# File: src/edit.py, line: 115
-#: mcomix/edit_dialog.py:481
-msgid "Archives are stored as ZIP files."
-msgstr "Τα αρχεία αποθηκεύονται ως αρχεία ZIP."
+# File: src/archive.py, line: 301
+#: mcomix/edit_dialog.py:480
+msgid "Save as a ZIP archive"
+msgstr "Αποθήκευση ως αρχείο ZIP"
 
-#: mcomix/edit_dialog.py:566
+#: mcomix/edit_dialog.py:555
 msgid "Close the book the archive editor is working on?"
 msgstr "Κλείσιμο του βιβλίου στο οποίο εργάζεται ο επεξεργαστής αρχείου;"
 
-#: mcomix/edit_dialog.py:567
+#: mcomix/edit_dialog.py:556
 msgid ""
 "The editor holds changes that have not been applied or saved. They go with "
 "the book."
@@ -393,11 +392,11 @@ msgstr ""
 "Ο επεξεργαστής έχει αλλαγές που δεν εφαρμόστηκαν ούτε αποθηκεύτηκαν. "
 "Χάνονται μαζί με το βιβλίο."
 
-#: mcomix/edit_dialog.py:571
+#: mcomix/edit_dialog.py:560
 msgid "_Go on editing"
 msgstr "_Συνέχεια επεξεργασίας"
 
-#: mcomix/edit_dialog.py:572
+#: mcomix/edit_dialog.py:561
 msgid "_Close the book"
 msgstr "_Κλείσιμο του βιβλίου"
 
@@ -444,8 +443,7 @@ msgid "Go back to the saved values."
 msgstr "Επιστροφή στις αποθηκευμένες τιμές."
 
 #: mcomix/enhance_dialog.py:51 mcomix/file_actions.py:867
-#: mcomix/file_actions.py:925 mcomix/file_actions.py:954
-#: mcomix/file_chooser_base_dialog.py:243 mcomix/openwith.py:453
+#: mcomix/file_actions.py:925 mcomix/file_actions.py:954 mcomix/openwith.py:453
 msgid "_Save"
 msgstr "Απ_οθήκευση"
 
@@ -521,8 +519,8 @@ msgstr "Αντιστροφή _χρωμάτων εικόνας"
 msgid "Invert (negate) image colors."
 msgstr "Αντιστρέφει τα χρώματα της εικόνας."
 
-#: mcomix/file_actions.py:412 mcomix/file_actions.py:1892
-#: mcomix/file_actions.py:2039 mcomix/file_actions.py:2099
+#: mcomix/file_actions.py:412 mcomix/file_actions.py:1879
+#: mcomix/file_actions.py:2026 mcomix/file_actions.py:2086
 msgid "A file of that name is there already."
 msgstr "Υπάρχει ήδη αρχείο με αυτό το όνομα."
 
@@ -621,77 +619,77 @@ msgstr "Αποθηκεύτηκε ως %s"
 msgid "Could not show the folder: %s"
 msgstr "Δεν ήταν δυνατή η εμφάνιση του καταλόγου: %s"
 
-#: mcomix/file_actions.py:1362 mcomix/keybindings.py:172
+#: mcomix/file_actions.py:1359 mcomix/keybindings.py:172
 msgid "Save page as"
 msgstr "Αποθήκευση σελίδας ως"
 
-#: mcomix/file_actions.py:1429 mcomix/file_actions.py:2041
+#: mcomix/file_actions.py:1416 mcomix/file_actions.py:2028
 #, python-format
 msgid "There is not enough room there: the file is %s."
 msgstr "Δεν υπάρχει αρκετός χώρος εκεί: το αρχείο είναι %s."
 
-#: mcomix/file_actions.py:1466
+#: mcomix/file_actions.py:1453
 msgid "There is no trash for this folder, so it cannot be restored."
 msgstr ""
 "Αυτός ο κατάλογος δεν έχει απορρίμματα, οπότε δεν θα μπορεί να ανακτηθεί."
 
-#: mcomix/file_actions.py:1474
+#: mcomix/file_actions.py:1461
 #, python-format
 msgid "Delete \"%s\"?"
 msgstr "Διαγραφή του «%s»;"
 
-#: mcomix/file_actions.py:1475
+#: mcomix/file_actions.py:1462
 msgid "The file is moved to the trash."
 msgstr "Το αρχείο μετακινείται στα απορρίμματα."
 
-#: mcomix/file_actions.py:1477
+#: mcomix/file_actions.py:1464
 msgid "_Move to Trash"
 msgstr "_Μετακίνηση στα Απορρίμματα"
 
-#: mcomix/file_actions.py:1507 mcomix/library/book_area.py:1550
+#: mcomix/file_actions.py:1494 mcomix/library/book_area.py:1550
 msgid "It does not go to the trash and cannot be restored."
 msgstr "Δεν μετακινείται στα απορρίμματα και δεν θα μπορεί να ανακτηθεί."
 
-#: mcomix/file_actions.py:1515 mcomix/library/book_area.py:1542
+#: mcomix/file_actions.py:1502 mcomix/library/book_area.py:1542
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "Οριστική διαγραφή του «%s»;"
 
-#: mcomix/file_actions.py:1631
+#: mcomix/file_actions.py:1618
 #, python-format
 msgid "Could not move \"%s\" to the trash"
 msgstr "Δεν ήταν δυνατή η μετακίνηση του «%s» στα απορρίμματα"
 
-#: mcomix/file_actions.py:1635 mcomix/library/book_area.py:1641
+#: mcomix/file_actions.py:1622 mcomix/library/book_area.py:1641
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
 msgstr[0] "Δεν ήταν δυνατή η μετακίνηση %d βιβλίου στα απορρίμματα."
 msgstr[1] "Δεν ήταν δυνατή η μετακίνηση %d βιβλίων στα απορρίμματα."
 
-#: mcomix/file_actions.py:1639
+#: mcomix/file_actions.py:1626
 msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "Να διαγραφεί οριστικά; Δεν θα μπορεί να ανακτηθεί."
 msgstr[1] "Να διαγραφούν οριστικά; Δεν θα μπορούν να ανακτηθούν."
 
-#: mcomix/file_actions.py:1659
+#: mcomix/file_actions.py:1646
 msgid "_Delete Permanently"
 msgstr "Οριστική _διαγραφή"
 
-#: mcomix/file_actions.py:1682
+#: mcomix/file_actions.py:1669
 #, python-format
 msgid "Could not delete \"%s\""
 msgstr "Δεν ήταν δυνατή η διαγραφή του «%s»"
 
-#: mcomix/file_actions.py:1688
+#: mcomix/file_actions.py:1675
 #, python-format
 msgid "%d book could not be deleted."
 msgid_plural "%d books could not be deleted."
 msgstr[0] "Δεν ήταν δυνατή η διαγραφή %d βιβλίου."
 msgstr[1] "Δεν ήταν δυνατή η διαγραφή %d βιβλίων."
 
-#: mcomix/file_actions.py:1714
+#: mcomix/file_actions.py:1701
 #, python-format
 msgid "The file is gone, and its %d bookmark cannot be opened any more."
 msgid_plural ""
@@ -701,35 +699,69 @@ msgstr[0] ""
 msgstr[1] ""
 "Το αρχείο χάθηκε και οι %d σελιδοδείκτες του δεν μπορούν πια να ανοίξουν."
 
-#: mcomix/file_actions.py:1844 mcomix/file_actions.py:2035
+#: mcomix/file_actions.py:1831 mcomix/file_actions.py:2022
 #: mcomix/thumbnail_tools.py:430
 #, python-format
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr ""
 "! Δεν ήταν δυνατή η μετακίνηση του %(file)s στο %(directory)s: %(error)s"
 
-#: mcomix/file_actions.py:1896 mcomix/file_actions.py:2110
+#: mcomix/file_actions.py:1883 mcomix/file_actions.py:2097
 msgid "Rename archive?"
 msgstr "Μετονομασία αρχείου;"
 
-#: mcomix/file_actions.py:1897 mcomix/file_actions.py:2111
+#: mcomix/file_actions.py:1884 mcomix/file_actions.py:2098
 msgid "Please enter a new name for this archive."
 msgstr "Δώστε ένα νέο όνομα για αυτό το αρχείο."
 
-#: mcomix/file_actions.py:2053 mcomix/library/collection_area.py:139
+#: mcomix/file_actions.py:2040 mcomix/library/collection_area.py:139
 msgid "Re_name"
 msgstr "Μετ_ονομασία"
 
-#: mcomix/file_actions.py:2056 mcomix/rename_dialog.py:124
+#: mcomix/file_actions.py:2043 mcomix/rename_dialog.py:124
 msgid "_Replace"
 msgstr "Αντι_κατάσταση"
 
-#: mcomix/file_actions.py:2059
+#: mcomix/file_actions.py:2046
 #, python-format
 msgid "Could not move \"%(file)s\" to \"%(directory)s\""
 msgstr "Δεν ήταν δυνατή η μετακίνηση του «%(file)s» στο «%(directory)s»"
 
-#: mcomix/file_chooser_base_dialog.py:76 mcomix/file_chooser_base_dialog.py:893
+#: mcomix/file_browser.py:566
+msgid "Home"
+msgstr "Προσωπικός φάκελος"
+
+#: mcomix/file_browser.py:588
+msgid "Computer"
+msgstr "Υπολογιστής"
+
+#: mcomix/file_browser.py:608 mcomix/library/backend.py:694
+#: mcomix/library/backend.py:711 mcomix/library/backend.py:727
+#: mcomix/library/backend.py:757
+msgid "Recent"
+msgstr "Πρόσφατα"
+
+#
+# File: src/properties.py, line: 128
+# File: src/properties.py, line: 162
+#: mcomix/file_browser.py:893 mcomix/properties_dialog.py:300
+msgid "Modified"
+msgstr "Τροποποιήθηκε"
+
+#: mcomix/file_browser.py:903 mcomix/library/watchlist.py:52
+msgid "Folder"
+msgstr "Κατάλογος"
+
+#: mcomix/file_browser.py:934 mcomix/file_browser.py:949
+msgid "Search"
+msgstr "Αναζήτηση"
+
+#: mcomix/file_browser.py:1376
+#, python-format
+msgid "The folder could not be read: %s"
+msgstr "Δεν ήταν δυνατή η ανάγνωση του φακέλου: %s"
+
+#: mcomix/file_chooser_base_dialog.py:68 mcomix/file_chooser_base_dialog.py:586
 #: mcomix/properties_dialog.py:136 mcomix/library/book_properties.py:95
 #: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
 #: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:549
@@ -742,33 +774,27 @@ msgstr[1] "%d σελίδες"
 #
 # File: src/filechooser.py, line: 35
 # File: src/library.py, line: 489
-#: mcomix/file_chooser_base_dialog.py:236 mcomix/keybindings.py:181
+#: mcomix/file_chooser_base_dialog.py:197 mcomix/keybindings.py:181
 msgid "Open"
 msgstr "Άνοιγμα"
 
-#: mcomix/file_chooser_base_dialog.py:238 mcomix/library/book_area.py:361
+#: mcomix/file_chooser_base_dialog.py:234 mcomix/library/book_area.py:361
 msgid "_Open"
 msgstr "Άν_οιγμα"
 
 #
-# File: src/filechooser.py, line: 39
-#: mcomix/file_chooser_base_dialog.py:241
-msgid "Save"
-msgstr "Αποθήκευση"
-
-#
 # File: src/filechooser.py, line: 75
-#: mcomix/file_chooser_base_dialog.py:310
+#: mcomix/file_chooser_base_dialog.py:237
 msgid "All files"
 msgstr "Όλα τα αρχεία"
 
 #
-#: mcomix/file_chooser_base_dialog.py:627
+#: mcomix/file_chooser_base_dialog.py:388 mcomix/file_dialogs.py:58
 msgid "All archives"
 msgstr "Όλα τα συμπιεσμένα αρχεία"
 
 #
-#: mcomix/file_chooser_base_dialog.py:627
+#: mcomix/file_chooser_base_dialog.py:388 mcomix/file_dialogs.py:58
 #, python-format
 msgid "%s archives"
 msgstr "Αρχεία %s"
@@ -776,39 +802,30 @@ msgstr "Αρχεία %s"
 #
 # File: src/filechooser.py, line: 171
 # File: src/filechooser.py, line: 249
-#: mcomix/file_chooser_base_dialog.py:633
+#: mcomix/file_chooser_base_dialog.py:394 mcomix/file_dialogs.py:61
 msgid "All images"
 msgstr "Όλες οι εικόνες"
 
 #
 # File: src/filechooser.py, line: 171
 # File: src/filechooser.py, line: 249
-#: mcomix/file_chooser_base_dialog.py:633
+#: mcomix/file_chooser_base_dialog.py:394 mcomix/file_dialogs.py:61
 #, python-format
 msgid "%s images"
 msgstr "Εικόνες %s"
-
-#
-# File: src/filechooser.py, line: 125
-#: mcomix/file_chooser_base_dialog.py:790
-#, python-format
-msgid "A file named '%s' already exists. Do you want to replace it?"
-msgstr "Υπάρχει ήδη αρχείο με το όνομα «%s». Θέλετε να το αντικαταστήσετε;"
-
-#
-# File: src/filechooser.py, line: 128
-#: mcomix/file_chooser_base_dialog.py:792
-msgid "Replacing it will overwrite its contents."
-msgstr "Η αντικατάσταση θα σβήσει το περιεχόμενό του."
 
 #: mcomix/file_chooser_library_dialog.py:26
 msgid "Add books"
 msgstr "Προσθήκη βιβλίων"
 
-#: mcomix/file_chooser_library_dialog.py:43 mcomix/openwith.py:425
+#: mcomix/file_chooser_library_dialog.py:41 mcomix/openwith.py:425
 #: mcomix/library/watchlist.py:67
 msgid "_Add"
 msgstr "_Προσθήκη"
+
+#: mcomix/file_dialogs.py:124
+msgid "The file dialog could not be shown"
+msgstr "Δεν ήταν δυνατή η εμφάνιση του παραθύρου αρχείων"
 
 #: mcomix/file_handler.py:133
 #, python-format
@@ -831,8 +848,8 @@ msgstr "Δεν ήταν δυνατό το άνοιγμα του %s: δεν υπ�
 
 #
 # File: src/filehandler.py, line: 217
-#: mcomix/file_handler.py:1051 mcomix/file_provider.py:300
-#: mcomix/file_provider.py:401
+#: mcomix/file_handler.py:1051 mcomix/file_provider.py:297
+#: mcomix/file_provider.py:398
 #, python-format
 msgid "Could not open %s: Permission denied."
 msgstr "Δεν ήταν δυνατό το άνοιγμα του %s: δεν επιτρέπεται η πρόσβαση."
@@ -842,12 +859,12 @@ msgstr "Δεν ήταν δυνατό το άνοιγμα του %s: δεν επ�
 msgid "There is no room left to unpack the pages in %s."
 msgstr "Δεν υπάρχει πλέον χώρος για την αποσυμπίεση των σελίδων στο %s."
 
-#: mcomix/file_handler.py:1362
+#: mcomix/file_handler.py:1360
 #, python-format
 msgid "Continue reading from page %d?"
 msgstr "Συνέχεια ανάγνωσης από τη σελίδα %d;"
 
-#: mcomix/file_handler.py:1363
+#: mcomix/file_handler.py:1361
 #, python-format
 msgid ""
 "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
@@ -858,7 +875,7 @@ msgstr ""
 "ανάγνωση θα συνεχιστεί στη σελίδα %(page)d. Αλλιώς θα φορτωθεί η πρώτη "
 "σελίδα."
 
-#: mcomix/file_handler.py:1957
+#: mcomix/file_handler.py:1955
 #, python-format
 msgid ""
 "! Corrupt file \"%s\", deleting it; the last file read will not be reopened."
@@ -866,7 +883,7 @@ msgstr ""
 "! Το αρχείο «%s» είναι κατεστραμμένο και θα διαγραφεί· το τελευταίο αρχείο "
 "που διαβάστηκε δεν θα ανοίξει ξανά."
 
-#: mcomix/file_provider.py:259
+#: mcomix/file_provider.py:256
 #, python-format
 msgid "Invalid path: '%s'"
 msgstr "Μη έγκυρη διαδρομή: «%s»"
@@ -1638,7 +1655,7 @@ msgstr "Άνοιξαν πρόσφατα"
 msgid "Other folder…"
 msgstr "Άλλος κατάλογος…"
 
-#: mcomix/move_menu.py:197
+#: mcomix/move_menu.py:196
 msgid "Move to folder"
 msgstr "Μετακίνηση σε κατάλογο"
 
@@ -2862,7 +2879,7 @@ msgstr ""
 "Να θεωρούνται σχόλια όλα τα αρχεία μέσα σε αρχεία που έχουν μία από αυτές "
 "τις καταλήξεις."
 
-#: mcomix/printing.py:101
+#: mcomix/printing.py:103
 msgid "The page could not be printed."
 msgstr "Δεν ήταν δυνατή η εκτύπωση της σελίδας."
 
@@ -2957,13 +2974,6 @@ msgstr "Προορισμός συνδέσμου"
 #: mcomix/properties_dialog.py:299
 msgid "Accessed"
 msgstr "Η πρόσβαση πραγματοποιήθηκε"
-
-#
-# File: src/properties.py, line: 128
-# File: src/properties.py, line: 162
-#: mcomix/properties_dialog.py:300
-msgid "Modified"
-msgstr "Τροποποιήθηκε"
 
 #
 # File: src/properties.py, line: 130
@@ -4340,7 +4350,7 @@ msgstr "Απ_οθήκευση καταγραφής…"
 msgid "Collect Books with _Errors"
 msgstr "Συλλογή βιβλίων με σ_φάλματα"
 
-#: mcomix/webp_dialog.py:677
+#: mcomix/webp_dialog.py:676
 msgid "Save the log as"
 msgstr "Αποθήκευση καταγραφής ως"
 
@@ -4422,11 +4432,6 @@ msgstr "! Το βιβλίο #%i δεν υπάρχει"
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr "! Δεν ήταν δυνατή η λήψη του εξωφύλλου του βιβλίου «%s»"
-
-#: mcomix/library/backend.py:694 mcomix/library/backend.py:711
-#: mcomix/library/backend.py:727 mcomix/library/backend.py:757
-msgid "Recent"
-msgstr "Πρόσφατα"
 
 #: mcomix/library/backend.py:858 mcomix/library/backend.py:871
 #: mcomix/library/backend.py:881 mcomix/library/backend.py:919
@@ -5146,10 +5151,6 @@ msgstr "Λίστα παρακολούθησης της βιβλιοθήκης"
 msgid "_Scan now"
 msgstr "_Σάρωση τώρα"
 
-#: mcomix/library/watchlist.py:52
-msgid "Folder"
-msgstr "Κατάλογος"
-
 #: mcomix/library/watchlist.py:57
 msgid "With subfolders"
 msgstr "Με τους υποκαταλόγους"
@@ -5157,6 +5158,97 @@ msgstr "Με τους υποκαταλόγους"
 #: mcomix/library/watchlist.py:85
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid "Show hidden files"
+#~ msgstr "Προβολή κρυφών αρχείων"
+
+#~ msgctxt "file type"
+#~ msgid "Program"
+#~ msgstr "Πρόγραμμα"
+
+#~ msgctxt "file type"
+#~ msgid "Audio"
+#~ msgstr "Ήχος"
+
+#~ msgctxt "file type"
+#~ msgid "Font"
+#~ msgstr "Γραμματοσειρά"
+
+#
+# File: src/properties.py, line: 169
+#~ msgctxt "file type"
+#~ msgid "Image"
+#~ msgstr "Εικόνα"
+
+#
+# File: src/properties.py, line: 135
+#~ msgctxt "file type"
+#~ msgid "Archive"
+#~ msgstr "Αρχειοθήκη"
+
+#~ msgctxt "file type"
+#~ msgid "Markup"
+#~ msgstr "Σήμανση"
+
+#
+#~ msgctxt "file type"
+#~ msgid "Text"
+#~ msgstr "Κείμενο"
+
+#~ msgctxt "file type"
+#~ msgid "Video"
+#~ msgstr "Βίντεο"
+
+#
+# File: src/enhance.py, line: 90
+#~ msgctxt "file type"
+#~ msgid "Contacts"
+#~ msgstr "Επαφές"
+
+#~ msgctxt "file type"
+#~ msgid "Calendar"
+#~ msgstr "Ημερολόγιο"
+
+#~ msgctxt "file type"
+#~ msgid "Document"
+#~ msgstr "Έγγραφο"
+
+#
+# File: src/about.py, line: 94
+#~ msgctxt "file type"
+#~ msgid "Presentation"
+#~ msgstr "Παρουσίαση"
+
+#~ msgctxt "file type"
+#~ msgid "Spreadsheet"
+#~ msgstr "Λογιστικό φύλλο"
+
+#~ msgid "List View"
+#~ msgstr "Προβολή λίστας"
+
+#~ msgid "Grid View"
+#~ msgstr "Προβολή πλέγματος"
+
+#
+# File: src/filechooser.py, line: 39
+#~ msgid "Save"
+#~ msgstr "Αποθήκευση"
+
+#
+# File: src/filechooser.py, line: 125
+#, python-format
+#~ msgid "A file named '%s' already exists. Do you want to replace it?"
+#~ msgstr "Υπάρχει ήδη αρχείο με το όνομα «%s». Θέλετε να το αντικαταστήσετε;"
+
+#
+# File: src/filechooser.py, line: 128
+#~ msgid "Replacing it will overwrite its contents."
+#~ msgstr "Η αντικατάσταση θα σβήσει το περιεχόμενό του."
+
+#
+# File: src/edit.py, line: 115
+#~ msgid "Archives are stored as ZIP files."
+#~ msgstr "Τα αρχεία αποθηκεύονται ως αρχεία ZIP."
 
 #~ msgid "Select Books with _Errors"
 #~ msgstr "Επιλογή βιβλίων με σ_φάλματα"
@@ -5683,14 +5775,8 @@ msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά τ�
 #~ msgid "%d comments"
 #~ msgstr "%d σχόλια"
 
-#~ msgid "Search"
-#~ msgstr "Αναζήτηση"
-
 #~ msgid "Name:"
 #~ msgstr "Όνομα:"
-
-#~ msgid "Home"
-#~ msgstr "Προσωπικός φάκελος"
 
 #
 #~ msgid "File System"
@@ -6047,10 +6133,6 @@ msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά τ�
 #
 #~ msgid "Icons only"
 #~ msgstr "Μόνο εικονίδια"
-
-#
-#~ msgid "Text only"
-#~ msgstr "Μόνο κείμενο"
 
 #
 #~ msgid "Icons and text"

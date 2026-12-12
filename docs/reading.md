@@ -48,7 +48,7 @@
 
 ## Opening books
 
-- CTRL+O opens a file chooser; dropping files on the page opens them too.
+- CTRL+O opens the file chooser, described [below](#the-file-chooser); dropping files on the page opens them too.
 - An archive, PDF, DjVu, EPUB, AZW3 or KFX file opens as one book. RAR, 7z, LHA, PDF and DjVu need a helper: see [Install](install.md#requirements).
 - A TIFF of several pages, as a scanner saves a document, opens as a book of them when it is the file opened. A page whose dots are not square, as a fax's in standard resolution, is shown in its true shape. Next and Previous book do not go from one such TIFF to the next: a folder's TIFFs are its images.
 - A Kindle book in KFX shows its pages in the book's reading order, each at the largest size the book holds its picture in; a picture stored in tiles is put back together, and one in JPEG XR is shown where `JxrDecApp` is installed (see [Install](install.md#requirements)). Pages that are pages of an embedded PDF, as in print replicas, are rendered as a PDF is, where PyMuPDF or MuPDF is installed. A book with DRM does not open.
@@ -73,6 +73,19 @@
 - An encrypted archive asks for its password. MComix keeps it in memory until it closes, so reopening the book does not ask again. It is never written to disk, and forgotten when a page will not unpack with it.
 - A RAR book in volumes (name.part1.rar, name.part2.rar, …) is read from its first volume.
   Opening any other volume opens the whole book from name.part1.rar, if it is there.
+
+### The file chooser
+
+"File → Open" and the library's "Add…" list files in a browser of MComix' own, with a preview beside it. Saving a page, the editor's "Save as" and "Import", "Move to → Other…" and choosing a folder use the desktop's own file dialog instead.
+
+- The places on the left go to recent files (unless the desktop's privacy settings turn them off), newest first, each with when it was used and its folder from the home folder down; the home folder and the desktop's usual folders, the bookmarks the desktop keeps, also as another program changes them while the file chooser is open, drives and network shares that are mounted, drives that are not, which are mounted when chosen, and the whole computer (on Windows, each drive). A right click on a place, or the menu key or SHIFT+F10, renames or removes a bookmark, bookmarks another place, copies its location, and unmounts or ejects a drive. A folder dropped on the places is bookmarked. ALT+P moves the focus to the places, and ALT+1 to ALT+0 go to the first ten bookmarks.
+- The buttons above the list are the folders down to the one shown, from the home folder for a folder in it, and from a mounted drive or share, by its name, for a folder on it; going up keeps the ones below it, to go back down. ALT+Up goes up one folder and ALT+Down back down one, ALT+Home goes to the home folder, ALT+D to the desktop folder (where there is one other than the home folder) and ALT+R to the recent files.
+- CTRL+L, or typing `/`, `~` or `.` outside a text field, takes a path typed in, or a `file://` location pasted; CTRL+L again goes back to the folder buttons, and CTRL+V outside a text field takes the path copied. A file picked in the list while it is shown is named in it, and the name goes again where several are picked or a folder. Tab completes it as far as the names under it agree, as a shell does; Enter or Open shows a folder or opens a file. A folder that cannot be read says why in the list.
+- Typing a letter into the list, CTRL+F, ALT+S, or the magnifier beside the folder buttons searches, in their place until ESC, the same key again or the magnifier ends it: the folder shown is filtered at once, then the folders under it are searched too, eight levels down, not into another drive, mount or btrfs subvolume, and up to 2000 files. Each word is looked for on its own, in any order, case and accents aside: "batman 01" finds "Batman - 01". Down goes from the search into what it found, and Up off the top row goes back to the search.
+- The button beside the folder buttons shows the files as a grid of large icons, or thumbnails where the desktop keeps them, and back as a list. The next file chooser opens the same way, sorted the same, with hidden files shown or not; where GTK is installed with its settings, its own file dialogs share these choices.
+- The menu at the bottom picks which files are listed. A folder is always listed.
+- A right click on the list, or the menu key or SHIFT+F10, offers, for the files selected or else the folder shown: "Visit File" goes to where a file found or recent is; "Open With File Manager" shows a file or folder selected in its folder, or opens the folder shown; "Copy Location"; "Add to Bookmarks" adds a folder, or a file's folder, to the places. "Rename" renames the file selected; "Move to Trash" sends the files selected to the trash, and where they cannot go there "Delete" deletes them, asking first for each, with "Cancel" as the default. "Show Hidden Files" (CTRL+H) and "Sort Folders Before Files" are kept for the next file chooser. A right click on a column heading shows or hides the Size and Type columns, and the time beside the date under Modified.
+- A double click or Enter on a file opens it, and on a folder goes into it. A folder dropped on the list is shown; a file dropped there is selected in its folder, and with it the others dropped from that folder. A file dragged out of the list is copied, with the others selected where it is one of them: into a file manager, into a text field as its path, or onto the places. Several files can be selected with CTRL or SHIFT, and open as one book of just those, by Open or by Enter on one of them.
 
 The file chooser's preview shows:
 

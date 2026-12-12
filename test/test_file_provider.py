@@ -395,6 +395,20 @@ class SortFilesTest(MComixTest):
                     FileProvider.sort_files(ordered)
                     self.assertEqual(expected, ordered)
 
+    def test_file_name_glib_sorts_any_name(self):
+        """As the archive's "GLib order" does: a name with a letter past
+        q, on Windows, and one in another encoding stopped the sort."""
+        prefs['sort by'] = constants.SORT_NAME_GLIB
+        prefs['sort order'] = constants.SORT_ASCENDING
+        directory = os.path.join(self.tmp_dir, 'book')
+        files = [os.path.join(directory, name) for name in
+                 ('zeta 10.jpg', 'seite.jpg', 'zeta 9.jpg', 'a\udcff.jpg')]
+        FileProvider.sort_files(files)
+        self.assertEqual(
+            [os.path.join(directory, name) for name in
+             ('a\udcff.jpg', 'seite.jpg', 'zeta 9.jpg', 'zeta 10.jpg')],
+            files)
+
     def _books(self) -> list[str]:
         """Three books, each older and smaller than the one after it."""
         directory = os.path.join(self.tmp_dir, 'series')

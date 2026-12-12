@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 
 from mcomix import bookmark_backend
 from mcomix import constants
-from mcomix import file_chooser_simple_dialog
+from mcomix import file_dialogs
 from mcomix import widgets
 from mcomix.preferences import prefs
 from mcomix import i18n
@@ -191,17 +191,10 @@ class _MoveMenu:
 
     def _other_activated(self, *args: object) -> None:
         """Ask for a directory that is on none of the lists."""
-        dialog = file_chooser_simple_dialog.SimpleFileChooserDialog(
-            Gtk.FileChooserAction.SELECT_FOLDER, self._parent(),
-            folder=prefs['path of last browsed in filechooser'])
-        dialog.set_title(_('Move to folder'))
-
-        def chosen(paths: list[str]) -> None:
-            dialog.destroy()
-            if paths:
-                self._move(paths[0])
-
-        dialog.run_async(chosen)
+        file_dialogs.ask(self._parent(), file_dialogs.FOLDER,
+                         lambda paths: self._move(paths[0]),
+                         title=_('Move to folder'),
+                         folder=prefs['path of last browsed in filechooser'])
 
 
 class MoveToMenu(_MoveMenu):

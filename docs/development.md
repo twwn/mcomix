@@ -55,7 +55,7 @@ Class or helper | For
 `label_texts(widget)` | The text of every label inside a widget, depth first.
 `visible_prompts()`, `prompts_over(window)` | The message dialogs on screen, or standing over a window.
 `notebook_tabs(notebook)` | The labels of a notebook's tabs.
-`simple_file_chooser()` | The `SimpleFileChooserDialog` on screen, if any.
+`file_dialog_standing()`, `FileDialogStub` | The `Gtk.FileDialog` asked last and not yet answered: every test has a stand-in that records what it was asked with and answers through `files_chosen(paths)`.
 `hold_open(popover)` | A popover that stays open under Xvfb.
 `take_activation_from(test, window)` | Another window made active, so that `window` is not.
 `keep_focus_within(window)` | The focus state kept on a window's widgets while another worker's window has the keyboard.

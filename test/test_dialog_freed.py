@@ -9,6 +9,7 @@ the user would, and checks that nothing is left holding it.
 """
 
 import gc
+import os
 import threading
 import types
 import unittest.mock
@@ -169,7 +170,12 @@ class MainWindowDialogsFreedTest(MComixTest):
         self.assertFreedOnClose(self._ui_action('edit_archive'))
 
     def test_open(self):
-        self.assertFreedOnClose(self._ui_action('open'))
+        """And its file browser, whose shortcuts and menu actions hold
+        its methods in C."""
+        self.assertFreedOnClose(
+            self._ui_action('open'),
+            lambda dialog: (dialog.browser, dialog.browser.grid,
+                            dialog.browser.listing))
 
     def test_enhance_image(self):
         self.assertFreedOnClose(self._ui_action('enhance_image'))
@@ -226,6 +232,53 @@ class MainWindowDialogsFreedTest(MComixTest):
             get_testfile_path('images'),
             file_provider.OrderedFileProvider, 'list_files')
 
+    def test_a_file_chooser_closed_while_its_search_looks_below(self):
+        """The search's walk held the browser, and so the closed chooser,
+        until it was done: a walk into a dead mount may never be."""
+        from mcomix import file_browser
+        from mcomix import file_chooser_base_dialog as base
+        release = threading.Event()
+        real = file_browser.FileBrowser._info_of
+        walked = threading.Event()
+
+        def stuck(path):
+            walked.set()
+            release.wait(10)
+            return real(path)
+
+        self.addCleanup(release.set)
+        with unittest.mock.patch.object(file_browser.FileBrowser, '_info_of',
+                                        staticmethod(stuck)):
+            def activate():
+                self._ui_action('open')()
+                pump()
+                for window in Gtk.Window.list_toplevels():
+                    if isinstance(window, base._BaseFileChooserDialog):
+                        # Where red.png is a folder below.
+                        window.browser.set_current_folder(
+                            os.path.dirname(get_testfile_path('images')))
+                        window.browser.set_search('red')
+                self.assertTrue(walked.wait(10))
+            self.assertFreedOnClose(activate, lambda opened: (opened.browser,))
+
+    def test_a_file_chooser_that_listed_files(self):
+        """Each row's right click held the row's item, which held the
+        click: the items, and the browser with them, outlived the closed
+        chooser that had listed any file."""
+        from mcomix import file_chooser_base_dialog as base
+
+        def activate():
+            self._ui_action('open')()
+            pump()
+            for window in Gtk.Window.list_toplevels():
+                if isinstance(window, base._BaseFileChooserDialog):
+                    window.browser.set_current_folder(
+                        get_testfile_path('images'))
+                    self.assertTrue(wait_for(
+                        lambda: window.browser.shown_names()))
+                    pump()
+        self.assertFreedOnClose(activate, lambda opened: (opened.browser,))
+
     def _open_library(self):
         return self._opened_by(self._ui_action('library'))
 
@@ -234,7 +287,8 @@ class MainWindowDialogsFreedTest(MComixTest):
         try:
             self.assertFreedOnClose(
                 lambda: file_chooser_library_dialog
-                .open_library_filechooser_dialog(library))
+                .open_library_filechooser_dialog(library),
+                lambda dialog: (dialog.browser,))
         finally:
             library.close()
 

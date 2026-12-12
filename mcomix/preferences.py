@@ -142,6 +142,7 @@ Preferences = TypedDict('Preferences', {
     'recent move destinations': list[str],
     'last filter in main filechooser': int,
     'last filter in library filechooser': int,
+    'file chooser settings': dict[str, bool | str | int],
     'show menubar': bool,
     'previous quit was quit and save': bool,
     'show scrollbar': bool,
@@ -325,6 +326,10 @@ _DEFAULTS: Preferences = {
     'recent move destinations': [],
     'last filter in main filechooser': 0,
     'last filter in library filechooser': 1,
+    # How the file chooser shows the files, where GTK's own settings of
+    # its chooser are not installed (mcomix/chooser_settings.py): the
+    # keys that differ from GTK's defaults.
+    'file chooser settings': {},
     'show menubar': True,
     'previous quit was quit and save': False,
     'show scrollbar': True,

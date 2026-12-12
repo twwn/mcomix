@@ -7,7 +7,7 @@ import re
 from mcomix.preferences import prefs
 from mcomix.dialog import Dialog
 from mcomix import archive_packer
-from mcomix import file_chooser_simple_dialog
+from mcomix import file_dialogs
 from mcomix import image_tools
 from mcomix import log
 from mcomix import column_list
@@ -467,36 +467,25 @@ class _EditArchiveDialog(Dialog):
             src_path = self.file_handler.get_path_to_base() or ''
             archive_type, extension = self._save_format()
 
-            chooser = file_chooser_simple_dialog.SimpleFileChooserDialog(
-                Gtk.FileChooserAction.SAVE, self,
-                folder=os.path.dirname(src_path))
-
-            chooser.set_save_name(self._save_name(extension))
-            # The note says what a save writes whatever was opened.  It
-            # is left off only where the reader has asked for a format
-            # and the book is in it already: there it says nothing that
-            # the name above it does not.
-            if not self._keeps_format(archive_type):
-                chooser.set_note(_('Archives are stored as ZIP files.'))
-            chooser.add_archive_filters()
-
-            def save_as_chosen(paths: list[str]) -> None:
-                chooser.destroy()
-                if paths:
-                    self._pack_archive(paths[0])
-
-            chooser.run_async(save_as_chosen)
+            # The title says what a save writes whatever was opened.
+            # It is left plain only where the reader has asked for a
+            # format and the book is in it already: there it says
+            # nothing that the name does not.  The desktop's dialog
+            # has no room for a note of MComix' own.
+            file_dialogs.ask(
+                self, file_dialogs.SAVE,
+                lambda paths: self._pack_archive(paths[0]),
+                title=(None if self._keeps_format(archive_type)
+                       else _('Save as a ZIP archive')),
+                folder=os.path.dirname(src_path),
+                name=self._save_name(extension),
+                filters=file_dialogs.format_filters(archives=True))
 
         elif response == constants.RESPONSE_IMPORT:
 
-            chooser = file_chooser_simple_dialog.SimpleFileChooserDialog(parent=self)
-            chooser.add_image_filters()
-
-            def import_chosen(paths: list[str]) -> None:
-                chooser.destroy()
-                self._import_files(paths)
-
-            chooser.run_async(import_chosen)
+            file_dialogs.ask(
+                self, file_dialogs.OPEN, self._import_files,
+                filters=file_dialogs.format_filters(images=True))
 
         elif response == Response.APPLY:
 

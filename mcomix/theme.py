@@ -150,19 +150,6 @@ separator.mcomix-status-separator {
 }
 '''
 
-#: libadwaita draws a line under a file chooser, where the dialog GTK
-#: wraps one in ends.  MComix' Open and Save dialogs set the chooser in
-#: a dialog of their own, with room round it, so the line came out a
-#: pixel below the row of buttons, a line under nothing.
-_EMBEDDED_CHOOSER = '''
-filechooser.mcomix-file-chooser {
-    box-shadow: none;
-}
-'''
-
-#: The style class that rule is for.
-EMBEDDED_CHOOSER_CLASS = 'mcomix-file-chooser'
-
 #: How MComix may be painted.  "System" is whatever the desktop says;
 #: the rest override it, and black is a dark theme whose backgrounds are
 #: no light at all, which is what an OLED screen shows them as.
@@ -257,8 +244,7 @@ def show_own_styles(display: "Gdk.Display | None" = None) -> None:
         return
     define_fallback_colours(display)
     _own_styles = Gtk.CssProvider()
-    _own_styles.load_from_string(_PAGE_MARKS + _STATUS_SEPARATORS
-                                 + _EMBEDDED_CHOOSER)
+    _own_styles.load_from_string(_PAGE_MARKS + _STATUS_SEPARATORS)
     Gtk.StyleContext.add_provider_for_display(
         display, _own_styles, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 

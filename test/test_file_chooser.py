@@ -1,4 +1,5 @@
-""" The file chooser dialog, which GTK4 leaves MComix to assemble. """
+""" The Open and Add books dialogs: MComix' own file browser with a
+preview beside it. """
 
 import glob
 import os
@@ -8,22 +9,19 @@ import threading
 import types
 import unittest.mock
 
-from gi.repository import Gdk, Gio, GLib, Graphene, Gsk, Gtk
+from gi.repository import Gio, GLib, Gtk
 
 from . import (MComixTest, MainWindowLaterTest, MainWindowOpenTest, NORMAL_ZIP,
-               descendants, get_testfile_path, pump, refuse_passwords,
-               remove_own_styles, skip_without_render_nodes, wait_for,
-               wait_for_deletions, wait_frames)
+               children, get_testfile_path, pump, refuse_passwords, wait_for,
+               wait_for_deletions)
 
 from mcomix import archive_tools
+from mcomix import file_dialogs
 from mcomix import constants
 from mcomix import image_tools
 from mcomix import file_chooser_base_dialog
-from mcomix import widgets
 from mcomix import file_chooser_library_dialog
-from mcomix import file_chooser_simple_dialog
 from mcomix import preview
-from mcomix import theme
 from mcomix.dialog import Response
 from mcomix.preferences import prefs
 
@@ -44,92 +42,24 @@ class FileChooserTest(MainWindowOpenTest):
 
     # -- What is drawn round the chooser ----------------------------------
 
-    def test_no_line_is_drawn_under_the_chooser(self):
-        """libadwaita draws one along a file chooser's bottom edge, where
-        the dialog GTK wraps it in ends.  This dialog has room round the
-        chooser, and the line came out a pixel under the buttons."""
-        skip_without_render_nodes()
-        theme.follow_theme()
-        self.addCleanup(remove_own_styles)
-        chooser = self.dialog.filechooser
-        wait_frames(chooser)
-        snapshot = Gtk.Snapshot()
-        Gtk.WidgetPaintable(widget=chooser).snapshot(
-            snapshot, chooser.get_width(), chooser.get_height())
-        size = (chooser.get_width(), chooser.get_height())
-        self.assertNotIn(size, [
-            (shadow.width, shadow.height)
-            for shadow in self._shadows(snapshot.to_node())])
-
     def test_there_is_as_much_room_under_the_chooser_as_left_of_it(self):
         """The dialog's own row of buttons is left empty, the buttons
-        being beside the chooser's filter, and still took room.  Not
+        being beside the browser's filter, and still took room.  Not
         against the room above it, which takes in the title bar where
         the window draws its own (on Windows)."""
         self.assertTrue(wait_for(lambda: self.dialog.get_height() > 0))
-        ok, bounds = self.dialog.filechooser.compute_bounds(self.dialog)
+        ok, bounds = self.dialog.browser.compute_bounds(self.dialog)
         self.assertTrue(ok)
         below = (self.dialog.get_height()
                  - bounds.get_y() - bounds.get_height())
         self.assertEqual(below, bounds.get_x())
 
-    @classmethod
-    def _shadows(cls, node):
-        """The outlines of the shadows <node> draws outside a box."""
-        if node is None:
-            return []
-        kind = node.get_node_type()
-        if kind == Gsk.RenderNodeType.OUTSET_SHADOW_NODE:
-            return [node.get_outline().bounds.size]
-        if kind == Gsk.RenderNodeType.CONTAINER_NODE:
-            return [found for index in range(node.get_n_children())
-                    for found in cls._shadows(node.get_child(index))]
-        if hasattr(node, 'get_child'):
-            return cls._shadows(node.get_child())
-        return []
-
-    # -- Walking from the search box into what it found -------------------
-
-    def test_the_search_box_and_the_list_of_files_are_both_found(self):
-        """Both are GTK's own, inside the Gtk.FileChooserWidget, and the
-        filter dropdown has a search box and a list of its own that are
-        not them."""
-        self.assertIsInstance(self.dialog._search, Gtk.SearchEntry)
-        self.assertIsInstance(self.dialog._listing, Gtk.ColumnView)
-        self.assertIsNone(self.dialog._search.get_ancestor(Gtk.Popover))
-        self.assertIsNone(self.dialog._listing.get_ancestor(Gtk.Popover))
-
-    def test_down_from_the_search_box_takes_the_first_file_it_found(self):
-        """The arrows used to stay in the box, so the only way to a
-        result was the mouse."""
-        self.assertTrue(wait_for(
-            lambda: self.dialog._listing.get_model().get_n_items()))
-        self.assertTrue(self.dialog._into_the_list(Gdk.KEY_Down))
-        selected = self.dialog._listing.get_model().get_selection()
-        self.assertFalse(selected.is_empty())
-        self.assertEqual(selected.get_minimum(), 0)
-
-    def test_down_does_nothing_where_nothing_was_found(self):
-        self.dialog._listing.set_model(None)
-        self.assertFalse(self.dialog._into_the_list(Gdk.KEY_Down))
-
-    def test_only_the_down_arrow_leaves_the_search_box(self):
-        self.assertTrue(wait_for(
-            lambda: self.dialog._listing.get_model().get_n_items()))
-        self.assertFalse(self.dialog._into_the_list(Gdk.KEY_Right))
-
-    def test_up_off_the_top_of_the_list_goes_back_to_the_search_box(self):
-        self.assertTrue(wait_for(
-            lambda: self.dialog._listing.get_model().get_n_items()))
-        self.dialog._listing.get_model().select_item(0, True)
-        self.assertTrue(self.dialog._back_to_the_search(Gdk.KEY_Up))
-
-    def test_up_anywhere_else_in_the_list_is_the_row_above(self):
-        """Which is what the list does with it itself."""
-        self.assertTrue(wait_for(
-            lambda: self.dialog._listing.get_model().get_n_items() > 1))
-        self.dialog._listing.get_model().select_item(1, True)
-        self.assertFalse(self.dialog._back_to_the_search(Gdk.KEY_Up))
+    def test_the_files_open_as_wide_as_in_gtks_chooser(self):
+        """The browser asks for no more width than it needs, and the
+        dialog opened a fifth narrower than with GTK's chooser, which
+        had 895 pixels beside the preview."""
+        self.assertTrue(wait_for(lambda: self.dialog.browser.get_width() > 0))
+        self.assertGreaterEqual(self.dialog.browser.get_width(), 895)
 
     def test_the_dialog_border_is_not_a_transparent_strip(self):
         # Margins on a toplevel fall outside what it paints.
@@ -142,11 +72,7 @@ class FileChooserTest(MainWindowOpenTest):
         self.assertIs(self.dialog.get_transient_for(), self.window)
 
     def test_a_chooser_with_no_parent_takes_the_main_window(self):
-        dialog = file_chooser_simple_dialog.SimpleFileChooserDialog()
-        # GTK starts loading the folder once the loop turns, and a
-        # chooser destroyed before then reports the cancelled load in
-        # an error dialog of GTK's own, which outlives the chooser.
-        pump()
+        dialog = file_chooser_base_dialog._BaseFileChooserDialog()
         try:
             self.assertIs(dialog.get_transient_for(), self.window)
         finally:
@@ -207,15 +133,9 @@ class FileChooserTest(MainWindowOpenTest):
         self.assertEqual(len(set(widths.values())), 1,
                          'the preview column changed width: %r' % (widths,))
 
-    def _filter_menu(self):
-        return self.dialog._descendant(self.dialog.filechooser, Gtk.DropDown)
-
     def test_the_filter_and_the_buttons_share_a_row(self):
-        # The chooser keeps its filter in an action bar of its own and a
-        # Gtk.Dialog keeps its buttons in another, so they came out on
-        # two rows stacked against the bottom right corner.
-        menu = self._filter_menu()
-        self.assertIsNotNone(menu, 'the chooser has no filter menu')
+        menu = self.dialog.browser.filter_choice
+        self.assertTrue(menu.get_visible(), 'the dialog shows no filters')
         self.assertTrue(self.dialog._buttons, 'the dialog has no buttons')
         pump()
 
@@ -250,8 +170,7 @@ class FileChooserTest(MainWindowOpenTest):
         """The preference is an index into a list built afresh from
         what MComix can open, so one written by a build with more
         formats in it names nothing here.  What this pins is that the
-        index is caught: GTK selects the first filter of its own accord,
-        so the fallback shows only by the dialog opening at all."""
+        index is caught, and the first filter stands in."""
         from mcomix import file_chooser_main_dialog
         prefs['last filter in main filechooser'] = 999
         self._module._close_main_filechooser_dialog()
@@ -259,7 +178,7 @@ class FileChooserTest(MainWindowOpenTest):
         file_chooser_main_dialog.open_main_filechooser_dialog(None, self.window)
         pump()
         dialog = file_chooser_main_dialog._main_filechooser_dialog
-        self.assertEqual(dialog.filechooser.get_filter().get_name(),
+        self.assertEqual(dialog.browser.get_filter().get_name(),
                          'All files')
 
     # -- Opening what was chosen --------------------------------------------
@@ -285,7 +204,7 @@ class FileChooserTest(MainWindowOpenTest):
         images = self.dialog.list_filters().index(
             next(f for f in self.dialog.list_filters()
                  if f.get_name() == 'All images'))
-        self.dialog.filechooser.set_filter(self.dialog.list_filters()[images])
+        self.dialog.browser.set_filter(self.dialog.list_filters()[images])
         self.dialog.files_chosen(
             [get_testfile_path('images', 'portrait-no-exif.png')])
         self.assertEqual(images, prefs['last filter in main filechooser'])
@@ -307,8 +226,8 @@ class FileChooserTest(MainWindowOpenTest):
         # Ubuntu 26.04, which decodes through glycin, offers no ANI.
         names = [f.get_name() for f in self.dialog.list_filters()]
         for kind, common in (
-                ('archives', file_chooser_base_dialog._COMMON_ARCHIVES),
-                ('images', file_chooser_base_dialog._COMMON_IMAGES)):
+                ('archives', file_dialogs.COMMON_ARCHIVES),
+                ('images', file_dialogs.COMMON_IMAGES)):
             with self.subTest(kind):
                 offered = [name.removesuffix(' ' + kind) for name in names
                            if name.endswith(' ' + kind)
@@ -319,23 +238,7 @@ class FileChooserTest(MainWindowOpenTest):
                     offered,
                     known + sorted(set(offered) - set(known)))
 
-    def test_closing_the_chooser_stops_the_preview_poll(self):
-        """Nothing announces a change of selection, so the preview is
-        polled every 200 ms.  The timer was dropped from the window's
-        'destroy' signal, which GTK4 emits when the last reference to
-        the window goes rather than when it is destroyed - and the
-        handler is a method of the window, so the closure held a
-        reference and the poll went on reading a destroyed chooser for
-        the rest of the session."""
-        self.assertIsNotNone(self.dialog._preview_timer)
-        self._module._close_main_filechooser_dialog()
-        pump()
-        self.assertIsNone(self.dialog._preview_timer,
-                          'the preview poll is still running')
-
     def test_choosing_a_file_hands_it_on(self):
-        # get_filenames() is not in GTK4, and it was what the response
-        # asked for, so Open and a double click both did nothing at all.
         chosen = []
         self.dialog.files_chosen = chosen.extend
         path = NORMAL_ZIP
@@ -343,56 +246,20 @@ class FileChooserTest(MainWindowOpenTest):
         self.dialog.response(Response.OK)
         self.assertEqual(chosen, [path])
 
-    def _select(self, path, ask=True):
-        """Select the file or folder <path> in the chooser, and wait
-        until the chooser says it is selected.
-
-        set_file() into a folder the chooser is not showing keeps the
-        file to select until a folder finishes loading, and asks for the
-        new folder asynchronously.  The folder the chooser opened in is
-        still loading when a test starts, and when its load finished
-        first, it took the file to select, did not find it there and
-        dropped it; the new folder then loaded with nothing to select,
-        and the chooser selected its first file.  On GitHub's runners
-        the preview went on to describe 01-JPG-Indexed.jpg, "1x1 px",
-        for blue.png.  Once the right folder is shown and loaded,
-        set_file() selects at once, so a wrong selection there, or none,
-        is answered by asking again: the race could also leave nothing
-        selected, which was waited out in vain (the CI's run 46486635238).
-        """
-        chooser = self.dialog.filechooser
-        target = Gio.File.new_for_path(path)
-
-        def selected():
-            paths = widgets.chooser_paths(chooser)
-            if paths == [path]:
-                return True
-            folder = chooser.get_current_folder()
-            if folder is not None and folder.equal(target.get_parent()):
-                chooser.set_file(target)
-            return False
-
-        chooser.set_file(target)
+    def _select(self, path):
+        """Select the file or folder <path> in the browser, and wait
+        until it is selected."""
+        browser = self.dialog.browser
+        browser.set_file(path)
         self.assertTrue(
-            wait_for(selected, seconds=10),
-            'the chooser selected %r, not %r'
-            % (widgets.chooser_paths(chooser), path))
-        # The dialog notices a selection by asking for it every 200 ms,
-        # which test_a_selected_file_is_previewed leaves to it (<ask>
-        # false); a test that only needs the preview asks at once.
-        if ask:
-            self.dialog._poll_preview()
+            wait_for(lambda: browser.get_selected_paths() == [path],
+                     seconds=10),
+            'the browser selected %r, not %r'
+            % (browser.get_selected_paths(), path))
 
     def _unlisted_folder(self, name):
-        """Make and return a folder the chooser has not listed.
-
-        The chooser lists the temporary folder as it opens, and a file
-        made there afterwards is not there to be selected until the
-        chooser notices it, which took GTK 4.14 on GitHub longer than
-        the wait: the folder's first entry was selected instead.  Files
-        a test writes go into a folder of their own, written before the
-        chooser is sent there.
-        """
+        """Make and return a folder the browser has not listed, so that
+        what a test writes there is all there when it is shown."""
         folder = os.path.join(self.tmp_dir, name)
         os.mkdir(folder)
         return folder
@@ -431,10 +298,11 @@ class FileChooserTest(MainWindowOpenTest):
         self._module.open_main_filechooser_dialog(None, self.window)
         pump()
         self.dialog = self._module._main_filechooser_dialog
+        browser = self.dialog.browser
         self.assertTrue(wait_for(
-            lambda: self.dialog.filechooser.get_current_folder()
-            is not None))
-        return self.dialog.filechooser.get_current_folder().get_path()
+            lambda: browser.get_current_folder() is not None
+            and not browser.is_loading()))
+        return browser.get_current_folder()
 
     def test_it_opens_where_the_reader_last_browsed(self):
         browsed = os.path.join(self.tmp_dir, 'browsed')
@@ -458,12 +326,8 @@ class FileChooserTest(MainWindowOpenTest):
         path = NORMAL_ZIP
         self._choose(path)
         self.assertEqual(os.path.dirname(path), self._reopened_in())
-        # GTK selects the file once the folder has loaded, after the
-        # folder is set: the Windows runner read it before that, once
-        # in four runs.
         self.assertTrue(wait_for(
-            lambda: self.dialog.filechooser.get_file() is not None))
-        self.assertEqual(path, self.dialog.filechooser.get_file().get_path())
+            lambda: self.dialog.browser.get_selected_paths() == [path]))
 
     def test_without_a_file_history_it_forgets_the_file_last_chosen(self):
         """With "Store information about recently opened files" off,
@@ -483,27 +347,6 @@ class FileChooserTest(MainWindowOpenTest):
         self.assertEqual(os.path.realpath(constants.HOME_DIR),
                          os.path.realpath(self._reopened_in()))
 
-    def _point_on(self, widget, near_its_end=False):
-        """A point of <widget>, in the chooser's coordinates, as the
-        gesture that hears a double click is given it."""
-        found, point = widget.compute_point(self.dialog.filechooser, Graphene.Point().init(
-            widget.get_width() / 2,
-            widget.get_height() - 2 if near_its_end else widget.get_height() / 2))
-        self.assertTrue(found)
-        return point.x, point.y
-
-    def _row_of(self, name):
-        """The row of the list that shows the file called <name>."""
-        def row():
-            for widget in descendants(self.dialog._listing):
-                if isinstance(widget, Gtk.Inscription) and widget.get_text() == name:
-                    while widget.get_css_name() != 'row':
-                        widget = widget.get_parent()
-                    return widget
-            return None
-        self.assertTrue(wait_for(row))
-        return row()
-
     def _book_selected(self):
         """A folder with one book, which is selected, and the book."""
         path = os.path.join(self.tmp_dir, 'book.zip')
@@ -511,49 +354,128 @@ class FileChooserTest(MainWindowOpenTest):
         self._select(path)
         return path
 
+    def test_the_preview_goes_with_the_folder(self):
+        """A selection model says nothing when what was selected leaves
+        the list: the preview stayed on a book in the folder left."""
+        path = self._book_selected()
+        self.assertEqual(path, self.dialog._previewed)
+        other = os.path.join(self.tmp_dir, 'other')
+        os.mkdir(other)
+        self.dialog.browser.set_current_folder(other)
+        self.assertTrue(wait_for(lambda: not self.dialog.browser.is_loading()))
+        self.assertIsNone(self.dialog._previewed)
+
     def test_a_double_click_on_a_file_opens_it(self):
         chosen = []
         self.dialog.files_chosen = chosen.extend
         path = self._book_selected()
-        x, y = self._point_on(self._row_of('book.zip'))
-        self.dialog._activated(None, 1, x, y)
-        self.assertEqual([], chosen, 'a single click opened the file')
-        self.dialog._activated(None, 2, x, y)
+        self.dialog.browser.emit('file-activated', path)
         self.assertEqual([path], chosen)
 
-    def test_a_double_click_anywhere_else_answers_nothing(self):
-        """The gesture is on the whole chooser, so a quick double click
-        on a place in the sidebar took whatever the chooser had to say
-        then, and when saving wrote the page into the folder being left."""
+    def test_enter_on_one_of_several_files_selected_opens_them_all(self):
+        """Enter chose only the file it was pressed on, where Open chose
+        every file selected; a file activated outside the selection is
+        chosen alone."""
+        chosen = []
+        self.dialog.files_chosen = chosen.extend
+        first = self._book_selected()
+        second = os.path.join(self.tmp_dir, 'book2.zip')
+        shutil.copy(NORMAL_ZIP, second)
+        browser = self.dialog.browser
+        self.assertTrue(wait_for(lambda: 'book2.zip' in browser.shown_names()))
+        browser.listing.selection.select_item(
+            browser.shown_names().index('book2.zip'), False)
+        self.assertEqual({first, second}, set(browser.get_selected_paths()))
+        browser.emit('file-activated', second)
+        self.assertEqual({first, second}, set(chosen))
+        chosen.clear()
+        browser.listing.unselect_all()
+        browser.emit('file-activated', second)
+        self.assertEqual([second], chosen)
+
+    def _typed_and(self, confirm):
+        """What the dialog hands on for another book's path typed with a
+        book selected, confirmed by <confirm>."""
         chosen = []
         self.dialog.files_chosen = chosen.extend
         self._book_selected()
-        row = self._row_of('book.zip')
-        widgets_in = list(descendants(self.dialog.filechooser))
-        place = next(widget for widget in widgets_in
-                     if isinstance(widget, Gtk.ListBoxRow) and widget.get_mapped())
-        heading = next(widget for widget in descendants(self.dialog._listing)
-                       if widget.get_css_name() == 'button')
-        for name, widget, near_its_end in (('a place', place, False),
-                                           ('a heading', heading, False),
-                                           ('below the rows', row.get_parent(), True)):
-            with self.subTest(name):
-                x, y = self._point_on(widget, near_its_end)
-                self.assertIsNotNone(self.dialog.filechooser.get_file())
-                self.dialog._activated(None, 2, x, y)
-                self.assertEqual([], chosen)
+        typed = os.path.join(self.tmp_dir, 'other.zip')
+        shutil.copy(NORMAL_ZIP, typed)
+        self.dialog.browser.show_location(typed)
+        confirm()
+        return chosen, typed
+
+    def test_a_file_typed_opens_whatever_is_selected(self):
+        """Enter on a path typed chose the selection: nothing in a
+        folder still loading, or the file selected before."""
+        chosen, typed = self._typed_and(
+            lambda: self.dialog.browser.location_entry.emit('activate'))
+        self.assertEqual([typed], chosen)
+
+    def test_open_is_greyed_while_it_would_choose_nothing(self):
+        """Open stayed pressable with nothing selected or typed, and did
+        nothing; GTK's is greyed then."""
+        button = next(child for child in children(self.dialog.browser.bottom)
+                      if child.has_css_class('suggested-action'))
+        browser = self.dialog.browser
+        path = self._book_selected()
+        self.assertTrue(button.get_sensitive())
+        browser.listing.unselect_all()
+        self.assertTrue(wait_for(lambda: not button.get_sensitive()))
+        browser.show_location(path)
+        self.assertTrue(button.get_sensitive())
+        browser.location_entry.set_text('')
+        self.assertFalse(button.get_sensitive())
+        browser.location_entry.set_text(path)
+        self.assertTrue(button.get_sensitive())
+        browser.hide_location()
+        self.assertFalse(button.get_sensitive())
+        browser.set_file(path)
+        self.assertTrue(wait_for(button.get_sensitive))
+
+    def test_open_takes_the_path_typed(self):
+        chosen, typed = self._typed_and(
+            lambda: self.dialog.response(Response.OK))
+        self.assertEqual([typed], chosen)
+
+    def test_open_after_ctrl_l_alone_takes_the_selection(self):
+        chosen = []
+        self.dialog.files_chosen = chosen.extend
+        path = self._book_selected()
+        self.dialog.browser.show_location()
+        self.dialog.response(Response.OK)
+        self.assertEqual([path], chosen)
+
+    def test_open_takes_the_selection_over_a_name_only_begun(self):
+        """A name begun in the location entry, and then a file clicked:
+        Open marked the name as wrong and opened nothing."""
+        chosen = []
+        self.dialog.files_chosen = chosen.extend
+        path = self._book_selected()
+        self.dialog.browser.show_location(os.path.join(self.tmp_dir, 'oth'))
+        self.dialog.response(Response.OK)
+        self.assertEqual([path], chosen)
+
+    def test_open_on_a_folder_typed_shows_it(self):
+        chosen = []
+        self.dialog.files_chosen = chosen.extend
+        self._book_selected()
+        folder = os.path.join(self.tmp_dir, 'inner')
+        os.mkdir(folder)
+        self.dialog.browser.show_location(folder)
+        self.dialog.response(Response.OK)
+        self.assertEqual([], chosen)
+        self.assertEqual(folder, self.dialog.browser.get_current_folder())
 
     def _choose_folder(self, folder, filter_name):
         """ What the dialog hands on when <folder> is chosen with the
         filter called <filter_name> on show. """
         chosen = []
         self.dialog.files_chosen = chosen.extend
-        self._select(folder)
-        # Chosen after the folder: GTK takes the filter away when
-        # set_file() is given a folder.
-        self.dialog.filechooser.set_filter(next(
+        self.dialog.browser.set_filter(next(
             f for f in self.dialog.list_filters()
             if f.get_name() == filter_name))
+        self._select(folder)
         self.dialog.response(Response.OK)
         return chosen
 
@@ -626,11 +548,10 @@ class FileChooserTest(MainWindowOpenTest):
             == [os.path.join(beside, '1.png')]))
 
     def test_a_selected_file_is_previewed(self):
-        # The thumbnail arrives on a worker thread, and the callback that
-        # takes it used to ask the chooser what was being previewed with
-        # an API GTK4 had removed, so it never arrived at all.
+        # The thumbnail arrives on a worker thread, once the browser has
+        # said what is selected.
         path = get_testfile_path('images', 'blue.png')
-        self._select(path, ask=False)
+        self._select(path)
         wait_for(lambda: self.dialog._preview_image.get_paintable() is not None)
         self.assertIsNotNone(self.dialog._preview_image.get_paintable(),
                              'the preview never appeared')
@@ -654,7 +575,6 @@ class FileChooserTest(MainWindowOpenTest):
             release.wait(10)
             return real(*args, **kwargs)
 
-        self.dialog._stop_previewing()
         self.dialog._previewed = NORMAL_ZIP
         with unittest.mock.patch.object(
                 archive_tools, 'get_recursive_archive_handler', slow):
@@ -669,10 +589,7 @@ class FileChooserTest(MainWindowOpenTest):
             [], glob.glob(os.path.join(tempfile.gettempdir(), 'mcomix_*')))
 
     def test_choosing_a_folder_after_a_file_clears_the_preview(self):
-        """Driven through what the selection poll calls rather than
-        through the chooser: GTK 4.14's chooser, handed a folder by
-        set_file(), put up a dialog of its own."""
-        self.dialog._stop_previewing()
+        """Driven through what a change of selection calls."""
         self.dialog._previewed = get_testfile_path('images', 'blue.png')
         self.dialog._update_preview()
         self.assertTrue(wait_for(
@@ -688,14 +605,13 @@ class FileChooserTest(MainWindowOpenTest):
 
     def test_a_folder_is_previewed_by_its_first_picture(self):
         """A folder opens as a book of its pictures, and the preview
-        stayed empty for it.  Driven through what the selection poll
+        stayed empty for it.  Driven through what a change of selection
         calls, as the test above is."""
         folder = self._unlisted_folder('book')
         shutil.copy(get_testfile_path('images', '01-JPG-Indexed.jpg'),
                     os.path.join(folder, '1.jpg'))
         shutil.copy(get_testfile_path('images', 'blue.png'),
                     os.path.join(folder, '2.png'))
-        self.dialog._stop_previewing()
         self.dialog._previewed = folder
         self.dialog._update_preview()
         self.assertTrue(wait_for(
@@ -712,7 +628,6 @@ class FileChooserTest(MainWindowOpenTest):
         folder = self._unlisted_folder('book')
         shutil.copy(get_testfile_path('images', 'blue.png'),
                     os.path.join(folder, '1.png'))
-        self.dialog._stop_previewing()
         self.dialog._previewed = folder
         self.dialog._update_preview()
         self.dialog._previewed = None
@@ -729,7 +644,6 @@ class FileChooserTest(MainWindowOpenTest):
 
     def test_a_file_gone_before_its_preview_came_is_shown_with_no_size(self):
         path = os.path.join(self.tmp_dir, 'gone.png')
-        self.dialog._stop_previewing()
         self.dialog._previewed = path
         self.dialog._preview_thumbnail_finished(
             path, image_tools.missing_image_icon(16, 16))
@@ -738,7 +652,6 @@ class FileChooserTest(MainWindowOpenTest):
 
     def test_what_is_found_out_about_a_file_no_longer_previewed_is_dropped(self):
         path = get_testfile_path('images', 'blue.png')
-        self.dialog._stop_previewing()
         self.dialog._previewed = get_testfile_path('images', 'red.png')
         self.dialog._details_found(path, '100 x 100')
         self.assertIsNone(self.dialog._details)
@@ -779,7 +692,7 @@ class FileChooserTest(MainWindowOpenTest):
                 self.assertEqual(self.dialog._namelabel.get_text(), name)
 
     def test_the_preview_writes_the_size_as_the_list_beside_it_does(self):
-        """GTK's list of files says "1.0 MB" of a file of a million
+        """The list of files says "1.0 MB" of a file of a million
         bytes, and the preview under it said "976.6 KiB"."""
         path = os.path.join(self._unlisted_folder('sized'), 'million.cbz')
         with open(path, 'wb') as book:
@@ -787,8 +700,8 @@ class FileChooserTest(MainWindowOpenTest):
         self._select(path)
         wait_for(lambda: self.dialog._namelabel.get_text() == 'million.cbz',
                  seconds=10)
-        # GLib.format_size() is what GtkFileChooserWidget writes the
-        # sizes in its list with.
+        # GLib.format_size() is what the browser writes the sizes in its
+        # list with.
         self.assertEqual(GLib.format_size(1000000),
                          self.dialog._sizelabel.get_text())
 
@@ -836,30 +749,20 @@ class LibraryFileChooserTest(MainWindowLaterTest):
         pump()
         return self._module._library_filechooser_dialog
 
-    def test_takes_no_filter_out_of_the_chooser(self):
-        """GTK 4.22's remove_filter() frees the filter it takes out while
-        the chooser's own list and PyGObject still refer to it; the
-        chooser took out "All files", and the next garbage collection
-        crashed MComix with a segmentation fault."""
-        with unittest.mock.patch.object(Gtk.FileChooserWidget,
-                                        'remove_filter') as remove:
-            self._open()
-        remove.assert_not_called()
-
     def test_all_files_is_not_offered(self):
         names = [f.get_name() for f in self._open().list_filters()]
         self.assertEqual(names[0], 'All archives')
         self.assertNotIn('All files', names)
 
     def test_it_opens_on_all_archives(self):
-        self.assertEqual(self._open().filechooser.get_filter().get_name(),
+        self.assertEqual(self._open().browser.get_filter().get_name(),
                          'All archives')
 
     def test_a_remembered_filter_it_does_not_have_opens_all_archives(self):
         for remembered in (0, 999):
             prefs['last filter in library filechooser'] = remembered
             self.assertEqual(
-                self._open().filechooser.get_filter().get_name(),
+                self._open().browser.get_filter().get_name(),
                 'All archives')
             self._module.close_library_filechooser_dialog()
             pump()
@@ -879,11 +782,11 @@ class LibraryFileChooserTest(MainWindowLaterTest):
         for position in range(3):
             dialog = self._open()
             chosen = dialog.list_filters()[position]
-            dialog.filechooser.set_filter(chosen)
+            dialog.browser.set_filter(chosen)
             dialog.files_chosen(['/books/one.cbz'])
             pump()
             self.assertEqual(
-                self._open().filechooser.get_filter().get_name(),
+                self._open().browser.get_filter().get_name(),
                 chosen.get_name())
             self._module.close_library_filechooser_dialog()
             pump()
@@ -909,7 +812,7 @@ class LibraryFileChooserTest(MainWindowLaterTest):
         """Python's mimetypes, which the walk asked, reads the system's
         mime.types files; one of them here calls .cbz a RAR comic.  So
         LOUD.CBZ, whose upper-case name no "*.cbz" matched, was left
-        behind, although the chooser listed it under that filter."""
+        behind, although the dialog listed it under that filter."""
         self.assertEqual(
             ['LOUD.CBZ', os.path.join('deeper', 'more.cbz'), 'quiet.cbz'],
             self._books_in_folder('ZIP archives'))

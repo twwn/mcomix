@@ -17,14 +17,12 @@ from gi.repository import Gdk, Gio, GObject, Gtk
 
 from . import (MComixTest, MainWindowLaterTest, children, descendants,
                get_testfile_path, hold_open, prompts_over, pump,
-               simple_file_chooser, take_activation_from, visible_prompts,
-               wait_for)
+               file_dialog_standing, take_activation_from, wait_for)
 
 from mcomix import archive_packer
 from mcomix import archive_tools
 from mcomix import constants
 from mcomix import edit_dialog
-from mcomix import file_chooser_simple_dialog
 from mcomix import page_marks
 from mcomix import thumbnail_list
 from mcomix import widgets
@@ -43,10 +41,6 @@ class EditArchiveDialogTest(MComixTest):
         pump()
 
     def tearDown(self):
-        for window in Gtk.Window.list_toplevels():
-            if isinstance(window, file_chooser_simple_dialog.
-                          SimpleFileChooserDialog):
-                window.destroy()
         self.dialog.destroy()
         edit_dialog.close_dialog()
         self.close_main_window()
@@ -519,7 +513,7 @@ class EditArchiveDialogTest(MComixTest):
         """Answer the editor with Save as; the chooser that opens."""
         self.dialog._response(self.dialog, constants.RESPONSE_SAVE_AS)
         pump()
-        return simple_file_chooser()
+        return file_dialog_standing()
 
     def _pages(self):
         return list(self.dialog._image_area.get_file_listing())
@@ -688,15 +682,12 @@ class EditArchiveDialogTest(MComixTest):
         target = os.path.join(self.tmp_dir, 'saved.png')
         asked = []
 
-        def answer(chooser, on_paths):
-            asked.append(chooser.get_transient_for())
-            on_paths([target])
-
-        with unittest.mock.patch.object(
-                file_chooser_simple_dialog.SimpleFileChooserDialog,
-                'run_async', answer):
-            self.dialog._image_area._save_page()
-            pump()
+        self.dialog._image_area._save_page()
+        pump()
+        chooser = file_dialog_standing()
+        asked.append(chooser.get_transient_for())
+        chooser.files_chosen([target])
+        pump()
         self.assertEqual([self.dialog], asked)
         with open(page, 'rb') as original, open(target, 'rb') as saved:
             self.assertEqual(original.read(), saved.read())
@@ -731,12 +722,10 @@ class EditArchiveDialogTest(MComixTest):
         landing = threading.Timer(0.2, extracted)
         landing.start()
         try:
-            with unittest.mock.patch.object(
-                    file_chooser_simple_dialog.SimpleFileChooserDialog,
-                    'run_async',
-                    lambda chooser, on_paths: on_paths([target])):
-                self.dialog._image_area._save_page()
-                pump()
+            self.dialog._image_area._save_page()
+            pump()
+            file_dialog_standing().files_chosen([target])
+            pump()
         finally:
             landing.join()
         with open(target, 'rb') as saved:
@@ -756,11 +745,10 @@ class EditArchiveDialogTest(MComixTest):
         page = grid.get_item(1).uid
         self.assertNotIn(page, self.window.filehandler._name_table)
         target = os.path.join(self.tmp_dir, 'saved.png')
-        with unittest.mock.patch.object(
-                file_chooser_simple_dialog.SimpleFileChooserDialog,
-                'run_async', lambda chooser, on_paths: on_paths([target])):
-            self.dialog._image_area._save_page()
-            pump()
+        self.dialog._image_area._save_page()
+        pump()
+        file_dialog_standing().files_chosen([target])
+        pump()
         with open(source, 'rb') as original, open(target, 'rb') as saved:
             self.assertEqual(original.read(), saved.read())
 
@@ -1309,7 +1297,7 @@ class EditArchiveDialogTest(MComixTest):
                          (constants.ZIP, '.zip'))
         chooser = self._save_as_chooser()
         self.assertEqual(chooser.save_name, '01-ZIP-Normal.zip')
-        self.assertIsNone(chooser._note,
+        self.assertIsNone(chooser.title,
                           'the format is the one that was opened, so '
                           'there is nothing to say about it')
 
@@ -1338,8 +1326,7 @@ class EditArchiveDialogTest(MComixTest):
                                  (constants.ZIP, offered[-4:]))
                 chooser = self._save_as_chooser()
                 self.assertEqual(chooser.save_name, offered)
-                self.assertEqual(chooser._note.get_text(),
-                                 'Archives are stored as ZIP files.')
+                self.assertEqual(chooser.title, 'Save as a ZIP archive')
                 chooser.destroy()
                 pump()
 
@@ -1351,7 +1338,7 @@ class EditArchiveDialogTest(MComixTest):
                          (constants.ZIP, '.zip'))
         chooser = self._save_as_chooser()
         self.assertEqual(chooser.save_name, '01-ZIP-Normal.zip')
-        self.assertIsNone(chooser._note,
+        self.assertIsNone(chooser.title,
                           'the book is a ZIP and stays one, so there is '
                           'nothing to say about it')
 
@@ -1450,60 +1437,32 @@ class EditArchiveDialogTest(MComixTest):
         pixbuf = self.dialog._image_area._generate_thumbnail(path)
         self.assertGreater(pixbuf.get_width(), pixbuf.get_height())
 
-    def test_the_question_before_overwriting_takes_clicks(self):
-        """The editor is modal, and its Save as chooser sits under its
-        grab.  The question asked before a file is replaced was put to
-        the main window, not modal: it was drawn, but a click on OK went
-        nowhere and the archive was never written.  It has to belong to
-        the chooser and be modal itself to be answerable."""
-        self.assertTrue(self.dialog.get_modal())
-        target = os.path.join(self.tmp_dir, 'taken.cbz')
-        with open(target, 'wb') as handle:
-            handle.write(b'already here')
-        packed = []
-        with unittest.mock.patch.object(self.dialog, '_pack_archive',
-                                        packed.append):
-            chooser = self._save_as_chooser()
-            # A Save chooser's file is its folder and the name typed in,
-            # and the folder changes once GTK has listed it.  On GitHub's
-            # runner (b227b832) the five seconds this waited for that ran
-            # out unnoticed: OK found nothing chosen and asked nothing.
-            # The folder and the name are set apart, as a reader sets
-            # them, and the wait is checked.
-            widgets.set_chooser_folder(chooser.filechooser, self.tmp_dir)
-            chooser.filechooser.set_current_name('taken.cbz')
-            self.assertTrue(wait_for(
-                lambda: widgets.chooser_paths(chooser.filechooser)
-                == [target], seconds=20), 'the chooser never chose it')
-            chooser.response(Response.OK)
-            pump()
-            questions = visible_prompts()
-            self.assertEqual(len(questions), 1, 'nothing asked')
-            question = questions[0]
-            self.assertIs(question.get_transient_for(), chooser)
-            self.assertTrue(question.get_modal())
-            self.assertEqual(packed, [], 'written before the answer')
-
-            question.emit('response', Response.OK)
-            pump()
-        self.assertEqual(packed, [target])
-
     def test_save_as_opens_a_chooser_saying_what_it_writes(self):
         chooser = self._save_as_chooser()
         self.assertIsNotNone(chooser)
-        self.assertEqual(chooser._note.get_text(),
-                         'Archives are stored as ZIP files.')
+        self.assertEqual(chooser.title, 'Save as a ZIP archive')
+        self.assertEqual(['All archives', 'ZIP archives'],
+                         [each.get_name() for each in chooser.filters[:2]])
 
     def test_save_as_offers_the_archive_under_a_name_of_its_own(self):
         chooser = self._save_as_chooser()
         self.assertEqual(chooser.save_name, '01-ZIP-Normal.cbz')
 
-    def test_import_opens_a_chooser_without_a_note(self):
-        self.dialog._response(self.dialog, constants.RESPONSE_IMPORT)
-        pump()
-        chooser = simple_file_chooser()
-        self.assertIsNotNone(chooser)
-        self.assertIsNone(chooser._note)
+    def test_import_asks_for_images(self):
+        imported = []
+        with unittest.mock.patch.object(self.dialog, '_import_files',
+                                        imported.append):
+            self.dialog._response(self.dialog, constants.RESPONSE_IMPORT)
+            pump()
+        chooser = file_dialog_standing()
+        self.assertEqual('open', chooser.kind)
+        self.assertIsNone(chooser.title)
+        self.assertEqual('All images', chooser.filters[0].get_name())
+        # Absolute on every system: Windows reads "/a.jpg" as "\\a.jpg".
+        paths = [os.path.join(self.tmp_dir, name)
+                 for name in ('a.jpg', 'b.png')]
+        chooser.files_chosen(paths)
+        self.assertEqual([paths], imported)
 
 
 class SavedArchiveContentsTest(MainWindowLaterTest):

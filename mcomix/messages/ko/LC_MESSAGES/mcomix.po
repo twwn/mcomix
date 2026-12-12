@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-08 22:45+0100\n"
+"POT-Creation-Date: 2026-12-12 09:27+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -49,7 +49,7 @@ msgstr "! 압축 해제 에러: %s"
 msgid "! Could not read %s"
 msgstr "! %s을(를) 읽을 수 없습니다"
 
-#: mcomix/archive_packer.py:752 mcomix/file_actions.py:1672
+#: mcomix/archive_packer.py:752 mcomix/file_actions.py:1659
 #: mcomix/library/book_area.py:1627
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
@@ -90,13 +90,13 @@ msgid "! Could not parse bookmarks file %s"
 msgstr "! 책갈피 파일 %s를 해석할 수 없습니다"
 
 #: mcomix/bookmark_backend.py:497 mcomix/book_store.py:83
-#: mcomix/file_actions.py:1425
+#: mcomix/file_actions.py:1412
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! %(file)s을(를) %(directory)s(으)로 저장할 수 없습니다: %(error)s"
 
-#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1435
-#: mcomix/webp_dialog.py:697
+#: mcomix/bookmark_backend.py:503 mcomix/file_actions.py:1422
+#: mcomix/webp_dialog.py:691
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "\"%(file)s\"을(를) \"%(directory)s\"(으)로 저장할 수 없습니다"
@@ -110,11 +110,10 @@ msgid "_No"
 msgstr "아니요(_N)"
 
 #: mcomix/bookmark_backend.py:520 mcomix/edit_dialog.py:67
-#: mcomix/file_actions.py:953 mcomix/file_actions.py:1476
-#: mcomix/file_actions.py:1658 mcomix/file_actions.py:2052
-#: mcomix/file_chooser_base_dialog.py:237
-#: mcomix/file_chooser_base_dialog.py:242
-#: mcomix/file_chooser_library_dialog.py:42 mcomix/message_dialog.py:26
+#: mcomix/file_actions.py:953 mcomix/file_actions.py:1463
+#: mcomix/file_actions.py:1645 mcomix/file_actions.py:2039
+#: mcomix/file_chooser_base_dialog.py:233
+#: mcomix/file_chooser_library_dialog.py:40 mcomix/message_dialog.py:26
 #: mcomix/message_dialog.py:29 mcomix/pageselect.py:38
 #: mcomix/save_progress.py:121 mcomix/shrink_dialog.py:173
 #: mcomix/shrink_dialog.py:369 mcomix/shrink_dialog.py:441
@@ -177,12 +176,12 @@ msgstr "제거(_R)"
 msgid "_Close"
 msgstr "닫기(_C)"
 
-#: mcomix/bookmark_dialog.py:59
+#: mcomix/bookmark_dialog.py:59 mcomix/file_browser.py:885
 msgid "Type"
 msgstr "유형"
 
 #: mcomix/bookmark_dialog.py:62 mcomix/edit_comment_area.py:41
-#: mcomix/keybindings_editor.py:51
+#: mcomix/file_browser.py:878 mcomix/keybindings_editor.py:51
 msgid "Name"
 msgstr "이름"
 
@@ -220,7 +219,7 @@ msgstr "이 책의 책갈피 제거…(_R)"
 msgid "_Edit bookmarks…"
 msgstr "책갈피 편집…(_E)"
 
-#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1718
+#: mcomix/bookmark_menu.py:202 mcomix/file_actions.py:1705
 #, python-format
 msgid "Remove the bookmarks in \"%s\"?"
 msgstr "\"%s\"의 책갈피를 제거할까요?"
@@ -252,8 +251,8 @@ msgstr ""
 "참고: 압축파일 내 MComix가 주석으로 인식한 파일만 \n"
 "이 목록에 자동으로 추가합니다."
 
-#: mcomix/edit_comment_area.py:42 mcomix/properties_dialog.py:296
-#: mcomix/library/book_properties.py:101
+#: mcomix/edit_comment_area.py:42 mcomix/file_browser.py:882
+#: mcomix/properties_dialog.py:296 mcomix/library/book_properties.py:101
 msgid "Size"
 msgstr "크기"
 
@@ -285,11 +284,11 @@ msgstr "압축 파일 안의 다른 파일 이름이 이미 \"%s\"입니다."
 msgid "A page of the book is called \"%s\" already."
 msgstr "책의 한 쪽 이름이 이미 \"%s\"입니다."
 
-#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:2113
+#: mcomix/edit_comment_area.py:218 mcomix/file_actions.py:2100
 msgid "Rename file?"
 msgstr "파일 이름을 변경하시겠습니까?"
 
-#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:2114
+#: mcomix/edit_comment_area.py:219 mcomix/file_actions.py:2101
 msgid "Please enter a new name for this file."
 msgstr "이 파일의 새 이름을 입력하세요."
 
@@ -331,26 +330,26 @@ msgstr "새 압축파일을 저장할 수 없습니다!"
 msgid "The original files have not been removed."
 msgstr "원본 파일이 제거되지 않았습니다."
 
-#: mcomix/edit_dialog.py:481
-msgid "Archives are stored as ZIP files."
-msgstr "ZIP 압축파일로 저장되어 있습니다."
+#: mcomix/edit_dialog.py:480
+msgid "Save as a ZIP archive"
+msgstr "ZIP 압축파일로 저장"
 
-#: mcomix/edit_dialog.py:566
+#: mcomix/edit_dialog.py:555
 msgid "Close the book the archive editor is working on?"
 msgstr "압축 파일 편집기가 작업 중인 책을 닫을까요?"
 
-#: mcomix/edit_dialog.py:567
+#: mcomix/edit_dialog.py:556
 msgid ""
 "The editor holds changes that have not been applied or saved. They go with "
 "the book."
 msgstr ""
 "편집기에 적용하거나 저장하지 않은 변경 사항이 있습니다. 책과 함께 사라집니다."
 
-#: mcomix/edit_dialog.py:571
+#: mcomix/edit_dialog.py:560
 msgid "_Go on editing"
 msgstr "계속 편집(_G)"
 
-#: mcomix/edit_dialog.py:572
+#: mcomix/edit_dialog.py:561
 msgid "_Close the book"
 msgstr "책 닫기(_C)"
 
@@ -395,8 +394,7 @@ msgid "Go back to the saved values."
 msgstr "저장된 값으로 되돌립니다."
 
 #: mcomix/enhance_dialog.py:51 mcomix/file_actions.py:867
-#: mcomix/file_actions.py:925 mcomix/file_actions.py:954
-#: mcomix/file_chooser_base_dialog.py:243 mcomix/openwith.py:453
+#: mcomix/file_actions.py:925 mcomix/file_actions.py:954 mcomix/openwith.py:453
 msgid "_Save"
 msgstr "저장(_S)"
 
@@ -457,8 +455,8 @@ msgstr "이미지 색 반전(_I)"
 msgid "Invert (negate) image colors."
 msgstr "이미지 색을 반전(음화)합니다."
 
-#: mcomix/file_actions.py:412 mcomix/file_actions.py:1892
-#: mcomix/file_actions.py:2039 mcomix/file_actions.py:2099
+#: mcomix/file_actions.py:412 mcomix/file_actions.py:1879
+#: mcomix/file_actions.py:2026 mcomix/file_actions.py:2086
 msgid "A file of that name is there already."
 msgstr "같은 이름의 파일이 이미 있습니다."
 
@@ -555,107 +553,138 @@ msgstr "%s(으)로 저장함"
 msgid "Could not show the folder: %s"
 msgstr "디렉토리를 표시할 수 없습니다: %s"
 
-#: mcomix/file_actions.py:1362 mcomix/keybindings.py:172
+#: mcomix/file_actions.py:1359 mcomix/keybindings.py:172
 msgid "Save page as"
 msgstr "페이지를 다른 이름으로 저장"
 
-#: mcomix/file_actions.py:1429 mcomix/file_actions.py:2041
+#: mcomix/file_actions.py:1416 mcomix/file_actions.py:2028
 #, python-format
 msgid "There is not enough room there: the file is %s."
 msgstr "공간이 부족합니다: 파일 크기는 %s입니다."
 
-#: mcomix/file_actions.py:1466
+#: mcomix/file_actions.py:1453
 msgid "There is no trash for this folder, so it cannot be restored."
 msgstr "이 디렉토리에는 휴지통이 없으므로 복원할 수 없습니다."
 
-#: mcomix/file_actions.py:1474
+#: mcomix/file_actions.py:1461
 #, python-format
 msgid "Delete \"%s\"?"
 msgstr "\"%s\"을(를) 삭제합니까?"
 
-#: mcomix/file_actions.py:1475
+#: mcomix/file_actions.py:1462
 msgid "The file is moved to the trash."
 msgstr "파일을 휴지통으로 옮깁니다."
 
-#: mcomix/file_actions.py:1477
+#: mcomix/file_actions.py:1464
 msgid "_Move to Trash"
 msgstr "휴지통으로 옮기기(_M)"
 
-#: mcomix/file_actions.py:1507 mcomix/library/book_area.py:1550
+#: mcomix/file_actions.py:1494 mcomix/library/book_area.py:1550
 msgid "It does not go to the trash and cannot be restored."
 msgstr "휴지통으로 옮기지 않으며 복원할 수 없습니다."
 
-#: mcomix/file_actions.py:1515 mcomix/library/book_area.py:1542
+#: mcomix/file_actions.py:1502 mcomix/library/book_area.py:1542
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr "\"%s\"을(를) 영구히 삭제합니까?"
 
-#: mcomix/file_actions.py:1631
+#: mcomix/file_actions.py:1618
 #, python-format
 msgid "Could not move \"%s\" to the trash"
 msgstr "\"%s\"을(를) 휴지통으로 옮길 수 없습니다"
 
-#: mcomix/file_actions.py:1635 mcomix/library/book_area.py:1641
+#: mcomix/file_actions.py:1622 mcomix/library/book_area.py:1641
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
 msgstr[0] "%d 권의 책을 휴지통으로 옮길 수 없습니다."
 
-#: mcomix/file_actions.py:1639
+#: mcomix/file_actions.py:1626
 msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "대신 영구히 삭제합니까? 복원할 수 없습니다."
 
-#: mcomix/file_actions.py:1659
+#: mcomix/file_actions.py:1646
 msgid "_Delete Permanently"
 msgstr "영구히 삭제(_D)"
 
-#: mcomix/file_actions.py:1682
+#: mcomix/file_actions.py:1669
 #, python-format
 msgid "Could not delete \"%s\""
 msgstr "\"%s\"을(를) 삭제할 수 없습니다"
 
-#: mcomix/file_actions.py:1688
+#: mcomix/file_actions.py:1675
 #, python-format
 msgid "%d book could not be deleted."
 msgid_plural "%d books could not be deleted."
 msgstr[0] "%d 권의 책을 삭제할 수 없습니다."
 
-#: mcomix/file_actions.py:1714
+#: mcomix/file_actions.py:1701
 #, python-format
 msgid "The file is gone, and its %d bookmark cannot be opened any more."
 msgid_plural ""
 "The file is gone, and its %d bookmarks cannot be opened any more."
 msgstr[0] "파일이 사라져 그 안의 책갈피 %d개를 더 이상 열 수 없습니다."
 
-#: mcomix/file_actions.py:1844 mcomix/file_actions.py:2035
+#: mcomix/file_actions.py:1831 mcomix/file_actions.py:2022
 #: mcomix/thumbnail_tools.py:430
 #, python-format
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! %(file)s을(를) %(directory)s(으)로 이동할 수 없습니다: %(error)s"
 
-#: mcomix/file_actions.py:1896 mcomix/file_actions.py:2110
+#: mcomix/file_actions.py:1883 mcomix/file_actions.py:2097
 msgid "Rename archive?"
 msgstr "압축파일 이름을 변경하시겠습니까?"
 
-#: mcomix/file_actions.py:1897 mcomix/file_actions.py:2111
+#: mcomix/file_actions.py:1884 mcomix/file_actions.py:2098
 msgid "Please enter a new name for this archive."
 msgstr "이 압축파일에 대한 새 이름을 입력하세요."
 
-#: mcomix/file_actions.py:2053 mcomix/library/collection_area.py:139
+#: mcomix/file_actions.py:2040 mcomix/library/collection_area.py:139
 msgid "Re_name"
 msgstr "이름 변경(_N)"
 
-#: mcomix/file_actions.py:2056 mcomix/rename_dialog.py:124
+#: mcomix/file_actions.py:2043 mcomix/rename_dialog.py:124
 msgid "_Replace"
 msgstr "바꾸기(_R)"
 
-#: mcomix/file_actions.py:2059
+#: mcomix/file_actions.py:2046
 #, python-format
 msgid "Could not move \"%(file)s\" to \"%(directory)s\""
 msgstr "\"%(file)s\"을(를) \"%(directory)s\"(으)로 이동할 수 없습니다"
 
-#: mcomix/file_chooser_base_dialog.py:76 mcomix/file_chooser_base_dialog.py:893
+#: mcomix/file_browser.py:566
+msgid "Home"
+msgstr "홈"
+
+#: mcomix/file_browser.py:588
+msgid "Computer"
+msgstr "컴퓨터"
+
+#: mcomix/file_browser.py:608 mcomix/library/backend.py:694
+#: mcomix/library/backend.py:711 mcomix/library/backend.py:727
+#: mcomix/library/backend.py:757
+msgid "Recent"
+msgstr "최근 파일"
+
+#: mcomix/file_browser.py:893 mcomix/properties_dialog.py:300
+msgid "Modified"
+msgstr "마지막 수정"
+
+#: mcomix/file_browser.py:903 mcomix/library/watchlist.py:52
+msgid "Folder"
+msgstr "디렉토리"
+
+#: mcomix/file_browser.py:934 mcomix/file_browser.py:949
+msgid "Search"
+msgstr "검색"
+
+#: mcomix/file_browser.py:1376
+#, python-format
+msgid "The folder could not be read: %s"
+msgstr "폴더를 읽을 수 없습니다: %s"
+
+#: mcomix/file_chooser_base_dialog.py:68 mcomix/file_chooser_base_dialog.py:586
 #: mcomix/properties_dialog.py:136 mcomix/library/book_properties.py:95
 #: mcomix/library/book_properties.py:158 mcomix/library/control_area.py:161
 #: mcomix/library/control_area.py:197 mcomix/library/duplicates_dialog.py:549
@@ -664,57 +693,48 @@ msgid "%d page"
 msgid_plural "%d pages"
 msgstr[0] "%d 페이지"
 
-#: mcomix/file_chooser_base_dialog.py:236 mcomix/keybindings.py:181
+#: mcomix/file_chooser_base_dialog.py:197 mcomix/keybindings.py:181
 msgid "Open"
 msgstr "열기"
 
-#: mcomix/file_chooser_base_dialog.py:238 mcomix/library/book_area.py:361
+#: mcomix/file_chooser_base_dialog.py:234 mcomix/library/book_area.py:361
 msgid "_Open"
 msgstr "열기(_O)"
 
-#: mcomix/file_chooser_base_dialog.py:241
-msgid "Save"
-msgstr "저장"
-
-#: mcomix/file_chooser_base_dialog.py:310
+#: mcomix/file_chooser_base_dialog.py:237
 msgid "All files"
 msgstr "모든 파일"
 
-#: mcomix/file_chooser_base_dialog.py:627
+#: mcomix/file_chooser_base_dialog.py:388 mcomix/file_dialogs.py:58
 msgid "All archives"
 msgstr "모든 압축파일"
 
-#: mcomix/file_chooser_base_dialog.py:627
+#: mcomix/file_chooser_base_dialog.py:388 mcomix/file_dialogs.py:58
 #, python-format
 msgid "%s archives"
 msgstr "%s archives"
 
-#: mcomix/file_chooser_base_dialog.py:633
+#: mcomix/file_chooser_base_dialog.py:394 mcomix/file_dialogs.py:61
 msgid "All images"
 msgstr "모든 이미지"
 
-#: mcomix/file_chooser_base_dialog.py:633
+#: mcomix/file_chooser_base_dialog.py:394 mcomix/file_dialogs.py:61
 #, python-format
 msgid "%s images"
 msgstr "%s images"
-
-#: mcomix/file_chooser_base_dialog.py:790
-#, python-format
-msgid "A file named '%s' already exists. Do you want to replace it?"
-msgstr "'%s' 파일이 이미 있습니다. 덮어씌우시겠습니까?"
-
-#: mcomix/file_chooser_base_dialog.py:792
-msgid "Replacing it will overwrite its contents."
-msgstr "내용을 덮어씁니다."
 
 #: mcomix/file_chooser_library_dialog.py:26
 msgid "Add books"
 msgstr "책 추가"
 
-#: mcomix/file_chooser_library_dialog.py:43 mcomix/openwith.py:425
+#: mcomix/file_chooser_library_dialog.py:41 mcomix/openwith.py:425
 #: mcomix/library/watchlist.py:67
 msgid "_Add"
 msgstr "추가(_A)"
+
+#: mcomix/file_dialogs.py:124
+msgid "The file dialog could not be shown"
+msgstr "파일 대화 상자를 표시할 수 없습니다"
 
 #: mcomix/file_handler.py:133
 #, python-format
@@ -731,8 +751,8 @@ msgstr "다음 디렉토리에 파일이 없습니다: '%s'"
 msgid "Could not open %s: No such file."
 msgstr "%s을(를) 열 수 없습니다: 파일이 존재하지 않습니다."
 
-#: mcomix/file_handler.py:1051 mcomix/file_provider.py:300
-#: mcomix/file_provider.py:401
+#: mcomix/file_handler.py:1051 mcomix/file_provider.py:297
+#: mcomix/file_provider.py:398
 #, python-format
 msgid "Could not open %s: Permission denied."
 msgstr "%s을(를) 열 수 없습니다: 접근 권한이 거부되었습니다."
@@ -742,12 +762,12 @@ msgstr "%s을(를) 열 수 없습니다: 접근 권한이 거부되었습니다.
 msgid "There is no room left to unpack the pages in %s."
 msgstr "%s에 페이지 압축을 풀 공간이 남아 있지 않습니다."
 
-#: mcomix/file_handler.py:1362
+#: mcomix/file_handler.py:1360
 #, python-format
 msgid "Continue reading from page %d?"
 msgstr "%d 페이지부터 계속해서 읽으시겠습니까?"
 
-#: mcomix/file_handler.py:1363
+#: mcomix/file_handler.py:1361
 #, python-format
 msgid ""
 "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
@@ -758,7 +778,7 @@ msgstr ""
 "\"네\"를 선택하면 %(page)d 페이지로 돌아갑니다. \n"
 "아니면 첫 페이지를 불러옵니다."
 
-#: mcomix/file_handler.py:1957
+#: mcomix/file_handler.py:1955
 #, python-format
 msgid ""
 "! Corrupt file \"%s\", deleting it; the last file read will not be reopened."
@@ -766,7 +786,7 @@ msgstr ""
 "! 파일 \"%s\"이(가) 손상되었습니다. 삭제합니다. 마지막으로 읽은 파일은 다시 "
 "열리지 않습니다."
 
-#: mcomix/file_provider.py:259
+#: mcomix/file_provider.py:256
 #, python-format
 msgid "Invalid path: '%s'"
 msgstr "유효하지 않은 경로: '%s'"
@@ -1439,7 +1459,7 @@ msgstr "최근에 연 위치"
 msgid "Other folder…"
 msgstr "다른 디렉토리…"
 
-#: mcomix/move_menu.py:197
+#: mcomix/move_menu.py:196
 msgid "Move to folder"
 msgstr "디렉토리로 이동"
 
@@ -2549,7 +2569,7 @@ msgid ""
 "as comments."
 msgstr "목록중에 이와 같은 확장자 형식을 가진 파일을 주석으로 인식합니다."
 
-#: mcomix/printing.py:101
+#: mcomix/printing.py:103
 msgid "The page could not be printed."
 msgstr "페이지를 인쇄할 수 없습니다."
 
@@ -2637,10 +2657,6 @@ msgstr "링크 대상"
 #: mcomix/properties_dialog.py:299
 msgid "Accessed"
 msgstr "마지막 접근"
-
-#: mcomix/properties_dialog.py:300
-msgid "Modified"
-msgstr "마지막 수정"
 
 #: mcomix/properties_dialog.py:310
 msgid "Permissions"
@@ -3826,7 +3842,7 @@ msgstr "로그 저장(_S)…"
 msgid "Collect Books with _Errors"
 msgstr "오류가 있는 책 모으기(_E)"
 
-#: mcomix/webp_dialog.py:677
+#: mcomix/webp_dialog.py:676
 msgid "Save the log as"
 msgstr "로그를 다른 이름으로 저장"
 
@@ -3898,11 +3914,6 @@ msgstr "! 존재하지 않는 책: #%i"
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr "! 다음 책의 커버 이미지를 얻지 못했습니다: \"%s\""
-
-#: mcomix/library/backend.py:694 mcomix/library/backend.py:711
-#: mcomix/library/backend.py:727 mcomix/library/backend.py:757
-msgid "Recent"
-msgstr "최근 파일"
 
 #: mcomix/library/backend.py:858 mcomix/library/backend.py:871
 #: mcomix/library/backend.py:881 mcomix/library/backend.py:919
@@ -4541,10 +4552,6 @@ msgstr "라이브러리 와치 리스트"
 msgid "_Scan now"
 msgstr "지금 검색(_S)"
 
-#: mcomix/library/watchlist.py:52
-msgid "Folder"
-msgstr "디렉토리"
-
 #: mcomix/library/watchlist.py:57
 msgid "With subfolders"
 msgstr "하위 디렉토리 포함"
@@ -4552,6 +4559,80 @@ msgstr "하위 디렉토리 포함"
 #: mcomix/library/watchlist.py:85
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#~ msgid "Show hidden files"
+#~ msgstr "숨긴 파일 표시"
+
+#~ msgctxt "file type"
+#~ msgid "Program"
+#~ msgstr "프로그램"
+
+#~ msgctxt "file type"
+#~ msgid "Audio"
+#~ msgstr "오디오"
+
+#~ msgctxt "file type"
+#~ msgid "Font"
+#~ msgstr "글꼴"
+
+#~ msgctxt "file type"
+#~ msgid "Image"
+#~ msgstr "이미지"
+
+#~ msgctxt "file type"
+#~ msgid "Archive"
+#~ msgstr "압축"
+
+#~ msgctxt "file type"
+#~ msgid "Markup"
+#~ msgstr "마크업"
+
+#~ msgctxt "file type"
+#~ msgid "Text"
+#~ msgstr "텍스트"
+
+#~ msgctxt "file type"
+#~ msgid "Video"
+#~ msgstr "비디오"
+
+#~ msgctxt "file type"
+#~ msgid "Contacts"
+#~ msgstr "연락처"
+
+#~ msgctxt "file type"
+#~ msgid "Calendar"
+#~ msgstr "캘린더"
+
+#~ msgctxt "file type"
+#~ msgid "Document"
+#~ msgstr "문서"
+
+#~ msgctxt "file type"
+#~ msgid "Presentation"
+#~ msgstr "프리젠테이션"
+
+#~ msgctxt "file type"
+#~ msgid "Spreadsheet"
+#~ msgstr "스프레드시트"
+
+#~ msgid "List View"
+#~ msgstr "목록 보기"
+
+#~ msgid "Grid View"
+#~ msgstr "그리드 보기"
+
+#~ msgid "Save"
+#~ msgstr "저장"
+
+#, python-format
+#~ msgid "A file named '%s' already exists. Do you want to replace it?"
+#~ msgstr "'%s' 파일이 이미 있습니다. 덮어씌우시겠습니까?"
+
+#~ msgid "Replacing it will overwrite its contents."
+#~ msgstr "내용을 덮어씁니다."
+
+#~ msgid "Archives are stored as ZIP files."
+#~ msgstr "ZIP 압축파일로 저장되어 있습니다."
 
 #~ msgid "Select Books with _Errors"
 #~ msgstr "오류가 있는 책 선택(_E)"
@@ -5003,14 +5084,8 @@ msgstr "새 책을 모음집에 자동으로 추가(_O)"
 #~ msgid "%d comments"
 #~ msgstr "%d 주석"
 
-#~ msgid "Search"
-#~ msgstr "검색"
-
 #~ msgid "Name:"
 #~ msgstr "이름:"
-
-#~ msgid "Home"
-#~ msgstr "홈"
 
 #~ msgid "File System"
 #~ msgstr "파일시스템"

@@ -30,6 +30,10 @@ if os.environ.get('DISPLAY') and sys.platform != 'win32':
 # environment is kept.
 os.environ.setdefault('GSK_RENDERER', 'cairo')
 
+# Settings GLib keeps for every program (GTK's file chooser's, which the
+# browser shares) stay in memory: a test never writes the reader's own.
+os.environ['GSETTINGS_BACKEND'] = 'memory'
+
 # Make sure the GTK version MComix targets is selected before any module
 # pulls in gi.repository; mcomix.run does this for the application itself.
 
@@ -91,7 +95,7 @@ os.environ['XDG_CONFIG_HOME'] = os.path.join(_SESSION_TMPDIR, 'config')
 os.environ['XDG_DATA_HOME'] = os.path.join(_SESSION_TMPDIR, 'data')
 os.environ['APPDATA'] = os.path.join(_SESSION_TMPDIR, 'AppData', 'Roaming')
 
-from gi.repository import GdkPixbuf, GLib, Gtk
+from gi.repository import GdkPixbuf, Gio, GLib, Gtk
 
 assert GLib.get_tmp_dir() == _SESSION_TMPDIR, GLib.get_tmp_dir()
 assert GLib.get_user_config_dir() == os.environ['XDG_CONFIG_HOME'], \
@@ -482,6 +486,7 @@ def take_activation_from(test, window):
 # - make sure MComix state is reset before each test
 
 import unittest
+import unittest.mock
 
 from mcomix import callback
 from mcomix import constants
@@ -711,16 +716,119 @@ def prompts_over(window):
             and dialog.get_transient_for() is window]
 
 
-def simple_file_chooser():
-    """The SimpleFileChooserDialog on screen, if one is open, else
-    None."""
-    from gi.repository import Gtk
-    from mcomix import file_chooser_simple_dialog
-    for window in Gtk.Window.list_toplevels():
-        if isinstance(window,
-                      file_chooser_simple_dialog.SimpleFileChooserDialog):
-            return window
-    return None
+def dismissed():
+    """The error Gtk.FileDialog finishes with when the dialog is closed
+    without an answer."""
+    from gi.repository import GLib, Gtk
+    return GLib.Error.new_literal(Gtk.DialogError.quark(),
+                                  'Dismissed by user',
+                                  Gtk.DialogError.DISMISSED)
+
+
+def file_dialog_standing():
+    """The Gtk.FileDialog asked last and not yet answered (a
+    FileDialogStub), else None."""
+    return FileDialogStub.standing[-1] if FileDialogStub.standing else None
+
+
+class FileDialogStub:
+
+    """Stands in for Gtk.FileDialog in every test.  The real one asks the
+    desktop, through a portal or a dialog of the system's own, which
+    no test can answer: this one keeps what it was asked with, and
+    answers when the test calls files_chosen()."""
+
+    #: Dialogs asked and not yet answered, oldest first.
+    standing = []
+
+    def __init__(self, **_properties):
+        self.title = None
+        self.folder = None
+        self.save_name = None
+        self.filters = []
+        self.default_filter = None
+        #: 'save', 'open' or 'folder', once asked.
+        self.kind = None
+        self.parent = None
+        self._callback = None
+        self._paths = None
+        self._error = None
+
+    def set_title(self, title):
+        self.title = title
+
+    def get_title(self):
+        return self.title
+
+    def set_initial_folder(self, folder):
+        self.folder = folder.get_path()
+
+    def set_initial_name(self, name):
+        self.save_name = name
+
+    def set_filters(self, filters):
+        self.filters = [filters.get_item(index)
+                        for index in range(filters.get_n_items())]
+
+    def set_default_filter(self, default):
+        self.default_filter = default
+
+    def _ask(self, kind, parent, callback):
+        self.kind, self.parent, self._callback = kind, parent, callback
+        FileDialogStub.standing.append(self)
+
+    def save(self, parent, _cancellable, callback):
+        self._ask('save', parent, callback)
+
+    def open_multiple(self, parent, _cancellable, callback):
+        self._ask('open', parent, callback)
+
+    def select_folder(self, parent, _cancellable, callback):
+        self._ask('folder', parent, callback)
+
+    def get_transient_for(self):
+        return self.parent
+
+    def failed(self, message):
+        """Answer as a desktop does whose portal could not show the
+        dialog."""
+        from gi.repository import GLib, Gtk
+        self.destroy()
+        self._error = GLib.Error.new_literal(
+            Gtk.DialogError.quark(), message, Gtk.DialogError.FAILED)
+        self._callback(self, None)
+
+    def files_chosen(self, paths):
+        """Answer with <paths>, as the user choosing them; none is the
+        user dismissing the dialog."""
+        self.destroy()
+        self._paths = list(paths) or None
+        self._callback(self, None)
+
+    def destroy(self):
+        if self in FileDialogStub.standing:
+            FileDialogStub.standing.remove(self)
+
+    def _answer(self):
+        from gi.repository import Gio
+        if self._error is not None:
+            raise self._error
+        if self._paths is None:
+            raise dismissed()
+        return [Gio.File.new_for_path(path) for path in self._paths]
+
+    def save_finish(self, _result):
+        return self._answer()[0]
+
+    def select_folder_finish(self, _result):
+        return self._answer()[0]
+
+    def open_multiple_finish(self, _result):
+        from gi.repository import Gio, GObject
+        files = Gio.ListStore(item_type=GObject.Object)
+        for each in self._answer():
+            files.append(each)
+        return files
 
 
 def notebook_tabs(notebook):
@@ -739,9 +847,9 @@ class FolderDialogStub:
         self._folder = folder
 
     def select_folder_finish(self, result):
-        from gi.repository import Gio, GLib
+        from gi.repository import Gio
         if self._folder is None:
-            raise GLib.Error('dismissed')
+            raise dismissed()
         return Gio.File.new_for_path(self._folder)
 
 
@@ -937,6 +1045,11 @@ class MComixTest(unittest.TestCase):
             self.__class__.__name__,
             self._testMethodName))
         self.tmp_dir = tempfile.mkdtemp(dir=_TMP_ROOT, prefix='%s.' % name)
+        # The desktop's file dialog is never asked: see FileDialogStub.
+        FileDialogStub.standing.clear()
+        stub = unittest.mock.patch.object(Gtk, 'FileDialog', FileDialogStub)
+        stub.start()
+        self.addCleanup(stub.stop)
         # The passwords typed this session are the process's: one typed
         # in an earlier test would answer the next test's prompt.
         from mcomix.archive import password as archive_password
@@ -1056,6 +1169,11 @@ class MComixTest(unittest.TestCase):
         # test starts from.
         prefs.update(copy.deepcopy(default_prefs))
         preferences._as_read = copy.deepcopy(default_prefs)
+        # And the file chooser's settings, which a test starts with at
+        # GTK's defaults.
+        from mcomix import chooser_settings
+        chooser_settings._store = chooser_settings.ChooserSettings(
+            Gio.memory_settings_backend_new())
         # The folders a file chooser starts in default to the home
         # directory, which preferences read from constants at import
         # time as well: a chooser with nothing open to start from would

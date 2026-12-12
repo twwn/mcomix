@@ -169,37 +169,6 @@ def set_border(widget: Gtk.Widget, width: int) -> None:
     widget.set_margin_end(width)
 
 
-def chooser_paths(chooser: Gtk.FileChooser) -> list[str]:
-    """The paths of the files selected in <chooser>.
-
-    Gtk.FileChooser.get_filenames() is gone in GTK4; get_files() answers
-    with a Gio.ListModel of Gio.Files instead.
-    """
-    files = chooser.get_files()
-    paths = []
-    for index in range(files.get_n_items()):
-        path = cast(Gio.File, files.get_item(index)).get_path()
-        if path is not None:
-            paths.append(path)
-    return paths
-
-
-def chooser_folder(chooser: Gtk.FileChooser) -> "str | None":
-    """The path of the folder <chooser> is showing, if it is local."""
-    folder = chooser.get_current_folder()
-    return folder.get_path() if folder is not None else None
-
-
-def set_chooser_folder(chooser: Gtk.FileChooser, path: str) -> None:
-    """Show <path> in <chooser>; GTK4 takes a Gio.File, not a name."""
-    chooser.set_current_folder(Gio.File.new_for_path(path))
-
-
-def set_chooser_file(chooser: Gtk.FileChooser, path: str) -> None:
-    """Select <path> in <chooser>; set_filename() is gone in GTK4."""
-    chooser.set_file(Gio.File.new_for_path(path))
-
-
 #: The popovers popup_at() has parented, which release() takes off
 #: their widgets again.  Weak, so that a popover nothing else holds is
 #: nothing this keeps alive.
@@ -438,17 +407,17 @@ _middle_click = False
 
 def _menu_popovers(root: Gtk.Widget) -> Iterator[Gtk.PopoverMenu]:
     """Every menu popover in <root>'s widget tree, <root> included."""
-    for widget in (root, *_descendants(root)):
+    for widget in (root, *descendants(root)):
         if isinstance(widget, Gtk.PopoverMenu):
             yield widget
 
 
-def _descendants(root: Gtk.Widget) -> Iterator[Gtk.Widget]:
+def descendants(root: Gtk.Widget) -> Iterator[Gtk.Widget]:
     """Every widget in <root>'s widget tree, <root> left out."""
     child = root.get_first_child()
     while child is not None:
         yield child
-        yield from _descendants(child)
+        yield from descendants(child)
         child = child.get_next_sibling()
 
 
@@ -558,6 +527,11 @@ class Selecting:
         within a view that has it.
         """
         self.select_only(position)
+        self.focus_on(position)
+
+    def focus_on(self, position: int) -> None:
+        """Scroll to the item at <position> and give it the keyboard
+        focus, leaving what is selected as it is."""
         flags = Gtk.ListScrollFlags.FOCUS
         if isinstance(self, Gtk.ColumnView):
             # Its scroll_to() also takes the column to scroll to.

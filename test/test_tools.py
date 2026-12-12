@@ -162,6 +162,31 @@ class TestAlphanumericSort(unittest.TestCase):
                 tools.natural_key(left) < tools.natural_key(right),
                 (left, right))
 
+class TestGlibOrder(unittest.TestCase):
+
+    def test_names_with_letters_past_q_are_put_in_order(self):
+        """On Windows GLib's key for such a name held bytes that are no
+        UTF-8, and PyGObject raised for it, so "File name (GLib)" and
+        "GLib order" could sort no folder or archive with one in it."""
+        names = ['zeta 10.jpg', 'seite.jpg', 'zeta 9.jpg', 'tome.jpg']
+        names.sort(key=tools.glib_order_key)
+        self.assertEqual(['seite.jpg', 'tome.jpg', 'zeta 9.jpg',
+                          'zeta 10.jpg'], names)
+
+    def test_a_name_that_is_not_unicode_is_put_in_order(self):
+        """Python reads a file name in another encoding with the bytes
+        it cannot decode as lone surrogates, which PyGObject refused."""
+        names = ['b.jpg', 'a\udcff.jpg']
+        names.sort(key=tools.glib_order_key)
+        self.assertEqual(['a\udcff.jpg', 'b.jpg'], names)
+
+    def test_the_folders_do_not_count_and_a_tie_goes_by_the_whole_path(self):
+        names = [os.path.join('b', '01.jpg'), os.path.join('a', '01.jpg')]
+        names.sort(key=tools.glib_order_key)
+        self.assertEqual([os.path.join('a', '01.jpg'),
+                          os.path.join('b', '01.jpg')], names)
+
+
 class TestAtomicWrite(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp_dir = tempfile.mkdtemp()

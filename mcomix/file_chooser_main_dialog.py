@@ -22,7 +22,6 @@ class _MainFileChooserDialog(file_chooser_base_dialog._BaseFileChooserDialog):
     def __init__(self, window: "main.MainWindow") -> None:
         super().__init__(parent=window)
         self._window = window
-        self.filechooser.set_select_multiple(True)
         self.add_archive_filters()
         self.add_image_filters()
         self.add_pending_filters()
@@ -32,10 +31,10 @@ class _MainFileChooserDialog(file_chooser_base_dialog._BaseFileChooserDialog):
             # list is built afresh from what MComix can open: an index
             # written by a build with more formats in it names nothing
             # here, and the first filter, "All files", stands in.
-            self.filechooser.set_filter(filters[
+            self.browser.set_filter(filters[
                 prefs['last filter in main filechooser']])
         except IndexError:
-            self.filechooser.set_filter(filters[0])
+            self.browser.set_filter(filters[0])
 
     def folder_opens_as_itself(self, folder: str,
                                ffilter: "Gtk.FileFilter | None") -> bool:
@@ -66,7 +65,7 @@ class _MainFileChooserDialog(file_chooser_base_dialog._BaseFileChooserDialog):
         if paths:
             # There is nothing to remember while the chooser is showing
             # everything, which is what it does with no filter set.
-            chosen = self.filechooser.get_filter()
+            chosen = self.browser.get_filter()
             filters = self.list_filters()
             if chosen in filters:
                 prefs['last filter in main filechooser'] = filters.index(chosen)

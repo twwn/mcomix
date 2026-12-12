@@ -1882,6 +1882,17 @@ class FileInfoTest(MComixTest):
             self.handler._sort_archive_images(files)
             self.assertEqual(['a/01.jpg', 'b/01.jpg'], files)
 
+    def test_glib_order_sorts_any_name(self):
+        """A name with a letter past q held bytes in GLib's key that
+        PyGObject could not decode, on Windows; a name in another
+        encoding could not be handed to GLib at all."""
+        prefs['sort archive by'] = constants.SORT_NAME_GLIB
+        prefs['sort archive order'] = constants.SORT_ASCENDING
+        files = ['zeta 10.jpg', 'seite.jpg', 'zeta 9.jpg', 'a\udcff.jpg']
+        self.handler._sort_archive_images(files)
+        self.assertEqual(['a\udcff.jpg', 'seite.jpg', 'zeta 9.jpg',
+                          'zeta 10.jpg'], files)
+
     def test_each_archive_order_and_its_reverse(self):
         """Natural order counts, literal order compares characters - a
         capital first - and no sorting keeps the archive's own order;

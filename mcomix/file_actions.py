@@ -23,7 +23,7 @@ from mcomix import archive_tools
 from mcomix import bookmark_backend
 from mcomix import constants
 from mcomix import edit_dialog
-from mcomix import file_chooser_simple_dialog
+from mcomix import file_dialogs
 from mcomix import file_mover
 from mcomix import i18n
 from mcomix import jpeg_turn
@@ -1351,26 +1351,13 @@ class FileActions:
                 file_name, number=attempt)
             attempt += 1
 
-        # MComix' own chooser, as the archive editor's Save As and
-        # every Open in the program use.  A Gtk.FileDialog asks the
-        # desktop for the chooser instead, which is drawn by the file
-        # chooser portal where one is installed - another program,
-        # which MComix' colour scheme does not reach.
-        save_dialog = file_chooser_simple_dialog.SimpleFileChooserDialog(
-            Gtk.FileChooserAction.SAVE, parent or self._window,
-            folder=target_dir)
-        save_dialog.set_title(_('Save page as'))
-        save_dialog.set_save_name(suggest_name)
-
-        # Both pages of a double page get a dialog of their own, and
+        # The desktop's dialog, as for every save.  Both pages of a double page get a dialog of their own, and
         # they stand at the same time: each answer needs the page it
         # was asked about.
-        def saved(paths: list[str]) -> None:
-            save_dialog.destroy()
-            if paths:
-                self._save_page_to(file_path, paths[0])
-
-        save_dialog.run_async(saved)
+        file_dialogs.ask(parent or self._window, file_dialogs.SAVE,
+                         lambda paths: self._save_page_to(file_path, paths[0]),
+                         title=_('Save page as'), folder=target_dir,
+                         name=suggest_name)
 
     def _save_page_to(self, file_path: str, target: str) -> None:
         """Copy the page at <file_path> to <target>.

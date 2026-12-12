@@ -4,10 +4,10 @@ import os
 import tempfile
 import threading
 import weakref
-from gi.repository import Gdk, Gio, GLib, GObject, Gtk, Pango
+from gi.repository import Gio, GLib, Gtk, Pango
 
 from collections.abc import Iterable, Iterator, Sequence
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from gi.repository import GdkPixbuf
@@ -16,16 +16,16 @@ from mcomix.preferences import prefs
 from mcomix.dialog import Dialog
 from mcomix import image_tools
 from mcomix import archive_tools
+from mcomix import file_browser
+from mcomix import file_dialogs
 from mcomix import labels
 from mcomix import widgets
 from mcomix import constants
 from mcomix import log
 from mcomix import preview
 from mcomix import thumbnail_tools
-from mcomix import message_dialog
 from mcomix import file_provider
 from mcomix import tools
-from mcomix import theme
 from mcomix import i18n
 from mcomix.archive import password as archive_password
 from mcomix.i18n import _
@@ -48,14 +48,6 @@ def preview_size(widget: Gtk.Widget) -> tuple[int, int]:
     size = preview.scaled(_PREVIEW_SIZE, widget)
     return size, size * max(1, widget.get_scale_factor())
 
-
-#: How wide the places on the left are opened, which GTK4 leaves at
-#: 140 - enough for "Zuletzt v..." but not for "Zuletzt verwendet".
-_PLACES_WIDTH = 220
-
-#: The formats a comic reader is asked for, before the rest.
-_COMMON_ARCHIVES = ('ZIP', 'RAR', '7z', 'Tar', 'PDF')
-_COMMON_IMAGES = ('JPEG', 'PNG', 'WEBP', 'GIF', 'AVIF', 'JXL', 'TIFF', 'BMP')
 
 
 def file_details(path: str) -> str:
@@ -125,26 +117,6 @@ def _count_pages(path: str, mime: int) -> int | None:
         tools.remove_tree(tmpdir)
 
 
-def _by_familiarity(names: Iterable[str], common: Sequence[str]) -> list[str]:
-    """<names>, with the ones a reader expects first."""
-    known = [name for name in common if name in names]
-    return known + sorted(name for name in names if name not in known)
-
-
-def _add_extensions(ffilter: Gtk.FileFilter, extensions: Iterable[str]) -> None:
-    """Let <ffilter> take a file named with any of <extensions>, in any case.
-
-    A pattern such as "*.cbz" is matched case by case, so a name in
-    capitals got in only through its content type.  GIO on Windows has
-    none for .cbz or .cb7, and the chooser there left LOUD.CBZ out, as
-    did adding a folder of books to the library.  A suffix is matched
-    without regard to case.
-    """
-    for extension in sorted(extensions):
-        ffilter.add_suffix(extension)
-
-
-
 # The functions below run on threads of their own while the preview waits,
 # and hold the dialog by a weak reference: a file or a folder that is
 # slow to look into kept a closed dialog alive until it had been, and
@@ -193,118 +165,74 @@ def _folder_cover_found(dialog: "weakref.ref[_BaseFileChooserDialog]",
         found._folder_cover_found(folder, cover, pixbuf, pages)
     return GLib.SOURCE_REMOVE
 
+
 class _BaseFileChooserDialog(Dialog):
 
-    """We roll our own FileChooserDialog because the one in GTK seems
-    buggy with the preview widget. The <action> argument dictates what type
-    of filechooser dialog we want (i.e. it is Gtk.FileChooserAction.OPEN
-    or Gtk.FileChooserAction.SAVE).
+    """The Open dialog: MComix' own file browser, with a preview of the
+    file selected beside it.
 
-    This is a base class for the _MainFileChooserDialog, the
-    _LibraryFileChooserDialog and the SimpleFileChooserDialog.  It opens
-    in <folder>, or wherever the last thing that was opened came from.
+    The base of the _MainFileChooserDialog and the
+    _LibraryFileChooserDialog.  It opens in <folder>, or wherever the
+    last thing that was opened came from.
 
-    Subclasses should implement a method files_chosen(paths) that will be
-    called once the filechooser has done its job and selected some files.
-    If the dialog was closed or Cancel was pressed, <paths> is the empty list.
+    Subclasses implement files_chosen(paths), which is called once a
+    choice is made, or with the empty list when the dialog is closed or
+    Cancel is pressed.
     """
 
     _last_activated_file: str | None = None
 
-    #: The name set_save_name() offered, which the chooser will not say
-    #: again: Gtk.FileChooser.get_current_name() is deprecated with the
-    #: rest of the interface.
-    save_name: str | None = None
-
-    #: Whether "All files" is the first of the filters.  A chooser that
-    #: should not offer it leaves it out from the start: GTK 4.22's
-    #: Gtk.FileChooserWidget.remove_filter() frees the filter it takes
-    #: out while it is still referenced, and the next garbage collection
-    #: crashed MComix.
+    #: Whether "All files" is the first of the filters.
     _offers_all_files = True
 
-    def __init__(self, action: Gtk.FileChooserAction = Gtk.FileChooserAction.OPEN,
-                 parent: "Gtk.Window | None" = None,
+    def __init__(self, parent: "Gtk.Window | None" = None,
                  folder: str | None = None) -> None:
-        self._action = action
         self._destroyed = False
-
-        if action in (Gtk.FileChooserAction.OPEN,
-                      Gtk.FileChooserAction.SELECT_FOLDER):
-            # Picking something that is there already, whether it is a
-            # file or the folder holding one, is an Open either way.
-            title = _('Open')
-            buttons = (_('_Cancel'), Response.CANCEL,
-                       _('_Open'), Response.OK)
-
-        else:
-            title = _('Save')
-            buttons = (_('_Cancel'), Response.CANCEL,
-                       _('_Save'), Response.OK)
-
         if parent is None:
             # This dialog maps itself at the end of construction, so a
             # transient parent set afterwards comes too late: GTK warns
             # about the dialog it mapped without one.
             from mcomix import main
             parent = main.main_window()
-        super().__init__(title=title, transient_for=parent)
-        #: The buttons, wherever they ended up.
+        super().__init__(title=_('Open'), transient_for=parent)
+        #: The buttons, at the end of the row under the list.
         self._buttons: list[Gtk.Button] = []
-        #: What set_note() says under the file list, once there is one.
-        self._note: "Gtk.Label | None" = None
-        #: Whether the chooser's filter menu has been moved aside.
-        self._filter_moved = False
-
-        #: The search box and the list of files, where the arrow keys
-        #: are made to lead from one into the other.
-        self._search: "Gtk.SearchEntry | None" = None
-        self._listing: "Gtk.ColumnView | None" = None
+        #: The button that chooses, Open or Add.
+        self._open_button: Gtk.Button | None = None
         #: One-format filters, held back so the groups can come first:
         #: the name, the mime types and the extensions each was built for.
         self._pending_filters: list[tuple[str, Iterable[str], Sequence[str]]] = []
-        self.filechooser = Gtk.FileChooserWidget(action=action)
+        self.browser = file_browser.FileBrowser()
+        #: The file a double click or Enter chose, while it is handed on.
+        self._activated: str | None = None
         # The preview sits beside the list rather than inside it, so the
         # dialog wants more height than width.
-        self.filechooser.set_size_request(640, 560)
-        self.filechooser.add_css_class(theme.EMBEDDED_CHOOSER_CLASS)
-        # GTK4 has no set_preview_widget(): the chooser holds nothing of
-        # ours, so the preview goes beside it.
+        self.browser.set_size_request(640, 560)
         chooser_row = Gtk.Box.new(Gtk.Orientation.HORIZONTAL, 10)
-        widgets.pack(chooser_row, self.filechooser, True, True, 0)
+        widgets.pack(chooser_row, self.browser, True, True, 0)
         widgets.pack(self.get_content_area(), chooser_row, True, True, 0)
         widgets.set_border(self, 4)
-        widgets.set_border(self.filechooser, 6)
         self.connect('response', self._response)
-        # A GTK4 Gtk.FileChooserWidget has no file-activated signal, so a
-        # click gesture on the widget is what hears a double click.
-        activate = Gtk.GestureClick()
-        activate.set_button(1)
-        activate.connect('pressed', self._activated)
-        self.filechooser.add_controller(activate)
+        self.browser.connect('file-activated', self._file_activated)
+        self.browser.connect('selection-changed', self._selection_changed)
 
-        self._walk_from_search_into_the_list()
-
-        widgets.pack(chooser_row, self._build_preview_column(),
-                     False, False, 0)
-
-        # And no update-preview signal to hear either, so ask it what is
-        # selected every so often.  It is one property read; the timer
-        # goes when the dialog does.
+        preview_column = self._build_preview_column()
+        widgets.pack(chooser_row, preview_column, False, False, 0)
+        # As wide at first as with GTK's chooser, which had 895 pixels
+        # beside the preview: the browser asks for no more than it
+        # needs, and opened a fifth narrower.  It still shrinks to the
+        # size requested above.
+        self.set_default_size(
+            895 + chooser_row.get_spacing()
+            + preview_column.measure(Gtk.Orientation.HORIZONTAL, -1)[1]
+            + 2 * 4, -1)
+        #: The file or folder the preview is of.
         self._previewed: str | None = None
-        self._preview_timer: int | None = GLib.timeout_add(200, self._poll_preview)
-        # 'unrealize', not 'destroy': GTK4 emits the latter when the last
-        # reference to the window goes rather than when it is destroyed,
-        # and the timer's own method holds one, so 'destroy' would never
-        # come and the timer would poll a closed chooser for the rest of
-        # the session.  Nothing here hides the dialog, which is the other
-        # thing that unrealizes a window.
-        self.connect('unrealize', self._stop_previewing)
 
-        self.place_buttons(buttons)
-        # Only once the pane has been laid out; a position set before
-        # that is forgotten.
-        self.connect('map', self._widen_the_places)
+        self.place_buttons((_('_Cancel'), Response.CANCEL,
+                            _('_Open'), Response.OK))
+        # Open is greyed while it would choose nothing, as GTK's is.
+        self.browser.connect('typed-changed', self._update_open)
 
         if self._offers_all_files:
             self.add_filter(_('All files'), [], ['*'])
@@ -316,33 +244,27 @@ class _BaseFileChooserDialog(Dialog):
             last_file = self.__class__._last_activated_file \
                 if prefs['store recent file info'] else None
 
-            # Where the caller said, if it said.  It has to be settled
-            # here rather than afterwards: the chooser loads whatever
-            # folder it was given asynchronously, and a folder set once
-            # that is under way is lost when the load finishes.
             if folder is not None:
-                widgets.set_chooser_folder(self.filechooser, folder)
+                self.browser.set_current_folder(folder)
             # If a file is currently open, use its path
             elif current_file and os.path.exists(current_file):
-                widgets.set_chooser_folder(self.filechooser,
-                                           os.path.dirname(current_file))
+                self.browser.set_current_folder(os.path.dirname(current_file))
             # If no file is open, use the last stored file
-            elif (last_file and os.path.exists(last_file)):
-                widgets.set_chooser_file(self.filechooser, last_file)
+            elif last_file and os.path.exists(last_file):
+                self.browser.set_file(last_file)
             # If no file was stored yet, fall back to preferences
-            elif os.path.isdir(prefs['path of last browsed in filechooser']):
-                if prefs['store recent file info']:
-                    widgets.set_chooser_folder(
-                        self.filechooser,
-                        prefs['path of last browsed in filechooser'])
-                else:
-                    widgets.set_chooser_folder(self.filechooser,
-                                               constants.HOME_DIR)
+            elif (prefs['store recent file info'] and
+                    os.path.isdir(prefs['path of last browsed in filechooser'])):
+                self.browser.set_current_folder(
+                    prefs['path of last browsed in filechooser'])
+            else:
+                self.browser.set_current_folder(constants.HOME_DIR)
 
         except Exception as ex:  # E.g. broken prefs values.
             log.debug(ex)
 
         self.set_visible(True)
+        self.browser.focus_files()
 
     def _build_preview_column(self) -> Gtk.Box:
         """The column beside the file list: the preview and, under it,
@@ -395,58 +317,19 @@ class _BaseFileChooserDialog(Dialog):
             label.set_width_chars(_PREVIEW_LABEL_WIDTH)
         return preview_box
 
-    def _widen_the_places(self, *args: object) -> None:
-        """Give the places on the left room for their own names.
-
-        GTK4 puts the sidebar in a Gtk.Paned and opens it at a fixed
-        position, which cuts "Zuletzt verwendet" down to "Zuletzt v...".
-        The sidebar knows how wide it would like to be; the pane can be
-        opened there instead, and dragged from there afterwards.
-        """
-        paned = cast('Gtk.Paned | None',
-                     self._descendant(self.filechooser, Gtk.Paned))
-        if paned is None:
-            return
-        places = paned.get_start_child()
-        if places is None:
-            return
-        # Neither the sidebar nor the names in it say how wide they
-        # would like to be - both ellipsize, so both ask for what they
-        # can be squeezed to - so open the pane wide enough for a name
-        # instead, and leave it draggable from there.
-        if paned.get_position() < _PLACES_WIDTH:
-            GLib.idle_add(paned.set_position, _PLACES_WIDTH)
-
     def place_buttons(self, buttons: "Sequence[str | int]") -> None:
-        """Put <buttons> - label, response, label, response - in the row
-        the chooser keeps its filter menu in.
-
-        GTK4's Gtk.FileChooserWidget holds that menu in a Gtk.ActionBar
-        of its own and a Gtk.Dialog holds its buttons in another, so the
-        two came out on separate rows, one above the other.  That bar is
-        an ordinary Gtk.ActionBar, so the buttons can join it and the
-        filter can move to its other end, which is where a file dialog
-        has always put the two.
-
-        Nothing in the API promises that bar is there, so if it cannot
-        be found the buttons go back in the dialog's own row.
-        """
+        """Put <buttons> - label, response, label, response - at the end
+        of the row under the list, the filters being at its start, where
+        a file dialog has always put the two."""
         # A window keeps its default widget without a reference, and
         # takes it back from a button that leaves only at its next
         # frame; the OK button about to be dropped would be freed while
-        # still the default, and set_default_widget() below told it it
-        # no longer was - GTK 4.14 warned "g_object_notify: assertion
-        # 'G_IS_OBJECT (object)' failed" or crashed.
+        # still the default - GTK 4.14 warned "g_object_notify:
+        # assertion 'G_IS_OBJECT (object)' failed" or crashed.
         if self.get_default_widget() in self._buttons:
             self.set_default_widget(None)
         for button in self._buttons:
-            parent = button.get_parent()
-            if parent is not None:
-                bar = button.get_ancestor(Gtk.ActionBar)
-                if bar is not None:
-                    bar.remove(button)
-                elif isinstance(parent, Gtk.Box):
-                    parent.remove(button)
+            self.browser.bottom.remove(button)
         self._buttons = []
 
         # The arguments come in pairs, which a sequence cannot say: to
@@ -454,185 +337,67 @@ class _BaseFileChooserDialog(Dialog):
         pairs = [(label, response)
                  for label, response in zip(buttons[::2], buttons[1::2])
                  if isinstance(label, str) and isinstance(response, int)]
-        bar = self._filter_action_bar()
-        if bar is None:
-            for label, response in pairs:
-                self._buttons.append(self.add_button(label, response))
-            self.set_default_response(Response.OK)
-            return
-
-        # pack_end() puts each new child nearer the start of the end
-        # group, so the last one named ends up furthest left.
-        for label, response in reversed(pairs):
+        for label, response in pairs:
             button = Gtk.Button(label=label, use_underline=True)
             button.connect('clicked', self._button_clicked, response)
-            bar.pack_end(button)
+            self.browser.bottom.append(button)
             self._buttons.append(button)
             if response == Response.OK:
                 button.add_css_class('suggested-action')
                 self.set_default_widget(button)
-        bar.set_revealed(True)
+                self._open_button = button
         # The dialog's own row of buttons, below what it holds, is left
-        # empty, and an empty row still took the spacing above it: the
-        # room under the chooser was half as high again as above it.
+        # empty, and an empty row still took the spacing above it.
         row = self.get_content_area().get_next_sibling()
         if isinstance(row, Gtk.Box) and row.get_first_child() is None:
             row.set_visible(False)
+        self._update_open()
 
     def _button_clicked(self, _button: Gtk.Button, response: int) -> None:
         self.response(response)
 
-    def _filter_action_bar(self) -> "Gtk.ActionBar | None":
-        """The chooser's own action bar, with its filter moved aside."""
-        menu = self._descendant(self.filechooser, Gtk.DropDown)
-        if menu is None:
-            return None
-        bar = menu.get_ancestor(Gtk.ActionBar)
-        packed = menu.get_parent()
-        if bar is None or packed is None:
-            return None
-        if not self._filter_moved:
-            # The filter is packed at the end, where the buttons belong;
-            # move it to the other one, once.
-            try:
-                bar.remove(packed)
-                bar.pack_start(packed)
-            except Exception:
-                return None
-            self._filter_moved = True
-        return bar
-
-    @staticmethod
-    def _descendant(widget: Gtk.Widget, kind: type) -> "Gtk.Widget | None":
-        """The first child of <widget> that is a <kind>, at any depth.
-
-        Not one inside a popover: what a menu or a dropdown holds hangs
-        off the widget rather than standing in it, and the chooser has a
-        search box and a list of its own inside the filter dropdown.
-        """
-        child = widget.get_first_child()
-        while child is not None:
-            if isinstance(child, kind):
-                return child
-            if not isinstance(child, Gtk.Popover):
-                found = _BaseFileChooserDialog._descendant(child, kind)
-                if found is not None:
-                    return found
-            child = child.get_next_sibling()
-        return None
-
-    def set_note(self, text: str) -> None:
-        """Say <text> under the file list.
-
-        Gtk.FileChooser.set_extra_widget() is what said it up to GTK3.
-        GTK4 has no such thing - the call raised AttributeError rather
-        than showing anything - so the note belongs to the dialog around
-        the chooser instead.
-        """
-        if self._note is None:
-            self._note = Gtk.Label()
-            self._note.set_xalign(0)
-            widgets.pack(self.get_content_area(), self._note,
-                         False, False, 6)
-        self._note.set_text(text)
-
-    def _walk_from_search_into_the_list(self) -> None:
-        """Let the arrow keys carry on from the search box into the list.
-
-        Typing in a Gtk.FileChooserWidget searches, and what it finds is
-        listed under the box being typed into - but the arrows stay in
-        the box, so the only way to a result is the mouse.  Down goes to
-        the first one, and up from there comes back to the box.
-        """
-        self._search = cast('Gtk.SearchEntry | None',
-                            self._descendant(self.filechooser, Gtk.SearchEntry))
-        self._listing = cast('Gtk.ColumnView | None',
-                             self._descendant(self.filechooser, Gtk.ColumnView))
-        if self._search is None or self._listing is None:
-            return
-
-        for widget, pressed in ((self._search, self._into_the_list),
-                                (self._listing, self._back_to_the_search)):
-            keys = Gtk.EventControllerKey()
-            # Before the widget's own handling, which would otherwise
-            # take the arrow key for itself.
-            keys.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
-            keys.connect('key-pressed',
-                         lambda _c, keyval, _code, _state, answer=pressed:
-                         answer(keyval))
-            widget.add_controller(keys)
-
-    def _into_the_list(self, keyval: int) -> bool:
-        """Down out of the search box: the first thing it found."""
-        if self._listing is None or keyval not in (Gdk.KEY_Down,
-                                                   Gdk.KEY_KP_Down):
-            return False
-        # A Gtk.SelectionModel is a Gio.ListModel as well, whatever the
-        # introspection data says of it.
-        model = cast("Gio.ListModel[GObject.Object] | None",
-                     self._listing.get_model())
-        if model is None or not model.get_n_items():
-            return False
-        self._listing.grab_focus()
-        cast(Gtk.SelectionModel, model).select_item(0, True)
-        return True
-
-    def _back_to_the_search(self, keyval: int) -> bool:
-        """Up off the top of the list: back to the search box."""
-        if self._search is None or self._listing is None \
-                or keyval not in (Gdk.KEY_Up, Gdk.KEY_KP_Up):
-            return False
-        model = self._listing.get_model()
-        if model is None:
-            return False
-        # Only off the top: anywhere else up is the row above, which is
-        # what the list does with it itself.
-        selected = model.get_selection()
-        if selected.is_empty() or selected.get_minimum() != 0:
-            return False
-        self._search.grab_focus()
-        return True
+    def _file_activated(self, _browser: file_browser.FileBrowser,
+                        path: str) -> None:
+        """A double click or Enter on a file chooses it: that file, which
+        a path typed may name while another is selected, or none is; or,
+        where it is one of several selected, all of them."""
+        self._activated = path
+        try:
+            self.response(Response.OK)
+        finally:
+            self._activated = None
 
     def list_filters(self) -> list[Gtk.FileFilter]:
-        """The filters the chooser offers, in the order they were added.
-
-        Gtk.FileChooser.list_filters() is get_filters() in GTK4, and it
-        answers with a Gio.ListModel rather than a list.
-        """
-        model = self.filechooser.get_filters()
-        return [filter for filter in
-                (model.get_item(index) for index in range(model.get_n_items()))
-                if filter is not None]
+        """The filters offered, in the order they were added."""
+        return self.browser.list_filters()
 
     def add_filter(self, name: str, mimes: Iterable[str],
                    patterns: Iterable[str] = (),
                    extensions: Iterable[str] = ()) -> Gtk.FileFilter:
         """Add a filter, called <name>, for each mime type in <mimes>,
-        each pattern in <patterns> and each of <extensions> to the
-        filechooser.
-        """
+        each pattern in <patterns> and each of <extensions>."""
         ffilter = Gtk.FileFilter()
         for mime in mimes:
             ffilter.add_mime_type(mime)
         for pattern in patterns:
             ffilter.add_pattern(pattern)
-        _add_extensions(ffilter, extensions)
+        file_dialogs.add_extensions(ffilter, extensions)
 
         ffilter.set_name(name)
-        self.filechooser.add_filter(ffilter)
+        self.browser.add_filter(ffilter)
         return ffilter
 
     def add_archive_filters(self) -> None:
         """Offer the archive formats, everything before one format."""
         self._add_group(_('All archives'), _('%s archives'),
                         archive_tools.get_supported_formats(),
-                        _COMMON_ARCHIVES)
+                        file_dialogs.COMMON_ARCHIVES)
 
     def add_image_filters(self) -> None:
         """Offer the image formats, everything before one format."""
         self._add_group(_('All images'), _('%s images'),
                         image_tools.get_supported_formats(),
-                        _COMMON_IMAGES)
+                        file_dialogs.COMMON_IMAGES)
 
     def _add_group(self, everything: str, one: str,
                    supported_formats: dict[str, tuple[set[str], set[str]]],
@@ -646,14 +411,14 @@ class _BaseFileChooserDialog(Dialog):
         """
         ffilter = Gtk.FileFilter()
         ffilter.set_name(everything)
-        self.filechooser.add_filter(ffilter)
-        for name in _by_familiarity(supported_formats, common):
+        for name in file_dialogs.by_familiarity(supported_formats, common):
             mime_types, extensions = supported_formats[name]
             self._pending_filters.append(
                 (one % name, mime_types, sorted(extensions)))
             for mime in mime_types:
                 ffilter.add_mime_type(mime)
-            _add_extensions(ffilter, extensions)
+            file_dialogs.add_extensions(ffilter, extensions)
+        self.browser.add_filter(ffilter)
 
     def add_pending_filters(self) -> None:
         """Add the one-format filters held back while the groups were
@@ -664,7 +429,7 @@ class _BaseFileChooserDialog(Dialog):
 
     @staticmethod
     def _matches(ffilter: "Gtk.FileFilter | None", path: str) -> bool:
-        """Whether the chooser would list <path> under <ffilter>.
+        """Whether the browser would list <path> under <ffilter>.
 
         The filter itself is asked, rather than rules kept beside it:
         those were matched against Python's mimetypes, which reads the
@@ -696,11 +461,6 @@ class _BaseFileChooserDialog(Dialog):
             if not recursive:
                 break
 
-    def set_save_name(self, name: str) -> None:
-        """Offer <name> as the name to save under."""
-        self.save_name = name
-        self.filechooser.set_current_name(name)
-
     def should_open_recursive(self) -> bool:
         return False
 
@@ -710,103 +470,51 @@ class _BaseFileChooserDialog(Dialog):
         folder rather than as the files in it that <ffilter> shows."""
         return False
 
-    def _activated(self, gesture: Gtk.GestureClick, n_press: int,
-                   x: float, y: float) -> None:
-        """Confirm the dialog when a file is double clicked."""
-        if (n_press == 2 and self._on_a_row_of_the_list(x, y)
-                and self.filechooser.get_file() is not None):
-            self._response(self, Response.OK)
-
-    def _on_a_row_of_the_list(self, x: float, y: float) -> bool:
-        """Whether a point of the chooser lies on a row of its list.
-
-        The gesture that hears a double click is on the whole chooser,
-        so it hears one on a place in the sidebar or beside the rows as
-        well, where get_file() answers with what was selected before or,
-        when saving, the folder on show and the name typed.  A chooser
-        whose list could not be found has only that gesture to go by.
-        """
-        if self._listing is None:
-            return True
-        widget = self.filechooser.pick(x, y, Gtk.PickFlags.DEFAULT)
-        while widget is not None and widget is not self._listing:
-            # Its class is private, so it goes by its CSS name.
-            if widget.get_css_name() == 'row':
-                return widget.is_ancestor(self._listing)
-            widget = widget.get_parent()
-        return False
-
     def _response(self, widget: Gtk.Widget, response: int) -> None:
         """Work out what was chosen and hand it to files_chosen().
 
         A directory among the chosen paths is walked for the files it
         holds, so what goes out is files, unless folder_opens_as_itself()
         says the one directory chosen goes out.  Anything but OK is an
-        empty list, and a Save that would overwrite goes through a
-        confirmation first, so files_chosen() may be called from the
-        answer to that rather than from here.
+        empty list.
         """
-        if response == Response.OK:
-            chosen = widgets.chooser_paths(self.filechooser)
-            if not chosen:
-                return
-
-            if self._action == Gtk.FileChooserAction.SELECT_FOLDER:
-                # A folder is what was asked for, so what was chosen is
-                # the answer rather than somewhere to look for one.
-                self._files_accepted(chosen, chosen[0])
-                return
-
-            # Collect files, if necessary also from subdirectories
-            filter = self.filechooser.get_filter()
-            paths = []
-            for path in chosen:
-                if (len(chosen) == 1 and os.path.isdir(path)
-                        and self.folder_opens_as_itself(path, filter)):
-                    paths.append(path)
-                elif os.path.isdir(path):
-                    subdir_files = list(self.collect_files_from_subdir(path, filter,
-                                                                       self.should_open_recursive()))
-                    file_provider.FileProvider.sort_files(subdir_files)
-                    paths.extend(subdir_files)
-                else:
-                    paths.append(path)
-
-            # GTK4 has no Gtk.FileChooser.set_do_overwrite_confirmation(),
-            # so the confirmation is ours to ask for.
-            first_path = chosen[0]
-            if (self._action == Gtk.FileChooserAction.SAVE and
-                    not os.path.isdir(first_path) and
-                    os.path.exists(first_path)):
-
-                # Over the chooser and modal, like the chooser itself:
-                # a chooser opened from a modal window - the archive
-                # editor's Save as - sits under that window's grab, and
-                # a question put to the main window instead would be
-                # drawn but take no clicks.
-                overwrite_dialog = message_dialog.MessageDialog(
-                    self, modal=True, buttons=Gtk.ButtonsType.OK_CANCEL)
-                overwrite_dialog.set_text(
-                    _("A file named '%s' already exists. Do you want to replace it?")
-                    % os.path.basename(first_path),
-                    _('Replacing it will overwrite its contents.'))
-
-                # The answer arrives after the response signal has been
-                # emitted, too late to stop it, so the chooser is left
-                # standing and the save is finished from the answer:
-                # declining does nothing more.
-                def overwrite_answered(answer: int) -> None:
-                    if answer == Response.OK:
-                        self._files_accepted(paths, first_path)
-
-                overwrite_dialog.run_async(overwrite_answered)
-                return
-
-            self._files_accepted(paths, first_path)
-
-        else:
+        if response != Response.OK:
             self.files_chosen([])
             self._destroyed = True
+            return
+        typed = self.browser.typed_path()
+        if self._activated is not None:
+            # Enter on one of several files selected chooses them all,
+            # as Open does and GTK's chooser did.
+            selected = self.browser.get_selected_paths()
+            chosen = (selected if self._activated in selected
+                      else [self._activated])
+        elif typed is not None and (os.path.lexists(typed)
+                                    or not self.browser.get_selected_paths()):
+            # A path typed is taken as Enter takes it: a file is chosen
+            # through 'file-activated', a folder shown.  A name only
+            # begun, which names nothing, gives way to what is selected.
+            self.browser.location_entry.emit('activate')
+            return
+        else:
+            chosen = self.browser.get_selected_paths()
+        if not chosen:
+            return
+
+        filter = self.browser.get_filter()
+        paths = []
+        for path in chosen:
+            if (len(chosen) == 1 and os.path.isdir(path)
+                    and self.folder_opens_as_itself(path, filter)):
+                paths.append(path)
+            elif os.path.isdir(path):
+                subdir_files = list(self.collect_files_from_subdir(
+                    path, filter, self.should_open_recursive()))
+                file_provider.FileProvider.sort_files(subdir_files)
+                paths.extend(subdir_files)
+            else:
+                paths.append(path)
+        self._files_accepted(paths, chosen[0])
 
     def files_chosen(self, paths: list[str]) -> None:
         """Called with the paths that were chosen, or with an empty list
@@ -814,12 +522,15 @@ class _BaseFileChooserDialog(Dialog):
         raise NotImplementedError('Subclasses must override files_chosen.')
 
     def _files_accepted(self, paths: list[str], first_path: str) -> None:
-        """Hand the chosen <paths> on, once nothing is left to confirm."""
+        """Hand the chosen <paths> on."""
         # Neither the folder nor the file is kept if the user chose not
         # to keep a file history.
         if prefs['store recent file info']:
+            # Recent files are shown in place of a folder; the folder of
+            # the one chosen is where the reader was then.
             prefs['path of last browsed in filechooser'] = \
-                widgets.chooser_folder(self.filechooser) or constants.HOME_DIR
+                self.browser.get_current_folder() \
+                or os.path.dirname(first_path)
             self.__class__._last_activated_file = first_path
         else:
             prefs['path of last browsed in filechooser'] = \
@@ -828,19 +539,20 @@ class _BaseFileChooserDialog(Dialog):
         self.files_chosen(paths)
         self._destroyed = True
 
-    def _poll_preview(self) -> bool:
-        """Notice a change of selection, which nothing announces."""
-        selected = self.filechooser.get_file()
-        path = selected.get_path() if selected is not None else None
+    def _update_open(self, *_args: object) -> None:
+        """Grey Open while nothing is selected or typed."""
+        if self._open_button is not None:
+            self._open_button.set_sensitive(
+                bool(self.browser.get_selected_paths())
+                or self.browser.typed_path() is not None)
+
+    def _selection_changed(self, *_args: object) -> None:
+        selected = self.browser.get_selected_paths()
+        self._update_open()
+        path = selected[0] if selected else None
         if path != self._previewed:
             self._previewed = path
             self._update_preview()
-        return GLib.SOURCE_CONTINUE
-
-    def _stop_previewing(self, *args: object) -> None:
-        if self._preview_timer is not None:
-            GLib.source_remove(self._preview_timer)
-            self._preview_timer = None
 
     def _update_preview(self, *args: object) -> None:
         path = self._previewed
@@ -947,7 +659,7 @@ class _BaseFileChooserDialog(Dialog):
     def _current_file(self) -> str | None:
         """The book that is open, or None if none is."""
         # Deferred: main reaches this module through
-        # file_chooser_simple_dialog, so it cannot be imported at the
+        # file_chooser_main_dialog, so it cannot be imported at the
         # top of it.
         from mcomix import main
         window = main.main_window()

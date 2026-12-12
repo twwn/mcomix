@@ -113,6 +113,55 @@ def alphanumeric_sort(filenames: list[str]) -> None:
     filenames.sort(key=natural_key)
 
 
+def glib_order_key(filename: str) -> tuple[bytes, NaturalKey]:
+    """What puts <filename> in the order GTK programs give file names,
+    by its base name: GLib's collation key for file names, compared as
+    the bytes it is, as they compare it with strcmp().  Names it cannot
+    tell apart are put in natural order.
+
+    PyGObject hands the key over as text, which it is not on Windows:
+    there it is what strxfrm() makes of the name in the locale GTK sets
+    up, and any letter from r to z gave a byte above 0x7f that is no
+    UTF-8, so PyGObject raised UnicodeDecodeError and the folder or
+    archive could not be sorted.  There the key is read through ctypes.
+    A name that is not valid Unicode - a file name in another encoding,
+    as Python reads it on Linux - made PyGObject raise in turn; its
+    undecodable characters are replaced.
+    """
+    name = os.path.basename(filename).encode('utf-8', 'replace')
+    if sys.platform == 'win32':
+        key = _windows_collation_key(name)
+    else:
+        key = GLib.utf8_collate_key_for_filename(
+            name.decode('utf-8'), -1).encode('utf-8')
+    return key, natural_key(filename)
+
+
+def _windows_collation_key(name: bytes) -> bytes:
+    """g_utf8_collate_key_for_filename() of the UTF-8 <name>, as bytes."""
+    glib = _windows_glib()
+    found = glib.g_utf8_collate_key_for_filename(name, -1)
+    if not found:
+        return name
+    try:
+        return ctypes.string_at(found)
+    finally:
+        glib.g_free(found)
+
+
+@functools.cache
+def _windows_glib() -> ctypes.CDLL:
+    """The GLib that PyGObject loaded, with the argument and result
+    types of the two functions glib_order_key() calls."""
+    glib = ctypes.CDLL('libglib-2.0-0.dll')
+    glib.g_utf8_collate_key_for_filename.argtypes = (ctypes.c_char_p,
+                                                     ctypes.c_ssize_t)
+    glib.g_utf8_collate_key_for_filename.restype = ctypes.c_void_p
+    glib.g_free.argtypes = (ctypes.c_void_p,)
+    glib.g_free.restype = None
+    return glib
+
+
 def bin_search(lst: "list[Comparable]", value: Comparable) -> int:
     """Return the index of <value> in the sorted list <lst>.
 
