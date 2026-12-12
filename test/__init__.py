@@ -95,11 +95,20 @@ os.environ['XDG_CONFIG_HOME'] = os.path.join(_SESSION_TMPDIR, 'config')
 os.environ['XDG_DATA_HOME'] = os.path.join(_SESSION_TMPDIR, 'data')
 os.environ['APPDATA'] = os.path.join(_SESSION_TMPDIR, 'AppData', 'Roaming')
 
+# And the home folder, which GLib caches the same way: a test that
+# went home in the file chooser listed the home folder of whoever ran
+# the suite, the test's own HOME set too late to be seen.
+_SESSION_HOME = os.path.join(_SESSION_TMPDIR, 'home')
+os.makedirs(_SESSION_HOME, exist_ok=True)
+os.environ['HOME'] = _SESSION_HOME
+
 from gi.repository import GdkPixbuf, Gio, GLib, Gtk
 
 assert GLib.get_tmp_dir() == _SESSION_TMPDIR, GLib.get_tmp_dir()
 assert GLib.get_user_config_dir() == os.environ['XDG_CONFIG_HOME'], \
     GLib.get_user_config_dir()
+assert sys.platform == 'win32' or GLib.get_home_dir() == _SESSION_HOME, \
+    GLib.get_home_dir()
 
 if sys.platform == 'win32':
     # A Desktop that lasts as long as the process.  GTK's places sidebar
