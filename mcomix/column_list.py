@@ -221,10 +221,9 @@ class _EditableCell(Gtk.EditableLabel, _Cell):  # type: ignore[misc, unused-igno
 
 #: The sign a keyboard prints on a key, which the key is drawn as
 #: rather than by name - the name is the longest thing in a column of
-#: shortcuts.  A Gtk.ShortcutLabel draws the arrows, space and return
-#: this way for itself, and spells the rest out; they are listed all the
-#: same, because this is also where the keys of the numeric keypad find
-#: the sign of the key they stand beside.
+#: shortcuts.  A key with no sign here is spelled out as GTK names it
+#: in the desktop's language.  This is also where the keys of the
+#: numeric keypad find the sign of the key they stand beside.
 #:
 #: Only keys that can be bound are listed: the locks - caps, num and
 #: scroll - are printed with a sign of their own, but no accelerator
@@ -236,14 +235,13 @@ _KEY_SYMBOLS = {
     'Home': '\u21f1', 'End': '\u21f2',
     'Menu': '\u2630', 'Print': '\u2399',
     'Pause': '\u2389', 'Break': '\u238a',
-    # The ones the label draws for itself, listed for the keypad's sake.
     'Left': '\u2190', 'Right': '\u2192', 'Up': '\u2191', 'Down': '\u2193',
     'space': '\u2423', 'Return': '\u23ce',
 }
 
 #: What the name of one of the numeric keypad's keys begins with, and
-#: the mark a Gtk.ShortcutLabel ends it with to tell it from the key of
-#: the same name: German draws KP_Page_Up as "Bild auf (Nmblck)".
+#: the mark GTK ends what it calls one with to tell it from the key of
+#: the same name: German spells KP_Page_Up "Bild auf (Nmblck)".
 _KEYPAD_PREFIX = 'KP_'
 _KEYPAD_MARK = re.compile(r'\s*\([^()]*\)$')
 
@@ -251,9 +249,8 @@ _KEYPAD_MARK = re.compile(r'\s*\([^()]*\)$')
 def _keypad_symbol(name: str, spelled: str) -> "str | None":
     """The sign for the keypad key <name>, or None to leave it be.
 
-    <spelled> is what the label spelled the key out as.  A keypad key is
-    told from the key of the same name by the mark the label puts after
-    it, not by the name itself, so the sign of the key it stands beside
+    <spelled> is what GTK spells the key out as.  A keypad key is told
+    from the key of the same name by the mark GTK puts after it, not by the name itself, so the sign of the key it stands beside
     is drawn with that mark kept.
 
     Which is only possible where the mark can be told from the name.
@@ -279,66 +276,83 @@ def _keypad_symbol(name: str, spelled: str) -> "str | None":
 
 
 #: The sign printed on the shift key.  The other modifiers are printed
-#: as words - Ctrl, Alt - and are left as the label spells them out;
-#: this one has a sign, and is the one worth drawing as one, being the
-#: widest cap of the three in several languages.  German's "Umschalt"
-#: comes to as much as the two caps it is usually held down with put
-#: together.
+#: as words - Ctrl, Alt - and are left as GTK spells them out; this one
+#: has a sign, and is the one worth drawing as one, being the widest cap
+#: of the three in several languages.  German's "Umschalt" comes to as
+#: much as the two caps it is usually held down with put together.
 _SHIFT_SYMBOL = '\u21e7'
 
+#: The modifiers a shortcut can hold, in the order GTK spells them out
+#: in, shift first.
+_MODIFIERS = (
+    Gdk.ModifierType.SHIFT_MASK, Gdk.ModifierType.CONTROL_MASK,
+    Gdk.ModifierType.ALT_MASK, Gdk.ModifierType.SUPER_MASK,
+    Gdk.ModifierType.HYPER_MASK, Gdk.ModifierType.META_MASK,
+)
 
-def _draw_caps(label: Gtk.ShortcutLabel, accelerator: str) -> None:
-    """Redraw what <label> made of <accelerator>.
+
+def _cap_texts(accelerator: str) -> list[str]:
+    """What each key cap of <accelerator> says: one for each modifier,
+    shift first, then one for the key; none where it is no shortcut.
 
     The key is drawn as the sign printed on it where it has one - one of
     the keypad's keeping the mark that tells it from the key of the same
-    name - and so is shift; the plusses the label puts between the caps are dropped,
-    because keys drawn as keys are read as keys held together and the
-    plusses are a third of the width of a short shortcut; and the caps
-    are left free to be drawn at the width they need rather than the
-    one GTK asks for.
-
-    The key is the last cap the label drew; the caps before it are the
-    modifiers, shift always first.  Which cap is which is worked out
-    from the order they are drawn in rather than from what they say,
-    because what they say is in the desktop's language.
+    name - and so is shift.  The rest are what GTK calls them in the
+    desktop's language, as the tooltip that spells a shortcut out has
+    them.
     """
-    caps, joiners = [], []
-    child = label.get_first_child()
-    while child is not None:
-        if isinstance(child, Gtk.Label):
-            if 'keycap' in child.get_css_classes():
-                caps.append(child)
-            elif 'dim-label' in child.get_css_classes():
-                joiners.append(child)
-        child = child.get_next_sibling()
-    if not caps:
-        # Nothing is bound, and what stands there is the disabled text.
-        return
-    for joiner in joiners:
-        joiner.set_visible(False)
-    for cap in caps:
-        # A cap that will not fit is ellipsized rather than cut off
-        # halfway through a letter, which is what clipping alone did.
-        cap.set_ellipsize(Pango.EllipsizeMode.END)
-    for modifier_cap in caps[:-1]:
-        # GTK asks for fifty pixels for every modifier cap, whatever
-        # it says, to line the modifiers of one shortcut up under those
-        # of the next.  Here they stand one to a row, with nothing to
-        # line up with, and the room is worth more to the key beside
-        # them: it is fourteen pixels of white space around a "Ctrl".
-        modifier_cap.set_size_request(-1, -1)
     parsed, keyval, modifiers = Gtk.accelerator_parse(accelerator)
-    if not parsed:
-        return
+    if not parsed or not keyval:
+        return []
+    caps = [_SHIFT_SYMBOL if mask == Gdk.ModifierType.SHIFT_MASK
+            else Gtk.accelerator_get_label(0, mask)
+            for mask in _MODIFIERS if modifiers & mask]
+    spelled = Gtk.accelerator_get_label(
+        keyval, Gdk.ModifierType.NO_MODIFIER_MASK)
     name = Gdk.keyval_name(keyval) or ''
     symbol = _KEY_SYMBOLS.get(name)
     if symbol is None and name.startswith(_KEYPAD_PREFIX):
-        symbol = _keypad_symbol(name, caps[-1].get_text())
-    if symbol is not None:
-        caps[-1].set_text(symbol)
-    if modifiers & Gdk.ModifierType.SHIFT_MASK and len(caps) > 1:
-        caps[0].set_text(_SHIFT_SYMBOL)
+        symbol = _keypad_symbol(name, spelled)
+    caps.append(spelled if symbol is None else symbol)
+    return caps
+
+
+class _KeyCaps(Gtk.Box):
+
+    """A keyboard shortcut drawn as the key caps it is pressed with.
+
+    This is what a Gtk.ShortcutLabel drew, which GTK deprecated in 4.18.
+    Its CSS name is that widget's, so the theme draws the caps as it drew
+    that one's.  Unlike that one, it puts no plusses between the caps,
+    because keys drawn as keys are read as keys held together and the
+    plusses are a third of the width of a short shortcut; and a modifier
+    cap is as wide as what it says, where that one asked fifty pixels
+    for each, to line up the modifiers of shortcuts shown one under
+    another, which those here are not.
+    """
+
+    __gtype_name__ = 'MComixKeyCaps'
+
+    def __init__(self) -> None:
+        super().__init__(accessible_role=Gtk.AccessibleRole.GROUP)
+
+    def show_accelerator(self, accelerator: str, hint: str = '') -> None:
+        """Draw <accelerator>, or <hint> where it is no shortcut."""
+        while (child := self.get_first_child()) is not None:
+            self.remove(child)
+        texts = _cap_texts(accelerator)
+        if not texts:
+            if hint:
+                self.append(Gtk.Label(label=hint, css_classes=['dim-label']))
+            return
+        for text in texts:
+            # A cap that will not fit is ellipsized rather than cut off
+            # halfway through a letter, which is what clipping alone did.
+            self.append(Gtk.Label(label=text, css_classes=['keycap'],
+                                  ellipsize=Pango.EllipsizeMode.END))
+
+
+_KeyCaps.set_css_name('shortcut')
 
 
 class _ClampLayout(Gtk.LayoutManager):
@@ -390,11 +404,10 @@ class _AccelCell(Gtk.Button, _Cell):
 
     This is what a Gtk.CellRendererAccel was: click it and the next
     combination pressed becomes the shortcut, backspace clears it and
-    escape leaves it alone.  The shortcut is drawn as the key caps a
-    Gtk.ShortcutLabel makes of it, which is as wide as they come to and
-    cannot be drawn any narrower, so the label is held in a fixed width
-    and what does not fit is cut off - with the shortcut spelled out in
-    a tooltip where that happens.
+    escape leaves it alone.  The shortcut is drawn as key caps, which
+    are as wide as they come to, so they are held in a fixed width and
+    what does not fit is cut off - with the shortcut spelled out in a
+    tooltip where that happens.
     """
 
     __gtype_name__ = 'MComixColumnAccelCell'
@@ -403,11 +416,10 @@ class _AccelCell(Gtk.Button, _Cell):
         super().__init__()
         self._init_cell()
         self.set_has_frame(False)
-        # A shortcut label draws its disabled text where it has no
-        # accelerator, which is what an action nothing is bound to
-        # shows: nothing.  The hint goes there only while the cell is
-        # waiting for a combination to be pressed.
-        self.label = Gtk.ShortcutLabel(disabled_text='')
+        # An action nothing is bound to shows nothing; the hint goes
+        # there only while the cell waits for a combination to be
+        # pressed.
+        self.label = _KeyCaps()
         self._room = _text_width(_ACCEL_WIDTH_CHARS)
         clamp = Gtk.Box()
         clamp.set_layout_manager(_ClampLayout(self._room))
@@ -432,10 +444,7 @@ class _AccelCell(Gtk.Button, _Cell):
 
     def _clicked(self, _button: Gtk.Button) -> None:
         self.capturing = True
-        # The property, not set_accelerator(): the two accessors are
-        # deprecated where the property they stand for is not.
-        self.label.props.disabled_text = _ASK_FOR_ONE_HINT
-        self.label.props.accelerator = ''
+        self.label.show_accelerator('', _ASK_FOR_ONE_HINT)
         self.set_tooltip_text(None)
 
     def _left(self, controller: Gtk.EventControllerFocus) -> None:
@@ -473,9 +482,7 @@ class _AccelCell(Gtk.Button, _Cell):
 
     def _show(self) -> None:
         """Draw the shortcut the row carries."""
-        self.label.props.disabled_text = ''
-        self.label.props.accelerator = self.accelerator
-        _draw_caps(self.label, self.accelerator)
+        self.label.show_accelerator(self.accelerator)
         # Only where the caps do not fit: a tooltip on every shortcut in
         # a list of them would be in the way rather than of any help.
         wanted = self.label.measure(Gtk.Orientation.HORIZONTAL, -1)[1]

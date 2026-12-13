@@ -393,15 +393,14 @@ class ColumnListViewTest(MComixTest):
                  if isinstance(widget, column_list._AccelCell)]
         self.assertTrue(cells, 'the column drew no cell')
         cell = cells[0]
-        self.assertEqual(cell.label.props.accelerator, '<Control>a')
-        # An action nothing is bound to shows nothing, not the hint
-        # a cell puts up while it waits for a combination.
-        self.assertEqual(cell.label.props.disabled_text, '')
+        self.assertEqual(self._caps(cell.label), [Gtk.accelerator_get_label(0, Gdk.ModifierType.CONTROL_MASK), 'A'])
+        self.assertIsNone(self._hint(cell.label))
         # Nothing is taken until the cell has been clicked.
         self.assertFalse(
             cell._pressed(None, Gdk.KEY_b, 0, Gdk.ModifierType.CONTROL_MASK))
         cell.emit('clicked')
-        self.assertEqual(cell.label.props.disabled_text,
+        self.assertEqual(self._caps(cell.label), [])
+        self.assertEqual(self._hint(cell.label),
                          column_list._ASK_FOR_ONE_HINT)
         # A modifier pressed on its own, on the way to a combination,
         # is no shortcut: it is swallowed and the cell goes on
@@ -483,8 +482,8 @@ class ColumnListViewTest(MComixTest):
         second.grab_focus()
         pump()
         self.assertFalse(first.capturing)
-        self.assertEqual('', first.label.props.disabled_text)
-        self.assertEqual('<Control>a', first.label.props.accelerator)
+        self.assertIsNone(self._hint(first.label))
+        self.assertEqual(self._caps(first.label), [Gtk.accelerator_get_label(0, Gdk.ModifierType.CONTROL_MASK), 'A'])
         self.assertFalse(first._pressed(
             None, Gdk.KEY_x, 0, Gdk.ModifierType.CONTROL_MASK))
         self.assertEqual([], rebound)
@@ -547,16 +546,18 @@ class ColumnListViewTest(MComixTest):
         self.assertEqual(len(cells), 2, 'the column drew the wrong cells')
         self.assertTrue(cells[0].get_visible())
         self.assertFalse(cells[0].get_sensitive())
-        self.assertEqual(cells[0].label.props.accelerator, '')
+        # An action nothing is bound to shows nothing, not the hint
+        # a cell puts up while it waits for a combination.
+        self.assertIsNone(cells[0].label.get_first_child())
         self.assertTrue(cells[1].get_sensitive())
 
     def test_an_accelerator_cell_is_the_same_width_whatever_it_shows(self):
         """A Gtk.ColumnView asks the cells that are on screen how wide
         the column should be, where a Gtk.TreeView asked the whole
         model, so a cell that measured what it holds made the column a
-        different width every time the list was scrolled - and a
-        Gtk.ShortcutLabel, which cannot be drawn narrower than the key
-        caps it holds, took that width out of the column beside it."""
+        different width every time the list was scrolled - and key
+        caps, which are drawn as wide as they come to, took that width
+        out of the column beside it."""
         box = Gtk.Box()
         self.window_holding(box)
         empty = column_list._AccelCell()
@@ -594,6 +595,15 @@ class ColumnListViewTest(MComixTest):
                 and 'keycap' in child.get_css_classes()]
 
     @staticmethod
+    def _hint(label):
+        """The hint a shortcut label shows in place of key caps, or
+        None."""
+        hints = [child.get_text() for child in children(label)
+                 if isinstance(child, Gtk.Label)
+                 and 'dim-label' in child.get_css_classes()]
+        return hints[0] if hints else None
+
+    @staticmethod
     def _accel_cell(accelerator):
         """An _AccelCell showing <accelerator>."""
         cell = column_list._AccelCell()
@@ -612,8 +622,8 @@ class ColumnListViewTest(MComixTest):
         return cell
 
     def test_a_key_with_a_sign_on_it_is_drawn_as_that_sign(self):
-        """A Gtk.ShortcutLabel spells out Page Up, Backspace and Tab,
-        which are the longest things in a column of shortcuts."""
+        """GTK spells out Page Up, Backspace and Tab, which are the
+        longest things in a column of shortcuts."""
         cell = column_list._AccelCell()
         for accelerator, sign in (('Page_Up', '\u21de'),
                                   ('BackSpace', '\u232b'),
@@ -629,11 +639,8 @@ class ColumnListViewTest(MComixTest):
         """Keys drawn as keys read as keys held down together, and the
         plusses are a third of the width of a short shortcut."""
         cell = self._accel_cell('<Control><Shift>Page_Up')
-        joined = [child.get_visible() for child in children(cell.label)
-                  if isinstance(child, Gtk.Label)
-                  and 'dim-label' in child.get_css_classes()]
-        self.assertTrue(joined, 'the label drew no joiners to drop')
-        self.assertFalse(any(joined))
+        self.assertEqual(len(self._caps(cell.label)), 3)
+        self.assertEqual(len(list(children(cell.label))), 3)
 
     def test_the_modifiers_but_shift_keep_the_names_they_are_given(self):
         """Ctrl and Alt are printed as words, and are left as words."""
@@ -656,18 +663,31 @@ class ColumnListViewTest(MComixTest):
         self.assertEqual(
             caps[1], Gtk.accelerator_get_label(0, Gdk.ModifierType.CONTROL_MASK))
 
-    def test_a_modifier_is_drawn_no_wider_than_what_it_says(self):
-        """GTK asks for fifty pixels for every modifier cap, whatever
-        is printed on it, to line the modifiers of one shortcut up
-        under those of the next.  Here they stand one to a row, with
-        nothing to line up with."""
+    def test_a_key_without_a_sign_is_spelled_out_as_gtk_spells_it(self):
+        """As the tooltip spells the whole shortcut out: a letter is
+        the capital printed on its key, not the name of its keyval."""
+        for accelerator in ('<Control>adiaeresis', 'F5', 'KP_Multiply'):
+            parsed, keyval, _modifiers = Gtk.accelerator_parse(accelerator)
+            self.assertTrue(parsed)
+            cell = self._accel_cell(accelerator)
+            self.assertEqual(self._caps(cell.label)[-1],
+                             Gtk.accelerator_get_label(keyval, 0))
+
+    def test_the_hint_goes_once_the_cell_stops_waiting(self):
+        """The hint stands in for the caps only while the next key
+        pressed is the new shortcut."""
         cell = self._accel_cell('<Control>a')
-        drawn = self._cap_widths(cell.label)
-        asked = self._cap_widths(Gtk.ShortcutLabel(accelerator='<Control>a'))
-        self.assertEqual(len(drawn), 2)
-        self.assertLess(drawn[0], asked[0])
-        # The key beside it is untouched: GTK asks nothing for that one.
-        self.assertEqual(drawn[1], asked[1])
+        cell.emit('clicked')
+        self.assertEqual(self._caps(cell.label), [])
+        cell._pressed(None, Gdk.KEY_Escape, 0, 0)
+        self.assertIsNone(self._hint(cell.label))
+        self.assertEqual(self._caps(cell.label), [Gtk.accelerator_get_label(0, Gdk.ModifierType.CONTROL_MASK), 'A'])
+
+    def test_the_caps_are_drawn_as_the_theme_draws_a_shortcuts(self):
+        """The theme styles the key caps of a shortcut by its CSS name,
+        which a Gtk.ShortcutLabel had and its stand-in keeps."""
+        cell = self._accel_cell('<Control>a')
+        self.assertEqual(cell.label.get_css_name(), 'shortcut')
 
     def test_a_key_of_the_numeric_keypad_keeps_the_mark_that_is_its_own(self):
         """The mark is what tells it from the key of the same name, so
@@ -682,8 +702,8 @@ class ColumnListViewTest(MComixTest):
             cell.accelerator = accelerator
             cell._show()
             drawn = self._caps(cell.label)[-1]
-            spelled = Gtk.ShortcutLabel(accelerator=accelerator)
-            spelled_out = self._caps(spelled)[-1]
+            spelled_out = Gtk.accelerator_get_label(
+                Gtk.accelerator_parse(accelerator)[1], 0)
             if not spelled_out.endswith(')'):
                 self.assertEqual(drawn, spelled_out)
                 continue
