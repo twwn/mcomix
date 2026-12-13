@@ -1,8 +1,7 @@
 # Free up space
 
 Three commands make books smaller on disk.
-They are in the library's right-click menu under "Free up space", and for the open book in "File → Free up space".
-Each works on the selected books, or on the open book.
+They are under "Free up space" in the library's right-click menu, for the selected books, and in the File menu, for the open book (see [Reading](reading.md#free-up-space)).
 
 | Command | What it does | Loses detail |
 |---|---|---|
@@ -23,7 +22,6 @@ It does so only where every pixel is kept and the page gets smaller (the same te
 - No ComicInfo.xml is added, and a CBZ stays a CBZ.
 - Bookmarks, page marks and turns, the chosen cover and the page a book was left at follow the renamed pages.
 - It is offered where at least one selected book is in a format MComix can write.
-- The book open in the main window has the same command in its File menu: see [Reading](reading.md#free-up-space).
 
 ### Progress and summary
 
