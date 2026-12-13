@@ -1015,6 +1015,33 @@ def fresh_bookmarks_store():
                 delattr(store, name)
 
 
+#: What PyGObject would have printed and gone on from during the test
+#: running: an exception raised in a signal handler or a main loop
+#: callback.
+_CALLBACK_ERRORS = []
+
+
+def _callback_raised(kind, value, trace):
+    """Keep what PyGObject would have printed and gone on from."""
+    _CALLBACK_ERRORS.append((kind, value, trace))
+
+
+#: The tests whose case was freed on a thread other than the main one,
+#: each with that thread's name.  A test case holds its window, and the
+#: window its widgets: GTK frees none of them safely off the main
+#: thread, and two windows freed at once, one on each, broke GDK's list
+#: of X error traps and aborted the run.
+_FREED_OFF_THE_MAIN_THREAD = []
+
+
+def _note_where_freed(name):
+    """Record that the test case <name> was freed, if not on the main
+    thread."""
+    thread = threading.current_thread()
+    if thread is not threading.main_thread():
+        _FREED_OFF_THE_MAIN_THREAD.append((name, thread.name))
+
+
 class MComixTest(unittest.TestCase):
 
     #: Global state setUp() overwrites and tearDown() has to put back.
@@ -1071,10 +1098,16 @@ class MComixTest(unittest.TestCase):
         # main loop callback and carries on, so the test whose code
         # raised it passed.  Collect them instead, and check once the
         # cleanups below have pumped the main loop for the last time.
-        self._callback_errors = []
+        # A function of the module's, not a method of the test: every
+        # thread keeps the sys.excepthook it was started under, and a
+        # thread that outlived its test kept the test case, its window
+        # and the window's widgets, and freed them when it ended.
+        del _CALLBACK_ERRORS[:]
         self.addCleanup(setattr, sys, 'excepthook', sys.excepthook)
-        sys.excepthook = self._callback_raised
+        sys.excepthook = _callback_raised
         self.addCleanup(self._nothing_raised_in_a_callback)
+        weakref.finalize(self, _note_where_freed, self.id())
+        self.addCleanup(self._nothing_freed_off_the_main_thread)
         # Registered after _restore so that it runs before it, once the
         # test's own tearDown and cleanups have closed what they opened.
         self.addCleanup(self._no_thread_left_running,
@@ -1346,16 +1379,24 @@ class MComixTest(unittest.TestCase):
         if left:
             self.fail('left running: %s' % '; '.join(left))
 
-    def _callback_raised(self, kind, value, trace):
-        """Keep what PyGObject would have printed and gone on from."""
-        self._callback_errors.append((kind, value, trace))
+    def _nothing_freed_off_the_main_thread(self):
+        """Fail the test during which an earlier test case, and with it
+        its window, was freed on another thread: one that still held it
+        when the test was over, such as a thread it started."""
+        freed = list(_FREED_OFF_THE_MAIN_THREAD)
+        del _FREED_OFF_THE_MAIN_THREAD[:]
+        if freed:
+            self.fail('freed off the main thread: ' + ', '.join(
+                '%s on %s' % each for each in freed))
 
     def _nothing_raised_in_a_callback(self):
         """Fail the test during which a callback raised an exception."""
-        if self._callback_errors:
+        raised = list(_CALLBACK_ERRORS)
+        del _CALLBACK_ERRORS[:]
+        if raised:
             self.fail('raised in a callback:\n' + ''.join(
                 ''.join(traceback.format_exception(kind, value, trace))
-                for kind, value, trace in self._callback_errors))
+                for kind, value, trace in raised))
 
     def _no_library_left_open(self):
         """Fail the test that leaves the library database open.
