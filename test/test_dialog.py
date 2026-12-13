@@ -165,6 +165,24 @@ class DialogTest(MComixTest):
         row = list(children(self.dialog._button_row))
         self.assertLess(row.index(keep), row.index(acts))
 
+    def test_buttons_go_before_the_one_they_are_put_before(self):
+        """Close stays the last button: what a finished dialog offers
+        goes before it, new or already in the row."""
+        close = self.dialog.add_button('_Close', Response.CLOSE)
+        save = self.dialog.add_button('_Save', Response.OK, before=close)
+        menu = Gtk.MenuButton(label='Remove')
+        self.dialog.put_in_button_row(menu, before=close)
+        self.assertEqual([save, menu, close],
+                         list(children(self.dialog._button_row)))
+        self.dialog.put_in_button_row(menu, before=save)
+        self.assertEqual([menu, save, close],
+                         list(children(self.dialog._button_row)))
+        self.dialog.put_in_button_row(menu, before=save)
+        self.assertEqual([menu, save, close],
+                         list(children(self.dialog._button_row)))
+        save.emit('clicked')
+        self.assertEqual(self.answers, [Response.OK])
+
     def test_a_widget_in_the_button_row_answers_when_it_is_clicked(self):
         button = Gtk.Button(label='Reset')
         self.dialog.add_action_widget(button, Response.REJECT)

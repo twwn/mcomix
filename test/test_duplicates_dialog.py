@@ -9,8 +9,8 @@ import zipfile
 
 from gi.repository import GLib, Gtk
 
-from . import (descendants, drawn_page, encoded, pump, stop_on_the_second,
-               visible_prompts, wait_for)
+from . import (children, descendants, drawn_page, encoded, pump,
+               stop_on_the_second, visible_prompts, wait_for)
 from .test_library_dialog import _LibraryWindowTest
 from mcomix.dialog import Response
 from mcomix.library import duplicates_dialog
@@ -65,8 +65,14 @@ class FindDuplicatesTest(_LibraryWindowTest):
                           self._id(self.longer): False},
                          {book: tick.get_active()
                           for book, tick in found._ticks.items()})
-        self.assertIsNotNone(found.get_widget_for_response(
-            duplicates_dialog._SELECT))
+        # What the search found is offered before Close, which stays
+        # the last button.
+        self.assertEqual(
+            [found.get_widget_for_response(duplicates_dialog._COLLECT),
+             found._removing,
+             found.get_widget_for_response(duplicates_dialog._SELECT),
+             found.get_widget_for_response(Response.CANCEL)],
+            list(children(found._button_row)))
 
     def test_the_books_ticked_are_selected_in_the_library(self):
         found = self._found(self.first, self.same, self.longer, self.other)

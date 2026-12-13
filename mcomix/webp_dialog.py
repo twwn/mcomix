@@ -617,15 +617,10 @@ class _ProgressDialog(Dialog):
             stop.set_label(_('_Close'))
             stop.set_use_underline(True)
             # Before Close, which stays the button at the end.
-            save = self.add_button(_('_Save Log…'), _SAVE_LOG)
-            row = stop.get_parent()
-            if isinstance(row, Gtk.Box):
-                row.reorder_child_after(save, None)
+            self.add_button(_('_Save Log…'), _SAVE_LOG, before=stop)
             if self._select is not None and self.faulty():
-                select = self.add_button(_('Collect Books with _Errors'),
-                                         _SELECT)
-                if isinstance(row, Gtk.Box):
-                    row.reorder_child_after(select, save)
+                self.add_button(_('Collect Books with _Errors'), _SELECT,
+                                before=stop)
         self.set_response_sensitive(Response.CANCEL, True)
         self._finished_with()
         return GLib.SOURCE_REMOVE

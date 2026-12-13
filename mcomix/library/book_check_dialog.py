@@ -181,10 +181,7 @@ class BookCheckDialog(Dialog):
             stop.set_use_underline(True)
             self.set_response_sensitive(Response.CANCEL, True)
             if self.found:
-                button = self.add_button(_('_Select in Library'), _SELECT)
-                row = stop.get_parent()
-                if isinstance(row, Gtk.Box):
-                    row.reorder_child_after(button, None)
+                self.add_button(_('_Select in Library'), _SELECT, before=stop)
         return GLib.SOURCE_REMOVE
 
     @staticmethod

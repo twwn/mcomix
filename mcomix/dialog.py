@@ -128,13 +128,30 @@ class Dialog(Gtk.Window):
         """The box a dialog puts what it is about into."""
         return self._content
 
-    def add_button(self, label: str, response: int) -> Gtk.Button:
-        """Add a button answering with <response>, and return it."""
+    def add_button(self, label: str, response: int,
+                   before: Gtk.Widget | None = None) -> Gtk.Button:
+        """Add a button answering with <response>, at the end of the
+        button row or just <before> a widget in it, and return it."""
         button = Gtk.Button.new_with_mnemonic(label)
         button.connect('clicked', lambda _button: self.response(response))
         self._button_row.append(button)
+        if before is not None:
+            self.put_in_button_row(button, before)
         self._response_buttons[response] = button
         return button
+
+    def put_in_button_row(self, widget: Gtk.Widget,
+                          before: Gtk.Widget) -> None:
+        """Put <widget>, in the button row already or not yet, just
+        <before> a widget that is: a dialog whose Stop turns into Close
+        once its work is done offers what the work found before it."""
+        after = before.get_prev_sibling()
+        if after is widget:
+            return
+        if widget.get_parent() is self._button_row:
+            self._button_row.reorder_child_after(widget, after)
+        else:
+            self._button_row.insert_child_after(widget, after)
 
     def add_buttons(self, *args: "str | int") -> None:
         """Add several buttons, as label and response in turn."""

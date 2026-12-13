@@ -428,18 +428,12 @@ class DuplicatesDialog(Dialog):
             stop.set_use_underline(True)
             self.set_response_sensitive(Response.CANCEL, True)
             if result.with_covers:
-                row = stop.get_parent()
-                for label, response in (
-                        (_('_Select in Library'), _SELECT),
-                        (_('Put All in a Collection'), _COLLECT)):
-                    button = self.add_button(label, response)
-                    if isinstance(row, Gtk.Box):
-                        row.reorder_child_after(button, None)
-                if isinstance(row, Gtk.Box):
-                    self._removing = self._removal_button()
-                    row.insert_child_after(
-                        self._removing,
-                        self.get_widget_for_response(_COLLECT))
+                select = self.add_button(_('_Select in Library'), _SELECT,
+                                         before=stop)
+                self.add_button(_('Put All in a Collection'), _COLLECT,
+                                before=select)
+                self._removing = self._removal_button()
+                self.put_in_button_row(self._removing, before=select)
                 self._update_buttons()
         return GLib.SOURCE_REMOVE
 

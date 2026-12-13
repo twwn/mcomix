@@ -11,9 +11,11 @@ import zipfile
 
 from gi.repository import Gtk
 
-from . import (damage_member, get_testfile_path, label_texts, line_art_png,
-               pump, refuse_passwords, stop_on_the_second, wait_for)
+from . import (children, damage_member, get_testfile_path, label_texts,
+               line_art_png, pump, refuse_passwords, stop_on_the_second,
+               wait_for)
 from .test_library_dialog import _LibraryWindowTest
+from mcomix.dialog import Response
 from mcomix.library import book_check
 from mcomix.library import book_check_dialog
 from mcomix.preferences import prefs
@@ -71,6 +73,11 @@ class BookCheckDialogTest(_LibraryWindowTest):
 
     def test_they_are_selected_in_the_library(self):
         found = self._checked(self.sound, self.damaged, self.encrypted)
+        # Before Close, which stays the last button.
+        self.assertEqual(
+            [found.get_widget_for_response(book_check_dialog._SELECT),
+             found.get_widget_for_response(Response.CANCEL)],
+            list(children(found._button_row)))
         found.response(book_check_dialog._SELECT)
         pump()
         self.assertEqual(

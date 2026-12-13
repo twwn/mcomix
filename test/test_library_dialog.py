@@ -24,7 +24,8 @@ import PIL.Image
 
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
-from . import (FolderDialogStub, MComixTest, NORMAL_ZIP, descendants,
+from . import (FolderDialogStub, MComixTest, NORMAL_ZIP, children,
+               descendants,
                get_testfile_path, line_art_png, mounted_at, pixel,
                prompts_over, pump,
                solid_pixbuf, visible_prompts, wait_for, wait_frames)
@@ -3306,6 +3307,10 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
                          sorted(progress.faulty()))
         select = progress.get_widget_for_response(webp_dialog._SELECT)
         self.assertEqual('Collect Books with _Errors', select.get_label())
+        self.assertEqual(
+            [progress.get_widget_for_response(webp_dialog._SAVE_LOG), select,
+             progress.get_widget_for_response(Response.CANCEL)],
+            list(children(progress._button_row)))
         self.dialog.book_area._covers.unselect_all()
         progress.response(webp_dialog._SELECT)
         pump()
