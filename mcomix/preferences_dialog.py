@@ -101,6 +101,9 @@ class _PreferencesDialog(Dialog):
 
     def __init__(self, window: "main.MainWindow") -> None:
         super().__init__(title=_('Preferences'), transient_for=window)
+        # Set while a dropdown is shown a value changed elsewhere, so
+        # that its handler does not set the preference again.
+        self._following = False
 
         # Button text is set later depending on active tab
         self.reset_button = self.add_button('', constants.RESPONSE_REVERT_TO_DEFAULT)
@@ -775,6 +778,7 @@ class _PreferencesDialog(Dialog):
         box = self._create_combobox(items,
                                     prefs['virtual double page for fitting images'],
                                     self._double_page_changed_cb)
+        self._doublepage_as_one = box
 
         box.set_tooltip_text(
             _("When showing the first page of an archive, or an image's width "
@@ -785,12 +789,24 @@ class _PreferencesDialog(Dialog):
     def _double_page_changed_cb(self, combobox: "widgets.Chooser[int]",
                                 *args: object) -> None:
         """ Called when a new option was selected for the virtual double page option. """
+        if self._following:
+            return
         value = combobox.get_value()
         prefs['virtual double page for fitting images'] = value
         # The View menu's toggle shows the title page half of it.
         self._window.actiongroup.get_action('title_page_alone').show_active(
             bool(value & constants.SHOW_DOUBLE_AS_ONE_TITLE))
         self._window.draw_image()
+
+    def follow_double_page_as_one(self) -> None:
+        """Show the preference as the View menu's Title page alone
+        left it, without setting it again."""
+        self._following = True
+        try:
+            self._doublepage_as_one.set_value(
+                prefs['virtual double page for fitting images'])
+        finally:
+            self._following = False
 
     def _create_double_page_autoresize_control(self) -> "widgets.Chooser[int]":
         """ Creates the ComboBox control for selecting double page autoresize options. """
@@ -1290,6 +1306,13 @@ def open_dialog(action: Gio.SimpleAction, window: "main.MainWindow") -> None:
     else:
         # if the dialog window already exists bring it to the forefront of the screen
         _dialog.present()
+
+
+def follow_double_page_as_one() -> None:
+    """Have an open preferences dialog show "Show only one page where
+    appropriate" as it now is."""
+    if _dialog is not None:
+        _dialog.follow_double_page_as_one()
 
 
 def open_shortcuts(action: Gio.SimpleAction,

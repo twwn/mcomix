@@ -560,6 +560,29 @@ class MainWindowTest(MComixTest):
             preferences_dialog._close_dialog()
             self._pump()
 
+    def test_the_preferences_dialog_follows_the_title_page_toggle(self):
+        """The dialog stays open beside the window: its dropdown went on
+        showing the old value, and the next pick in it set that back."""
+        key = 'virtual double page for fitting images'
+        toggle = self.window.actiongroup.get_action('title_page_alone')
+        prefs[key] = constants.SHOW_DOUBLE_AS_ONE_TITLE
+        toggle.show_active(True)
+        preferences_dialog.open_dialog(None, self.window)
+        self._pump()
+        try:
+            dropdown = preferences_dialog._dialog._doublepage_as_one
+            self.assertEqual(constants.SHOW_DOUBLE_AS_ONE_TITLE,
+                             dropdown.get_value())
+            with unittest.mock.patch.object(self.window,
+                                            'draw_image') as drawn:
+                toggle.set_active(False)
+            self.assertEqual(0, dropdown.get_value())
+            self.assertEqual(0, prefs[key])
+            drawn.assert_called_once_with()
+        finally:
+            preferences_dialog._close_dialog()
+            self._pump()
+
     def test_the_menu_offers_a_way_out_of_fullscreen_only_there(self):
         """The only way out with the mouse was View, two levels down in
         the right-click menu (upstream feature requests 86 and 135)."""

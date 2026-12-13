@@ -23,6 +23,7 @@ from mcomix import image_handler
 from mcomix import image_tools
 from mcomix import lens
 from mcomix import preferences
+from mcomix import preferences_dialog
 from mcomix import printing
 from mcomix import process
 from mcomix.preferences import prefs
@@ -1873,6 +1874,9 @@ class MainWindow(Gtk.Window):
         else:
             value &= ~constants.SHOW_DOUBLE_AS_ONE_TITLE
         prefs['virtual double page for fitting images'] = value
+        # The preferences dialog, which stays open beside the window,
+        # shows the whole preference as a dropdown.
+        preferences_dialog.follow_double_page_as_one()
         self.draw_image()
 
     def _forget_direction(self) -> None:
