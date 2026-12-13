@@ -1681,21 +1681,22 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
             # it stepped through every row: the arrows go from row to
             # row.  GTK's chooser keeps the default.
             view.set_tab_behavior(Gtk.ListTabBehavior.ITEM)
-            # Letters typed into the list go through an input method, as
-            # into a text field: a dead key and the letter after it, or a
-            # word composed in an input method, arrive as what they make.
+            # Letters typed into the list are composed as GTK composes
+            # them in a text field without an input method: a dead key
+            # and the letter after it, or a Compose sequence, arrive as
+            # what they make.  Not through the desktop's input method:
+            # on Wayland, a list that takes one has the compositor send
+            # every key through it, and under sway with Fcitx 5 a held
+            # arrow or Page key moved the selection once and no further.
+            # A word composed in an input method is typed into the
+            # search field, which takes one as every text field does.
             starts = Gtk.EventControllerKey()
-            composer = Gtk.IMMulticontext()
+            composer = Gtk.IMContextSimple()
             composer.set_client_widget(view)
             self._composers.append((composer, composer.connect(
                 'commit', self._typed_into_list, view)))
             starts.set_im_context(composer)
             view.add_controller(starts)
-            # Which an input method such as IBus composes only for.
-            focus = Gtk.EventControllerFocus()
-            focus.connect('enter', lambda _focus, im: im.focus_in(), composer)
-            focus.connect('leave', lambda _focus, im: im.focus_out(), composer)
-            view.add_controller(focus)
             up = Gtk.EventControllerKey()
             # Before the view's own handling, which keeps Up at the top.
             up.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
@@ -2550,8 +2551,8 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         """A path begun in the list opens the location entry with it;
         any other text begins a search with it, as a file manager
         does."""
-        # What an input method hands over as the focus leaves, such as
-        # the accent of a dead key Fcitx kept, was not typed here.
+        # What is handed over once the focus has left, such as the
+        # accent of a dead key pressed last, was not typed here.
         if not _focus_in(view):
             return
         # As GTK's chooser takes them, "." as the start of a path below.

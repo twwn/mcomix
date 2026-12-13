@@ -543,6 +543,22 @@ class GridTest(_BrowserCase):
                 self.assertEqual('é', self.browser.search_entry.get_text())
                 self.browser.search_entry.emit('stop-search')
 
+    def test_the_list_composes_without_the_desktop_s_input_method(self):
+        """A list or grid that took the desktop's input method had every
+        key sent through it on Wayland, and under sway with Fcitx 5 a
+        held arrow or Page key moved the selection once and no
+        further.  GTK's own composing is all the list needs."""
+        for grid in (False, True):
+            with self.subTest(grid=grid):
+                self.browser.show_grid(grid)
+                composers = [
+                    controller.get_im_context()
+                    for controller in self.browser.files.observe_controllers()
+                    if isinstance(controller, Gtk.EventControllerKey)
+                    and controller.get_im_context()]
+                self.assertEqual(1, len(composers))
+                self.assertIsInstance(composers[0], Gtk.IMContextSimple)
+
 
 class PathBarTest(_BrowserCase):
 
