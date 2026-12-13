@@ -1852,6 +1852,16 @@ class PlacesMenuTest(_BrowserCase):
         self.places.activate_action('places.eject', None)
         mount.eject_with_operation.assert_called_once()
 
+    def test_nothing_is_made_to_ask_about_a_drive_on_windows(self):
+        """Making a Gtk.MountOperation there asks the session bus for
+        GTK's handler first, which the Windows tests waited on until
+        they were cancelled; and there is nothing to ask there."""
+        with mock.patch.object(file_browser.sys, 'platform', 'win32'):
+            self.assertIsNone(self.places._mount_operation())
+        if sys.platform != 'win32':
+            self.assertIsInstance(self.places._mount_operation(),
+                                  Gtk.MountOperation)
+
     def test_a_drive_not_mounted_is_listed_and_mounted_when_chosen(self):
         volume = mock.Mock()
         volume.get_mount.return_value = None

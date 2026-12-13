@@ -1352,9 +1352,18 @@ class _Places(Gtk.Box):
         dialog.set_text(what % mount.get_name(), error.message)
         dialog.run_async(lambda _response: None)
 
-    def _mount_operation(self) -> Gtk.MountOperation:
+    def _mount_operation(self) -> Gtk.MountOperation | None:
         """What asks, over the chooser, for a drive's password, or which
-        programs to stop when the drive is busy."""
+        programs to stop when the drive is busy.
+
+        None on Windows, where there is nothing of the kind to ask: GIO's
+        drives there take no password and name no programs.  And making
+        one asks the session bus there, before anything is asked of it,
+        for GTK's handler of the questions: the Windows tests waited on
+        that until the run was cancelled.
+        """
+        if sys.platform == 'win32':
+            return None
         root = self.get_root()
         return Gtk.MountOperation(
             parent=root if isinstance(root, Gtk.Window) else None)
