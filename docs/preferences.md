@@ -49,6 +49,8 @@ Prompts answered for good | Every prompt whose answer can be remembered, with it
 
 ## Navigation tab
 
+![The Navigation tab of the preferences](images/mcomix-preferences-navigation.avif)
+
 Scrolling, page turns, the order of books and the slideshow.
 
 Option | Explanation

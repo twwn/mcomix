@@ -67,6 +67,10 @@ The File menu and the right-click menu act on the file being read.
 
 ### Properties and folder
 
+![The Archive tab of the Properties window](images/mcomix-properties.avif)
+
+<sub>Shown: the same episode of Pepper&Carrot.</sub>
+
 - "Properties" describes the page and its archive.
 - It lists series, volume, issue, title, year, writer, artist, publisher, genre, tags, characters, age rating and summary from a ComicInfo.xml.
 - For a file opened through a symbolic link, "Link target" names the file it leads to.
@@ -236,6 +240,10 @@ The zoom holds for every book and is kept for the next start. Choosing a fit mod
 Two fingers spread apart or pinched together on a touchpad or a touch screen zoom in or out, in the steps the zoom keys take; in continuous mode they widen or narrow the strip.
 
 ## Double page and manga mode
+
+![Two pages side by side in manga mode, with the thumbnail bar](images/mcomix-double-manga.avif)
+
+<sub>Shown: the same episode of Pepper&Carrot.</sub>
 
 - Double page mode, the D key, shows two pages side by side, so a spread reads as one.
 - The cover and pages wider than tall are shown alone, unless the preferences say otherwise.

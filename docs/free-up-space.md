@@ -65,6 +65,10 @@ The library shows it with those books selected, to move or remove them together.
 
 ## Shrink oversized pages…
 
+![Shrink oversized pages with four books found](images/mcomix-shrink.avif)
+
+<sub>The pages are from "The Potion of Flight", episode 1 of [Pepper&Carrot](https://www.peppercarrot.com/) by David Revoy, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled down.</sub>
+
 The command makes the pages of the selected books that are taller than a limit as high as the limit, as WebP.
 It is for books scanned at far more pixels than any screen shows.
 Unlike the command above it loses detail, so it writes nothing before it has listed the books it would change.

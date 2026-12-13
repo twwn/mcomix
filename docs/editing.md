@@ -34,6 +34,10 @@ The archive on disk is untouched until the changes are written.
 
 ## The archive editor
 
+![The archive editor with three pages selected](images/mcomix-edit-archive.avif)
+
+<sub>The pages are from "The Potion of Flight", episode 1 of [Pepper&Carrot](https://www.peppercarrot.com/) by David Revoy, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled down.</sub>
+
 "Edit → Edit archive…" or CTRL+E opens it on the book: an archive or a folder of images.
 
 - "Images" shows the pages as thumbnails; drag them into another order. Hold a dragged page near the top or bottom edge to scroll.

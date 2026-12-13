@@ -7,7 +7,7 @@ Folders cannot be added.
 - Escape hides the window; CTRL+W closes it.
 - In the search field, Escape first empties the search.
 
-![Library window](images/mcomix-library.png)
+![Library window](images/mcomix-library.avif)
 
 <sub>The covers are from "The Potion of Flight", episode 1 of [Pepper&Carrot](https://www.peppercarrot.com/) by David Revoy, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled down.</sub>
 

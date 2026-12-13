@@ -8,7 +8,7 @@ Run programs of your choosing on the open file: an image editor for a page, a fi
 
 ## Add and edit commands
 
-![Edit external commands](images/mcomix-external-commands.png)
+![Edit external commands](images/mcomix-external-commands.avif)
 
 - "Add" adds a command; "Add separator" a divider line in the menu.
 - "Remove", "Up" and "Down" act on the selected row; rows can also be dragged.
