@@ -93,12 +93,14 @@ class WorkerProxy(BaseProxy):
         return w.iter_contents()
 
     @classmethod
-    def _extract_pages(cls, entries: Iterable[str], save_path: str) -> Iterator[str]:
-        """Write each of <entries> into <save_path>, naming it as it lands."""
+    def _extract_pages(cls, entries: Iterable[str], save_path: str,
+                       box: tuple[int, int] | None = None) -> Iterator[str]:
+        """Write each of <entries> into <save_path>, naming it as it
+        lands; a page drawn for <box> is drawn only as large as it."""
         from .child import FitzWorker
         w = FitzWorker(cls.filename)
         for e in entries:
-            w.extract_file(e, save_path)
+            w.extract_file(e, save_path, box)
             yield e
 
 
@@ -115,8 +117,9 @@ class FitzManager(BaseManager):
         def page_count(self) -> BaseProxy: ...
         def table_of_contents(self) -> BaseProxy: ...
         def iter_contents(self) -> Iterator[str]: ...
-        def extract_pages(self, entries: Iterable[str],
-                          save_path: str) -> Iterator[str]: ...
+        def extract_pages(self, entries: Iterable[str], save_path: str,
+                          box: tuple[int, int] | None = None
+                          ) -> Iterator[str]: ...
 
 
 FitzManager.register('open', WorkerProxy._open)
@@ -162,10 +165,11 @@ class FitzProcessWrangler(threading.local):
         """Return an iterator over all the page filenames in the PDF."""
         return self.mgr.iter_contents()
 
-    def extract_pages(self, page_list: Iterable[str],
-                      destination_dir: str) -> Iterator[str]:
-        """Extract the listed pages to the given directory."""
-        return self.mgr.extract_pages(page_list, destination_dir)
+    def extract_pages(self, page_list: Iterable[str], destination_dir: str,
+                      box: tuple[int, int] | None = None) -> Iterator[str]:
+        """Extract the listed pages to the given directory, a page drawn
+        for <box> only as large as it."""
+        return self.mgr.extract_pages(page_list, destination_dir, box)
 
 
 # Test code, this module can be called directly with one argument (a PDF

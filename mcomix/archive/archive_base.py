@@ -234,6 +234,16 @@ class BaseArchive:
         assert isinstance(filename, str) and \
             isinstance(destination_dir, str)
 
+    def extract_for_box(self, filename: str, destination_dir: str,
+                        box: tuple[int, int]) -> None:
+        """Extract <filename> as extract() does, for a picture fitted
+        into <box>, a width and height in pixels, such as a cover.
+
+        A format that draws its pages, rather than storing them as
+        pictures, may draw this one only as large as the box needs;
+        any other extracts it as it is."""
+        self.extract(filename, destination_dir)
+
     def iter_extract(self, entries: Iterable[str], destination_dir: str) -> Iterator[str]:
         """ Generator to extract <entries> from archive to <destination_dir>. """
         wanted = set(entries)

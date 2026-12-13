@@ -161,6 +161,23 @@ class RecursiveArchive(archive_base.BaseArchive):
         The listing is what says which one that is, so a caller that
         extracts without listing first is listed for.
         """
+        archive, name, destination_dir = self._holder(filename,
+                                                      destination_dir)
+        archive.extract(name, destination_dir)
+
+    def extract_for_box(self, filename: str, destination_dir: str,
+                        box: tuple[int, int]) -> None:
+        """Extract <filename> from whichever archive holds it, for a
+        picture fitted into <box>, as that archive's own
+        extract_for_box() does."""
+        archive, name, destination_dir = self._holder(filename,
+                                                      destination_dir)
+        archive.extract_for_box(name, destination_dir, box)
+
+    def _holder(self, filename: str, destination_dir: str
+                ) -> tuple[archive_base.BaseArchive, str, str]:
+        """The archive that holds <filename>, the name it has there, and
+        the folder it lands in under <destination_dir>."""
         if not self._contents_listed:
             self.list_contents()
         archive, name = self._entry_mapping[filename]
@@ -169,7 +186,7 @@ class RecursiveArchive(archive_base.BaseArchive):
             destination_dir = os.path.join(destination_dir, root)
         log.debug('extracting from %s to %s: %s',
                   archive.archive, destination_dir, filename)
-        archive.extract(name, destination_dir)
+        return archive, name, destination_dir
 
     def iter_extract(self, entries: Iterable[str], destination_dir: str) -> Iterator[str]:
         """Extract <entries>, one archive at a time, yielding as they land.

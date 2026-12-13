@@ -609,7 +609,7 @@ class Thumbnailer:
                 if wanted is None:
                     return None, None
 
-                archive.extract(wanted, tmpdir)
+                archive.extract_for_box(wanted, tmpdir, self._made_at())
 
                 image_path = os.path.join(tmpdir, wanted)
                 if not os.path.isfile(image_path):

@@ -265,6 +265,24 @@ class FitzWorkerTest(MComixTest):
         with Image.open(os.path.join(self.directory, names[1])) as extracted:
             self.assertEqual(extracted.format, 'PNG')
 
+    def test_a_page_drawn_for_a_box_is_drawn_only_as_large_as_it(self):
+        """A cover 50 pixels high took the page drawn at 288 dpi, 800 by
+        1200 pixels for this one, only to be scaled down."""
+        from PIL import Image
+        worker = self._worker(text_page=True)
+        name = list(worker.iter_contents())[1]
+        worker.extract_file(name, self.directory, (50, 50))
+        with Image.open(os.path.join(self.directory, name)) as drawn:
+            self.assertEqual(50, max(drawn.size), drawn.size)
+
+    def test_a_page_drawn_for_a_large_box_is_drawn_as_a_page_to_read(self):
+        from PIL import Image
+        worker = self._worker(text_page=True)
+        name = list(worker.iter_contents())[1]
+        worker.extract_file(name, self.directory, (5000, 5000))
+        with Image.open(os.path.join(self.directory, name)) as drawn:
+            self.assertEqual((800, 1200), drawn.size)
+
     def test_page_count(self):
         self.assertEqual(self._worker(text_page=True).page_count(), 2)
 
@@ -416,6 +434,27 @@ class FitzArchiveTest(MComixTest):
         path = os.path.join(self.destination, name)
         with Image.open(path) as page:
             return page.size, image_tools.get_implied_rotation_from_file(path)
+
+    def test_a_cover_is_drawn_for_the_box_it_is_made_in(self):
+        """The thumbnailer asks for its cover through the archive that
+        wraps nested ones, which hands the box on to the PDF's."""
+        import pymupdf
+        from mcomix import thumbnail_tools
+        from mcomix.archive.native_pdf import parent
+        document = pymupdf.open()
+        document.new_page(width=200, height=300).insert_text((20, 20), 'text')
+        document.save(self.pdf)
+        document.close()
+        maker = thumbnail_tools.Thumbnailer(store_on_disk=False,
+                                            archive_support=True,
+                                            size=(60, 60))
+        with mock.patch.object(parent.FitzArchive, 'extract_for_box',
+                               autospec=True,
+                               side_effect=parent.FitzArchive.extract_for_box
+                               ) as extracted:
+            cover = maker.thumbnail(self.pdf)
+        self.assertEqual((60, 60), extracted.call_args.args[3])
+        self.assertEqual((40, 60), (cover.get_width(), cover.get_height()))
 
     def _contents_and_outline(self, toc):
         """What the handler lists for a two page PDF with the outline

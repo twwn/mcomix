@@ -93,11 +93,18 @@ class FitzArchive(archive_base.BaseArchive):
 
     def extract(self, filename: str, destination_dir: str) -> None:
         """Extract the named page file to a directory."""
+        self.extract_for_box(filename, destination_dir, None)
+
+    def extract_for_box(self, filename: str, destination_dir: str,
+                        box: tuple[int, int] | None) -> None:
+        """Extract the named page file to a directory; a page that has
+        to be drawn is drawn only as large as fitting it into <box>
+        needs, where a box is given."""
         self._create_directory(destination_dir)
         if filename == comicinfo.NAME:
             self._write_outline(destination_dir)
             return
-        list(self.mgr.extract_pages([filename], destination_dir))
+        list(self.mgr.extract_pages([filename], destination_dir, box))
 
     def _write_outline(self, destination_dir: str) -> None:
         document = self._outline()
