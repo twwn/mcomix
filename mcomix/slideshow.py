@@ -19,7 +19,7 @@ class Slideshow:
 
     def __init__(self, window: "main.MainWindow") -> None:
         self._window = window
-        self._running = False
+        #: The timer that turns the pages, while the slideshow runs.
         self._id: int | None = None
         #: Where the last tick turned the page from, if it did: a tick
         #: that finds the reader still there knows the turn led nowhere.
@@ -29,17 +29,16 @@ class Slideshow:
         self._screen = screen_saver.ScreenHold(_('Slideshow'))
 
     def _start(self) -> None:
-        if not self._running:
+        if self._id is None:
             self._turned_from = None
             self._id = GLib.timeout_add(prefs['slideshow delay'], self._next)
-            self._running = True
             self._screen.hold()
             self._window.update_title()
 
     def _stop(self) -> None:
-        if self._running and self._id is not None:
+        if self._id is not None:
             GLib.source_remove(self._id)
-            self._running = False
+            self._id = None
             self._screen.release()
             self._window.update_title()
 
@@ -107,12 +106,12 @@ class Slideshow:
 
     def stop(self) -> None:
         """End a running slideshow, as its toggle does."""
-        if self._running:
+        if self._id is not None:
             self._window.actiongroup.get_action('slideshow').set_active(False)
 
     def is_running(self) -> bool:
         """Return True if a slideshow is currently running."""
-        return self._running
+        return self._id is not None
 
     def update_delay(self) -> None:
         """Update the delay time a started slideshow is using."""
