@@ -17,6 +17,7 @@ import pathlib
 import shutil
 import subprocess
 import sys
+import tempfile
 import types
 import unittest.mock
 from importlib import metadata
@@ -24,7 +25,7 @@ from importlib import metadata
 from mcomix import catalogues
 from mcomix.archive import pdf_multi
 
-from . import MComixTest
+from . import MComixTest, session_tmp_dir
 
 WIN32 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
     __file__))), 'win32')
@@ -109,9 +110,22 @@ class SpecDataTest(MComixTest):
     #: it is in; MSYS2 has PyMuPDF under this name alone.
     INSTALLED = {'pymupdf-lite': 'pymupdf_lite-2.0.dist-info'}
 
-    def _run_spec(self):
+    #: What the spec hands PyInstaller with nothing patched, kept for the
+    #: class: every run compiles each catalogue again.
+    _unpatched = None
+
+    def _spec(self):
+        """_run_spec() with nothing patched, run once; its work folder,
+        where the catalogues are compiled to, lasts the whole run."""
+        if SpecDataTest._unpatched is None:
+            SpecDataTest._unpatched = self._run_spec(
+                tempfile.mkdtemp(dir=session_tmp_dir()))
+        return SpecDataTest._unpatched
+
+    def _run_spec(self, workpath=None):
         """Run the spec as PyInstaller does - from the top of the checkout,
-        with its names defined - and answer with what it handed them."""
+        with its names defined - and answer with what it handed them.
+        PyInstaller's work folder is <workpath>, or the test's own."""
         found = {'EXE': [], 'copy_metadata': []}
 
         def copy_metadata(name):
@@ -144,7 +158,8 @@ class SpecDataTest(MComixTest):
             found['COLLECT'] = args, kwargs
 
         names = {'Analysis': analysis, 'PYZ': unittest.mock.Mock(),
-                 'EXE': exe, 'COLLECT': collect, 'workpath': self.tmp_dir}
+                 'EXE': exe, 'COLLECT': collect,
+                 'workpath': workpath or self.tmp_dir}
         cwd = os.getcwd()
         os.chdir(os.path.dirname(WIN32))
         self.addCleanup(os.chdir, cwd)
@@ -155,7 +170,7 @@ class SpecDataTest(MComixTest):
     def test_every_image_is_packed(self):
         top = os.path.dirname(WIN32)
         packed = {os.path.normpath(os.path.join(WIN32, source))
-                  for source, _ in self._run_spec()['Analysis']['datas']}
+                  for source, _ in self._spec()['Analysis']['datas']}
         images = {os.path.join(dirpath, filename)
                   for dirpath, _, filenames
                   in os.walk(os.path.join(top, 'mcomix', 'images'))
@@ -171,7 +186,7 @@ class SpecDataTest(MComixTest):
             top, 'mcomix', 'messages', '*', 'LC_MESSAGES', 'mcomix.po')))
         self.assertGreater(len(sources), 20)
         packed = {folder: source for source, folder
-                  in self._run_spec()['Analysis']['datas']
+                  in self._spec()['Analysis']['datas']
                   if source.endswith(catalogues.PACKED_NAME)}
         for source in sources:
             folder = os.path.relpath(os.path.dirname(source), top)
@@ -184,7 +199,7 @@ class SpecDataTest(MComixTest):
         """Without it pdf_multi.installed_version() has to import
         PyMuPDF to learn its version, and the bundle loaded libmupdf.dll
         and its bindings, 67 MB, at every start."""
-        found = self._run_spec()
+        found = self._spec()
         self.assertEqual(list(pdf_multi.PYMUPDF_DISTRIBUTIONS),
                          found['copy_metadata'])
         self.assertIn(('/ucrt64/lib/python3.14/site-packages/'
@@ -202,7 +217,7 @@ class SpecDataTest(MComixTest):
         """Left to itself, PyInstaller's GTK hook looks for GTK 3, finds
         none, and collects neither the icon theme nor GTK's translations:
         the 26.09 zip had no share/icons and no gtk40.mo."""
-        gi = self._run_spec()['Analysis']['hooksconfig']['gi']
+        gi = self._spec()['Analysis']['hooksconfig']['gi']
         self.assertEqual('4.0', gi['module-versions']['Gtk'])
         self.assertIn('Adwaita', gi['icons'])
 
@@ -211,11 +226,11 @@ class SpecDataTest(MComixTest):
         catalogues = sorted(name for name in os.listdir(messages)
                             if os.path.isdir(os.path.join(messages, name)))
         self.assertGreater(len(catalogues), 20)
-        gi = self._run_spec()['Analysis']['hooksconfig']['gi']
+        gi = self._spec()['Analysis']['hooksconfig']['gi']
         self.assertEqual(catalogues, gi['languages'])
 
     def test_the_cairo_glue_pygobject_imports_itself_is_packed(self):
-        hidden = self._run_spec()['Analysis']['hiddenimports']
+        hidden = self._spec()['Analysis']['hiddenimports']
         self.assertIn('cairo', hidden)
         self.assertIn('gi._gi_cairo', hidden)
 
@@ -223,7 +238,7 @@ class SpecDataTest(MComixTest):
         """PyGObject imports asyncio, asyncio imports ssl where it can,
         and hashlib prefers _hashlib: packed, they loaded libssl and
         libcrypto at every start, 6 MB for Windows to scan."""
-        excluded = self._run_spec()['Analysis']['excludes']
+        excluded = self._spec()['Analysis']['excludes']
         self.assertLessEqual({'ssl', '_ssl', '_hashlib'}, set(excluded))
 
     def test_mcomix_loads_without_openssl(self):
@@ -255,7 +270,7 @@ class SpecDataTest(MComixTest):
         """Without a console, as the desktop starts it; -W debug -o FILE
         is what its log is read by, where a second, console build each
         carried its own 5.7 MB copy of the code."""
-        found = self._run_spec()
+        found = self._spec()
         self.assertEqual([('MComix', False)],
                          [(exe['name'], exe['console']) for exe in found['EXE']])
         args, kwargs = found['COLLECT']
@@ -283,7 +298,7 @@ class SpecDataTest(MComixTest):
             self.assertEqual([], self._run_spec()['Analysis']['binaries'])
 
     def test_the_icon_theme_goes_without_its_cursors(self):
-        args, _ = self._run_spec()['COLLECT']
+        args, _ = self._spec()['COLLECT']
         collected = [entry[0] for part in args[2:] for entry in part]
         self.assertEqual(
             ['share/icons/Adwaita/symbolic/actions/go-next-symbolic.svg'],
