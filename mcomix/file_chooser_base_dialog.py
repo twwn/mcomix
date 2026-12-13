@@ -348,9 +348,8 @@ class _BaseFileChooserDialog(Dialog):
                 self._open_button = button
         # The dialog's own row of buttons, below what it holds, is left
         # empty, and an empty row still took the spacing above it.
-        row = self.get_content_area().get_next_sibling()
-        if isinstance(row, Gtk.Box) and row.get_first_child() is None:
-            row.set_visible(False)
+        if self._button_row.get_first_child() is None:
+            self._button_row.set_visible(False)
         self._update_open()
 
     def _button_clicked(self, _button: Gtk.Button, response: int) -> None:
