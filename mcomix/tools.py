@@ -277,12 +277,6 @@ def names_below(folder: str, path: str) -> list[str] | None:
     return names
 
 
-def number_of_digits(n: int) -> int:
-    if n == 0:
-        return 1
-    return int(math.log10(abs(n))) + 1
-
-
 def move_to_trash(path: str) -> None:
     """Move the file at <path> to the trash, from where it can be put back.
 

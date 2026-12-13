@@ -553,14 +553,6 @@ class TestFormatsToRegex(unittest.TestCase):
                 self.assertIsNone(pattern.search(name))
 
 
-class TestNumberOfDigits(unittest.TestCase):
-
-    def test_zero_has_one_digit(self):
-        """log10 of it would raise."""
-        self.assertEqual(1, tools.number_of_digits(0))
-        self.assertEqual(3, tools.number_of_digits(-120))
-
-
 @unittest.skipIf(sys.platform == 'win32', 'Windows foresees no refusal')
 class TestTrashRefuses(unittest.TestCase):
 

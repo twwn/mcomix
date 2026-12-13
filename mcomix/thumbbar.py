@@ -16,7 +16,6 @@ from mcomix import log
 from mcomix import preview
 from mcomix import theme
 from mcomix import thumbnail_list
-from mcomix import tools
 from mcomix import widgets
 
 if TYPE_CHECKING:
@@ -150,7 +149,7 @@ class ThumbnailSidebar(Gtk.ScrolledWindow, widgets.Releasable):
         digits = 0
         if visible:
             number_of_pages = self._window.imagehandler.get_number_of_pages()
-            digits = tools.number_of_digits(number_of_pages)
+            digits = len(str(number_of_pages))
         self._list.set_page_numbers_visible(visible, digits)
 
     def set_visible(self, visible: bool) -> None:

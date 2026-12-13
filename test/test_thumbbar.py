@@ -264,8 +264,13 @@ class ThumbnailSidebarTest(MComixTest):
         self.sidebar.toggle_page_numbers_visible()
         self.assertFalse(self.sidebar._list._labels_visible)
         prefs['show page numbers on thumbnails'] = True
-        self.sidebar.toggle_page_numbers_visible()
+        with unittest.mock.patch.object(
+                self.window.imagehandler, 'get_number_of_pages',
+                return_value=120):
+            self.sidebar.toggle_page_numbers_visible()
         self.assertTrue(self.sidebar._list._labels_visible)
+        # Room for three digits and a space.
+        self.assertEqual(4, self.sidebar._list._label_width)
 
     def test_a_sidebar_shown_after_the_file_makes_its_thumbnails(self):
         """Hiding the sidebar stops it making thumbnails, and showing it
