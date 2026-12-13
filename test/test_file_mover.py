@@ -4,6 +4,7 @@ import contextlib
 import errno
 import os
 import shutil
+import sys
 import tempfile
 import types
 import unittest.mock
@@ -62,6 +63,25 @@ class FileMoverTest(MComixTest):
         self.assertEqual((errno.EEXIST, os.strerror(errno.EEXIST), taken),
                          (raised.exception.errno, raised.exception.strerror,
                           raised.exception.filename))
+        self.assertTrue(os.path.isfile(self.book))
+        with open(taken, 'rb') as handle:
+            self.assertEqual(handle.read(), b'something else')
+
+    @unittest.skipUnless(sys.platform == 'win32',
+                         'only Windows refuses to rename onto a taken name')
+    def test_a_name_taken_after_it_was_asked_about_is_not_overwritten(self):
+        """Something may take the name between the question and the
+        rename.  Where a move was not asked to replace, the rename is
+        one that refuses a taken name, as Windows' does: the file that
+        came in between is left as it is."""
+        taken = os.path.join(self.target, 'book.cbz')
+        with open(taken, 'wb') as handle:
+            handle.write(b'something else')
+
+        with unittest.mock.patch.object(file_mover, '_check_name_free'), \
+                self.assertRaises(FileExistsError):
+            file_mover.move_file(self.book, self.target)
+
         self.assertTrue(os.path.isfile(self.book))
         with open(taken, 'rb') as handle:
             self.assertEqual(handle.read(), b'something else')
