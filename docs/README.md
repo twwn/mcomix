@@ -2,24 +2,27 @@
 
 ## Get started
 
-- [Install](install.md): Windows installer or zip; Linux from source or Flatpak bundle.
+- [Install](install.md): Windows, Flatpak, pip; the libraries it needs.
 - [Troubleshooting](troubleshooting.md): logs, common problems, reporting a bug.
 
-## Use
+## Read
 
-- [Reading](reading.md): the window, opening books, fit modes, double page and manga, slideshow, rotating, enhancing.
-- [Opening books: the file chooser](file-chooser.md): places, search, preview, sorting, renaming and deleting.
-- [Editing books](editing.md): rename, reorder, swap and delete pages; save archives.
-- [Library](library.md): collections, reading lists, covers, watched folders.
-- [Free up space](free-up-space.md): make books smaller, shrink oversized pages, repack as ZIP.
-- [Find duplicates](duplicates.md): copies of a book, and what to do with them.
+- [Reading](reading.md): the window, fit modes, double page and manga, slideshow.
+- [Opening books: the file chooser](file-chooser.md): places, search, preview, sorting.
+- [Keyboard and mouse](shortcuts.md): every binding, and how to change it.
 - [Preferences](preferences.md): every option.
-- [Keyboard and mouse](shortcuts.md): every binding, and how to change them.
+
+## Manage books
+
+- [Library](library.md): collections, reading lists, covers, watched folders.
+- [Editing books](editing.md): rename, reorder and delete pages; save archives.
+- [Free up space](free-up-space.md): smaller books, shrunken pages, ZIP repacks.
+- [Find duplicates](duplicates.md): copies of a book, and what to do with them.
 - [External commands](external-commands.md): run your own programs on the open file.
 
 ## Contribute
 
-- [Development](development.md): set up, test, translate.
+- [Development](development.md): set up, test, translate, fuzz.
 - [Releasing](releasing.md): versions, builds, packages.
 - [Changelog](../ChangeLog.md) · [Contributing](../CONTRIBUTING.md) · [Security](../SECURITY.md)
 

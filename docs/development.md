@@ -2,6 +2,8 @@
 
 ## Set up
 
+Get a working checkout.
+
 Install GTK 4 and PyGObject from your distribution, as for [Install](install.md), then:
 
 ```bash
@@ -17,6 +19,8 @@ python3 -m venv --system-site-packages .venv
 
 ## Checks
 
+What must pass before a commit.
+
 Three checks, clean before every commit, as CI runs them:
 
 ```bash
@@ -31,6 +35,8 @@ xvfb-run -a .venv/bin/python -m pytest test/ -n auto
 - Base a new test on `test.MComixTest`. It points the preferences, library, bookmarks and recent files at a temporary home, so no test touches yours.
 
 ## Writing tests
+
+The test helpers, and the rules tests follow.
 
 Use what `test/__init__.py` has before writing a set-up or helper of your own.
 `test/test_copies.py` fails when a function body of some size appears twice, in the tests or the program.
@@ -109,6 +115,8 @@ A test that leaves a thread running that is not a daemon fails with "left runnin
 
 ## Writing code
 
+Lessons from earlier refactors and speed-ups.
+
 What the refactors and speed-ups of the program taught, so it is not written again:
 
 - GTK 4 sets these already: a widget is visible from the start (windows and popovers aside), a window is resizable, a label is centred both ways, a scrolled window shows its scroll bars as needed. Set them only to undo something.
@@ -124,7 +132,7 @@ What the refactors and speed-ups of the program taught, so it is not written aga
 
 ## Finding a clean-up
 
-Where earlier clean-ups were found, and how to show one changes nothing.
+Where clean-ups hide, and how to show one changes nothing.
 
 Where to look:
 
@@ -152,9 +160,23 @@ Showing it changes nothing:
 
 An AI assistant finds candidates quickly, and about half of them do not hold. Check each in the code before changing it. A prompt that has worked:
 
-> Read mcomix/FILE and the tests that cover it. Find code that is longer than what it does: hand-written versions of what the Python standard library, GLib/GTK or mcomix/tools.py and mcomix/widgets.py already do; walks through a GTK widget's internal children; one state kept in several flags or attributes that must agree; a function body written twice; code nothing reads; nested main loops or callback chains that one asynchronous call replaces. Leave out style and naming. For each finding give file:line with the code quoted, the simpler form, the oldest version it needs (the floors under "Dependency floors" below), and the test that holds the behaviour, or say that none does. Report only what you have traced in the code.
+> Read mcomix/FILE and the tests that cover it.
+> Find code longer than what it does:
+> - hand-written versions of what the standard library, GLib/GTK, `mcomix/tools.py` or `mcomix/widgets.py` do;
+> - walks through a GTK widget's internal children;
+> - one state kept in several flags or attributes that must agree;
+> - a function body written twice;
+> - code nothing reads;
+> - nested main loops or callback chains that one asynchronous call replaces.
+>
+> Leave out style and naming.
+> For each finding give file:line with the code quoted and the simpler form.
+> Give the oldest version it needs (the floors under "Dependency floors") and the test that holds the behaviour, or say none does.
+> Report only what you have traced in the code.
 
 ## Dependency floors
+
+The oldest library versions MComix supports, and what raising them would change.
 
 The oldest versions MComix runs with are in `pyproject.toml` and [Requirements](install.md#requirements), and the CI's `floors` job runs the suite with them.
 They are what Ubuntu 24.04 ships, the oldest of the current Debian, Ubuntu LTS and Fedora releases: Python 3.12, GTK 4.14, GLib 2.80, PyGObject 3.48.2, pycairo 1.25.1 and Pillow 10.2.0, and libadwaita 1.5.
@@ -174,6 +196,8 @@ Python 3.13 | The processors MComix may use come from `os.process_cpu_count()` a
 
 ## Layout
 
+Where things are in the repository.
+
 Path | What
 -----|-----
 `mcomix/` | The program. `mcomix/archive/` reads and writes archives; `mcomix/library/` is the library.
@@ -191,6 +215,8 @@ Path | What
 `docs/` | This documentation. `test/test_wiki.py` checks it against the code.
 
 ## Translations
+
+Keep the catalogues in step with the source, and add a language.
 
 A new or changed translatable string needs two kinds of file updated: the template `mcomix/messages/mcomix.pot`, and every catalogue, `mcomix/messages/*/LC_MESSAGES/mcomix.po`.
 `test/test_messages.py` fails until they agree with the source.
@@ -222,9 +248,18 @@ Translate the desktop entry's `GenericName`, `Comment` and `Keywords` in `share/
 
 ## Fuzzing
 
-`fuzz/` holds [Atheris](https://github.com/google/atheris) targets for the readers MComix runs on whatever file it is handed: `fuzz_ion.py` (the Ion inside KFX books), `fuzz_kfx.py`, `fuzz_epub.py`, `fuzz_mobi.py`, `fuzz_comicinfo.py`, `fuzz_sniff.py` (telling a file's format and reading RAR and KFX volume headers, which every file in a listed folder goes through), and `fuzz_pictures.py` (the Exif orientation of a JPEG page that "Save rotation to file" reads and writes, and the PNG header read before a page becomes a WebP).
+Fuzz the readers that parse untrusted files.
+
+`fuzz/` holds [Atheris](https://github.com/google/atheris) targets for the readers that parse any file MComix is handed:
+
+- `fuzz_ion.py`: the Ion inside KFX books.
+- `fuzz_kfx.py`, `fuzz_epub.py`, `fuzz_mobi.py`, `fuzz_comicinfo.py`.
+- `fuzz_sniff.py`: telling a file's format, and reading RAR and KFX volume headers. Every file in a listed folder goes through it.
+- `fuzz_pictures.py`: the Exif orientation of a JPEG page that "Save rotation to file" reads and writes, and the PNG header read before a page becomes a WebP.
+
 Each states what its reader may raise; anything else, a hang or memory without bound is a finding.
-Atheris has wheels for Python 3.12 to 3.14 and needs the GTK bindings MComix imports, so a virtual environment on the system's Python does:
+Atheris has wheels for Python 3.12 to 3.14.
+It needs the GTK bindings MComix imports, so use a virtual environment on the system's Python:
 
 ```bash
 python3 -m venv --system-site-packages ~/fuzz-venv
@@ -238,18 +273,20 @@ mkdir -p /tmp/fuzz-kfx
 
 ## Continuous integration
 
+What each workflow runs, and when.
+
 Workflow | Runs | Does
 ---------|------|-----
-`tests.yml` | Every push to `main`, every pull request, Mondays; not for a change to the manual or `artwork/` alone | The three checks on Python 3.12, 3.13, 3.14 and the newest Python, on Ubuntu 26.04 (GTK 4.22); the tests again on the oldest dependency versions `pyproject.toml` allows, on Ubuntu 24.04 (GTK 4.14).
+`tests.yml` | Every push to `main`, every pull request, Mondays; not for a change to the manual or `artwork/` alone | The three checks on Python 3.12, 3.13, 3.14 and the newest Python, on Ubuntu 26.04 (GTK 4.22). The tests again on the oldest dependency versions `pyproject.toml` allows, on Ubuntu 24.04 (GTK 4.14).
 `docs.yml` | A push to `main` or a pull request that changes the manual, a Markdown file or an issue form | The manual's own tests: `test_wiki.py`, `test_keybindings.py`, and the variables test in `test_openwith_command.py`.
 `codeql.yml` | A push to `main` that changes Python code or a workflow, every pull request, Mondays | Code scanning of the Python code and the workflows.
 `release.yml` | A version tag, a push to `main` or a pull request that changes the build, Mondays | Builds and tests the release files: see [Releasing](releasing.md).
 `publish.yml` | Called by `release.yml` once the release is published, a release published by hand, or by hand with a tag | Puts the release out to Chocolatey and winget: see [Releasing](releasing.md#packages).
 `pages.yml` | A push to `main` that changes a page | Publishes the manual on [GitHub Pages](https://twwn.github.io/mcomix/).
 `release-notes.yml` | A push to `main` that changes `ChangeLog.md` or `tools/release_notes.py` | Makes each published release's notes its `ChangeLog.md` section again.
-`windows-tests.yml` | Every push to `main` and every pull request that changes more than the manual, by hand | The tests on Windows, in MSYS2's UCRT64 environment, as the Windows packages are built, with the UnRAR.dll they carry. The installed environment is cached for a week.
+`windows-tests.yml` | Every push to `main` and every pull request that changes more than the manual; by hand | The tests on Windows, in MSYS2's UCRT64 environment, as the Windows packages are built, with the UnRAR.dll they carry. The installed environment is cached for a week.
 `workflows.yml` | A push to `main` or a pull request that changes a workflow, Mondays | Lints the workflows: actionlint, with shellcheck over their scripts, and zizmor, with its online audits.
-`scorecard.yml` | A push to `main` that changes `.github/`, Mondays | [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/twwn/mcomix)'s supply-chain checks; findings under the Security tab, the result behind the badge on the front page.
-`fuzz.yml` | A push to `main` or a pull request that changes a fuzzed reader or `fuzz/`; by hand | The [fuzz targets](#fuzzing), a minute each from the corpus the last run grew, ten when run by hand; a failing input is kept as the run's artifact.
+`scorecard.yml` | A push to `main` that changes `.github/`, Mondays | [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/twwn/mcomix)'s supply-chain checks. Findings are under the Security tab; the result is behind the badge on the front page.
+`fuzz.yml` | A push to `main` or a pull request that changes a fuzzed reader or `fuzz/`; by hand | The [fuzz targets](#fuzzing), a minute each from the corpus the last run grew; ten when run by hand. A failing input is kept as the run's artifact.
 `flatpak-updates.yml` | Mondays, by hand | Checks the Flatpak's modules against their newest releases: see [Releasing](releasing.md#flatpak).
 Dependabot | Monthly | Pull requests updating the actions the workflows use, and the tools they install with pip (build, twine, zizmor), pinned with their hashes in `.github/requirements/`.

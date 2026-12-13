@@ -3,6 +3,15 @@
 > [!NOTE]
 > The `mcomix` packages in Linux distributions, Flathub, WinGet and Scoop are the original MComix 3 on GTK 3, not this version.
 
+Pick one:
+
+Platform | How | Command or link
+---------|-----|----------------
+Windows | MSI installer, or portable zip | [Releases](https://github.com/twwn/mcomix/releases): `mcomix-win64-<version>.zip`
+Linux, Flatpak | Bundle from a release | `flatpak install --user mcomix-<version>.flatpak`
+Linux, any distribution | pip, into a virtual environment | `pip install "./mcomix-<version>.tar.xz[fileformats]"`: see [Linux](#linux)
+Source checkout | Editable install, for development | See [Development](development.md)
+
 ## Windows
 
 Every [release](https://github.com/twwn/mcomix/releases) has two downloads, each with everything MComix needs:
@@ -11,14 +20,14 @@ Every [release](https://github.com/twwn/mcomix/releases) has two downloads, each
 - the **portable zip**, `mcomix-win64-<version>.zip`: extract it anywhere and run `MComix.exe`.
 
 Both need 64-bit Windows 10 or 11.
-
 Neither is code-signed yet.
 SmartScreen may warn on the first start: "More info", then "Run anyway".
 
 Chocolatey (`mcomix-gtk`) and WinGet packages are prepared, but not published yet.
 
-The installer puts MComix in Explorer's "Open with" for comic books (CBZ, CBR, CB7, CBT, CBP), PDF, DjVu, EPUB and Kindle books (AZW3, KFX), and in Settings, Default apps, where it can be made the default.
-It changes no default itself.
+The installer adds MComix to Explorer's "Open with" for comic books (CBZ, CBR, CB7, CBT, CBP), PDF, DjVu, EPUB and Kindle books (AZW3, KFX).
+It is also in Settings, Default apps, where you can make it the default.
+The installer changes no default itself.
 A newer version's installer replaces the installed one.
 
 Uninstalling keeps your preferences, library and bookmarks in `%APPDATA%\MComix`; delete that folder to remove them too.
@@ -45,8 +54,10 @@ python3 -m venv --system-site-packages ~/mcomix-venv
 
 ### Flatpak
 
-This version is not on Flathub yet: it has not been submitted. Its Flatpak has the id `io.github.twwn.mcomix`, beside Flathub's `net.sourceforge.mcomix`, the original MComix 3.
-Every [release](https://github.com/twwn/mcomix/releases) has it as `mcomix-<version>.flatpak`, and for 64-bit ARM as `mcomix-<version>-aarch64.flatpak`. With Flathub set up for the user, which provides the GNOME runtime it needs:
+This version is not on Flathub yet: it has not been submitted.
+Its id is `io.github.twwn.mcomix`; Flathub's `net.sourceforge.mcomix` is the original MComix 3.
+Every [release](https://github.com/twwn/mcomix/releases) has `mcomix-<version>.flatpak`, and `mcomix-<version>-aarch64.flatpak` for 64-bit ARM.
+Set up Flathub for the user first: it provides the GNOME runtime.
 
 ```bash
 flatpak install --user mcomix-<version>.flatpak
@@ -72,9 +83,13 @@ flatpak run io.github.twwn.mcomix
 - [PyGObject](https://pygobject.readthedocs.io/) 3.48.2 or newer, [pycairo](https://github.com/pygobject/pycairo) 1.25.1 or newer
 - [Pillow](https://pypi.org/project/Pillow/) 10.2.0 or newer
 
-Pages are read by Pillow, and by GTK's image loaders (gdk-pixbuf, or glycin) where Pillow cannot. A format either of them reads opens: JPEG, PNG, GIF, WebP, BMP and TIFF everywhere; JPEG XL, HEIF and others where a loader for them is installed.
-A file of several pictures that is no animation, such as a camera's JPEG with a preview behind it, shows its first. A TIFF of several pages is a book when it is the file opened ([Reading](reading.md)), and shows its first page in a folder of images or inside an archive.
-A page with a colour profile, a CMYK scan included, is shown converted into sRGB, or into the screen's profile where the preferences name one.
+Pillow reads the pages, and GTK's image loaders (gdk-pixbuf, or glycin) where Pillow cannot.
+A format either reads opens.
+JPEG, PNG, GIF, WebP, BMP and TIFF open everywhere; JPEG XL, HEIF and others need an installed loader.
+A file of several pictures that is no animation, such as a camera's JPEG with a preview behind it, shows its first.
+A TIFF of several pages is a book when it is the file opened ([Reading](reading.md)).
+In a folder of images or inside an archive, it shows its first page.
+A page with a colour profile, a CMYK scan included, is shown in sRGB, or in the screen's profile where the preferences name one.
 
 Optional; programs are found on the `PATH`:
 
