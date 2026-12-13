@@ -16,7 +16,7 @@ Each works on the selected books, or on the open book.
 
 The command writes the selected books again.
 Each PNG or GIF page becomes a lossless WebP, and each JPEG page is optimised without loss.
-It does so only where every pixel is kept and the page gets smaller (the same test as in [Saved archives](editing.md#saved-archives)).
+It does so only where every pixel is kept and the page gets smaller (the same test as in [Saved archives](editing.md#make-pages-smaller-without-loss)).
 
 - Nothing else changes: every other file stays as it was.
 - A page keeps its name but for the extension.
@@ -155,7 +155,7 @@ Each question offers the others as ticks:
 | Command | Ticks offered | Ticked to begin with where |
 |---|---|---|
 | "Make pages smaller without loss…" | "Also repack each book as a ZIP" | an edited archive is always saved as a ZIP (see [The format a save is written in](editing.md#the-format-a-save-is-written-in)) |
-| "Repack as ZIP…" | "Also make the pages smaller without loss" | PNG pages become WebP when saved (see [Saved archives](editing.md#saved-archives)) |
+| "Repack as ZIP…" | "Also make the pages smaller without loss" | PNG pages become WebP when saved (see [Saved archives](editing.md#make-pages-smaller-without-loss)) |
 | "Shrink oversized pages…" | "Also make the other pages smaller without loss" and "Also repack each book as a ZIP" | the same as the two above |
 
 A tick counts for that run only, and changes no preference.

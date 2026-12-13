@@ -66,33 +66,79 @@ The archive on disk is untouched until the changes are written.
 
 ## Saved archives
 
-- Pages are named after the book, numbered in reading order: a twelve-page "Batman 01.cbz" is written "01 - Batman 01.jpg" to "12 - Batman 01.jpg".
-  Numbers take as many digits as the page count needs: a three-page book counts "1" to "3".
+Each save writes every page again, named after the book.
+
+### Page names
+
+- Pages are numbered in reading order: a twelve-page "Batman 01.cbz" is written "01 - Batman 01.jpg" to "12 - Batman 01.jpg".
+- Numbers take as many digits as the page count needs: a three-page book counts "1" to "3".
 - The old page names are not kept, so a reordered book's names say its new order.
 - Comment files keep their names; one a page has taken gets an underscore in front.
-- The ComicInfo.xml MComix writes keeps its own name, whatever the list calls it.
-- In a CBZ, a page that is compressed already, such as a JPEG, PNG or WebP, is stored as it is: compressing it again saves a tenth of a percent or so, and makes the book slower to write and to read. Text files and uncompressed pictures, such as BMP, are compressed.
-- With "Save an edited archive as" set to "Always a ZIP, replacing other formats", a RAR, 7z, tar or LHA book is written as a ZIP when its changes are saved, and the ZIP takes its place: Book.cbr, Book.cb7 or Book.cbt becomes Book.cbz, and any other name ends in .zip. The ZIP is read back first, every file in it checked; one that does not read back whole is dropped, and the book is left as it was. Otherwise the old file is removed, a notice says "Saved as" the new name, and the book is read from the ZIP from then on, at the same page; the library, bookmarks and the page it was left at follow it.
-  - A book whose new name another file holds is not saved, and MComix says so. A RAR in volumes, and a book reached through a symbolic link, are saved as before.
-  - "Save As" in the archive editor writes a ZIP and offers the name it takes as one: a ZIP keeps its own name, Book.cbr is offered as Book.cbz, Book.rar as Book.zip. Saved under that name, where no file has it, the ZIP replaces the book, as a save from the window does; under any other name the book stays.
-  - The library's "Repack as ZIP…" does the same for books without changes; see [Free up space](free-up-space.md).
-- With "Make pages smaller without loss when saving an archive", each PNG or GIF page is written as a WebP instead, its name ending in .webp: "03 - Batman 01.webp".
-  - Lossless: a page becomes a WebP only where that decodes to exactly the same pixels and is smaller. The drawn and painted pages it was tried on took a quarter to three fifths less room; a page that would not shrink stays as it was.
-  - Pages that WebP cannot hold exactly stay PNGs: 16 bits a channel, wider or higher than 16383 pixels, or with a gamma other than sRGB's. A colour profile and Exif go along with the page.
-  - An animated PNG or GIF becomes an animated WebP where every frame shows the same pixels for as long, to the millisecond, and it plays as often (a GIF that does not say how often plays once); the colour under a wholly transparent pixel, which nothing shows, is not kept. An animated PNG stays a PNG where its own picture is not a frame of the animation, or where its frames would take more than a sixteenth of the memory to hold at once.
-  - A JPEG page is not made a WebP, which would lose more of the picture each time. Its Huffman tables are optimised by `jpegtran` instead, where that is smaller: the pixels and every marker, Exif included, stay as they were, and so does its name. Most JPEGs from cameras and editors are optimised already and stay as they were; scans written with standard tables shrink by a few percent.
-  - Other formats are left as they are. A GIF's comment is not carried over.
-  - The pages are converted on all processors at once, as far as memory allows, and the save's progress counts them.
-  - Some other comic readers and older devices cannot show WebP.
-- With "Keep the original dates when saving an archive", the saved file gets the modification and access dates of the archive it was made from, instead of the time of saving.
-  - This also holds for "Save As" in the archive editor, and for the library's commands that write books again. A book made from a folder of images has no original archive, and gets the time of saving. The date a file was created is not kept.
-  - Backup and sync programs that look only at a file's size and date may miss a book saved this way, and other programs may go on showing its old thumbnail.
+- The ComicInfo.xml MComix writes keeps its own name.
+- In a CBZ, a page that is compressed already (JPEG, PNG, WebP) is stored as it is.
+  Compressing it again saves a tenth of a percent and slows the book down.
+- Text files and uncompressed pictures, such as BMP, are compressed.
+
+### Make pages smaller without loss
+
+With "Make pages smaller without loss when saving an archive", each PNG or GIF page is written as a WebP, its name ending in .webp: "03 - Batman 01.webp".
+The same test as for [Free up space](free-up-space.md#make-pages-smaller-without-loss) applies: a page changes only where every pixel is kept and the page gets smaller.
+
+Page | Written as
+-----|-----------
+PNG or GIF | A WebP, where it decodes to exactly the same pixels and is smaller. Drawn and painted pages took a quarter to three fifths less room.
+PNG that WebP cannot hold exactly | Stays a PNG: 16 bits a channel, wider or higher than 16383 pixels, or a gamma other than sRGB's.
+Animated PNG or GIF | An animated WebP, where every frame keeps its pixels and its time, and the loop count is the same. A GIF without a count plays once.
+Animated PNG that does not fit | Stays a PNG: its own picture is not a frame, or its frames would need over a sixteenth of the memory at once.
+JPEG | Stays a JPEG, with its Huffman tables optimised by `jpegtran` where that is smaller. Pixels, Exif and name stay.
+Other formats | Left as they are.
+
+- A colour profile and Exif go along with a page.
+  The colour under a wholly transparent pixel, which nothing shows, is not kept.
+- A GIF's comment is not carried over.
+- Most JPEGs from cameras and editors are optimised already; scans written with standard tables shrink by a few percent.
+- The pages are converted on all processors at once, as far as memory allows, and the save's progress counts them.
+- Some other comic readers and older devices cannot show WebP.
+
+### Keep the original dates
+
+With "Keep the original dates when saving an archive", the saved file gets the modification and access dates of the archive it was made from, instead of the time of saving.
+
+- This also holds for "Save As" in the archive editor and for the library's commands that write books again.
+- A book made from a folder of images has no original archive, and gets the time of saving.
+- The date a file was created is not kept.
+- Backup and sync programs that look only at a file's size and date may miss a book saved this way.
+  Other programs may go on showing its old thumbnail.
 
 ## The format a save is written in
 
-- Archives are saved as ZIP files by default ("Save an edited archive as" in Preferences).
-- With "The format it was opened in", a book is written in its own format where MComix can: ZIP and tar always, 7z with the `7z` program, RAR with `rar`. `unrar` cannot write RAR, and a PDF is never written.
-- That choice, or "Always a ZIP", is needed to write a book other than a ZIP over its own file. By default only a ZIP is written over itself; anything else goes to a new file with "Save As".
+"Save an edited archive as" in [Preferences](preferences.md) sets the format.
+
+"Save an edited archive as" | A book other than a ZIP is saved as
+----------------------------|-------------------------------------
+"A ZIP, where it is one" (the default) | A new file through "Save As". Only a ZIP is written over itself.
+"The format it was opened in" | Its own format where MComix can: ZIP and tar always, 7z with the `7z` program, RAR with `rar`. `unrar` cannot write RAR, and a PDF is never written.
+"Always a ZIP, replacing other formats" | A ZIP that takes its place.
+
+Only the last two write a book other than a ZIP over its own file.
+
+### Always a ZIP
+
+A RAR, 7z, tar or LHA book is written as a ZIP when its changes are saved: Book.cbr, Book.cb7 or Book.cbt becomes Book.cbz, and any other name ends in .zip.
+
+- The ZIP is read back first, every file in it checked.
+  One that does not read back whole is dropped, and the book is left as it was.
+- Otherwise the old file is removed and a notice says "Saved as" the new name.
+- The book is then read from the ZIP, at the same page; the library, bookmarks and the page it was left at follow it.
+- A book whose new name another file holds is not saved, and MComix says so.
+- A RAR in volumes, and a book reached through a symbolic link, are saved as before.
+
+### Save As in the archive editor
+
+- "Save As" writes a ZIP and offers the name it takes as one: a ZIP keeps its own name, Book.cbr is offered as Book.cbz, Book.rar as Book.zip.
+- Saved under that name, where no file has it, the ZIP replaces the book, as a save from the window does.
+- Under any other name the book stays.
+- The library's "Repack as ZIP…" does the same for books without changes: see [Repack as ZIP…](free-up-space.md#repack-as-zip).
 
 ## ComicInfo.xml
 

@@ -124,6 +124,9 @@ Dropping files on the page opens them too.
 - A picture whose name has no extension counts as an image: MComix reads what the file holds.
 - One with an extension it does not read is left out.
 - With "Open a folder with the folders in it as one book" in the [preferences](preferences.md), a folder opens with the images of the folders in it as well.
+- Its own files come first, then those of each folder in it, in natural order, two levels down: `Series/Volume/Chapter` opened at `Series` is one book.
+- Hidden folders and linked folders are left out.
+- The next directory is then the one beside the folder, not one in it.
 - The title names each page from that folder down.
 - "Reopen the last book read" and "Save and quit" bring back that folder again. A bookmark opens the folder its page is in.
 
@@ -167,6 +170,11 @@ Dropping files on the page opens them too.
 
 - CTRL+SHIFT+N and CTRL+SHIFT+P open the next and previous archive in the folder.
 - Past its last archive they go on into the next folder, as "Go on into the next folder" in the [preferences](preferences.md) describes, while that is on.
+  - Past the last book in the directory they open the next directory with a book; past the first, the previous one.
+  - The walk stays on the shelf: the directory above the one the book was opened from by hand.
+  - It visits the shelf's directories and the ones in those, each before the ones in it, in natural order.
+  - It skips directories with no book and does not go into a linked directory.
+  - Archives follow an archive and loose pictures follow pictures; a directory with none of that kind opens its other kind.
 - For a book opened from the [library](library.md), CTRL+SHIFT+N and CTRL+SHIFT+P open the next and previous of the books it shows, and stop at the last.
 - "Go → Books in library order" (CTRL+SHIFT+L) switches such a book between the two while it is open.
 - Off, they walk its folder in natural order, as after CTRL+Enter in the library. On, they walk the library's books again.
@@ -249,6 +257,10 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 - Double page and manga mode are off while it is on. They come back as they were set when it is turned off.
 - Scrolling goes on from one page into the next, and back, with no turn between them.
 - The keys and buttons that turn a page scroll by the window's height instead. Smart scrolling goes straight down.
+- With "Use smart scrolling" in the [preferences](preferences.md), Space and the mouse wheel follow a comic page's reading order: sideways, down, sideways again.
+  - A page that cannot scroll sideways, as in "Fit width mode", scrolls down only.
+  - Two pages side by side that scroll down only are read one after the other: the second from its top once the first is at its bottom.
+  - A wide page shown alone in double page mode counts as two.
 - Past the last page the next book opens, and before the first the previous one, as a page turn does.
 - The page at the top of the window is the current page: the one the status bar and the title name, and the one Copy and Save take.
 - A page marked "Skip this page" is left out of the strip.

@@ -1,7 +1,7 @@
 # Opening books: the file chooser
 
 "File → Open" and the library's "Add…" list files in a browser of MComix' own, with a preview beside it.
-Saving a page, the editor's "Save as" and "Import", "Move to → Other folder…" and choosing a folder use the desktop's own file dialog instead.
+Saving a page, the editor's "Save As" and "Import", "Move to → Other folder…" and choosing a folder use the desktop's own file dialog instead.
 
 ## Places
 
