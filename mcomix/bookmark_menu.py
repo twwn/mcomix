@@ -13,7 +13,7 @@ from mcomix.i18n import _
 from mcomix.dialog import Response
 
 from collections.abc import Sequence
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Protocol
 
 if TYPE_CHECKING:
     from mcomix import bookmark_menu_item
@@ -224,9 +224,21 @@ class BookmarksMenu:
         widgets.simple_action(self._actions, 'add').set_enabled(loaded)
         self._update_remove()
 
-def telling_folders(
-        bookmarks: "Sequence[bookmark_menu_item._Bookmark]") -> list[str]:
+class Placed(Protocol):
+
+    """A book a menu lists by its name: a bookmark, or a file of the
+    Recent menu."""
+
+    def get_name(self) -> str:
+        """The name the menu shows."""
+
+    def get_path(self) -> str:
+        """Where it is."""
+
+
+def telling_folders(bookmarks: "Sequence[Placed]") -> list[str]:
     """For each of <bookmarks>, the folders to show before its name.
+    The Recent menu asks the same for its files.
 
     Books are named by their file, and a series kept as one folder per
     volume names every chapter alike: the menu listed "chapter_01" for

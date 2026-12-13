@@ -85,11 +85,12 @@ class RecentFilesMenuTest(MComixTest):
     def _add(self, name, mime_type='application/zip'):
         """Put a file into the recent list, newest last."""
         path = os.path.join(self.tmp_dir, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w') as handle:
             handle.write('x')
         uri = Gio.File.new_for_path(path).get_uri()
         data = Gtk.RecentData()
-        data.display_name = name
+        data.display_name = os.path.basename(name)
         data.mime_type = mime_type
         data.app_name = 'mcomix-test'
         data.app_exec = 'mcomix %u'
@@ -182,6 +183,15 @@ class RecentFilesMenuTest(MComixTest):
         with self._modified_in_order(older, newer):
             menu = recent.RecentFilesMenu(self.window)
         self.assertEqual(self._labels(menu)[:2], ['newer.cbz', 'older.cbz'])
+
+    def test_books_of_one_name_are_told_apart_by_their_folders(self):
+        """As the Bookmarks menu does: a chapter in each volume's
+        folder was listed alike, once for each volume."""
+        for name in ('Vol 1/book.cbz', 'Vol 2/book.cbz', 'other.cbz'):
+            self._add(name)
+        menu = recent.RecentFilesMenu(self.window)
+        self.assertEqual(sorted(self._labels(menu)),
+                         ['Vol 1/book.cbz', 'Vol 2/book.cbz', 'other.cbz'])
 
     def test_an_underscore_in_a_file_name_is_not_eaten(self):
         """GTK builds a menu model's items with use-underline set, so a

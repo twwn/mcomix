@@ -11,6 +11,7 @@ if TYPE_CHECKING:
 from mcomix import preferences
 from mcomix import process
 from mcomix import archive_tools
+from mcomix import bookmark_menu
 from mcomix import image_tools
 from mcomix import log
 from mcomix import widgets
@@ -26,6 +27,25 @@ def _uri(path: str) -> str:
     with "///", so an entry named by it was never found to remove.
     """
     return Gio.File.new_for_path(path).get_uri()
+
+
+class _Listed:
+
+    """A file of the list, as bookmark_menu.telling_folders() reads
+    it."""
+
+    def __init__(self, info: Gtk.RecentInfo) -> None:
+        self.uri = info.get_uri()
+        self._name = info.get_display_name()
+        self._path = Gio.File.new_for_uri(self.uri).get_path() or ''
+
+    def get_name(self) -> str:
+        """The name the list gives the file."""
+        return self._name
+
+    def get_path(self) -> str:
+        """Where the file is."""
+        return self._path
 
 
 class RecentFilesMenu:
@@ -135,11 +155,17 @@ class RecentFilesMenu:
         self.model.remove_all()
 
         items = self._items()
-        for info in items[:self._LIMIT]:
+        listed = [_Listed(info) for info in items[:self._LIMIT]]
+        # Books of one name in different folders, such as a chapter_01
+        # in each volume's folder, were listed alike: they are told
+        # apart by their folders, as the Bookmarks menu does.
+        folders = bookmark_menu.telling_folders(listed)
+        for book, folder in zip(listed, folders, strict=True):
+            name = book.get_name()
             entry = widgets.menu_item(
-                widgets.menu_label(info.get_display_name()),
+                widgets.menu_label('%s/%s' % (folder, name) if folder else name),
                 '%s.%s' % (self.ACTION_PREFIX, self.OPEN_ACTION),
-                target=GLib.Variant('s', info.get_uri()))
+                target=GLib.Variant('s', book.uri))
             self.model.append_item(entry)
 
         if not items:
