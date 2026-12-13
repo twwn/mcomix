@@ -398,14 +398,7 @@ class _BookmarksStore:
 
         if damaged:
             log.error(_('! Could not parse bookmarks file %s'), path)
-            broken = path + '.broken'
-            try:
-                os.replace(path, broken)
-            except OSError as error:
-                log.error('Could not keep the bookmarks file as %s: %s',
-                          broken, error)
-            else:
-                log.error('The bookmarks file is kept as %s', broken)
+            if tools.keep_broken(path, 'bookmarks file'):
                 mtime = 0
 
         return bookmarks, mtime
