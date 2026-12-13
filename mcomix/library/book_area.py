@@ -305,9 +305,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         self._covers.covers_marked = True
         self._covers.generate_thumbnail = self._get_pixbuf
         self._covers.thumbnail_at_hand = self._cover_at_hand
-        #: The finished-book tick at each scale other than 1 it was
-        #: asked for.
-        self._scaled_marks: dict[float, GdkPixbuf.Pixbuf | None] = {}
+        #: The finished-book tick at each scale it was asked for.
+        self._finished_marks: dict[float, GdkPixbuf.Pixbuf | None] = {}
         self.set_thumbnail_size()
         self.connect('realize', self._realized)
         self.set_sort_order()
@@ -1128,9 +1127,10 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         frame = 2 * _frame_width(scale) if framed else 0
         return int(0.67 * size) + frame, int(size) + frame
 
-    @functools.cached_property
-    def _finished_mark(self) -> GdkPixbuf.Pixbuf | None:
-        """The tick drawn on the cover of a book read to the end.
+    def _finished_mark_at(self, scale: float) -> GdkPixbuf.Pixbuf | None:
+        """The tick drawn on the cover of a book read to the end, for a
+        cover made with <scale> of the screen's pixels to each of the
+        window's: as many times larger.
 
         A symbolic icon is a shape in whatever colour the icon theme
         drew it, which GTK recolours for the widget it stands in; loaded
@@ -1139,22 +1139,16 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         in dark grey on a light disc, which shows on any cover under
         any theme.
 
-        Made once: the icon is an SVG file, and loading it cost about
-        5 ms, fifty times what the rest of a cached cover costs, for
-        every finished book each time the covers were drawn.  It is only
-        read from then on, so the worker threads can share it; two of
-        them may both make it the first time, which does no harm.
+        Made once for each scale: the icon is an SVG file, and loading
+        it cost about 5 ms, fifty times what the rest of a cached cover
+        costs, for every finished book each time the covers were drawn.
+        It is only read from then on, so the worker threads can share
+        it; two of them may both make it the first time, which does no
+        harm.
         """
-        return self._draw_finished_mark(1)
-
-    def _finished_mark_at(self, scale: float) -> GdkPixbuf.Pixbuf | None:
-        """The tick for a cover made with <scale> of the screen's pixels
-        to each of the window's: as many times larger."""
-        if scale == 1:
-            return self._finished_mark
-        if scale not in self._scaled_marks:
-            self._scaled_marks[scale] = self._draw_finished_mark(scale)
-        return self._scaled_marks[scale]
+        if scale not in self._finished_marks:
+            self._finished_marks[scale] = self._draw_finished_mark(scale)
+        return self._finished_marks[scale]
 
     @staticmethod
     def _draw_finished_mark(scale: float) -> GdkPixbuf.Pixbuf | None:

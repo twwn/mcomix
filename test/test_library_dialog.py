@@ -1921,7 +1921,7 @@ class FinishedMarkTest(_OneBookTest):
         white = solid_pixbuf(16, 16, 0xFFFFFFFF, has_alpha=True)
         with unittest.mock.patch.object(icons, 'load_pixbuf',
                                         return_value=white):
-            mark = self.dialog.book_area._finished_mark
+            mark = self.dialog.book_area._finished_mark_at(1)
 
         self.assertLess(max(pixel(mark, 12, 12)[:3]), 64, 'the tick is not dark')
         self.assertGreater(min(pixel(mark, 2, 12)[:3]), 200,
