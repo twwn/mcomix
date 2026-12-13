@@ -93,6 +93,36 @@ class ThumbnailGridViewTest(MComixTest):
         self.assertFalse(self.view.move_item(0, len(self.NAMES)))
         self.assertEqual(self._order(), list(self.NAMES))
 
+    def test_a_drag_of_selected_entries_moves_them_all(self):
+        """Every entry selected goes, in the order they are shown, as
+        the files the drag offers another program do."""
+        reorders = []
+        self.view.about_to_reorder = lambda: reorders.append(True)
+        self.view.select_positions([0, 2])
+        self.assertTrue(self.view._move_dragged(0, 3))
+        self.assertEqual(self._order(),
+                         ['two', 'four', 'one', 'three', 'five'])
+        self.assertEqual(self.view.get_selected_positions(), [2, 3])
+        # One change, for one undo.
+        self.assertEqual(reorders, [True])
+
+        self.view.select_positions([2, 4])
+        self.assertTrue(self.view._move_dragged(4, 1))
+        self.assertEqual(self._order(),
+                         ['two', 'one', 'five', 'four', 'three'])
+        self.assertEqual(self.view.get_selected_positions(), [1, 2])
+
+    def test_a_drag_of_an_entry_not_selected_moves_it_alone(self):
+        self.view.select_positions([0, 1])
+        self.assertTrue(self.view._move_dragged(3, 0))
+        self.assertEqual(self._order(),
+                         ['four', 'one', 'two', 'three', 'five'])
+
+    def test_selected_entries_dropped_onto_one_of_them_stay(self):
+        self.view.select_positions([0, 2])
+        self.assertFalse(self.view._move_dragged(0, 2))
+        self.assertEqual(self._order(), list(self.NAMES))
+
     def test_a_drop_carrying_something_else_is_refused(self):
         cell = next(iter(self.view._each_cell()))
         self.assertFalse(

@@ -1113,7 +1113,15 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         self.store.insert(min(position, self.store.get_n_items()), item)
 
     def _move_dragged(self, source: int, destination: int) -> bool:
+        """Move what was dragged from <source> onto <destination>: every
+        entry selected, where the one dragged is among them, or that
+        entry alone - as the files a drag offers another program are."""
         self._reordered_by_drag = True
+        selected = self.get_selected_positions()
+        if source in selected and len(selected) > 1:
+            return self.move_items(selected, destination,
+                                   after=destination > source,
+                                   focused=source)
         return self.move_item(source, destination)
 
     def _reorder_begin(self, source: Gtk.DragSource, drag: Gdk.Drag,
@@ -1128,13 +1136,34 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         Only meaningful while no sorter is set; with one, the sorter
         decides the order and this would be undone at once.
         """
+        return self.move_items([source], destination,
+                               after=destination > source, focused=source)
+
+    def move_items(self, positions: Iterable[int], destination: int,
+                   after: bool, focused: int) -> bool:
+        """Move the entries at <positions>, in the order they are shown,
+        to sit together just before the entry at <destination>, or just
+        after it where <after> says so.  The entry at <focused> gets the
+        keyboard focus back, where the view had it, and every entry
+        moved that was selected stays selected.
+
+        A drop onto one of the entries moved changes nothing.  Only
+        meaningful while no sorter is set; with one, the sorter decides
+        the order and this would be undone at once.
+        """
         count = self.store.get_n_items()
-        if source == destination or not 0 <= source < count \
-                or not 0 <= destination < count:
+        moved = sorted(set(positions))
+        if not moved or moved[0] < 0 or moved[-1] >= count \
+                or not 0 <= destination < count or destination in moved:
             return False
         if self.about_to_reorder is not None:
             self.about_to_reorder()
-        item = cast(ThumbnailItem, self.store.get_item(source))
+        items = [cast(ThumbnailItem, self.store.get_item(position))
+                 for position in moved]
+        selected = [self.selection.is_selected(position)
+                    for position in moved]
+        anchor = cast(ThumbnailItem, self.store.get_item(destination))
+        item = items[moved.index(focused)] if focused in moved else items[0]
         # The entry that was dragged or clicked holds the keyboard focus,
         # and taking the focused entry out of the model makes GTK focus
         # another and scroll the view to it when it next lays the view
@@ -1147,8 +1176,15 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         had_focus = focus is not None and focus.is_ancestor(self)
         if had_focus and root is not None:
             root.set_focus(None)
-        self.store.remove(source)
-        self.store.insert(destination, item)
+        for position in reversed(moved):
+            self.store.remove(position)
+        _found, landing = self.store.find(anchor)
+        if after:
+            landing += 1
+        self.store.splice(landing, 0, items)
+        for offset, was_selected in enumerate(selected):
+            if was_selected:
+                self.selection.select_item(landing + offset, False)
         if had_focus:
             self._focus_after_layout(item)
         return True
