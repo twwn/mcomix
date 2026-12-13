@@ -32,8 +32,8 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 ### Scrolling and the lens
 
 - The arrow keys scroll the page. PageDown and PageUp turn it.
-- Space and the mouse wheel scroll in reading order: across, down, across again, then to the next page.
-- With "Use smart scrolling" in the [preferences](preferences.md#navigation-tab), this is a comic page's reading order: sideways, down, sideways again. Continuous mode scrolls straight down instead.
+- Space scrolls in a comic page's reading order: sideways, down, sideways again, then to the next page.
+- The mouse wheel does too with "Use smart scrolling" in the [preferences](preferences.md#navigation-tab); otherwise it scrolls down, then turns the page.
   - A page that cannot scroll sideways, as in "Fit width mode", scrolls down only.
   - Two pages side by side that scroll down only are read one after the other: the second from its top once the first is at its bottom.
   - A wide page shown alone in double page mode counts as two.
@@ -184,9 +184,7 @@ Dropping files on the page opens them too.
   - It skips directories with no book and does not go into a linked directory.
   - Archives follow an archive and loose pictures follow pictures; a directory with none of that kind opens its other kind.
 - For a book opened from the [library](library.md), CTRL+SHIFT+N and CTRL+SHIFT+P open the next and previous of the books it shows, and stop at the last.
-- "Go → Books in library order" (CTRL+SHIFT+L) switches such a book between the two while it is open.
-- Off, they walk its folder in natural order, as after CTRL+Enter in the library. On, they walk the library's books again.
-- The book and its page stay.
+- "Go → Books in library order" (CTRL+SHIFT+L) switches them between the library's books and the book's folder in natural order, as after CTRL+Enter in the library. The book and its page stay.
 - CTRL+N and CTRL+P open the next and previous folder with a book, the same way.
 
 ### Shuffle
@@ -219,10 +217,9 @@ Manual zoom | A | No scaling.
 
 No mode scales a small page up unless "View → Stretch small images" is on.
 
-"View → Crop borders" (O) cuts the plain margins off each page, so the drawing fills more of the window.
-A margin is the plain paper around the drawing.
+"View → Crop borders" (O) cuts the plain paper around the drawing off each page, so the drawing fills more of the window.
 
-- Dust and specks in it are cut with it.
+- Dust and specks on that paper are cut with it.
 - So are a scanner's dark edges, the paper's own edge and a spine's shadow, up to a tenth of the page in from its edge.
 - A drawing that only shades off into the paper, as a gradient does, keeps that side whole.
 - So does a page that would lose more than half its width or height.
@@ -328,7 +325,6 @@ The "Image" menu, which the right-click menu has too:
 - In "Edit bookmarks", the "Note" field under the list takes a few words on the selected bookmark. The menu shows them after the page.
 - A bookmarked page has an orange ribbon on its thumbnail in the sidebar.
 - "Remove bookmark", under "Page" in the right-click menu, removes that page's bookmark. It shows only on a bookmarked page.
-- Right-clicking a thumbnail in the sidebar opens the right-click menu for its page.
 - "Bookmarks → Remove this book's bookmarks…" removes the open book's, after asking.
 
 ## Command line
