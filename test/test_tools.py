@@ -78,30 +78,28 @@ class TestAxisMaps(unittest.TestCase):
 
 
 class TestAlphanumericSort(unittest.TestCase):
-    def test_numbers_are_ordered_naturally(self) -> None:
-        lst = ['10.jpg', '2.jpg']
-        tools.alphanumeric_sort(lst)
-        self.assertListEqual(lst, ['2.jpg', '10.jpg'])
-
-    def test_sort_with_mixed_number_and_string_files(self) -> None:
-        lst = ['text_2.jpg', '2_text.jpg']
-        tools.alphanumeric_sort(lst)
-        self.assertListEqual(lst, ['2_text.jpg', 'text_2.jpg'])
-
-    def test_sort_creates_strict_order(self) -> None:
-        lst = ['Comic 001-01.jpg', 'Comic 001-00.jpg', 'zCover.jpg', 'Comic 001-03.jpg']
-        tools.alphanumeric_sort(lst)
-        self.assertListEqual(lst, ['Comic 001-00.jpg', 'Comic 001-01.jpg', 'Comic 001-03.jpg', 'zCover.jpg'])
-
-
-    def test_a_digit_that_is_not_a_number_is_sorted_as_text(self) -> None:
-        """str.isdigit() is true of the superscripts and the circled
-        numbers, which int() refuses: a page named "m\u00b2" made the sort
-        raise ValueError, and the book could not be listed at all."""
-        lst = ['page 1\u00b23.jpg', '10.jpg', '2.jpg']
-        tools.alphanumeric_sort(lst)
-        self.assertListEqual(lst, ['2.jpg', '10.jpg', 'page 1\u00b23.jpg'])
-
+    def test_names_are_put_in_order(self) -> None:
+        for listed, ordered in (
+                # Numbers are ordered by their value...
+                (['10.jpg', '2.jpg'], ['2.jpg', '10.jpg']),
+                (['text_2.jpg', '2_text.jpg'], ['2_text.jpg', 'text_2.jpg']),
+                (['Comic 001-01.jpg', 'Comic 001-00.jpg', 'zCover.jpg',
+                  'Comic 001-03.jpg'],
+                 ['Comic 001-00.jpg', 'Comic 001-01.jpg', 'Comic 001-03.jpg',
+                  'zCover.jpg']),
+                # ...before the case of a name.
+                (['page10.jpg', 'Page2.jpg', 'page2.jpg'],
+                 ['Page2.jpg', 'page2.jpg', 'page10.jpg']),
+                # str.isdigit() is true of the superscripts and the circled
+                # numbers, which int() refuses: a page named "m\u00b2" made
+                # the sort raise ValueError, and the book could not be
+                # listed at all.
+                (['page 1\u00b23.jpg', '10.jpg', '2.jpg'],
+                 ['2.jpg', '10.jpg', 'page 1\u00b23.jpg'])):
+            with self.subTest(listed=listed):
+                lst = list(listed)
+                tools.alphanumeric_sort(lst)
+                self.assertListEqual(lst, ordered)
 
     def test_the_order_does_not_depend_on_the_order_listed(self) -> None:
         """Names that differ only in case or in leading zeros compared
@@ -115,11 +113,6 @@ class TestAlphanumericSort(unittest.TestCase):
             tools.alphanumeric_sort(lst)
             sorts.add(tuple(lst))
         self.assertEqual(1, len(sorts), sorts)
-
-    def test_numbers_still_come_before_the_case_of_a_name(self) -> None:
-        lst = ['page10.jpg', 'Page2.jpg', 'page2.jpg']
-        tools.alphanumeric_sort(lst)
-        self.assertListEqual(lst, ['Page2.jpg', 'page2.jpg', 'page10.jpg'])
 
     def test_the_key_orders_names_as_comparing_them_run_by_run_does(self) -> None:
         """The key is a tuple Python compares by itself; the order is
@@ -451,14 +444,10 @@ class TestThreadCount(unittest.TestCase):
                 self.assertEqual(chosen, tools.thread_count(chosen))
 
     def test_zero_is_one_thread_for_each_processor(self):
-        for available in (1, 2, 8, 24):
+        for available in (1, 2, 8, 24, 256):
             with self.subTest(available=available), \
                     self._available(available):
                 self.assertEqual(available, tools.thread_count(0))
-
-    def test_zero_follows_the_processors_however_many(self):
-        with self._available(256):
-            self.assertEqual(256, tools.thread_count(0))
 
     def test_zero_is_one_thread_where_the_count_is_unknown(self):
         if sys.version_info < (3, 13):
