@@ -66,6 +66,22 @@ def _sort_stamp(filename: str) -> tuple[int, int]:
     return stamp
 
 
+def _is_file(entry: "os.DirEntry[str]") -> bool:
+    """Whether <entry> is a file, or a link to one."""
+    try:
+        return entry.is_file()
+    except OSError:
+        return False
+
+
+def _is_folder(entry: "os.DirEntry[str]") -> bool:
+    """Whether <entry> is a folder, and not a link to one."""
+    try:
+        return entry.is_dir(follow_symlinks=False)
+    except OSError:
+        return False
+
+
 def _every_file(path: str) -> bool:
     """Accept whatever the directory holds, which is what a mode that
     asks for neither images nor archives means."""
@@ -282,36 +298,48 @@ class OrderedFileProvider(FileProvider):
         files: list[str] = []
         depth = (TREE_DEPTH if preferences.prefs['open folder tree as one book']
                  else 0)
-        self.__list_into(files, self.base_dir, should_accept, depth)
+        # A picture or an archive is a file: a folder, a pipe or a link
+        # to nothing named "02.jpg" or "Vol 1.cbz" is none, and listed
+        # as one it was a page that could not be read, or a book that
+        # would not open - and a pipe held the window up for good, the
+        # page's header being read from it on the main thread.
+        self.__list_into(files, self.base_dir, should_accept, depth,
+                         mode in (FileProvider.IMAGES, FileProvider.ARCHIVES))
         return files
 
     def __list_into(self, files: list[str], directory: str,
-                    should_accept: Callable[[str], bool], depth: int) -> None:
+                    should_accept: Callable[[str], bool], depth: int,
+                    files_only: bool) -> None:
         """Add to <files> what <directory> holds that <should_accept>
         takes, sorted, and then the same of the directories in it,
-        <depth> levels down."""
+        <depth> levels down; only its files, where <files_only> says
+        so."""
 
         try:
-            entries = os.listdir(directory)
+            with os.scandir(directory) as listing:
+                # What macOS writes beside each file is named like it,
+                # "._01.jpg" beside 01.jpg, and holds no page.
+                entries = [entry for entry in listing
+                           if not tools.is_finder_file(entry.name)]
         except OSError:
             log.warning('! ' + _('Could not open %s: Permission denied.'), directory)
             return
 
-        # What macOS writes beside each file is named like it, "._01.jpg"
-        # beside 01.jpg, and holds no page.
-        paths = [os.path.join(directory, entry) for entry in entries
-                 if not tools.is_finder_file(entry)]
-        found = [path for path in paths if should_accept(path)]
+        # What the listing knows of each entry costs nothing more to ask
+        # on Linux and Windows alike, where a stat of every page would.
+        found = [entry.path for entry in entries
+                 if (not files_only or _is_file(entry))
+                 and should_accept(entry.path)]
         FileProvider.sort_files(found)
         files.extend(found)
 
         if depth > 0:
-            below = [path for path in paths
-                     if not _hidden_folder(path)
-                     and os.path.isdir(path) and not os.path.islink(path)]
+            below = [entry.path for entry in entries
+                     if _is_folder(entry) and not _hidden_folder(entry.path)]
             tools.alphanumeric_sort(below)
             for path in below:
-                self.__list_into(files, path, should_accept, depth - 1)
+                self.__list_into(files, path, should_accept, depth - 1,
+                                 files_only)
 
     def next_directory(self, accept: "Callable[[], bool] | None" = None
                        ) -> bool:

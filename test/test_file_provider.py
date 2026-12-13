@@ -3,6 +3,7 @@ import os
 import shutil
 import sys
 import tempfile
+import unittest
 from unittest import mock
 
 from . import MComixTest, NORMAL_ZIP, get_testfile_path
@@ -297,6 +298,25 @@ class AFolderReadWithTheFoldersInItTest(MComixTest):
         self.assertEqual(['Manga/A.cbz'],
                          self._listed('Manga', FileProvider.ARCHIVES))
 
+    def test_only_files_are_pages_or_books(self) -> None:
+        """A folder named "02.jpg" was page 2, which could not be read,
+        and one named "Vol 2.cbz" a book that would not open."""
+        prefs['open folder tree as one book'] = True
+        self._touch('a/01.jpg', 'a/03.jpg', 'a/02.jpg/1.jpg',
+                    'a/Vol 1.cbz', 'a/Vol 2.cbz/1.cbz')
+        self.assertEqual(['a/01.jpg', 'a/03.jpg', 'a/02.jpg/1.jpg'],
+                         self._listed('a'))
+        self.assertEqual(['a/Vol 1.cbz', 'a/Vol 2.cbz/1.cbz'],
+                         self._listed('a', FileProvider.ARCHIVES))
+
+    @unittest.skipUnless(hasattr(os, 'mkfifo'), 'no named pipes')
+    def test_a_pipe_named_like_a_page_is_left_out(self) -> None:
+        """Read as a page, its header was waited for on the main thread,
+        and the window hung for good."""
+        self._touch('a/01.jpg')
+        os.mkfifo(os.path.join(self.root, 'a', '02.jpg'))
+        self.assertEqual(['a/01.jpg'], self._listed('a'))
+
     def test_a_hidden_folder_is_left_out(self) -> None:
         prefs['open folder tree as one book'] = True
         self._touch('a/1.jpg', 'a/.thumbnails/1.jpg', 'a/b/2.jpg')
@@ -317,14 +337,14 @@ class AFolderReadWithTheFoldersInItTest(MComixTest):
         prefs['open folder tree as one book'] = True
         self._touch('a/1.jpg', 'a/b/2.jpg', 'a/c/3.jpg')
         locked = os.path.join(self.root, 'a', 'b')
-        real_listdir = os.listdir
+        real_scandir = os.scandir
 
-        def listdir(path):
+        def scandir(path):
             if path == locked:
                 raise PermissionError(13, 'Permission denied', path)
-            return real_listdir(path)
+            return real_scandir(path)
 
-        with mock.patch('os.listdir', listdir):
+        with mock.patch('os.scandir', scandir):
             with self.assertLogs('mcomix', level='WARNING'):
                 self.assertEqual(['a/1.jpg', 'a/c/3.jpg'], self._listed('a'))
 
@@ -649,6 +669,6 @@ class UnreadableDirectoryTest(MComixTest):
         shutil.copy(get_testfile_path('images', 'blue.png'),
                     os.path.join(folder, 'blue.png'))
         provider = OrderedFileProvider(os.path.join(folder, 'blue.png'))
-        with mock.patch('os.listdir', side_effect=PermissionError(13, 'No')):
+        with mock.patch('os.scandir', side_effect=PermissionError(13, 'No')):
             with self.assertLogs('mcomix', level='WARNING'):
                 self.assertEqual([], provider.list_files())
