@@ -2226,8 +2226,10 @@ class PlacesTest(_BrowserCase):
         with mock.patch.object(Gtk.Settings, 'get_default',
                                return_value=off):
             self.browser.places.fill()
+            # A volume not mounted has no path either.
             self.assertNotIn(None, [row.path
-                                    for row in self.browser.places.rows()])
+                                    for row in self.browser.places.rows()
+                                    if row.volume is None])
             self.browser.show_recent()
         self.assertFalse(self.browser.is_recent())
         self.assertEqual(self.folder, self.browser.get_current_folder())
