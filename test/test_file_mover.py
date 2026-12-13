@@ -3,6 +3,8 @@
 import contextlib
 import errno
 import os
+import shutil
+import tempfile
 import types
 import unittest.mock
 
@@ -120,6 +122,34 @@ class FileMoverTest(MComixTest):
     def _volume_set(self):
         """The three volumes of Multivolume.rar in the source folder."""
         return copy_rar_set(self.source)
+
+    def test_a_move_to_another_real_file_system(self):
+        """Over a real border between file systems, not a patched one:
+        a rename there fails with "Invalid cross-device link", and so
+        does a copy made beside the source and renamed into place."""
+        elsewhere = None
+        for root in ('/dev/shm', tempfile.gettempdir()):
+            if os.path.isdir(root) and os.access(root, os.W_OK) \
+                    and os.stat(root).st_dev != os.stat(self.tmp_dir).st_dev:
+                elsewhere = tempfile.mkdtemp(prefix='file_mover.', dir=root)
+                break
+        if elsewhere is None:
+            self.skipTest('no second file system to move to')
+        self.addCleanup(shutil.rmtree, elsewhere)
+        self.assertFalse(file_mover.same_file_system(self.book, elsewhere))
+        for replace in (False, True):
+            with self.subTest(replace=replace):
+                if replace:
+                    with open(os.path.join(elsewhere, 'book.cbz'), 'wb') as handle:
+                        handle.write(b'something else')
+                    with open(self.book, 'wb') as handle:
+                        handle.write(b'x' * 1024)
+                moved = file_mover.move_file(self.book, elsewhere,
+                                             replace=replace)
+                with open(moved, 'rb') as handle:
+                    self.assertEqual(b'x' * 1024, handle.read())
+                self.assertFalse(os.path.exists(self.book))
+                self.assertEqual(['book.cbz'], os.listdir(elsewhere))
 
     def test_a_rar_set_moves_whole(self):
         """Its first volume is the book; the rest, left behind, were
