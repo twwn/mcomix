@@ -1,10 +1,13 @@
 """Tests for the properties of the books selected in the library."""
 
 import datetime
+import gc
 import os
 import shutil
 import tempfile
+import threading
 import unittest.mock
+import weakref
 
 from gi.repository import Gdk, Gtk
 
@@ -171,6 +174,37 @@ class BookPropertiesTest(MComixTest):
         dialog.reading.join(10)
         pump()
         self.assertNotIn('Night Watch', label_texts(page))
+
+    def test_a_dialog_closed_while_reading_goes_on_this_thread(self):
+        """The thread reading the ComicInfo.xml held the dialog, so a
+        dialog closed while it read was freed on that thread once it
+        was done, and GTK frees no window safely off the main thread."""
+        reading = threading.Event()
+        done = threading.Event()
+
+        def read(path):
+            reading.set()
+            done.wait(10)
+            return []
+
+        with unittest.mock.patch.object(book_properties, '_comicinfo_of',
+                                        read):
+            dialog = book_properties.BookPropertiesDialog(
+                None, self.backend, [self.books[0]])
+            thread = dialog.reading
+            self.assertTrue(reading.wait(10))
+            freed = []
+            weakref.finalize(
+                dialog, lambda: freed.append(threading.current_thread()))
+            dialog.destroy()
+            del dialog
+            try:
+                pump()
+                gc.collect()
+                self.assertEqual([threading.main_thread()], freed)
+            finally:
+                done.set()
+                thread.join(10)
 
     def test_no_password_is_asked_for(self):
         """The library never asks for a password: the archive is opened

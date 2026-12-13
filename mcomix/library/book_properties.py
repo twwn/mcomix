@@ -14,6 +14,7 @@ far they were read.
 import os
 import tempfile
 import threading
+import weakref
 
 from gi.repository import GdkPixbuf, GLib, Gtk
 
@@ -41,6 +42,24 @@ if TYPE_CHECKING:
 #: How dates are written on the page, as the main window's Properties
 #: write a file's.
 _DATE = '%Y-%m-%d, %H:%M:%S'
+
+
+def _read_comicinfo(dialog: "weakref.ref[BookPropertiesDialog]",
+                    path: str) -> None:
+    """Read what the ComicInfo.xml in the book at <path> says, on a
+    thread of its own, and hand it to <dialog> on the main thread."""
+    described = _comicinfo_of(path)
+    if described:
+        GLib.idle_add(_hand_comicinfo, dialog, described)
+
+
+def _hand_comicinfo(dialog: "weakref.ref[BookPropertiesDialog]",
+                    described: list[tuple[str, str]]) -> bool:
+    """Show <described> in <dialog>, if it is still there."""
+    shown = dialog()
+    if shown is not None:
+        shown._show_comicinfo(described)
+    return GLib.SOURCE_REMOVE
 
 
 class BookPropertiesDialog(Dialog):
@@ -116,26 +135,21 @@ class BookPropertiesDialog(Dialog):
             # The book need not be open, so the file comes out of the
             # archive here; off the main thread, since a large RAR or 7z
             # archive takes a while to list.
+            # The thread holds the dialog by a weak reference alone:
+            # holding the dialog, it freed one closed while it read, and
+            # GTK frees no window safely off the main thread.
             self.reading = threading.Thread(
-                target=self._read_comicinfo, args=(book.path,),
+                target=_read_comicinfo, args=(weakref.ref(self), book.path),
                 name='Book properties')
             self.reading.start()
 
-    def _read_comicinfo(self, path: str) -> None:
-        """Read what the ComicInfo.xml in the book at <path> says, on a
-        thread of its own, and hand it to the main thread."""
-        described = _comicinfo_of(path)
-        if described:
-            GLib.idle_add(self._show_comicinfo, described)
-
-    def _show_comicinfo(self, described: list[tuple[str, str]]) -> bool:
+    def _show_comicinfo(self, described: list[tuple[str, str]]) -> None:
         """Put the rows of <described> above the book's file's, as the
         main window's Archive tab does; nothing once the dialog has
         closed."""
         if self.get_realized():
             self.page.set_secondary_info(
                 [*properties_dialog.comicinfo_rows(described), *self._rows])
-        return GLib.SOURCE_REMOVE
 
     def _describe_books(self, library: "backend._LibraryBackend",
                         books: "Sequence[backend_types._Book]") -> None:
