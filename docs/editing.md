@@ -18,13 +18,11 @@ The archive on disk is untouched until the changes are written.
   - On Windows, a character Windows refuses in a file name (`: * ? " < > |`) becomes `_`, as in the names of an opened archive.
   - Renaming can change the book's order next time it opens, since an archive is ordered by name.
   - In a folder of images the file is renamed at once; a name a file that is not a page already has is refused.
+  - A name another page holds is flagged in the dialog, with two choices: "Swap the names", which gives that page this page's old name, and "Replace", which gives this page the name and takes the other page out of the book. In a folder of images "Replace" writes over its file.
 - "Save rotation to file", in the page's menu, turns a JPEG picture in its file as the page is shown turned by hand, without loss, and the page then shows upright by itself in any viewer.
   - Where the picture's size lets them, its compressed blocks are turned with `jpegtran` ([Install](install.md#requirements); the Windows packages and the Flatpak bring it). Otherwise only its Exif orientation tag is turned; with "Automatically rotate images according to their metadata" off MComix would not show that turn, so it refuses and says why.
   - In a folder of images the file is written at once. In an archive the page is turned for the next save, and "Edit → Undo" gives back the page and its turn.
   - Not offered for other formats, in an archive MComix cannot write, with "Keep transformation" on, or in continuous mode.
-- A name another page holds is flagged in the dialog, with two choices:
-  - "Swap the names": that page gets this page's old name.
-  - "Replace": this page gets the name, and the other page leaves the book. In a folder of images its file is written over.
 - CTRL+SHIFT and a click, on a page or its thumbnail, marks that page, drawn with a dashed outline; the next such click swaps the two. Clicking the marked page again unmarks it.
   The same keys drag one page onto the other, in double page mode or among the thumbnails.
 - "Delete page", in the page's menu, removes that page; "Edit → Undo" puts it back.
@@ -48,7 +46,8 @@ The archive on disk is untouched until the changes are written.
 - "Import" adds images from disk.
 - A page dragged out of "Images" is copied to where it is dropped: another MComix's archive editor, or a file manager. With several pages selected, a drag from one of them takes them all.
 - Hold Shift as you drop to move the pages instead: they leave this book, and Undo puts them back.
-- "Copy pages", in the page's right-click menu, or CTRL+C, puts the selected pages on the clipboard as files. "Paste", or CTRL+V, adds the files on the clipboard after the last page selected, or at the end: pages copied in another MComix, files copied in a file manager, or a picture, such as one "Copy page" copied.
+- "Copy pages" (CTRL+C), in the page's right-click menu, puts the selected pages on the clipboard as files.
+- "Paste" (CTRL+V) adds what the clipboard holds after the last page selected, or at the end: pages copied in another MComix, files copied in a file manager, or a picture, such as one "Copy page" copied.
 - Pictures dropped on "Images", from another MComix or a file manager, go in before the page they are dropped on; one undo takes them out again. MComix keeps its own copies of them until the book closes.
 - CTRL+Z undoes, CTRL+Y or CTRL+SHIFT+Z redoes.
 - "Apply" hands the new page list to the main window, to read before saving; nothing is written yet. It is then a change to the book like any other: Undo in the main window takes it back, and leaving the book offers to write it.
@@ -58,12 +57,13 @@ The archive on disk is untouched until the changes are written.
 
 ## Writing the changes
 
-- MComix offers to write the archive after any change made to the pages in the main window, and when a book with pages picked out is left. A change applied from the archive editor is offered on the way out.
-- A change not yet written is offered again on the way out: closing the book, opening another (also by turning past the last page), and quitting.
+- MComix offers to write the archive after any change made to the pages in the main window, and when a book with pages picked out is left.
+- A change not yet written, one applied from the archive editor too, is offered on the way out: closing the book, opening another (also by turning past the last page), and quitting.
 - Each offer can be answered for good, and that answer also stands on the way out. Take it back under "Prompts answered for good" in the preferences.
 - Nothing is asked when every change was undone, when the book was saved after its last change, or when MComix deleted the archive.
 - An archive another program has written since the book was opened is not written over unasked: what that program changed would be lost. "Cancel" leaves it as it is, and on the way out keeps the book open.
-- A save that takes more than half a second shows its progress, and "Cancel" stops it. The archive on disk is then left as it was, and the changes stay to be written later. Cancelling a save made on the way out keeps the book open. A book closed or opened meanwhile waits for the save.
+- A save that takes more than half a second shows its progress. "Cancel" leaves the archive on disk as it was and the changes to be written later; on the way out it also keeps the book open.
+- A book closed or opened during a save waits for it.
 - Deleting the open file takes it out of the recent files and the library. Bookmarks in it are asked about first.
 - A RAR book in volumes is deleted, moved or renamed whole: name.part1.rar and every volume after it. A new name keeps the numbering: "New" renames the set New.part1.rar, New.part2.rar, …
 - Once the file is gone, the next one in its folder opens, or the last one. A file that could not be deleted stays open, on the same page.
