@@ -182,6 +182,16 @@ def _content_text(content: str) -> str:
             or Gio.content_type_get_description(content))
 
 
+def _common_start(names: list[str]) -> str:
+    """The longest text each of <names> begins with: what
+    os.path.commonprefix() answered, which Python 3.15 deprecates."""
+    first, last = min(names), max(names)
+    for index, (one, other) in enumerate(zip(first, last)):
+        if one != other:
+            return first[:index]
+    return first
+
+
 def _size_key(info: Gio.FileInfo) -> int:
     return 0 if is_folder(info) else info.get_size()
 
@@ -2984,7 +2994,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
             return False
         if not matches:
             return False
-        common = os.path.commonprefix([name for name, _folder in matches])
+        common = _common_start([name for name, _folder in matches])
         if len(matches) == 1 and matches[0][1]:
             common = os.path.join(common, '')
         if len(common) <= len(partial):
