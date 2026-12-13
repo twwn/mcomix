@@ -194,7 +194,8 @@ class ManualTest(unittest.TestCase):
     label is on is the pages' business, that it is on one is this test's.
     """
 
-    PAGES = ('reading.md', 'editing.md', 'library.md')
+    PAGES = ('reading.md', 'editing.md', 'library.md',
+             'free-up-space.md', 'duplicates.md')
 
     #: Each default the page quotes, against the preference holding it.
     QUOTED_DEFAULTS = (
