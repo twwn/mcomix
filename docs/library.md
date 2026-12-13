@@ -198,7 +198,7 @@ Right-click the books for these entries:
 | "Open without closing library" | Opens them and keeps the library window |
 | "Mark as read", "Mark as unread" | See above |
 | "Add…", "Add to collection", "Move to collection" | See above |
-| "Copy" (CTRL+C) | Puts a single book's path and cover on the clipboard |
+| "Copy" (CTRL+C) | Puts the books on the clipboard, for a file manager to paste, with their paths; one book's cover too |
 | "Open containing folder" | Shows a single book in the file manager |
 | "Rename" (F2 or SHIFT+F2) | Renames a single book's file: see below |
 | "Move to" | Moves the selected books into another folder: see below |

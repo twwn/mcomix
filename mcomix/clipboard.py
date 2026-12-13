@@ -17,10 +17,11 @@ if TYPE_CHECKING:
 
 class Clipboard:
 
-    """Copying the open page to the system clipboard.
+    """Copying the open page, or the library's books, to the system
+    clipboard.
 
-    Nothing here reads the clipboard: MComix copies a page out of
-    itself and never pastes one in.
+    Nothing here reads the clipboard: MComix copies a page or a book out
+    of itself and never pastes one in.
     """
 
     def __init__(self, window: "main.MainWindow") -> None:
@@ -34,10 +35,25 @@ class Clipboard:
         # of targets set one at a time, so offer both and leave whoever
         # pastes to take the one it understands.
         self._clipboard.set_content(Gdk.ContentProvider.new_union([
-            Gdk.ContentProvider.new_for_value(text),
-            widgets.content(Gdk.Texture.__gtype__,
-                            image_tools.pixbuf_to_texture(pixbuf)),
-        ]))
+            Gdk.ContentProvider.new_for_value(text), self._image(pixbuf)]))
+
+    def copy_files(self, paths: Sequence[str],
+                   pixbuf: GdkPixbuf.Pixbuf | None = None) -> None:
+        """Put <paths> on the clipboard as the files themselves and as
+        text, and <pixbuf> with them where there is one: a file manager
+        pastes the files, a text field the paths and an image editor the
+        picture."""
+        providers = [widgets.paths_content(paths)]
+        if pixbuf is not None:
+            providers.append(self._image(pixbuf))
+        self._clipboard.set_content(
+            Gdk.ContentProvider.new_union(providers))
+
+    @staticmethod
+    def _image(pixbuf: GdkPixbuf.Pixbuf) -> Gdk.ContentProvider:
+        """What offers <pixbuf> to whoever pastes an image."""
+        return widgets.content(Gdk.Texture.__gtype__,
+                               image_tools.pixbuf_to_texture(pixbuf))
 
     def copy_page(self, *args: object) -> None:
         """Put the open page on the clipboard, as an image and as a path.

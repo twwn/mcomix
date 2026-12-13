@@ -2231,12 +2231,33 @@ class CopyBookTest(_OneBookTest):
         area._covers.select_only(0)
         pump()
         clipboard = self.dialog.main_window.clipboard
-        with unittest.mock.patch.object(clipboard, 'copy') as copy:
+        with unittest.mock.patch.object(clipboard, 'copy_files') as copy:
             area._popup_actions.activate_action('copy-to-clipboard', None)
         copy.assert_called_once()
-        path, cover = copy.call_args.args
-        self.assertEqual(self.path, path)
+        paths, cover = copy.call_args.args
+        self.assertEqual([self.path], paths)
         self.assertIsInstance(cover, GdkPixbuf.Pixbuf)
+
+    def test_copy_puts_several_books_on_the_clipboard(self):
+        """It was greyed out for more than one book: the files could not
+        be pasted into a file manager together."""
+        other = os.path.join(self.tmp_dir, 'Other.cbz')
+        shutil.copy(self.path, other)
+        self.dialog.backend.add_book(other)
+        area = self.dialog.book_area
+        area.display_covers(constants.COLLECTION_ALL)
+        pump()
+        area._covers.selection.select_all()
+        pump()
+        self.assertTrue(
+            area._popup_actions.lookup_action('copy-to-clipboard')
+            .get_enabled())
+        clipboard = self.dialog.main_window.clipboard
+        with unittest.mock.patch.object(clipboard, 'copy_files') as copy:
+            area._popup_actions.activate_action('copy-to-clipboard', None)
+        paths, cover = copy.call_args.args
+        self.assertEqual({self.path, other}, set(paths))
+        self.assertIsNone(cover)
 
 
 class CoverScaleTest(_OneBookTest):

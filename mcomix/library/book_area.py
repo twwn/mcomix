@@ -1711,16 +1711,20 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         dialog.run_async(answered)
 
     def _copy_selected(self, *args: object) -> None:
-        """ Copies the currently selected item to clipboard. """
+        """Put the books selected on the clipboard, as files a file
+        manager pastes and as their paths, and one book's cover with
+        them."""
         selected = self._selected_items()
-        if len(selected) == 1:
-            item = selected[0]
-            # The cover as a pixbuf, which is what the clipboard takes;
-            # the cell holds it as a texture.  _get_pixbuf() answers
-            # from the cache, so this costs nothing that was not
-            # already paid.
-            self._library.main_window.clipboard.copy(item.path,
-                                                 self._get_pixbuf(item.uid))
+        if not selected:
+            return
+        # The cover as a pixbuf, which is what the clipboard takes; the
+        # cell holds it as a texture.  _get_pixbuf() answers from the
+        # cache, so this costs nothing that was not already paid.  Of
+        # several books no one cover stands for all.
+        pixbuf = (self._get_pixbuf(selected[0].uid) if len(selected) == 1
+                  else None)
+        self._library.main_window.clipboard.copy_files(
+            [item.path for item in selected], pixbuf)
 
     def _show_selected_in_folder(self, *args: object) -> None:
         """Show the one book selected in the file manager, as the main
@@ -1904,7 +1908,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         self._set_sensitive('cleanup', collection is not None)
         self._set_sensitive('remove-from-collection',
                             books_selected and not is_listed)
-        self._set_sensitive('copy-to-clipboard', len(selected) == 1)
+        self._set_sensitive('copy-to-clipboard', books_selected)
         self._set_sensitive('open-new-window', len(selected) == 1)
         self._set_sensitive('open-containing-folder', len(selected) == 1)
         self._set_sensitive('rename', len(selected) == 1)

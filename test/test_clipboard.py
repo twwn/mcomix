@@ -223,3 +223,25 @@ class ClipboardFormatsTest(MComixTest):
         mime_types = provider.ref_formats().union_serialize_mime_types()
         self.assertTrue(mime_types.contain_mime_type('image/png'))
         self.assertTrue(mime_types.contain_mime_type('text/plain'))
+
+    def _copied_files(self, paths, pixbuf=None):
+        """What copy_files() offers, by its MIME types."""
+        clipboard = Clipboard.__new__(Clipboard)
+        clipboard._clipboard = unittest.mock.Mock()
+        clipboard.copy_files(paths, pixbuf)
+        provider, = clipboard._clipboard.set_content.call_args.args
+        return provider.ref_formats().union_serialize_mime_types()
+
+    def test_books_are_offered_as_files_and_as_text(self):
+        """A file manager pastes the files themselves, a text field
+        their paths; with no cover there is no picture to paste."""
+        mime_types = self._copied_files(['/books/a.cbz', '/books/b.cbz'])
+        self.assertTrue(mime_types.contain_mime_type('text/uri-list'))
+        self.assertTrue(mime_types.contain_mime_type('text/plain'))
+        self.assertFalse(mime_types.contain_mime_type('image/png'))
+
+    def test_one_book_is_offered_with_its_cover(self):
+        mime_types = self._copied_files(['/books/a.cbz'],
+                                        solid_pixbuf(4, 3, 0x336699FF))
+        self.assertTrue(mime_types.contain_mime_type('text/uri-list'))
+        self.assertTrue(mime_types.contain_mime_type('image/png'))

@@ -1410,7 +1410,7 @@ class MenuTest(_BrowserCase):
                         if isinstance(each, Gtk.DragSource))
                     self.assertEqual(Gdk.DragAction.COPY,
                                      source.get_actions())
-                    with mock.patch.object(file_browser, '_paths_content',
+                    with mock.patch.object(widgets, 'paths_content',
                                            side_effect=lambda paths: paths):
                         self.assertEqual(
                             carried,

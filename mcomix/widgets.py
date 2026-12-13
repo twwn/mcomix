@@ -4,8 +4,10 @@ import weakref
 
 from gi.repository import Gdk, Gio, GLib, GObject, Graphene, Gtk
 
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from typing import cast
+
+from mcomix import i18n
 
 
 class Chooser[V](Gtk.DropDown):
@@ -339,6 +341,18 @@ def display() -> Gdk.Display:
     if opened is None:
         raise RuntimeError('MComix is running without a display.')
     return opened
+
+
+def paths_content(paths: Sequence[str]) -> Gdk.ContentProvider:
+    """What offers <paths> as the files themselves, which a file manager
+    pastes, as GTK's chooser copies them, and as text, a line each,
+    which a text field takes."""
+    files = Gdk.FileList.new_from_list(
+        [Gio.File.new_for_path(path) for path in paths])
+    return Gdk.ContentProvider.new_union([
+        Gdk.ContentProvider.new_for_value(files),
+        Gdk.ContentProvider.new_for_value(
+            '\n'.join(i18n.to_display_string(path) for path in paths))])
 
 
 def content(gtype: GObject.GType, value: "GObject.Object | Gio.File"

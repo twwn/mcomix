@@ -513,19 +513,7 @@ def _drag_prepare(source: Gtk.DragSource, _x: float, _y: float
             or cell.position == Gtk.INVALID_LIST_POSITION:
         return None
     paths = browser.dragged_paths(cell.position)
-    return _paths_content(paths) if paths else None
-
-
-def _paths_content(paths: list[str]) -> Gdk.ContentProvider:
-    """What offers <paths> as the files themselves, which a file manager
-    pastes, as GTK's chooser copies them, and as text, a line each,
-    which a text field takes."""
-    files = Gdk.FileList.new_from_list(
-        [Gio.File.new_for_path(path) for path in paths])
-    return Gdk.ContentProvider.new_union([
-        Gdk.ContentProvider.new_for_value(files),
-        Gdk.ContentProvider.new_for_value(
-            '\n'.join(i18n.to_display_string(path) for path in paths))])
+    return widgets.paths_content(paths) if paths else None
 
 
 def _hidden_info(info: Gio.FileInfo) -> bool:
@@ -1260,7 +1248,7 @@ class _Places(Gtk.Box):
     def _copy(self, *_args: object) -> None:
         path = self._clicked_path()
         if path is not None:
-            self.get_clipboard().set_content(_paths_content([path]))
+            self.get_clipboard().set_content(widgets.paths_content([path]))
 
     def _dropped(self, _target: Gtk.DropTarget, files: Gdk.FileList,
                  _x: float, _y: float) -> bool:
@@ -2982,7 +2970,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
     def _copy_path(self, *_args: object) -> None:
         paths = self.copied_paths()
         if paths:
-            self.get_clipboard().set_content(_paths_content(paths))
+            self.get_clipboard().set_content(widgets.paths_content(paths))
 
     def _toggle(self, name: str, state: bool,
                 chosen: Callable[[bool], None]) -> Gio.SimpleAction:
