@@ -19,9 +19,7 @@ python3 -m venv --system-site-packages .venv
 
 ## Checks
 
-What must pass before a commit.
-
-Three checks, clean before every commit, as CI runs them:
+What must pass before a commit: three checks, as CI runs them.
 
 ```bash
 xvfb-run -a .venv/bin/python -m pytest test/ -n auto
@@ -115,9 +113,7 @@ A test that leaves a thread running that is not a daemon fails with "left runnin
 
 ## Writing code
 
-Lessons from earlier refactors and speed-ups.
-
-What the refactors and speed-ups of the program taught, so it is not written again:
+What earlier refactors and speed-ups taught, so it is not written again.
 
 - GTK 4 sets these already: a widget is visible from the start (windows and popovers aside), a window is resizable, a label is centred both ways, a scrolled window shows its scroll bars as needed. Set them only to undo something.
 - A `Gio.Menu` item shows no tooltip.
