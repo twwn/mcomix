@@ -79,6 +79,22 @@ class DjvuExternalTest(MComixTest):
         self.assertGreater(blue, 150)
         self.assertLess(red, 80)
 
+    def test_a_page_drawn_for_a_box_is_drawn_to_fit_it(self):
+        """A cover took the page at the scan's own resolution, 2480 by
+        3508 pixels for an A4 page at 300 dpi, only to scale it down."""
+        archive = djvu_external.DjvuArchive(self.djvu)
+        destination = os.path.join(self.tmp_dir, 'out')
+        archive.extract_for_box('2.tif', destination, (20, 20))
+        with Image.open(os.path.join(destination, '2.tif')) as page:
+            self.assertEqual(20, max(page.size), page.size)
+
+    def test_a_page_smaller_than_the_box_is_drawn_at_its_own_size(self):
+        archive = djvu_external.DjvuArchive(self.djvu)
+        destination = os.path.join(self.tmp_dir, 'out')
+        archive.extract_for_box('2.tif', destination, (500, 500))
+        with Image.open(os.path.join(destination, '2.tif')) as page:
+            self.assertEqual((40, 60), page.size)
+
     def test_a_document_that_cannot_be_read_lists_no_pages(self):
         damaged = os.path.join(self.tmp_dir, 'damaged.djvu')
         with open(self.djvu, 'rb') as whole, open(damaged, 'wb') as cut:
