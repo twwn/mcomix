@@ -48,7 +48,7 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 
 ## Go to a page
 
-- "Go → Go to page" (G) lists the chapters a book names, where it names any, and goes to the one picked.
+- "Go → Go to page…" (G) lists the chapters a book names, where it names any, and goes to the one picked.
 - Typing in the list finds a chapter by any part of its title.
 - An EPUB names its chapters in its table of contents, a PDF in its outline, a ComicInfo.xml by the bookmarks of its pages.
 - "Go → Back" (CTRL+[) returns to the page a jump left.

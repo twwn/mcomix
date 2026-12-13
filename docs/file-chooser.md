@@ -4,7 +4,7 @@
 
 <sub>The pages are from "The Potion of Flight", episode 1 of [Pepper&Carrot](https://www.peppercarrot.com/) by David Revoy, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled down.</sub>
 
-"File → Open" and the library's "Add…" list files in a browser of MComix' own, with a preview beside it.
+"File → Open…" and the library's "Add…" list files in a browser of MComix' own, with a preview beside it.
 Saving a page, the editor's "Save As" and "Import", "Move to → Other folder…" and choosing a folder use the desktop's own file dialog instead.
 
 ## Places
