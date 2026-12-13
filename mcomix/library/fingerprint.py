@@ -231,8 +231,7 @@ def picture_of(file: io.BytesIO) -> tuple[bytes, tuple[int, int]]:
         page.draft('L', (_WORKING_SIDE, _WORKING_SIDE))
         if page.mode == 'I' or page.mode.startswith('I;16'):
             grey = _in_eight_bits(page)
-        elif page.mode in ('RGBA', 'LA', 'PA') \
-                or 'transparency' in page.info:
+        elif page.has_transparency_data:
             flat = Image.new('RGBA', page.size, 'white')
             flat.alpha_composite(page.convert('RGBA'))
             grey = flat.convert('L')
