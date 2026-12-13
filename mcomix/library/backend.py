@@ -46,6 +46,9 @@ if TYPE_CHECKING:
 #: thumbnails are: WebP takes a fifth of the room.
 _COVERS_STORED_AS = 'webp'
 
+#: The columns of a book row, in the order of _Book's fields.
+_BOOK_COLUMNS = 'id, name, path, pages, format, size, added'
+
 
 def _name_order(name: str) -> tools.NaturalKey:
     """The key collections are put in order by: their names as a
@@ -365,14 +368,7 @@ class _LibraryBackend:
         if not backend_types.storable(path):
             return None
 
-        book = self.fetchone('''select id, name, path, pages, format,
-                                       size, added
-                                from book where path = ?''', (path,))
-
-        if book:
-            return backend_types._Book(*book)
-        else:
-            return None
+        return self._book_where('path = ?', path)
 
     def get_book_of_file(self, path: str) -> backend_types._Book | None:
         """Return the book whose file <path> leads to, or None if the
@@ -403,8 +399,8 @@ class _LibraryBackend:
         if not found.st_ino:
             return None
         for row in self.fetchall(
-                'select id, name, path, pages, format, size, added '
-                'from book where size = ? and path != ? order by id',
+                'select %s from book where size = ? and path != ? '
+                'order by id' % _BOOK_COLUMNS,
                 (found.st_size, path)):
             try:
                 other = os.stat(row[2])
@@ -418,14 +414,15 @@ class _LibraryBackend:
         """Return the book with <id>, or None if the library has no
         such book."""
 
-        book = self.fetchone('''select id, name, path, pages, format,
-                                       size, added
-                                from book where id = ?''', (id,))
+        return self._book_where('id = ?', id)
 
-        if book:
-            return backend_types._Book(*book)
-        else:
-            return None
+    def _book_where(self, condition: str, value: int | str
+                    ) -> backend_types._Book | None:
+        """The book whose row meets <condition> on <value>, a column
+        that is unique, or None."""
+        row = self.fetchone('select %s from book where %s'
+                            % (_BOOK_COLUMNS, condition), (value,))
+        return backend_types._Book(*row) if row else None
 
     def last_read_times(self) -> dict[int, str]:
         """When each book read was last read, by book id, as the recent
