@@ -41,6 +41,18 @@ class ColumnListViewTest(MComixTest):
     def _names(self):
         return [row.name for row in self.view.each_row()]
 
+    def test_the_heading_row_can_be_hidden_and_shown_again(self):
+        """GTK builds the heading row as the view's first child, named
+        "header"; hiding it leaves the rows."""
+        header = self.view.get_first_child()
+        self.assertEqual('header', header.get_css_name())
+        self.assertIn('Name', label_texts(header))
+        self.view.set_headers_visible(False)
+        self.assertFalse(header.get_visible())
+        self.assertEqual(list(self.NAMES), self._names())
+        self.view.set_headers_visible(True)
+        self.assertTrue(header.get_visible())
+
     def _present(self, view):
         """Put <view> on screen, so that it draws cells to look at."""
         scroller = Gtk.ScrolledWindow()
