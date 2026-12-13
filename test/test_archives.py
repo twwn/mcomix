@@ -1097,6 +1097,37 @@ class TarUpdatedMemberTest(MComixTest):
             self.assertEqual(b'new', page.read())
 
 
+class TarLinkTest(MComixTest):
+
+    """A link in a tarball to a picture the tarball does not hold:
+    extracting it raised, which ended the extraction, and every page
+    after it stayed missing."""
+
+    def test_a_link_to_nothing_held_is_left_out(self):
+        path = os.path.join(self.tmp_dir, 'linked.tar')
+        with tarfile.open(path, 'w') as archive:
+            for name, content in (('01.png', b'one'), ('03.png', b'three')):
+                info = tarfile.TarInfo(name)
+                info.size = len(content)
+                archive.addfile(info, io.BytesIO(content))
+            for name, target in (('02.png', '../shared/02.png'),
+                                 ('04.png', '01.png')):
+                info = tarfile.TarInfo(name)
+                info.type = tarfile.SYMTYPE
+                info.linkname = target
+                archive.addfile(info)
+        handler = tar.TarArchive(path)
+        try:
+            names = handler.list_contents()
+            self.assertEqual(['01.png', '03.png', '04.png'], names)
+            extracted = list(handler.iter_extract(names, self.tmp_dir))
+        finally:
+            handler.close()
+        self.assertEqual(['01.png', '03.png', '04.png'], extracted)
+        with open(os.path.join(self.tmp_dir, '04.png'), 'rb') as page:
+            self.assertEqual(b'one', page.read())
+
+
 class TarCaseBlindTest(MComixTest):
 
     def test_names_that_differ_only_in_case_are_two_pages(self):

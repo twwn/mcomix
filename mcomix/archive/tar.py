@@ -84,6 +84,7 @@ class TarArchive(archive_base.NonUnicodeArchive):
         self.close()
         self.tar = tarfile.open(self.archive, open_mode(read_magic(self.archive)))
         members = []
+        links: dict[str, str] = {}
         while True:
             info = self.tar.next()
             if info is None:
@@ -94,8 +95,20 @@ class TarArchive(archive_base.NonUnicodeArchive):
                 # can extract - opening one for writing raises - so the
                 # listing does not offer them.
                 continue
+            if info.issym():
+                links[info.name] = os.path.normpath(
+                    os.path.join(os.path.dirname(info.name), info.linkname))
+            elif info.islnk():
+                links[info.name] = os.path.normpath(info.linkname)
             members.append(info.name)
             self._dates[info.name] = float(info.mtime)
+        # A link to a name the tarball does not hold - a folder tarred
+        # with a link to a picture outside it - has nothing to extract:
+        # extractfile() raises for it, which ended the whole extraction,
+        # and every page after it stayed missing.
+        held = {os.path.normpath(name) for name in members}
+        members = [name for name in members
+                   if name not in links or links[name] in held]
         # A name stored twice is a file updated in place: "tar -r" and
         # "tar -u" append the new version, and the later member is what
         # tar extracts and what extractfile() hands out by that name.
