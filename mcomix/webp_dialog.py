@@ -30,7 +30,6 @@ import math
 import os
 import shutil
 import tempfile
-import threading
 import time
 
 from gi.repository import GLib, Gtk, Pango
@@ -45,14 +44,11 @@ from mcomix import page_shrink
 from mcomix import tools
 from mcomix import webp_books
 from mcomix import widgets
-from mcomix.dialog import Dialog, Response
+from mcomix.dialog import Dialog, Response, WorkDialog
 from mcomix.i18n import _
 from mcomix.preferences import prefs
 
 from collections.abc import Callable, Sequence
-
-#: How often the progress is brought up to date, in milliseconds.
-_TICK_MS = 250
 
 #: How long the books must have been worked on before a time left is
 #: guessed, in seconds: the first books say little about the rest.
@@ -233,7 +229,7 @@ def stopped_line(count: int) -> str:
         'Stopped with %d books not yet looked at', count) % count
 
 
-class _ProgressDialog(Dialog):
+class _ProgressDialog(WorkDialog):
 
     """How far the books are, with a Stop button; the summary once
     they are done."""
@@ -268,7 +264,6 @@ class _ProgressDialog(Dialog):
         self._written = written
         self._finished_with = finished
         self._select = select
-        self._stop = threading.Event()
         # Written by the thread, read by the tick; a read between two
         # writes is a moment out of date, nothing worse.
         #: The books handed over, and how far each book is.
@@ -314,15 +309,7 @@ class _ProgressDialog(Dialog):
             box.append(widget)
         widgets.pack(self.get_content_area(), box, True, True, 0)
 
-        self._tick = GLib.timeout_add(_TICK_MS, self._show_progress)
-        self._show_progress()
-        # Closed with the library: stop.  On unrealize, not destroy, which
-        # GTK 4 emits again where the wrapper is finally collected - at
-        # the interpreter's exit, which a Python handler then crashes.
-        self.connect('unrealize', lambda dialog: dialog._stop.set())
-        self._thread = threading.Thread(target=self._run,
-                                        name='webp-books')
-        self._thread.start()
+        self._start_work(self._run, 'webp-books')
         self.set_visible(True)
 
     def _books_at_once(self) -> int:
@@ -577,17 +564,13 @@ class _ProgressDialog(Dialog):
         elif response == _SELECT and self._select is not None:
             self._select(self.faulty())
             self.destroy()
-        elif self._thread.is_alive():
-            self._stop.set()
-            self.set_response_sensitive(Response.CANCEL, False)
         else:
-            self.destroy()
+            self._stop_or_close()
 
     def _finished(self) -> bool:
         """Put the summary up in the progress' place, once the thread
         is done."""
-        GLib.source_remove(self._tick)
-        self._thread.join()
+        self._ended()
         lines = [self._done_line()]
         damaged = self._damaged()
         if damaged:

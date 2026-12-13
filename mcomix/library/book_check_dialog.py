@@ -11,7 +11,6 @@ move, repair or remove together.  Stop lists what was found so far.
 
 import concurrent.futures
 import os
-import threading
 
 from gi.repository import GLib, Gtk, Pango
 
@@ -19,15 +18,12 @@ from mcomix import i18n
 from mcomix import log
 from mcomix import tools
 from mcomix import widgets
-from mcomix.dialog import Dialog, Response
+from mcomix.dialog import Response, WorkDialog
 from mcomix.i18n import _
 from mcomix.library import book_check
 from mcomix.preferences import prefs
 
 from collections.abc import Callable, Mapping
-
-#: How often the progress is brought up to date, in milliseconds.
-_TICK_MS = 250
 
 #: How large the window opens, in pixels.
 _SIZE = (520, 460)
@@ -36,7 +32,7 @@ _SIZE = (520, 460)
 _SELECT = Response.ACCEPT
 
 
-class BookCheckDialog(Dialog):
+class BookCheckDialog(WorkDialog):
 
     """How far the check is, with a Stop button; the books that cannot
     be read in full once it is done."""
@@ -51,7 +47,6 @@ class BookCheckDialog(Dialog):
                          transient_for=parent, destroy_with_parent=True)
         self._paths = list(books.values())
         self._select = select
-        self._stop = threading.Event()
         #: Written by the thread, read by the tick.
         self._done = 0
         #: The books found, to how, in the order they are shown.
@@ -76,12 +71,7 @@ class BookCheckDialog(Dialog):
         self._box.append(self._bar)
         widgets.pack(self.get_content_area(), self._box, True, True, 0)
 
-        self._tick = GLib.timeout_add(_TICK_MS, self._show_progress)
-        self._show_progress()
-        # On unrealize, not destroy: see webp_dialog.
-        self.connect('unrealize', lambda dialog: dialog._stop.set())
-        self._thread = threading.Thread(target=self._run, name='book check')
-        self._thread.start()
+        self._start_work(self._run, 'book check')
         self.set_visible(True)
 
     def _run(self) -> None:
@@ -125,22 +115,18 @@ class BookCheckDialog(Dialog):
         self._bar.set_fraction(self._done / count if count else 1.0)
         return GLib.SOURCE_CONTINUE
 
-    def _response(self, dialog: Dialog, response: int) -> None:
+    def _response(self, dialog: WorkDialog, response: int) -> None:
         if response == _SELECT:
             self._select(list(self.found))
             self.destroy()
-        elif self._thread.is_alive():
-            self._stop.set()
-            self.set_response_sensitive(Response.CANCEL, False)
         else:
-            self.destroy()
+            self._stop_or_close()
 
     def _finished(self, found: dict[str, book_check.Checked],
                   unchecked: dict[str, str]) -> bool:
         """Put the books found up in the progress' place, once the
         thread is done."""
-        GLib.source_remove(self._tick)
-        self._thread.join()
+        self._ended()
         order = {path: index for index, path in enumerate(self._paths)}
         self.found = dict(sorted(found.items(),
                                  key=lambda item: order[item[0]]))

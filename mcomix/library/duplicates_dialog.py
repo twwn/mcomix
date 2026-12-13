@@ -35,7 +35,7 @@ from mcomix import image_tools
 from mcomix import message_dialog
 from mcomix import tools
 from mcomix import widgets
-from mcomix.dialog import Dialog, Response
+from mcomix.dialog import Dialog, Response, WorkDialog
 from mcomix.i18n import _
 from mcomix.library import duplicates
 from mcomix.library import fingerprint
@@ -46,9 +46,6 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from mcomix.library.backend import _LibraryBackend
-
-#: How often the progress is brought up to date, in milliseconds.
-_TICK_MS = 250
 
 #: The side of the square a cover is shrunk to fit, in pixels.
 _COVER_SIDE = 64
@@ -91,7 +88,7 @@ _LIKENESS = {
 }
 
 
-class DuplicatesDialog(Dialog):
+class DuplicatesDialog(WorkDialog):
 
     """How far the reading of the books is, with a Stop button; the
     groups of copies once they are found."""
@@ -122,8 +119,7 @@ class DuplicatesDialog(Dialog):
         self._trash = trash
         self._delete = delete
         self._collected = collected
-        #: Set by Stop: no other book is read.
-        self._stop = threading.Event()
+        # Stop sets <_stop>: no other book is read.
         #: Set as the window goes: nothing more is done at all.
         self._closing = threading.Event()
         #: Set by Stop while the books are compared, and as the window
@@ -188,16 +184,10 @@ class DuplicatesDialog(Dialog):
         self._box.append(self._bar)
         widgets.pack(self.get_content_area(), self._box, True, True, 0)
 
-        self._tick = GLib.timeout_add(_TICK_MS, self._show_progress)
-        self._show_progress()
-        # On unrealize, not destroy: see webp_dialog.
-        self.connect('unrealize', lambda dialog: dialog._close())
-        self._thread = threading.Thread(target=self._run,
-                                        name='duplicates')
-        self._thread.start()
+        self._start_work(self._run, 'duplicates')
         self.set_visible(True)
 
-    def _close(self) -> None:
+    def _window_going(self) -> None:
         self._stop.set()
         self._compare_stop.set()
         self._closing.set()
@@ -275,7 +265,7 @@ class DuplicatesDialog(Dialog):
             self._ask_to_delete(response)
         elif response == _COLLECT:
             self._collect()
-        elif self._thread.is_alive():
+        elif self._working():
             # Stop while the books are read compares those read, and
             # stays to stop the comparison too, which went on to its
             # end however long it took.
@@ -403,8 +393,7 @@ class DuplicatesDialog(Dialog):
                   covers: Mapping[int, GdkPixbuf.Pixbuf | None]) -> bool:
         """Put the groups up in the progress' place, once the thread
         is done."""
-        GLib.source_remove(self._tick)
-        self._thread.join()
+        self._ended()
         self.finished = True
         self._result, self._found, self._covers = result, found, covers
         self._bar.set_visible(False)

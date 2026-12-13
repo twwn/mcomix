@@ -5,6 +5,7 @@ from gi.repository import GLib, GObject, Gtk
 from mcomix import widgets
 
 import enum
+import threading
 import weakref
 from collections.abc import Callable
 from typing import Any
@@ -273,6 +274,65 @@ class Dialog(Gtk.Window):
         # escape at all while this said CANCEL.
         self.emit('response', Response.DELETE_EVENT)
         return True
+
+
+class WorkDialog(Dialog):
+
+    """A dialog whose work runs on a thread of its own, and how far it
+    is on a tick of the main loop: _start_work() begins both, Stop calls
+    _stop_or_close(), and the thread's last call back, on the main
+    thread, calls _ended().
+
+    The work is told to stop through <_stop>, by Stop and as the window
+    goes, which the library takes along as it closes.  On unrealize, not
+    destroy, which GTK 4 emits again where the wrapper is finally
+    collected - at the interpreter's exit, which a Python handler then
+    crashes.
+    """
+
+    #: How often the progress is brought up to date, in milliseconds.
+    TICK_MS = 250
+
+    def __init__(self, **kwargs: Any) -> None:  # type: ignore[explicit-any]  # straight on to Gtk.Window's own typed properties
+        super().__init__(**kwargs)
+        #: Set by Stop, and as the window goes.
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+        self._tick = 0
+        self.connect('unrealize', lambda dialog: dialog._window_going())
+
+    def _window_going(self) -> None:
+        """The window goes: the work stops."""
+        self._stop.set()
+
+    def _show_progress(self) -> bool:
+        """Show how far the work is; at the start and on every tick."""
+        raise NotImplementedError
+
+    def _start_work(self, work: Callable[[], object], name: str) -> None:
+        """Run <work> on a thread called <name>, and show how far it is."""
+        self._thread = threading.Thread(target=work, name=name)
+        self._tick = GLib.timeout_add(self.TICK_MS, self._show_progress)
+        self._show_progress()
+        self._thread.start()
+
+    def _working(self) -> bool:
+        return self._thread is not None and self._thread.is_alive()
+
+    def _stop_or_close(self) -> None:
+        """Stop the work, Stop greyed out until it has ended; once it
+        has, close the window."""
+        if self._working():
+            self._stop.set()
+            self.set_response_sensitive(Response.CANCEL, False)
+        else:
+            self.destroy()
+
+    def _ended(self) -> None:
+        """Take the tick away and the thread, which has done its work."""
+        GLib.source_remove(self._tick)
+        assert self._thread is not None
+        self._thread.join()
 
 
 def _escaped(widget: Gtk.Widget, args: "GLib.Variant | None") -> bool:

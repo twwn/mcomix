@@ -20,7 +20,6 @@ was found so far is listed.
 import concurrent.futures
 import os
 import shutil
-import threading
 
 from gi.repository import GLib, Gtk, Pango
 
@@ -33,7 +32,7 @@ from mcomix import tools
 from mcomix import webp_books
 from mcomix import webp_dialog
 from mcomix import widgets
-from mcomix.dialog import Dialog, Response
+from mcomix.dialog import Dialog, Response, WorkDialog
 from mcomix.i18n import _
 from mcomix.preferences import prefs
 
@@ -47,9 +46,6 @@ _FIND = Response.APPLY
 _LEAST_LIMIT = 600
 _MOST_LIMIT = 16383
 
-#: How often the progress is brought up to date, in milliseconds.
-_TICK_MS = 250
-
 #: How wide the window is, in pixels, and how many characters its text
 #: asks for at most, as webp_dialog's.
 _WIDTH = 480
@@ -59,7 +55,7 @@ _CHARACTERS = 40
 _LIST_HEIGHT = 320
 
 
-class ShrinkDialog(Dialog):
+class ShrinkDialog(WorkDialog):
 
     """The limit and the quality; how far the reading is, with Stop;
     then the books found, each ticked, and Shrink."""
@@ -86,14 +82,11 @@ class ShrinkDialog(Dialog):
         self._select = select
         self._start = start
         self._finished = finished
-        self._stop = threading.Event()
         # The book the thread waits for, written by it and read by the
         # tick; a read between two writes is a moment out of date.
         self._index = 0
-        self._thread: threading.Thread | None = None
         #: The books not read, the trash refusing them.
         self._left_out: frozenset[str] = frozenset()
-        self._tick = 0
         #: The books with pages over the limit, as the reading found
         #: each, in the order they were given.
         self.found: list[tuple[str, webp_books.Surveyed]] = []
@@ -173,9 +166,6 @@ class ShrinkDialog(Dialog):
         self.add_buttons(_('_Cancel'), Response.CANCEL,
                          _('_Find Books'), _FIND)
         self.set_default_response(_FIND)
-        # Closed with the library: stop.  On unrealize, as webp_dialog's
-        # window does.
-        self.connect('unrealize', lambda dialog: dialog._stop.set())
         self.set_visible(True)
 
     @staticmethod
@@ -232,11 +222,8 @@ class ShrinkDialog(Dialog):
             self._survey()
         elif response == Response.OK and self.surveyed:
             self._write()
-        elif self._thread is not None and self._thread.is_alive():
-            self._stop.set()
-            self.set_response_sensitive(Response.CANCEL, False)
         else:
-            self.destroy()
+            self._stop_or_close()
 
     def _survey(self) -> None:
         """Start reading the books, with what is set."""
@@ -260,11 +247,7 @@ class ShrinkDialog(Dialog):
         self.set_default_response(Response.CANCEL)
         for widget in (self._book, self._bar):
             widget.set_visible(True)
-        self._thread = threading.Thread(target=self._run, args=(shrink,),
-                                        name='shrink-survey')
-        self._tick = GLib.timeout_add(_TICK_MS, self._show_progress)
-        self._show_progress()
-        self._thread.start()
+        self._start_work(lambda: self._run(shrink), 'shrink-survey')
 
     def _relabel(self, response: int, label: str) -> None:
         button = self.get_widget_for_response(response)
@@ -330,9 +313,7 @@ class ShrinkDialog(Dialog):
 
     def _read_all(self) -> bool:
         """List what the reading found, once the thread is done."""
-        GLib.source_remove(self._tick)
-        assert self._thread is not None
-        self._thread.join()
+        self._ended()
         self.surveyed = True
         ngettext = i18n.get_translation().ngettext
         least = self._least.get_value_as_int() / 100
