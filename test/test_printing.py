@@ -341,6 +341,11 @@ class PrintTest(MComixTest):
                                   tab._last.get_value_as_int()))
         tab._last.set_value(1)
         self.assertEqual(3, tab._last.get_value_as_int())
+        # A number typed and not yet taken, as Print reached by its
+        # access key leaves it, is what is printed.
+        tab._what[What.RANGE].set_active(True)
+        tab._last.set_text('4')
+        self.assertEqual(4, tab.choice().last)
         # Enter in either prints.
         self.assertTrue(tab._first.get_activates_default())
         self.assertTrue(tab._last.get_activates_default())

@@ -427,6 +427,11 @@ class _Options(Gtk.Box):
 
     def choice(self) -> Choice:
         """What the options say to print."""
+        # A number typed is taken only when its field loses the focus or
+        # Enter is pressed: Print reached by its access key, Alt+P, does
+        # neither, and printed the range as it was before the typing.
+        self._first.update()
+        self._last.update()
         return Choice(what=_chosen(self._what),
                       first=self._first.get_value_as_int(),
                       last=self._last.get_value_as_int(),
