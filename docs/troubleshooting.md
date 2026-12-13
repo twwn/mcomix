@@ -79,6 +79,7 @@ Thumbnails of books and images | `~/.cache/thumbnails`, shared with other progra
 Library covers as last drawn, to show them sooner | `~/.cache/mcomix` | `%LOCALAPPDATA%\MComix`
 
 On Linux, `XDG_CONFIG_HOME`, `XDG_DATA_HOME` and `XDG_CACHE_HOME` move these.
+The Flatpak keeps them in `~/.var/app/io.github.twwn.mcomix`, under `config`, `data` and `cache`; its thumbnails stay in that `cache`, shared with no other program.
 
 The last two can be deleted: MComix makes them again.
 
