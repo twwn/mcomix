@@ -723,8 +723,7 @@ class _ThumbnailViewBase(widgets.Releasable):
 
     def each_item(self) -> Iterator[ThumbnailItem]:
         """Every entry, in the order they are shown."""
-        for position in range(self.model.get_n_items()):
-            yield cast(ThumbnailItem, self.model.get_item(position))
+        yield from self.model
 
     def refresh_item(self, item: ThumbnailItem) -> None:
         """Draw <item> again, whatever has changed about it.

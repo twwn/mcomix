@@ -2055,9 +2055,8 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         self.path_bar.release()
         # What GTK holds of the browser's methods, out of sight of
         # Python's collector: the browser was never freed.
-        while self._keys.get_n_items():
-            self._keys.remove_shortcut(
-                cast(Gtk.Shortcut, self._keys.get_item(0)))
+        for shortcut in list(self._keys):
+            self._keys.remove_shortcut(cast(Gtk.Shortcut, shortcut))
         widgets.empty_action_group(self._actions)
         for action, handler in self._toggle_handlers:
             action.disconnect(handler)
@@ -3288,8 +3287,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
 
     def shown_names(self) -> list[str]:
         """The names of the files listed, in the order shown."""
-        return [cast(Gio.FileInfo, self._sorted.get_item(position)).get_name()
-                for position in range(self._sorted.get_n_items())]
+        return [cast(Gio.FileInfo, info).get_name() for info in self._sorted]
 
     def selected_infos(self) -> list[Gio.FileInfo]:
         """What the list knows of the files selected, in the order

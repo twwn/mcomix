@@ -346,9 +346,7 @@ class ThumbnailSidebar(Gtk.ScrolledWindow, widgets.Releasable):
         badge = (_bookmark_badge(max(self._thumbnail_size // 4, 8))
                  if marked else None)
         store = self._list.store
-        for position in range(store.get_n_items()):
-            item = store.get_item(position)
-            assert item is not None
+        for item in store:
             wanted = badge if item.uid in marked else None
             if item.badge is not wanted:
                 item.badge = wanted

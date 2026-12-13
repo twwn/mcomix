@@ -1103,16 +1103,14 @@ class ColumnListView(widgets.Selecting, Gtk.ColumnView, widgets.Releasable,
     def expanded_rows(self) -> list[Row]:
         """Every row that is expanded right now."""
         expanded: list[Row] = []
-        for position in range(self.model.get_n_items()):
-            item = self.model.get_item(position)
+        for item in self.model:
             if isinstance(item, Gtk.TreeListRow) and item.get_expanded():
                 expanded.append(cast(Row, item.get_item()))
         return expanded
 
     def _tree_row_of(self, row: Row) -> "Gtk.TreeListRow | None":
         """The Gtk.TreeListRow standing for <row>, if it is shown."""
-        for position in range(self.model.get_n_items()):
-            item = self.model.get_item(position)
+        for item in self.model:
             if isinstance(item, Gtk.TreeListRow) and item.get_item() is row:
                 return item
         return None
@@ -1231,8 +1229,8 @@ class ColumnListView(widgets.Selecting, Gtk.ColumnView, widgets.Releasable,
         With a tree, the rows under a row that is not expanded are not
         shown and so are not among them.
         """
-        for position in range(self.model.get_n_items()):
-            yield cast(Row, self._row_of(self.model.get_item(position)))
+        for item in self.model:
+            yield cast(Row, self._row_of(item))
 
     def each_stored_row(self) -> Iterator[Row]:
         """Every row the list holds, in the order it holds them.
@@ -1244,8 +1242,7 @@ class ColumnListView(widgets.Selecting, Gtk.ColumnView, widgets.Releasable,
         caller that keeps an order of its own means.  With a tree, the
         rows under a row are its own and not among these.
         """
-        for position in range(self.store.get_n_items()):
-            yield cast(Row, self.store.get_item(position))
+        yield from self.store
 
     def get_row(self, position: int) -> "Row | None":
         """The row shown at <position>."""

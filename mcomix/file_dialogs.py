@@ -104,8 +104,7 @@ def ask(parent: Gtk.Window | None, kind: str,
             if kind == OPEN:
                 files = dialog.open_multiple_finish(result)
                 found = [] if files is None else [
-                    cast(Gio.File, files.get_item(index))
-                    for index in range(files.get_n_items())]
+                    cast(Gio.File, file) for file in files]
             elif kind == SAVE:
                 found = [dialog.save_finish(result)]
             else:
