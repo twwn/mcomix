@@ -647,8 +647,9 @@ class PathBarTest(_BrowserCase):
         self.assertTrue(self._buttons()[-3].get_active())
 
     def test_a_drive_or_share_mounted_starts_at_its_root_by_its_name(self):
-        # A share's FUSE path climbs through GVfs' own folders.
-        share = os.path.join(self.folder, 'smb-share:server=nas,share=comics')
+        # A share's FUSE path climbs through GVfs' own folders, named
+        # smb-share:server=nas,share=comics; Windows allows no colon.
+        share = os.path.join(self.folder, 'smb-share,server=nas,share=comics')
         inner = os.path.join(share, 'Batman')
         os.makedirs(inner)
         mount = mock.Mock(spec=Gio.Mount)
