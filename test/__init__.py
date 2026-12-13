@@ -1592,12 +1592,19 @@ def stop_on_the_second(window, reads, go):
     """Stop the work of <window>, a window with a Stop button, once a
     second book is being read (<reads> lists those begun) and held until
     <go> is set; then let it go on, and wait until <window> shows what
-    it found."""
+    it found, its progress no longer kept up.  Whether Stop could be
+    pressed again while the work ended."""
     assert wait_for(lambda: len(reads) == 2)
     window.response(Gtk.ResponseType.CANCEL)
+    assert window.get_visible(), 'Stop closed the window mid-way'
+    again = window.get_widget_for_response(
+        Gtk.ResponseType.CANCEL).get_sensitive()
     go.set()
     assert wait_for(lambda: window.finished, seconds=20)
     assert len(reads) == 2, reads
+    assert GLib.MainContext.default().find_source_by_id(
+        window._tick) is None, 'the progress is still kept up'
+    return again
 
 
 def damage_member(path, name):

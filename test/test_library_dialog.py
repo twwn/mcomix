@@ -3197,11 +3197,35 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         progress = self._store(self.book, second, done=False)
         self.assertTrue(started.wait(10))
         progress.close()
+        self.assertFalse(progress.get_widget_for_response(
+            Response.CANCEL).get_sensitive(), 'Stop can be pressed again')
         self.assertTrue(wait_for(
             lambda: progress.finished, seconds=10))
         self.assertTrue(progress.get_visible())
+        self.assertIsNone(GLib.MainContext.default().find_source_by_id(
+            progress._tick), 'the progress is still kept up')
         self.assertIn('Stopped with 2 books not yet looked at',
                       progress._status.get_text())
+
+    def test_the_window_destroyed_stops_the_writing(self):
+        """As it is with the library, which takes it along as it goes."""
+        started = threading.Event()
+        stopped = []
+
+        def until_stopped(path, stop, progress, shrink=None, repack=False,
+                    without_damaged=False, trash=True, lossless=None,
+                    refused=webp_books.Refused.LEAVE):
+            started.set()
+            stopped.append(stop.wait(10))
+            raise archive_packer.Cancelled()
+        self.enterContext(unittest.mock.patch.object(
+            webp_books, 'convert', until_stopped))
+        progress = self._store(self.book, done=False)
+        self.assertTrue(started.wait(10))
+        progress.destroy()
+        progress._thread.join(10)
+        self.assertFalse(progress._thread.is_alive())
+        self.assertEqual([True], stopped)
 
     def _copies(self, count, stem):
         """<count> copies of the book, named <stem> and a number."""

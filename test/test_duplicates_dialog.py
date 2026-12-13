@@ -334,9 +334,35 @@ class FindDuplicatesTest(_LibraryWindowTest):
         found, = [window for window in Gtk.Window.list_toplevels()
                   if isinstance(window, duplicates_dialog.DuplicatesDialog)]
         self.addCleanup(found.destroy)
-        stop_on_the_second(found, reads, go)
+        # Stop stays, to stop the comparison of those read as well.
+        self.assertTrue(stop_on_the_second(found, reads, go))
         self.assertIn('Stopped with 1 book not yet read.',
                       found._status.get_text())
+
+    def test_the_window_destroyed_stops_everything(self):
+        """As it is with the library, which takes it along as it goes."""
+        started = threading.Event()
+        go = threading.Event()
+        made = fingerprint.make
+
+        def make(path):
+            started.set()
+            go.wait(10)
+            return made(path)
+        self.enterContext(unittest.mock.patch.object(fingerprint, 'make',
+                                                     make))
+        self._held(self.library, self.first, self.same, self.other)
+        self.library.book_area.find_duplicates()
+        found, = [window for window in Gtk.Window.list_toplevels()
+                  if isinstance(window, duplicates_dialog.DuplicatesDialog)]
+        self.assertTrue(started.wait(10))
+        found.destroy()
+        self.assertTrue(found._stop.is_set())
+        self.assertTrue(found._compare_stop.is_set())
+        self.assertTrue(found._closing.is_set())
+        go.set()
+        found._thread.join(10)
+        self.assertFalse(found._thread.is_alive())
 
     def test_stop_while_comparing_ends_the_comparison(self):
         """Stop did nothing once the books were read: the comparison went

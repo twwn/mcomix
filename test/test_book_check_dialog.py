@@ -127,7 +127,29 @@ class BookCheckDialogTest(_LibraryWindowTest):
         self.enterContext(unittest.mock.patch.object(book_check, 'check',
                                                      check))
         found = self._started(self.damaged, self.sound, self.encrypted)
-        stop_on_the_second(found, reads, go)
+        self.assertFalse(stop_on_the_second(found, reads, go),
+                         'Stop can be pressed again')
         self.assertEqual([self.damaged], list(found.found))
         self.assertIn('Stopped with 2 books not yet read.',
                       found._status.get_text())
+
+    def test_the_window_destroyed_stops_the_check(self):
+        """As it is with the library, which takes it along as it goes."""
+        started = threading.Event()
+        go = threading.Event()
+        checked = book_check.check
+
+        def check(path, stop):
+            started.set()
+            go.wait(10)
+            return checked(path, stop)
+        self.enterContext(unittest.mock.patch.object(book_check, 'check',
+                                                     check))
+        found = self._started(self.damaged, self.sound)
+        self.assertTrue(started.wait(10))
+        found.destroy()
+        self.assertTrue(found._stop.is_set())
+        go.set()
+        found._thread.join(10)
+        self.assertFalse(found._thread.is_alive())
+

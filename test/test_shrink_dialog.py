@@ -327,6 +327,46 @@ class ShrinkPagesTest(_LibraryWindowTest):
         self.assertEqual([self.large, self.larger],
                          [path for path, _surveyed in asked.found])
 
+    def _reading_held(self):
+        """The window reading the large and the larger book, one at a
+        time, with the first held until the event answered is set."""
+        started = threading.Event()
+        go = threading.Event()
+
+        def survey(path, *args):
+            started.set()
+            go.wait(10)
+            return webp_books.Surveyed(1, 10, 5)
+        self.enterContext(unittest.mock.patch.object(
+            shrink_dialog.webp_books, 'survey', survey))
+        self.enterContext(unittest.mock.patch.object(
+            shrink_dialog.webp_books, 'survey_threads', lambda count: 1))
+        asked = self._asked(self.large, self.larger)
+        asked.response(shrink_dialog._FIND)
+        self.assertTrue(started.wait(10))
+        return asked, go
+
+    def test_stop_ends_the_reading(self):
+        asked, go = self._reading_held()
+        asked.response(Response.CANCEL)
+        self.assertTrue(asked._stop.is_set())
+        self.assertTrue(asked.get_visible(), 'Stop closed the window')
+        self.assertFalse(asked.get_widget_for_response(
+            Response.CANCEL).get_sensitive(), 'Stop can be pressed again')
+        go.set()
+        self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
+        self.assertIsNone(GLib.MainContext.default().find_source_by_id(
+            asked._tick), 'the progress is still kept up')
+
+    def test_the_window_destroyed_stops_the_reading(self):
+        """As it is with the library, which takes it along as it goes."""
+        asked, go = self._reading_held()
+        asked.destroy()
+        self.assertTrue(asked._stop.is_set())
+        go.set()
+        asked._thread.join(10)
+        self.assertFalse(asked._thread.is_alive())
+
     def test_a_book_that_would_save_little_is_listed_unticked(self):
         """Every book with a page over the limit was ticked, one that
         would save 5 MiB of 40 as well: an eighth is not worth pages
