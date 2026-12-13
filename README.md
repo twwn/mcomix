@@ -83,8 +83,6 @@ MComix continues [Comix](https://comix.sourceforge.net/), which stopped in 2009.
 - **Faster** – adding books to the library is hundreds of times quicker, watched-folder scans over ten times, and animated pages play at their full frame rate.
 - **Sturdier** – hundreds of fixes, from lost settings and garbled file names to PDFs past page 9,999.
 
-The GTK 4 port is offered back upstream.
-
 ## Contributing
 
 Issues and pull requests are welcome, clean-ups, refactors and speed-ups among them: see [Contributing](https://github.com/twwn/mcomix/blob/main/CONTRIBUTING.md) and [Development](https://github.com/twwn/mcomix/blob/main/docs/development.md).
