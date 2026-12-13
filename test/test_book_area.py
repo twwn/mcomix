@@ -1487,6 +1487,18 @@ class DeleteFromDiskTest(MComixTest):
 
         self.assertEqual([path], self.library.recent.removed)
 
+    def test_a_deleted_book_s_shared_thumbnails_go(self):
+        """As after the window's own delete."""
+        path = self._deletable()
+        large = thumbnail_tools.Thumbnailer(
+            size=(256, 256))._path_to_thumbpath(path)
+        os.makedirs(os.path.dirname(large), exist_ok=True)
+        open(large, 'wb').close()
+
+        self.area._remove_answered(Response.YES)
+
+        self.assertFalse(os.path.exists(large))
+
     def test_deleting_the_open_book_forgets_its_unwritten_changes(self):
         """Otherwise closing it offers to write the archive back where
         it was just deleted from, and Enter there saves."""

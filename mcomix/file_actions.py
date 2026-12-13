@@ -36,6 +36,7 @@ from mcomix import portability
 from mcomix import rename_dialog
 from mcomix import save_progress
 from mcomix import shrink_dialog
+from mcomix import thumbnail_tools
 from mcomix import tools
 from mcomix import webp_books
 from mcomix import webp_dialog
@@ -76,6 +77,7 @@ def follow_book(current_file: str, target: str) -> None:
     page_marks.follow(old, new)
     reading_directions.follow(old, new)
     archive_password.follow(old, new)
+    thumbnail_tools.forget_shared(current_file)
 
 
 def _forget_replaced_book(book: str, target: str) -> None:
@@ -1566,6 +1568,7 @@ class FileActions:
             # A file that has been deleted can never be opened
             # again, and the recent files went on offering it.
             self._window.uimanager.recent.remove_path(path)
+            thumbnail_tools.forget_shared(path)
             self._forget_deleted_book(path)
             self._offer_to_remove_bookmarks(path)
 

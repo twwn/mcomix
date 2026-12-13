@@ -82,7 +82,7 @@ On Linux, `XDG_CONFIG_HOME`, `XDG_DATA_HOME` and `XDG_CACHE_HOME` move these.
 
 The last two can be deleted: MComix makes them again.
 
-A book's covers go when it leaves the library. Once a day, as MComix starts, it also removes the covers that belong to no book and are more than a day old, and what older versions left in the data folder: `library_covers_sized`, and on Windows `.thumbnails`.
+A book's covers go when it leaves the library, and its thumbnails when MComix deletes, moves or renames it. Once a day, as MComix starts, it also removes the covers that belong to no book and are more than a day old, and what older versions left in the data folder: `library_covers_sized`, and on Windows `.thumbnails`.
 
 Preferences MComix cannot read (`preferences.conf`) are renamed `preferences.conf.broken`, and the defaults are used.
 Preferences from an older version are copied to `preferences.conf.v<N>` before they are converted, `<N>` being the old format's number.

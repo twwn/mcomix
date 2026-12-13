@@ -175,6 +175,27 @@ def _file_uri(filepath: str) -> str:
         os.path.abspath(os.path.normpath(filepath)), None)
 
 
+def forget_shared(filepath: str) -> None:
+    """Delete what the store every program shares holds of the file
+    that was at <filepath>, in each of its sizes, now that nothing is
+    there: MComix deleted the file, or moved or renamed it.
+
+    The specification asks it of the program that knows the file is
+    gone ("If it doesn't exist anymore the program should delete the
+    thumbnail"), since a thumbnail is named after its file's URI, and
+    one left behind is never looked at or removed again.  A moved
+    file's is not moved after it: Thumb::URI inside still names the old
+    place, which every program that reads the store checks.
+    """
+    if os.path.lexists(filepath):
+        return
+    name = md5(_file_uri(filepath).encode('utf-8')).hexdigest() + '.png'
+    root = os.path.dirname(constants.THUMBNAIL_PATH)
+    for _size, folder in _SHARED_FOLDERS:
+        with contextlib.suppress(OSError):
+            os.remove(os.path.join(root, folder, name))
+
+
 class Thumbnailer:
     """ The Thumbnailer class is responsible for managing MComix
     internal thumbnail creation. Depending on its settings,

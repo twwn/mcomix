@@ -50,6 +50,7 @@ from mcomix import main
 from mcomix import message_dialog
 from mcomix import rename_dialog
 from mcomix import shrink_dialog
+from mcomix import thumbnail_tools
 from mcomix import tools
 from mcomix import ui
 from mcomix import widgets
@@ -2602,6 +2603,20 @@ class MainWindowTest(MComixTest):
         self.assertNotEqual(self.window.filehandler.get_path_to_base(),
                             source, 'the deleted book is still open')
 
+    def test_deleting_takes_the_book_s_shared_thumbnails_with_it(self):
+        """The specification asks it of the program that removes the
+        file: named after the file's path, one left behind was never
+        looked at or removed again."""
+        source = self._movable_book()
+        stored = thumbnail_tools.Thumbnailer(
+            size=(256, 256))._path_to_thumbpath(source)
+        os.makedirs(os.path.dirname(stored), exist_ok=True)
+        open(stored, 'wb').close()
+        dialog = self._asked_to_delete_permanently(source)
+        dialog.get_widget_for_response(Response.OK).emit('clicked')
+        self._pump()
+        self.assertFalse(os.path.exists(stored))
+
     def _volume_set(self):
         """A copy of the three volumes of Multivolume.rar in a folder of
         their own, opened at the first; the folder and the volumes."""
@@ -4354,6 +4369,19 @@ class MainWindowTest(MComixTest):
         self.window.filehandler.open_file(source)
         self._ready()
         return source
+
+    def test_a_moved_book_s_shared_thumbnails_go(self):
+        """Not moved after it: they name the old place inside."""
+        source = self._movable_book()
+        normal = thumbnail_tools.Thumbnailer(
+            size=(128, 128))._path_to_thumbpath(source)
+        os.makedirs(os.path.dirname(normal), exist_ok=True)
+        open(normal, 'wb').close()
+        self.window.file_actions.move_current_file(self._destination())
+        self._pump()
+        self.assertTrue(os.path.isfile(
+            os.path.join(self.tmp_dir, 'destination', 'Movable.cbz')))
+        self.assertFalse(os.path.exists(normal))
 
     def test_moving_the_archive_goes_on_reading_it_where_it_landed(self):
         """The page being read comes back, which is what makes this

@@ -560,6 +560,27 @@ class SharedFoldersTest(MComixTest):
         self.assertEqual(0, made)
         self.assertIs(True, getattr(pixbuf, image_tools.UPRIGHT, None))
 
+    def test_a_file_gone_takes_its_thumbnails_of_every_size(self):
+        other = os.path.join(self.tmp_dir, 'other.jpg')
+        shutil.copy(self._source, other)
+        self._shown(80)
+        self._shown(170)
+        thumbnail_tools.Thumbnailer(store_on_disk=True,
+                                    size=(80, 80)).thumbnail(other)
+        os.remove(self._source)
+        thumbnail_tools.forget_shared(self._source)
+        self.assertEqual([], os.listdir(os.path.join(self._root, 'large')))
+        self.assertEqual(
+            [os.path.basename(thumbnail_tools.Thumbnailer(
+                size=(80, 80))._path_to_thumbpath(other))],
+            os.listdir(os.path.join(self._root, 'normal')))
+
+    def test_a_file_still_there_keeps_them(self):
+        """Another took its name, or the move did not happen."""
+        self._shown(80)
+        thumbnail_tools.forget_shared(self._source)
+        self.assertEqual(128, self._stored('normal'))
+
     def test_one_not_stored_is_made_at_the_size_asked(self):
         with unittest.mock.patch.object(
                 thumbnail_tools.image_tools, 'load_pixbuf_size',

@@ -41,6 +41,7 @@ from mcomix import file_actions
 from mcomix import archive_packer
 from mcomix import shrink_dialog
 from mcomix import sorting
+from mcomix import thumbnail_tools
 from mcomix import webp_books
 from mcomix import webp_dialog
 from mcomix.library import backend_types
@@ -1664,6 +1665,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         main_window = self._library.main_window
         for path in gone:
             main_window.uimanager.recent.remove_path(path)
+            # And the thumbnails other programs share are taken out of
+            # their store, as the window's delete takes them.
+            thumbnail_tools.forget_shared(path)
         # The book on screen may be one of them, and whatever was
         # waiting to be written into it went with its file: closing
         # it is not to offer to write the archive back where it was
