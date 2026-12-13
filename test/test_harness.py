@@ -147,10 +147,11 @@ class MainWindowClosedTest(MComixTest):
         self.assertTrue(wait_for(lambda: all(
             pool._threads and pool._in_hand == 0 for pool in pools)))
         started = time.monotonic()
-        with unittest.mock.patch(__package__ + '.QUIT_JOIN_SECONDS', 0.5), \
+        with unittest.mock.patch(__package__ + '.QUIT_JOIN_SECONDS', 0.3), \
                 self.assertRaisesRegex(AssertionError, 'left3'):
             close_a_main_window(window)
-        self.assertLess(time.monotonic() - started, 1.5)
+        # Waited for in turn, the four took 1.2 s at the least.
+        self.assertLess(time.monotonic() - started, 1.0)
 
     def test_a_quit_waited_for_in_vain_says_where_the_thread_waits(self):
         """The thread is often not the failing test's own, and the run

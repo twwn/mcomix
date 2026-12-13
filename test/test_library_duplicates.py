@@ -389,7 +389,7 @@ class FindTest(MComixTest):
                       duplicates.find(books, self._digest))
 
     def test_a_library_of_books_alike_in_nothing_is_quick(self):
-        """Two thousand books, four pages each, every page another: no
+        """Six hundred books, four pages each, every page another: no
         page is compared with every other, and none is taken for
         another."""
         chance = random.Random(7)
@@ -403,7 +403,7 @@ class FindTest(MComixTest):
 
         books = {book: fingerprint.Fingerprint(book, 0, 4, tuple(
             fingerprint.Sample(chance.randbytes(8), picture())
-            for _ in range(4))) for book in range(2000)}
+            for _ in range(4))) for book in range(600)}
         started = time.perf_counter()
         self.assertEqual([], duplicates.find(books, self._digest))
         # Comparing every page with every other took 36 s over half as

@@ -11,6 +11,7 @@ import ast
 import contextlib
 import glob
 import hashlib
+import importlib.util
 import io
 import os
 import pathlib
@@ -119,13 +120,16 @@ class SpecDataTest(MComixTest):
         where the catalogues are compiled to, lasts the whole run."""
         if SpecDataTest._unpatched is None:
             SpecDataTest._unpatched = self._run_spec(
-                tempfile.mkdtemp(dir=session_tmp_dir()))
+                tempfile.mkdtemp(dir=session_tmp_dir()), compiled=True)
         return SpecDataTest._unpatched
 
-    def _run_spec(self, workpath=None):
+    def _run_spec(self, workpath=None, compiled=False):
         """Run the spec as PyInstaller does - from the top of the checkout,
         with its names defined - and answer with what it handed them.
-        PyInstaller's work folder is <workpath>, or the test's own."""
+        PyInstaller's work folder is <workpath>, or the test's own.
+        The catalogues are compiled only where <compiled> asks (a test
+        of them): compiling every .po takes most of a second, and a test
+        of something else in the spec reads none of it."""
         found = {'EXE': [], 'copy_metadata': []}
 
         def copy_metadata(name):
@@ -144,7 +148,6 @@ class SpecDataTest(MComixTest):
             'PyInstaller.utils.hooks': hooks})
         modules.start()
         self.addCleanup(modules.stop)
-
         def analysis(*args, **kwargs):
             found['Analysis'] = kwargs
             return types.SimpleNamespace(pure=[], scripts=[], binaries=[],
@@ -164,7 +167,19 @@ class SpecDataTest(MComixTest):
         os.chdir(os.path.dirname(WIN32))
         self.addCleanup(os.chdir, cwd)
         with open(os.path.join(WIN32, 'mcomix.spec'), encoding='utf-8') as fp:
-            exec(fp.read(), names)
+            source = fp.read()
+        with contextlib.ExitStack() as stack:
+            if not compiled:
+                stub = types.SimpleNamespace(
+                    PACKED_NAME='mcomix.mo.xz', pack=bytes,
+                    compile_po=lambda path: b'')
+                stack.enter_context(unittest.mock.patch.object(
+                    importlib.util, 'spec_from_file_location',
+                    lambda *args: types.SimpleNamespace(
+                        loader=unittest.mock.Mock())))
+                stack.enter_context(unittest.mock.patch.object(
+                    importlib.util, 'module_from_spec', lambda spec: stub))
+            exec(source, names)
         return found
 
     def test_every_image_is_packed(self):

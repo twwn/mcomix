@@ -10,6 +10,7 @@ docs/development.md lists what is there already.
 
 import ast
 import collections
+import functools
 import os
 import unittest
 
@@ -29,6 +30,13 @@ MINIMUM_STEPS = 5
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+@functools.cache
+def _tree(path):
+    """The syntax tree of the file at <path>, parsed once for both checks."""
+    with open(path, encoding='utf-8') as source:
+        return ast.parse(source.read(), path)
+
+
 def _bodies():
     """Each function under mcomix/ and test/ of MINIMUM_NODES or more,
     by its body dumped with the docstring left out."""
@@ -41,9 +49,7 @@ def _bodies():
                 if not name.endswith('.py'):
                     continue
                 path = os.path.join(folder, name)
-                with open(path, encoding='utf-8') as source:
-                    tree = ast.parse(source.read(), path)
-                for node in ast.walk(tree):
+                for node in ast.walk(_tree(path)):
                     if not isinstance(node, (ast.FunctionDef,
                                              ast.AsyncFunctionDef)):
                         continue
@@ -71,9 +77,7 @@ def _step_runs():
         if not name.endswith('.py'):
             continue
         path = os.path.join(folder, name)
-        with open(path, encoding='utf-8') as source:
-            tree = ast.parse(source.read(), path)
-        for node in ast.walk(tree):
+        for node in ast.walk(_tree(path)):
             for field in ('body', 'orelse', 'finalbody'):
                 block = getattr(node, field, None)
                 if not isinstance(block, list) or len(block) < MINIMUM_STEPS:

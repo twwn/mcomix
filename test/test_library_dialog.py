@@ -852,7 +852,7 @@ class FolderWatchTest(_LibraryWindowTest):
     def test_a_batch_of_books_is_one_scan(self):
         folder = self._watched()
         dialog = self._open_watching((folder, False))
-        with unittest.mock.patch.object(folder_watcher, 'DELAY', 0.5), \
+        with unittest.mock.patch.object(folder_watcher, 'DELAY', 0.1), \
                 unittest.mock.patch.object(dialog._watcher, '_scan') as scan:
             for number in range(3):
                 self._arrive(folder, 'book%d.cbz' % number)
