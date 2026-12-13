@@ -446,8 +446,16 @@ def _border_nodes(window, colours=False):
     <colours>, as those widths paired with the colours of the sides."""
     nodes = _painted(window, Gsk.RenderNodeType.BORDER_NODE,
                      lambda node, found: node is not None)
-    return [(tuple(node.get_widths()), tuple(node.get_colors())) if colours
+    return [(tuple(node.get_widths()), _side_colours(node)) if colours
             else tuple(node.get_widths()) for node in nodes]
+
+
+def _side_colours(node):
+    """The colours of the sides of the border <node>: all four, or only
+    the first where GTK's typelib does not say get_colors() answers with
+    four, as GTK 4.14's, the floors job's, does not."""
+    colours = node.get_colors()
+    return (colours,) if isinstance(colours, Gdk.RGBA) else tuple(colours)
 
 
 class PageMarkTest(MComixTest):
