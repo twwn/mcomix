@@ -1,6 +1,7 @@
 """preferences_dialog.py - Preferences dialog."""
 
 import operator
+import typing
 from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING, Literal
 
@@ -1216,25 +1217,25 @@ class _PreferencesDialog(Dialog):
         # up to 3600 - came out wider than the rest of the page.
         spinner.set_width_chars(_SPINNER_WIDTH)
         spinner.set_max_width_chars(_SPINNER_WIDTH)
-        spinner.connect('value_changed', self._spinner_cb, prefkey)
+        spinner.connect('value_changed', self._spinner_cb, prefkey, scale)
         if tooltip_text:
             spinner.set_tooltip_text(tooltip_text)
         return spinner
 
-    def _spinner_cb(self, spinbutton: Gtk.SpinButton, preference: str) -> None:
-        """Callback for spinner-type preferences."""
+    def _spinner_cb(self, spinbutton: Gtk.SpinButton, preference: str,
+                    scale: float) -> None:
+        """Store what <spinbutton> shows, which is <preference>
+        divided by <scale>."""
         value = spinbutton.get_value()
-
-        # Most preferences are plain pixel/item counts; only those stored in
-        # another unit than the spinner displays need converting.
-        if preference == 'lens magnification':
-            preferences.set_by_name(preference, value)
-        elif preference in ('slideshow delay', 'pointer hide delay'):
-            preferences.set_by_name(preference, round(value * 1000))
-        elif preference == 'smart scroll percentage':
-            preferences.set_by_name(preference, value / 100.0)
+        # A scale under one is undone by dividing by its inverse: 0.01
+        # has no exact binary form, and 35 * 0.01 is not 0.35.
+        stored = value * scale if scale >= 1 else value / round(1 / scale)
+        # By the type the preference is declared with, not by that of
+        # the value it holds: the lens magnification starts at a whole 2.
+        if typing.get_type_hints(preferences.Preferences)[preference] is int:
+            preferences.set_by_name(preference, round(stored))
         else:
-            preferences.set_by_name(preference, int(value))
+            preferences.set_by_name(preference, stored)
 
         # Preferences that take more than storing the new value.
         if preference == 'slideshow delay':

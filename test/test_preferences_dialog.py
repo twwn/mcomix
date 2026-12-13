@@ -142,19 +142,28 @@ class PreferencesDialogTest(MainWindowOpenTest):
         milliseconds, the smart
         scroll step in per cent for a fraction, and the lens
         magnification with a decimal place.  Everything else is a whole
-        number of pixels or pages."""
-        dialog = self._open()
+        number of pixels or pages.  The spinners are the dialog's own,
+        which are told the unit where they are made."""
+        made = {}
+        original = preferences_dialog._PreferencesDialog._create_pref_spinner
+
+        def record(dialog, prefkey, *args):
+            made[prefkey] = original(dialog, prefkey, *args)
+            return made[prefkey]
+
+        with unittest.mock.patch.object(preferences_dialog._PreferencesDialog,
+                                        '_create_pref_spinner', record):
+            self._open()
         for preference, shown, stored in (
                 ('slideshow delay', 2.5, 2500),
                 ('pointer hide delay', 0.5, 500),
                 ('smart scroll percentage', 40, 0.4),
+                # Not 0.35000000000000003, which 35 * 0.01 comes to.
+                ('smart scroll percentage', 35, 0.35),
                 ('lens magnification', 2.5, 2.5),
                 ('thumbnail size', 120, 120),
                 ('max pages to cache', -1, -1)):
-            spinner = Gtk.SpinButton.new(
-                Gtk.Adjustment.new(0, -10, 10000, 1, 10, 0), 0.0, 2)
-            spinner.set_value(shown)
-            dialog._spinner_cb(spinner, preference)
+            made[preference].set_value(shown)
             self.assertEqual(prefs[preference], stored, preference)
             self.assertIs(type(prefs[preference]), type(stored), preference)
 
@@ -555,11 +564,17 @@ class PreferenceCallbacksTest(MainWindowOpenTest):
             callback()
         return {name for name, mock in mocks.items() if mock.called}
 
+    #: What the spinners that show another unit than their preference's
+    #: are made with; the test of the units has the dialog's own.
+    _SCALES = {'slideshow delay': 1000.0, 'pointer hide delay': 1000.0,
+               'smart scroll percentage': 0.01}
+
     def _spin(self, preference, value):
         spinner = unittest.mock.Mock()
         spinner.get_value.return_value = value
+        scale = self._SCALES.get(preference, 1)
         return self._called(
-            lambda: self.dialog._spinner_cb(spinner, preference))
+            lambda: self.dialog._spinner_cb(spinner, preference, scale))
 
     def _check(self, preference, active):
         button = unittest.mock.Mock()
