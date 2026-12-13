@@ -40,6 +40,7 @@ having to play around with relative path names.
                mingw-w64-ucrt-x86_64-libadwaita \
                mingw-w64-ucrt-x86_64-libjxl \
                mingw-w64-ucrt-x86_64-python \
+               mingw-w64-ucrt-x86_64-python-chardet \
                mingw-w64-ucrt-x86_64-python-gobject \
                mingw-w64-ucrt-x86_64-python-pefile \
                mingw-w64-ucrt-x86_64-python-pillow \
@@ -189,8 +190,8 @@ def copy_other_files() -> None:
 #: files the bundle carries: those of the libraries MComix itself uses.
 _KNOWN_LICENCES = ('cairo', 'fontconfig', 'freetype', 'gdk-pixbuf2', 'glib2',
                    'gtk4', 'libadwaita', 'mupdf', 'pango', 'python',
-                   'python-cairo', 'python-gobject', 'python-Pillow',
-                   'python-pymupdf')
+                   'python-cairo', 'python-chardet', 'python-gobject',
+                   'python-Pillow', 'python-pymupdf')
 
 
 def _desc_fields(text: str) -> dict[str, list[str]]:

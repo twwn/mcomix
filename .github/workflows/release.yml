@@ -198,6 +198,7 @@ jobs:
             mingw-w64-ucrt-x86_64-libadwaita
             mingw-w64-ucrt-x86_64-libjxl
             mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-chardet
             mingw-w64-ucrt-x86_64-python-gobject
             mingw-w64-ucrt-x86_64-python-pefile
             mingw-w64-ucrt-x86_64-python-pillow
@@ -394,7 +395,8 @@ jobs:
             echo "Carrying UnRAR.dll $UNRAR_VERSION, $SEVENZIP_VERSION, and from MSYS2:"
             echo
             pacman -Q mingw-w64-ucrt-x86_64-gtk4 mingw-w64-ucrt-x86_64-libadwaita \
-              mingw-w64-ucrt-x86_64-python mingw-w64-ucrt-x86_64-python-gobject \
+              mingw-w64-ucrt-x86_64-python mingw-w64-ucrt-x86_64-python-chardet \
+              mingw-w64-ucrt-x86_64-python-gobject \
               mingw-w64-ucrt-x86_64-python-pillow mingw-w64-ucrt-x86_64-python-pymupdf \
               mingw-w64-ucrt-x86_64-pyinstaller mingw-w64-ucrt-x86_64-jxrlib | sed 's/^mingw-w64-ucrt-x86_64-/- /'
             echo

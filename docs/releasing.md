@@ -138,6 +138,7 @@ Build in [MSYS2](https://www.msys2.org/)'s UCRT64 environment, the one MSYS2 bui
 - `mingw-w64-ucrt-x86_64-libadwaita`
 - `mingw-w64-ucrt-x86_64-libjxl`
 - `mingw-w64-ucrt-x86_64-python`
+- `mingw-w64-ucrt-x86_64-python-chardet`
 - `mingw-w64-ucrt-x86_64-python-gobject`
 - `mingw-w64-ucrt-x86_64-python-pefile`
 - `mingw-w64-ucrt-x86_64-python-pillow`
