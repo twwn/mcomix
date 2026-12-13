@@ -18,8 +18,10 @@ is carried through as it is, and rewritten only where a page added or
 removed has made its count untrue.
 """
 
+import json
 import os
 import re
+import struct
 import xml.etree.ElementTree as ElementTree
 
 from mcomix import image_tools
@@ -47,6 +49,25 @@ _UNSET = {'AgeRating': 'Unknown'}
 #: than that is not metadata, and parsing it on the main thread would
 #: hold the window up.
 LARGEST = 1024 * 1024
+
+#: The key under which ComicTagger and ComicBookLover write a book's
+#: ComicBookInfo tags, as JSON in the comment of its ZIP.
+COMICBOOKINFO = 'ComicBookInfo/1.0'
+
+#: ComicBookInfo's names for the DESCRIBED fields it has.
+_FROM_COMICBOOKINFO = {
+    'Series': 'series', 'Volume': 'volume', 'Number': 'issue',
+    'Title': 'title', 'Year': 'publicationYear', 'Publisher': 'publisher',
+    'Genre': 'genre', 'Tags': 'tags', 'Summary': 'comments'}
+
+#: The roles of ComicBookInfo's credits that fill Writer and Penciller.
+_CREDITED = {'Writer': ('writer',), 'Penciller': ('artist', 'penciller')}
+
+#: A ZIP's end record: its signature, then 18 bytes, the last two the
+#: length of the comment that ends the file, at most 65535 bytes.
+_END_RECORD = b'PK\x05\x06'
+_END_RECORD_SIZE = 22
+_LONGEST_COMMENT = 0xFFFF
 
 #: The Type a reader expects to find on the first page of a book, which
 #: is what it shows as the cover.
@@ -282,6 +303,78 @@ def describe(path: str) -> list[tuple[str, str]]:
     for field in DESCRIBED:
         text = (root.findtext(field) or '').strip()
         if text and text != _UNSET.get(field):
+            described.append((field, text))
+    return described
+
+
+def zip_comment(path: str) -> bytes:
+    """The comment of the ZIP at <path>, read from its end record
+    without reading its list of files; empty for a file that has none,
+    cannot be read or is not a ZIP."""
+    try:
+        with open(path, 'rb') as handle:
+            size = handle.seek(0, os.SEEK_END)
+            handle.seek(max(0, size - _END_RECORD_SIZE - _LONGEST_COMMENT))
+            tail = handle.read()
+    except OSError:
+        return b''
+    # The comment may hold the signature itself: the record is the one
+    # whose comment runs exactly to the end of the file.
+    end = len(tail)
+    while (found := tail.rfind(_END_RECORD, 0, end)) >= 0:
+        if found + _END_RECORD_SIZE <= len(tail):
+            length, = struct.unpack_from('<H', tail, found + 20)
+            if found + _END_RECORD_SIZE + length == len(tail):
+                return tail[found + _END_RECORD_SIZE:]
+        end = found
+    return b''
+
+
+def _comicbookinfo_text(value: object) -> str:
+    """A value of a ComicBookInfo field as a row shows it: text and
+    numbers as they are, a list of them joined by commas (a list in
+    the list left out), anything else as nothing."""
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, int) and not isinstance(value, bool):
+        return str(value)
+    if isinstance(value, list):
+        items = (_comicbookinfo_text(item) for item in value
+                 if not isinstance(item, list))
+        return ', '.join(item for item in items if item)
+    return ''
+
+
+def describe_comicbookinfo(comment: bytes) -> list[tuple[str, str]]:
+    """What the ComicBookInfo tags in the ZIP comment <comment> say
+    about the comic, as describe() gives a ComicInfo.xml's: (field,
+    text) pairs in the order of DESCRIBED.  A comment that is not such
+    JSON describes nothing; it comes with the archive and is not to be
+    trusted."""
+    if COMICBOOKINFO.encode() not in comment:
+        return []
+    try:
+        tags = json.loads(comment.decode('utf-8'))
+    except (UnicodeDecodeError, ValueError, RecursionError):
+        return []
+    info = tags.get(COMICBOOKINFO) if isinstance(tags, dict) else None
+    if not isinstance(info, dict):
+        return []
+    credits = info.get('credits')
+    if not isinstance(credits, list):
+        credits = []
+    described = []
+    for field in DESCRIBED:
+        if field in _CREDITED:
+            value: object = [
+                credit.get('person') for credit in credits
+                if isinstance(credit, dict)
+                and isinstance(credit.get('role'), str)
+                and credit['role'].strip().lower() in _CREDITED[field]]
+        else:
+            value = info.get(_FROM_COMICBOOKINFO.get(field, ''))
+        text = _comicbookinfo_text(value)
+        if text:
             described.append((field, text))
     return described
 

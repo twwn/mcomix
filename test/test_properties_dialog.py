@@ -15,6 +15,7 @@ from unittest import mock
 
 from gi.repository import Gtk
 
+from . import test_comicinfo
 from . import (MComixTest, NORMAL_ZIP, children, described_book, descendants,
                get_testfile_path, label_texts, notebook_tabs, pump, wait_for,
                wait_frames)
@@ -168,6 +169,24 @@ class PropertiesDialogTest(MComixTest):
             self.assertIn(value, texts)
         # What the file on disk is still follows what the comic is.
         self.assertIn('Location:', texts)
+
+    def test_an_archive_without_comicinfo_says_what_its_zip_comment_does(
+            self):
+        """ComicTagger's ComicBookInfo tags, in the ZIP's comment, fill
+        the rows a ComicInfo.xml would."""
+        dialog = self._open(described_book(
+            os.path.join(self.tmp_dir, 'Tagged.cbz'),
+            comment=test_comicinfo.COMICBOOKINFO))
+        page = dialog._archive_page
+        self.assertTrue(
+            wait_for(lambda: 'Night Watch' in label_texts(page), seconds=10),
+            'the series never appeared: %r' % label_texts(page))
+        texts = label_texts(page)
+        for label, value in (('Writer:', 'A. Writer, D. Writer'),
+                             ('Artist:', 'B. Artist'), ('Year:', '1998')):
+            self.assertIn(label, texts)
+            self.assertIn(value, texts)
+        self.assertIsNone(dialog._awaited_comicinfo)
 
     def test_a_comicinfo_still_in_the_archive_is_waited_for(self):
         """The dialog does not hold itself up while ComicInfo.xml is

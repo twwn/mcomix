@@ -177,8 +177,9 @@ class BookPropertiesDialog(Dialog):
 
 def _comicinfo_of(path: str) -> list[tuple[str, str]]:
     """What the ComicInfo.xml in the book at <path> says, as
-    comicinfo.describe() gives it; nothing for a book that carries none
-    or cannot be read.
+    comicinfo.describe() gives it, or for a book that carries none what
+    the ComicBookInfo tags in the comment of its ZIP say; nothing for a
+    book that cannot be read.
 
     The library never asks for a password, so an encrypted archive
     describes nothing.  The file comes out into a folder of its own,
@@ -199,7 +200,8 @@ def _comicinfo_of(path: str) -> list[tuple[str, str]]:
                     os.path.join(tmpdir, name): name
                     for name in archive.list_contents()})
                 if carried is None:
-                    return []
+                    return comicinfo.describe_comicbookinfo(
+                        comicinfo.zip_comment(path))
                 archive.extract(carried[1], tmpdir)
                 return comicinfo.describe(carried[0])
             finally:

@@ -11,6 +11,7 @@ import weakref
 
 from gi.repository import Gdk, Gtk
 
+from . import test_comicinfo
 from . import (MComixTest, NORMAL_ZIP, described_book, descendants,
                label_texts, pump, wait_for)
 from .test_book_area import (_MarkingLibrary, _OneBookAreaTest,
@@ -156,6 +157,19 @@ class BookPropertiesTest(MComixTest):
             self.assertIn(value, texts)
         self.assertLess(texts.index('Series:'), texts.index('Location:'))
         self.assertIn('Date added:', texts)
+
+    def test_a_book_s_comicbookinfo_tags_are_described(self):
+        """Without a ComicInfo.xml, the ComicBookInfo tags of the ZIP's
+        comment fill its rows."""
+        path = described_book(os.path.join(self.tmp_dir, 'Tagged.cbz'),
+                              comment=test_comicinfo.COMICBOOKINFO)
+        self.assertTrue(self.backend.add_book(path))
+        dialog = self._open([self.backend.get_book_by_path(path)])
+        self.assertTrue(
+            wait_for(lambda: 'Night Watch' in label_texts(dialog.page),
+                     seconds=10),
+            'the series never appeared: %r' % label_texts(dialog.page))
+        self.assertIn('B. Artist', label_texts(dialog.page))
 
     def test_a_book_without_comicinfo_names_no_series(self):
         dialog = self._open([self.books[0]])

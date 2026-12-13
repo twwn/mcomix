@@ -1,8 +1,10 @@
 """Fuzz target: mcomix.comicinfo reading a ComicInfo.xml that came out
-of an archive, and writing one in its place when a book is saved.
+of an archive, and writing one in its place when a book is saved, and
+reading the ComicBookInfo tags of a ZIP's comment.
 
-describe() answers with the fields it read or none, reads_right_to_left()
-with True or False, whatever the file holds; for_pages() answers with
+describe() and describe_comicbookinfo() answer with the fields they read
+or none, zip_comment() with bytes, reads_right_to_left() with True or
+False, whatever the file holds; for_pages() answers with
 None or a document that parses.  An exception, a hang or memory
 without bound is a finding: the properties dialog and the main window
 read the file on the main thread.
@@ -31,6 +33,8 @@ def TestOneInput(data: bytes) -> None:
     with open(PATH, 'wb') as fp:
         fp.write(data)
     comicinfo.describe(PATH)
+    comicinfo.describe_comicbookinfo(data)
+    comicinfo.zip_comment(PATH)
     comicinfo.reads_right_to_left(PATH)
     for count in (len(PAGES), 1):
         written = comicinfo.for_pages(PAGES[:count], data)

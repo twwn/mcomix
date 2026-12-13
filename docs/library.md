@@ -270,7 +270,7 @@ Each is deleted again as it comes out, and nothing is written in the library.
 - its file, format and pages
 - when it was added and last read
 - its collections
-- what its ComicInfo.xml says
+- what its ComicInfo.xml, or the ComicBookInfo tags in its ZIP's comment, say
 
 Several books are summed up: how many, their pages and size, how many were started and finished, and their folder where they share one.
 

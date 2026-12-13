@@ -72,7 +72,7 @@ The File menu and the right-click menu act on the file being read.
 <sub>Shown: the same episode of Pepper&Carrot.</sub>
 
 - "Properties" describes the page and its archive.
-- It lists series, volume, issue, title, year, writer, artist, publisher, genre, tags, characters, age rating and summary from a ComicInfo.xml.
+- It lists series, volume, issue, title, year, writer, artist, publisher, genre, tags, characters, age rating and summary from a ComicInfo.xml, or from the ComicBookInfo tags ComicTagger writes into a ZIP's comment.
 - For a file opened through a symbolic link, "Link target" names the file it leads to.
 - "File → Open containing folder" shows the open file in the file manager.
 

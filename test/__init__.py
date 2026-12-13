@@ -1671,12 +1671,13 @@ def sample_pages(count=3):
                          '03-PNG-RGB.png')[:count]]
 
 
-def described_book(path, comicinfo=None):
+def described_book(path, comicinfo=None, comment=b''):
     """Zip the first two of sample_pages() into <path> under their own
     names, with <comicinfo> as the book's ComicInfo.xml where one is
-    given; answer <path>."""
+    given and <comment> as the ZIP's comment; answer <path>."""
     import zipfile
     with zipfile.ZipFile(path, 'w') as book:
+        book.comment = comment
         for page in sample_pages(2):
             book.write(page, os.path.basename(page))
         if comicinfo is not None:

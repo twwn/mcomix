@@ -142,16 +142,20 @@ class _PropertiesDialog(Dialog):
             self._update_page_secondary_info(page, path, self._described())
 
     def _described(self) -> list[tuple[str, str]]:
-        """The rows the archive's ComicInfo.xml adds to the Archive page.
+        """The rows the archive's ComicInfo.xml adds to the Archive page,
+        or, for an archive without one, the ComicBookInfo tags in the
+        comment of its ZIP.
 
-        Nothing until the file is out of the archive.  Rather than hold
+        Nothing until the ComicInfo.xml is out of the archive.  Rather than hold
         the dialog up while it is extracted, it is asked for at the front
         of the queue and the page is described again when it arrives.
         """
         filehandler = self._window.filehandler
         carried = comicinfo.carried(filehandler.get_member_names())
         if carried is None:
-            return []
+            base = filehandler.get_path_to_base()
+            return comicinfo_rows(comicinfo.describe_comicbookinfo(
+                comicinfo.zip_comment(base))) if base else []
         path = carried[0]
         if not filehandler.file_is_available(path):
             self._awaited_comicinfo = path

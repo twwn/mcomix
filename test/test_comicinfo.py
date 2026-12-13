@@ -168,6 +168,68 @@ class CarriedTest(MComixTest):
                                '/tmp/b': 'ComicInfo.xml'}))
 
 
+#: ComicBookInfo tags as ComicTagger writes them into a ZIP's comment.
+COMICBOOKINFO = (
+    b'{"appID": "ComicTagger/1.0", "lastModified": "2021-01-01 10:00:00",'
+    b' "ComicBookInfo/1.0": {"series": "Night Watch", "title": "The Long'
+    b' Night", "issue": "3", "volume": 2, "publicationYear": 1998,'
+    b' "publicationMonth": 4, "publisher": "Vertigo", "genre": "Crime",'
+    b' "tags": ["noir", "city"], "comments": "A long night.",'
+    b' "rating": 5, "credits": [{"person": "A. Writer", "role": "Writer",'
+    b' "primary": true}, {"person": "B. Artist", "role": "Artist"},'
+    b' {"person": "C. Inker", "role": "Inker"},'
+    b' {"person": "D. Writer", "role": " writer "}]}}')
+
+
+class ComicBookInfoTest(MComixTest):
+
+    """The ComicBookInfo tags of a ZIP's comment, in the rows of a
+    ComicInfo.xml."""
+
+    def test_the_tags_fill_the_fields_a_comicinfo_would(self):
+        self.assertEqual(
+            [('Series', 'Night Watch'), ('Volume', '2'), ('Number', '3'),
+             ('Title', 'The Long Night'), ('Year', '1998'),
+             ('Writer', 'A. Writer, D. Writer'), ('Penciller', 'B. Artist'),
+             ('Publisher', 'Vertigo'), ('Genre', 'Crime'),
+             ('Tags', 'noir, city'), ('Summary', 'A long night.')],
+            comicinfo.describe_comicbookinfo(COMICBOOKINFO))
+
+    def test_a_comment_that_is_not_such_json_describes_nothing(self):
+        for comment in (b'', b'Scanned by someone', b'{"ComicBookInfo/1.0": ',
+                        b'["ComicBookInfo/1.0"]', b'{"ComicBookInfo/1.0": 3}',
+                        b'{"ComicBookInfo/1.0": {"series": "\xff"}}',
+                        b'[' * 100000 + b'"ComicBookInfo/1.0"'):
+            with self.subTest(comment[:40]):
+                self.assertEqual([],
+                                 comicinfo.describe_comicbookinfo(comment))
+
+    def test_values_of_the_wrong_kind_are_left_out(self):
+        self.assertEqual(
+            [('Number', '7'), ('Tags', 'one, 2')],
+            comicinfo.describe_comicbookinfo(
+                b'{"ComicBookInfo/1.0": {"series": {"a": 1}, "volume": true,'
+                b' "issue": 7, "title": " ", "tags": ["one", 2, ["x"], null],'
+                b' "credits": [3, {"person": "P", "role": 4},'
+                b' {"person": ["Q"], "role": "Artist"}]}}'))
+
+    def test_the_comment_is_read_from_the_end_of_the_zip(self):
+        path = os.path.join(self.tmp_dir, 'Tagged.cbz')
+        # A comment that holds the end record's signature itself.
+        comment = b'PK\x05\x06 and then ' + COMICBOOKINFO
+        with zipfile.ZipFile(path, 'w') as book:
+            book.writestr('01.jpg', b'page')
+            book.comment = comment
+        self.assertEqual(comment, comicinfo.zip_comment(path))
+        with zipfile.ZipFile(path, 'w') as book:
+            book.writestr('01.jpg', b'page')
+        self.assertEqual(b'', comicinfo.zip_comment(path))
+        for other in (get_testfile_path('images', '03-PNG-RGB.png'),
+                      self.tmp_dir, os.path.join(self.tmp_dir, 'gone.cbz')):
+            with self.subTest(other):
+                self.assertEqual(b'', comicinfo.zip_comment(other))
+
+
 class DescribeTest(MComixTest):
 
     """What describe() reads out of a ComicInfo.xml for the reader."""

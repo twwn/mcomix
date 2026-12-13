@@ -177,6 +177,18 @@ def comicinfo_seeds():
     write('comicinfo', 'pages-first', '<ComicInfo><Pages><Page Image="0"/></Pages>'
                                       '<Manga>Yes</Manga></ComicInfo>')
     write('comicinfo', 'other-root', '<?xml version="1.0"?><Book><Title>x</Title></Book>')
+    # A ZIP whose comment holds ComicBookInfo tags, which end the file.
+    book = io.BytesIO()
+    with zipfile.ZipFile(book, 'w') as archive:
+        archive.writestr('01.jpg', b'page')
+        archive.comment = (
+            b'{"appID": "ComicTagger/1.0", "ComicBookInfo/1.0": {'
+            b'"series": "Series", "volume": 2, "issue": "7", "title": "Title",'
+            b' "publicationYear": 2021, "publisher": "Press", "genre": "Genre",'
+            b' "tags": ["one", "two"], "comments": "Summary", "credits": ['
+            b'{"person": "Writer", "role": "Writer"},'
+            b' {"person": "Artist", "role": "Artist"}]}}')
+    write('comicinfo', 'comicbookinfo', book.getvalue())
 
 
 def mobi_seeds():
