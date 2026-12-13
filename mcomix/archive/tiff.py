@@ -200,19 +200,15 @@ class TiffArchive(archive_base.BaseArchive):
         packed = None
         if features.check('libtiff'):
             packed = 'group4' if page.mode == '1' else 'tiff_lzw'
-        attempts: list[tuple[Image.Image, str | None]] = [
-            (page, packed), (page, None)]
+        # Pillow turns La, grey whose alpha it was multiplied by, into
+        # nothing but LA.
+        nearest = ('LA' if page.mode == 'La'
+                   else 'RGBA' if page.has_transparency_data else 'RGB')
         failure: Exception | None = None
-        for index in range(3):
+        for compression, mode in ((packed, None), (None, None),
+                                  (None, nearest)):
             try:
-                if index == 2:
-                    # Pillow turns La, grey whose alpha it was multiplied
-                    # by, into nothing but LA.
-                    plain = ('LA' if page.mode == 'La'
-                             else 'RGBA' if page.has_transparency_data
-                             else 'RGB')
-                    attempts.append((page.convert(plain), None))
-                picture, compression = attempts[index]
+                picture = page if mode is None else page.convert(mode)
                 with self._create_file(destination_path) as new:
                     picture.save(new, format='TIFF', compression=compression)
                 return
