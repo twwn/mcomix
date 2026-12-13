@@ -709,8 +709,17 @@ class EditArchiveDialogTest(MComixTest):
         with open(page, 'rb') as original:
             expected = original.read()
         condition = handler._archive_condition
+
+        def moved_aside():
+            # Windows refuses while a thumbnail is still being read.
+            try:
+                os.replace(page, aside)
+            except PermissionError:
+                return False
+            return True
+
+        self.assertTrue(wait_for(moved_aside))
         with condition:
-            os.replace(page, aside)
             extractor._extracted.discard(name)
 
         def extracted():
