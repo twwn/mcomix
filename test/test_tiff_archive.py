@@ -2,6 +2,7 @@
 
 import os
 import struct
+from unittest import mock
 
 from PIL import Image, UnidentifiedImageError
 
@@ -187,6 +188,22 @@ class HandlerTest(MComixTest):
         with Image.open(os.path.join(self.out, 'page00002.tif')) as written:
             self.assertNotIn(270, written.tag_v2)
             self.assertNotIn(305, written.tag_v2)
+
+    def test_a_page_libtiff_will_not_pack_is_written_as_it_is(self):
+        archive = self._open(_write(os.path.join(self.tmp_dir, 'scan.tif'),
+                                    _pages()))
+        save = Image.Image.save
+
+        def refusing(image, fp, *args, compression=None, **kwargs):
+            if compression is not None:
+                raise OSError('libtiff refused it')
+            save(image, fp, *args, **kwargs)
+
+        with mock.patch.object(Image.Image, 'save', refusing):
+            written = self._extracted(archive, 'page00003.tif')
+
+        self.assertEqual(('L', (20, 80)), (written.mode, written.size))
+        self.assertEqual('raw', written.info['compression'])
 
     def test_a_page_in_a_mode_tiff_cannot_be_written_in_is_written(self):
         """Pillow opens grey with an alpha the colour was multiplied by,
