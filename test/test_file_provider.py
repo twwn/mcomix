@@ -286,6 +286,17 @@ class AFolderReadWithTheFoldersInItTest(MComixTest):
         self.assertEqual(['a/2.jpg', 'a/1.jpg', 'a/b/2.jpg', 'a/b/1.jpg',
                           'a/c/1.jpg'], self._listed('a'))
 
+    def test_what_macos_writes_beside_each_file_is_left_out(self) -> None:
+        """The Finder writes "._01.jpg" beside 01.jpg on a drive that
+        cannot hold what it keeps about a file: each was listed as a
+        page that could not be read, and "._A.cbz" as a book."""
+        prefs['open folder tree as one book'] = True
+        self._touch('Manga/01.jpg', 'Manga/._01.jpg', 'Manga/A.cbz',
+                    'Manga/._A.cbz', 'Manga/__MACOSX/01.jpg')
+        self.assertEqual(['Manga/01.jpg'], self._listed('Manga'))
+        self.assertEqual(['Manga/A.cbz'],
+                         self._listed('Manga', FileProvider.ARCHIVES))
+
     def test_a_hidden_folder_is_left_out(self) -> None:
         prefs['open folder tree as one book'] = True
         self._touch('a/1.jpg', 'a/.thumbnails/1.jpg', 'a/b/2.jpg')

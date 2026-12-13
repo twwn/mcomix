@@ -445,6 +445,22 @@ class WatchListEntryTest(unittest.TestCase):
                 entry = backend_types._WatchListEntry(tmpdir, recursive, None)
                 self.assertEqual([book], entry.get_new_files([]))
 
+    def test_what_macos_writes_beside_a_book_is_nothing_new(self):
+        """The Finder writes "._book.cbz" beside book.cbz on a drive
+        that cannot hold what it keeps about a file; a scan found it
+        and then could not add it."""
+        tmpdir = os.path.abspath(tempfile.mkdtemp(prefix='library_types.'))
+        self.addCleanup(shutil.rmtree, tmpdir)
+        book = os.path.join(tmpdir, 'book.cbz')
+        shutil.copy(NORMAL_ZIP, book)
+        shutil.copy(NORMAL_ZIP, os.path.join(tmpdir, '._book.cbz'))
+        os.mkdir(os.path.join(tmpdir, '__MACOSX'))
+        shutil.copy(NORMAL_ZIP, os.path.join(tmpdir, '__MACOSX', 'book.cbz'))
+        for recursive in (False, True):
+            with self.subTest(recursive=recursive):
+                entry = backend_types._WatchListEntry(tmpdir, recursive, None)
+                self.assertEqual([book], entry.get_new_files([]))
+
     def test_a_book_in_a_trash_is_nothing_new(self):
         """The trash of a mount lies at its top, below a watched folder
         that is the whole drive: a book thrown away came back at the

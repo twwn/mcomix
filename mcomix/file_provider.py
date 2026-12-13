@@ -297,7 +297,10 @@ class OrderedFileProvider(FileProvider):
             log.warning('! ' + _('Could not open %s: Permission denied.'), directory)
             return
 
-        paths = [os.path.join(directory, entry) for entry in entries]
+        # What macOS writes beside each file is named like it, "._01.jpg"
+        # beside 01.jpg, and holds no page.
+        paths = [os.path.join(directory, entry) for entry in entries
+                 if not tools.is_finder_file(entry)]
         found = [path for path in paths if should_accept(path)]
         FileProvider.sort_files(found)
         files.extend(found)
@@ -399,7 +402,8 @@ class OrderedFileProvider(FileProvider):
             return []
 
         directories = [path for path in
-                       (os.path.join(directory, entry) for entry in entries)
+                       (os.path.join(directory, entry) for entry in entries
+                        if not tools.is_finder_file(entry))
                        if os.path.isdir(path)]
 
         tools.alphanumeric_sort(directories)

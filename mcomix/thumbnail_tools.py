@@ -920,7 +920,7 @@ class Thumbnailer:
         cover of an archive using some simple heuristics.
         """
         images = [name for name in files
-                  if not archive_tools.is_finder_file(name)
+                  if not tools.is_finder_file(name)
                   and image_tools.is_image_file(name)]
         # And the pages a scan is given by whoever passed it on, which
         # sort before the cover: the credits, and the banner upstream

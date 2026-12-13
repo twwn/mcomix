@@ -635,7 +635,7 @@ def _unpack(archive: archive_base.BaseArchive,
                 raise Skipped(_('archives inside'))
             pages = [name for name in names
                      if image_tools.is_image_file(name)
-                     and not archive_tools.is_finder_file(name)]
+                     and not tools.is_finder_file(name)]
             if any_page:
                 if not pages:
                     raise Skipped(any_page)

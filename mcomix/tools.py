@@ -312,15 +312,32 @@ def is_trash(path: str) -> bool:
             or path == os.path.join(GLib.get_user_data_dir(), 'Trash'))
 
 
+def is_finder_file(name: str) -> bool:
+    """Whether <name>, a member of an archive or a path on disk, is a
+    file macOS writes beside the book's own rather than part of it.
+
+    The Finder puts what other file systems cannot hold - extended
+    attributes, resource forks - in an AppleDouble file named "._" and
+    the name of the file it describes. Its own archiver gathers them in
+    a __MACOSX folder; bsdtar and zip on macOS leave them beside each
+    file, where they look like pages that cannot be read.
+    """
+    parts = os.path.normpath(name).split(os.sep)
+    return '__MACOSX' in parts or parts[-1].startswith('._')
+
+
 def walk_outside_trash(folder: str) -> Iterator[
         tuple[str, list[str], list[str]]]:
     """os.walk() over <folder>, passing over any trash below it: a book
     thrown away is an archive like any other, and a scan for new books
-    found it again."""
+    found it again.  Nor does it list what macOS writes beside each
+    file, which is named like the book it describes."""
     for path, folders, files in os.walk(folder):
         folders[:] = [name for name in folders
-                      if not is_trash(os.path.join(path, name))]
-        yield path, folders, files
+                      if not is_trash(os.path.join(path, name))
+                      and not is_finder_file(name)]
+        yield path, folders, [name for name in files
+                              if not is_finder_file(name)]
 
 
 def trash_refuses(path: str) -> bool:

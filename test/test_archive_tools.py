@@ -14,6 +14,7 @@ from . import MComixTest, copy_rar_set, get_testfile_path
 
 from mcomix import archive_tools
 from mcomix import constants
+from mcomix import tools
 from mcomix.archive import rar
 
 
@@ -322,16 +323,16 @@ class NestedZipTypeTest(MComixTest):
 
 class FinderFileTest(MComixTest):
 
-    """What macOS writes beside a book is no part of it (archive_tools.
-    is_finder_file)."""
+    """What macOS writes beside a book is no part of it
+    (tools.is_finder_file)."""
 
     def test_the_files_macos_writes_are_told_apart(self):
         for name in ('__MACOSX/pages/._01.png', '._01.png', 'pages/._01.png',
                      '__MACOSX/info.txt'):
-            self.assertTrue(archive_tools.is_finder_file(name), name)
+            self.assertTrue(tools.is_finder_file(name), name)
         for name in ('01.png', 'pages/01.png', '.hidden.png', 'a._b.png',
                      '_01.png', 'MACOSX/01.png'):
-            self.assertFalse(archive_tools.is_finder_file(name), name)
+            self.assertFalse(tools.is_finder_file(name), name)
 
     def test_they_are_not_counted_as_pages(self):
         """A zip made on macOS with zip or bsdtar counted every page

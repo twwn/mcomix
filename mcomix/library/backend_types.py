@@ -797,7 +797,8 @@ class _WatchListEntry(_BackendObject):
         if not self.recursive:
             available_files = frozenset(os.path.join(self.directory, filename)
                                         for filename in os.listdir(self.directory)
-                                        if archive_tools.is_archive_file(filename))
+                                        if archive_tools.is_archive_file(filename)
+                                        and not tools.is_finder_file(filename))
         else:
             # A list of its own rather than the name the branch above
             # binds to a frozenset: one of the two would have to answer

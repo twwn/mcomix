@@ -184,7 +184,7 @@ def make(path: str) -> Fingerprint | None:
         stack.callback(archive.close)
         pages = [name for name in archive.list_contents()
                  if image_tools.is_image_file(name)
-                 and not archive_tools.is_finder_file(name)]
+                 and not tools.is_finder_file(name)]
         tools.alphanumeric_sort(pages)
         samples = []
         telling = 0
