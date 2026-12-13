@@ -137,10 +137,10 @@ jobs:
 
   floors:
     # The lowest versions pyproject.toml declares, built with pip against
-    # Ubuntu's GTK 4.  PyGObject 3.46 still builds against
-    # gobject-introspection 1.0, hence libgirepository1.0-dev - and
-    # Ubuntu 24.04, pinned, whose GTK 4.14 is also the oldest the suite
-    # runs on.
+    # Ubuntu's GTK 4.  They are Ubuntu 24.04's own, and so are its GTK
+    # 4.14 and GLib 2.80: the oldest the suite runs on, hence 24.04
+    # pinned.  PyGObject 3.48 still builds against gobject-introspection
+    # 1.0, hence libgirepository1.0-dev.
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

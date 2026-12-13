@@ -69,7 +69,6 @@ Class or helper | For
 `windows_refusal(name)` | `os.remove` or `os.unlink` refusing a read-only file, as on Windows.
 `replace_held_once()` | `os.replace` refusing once, as on Windows while another process holds the file.
 `held_by_another_process()` | The error Windows raises for a file another process holds open (winerror 32), for a stand-in of your own.
-`skip_without_render_nodes()` | Skip where PyGObject cannot hand a render node to Python (before 3.48).
 `skip_unless_rar_reads(test)` | Skip where neither libunrar nor an unrar program is installed.
 `copy_rar_set(directory, stem)` | The RAR set packed in three volumes, copied as `<stem>.partN.rar`; their paths.
 `fresh_bookmarks_store()` | The bookmarks store read again from the test's home. `setUp()` does it already.
@@ -158,20 +157,18 @@ An AI assistant finds candidates quickly, and about half of them do not hold. Ch
 ## Dependency floors
 
 The oldest versions MComix runs with are in `pyproject.toml` and [Requirements](install.md#requirements), and the CI's `floors` job runs the suite with them.
-Python 3.12 and GTK 4.14 are those of Ubuntu 24.04, the oldest system the job runs on.
-PyGObject 3.46.0, pycairo 1.25.0 and Pillow 10.1.0 were set with Python 3.12; Ubuntu 24.04 has PyGObject 3.48.2 and CentOS Stream 10 has 3.46.0.
+They are what Ubuntu 24.04 ships, the oldest of the current Debian, Ubuntu LTS and Fedora releases: Python 3.12, GTK 4.14, GLib 2.80, PyGObject 3.48.2, pycairo 1.25.1 and Pillow 10.2.0, and libadwaita 1.5.
+The job runs on Ubuntu 24.04, with its GTK and GLib.
+When the oldest supported Ubuntu LTS changes, the floors follow it.
 
 Code that a higher floor would change says so in a comment beginning "Dependency floor:". Each such change is listed here; once its floor is raised, make it and take out its line.
 Where a check of the version or of what the library can do gives users of a newer one the change, that comes first.
 
 Floor | What changes | Where
 ------|--------------|------
-PyGObject 3.48 | The file list always sorts in C, as it does from 3.48 on; comparing in Python made a folder of 10,000 books take 2.3 times as long to list. | `file_browser.py`: `_closures()`, `_sorter()`
-PyGObject 3.48 | The tests that read what was drawn run at the floor too. | `test/__init__.py`: `skip_without_render_nodes()`
 Pillow 11.3 | AVIF pages need pillow-avif-plugin only where Pillow was built without libavif. | `image_tools.py`: `_avif_through_plugin()`, [Requirements](install.md#requirements)
 GTK 4.20 | The colour scheme is set only through `Gtk.InterfaceColorScheme`. | `theme.py`: `_prefer_dark()`
 GTK 4.22 | `Gtk.SingleSelection.unselect_all()`, `Gtk.DropTargetAsync.get_formats()` and `Gdk.PaintableFlags.STATIC_SIZE` work, and the stand-ins for them go. | `widgets.py`: `unselect_all()`, `formats_match()`; `page_image.py`: `do_get_flags()`
-GLib 2.80 | GioUnix is there everywhere but Windows. | `tools.py`: `_gio_unix()`
 GLib 2.84 | The mount calls are only those renamed in 2.84. | `tools.py`: `_mount_has_no_trash()`
 Python 3.13 | The processors MComix may use come from `os.process_cpu_count()` alone. | `tools.py`: `thread_count()`
 

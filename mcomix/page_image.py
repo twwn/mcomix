@@ -52,8 +52,8 @@ class _AnimationPaintable(GObject.GObject, Gdk.Paintable):  # type: ignore[misc,
 
     def do_get_flags(self) -> Gdk.PaintableFlags:
         # Every frame is the same size; only what is drawn changes.
-        # GDK_PAINTABLE_STATIC_SIZE by its value: what PyGObject 3.46,
-        # the floor, calls the flag depends on the GTK it reads it from
+        # GDK_PAINTABLE_STATIC_SIZE by its value: what an older PyGObject
+        # calls the flag depends on the GTK it reads it from
         # - SIZE from GTK 4.14's typelib, STATIC_SIZE from 4.22's - and
         # only newer PyGObject answers to both.  Dependency floor: GTK
         # 4.22, and Gdk.PaintableFlags.STATIC_SIZE serves.

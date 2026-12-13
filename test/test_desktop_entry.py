@@ -19,11 +19,8 @@ _ENTRY = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 def _desktop_app_info(path):
     """The entry at <path>, as GIO reads it to launch it."""
     import gi
-    try:
-        gi.require_version('GioUnix', '2.0')
-        from gi.repository import GioUnix
-    except (ImportError, ValueError):
-        return Gio.DesktopAppInfo.new_from_filename(path)
+    gi.require_version('GioUnix', '2.0')
+    from gi.repository import GioUnix
     return GioUnix.DesktopAppInfo.new_from_filename(path)
 
 

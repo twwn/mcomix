@@ -27,10 +27,11 @@ classifiers = [
   "Topic :: Multimedia :: Graphics :: Viewers"
 ]
 dependencies = [
-  # Lower bounds are the first releases supporting the minimum Python above.
-  "PyGObject>=3.46.0",
-  "pycairo>=1.25.0",
-  "Pillow>=10.1.0",
+  # Lower bounds are those of Ubuntu 24.04, as is the minimum Python
+  # above: docs/development.md, "Dependency floors".
+  "PyGObject>=3.48.2",
+  "pycairo>=1.25.1",
+  "Pillow>=10.2.0",
 ]
 
 [project.optional-dependencies]

@@ -333,8 +333,7 @@ def trash_refuses(path: str) -> bool:
     of the mount is not there and cannot be made.  That is GLib's own
     rule (g_local_file_trash()), read here through the same calls.  A
     refusal it does not foresee still raises from move_to_trash(); where
-    the rule cannot be read - on Windows, or a GLib older than 2.80 -
-    nothing is foreseen.  Nor is it in a sandbox, where GLib hands the
+    the rule cannot be read, on Windows, nothing is foreseen.  Nor is it in a sandbox, where GLib hands the
     file to the trash portal outside it, which follows the rule over the
     mounts outside the sandbox rather than the ones read here.
     """
@@ -477,16 +476,12 @@ def move_to_made_trash(path: str) -> str:
 
 
 def _gio_unix() -> "types.ModuleType | None":
-    """GLib's GioUnix, where there is one: GLib 2.80 on, not Windows."""
-    # Dependency floor: GLib 2.80 leaves only Windows without it.
+    """GLib's GioUnix, which every system but Windows has."""
     if sys.platform == 'win32':
         return None
-    try:
-        import gi
-        gi.require_version('GioUnix', '2.0')
-        from gi.repository import GioUnix
-    except (ImportError, ValueError):
-        return None
+    import gi
+    gi.require_version('GioUnix', '2.0')
+    from gi.repository import GioUnix
     return GioUnix
 
 

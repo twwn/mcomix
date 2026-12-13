@@ -30,7 +30,10 @@ if TYPE_CHECKING:
 
 #: Lowest Pillow release MComix starts with: the one pyproject.toml requires
 #: and the suite is run against, which test_run.py checks agree.
-PIL_VERSION_REQUIRED = '10.1.0'
+PIL_VERSION_REQUIRED = '10.2.0'
+#: The same for PyGObject: an older one cannot build the closure
+#: expressions the file browser sorts by.
+PYGOBJECT_VERSION_REQUIRED = '3.48.2'
 
 
 def wait_and_exit() -> None:
@@ -146,6 +149,13 @@ def setup_dependencies() -> None:
     except ImportError:
         log.error(_('No version of GObject was found on your system.'))
         log.error(_('This error might be caused by missing GTK+ libraries.'))
+        wait_and_exit()
+
+    import gi
+    if Version(gi.__version__) < Version(PYGOBJECT_VERSION_REQUIRED):
+        log.error(_("You do not have the required versions of GTK 4.0 and PyGObject installed."))
+        log.error('PyGObject %s < %s', gi.__version__,
+                  PYGOBJECT_VERSION_REQUIRED)
         wait_and_exit()
 
     try:

@@ -10,7 +10,7 @@ import types
 from gi.repository import Gdk, Graphene, Gsk, Gtk
 from gi.repository import Pango
 
-from . import MComixTest, skip_without_render_nodes
+from . import MComixTest
 
 from mcomix.osd import OnScreenDisplay, PageCounter
 
@@ -83,7 +83,6 @@ class DrawTest(MComixTest):
     def _render(self, draw, size):
         """Render what <draw> puts on a snapshot over a <size> field of
         grey, and answer with the rendered texture."""
-        skip_without_render_nodes()
         snapshot = Gtk.Snapshot()
         field = Graphene.Rect().init(0, 0, *size)
         grey = Gdk.RGBA()

@@ -730,7 +730,7 @@ class TestTrashRefuses(unittest.TestCase):
         does not have, or one it deprecates, shows up here."""
         glib = tools._gio_unix()
         if glib is None:
-            self.skipTest('GLib has no GioUnix here')
+            self.skipTest('Windows has no GioUnix')
         with warnings.catch_warnings():
             warnings.simplefilter('error')
             self.assertIsInstance(tools._mount_has_no_trash(glib, '/'), bool)

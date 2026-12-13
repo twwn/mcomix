@@ -663,13 +663,7 @@ class ShelfSearchTest(_ShelfWindowTest):
         width, height = field.get_width(), field.get_height()
         snapshot = Gtk.Snapshot()
         Gtk.WidgetPaintable(widget=field).snapshot(snapshot, width, height)
-        try:
-            node = snapshot.to_node()
-        except TypeError:
-            # PyGObject 3.46, the oldest MComix runs on, cannot hand a
-            # render node to Python ("No means to translate ... for
-            # 'GskClipNode'"); the stylesheet is the same under it.
-            self.skipTest('PyGObject cannot pass a render node here')
+        node = snapshot.to_node()
         texture = self.window.get_renderer().render_texture(
             node, Graphene.Rect().init(0, 0, width, height))
         downloader = Gdk.TextureDownloader.new(texture)

@@ -144,8 +144,8 @@ def rgba(red: float, green: float, blue: float,
     """The Gdk.RGBA of the components given, each between 0 and 1.
 
     Gdk.RGBA(red, green, blue, alpha) reads as the same thing, and is
-    what PyGObject 3.56 builds.  But the floor MComix declares is 3.46,
-    and PyGObject 3.46.0, 3.48.2 and 3.50.0 hand arguments to a boxed
+    what PyGObject 3.56 builds.  But PyGObject 3.48.2, the floor, and
+    3.50.0 hand arguments to a boxed
     type's constructor to nothing, with a DeprecationWarning, so every
     colour built that way came out as transparent black.  Setting the
     fields one by one means the same on all of them.

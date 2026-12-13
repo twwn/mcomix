@@ -45,20 +45,28 @@ class RequiredPillowTest(MComixTest):
     def test_pyproject_declares_the_same_minimum(self):
         with open(PYPROJECT, 'rb') as fp:
             dependencies = tomllib.load(fp)['project']['dependencies']
-        declared = [match.group(1) for match in
-                    (re.fullmatch(r'Pillow\s*>=\s*(\S+)', dependency)
-                     for dependency in dependencies) if match]
-        self.assertEqual([run.PIL_VERSION_REQUIRED], declared)
+        for name, required in (('Pillow', run.PIL_VERSION_REQUIRED),
+                               ('PyGObject', run.PYGOBJECT_VERSION_REQUIRED)):
+            with self.subTest(name=name):
+                declared = [match.group(1) for match in
+                            (re.fullmatch(name + r'\s*>=\s*(\S+)', dependency)
+                             for dependency in dependencies) if match]
+                self.assertEqual([required], declared)
 
-    def test_an_older_pillow_exits_with_a_message(self):
-        with unittest.mock.patch.object(PIL, '__version__', '10.0.1'), \
-                self.assertRaises(SystemExit) as caught:
-            run.setup_dependencies()
-        self.assertEqual(1, caught.exception.code)
+    def test_an_older_pillow_or_pygobject_exits_with_a_message(self):
+        for module, version in ((PIL, '10.0.1'), (gi, '3.46.0')):
+            with self.subTest(module=module.__name__), \
+                    unittest.mock.patch.object(module, '__version__',
+                                               version), \
+                    self.assertRaises(SystemExit) as caught:
+                run.setup_dependencies()
+            self.assertEqual(1, caught.exception.code)
 
-    def test_the_required_pillow_starts(self):
+    def test_the_required_pillow_and_pygobject_start(self):
         with unittest.mock.patch.object(PIL, '__version__',
-                                        run.PIL_VERSION_REQUIRED):
+                                        run.PIL_VERSION_REQUIRED), \
+                unittest.mock.patch.object(gi, '__version__',
+                                           run.PYGOBJECT_VERSION_REQUIRED):
             run.setup_dependencies()
 
 

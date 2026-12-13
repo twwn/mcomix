@@ -209,36 +209,6 @@ def _folder_key(info: Gio.FileInfo) -> bool:
     return not is_folder(info)
 
 
-def _sorter(key: Callable[[Gio.FileInfo], "tools.SupportsLessThan"],
-            descending: bool = False) -> Gtk.CustomSorter:
-    """A sorter by <key>, comparing the pairs in Python, where PyGObject
-    cannot build a closure expression."""
-    sign = -1 if descending else 1
-
-    def compare(left: object, right: object, _data: object) -> int:
-        # The type named as a string: cast() would otherwise look
-        # Gio.FileInfo up through PyGObject's module proxy at each call.
-        first = key(cast('Gio.FileInfo', left))
-        second = key(cast('Gio.FileInfo', right))
-        return sign * (int(second < first) - int(first < second))
-    return Gtk.CustomSorter.new(compare)
-
-
-@functools.cache
-def _closures() -> bool:
-    """Whether PyGObject can build a Gtk.ClosureExpression, which it can
-    from 3.48 on.  With one a sorter makes each file's key once and
-    compares them in C: Python comparing the pairs made a folder of
-    10,000 books take 315 ms to sort, rather than 17 ms."""
-    # Dependency floor: PyGObject 3.48 makes this always true, and
-    # _sorter() can go.
-    try:
-        Gtk.ClosureExpression.new(str, lambda _info: '', None)
-    except TypeError:
-        return False
-    return True
-
-
 #: A key SortBy takes: what Python compares as it compares the
 #: names' natural keys.
 SortKey = str | int | bytes | tuple['SortKey', ...]
@@ -311,8 +281,6 @@ class SortBy:
         as Gtk.ColumnViewSorter does, has every pair's keys made again:
         a folder of 10,000 books took longer to sort than with none."""
         key = self.key
-        if not _closures():
-            return _sorter(key, descending)
         if self.number:
             return Gtk.NumericSorter(
                 expression=Gtk.ClosureExpression.new(
@@ -2160,10 +2128,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         self._filter.set_filter_func(None)
         self._sorted.set_sorter(None)
         # The tie-break's key reads the browser, and so do the columns'.
-        if isinstance(self._tiebreak, Gtk.CustomSorter):
-            self._tiebreak.set_sort_func(None)
-        else:
-            cast(Gtk.StringSorter, self._tiebreak).set_expression(None)
+        cast(Gtk.StringSorter, self._tiebreak).set_expression(None)
         self._sort_by.clear()
         self.listing.set_model(None)
         self.grid.set_model(None)

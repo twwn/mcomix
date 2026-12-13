@@ -187,7 +187,7 @@ log.setLevel('DEBUG')
 
 # The cyclic garbage collector is run by whichever thread happens to set
 # it off, and a GTK object it frees is finalised on that thread.  Under
-# PyGObject 3.46 and GTK 4.14 - the floors job on GitHub - a thumbnail
+# PyGObject 3.46 and GTK 4.14 - the floors job on GitHub then - a thumbnail
 # worker that set it off took its xdist worker down, with "Fatal Python
 # error: Aborted" and the worker's stack "Garbage-collecting".  So the
 # suite runs the collector itself, on the main thread, between tests,
@@ -897,21 +897,6 @@ def remove_own_styles():
         Gtk.StyleContext.remove_provider_for_display(
             Gdk.Display.get_default(), theme._own_styles)
         theme._own_styles = None
-
-
-def skip_without_render_nodes():
-    """Skip the test where PyGObject cannot hand a render node to Python.
-
-    A render node is a fundamental type, and PyGObject hands those to
-    Python only from 3.48 on: 3.46, the floor, raises "No means to
-    translate argument or return value for 'GskTextNode'".  MComix
-    itself never reads a render node, so only this way of looking at
-    what was painted is out of reach there.
-    """
-    # Dependency floor: PyGObject 3.48 makes this skip nothing.
-    if gi.version_info < (3, 48):
-        raise unittest.SkipTest('PyGObject %s cannot read render nodes'
-                                % gi.__version__)
 
 
 def skip_unless_rar_reads(test):

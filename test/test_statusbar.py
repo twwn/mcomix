@@ -8,8 +8,7 @@ and now is a label per field.  These pin what the labels carry.
 
 from gi.repository import Gsk, Gtk
 
-from . import (MComixTest, remove_own_styles, skip_without_render_nodes,
-               wait_for)
+from . import MComixTest, remove_own_styles, wait_for
 
 from mcomix import constants
 from mcomix import status
@@ -19,7 +18,6 @@ from mcomix.preferences import prefs
 
 def drawn(widget):
     """The render node <widget> is drawn as, at its allocated size."""
-    skip_without_render_nodes()
     snapshot = Gtk.Snapshot()
     Gtk.WidgetPaintable(widget=widget).snapshot(
         snapshot, widget.get_width(), widget.get_height())

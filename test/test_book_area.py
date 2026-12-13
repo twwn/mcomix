@@ -17,8 +17,8 @@ from gi.repository import Gdk, Gio, GLib, Gtk
 
 from . import (MComixTest, NORMAL_ZIP, children, copy_rar_set,
                get_testfile_path, hold_open, menu_keys, prompts_over, pump,
-               skip_without_render_nodes, solid_pixbuf,
-               take_activation_from, wait_for, wait_frames)
+               solid_pixbuf, take_activation_from, wait_for,
+               wait_frames)
 from .test_theme import background_of
 
 from mcomix import bookmark_backend
@@ -298,7 +298,6 @@ class CoversGroundTest(MComixTest):
         that stands out from the ground, in the cover's padding, and a
         line of the accent colour over the cover's edge, and the cell
         keeps its size.  In the light scheme as in pitch black."""
-        skip_without_render_nodes()
         for scheme in (theme.BLACK, theme.LIGHT):
             with self.subTest(scheme=scheme):
                 theme.apply_colour_scheme(scheme)
@@ -342,7 +341,6 @@ class CoversGroundTest(MComixTest):
     def test_the_frame_is_drawn_round_the_cover_in_the_writings_colour(self):
         """The frame round a cover was white, baked into the cover, which
         on the light scheme's ground hardly showed."""
-        skip_without_render_nodes()
         for scheme in (theme.BLACK, theme.LIGHT):
             with self.subTest(scheme=scheme):
                 theme.apply_colour_scheme(scheme)

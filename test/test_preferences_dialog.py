@@ -616,7 +616,7 @@ class PreferenceCallbacksTest(MainWindowOpenTest):
         """Shown at once where the thumbnails do not take their colour
         off the page; where they do, the next page drawn shows it."""
         button = unittest.mock.Mock()
-        # Built by image_tools.rgba(): PyGObject 3.46, the floor, hands
+        # Built by image_tools.rgba(): PyGObject 3.48, the floor, hands
         # the arguments of Gdk.RGBA(red=...) to nothing.
         button.get_rgba.return_value = image_tools.rgba(1.0, 0.5, 0.25, 1.0)
         for smart, called in (

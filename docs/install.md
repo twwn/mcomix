@@ -68,8 +68,9 @@ flatpak run io.github.twwn.mcomix
 ## Requirements
 
 - [Python 3.12](https://www.python.org/) or newer
-- [GTK 4](https://www.gtk.org/), [PyGObject](https://pygobject.readthedocs.io/) 3.46.0 or newer, [pycairo](https://github.com/pygobject/pycairo) 1.25.0 or newer
-- [Pillow](https://pypi.org/project/Pillow/) 10.1.0 or newer
+- [GTK](https://www.gtk.org/) 4.14 and GLib 2.80 or newer
+- [PyGObject](https://pygobject.readthedocs.io/) 3.48.2 or newer, [pycairo](https://github.com/pygobject/pycairo) 1.25.1 or newer
+- [Pillow](https://pypi.org/project/Pillow/) 10.2.0 or newer
 
 Pages are read by Pillow, and by GTK's image loaders (gdk-pixbuf, or glycin) where Pillow cannot. A format either of them reads opens: JPEG, PNG, GIF, WebP, BMP and TIFF everywhere; JPEG XL, HEIF and others where a loader for them is installed.
 A file of several pictures that is no animation, such as a camera's JPEG with a preview behind it, shows its first. A TIFF of several pages is a book when it is the file opened ([Reading](reading.md)), and shows its first page in a folder of images or inside an archive.

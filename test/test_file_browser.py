@@ -173,24 +173,10 @@ class FileBrowserTest(_BrowserCase):
                 self.browser.listing.sort_by_column(size, order)
                 self.assertEqual(['sub'] + files, self.browser.shown_names())
 
-    def _orders(self):
-        """The names shown sorted by each column, both ways, with the
-        folders first and among the files."""
-        orders = []
-        columns = self.browser.listing.get_columns()
-        for first in (True, False):
-            self.browser.set_sort_folders_first(first)
-            for index in range(columns.get_n_items()):
-                for order in (Gtk.SortType.ASCENDING,
-                              Gtk.SortType.DESCENDING):
-                    self.browser.listing.sort_by_column(
-                        columns.get_item(index), order)
-                    orders.append(self.browser.shown_names())
-        return orders
-
-    def test_the_sorters_in_python_sort_as_those_in_c(self):
-        """Where PyGObject cannot build a closure expression, before
-        3.48, the pairs are compared in Python, in the same order."""
+    def test_the_list_sorts_as_python_sorts_the_keys(self):
+        """Each column sorts by text made of its key and compared in C:
+        the order is the one Python puts the keys in, either way, with
+        the folders first or among the files, and files alike by name."""
         self._make('alpha/', 'Zed/', 'b10.cbz', 'B2.cbz', 'a.cbz',
                    'm\u00b2.jpg', 'notes.txt', 'b2.cbz')
         for number, name in enumerate(sorted(os.listdir(self.folder))):
@@ -200,16 +186,31 @@ class FileBrowserTest(_BrowserCase):
                     stream.write(b'x' * (number % 3 * 100))
             os.utime(path, (10 ** 9 + number % 4, 10 ** 9 + number % 4))
         self._show()
-        if file_browser._closures():
-            self.assertIsInstance(self.browser._tiebreak, Gtk.StringSorter)
-        in_c = self._orders()
-        with mock.patch.object(file_browser, '_closures', return_value=False):
-            self.browser = file_browser.FileBrowser()
-            self.addCleanup(self.browser.release)
-            self.window_holding(self.browser, (500, 400))
-            self._show()
-            self.assertIsInstance(self.browser._tiebreak, Gtk.CustomSorter)
-            self.assertEqual(in_c, self._orders())
+        browser = self.browser
+        infos = [browser._sorted.get_item(position)
+                 for position in range(browser._sorted.get_n_items())]
+        columns = browser.listing.get_columns()
+        for first in (True, False):
+            browser.set_sort_folders_first(first)
+            for index in range(columns.get_n_items()):
+                column = columns.get_item(index)
+                for descending in (False, True):
+                    with self.subTest(first=first, column=index,
+                                      descending=descending):
+                        browser.listing.sort_by_column(
+                            column, Gtk.SortType.DESCENDING if descending
+                            else Gtk.SortType.ASCENDING)
+                        # Python's sort keeps the order of what it finds
+                        # alike: the last key sorted by counts first.
+                        expected = sorted(infos,
+                                          key=browser._tiebreak_key)
+                        expected.sort(key=browser._sort_by[column].key,
+                                      reverse=descending)
+                        if first:
+                            expected.sort(key=file_browser._folder_key)
+                        self.assertEqual(
+                            [info.get_name() for info in expected],
+                            browser.shown_names())
 
     def test_a_filter_never_hides_a_folder(self):
         self._make('notes.txt', 'page.jpg', 'docs/')
