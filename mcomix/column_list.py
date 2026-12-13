@@ -695,15 +695,9 @@ class ColumnListView(widgets.Selecting, Gtk.ColumnView, widgets.Releasable,
         dialog's buttons do: a click on Save took the focus from it and
         left it editing, so the text typed into it was never handed on.
         """
-        def walk(widget: Gtk.Widget) -> None:
-            child = widget.get_first_child()
-            while child is not None:
-                if isinstance(child, _EditableCell) and child.get_editing():
-                    child.stop_editing(True)
-                else:
-                    walk(child)
-                child = child.get_next_sibling()
-        walk(self)
+        for cell in self._each_cell():
+            if isinstance(cell, _EditableCell) and cell.get_editing():
+                cell.stop_editing(True)
 
     def add_icon_column(self, title: str, attr: str,
                         expand: bool = False,
@@ -1032,15 +1026,10 @@ class ColumnListView(widgets.Selecting, Gtk.ColumnView, widgets.Releasable,
 
     def _each_cell(self) -> Iterator[_Cell]:
         """Every cell that is on screen right now, whatever column."""
-        def walk(widget: Gtk.Widget) -> Iterator[_Cell]:
-            child = widget.get_first_child()
-            while child is not None:
-                if isinstance(child, _Cell):
-                    yield child
-                else:
-                    yield from walk(child)
-                child = child.get_next_sibling()
-        yield from walk(self)
+        for widget in widgets.descendants(
+                self, lambda widget: not isinstance(widget, _Cell)):
+            if isinstance(widget, _Cell):
+                yield widget
 
     def row_paintable(self, row: Row) -> "Gdk.Paintable | None":
         """A picture of <row> as it is drawn, for a drag icon."""

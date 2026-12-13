@@ -143,6 +143,43 @@ class EmptyTest(MComixTest):
         self.assertEqual(self._children(other), [label])
 
 
+class DescendantsTest(MComixTest):
+
+    """descendants(), the walk through a widget's tree."""
+
+    def setUp(self):
+        super().setUp()
+        self.root = Gtk.Box()
+        self.outer = Gtk.Box()
+        self.inner = Gtk.Label()
+        self.beside = Gtk.Label()
+        self.outer.append(self.inner)
+        self.root.append(self.outer)
+        self.root.append(self.beside)
+
+    def test_every_widget_under_the_root_comes_out_in_order(self):
+        self.assertEqual(list(widgets.descendants(self.root)),
+                         [self.outer, self.inner, self.beside])
+
+    def test_a_widget_it_is_not_let_into_comes_out_without_its_insides(self):
+        self.assertEqual(
+            list(widgets.descendants(self.root,
+                                     lambda widget: widget is not self.outer)),
+            [self.outer, self.beside])
+
+    def test_release_leaves_the_insides_of_a_menu_alone(self):
+        """GTK builds a menu from its model, and MComix connects nothing
+        inside one that release() would have to let go of."""
+        menu = Gio.Menu()
+        menu.append('Item', 'app.item')
+        popover = Gtk.PopoverMenu.new_from_model(menu)
+        self.root.append(popover)
+        self.assertTrue(list(widgets.descendants(popover)))
+        self.assertEqual(list(widgets._released(self.root)),
+                         [self.outer, self.inner, self.beside, popover])
+        popover.unparent()
+
+
 class _Reorderable(widgets.DragReorderable, Gtk.Box):
 
     _REORDER_TYPE = 'application/x-mcomix-test-position'

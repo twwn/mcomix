@@ -155,14 +155,8 @@ class Pageselector(Dialog):
     @staticmethod
     def _lists_in(widget: Gtk.Widget) -> list[Gtk.ListView]:
         """The list views inside <widget>, at any depth."""
-        found: list[Gtk.ListView] = []
-        child = widget.get_first_child()
-        while child is not None:
-            if isinstance(child, Gtk.ListView):
-                found.append(child)
-            found += Pageselector._lists_in(child)
-            child = child.get_next_sibling()
-        return found
+        return [child for child in widgets.descendants(widget)
+                if isinstance(child, Gtk.ListView)]
 
     def _chapter_row_activated(self, _row_list: Gtk.ListView,
                                _position: int) -> None:

@@ -412,12 +412,19 @@ def _menu_popovers(root: Gtk.Widget) -> Iterator[Gtk.PopoverMenu]:
             yield widget
 
 
-def descendants(root: Gtk.Widget) -> Iterator[Gtk.Widget]:
-    """Every widget in <root>'s widget tree, <root> left out."""
+def descendants(root: Gtk.Widget,
+                into: "Callable[[Gtk.Widget], bool] | None" = None
+                ) -> Iterator[Gtk.Widget]:
+    """Every widget in <root>'s widget tree, <root> left out; with
+    <into>, nothing inside a widget it answers False for.  It is asked
+    before the widget is handed on, so what is done with the widget
+    does not change the answer."""
     child = root.get_first_child()
     while child is not None:
+        inside = into is None or into(child)
         yield child
-        yield from descendants(child)
+        if inside:
+            yield from descendants(child, into)
         child = child.get_next_sibling()
 
 
@@ -431,12 +438,8 @@ def _released(root: Gtk.Widget) -> Iterator[Gtk.Widget]:
     1,090 widgets and 1,500 of its 1,630 controllers, and going through
     them took 10 ms each time a window closed.
     """
-    child = root.get_first_child()
-    while child is not None:
-        yield child
-        if not isinstance(child, (Gtk.PopoverMenu, Gtk.PopoverMenuBar)):
-            yield from _released(child)
-        child = child.get_next_sibling()
+    return descendants(root, lambda widget: not isinstance(
+        widget, (Gtk.PopoverMenu, Gtk.PopoverMenuBar)))
 
 
 class Timer:
