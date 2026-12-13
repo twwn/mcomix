@@ -32,7 +32,7 @@
 - "File → Move to", also in the right-click menu, moves the open file or archive to another folder. The folder it is in is not offered, and picked with "Other folder…" moves nothing.
   Where a file of that name is there already, the message offers "Rename" and "Replace".
   "Rename" asks for a new name, starting with a free numbered one such as "Book (1).cbz". Typing a name a file holds offers "Replace" there too.
-  "Replace" writes over the file. Moving to another disk needs room for the whole book first.
+  "Replace" writes over the file. Moving to another disk needs room for the whole book first. Such a move copies the book, and one that takes more than half a second shows its progress; "Cancel" leaves the book where it was.
   Its place in the library, last page, bookmarks and recent-files entry follow it, and so do the turns and marks given to its pages.
   Changes to its pages not yet written are offered to be saved first, as when it closes.
 - "File → Rename archive…" (SHIFT+F2), also in the right-click menu, renames the open archive in its folder.

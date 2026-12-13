@@ -4,8 +4,10 @@ import contextlib
 import errno
 import os
 import shutil
+import stat
 import sys
 import tempfile
+import threading
 import types
 import unittest.mock
 
@@ -134,10 +136,49 @@ class FileMoverTest(MComixTest):
         self.assertEqual(os.listdir(self.target), [])
 
     def test_a_move_across_file_systems_that_fits(self):
-        with _across_file_systems(1024):
+        """The copy is the whole book, a chunk at a time, with the
+        original's times and mode, as shutil.copy2() made it."""
+        with open(self.book, 'wb') as handle:
+            handle.write(bytes(range(256)) * 12)
+        os.chmod(self.book, 0o640)
+        os.utime(self.book, (1_000_000_000, 1_000_000_000))
+        before = os.stat(self.book)
+        with _across_file_systems(1 << 20), \
+                unittest.mock.patch.object(file_mover.Copy, 'CHUNK', 1000):
             moved = file_mover.move_file(self.book, self.target)
 
-        self.assertTrue(os.path.isfile(moved))
+        with open(moved, 'rb') as handle:
+            self.assertEqual(bytes(range(256)) * 12, handle.read())
+        after = os.stat(moved)
+        self.assertEqual(before.st_mtime, after.st_mtime)
+        self.assertEqual(stat.S_IMODE(before.st_mode),
+                         stat.S_IMODE(after.st_mode))
+
+    def test_a_copy_that_is_stopped_moves_nothing(self):
+        """Cancel, while the book is copied to another disk."""
+        copy_file = file_mover._copy_file
+        go_on = threading.Event()
+        self.addCleanup(go_on.set)
+        seen = []
+
+        def held(source, destination, copy):
+            go_on.wait(10)
+            copy_file(source, destination, copy)
+
+        def stopping(copy):
+            seen.append(copy.progress())
+            copy.stop()
+            go_on.set()
+            self.assertTrue(copy.finished(10))
+
+        with _across_file_systems(1 << 20), \
+                unittest.mock.patch.object(file_mover, '_copy_file', held), \
+                self.assertRaises(OSError) as raised:
+            file_mover.move_file(self.book, self.target, waiting=stopping)
+        self.assertEqual(errno.ECANCELED, raised.exception.errno)
+        self.assertEqual([(0, 1024)], seen)
+        self.assertTrue(os.path.isfile(self.book))
+        self.assertEqual([], os.listdir(self.target))
 
     def _volume_set(self):
         """The three volumes of Multivolume.rar in the source folder."""
@@ -301,24 +342,23 @@ class FileMoverTest(MComixTest):
         self.assertEqual([], os.listdir(self.target))
 
     def test_a_copy_that_fails_leaves_no_part_of_it(self):
-        def half_written(source, destination, **kwargs):
+        def half_written(source, destination, copy):
             with open(destination, 'wb') as handle:
                 handle.write(b'x')
             raise OSError(errno.EIO, os.strerror(errno.EIO), destination)
 
-        # Windows copies with an API of its own, so the whole copy
-        # stands in.
-        self._move_across_with('shutil.copy2', half_written)
+        self._move_across_with('mcomix.file_mover._copy_file', half_written)
         self.assertTrue(os.path.isfile(self.book))
         self.assertEqual([], os.listdir(self.target))
 
     def test_a_half_copy_that_cannot_be_removed_leaves_the_copy_s_error(self):
-        def half_written(source, destination, **kwargs):
+        def half_written(source, destination, copy):
             raise OSError(errno.EIO, os.strerror(errno.EIO), destination)
 
         refused = PermissionError(errno.EACCES, os.strerror(errno.EACCES))
         with _across_file_systems(4096), \
-                unittest.mock.patch('shutil.copy2', half_written), \
+                unittest.mock.patch.object(file_mover, '_copy_file',
+                                           half_written), \
                 unittest.mock.patch('os.remove', side_effect=refused), \
                 self.assertRaises(OSError) as raised:
             file_mover.move_file(self.book, self.target)
@@ -391,7 +431,8 @@ class FileMoverTest(MComixTest):
         taken = self._taken()
         broken = OSError(errno.EIO, os.strerror(errno.EIO))
         with _across_file_systems(1 << 20), \
-                unittest.mock.patch('shutil.copy2', side_effect=broken), \
+                unittest.mock.patch.object(file_mover, '_copy_file',
+                                           side_effect=broken), \
                 self.assertRaises(OSError):
             file_mover.move_file(self.book, self.target, replace=True)
         self.assertTrue(os.path.isfile(self.book))

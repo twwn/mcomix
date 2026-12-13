@@ -1768,10 +1768,14 @@ class FileActions:
             return
         self._window.filehandler.release_archive()
         try:
-            target = file_mover.move_book(current_file, directory,
-                                          name=name, replace=replace)
+            target = file_mover.move_book(
+                current_file, directory, name=name, replace=replace,
+                waiting=self._waiting_for_move(current_file, parent))
         except OSError as error:
             self._stayed()
+            if error.errno == errno.ECANCELED:
+                # Stopped by the reader, who knows why.
+                return
             self._move_failed(
                 current_file, directory, error, parent,
                 lambda name, replace: self.before_closing(
@@ -1782,6 +1786,15 @@ class FileActions:
         if replace:
             _forget_replaced_book(current_file, target)
         self._book_moved(current_file, target)
+
+    def _waiting_for_move(self, path: str, parent: "Gtk.Window | None"
+                          ) -> "Callable[[file_mover.Copy], None]":
+        """What a move of the book at <path> to another disk waits on
+        its copy with: a progress bar and Cancel over <parent>, as for a
+        save, once it takes more than a moment."""
+        parent = parent or self._window
+        return save_progress.waiting(
+            parent, path, () if parent is self._window else (self._window,))
 
     def move_books(self, paths: "Iterable[str]", directory: str,
                    parent: Gtk.Window, *, name: "str | None" = None,
@@ -1810,9 +1823,14 @@ class FileActions:
                 is_open = path
                 continue
             try:
-                target = file_mover.move_book(path, directory, name=name,
-                                              replace=replace)
+                target = file_mover.move_book(
+                    path, directory, name=name, replace=replace,
+                    waiting=self._waiting_for_move(path, parent))
             except OSError as error:
+                if error.errno == errno.ECANCELED:
+                    # Stopped by the reader: the rest stay as well.
+                    is_open = None
+                    break
                 failed.append((path, error))
                 continue
             if replace:

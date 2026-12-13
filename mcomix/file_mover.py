@@ -7,7 +7,9 @@ import itertools
 import os
 import shutil
 import tempfile
+import threading
 from collections.abc import Callable
+from typing import BinaryIO
 
 from mcomix import portability
 from mcomix import tools
@@ -125,7 +127,8 @@ def free_name(path: str, directory: str) -> str:
 
 
 def move_file(path: str, directory: str, *, name: "str | None" = None,
-              replace: bool = False) -> str:
+              replace: bool = False,
+              waiting: "Callable[[Copy], None] | None" = None) -> str:
     """Move <path> into <directory>, called <name> there (its own name
     where None), and return where it now is.
 
@@ -135,7 +138,10 @@ def move_file(path: str, directory: str, *, name: "str | None" = None,
     it to be written over, where it is a file (can_replace()).  Raises
     OSError for anything else that goes wrong on the way - no room at
     the far end, or a directory that will not be written to - having
-    moved nothing and replaced nothing.
+    moved nothing and replaced nothing.  A move to another file system
+    copies the file on a thread of its own, which <waiting> is handed
+    to wait on (Copy); a copy it stops raises ECANCELED, as having
+    moved nothing.
     """
     target = os.path.join(directory, name or os.path.basename(path))
     _check_name_free(path, target, replace)
@@ -147,12 +153,13 @@ def move_file(path: str, directory: str, *, name: "str | None" = None,
         # book in both places.
         portability.rename_once_closed(_renaming(replace), path, target)
     else:
-        _move_across_file_systems(path, target, replace)
+        _move_across_file_systems(path, target, replace, waiting)
     return target
 
 
 def move_book(path: str, directory: str, *, name: "str | None" = None,
-              replace: bool = False) -> str:
+              replace: bool = False,
+              waiting: "Callable[[Copy], None] | None" = None) -> str:
     """Move the book at <path> into <directory>, and return where it now
     is: move_file(), with the later volumes of the RAR set <path> is
     the first of (archive_tools.volume_set()).
@@ -163,14 +170,17 @@ def move_book(path: str, directory: str, *, name: "str | None" = None,
     checked free, and the room for all of them, before the first file
     goes, and a volume that fails on the way takes the ones moved
     before it back.  <name> is the first volume's; the set keeps its
-    numbering under it (_landing()).
+    numbering under it (_landing()).  <waiting> waits on each copy, as
+    for move_file(); the volumes moved before one that is stopped are
+    taken back without it.
     """
     # Deferred: archive_tools imports the archive handlers, which
     # moving a loose image has no use for.
     from mcomix import archive_tools
     volumes = archive_tools.volume_set(path)
     if len(volumes) == 1:
-        return move_file(path, directory, name=name, replace=replace)
+        return move_file(path, directory, name=name, replace=replace,
+                         waiting=waiting)
     landing = _landing(volumes, directory, name)
     for volume, target in landing:
         _check_name_free(volume, target, replace)
@@ -183,7 +193,7 @@ def move_book(path: str, directory: str, *, name: "str | None" = None,
         for volume, target in landing:
             moved.append((volume, move_file(
                 volume, directory, name=os.path.basename(target),
-                replace=replace)))
+                replace=replace, waiting=waiting)))
     except OSError:
         for volume, target in reversed(moved):
             with contextlib.suppress(OSError):
@@ -200,7 +210,79 @@ def _renaming(replace: bool) -> Callable[[str, str], None]:
     return os.replace if replace else os.rename
 
 
-def _move_across_file_systems(path: str, target: str, replace: bool) -> None:
+class Copy:
+
+    """A file copied on a thread of its own, for a move to another file
+    system: a large book on a slow disk takes minutes, and the windows
+    stay drawn meanwhile, and the copy can be stopped (save_progress
+    shows it as a save is shown)."""
+
+    #: How much is read and written at a time, in bytes.
+    CHUNK = 1 << 20
+
+    def __init__(self, source: str, destination: str) -> None:
+        self._source = source
+        self._destination = destination
+        self._total = os.path.getsize(source)
+        self._copied = 0
+        self._stop = threading.Event()
+        self._error: OSError | None = None
+        self._thread = threading.Thread(target=self._run, name='move')
+
+    def start(self) -> None:
+        self._thread.start()
+
+    def finished(self, timeout: "float | None" = 0) -> bool:
+        """Whether the copy is done, having waited up to <timeout>
+        seconds for it (None: until it is)."""
+        self._thread.join(timeout)
+        return not self._thread.is_alive()
+
+    def stop(self) -> None:
+        """Have the copy leave off before its next chunk."""
+        self._stop.set()
+
+    def progress(self) -> tuple[int, int]:
+        """How many bytes are copied, out of how many."""
+        return self._copied, self._total
+
+    def raise_error(self) -> None:
+        """Raise what the finished copy failed with, if anything."""
+        if self._error is not None:
+            raise self._error
+
+    def _run(self) -> None:
+        try:
+            _copy_file(self._source, self._destination, self)
+        except OSError as error:
+            self._error = error
+
+    def write_to(self, destination: BinaryIO, data: bytes) -> None:
+        """Write <data>, a chunk of the file, unless the copy is to
+        stop: then raise ECANCELED."""
+        if self._stop.is_set():
+            raise OSError(errno.ECANCELED, os.strerror(errno.ECANCELED),
+                          self._destination)
+        destination.write(data)
+        self._copied += len(data)
+
+
+def _copy_file(source: str, destination: str, copy: Copy) -> None:
+    """Copy <source> to <destination> a chunk at a time, through <copy>,
+    and then its times and mode, as shutil.copy2() does."""
+    with open(source, 'rb') as reading, open(destination, 'wb') as writing:
+        while data := reading.read(copy.CHUNK):
+            copy.write_to(writing, data)
+    shutil.copystat(source, destination)
+
+
+def _until_copied(copy: Copy) -> None:
+    copy.finished(None)
+
+
+def _move_across_file_systems(
+        path: str, target: str, replace: bool,
+        waiting: "Callable[[Copy], None] | None" = None) -> None:
     """Copy <path> to <target>, and remove the original.
 
     The copy is written beside <target> under a name of its own, and
@@ -217,7 +299,10 @@ def _move_across_file_systems(path: str, target: str, replace: bool) -> None:
                                     suffix='.part')
     os.close(handle)
     try:
-        shutil.copy2(path, part)
+        copy = Copy(path, part)
+        copy.start()
+        (waiting or _until_copied)(copy)
+        copy.raise_error()
         portability.rename_once_closed(_renaming(replace), part, target)
     except OSError:
         with contextlib.suppress(OSError):

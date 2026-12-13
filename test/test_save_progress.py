@@ -20,6 +20,7 @@ from . import (MComixTest, NORMAL_ZIP, fresh_bookmarks_store, pump,
 from mcomix import archive_packer
 from mcomix import save_progress
 from mcomix import edit_dialog
+from mcomix import file_mover
 from mcomix.dialog import Response
 
 
@@ -27,6 +28,16 @@ def _progress_dialogs():
     return [window for window in Gtk.Window.list_toplevels()
             if isinstance(window, save_progress._SaveProgressDialog)
             and window.get_visible()]
+
+
+def _once_the_dialog_is_up(step):
+    """Run <step> from the main loop once the progress dialog is up."""
+    def look():
+        if not _progress_dialogs():
+            return GLib.SOURCE_CONTINUE
+        step(_progress_dialogs()[0])
+        return GLib.SOURCE_REMOVE
+    GLib.timeout_add(20, look)
 
 
 class LongSaveTest(MComixTest):
@@ -75,15 +86,6 @@ class LongSaveTest(MComixTest):
         fresh_bookmarks_store()
         super().tearDown()
 
-    def _while_saving(self, step):
-        """Run <step> from the main loop once the dialog is up."""
-        def look():
-            if not _progress_dialogs():
-                return GLib.SOURCE_CONTINUE
-            step(_progress_dialogs()[0])
-            return GLib.SOURCE_REMOVE
-        GLib.timeout_add(20, look)
-
     def test_a_long_save_shows_its_progress_and_keeps_the_window_drawn(self):
         seen = {}
 
@@ -93,7 +95,7 @@ class LongSaveTest(MComixTest):
             seen['saving'] = save_progress.saving()
             self.go_on.set()
 
-        self._while_saving(step)
+        _once_the_dialog_is_up(step)
         self.assertTrue(self.window.file_actions.save_archive())
         self.assertEqual({'window sensitive': False,
                           'transient for': self.window,
@@ -110,7 +112,7 @@ class LongSaveTest(MComixTest):
             dialog.response(Response.CANCEL)
             self.go_on.set()
 
-        self._while_saving(step)
+        _once_the_dialog_is_up(step)
         self.assertFalse(self.window.file_actions.save_archive())
         pump()
         with open(self.book, 'rb') as fp:
@@ -131,7 +133,7 @@ class LongSaveTest(MComixTest):
             seen.append(dialog.get_visible())
             self.go_on.set()
 
-        self._while_saving(step)
+        _once_the_dialog_is_up(step)
         self.assertFalse(self.window.file_actions.save_archive())
         self.assertEqual([True], seen,
                          'the dialog went before the save had stopped')
@@ -148,7 +150,7 @@ class LongSaveTest(MComixTest):
             seen.append(self.window.filehandler.file_loaded)
             self.go_on.set()
 
-        self._while_saving(step)
+        _once_the_dialog_is_up(step)
         self.assertTrue(self.window.file_actions.save_archive())
         self.assertEqual([True], seen, 'the book closed under the save')
         self.assertTrue(wait_for(
@@ -164,7 +166,7 @@ class LongSaveTest(MComixTest):
             seen.append(self.window.filehandler.get_path_to_base())
             self.go_on.set()
 
-        self._while_saving(step)
+        _once_the_dialog_is_up(step)
         self.assertTrue(self.window.file_actions.save_archive())
         self.assertEqual([self.book], seen, 'the book closed under the save')
         self.assertTrue(wait_for(
@@ -178,7 +180,7 @@ class LongSaveTest(MComixTest):
             dialog.response(Response.CANCEL)
             self.go_on.set()
 
-        self._while_saving(step)
+        _once_the_dialog_is_up(step)
         self.window.file_actions._closing_answered(
             Response.YES, lambda: closed.append(True))
         self.assertEqual([], closed, 'the book closed after Cancel')
@@ -201,7 +203,7 @@ class LongSaveTest(MComixTest):
             dialog.response(Response.CANCEL)
             self.go_on.set()
 
-        self._while_saving(step)
+        _once_the_dialog_is_up(step)
         editor._pack_archive(target)
         pump()
         self.assertEqual([(False, False, True)], seen)
@@ -211,6 +213,111 @@ class LongSaveTest(MComixTest):
                       'the editor closed after Cancel')
         self.assertTrue(editor.get_sensitive())
         self.assertTrue(self.window.get_sensitive())
+        self.assertEqual([], visible_prompts())
+
+
+
+class LongMoveTest(MComixTest):
+
+    """A book moved to another disk is copied there, which for a large
+    book on a slow disk takes minutes: the window froze, with nothing to
+    say how far the copy was and no way to stop it."""
+
+    def setUp(self):
+        super().setUp()
+        self.prepare_main_window()
+        fresh_bookmarks_store()
+        self.shelf = os.path.join(self.tmp_dir, 'shelf')
+        self.elsewhere = os.path.join(self.tmp_dir, 'elsewhere')
+        os.makedirs(self.shelf)
+        os.makedirs(self.elsewhere)
+        self.book = os.path.join(self.shelf, 'book.zip')
+        shutil.copyfile(NORMAL_ZIP, self.book)
+        for patch in (
+                unittest.mock.patch.object(save_progress, 'QUIET_SECONDS', 0),
+                unittest.mock.patch.object(file_mover, 'same_file_system',
+                                           return_value=False)):
+            patch.start()
+            self.addCleanup(patch.stop)
+        # The copy waits for the test to let it start.
+        self.go_on = threading.Event()
+        self.addCleanup(self.go_on.set)
+        copy_file = file_mover._copy_file
+
+        def held(source, destination, copy):
+            self.go_on.wait(10)
+            copy_file(source, destination, copy)
+
+        held_copy = unittest.mock.patch.object(file_mover, '_copy_file', held)
+        held_copy.start()
+        self.addCleanup(held_copy.stop)
+
+    def tearDown(self):
+        self.go_on.set()
+        self.close_main_window()
+        fresh_bookmarks_store()
+        super().tearDown()
+
+    def _open_book(self):
+        self.open_main_window(open_path=self.book)
+        self.assertTrue(wait_for(lambda: self.window.filehandler.file_loaded,
+                                 seconds=20))
+
+    def test_a_long_move_shows_its_progress_and_keeps_the_window_drawn(self):
+        self._open_book()
+        seen = {}
+
+        def step(dialog):
+            seen['window sensitive'] = self.window.get_sensitive()
+            seen['progress'] = dialog._packer.progress()
+            self.go_on.set()
+
+        _once_the_dialog_is_up(step)
+        self.window.file_actions._move_now(self.elsewhere)
+        self.assertEqual({'window sensitive': False,
+                          'progress': (0, os.path.getsize(NORMAL_ZIP))},
+                         seen, 'the main loop did not run during the move')
+        self.assertEqual([], _progress_dialogs())
+        self.assertTrue(self.window.get_sensitive())
+        self.assertEqual([], os.listdir(self.shelf))
+        self.assertEqual(['book.zip'], os.listdir(self.elsewhere))
+        self.assertTrue(wait_for(
+            lambda: self.window.filehandler.get_path_to_base()
+            == os.path.join(self.elsewhere, 'book.zip'), seconds=10))
+
+    def test_cancel_leaves_the_book_where_it_was_and_says_nothing(self):
+        self._open_book()
+
+        def step(dialog):
+            dialog.response(Response.CANCEL)
+            self.go_on.set()
+
+        _once_the_dialog_is_up(step)
+        self.window.file_actions._move_now(self.elsewhere)
+        pump()
+        self.assertEqual(['book.zip'], os.listdir(self.shelf))
+        self.assertEqual([], os.listdir(self.elsewhere),
+                         'the half copy was left behind')
+        self.assertEqual([], visible_prompts(),
+                         'a stopped move was reported as failed')
+        self.assertEqual(self.book, self.window.filehandler.get_path_to_base())
+
+    def test_cancel_in_a_move_of_several_books_keeps_the_rest_too(self):
+        self.open_main_window()
+        other = os.path.join(self.shelf, 'other.zip')
+        shutil.copyfile(NORMAL_ZIP, other)
+
+        def step(dialog):
+            dialog.response(Response.CANCEL)
+            self.go_on.set()
+
+        _once_the_dialog_is_up(step)
+        self.window.file_actions.move_books([self.book, other],
+                                            self.elsewhere, self.window)
+        pump()
+        self.assertEqual(['book.zip', 'other.zip'],
+                         sorted(os.listdir(self.shelf)))
+        self.assertEqual([], os.listdir(self.elsewhere))
         self.assertEqual([], visible_prompts())
 
 

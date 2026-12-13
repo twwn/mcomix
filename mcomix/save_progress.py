@@ -7,14 +7,14 @@ of its own; waiting() is what the caller hands write_archive() to wait
 on it with.  A save that is done within half a second shows nothing.
 One that takes longer puts up a dialog with a progress bar and a Cancel
 button. The windows stay drawn and the save can be stopped, while the
-pages being packed stay where they are.
+pages being packed stay where they are.  A book moved to another disk
+is copied there the same way (file_mover.Copy), and shown the same way.
 """
 
 import os
 
 from gi.repository import GLib, Gtk
 
-from mcomix import archive_packer
 from mcomix import i18n
 from mcomix import tools
 from mcomix import widgets
@@ -22,6 +22,19 @@ from mcomix.dialog import Dialog, Response
 from mcomix.i18n import _
 
 from collections.abc import Callable, Sequence
+from typing import Protocol
+
+
+class Work(Protocol):
+
+    """What is waited on: an archive_packer.Packer writing a book, or a
+    file_mover.Copy moving one, each on a thread of its own."""
+
+    def finished(self, timeout: float = 0) -> bool: ...
+
+    def progress(self) -> tuple[int, int]: ...
+
+    def stop(self) -> None: ...
 
 #: How long a save may take before the dialog comes up, in seconds.
 #: Most edits are written in less, and a dialog flashing up and away
@@ -66,14 +79,15 @@ def _run_after_saving() -> None:
 
 def waiting(parent: Gtk.Window, archive_path: str,
             also: "Sequence[Gtk.Window]" = ()
-            ) -> "Callable[[archive_packer.Packer], None]":
-    """What write_archive() waits on its Packer with.
+            ) -> "Callable[[Work], None]":
+    """What write_archive() waits on its Packer with, and
+    file_mover.move_book() on its copies.
 
     The dialog is put up over <parent>; <parent> and the windows in
     <also> take no input until the save is over, since the main loop
     runs on while it lasts.
     """
-    def wait(packer: archive_packer.Packer) -> None:
+    def wait(packer: Work) -> None:
         if packer.finished(QUIET_SECONDS):
             return
         global _saving
@@ -108,7 +122,7 @@ class _SaveProgressDialog(Dialog):
     stays_until_destroyed = True
 
     def __init__(self, parent: Gtk.Window, archive_path: str,
-                 packer: archive_packer.Packer) -> None:
+                 packer: Work) -> None:
         super().__init__(
             title=_('Writing "%s"') % i18n.to_display_string(
                 os.path.basename(archive_path)),
