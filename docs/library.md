@@ -238,7 +238,7 @@ The "Remove" submenu holds four ways to take books out, and "Clean up":
 
 After any removal the book that comes in place of the first removed is selected, so the keys go on from there.
 
-### Select books by what is wrong with them
+### Select books
 
 "Select books" in the same menu selects:
 

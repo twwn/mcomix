@@ -23,7 +23,7 @@ It does so only where every pixel is kept and the page gets smaller (the same te
 - No ComicInfo.xml is added, and a CBZ stays a CBZ.
 - Bookmarks, page marks and turns, the chosen cover and the page a book was left at follow the renamed pages.
 - It is offered where at least one selected book is in a format MComix can write.
-- The book open in the main window has the same command in its File menu: see [Reading](reading.md).
+- The book open in the main window has the same command in its File menu: see [Reading](reading.md#free-up-space).
 
 ### Progress and summary
 
@@ -122,6 +122,7 @@ It asks first.
 - The comments and empty folders of other formats are dropped.
 - The library, bookmarks, page marks and turns, the chosen cover and the page a book was left at follow the book to its new name.
 - Progress, Stop, summary and log are those of "Make pages smaller without loss…".
+- The summary says how much larger books came out where they did: a 7z can be smaller than the ZIP of the same files.
 
 ### A book in another format
 
@@ -143,7 +144,6 @@ A ZIP is written again under its own name where that makes it smaller or faster 
 That is the case for a CBZ whose text was not compressed, and for one whose pages were compressed again or whose files are packed with bzip2, LZMA or Zstandard.
 Those are stored or deflated.
 Stored, such a book can come out a little larger, and reads back many times faster.
-The summary says how much larger the books came out where they did, as a 7z can be smaller than the ZIP of the same files.
 A ZIP packed that way already, as one repacked before, is read through once, to check every file in it.
 It is then left as it was.
 
