@@ -19,7 +19,10 @@ needs is added to the copies only:
 - on a page of docs/ with CONTENTS_FROM or more "## " sections, a
   folded list of them under its heading;
 - GitHub's "> [!NOTE]" alert, which Jekyll would print as it is, as a
-  "> **Note:**" quote.
+  "> **Note:**" quote;
+- a link to one of the site's pages on GitHub, as README.md writes them
+  for PyPI, as a link within the site;
+- for a README.md, the address of its folder.
 """
 
 import os
@@ -93,23 +96,47 @@ def heading(text: str, path: str) -> str:
     return found.group(1).strip()
 
 
-def front_matter(title: str, order: int | None) -> str:
-    """The front matter of a page called <title>, <order>th in the
-    sidebar, or out of it for None."""
+def front_matter(path: str, title: str, order: int | None) -> str:
+    """The front matter of the page <path> called <title>, <order>th in
+    the sidebar, or out of it for None."""
     place = 'nav_exclude: true' if order is None else f'nav_order: {order}'
     # A title in double quotes, so that a colon in it stays text.
     quoted = title.replace('\\', '\\\\').replace('"', '\\"')
-    return f'---\ntitle: "{quoted}"\n{place}\n---\n'
+    lines = [f'title: "{quoted}"', place]
+    # GitHub's jekyll-readme-index makes a README its folder's index
+    # only while it has no front matter: with one, it would be served
+    # as README.html and the folder's address would answer 404.
+    if os.path.basename(path) == 'README.md':
+        folder = os.path.dirname(path)
+        lines.append(f'permalink: /{folder}/' if folder else 'permalink: /')
+    return '---\n' + '\n'.join(lines) + '\n---\n'
 
 
-def staged(text: str, title: str, order: int | None, contents: bool) -> str:
-    """The page <text> as the site carries it, with a list of its
-    sections if <contents> and it has enough of them."""
+def site_links(text: str, path: str, staged: set[str]) -> str:
+    """<text> of the page <path> with its links to pages of the
+    repository on GitHub turned into links within the site, where the
+    site carries the page.  README.md links its pages so, because PyPI
+    shows it too, where a relative link leads nowhere."""
+    def relative(link: re.Match[str]) -> str:
+        target = link.group(1)
+        if target not in staged:
+            return link.group(0)
+        return (os.path.relpath(target, os.path.dirname(path) or '.')
+                .replace(os.sep, '/') + (link.group(2) or ''))
+    return re.sub(r'https://github\.com/twwn/mcomix/blob/main/'
+                  r'([\w./-]+\.md)(#[\w-]+)?', relative, text)
+
+
+def staged(text: str, path: str, title: str, order: int | None,
+           staged_pages: set[str]) -> str:
+    """The page <text> from <path> as the site carries it."""
+    text = site_links(text, path, staged_pages)
     text = re.sub(r'^> \[!NOTE\]$', '> **Note:**', text, flags=re.M)
-    if contents and len(re.findall(r'^## ', text, re.M)) >= CONTENTS_FROM:
+    if (path.startswith('docs/')
+            and len(re.findall(r'^## ', text, re.M)) >= CONTENTS_FROM):
         text = re.sub(r'^# .+\n', lambda line: line.group(0) + CONTENTS,
                       text, count=1, flags=re.M)
-    return front_matter(title, order) + text
+    return front_matter(path, title, order) + text
 
 
 def pages(root: str) -> list[tuple[str, int | None]]:
@@ -133,14 +160,16 @@ def stage(root: str, site: str, base: str) -> None:
     """Stage the site from the checkout <root> into <site>."""
     shutil.copytree(os.path.join(root, 'docs', 'images'),
                     os.path.join(site, 'docs', 'images'))
-    for path, place in pages(root):
+    listed = pages(root)
+    staged_pages = {path for path, _place in listed}
+    for path, place in listed:
         with open(os.path.join(root, path), encoding='utf-8') as fp:
             text = fp.read()
         title = TITLES.get(path) or heading(text, path)
         target = os.path.join(site, path)
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, 'w', encoding='utf-8') as fp:
-            fp.write(staged(text, title, place, path.startswith('docs/')))
+            fp.write(staged(text, path, title, place, staged_pages))
     for path, name in FILES.items():
         shutil.copyfile(os.path.join(root, path), os.path.join(site, name))
     with open(os.path.join(site, '_config.yml'), 'w', encoding='utf-8') as fp:

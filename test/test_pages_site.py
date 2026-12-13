@@ -73,7 +73,34 @@ class PagesSiteTest(MComixTest):
             '---\ntitle: "A \\"note\\""\nnav_order: 3\n---\n'
             '# A note\n\n> **Note:**\n> Read this.\n',
             pages_site.staged('# A note\n\n> [!NOTE]\n> Read this.\n',
-                              'A "note"', 3, True))
+                              'docs/note.md', 'A "note"', 3, set()))
+
+    def test_a_readme_is_served_at_its_folders_address(self) -> None:
+        site = self.stage()
+        for path, address in (('README.md', '/'), ('docs/README.md', '/docs/'),
+                              ('docs/images/README.md', '/docs/images/')):
+            with self.subTest(path):
+                self.assertEqual(address, front_matter(
+                    os.path.join(site, path))['permalink'])
+        self.assertNotIn('permalink', front_matter(
+            os.path.join(site, 'docs', 'reading.md')))
+
+    def test_links_to_the_sites_pages_on_github_stay_within_the_site(
+            self) -> None:
+        blob = 'https://github.com/twwn/mcomix/blob/main/'
+        text = (f'[a]({blob}docs/reading.md#fit-modes) [b]({blob}ChangeLog.md)'
+                f' [c]({blob}mcomix/main.py) [d]({blob}docs/gone.md)')
+        staged = {'docs/reading.md', 'ChangeLog.md'}
+        self.assertEqual(
+            '[a](docs/reading.md#fit-modes) [b](ChangeLog.md)'
+            f' [c]({blob}mcomix/main.py) [d]({blob}docs/gone.md)',
+            pages_site.site_links(text, 'README.md', staged))
+        self.assertEqual('[b](../ChangeLog.md)', pages_site.site_links(
+            f'[b]({blob}ChangeLog.md)', 'docs/install.md', staged))
+        # The front page as staged links the manual within the site.
+        with open(os.path.join(self.stage(), 'README.md'),
+                  encoding='utf-8') as fp:
+            self.assertIn('](docs/reading.md)', fp.read())
 
     def copy_of_the_checkout(self) -> str:
         root = os.path.join(self.tmp_dir, 'root')

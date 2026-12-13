@@ -73,7 +73,7 @@ These channels are prepared, but not live:
 - [Troubleshooting](https://github.com/twwn/mcomix/blob/main/docs/troubleshooting.md) – logs, common problems, reporting a bug
 - [Changelog](https://github.com/twwn/mcomix/blob/main/ChangeLog.md) – what changed, release by release
 
-All pages: [docs](https://github.com/twwn/mcomix/blob/main/docs/README.md).
+All pages: [docs](https://github.com/twwn/mcomix/blob/main/docs/README.md), also [as a website with search](https://twwn.github.io/mcomix/docs/).
 
 ## About this fork
 
