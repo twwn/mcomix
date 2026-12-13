@@ -294,12 +294,16 @@ def backwards_text(text: str) -> str:
 
 class SortBy:
     """What a column of the file list sorts by: a key of each file,
-    a number where <number>."""
+    a number where <number>; <text>, where given, gives sort_text() of
+    the key, kept from one sort to the next."""
 
     def __init__(self, key: Callable[[Gio.FileInfo], SortKey],
-                 number: bool = False) -> None:
+                 number: bool = False,
+                 text: Callable[[Gio.FileInfo], str] | None = None
+                 ) -> None:
         self.key = key
         self.number = number
+        self.text = text
 
     def sorter(self, descending: bool = False) -> Gtk.Sorter:
         """A sorter by the key, made once for each file and compared in
@@ -316,11 +320,12 @@ class SortBy:
                 sort_order=Gtk.SortType.DESCENDING if descending
                 else Gtk.SortType.ASCENDING)
 
-        def text(info: Gio.FileInfo) -> str:
+        def made(info: Gio.FileInfo) -> str:
             return sort_text(key(info))
+        text = self.text or made
 
         def backwards(info: Gio.FileInfo) -> str:
-            return backwards_text(sort_text(key(info)))
+            return backwards_text(text(info))
         return Gtk.StringSorter(
             expression=Gtk.ClosureExpression.new(
                 str, backwards if descending else text,
@@ -1583,8 +1588,10 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
             str, tools.NaturalKey | tuple[bytes, tools.NaturalKey]] = {}
         #: What each column sorts by.
         self._sort_by: dict[Gtk.ColumnViewColumn, SortBy] = {}
+        #: The text each name's key is sorted by in C.
+        self._name_texts: dict[str, str] = {}
         name = self._add_column(_('Name'), self._bind_name, self._setup_name,
-                                SortBy(self._name_key))
+                                SortBy(self._name_key, text=self._name_text))
         name.set_expand(True)
         self.size_column = self._add_column(
             _('Size'), self._bind_size, self._setup_figure,
@@ -1618,7 +1625,8 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
             lambda info: int(_folder_key(info)), number=True).sorter()
         # Files of one size or date by name, not in the order the disk
         # lists them, which changes as files come and go.
-        self._tiebreak = SortBy(self._tiebreak_key).sorter()
+        self._tiebreak = SortBy(self._tiebreak_key,
+                                text=self._tiebreak_text).sorter()
         #: How the column view sorts: by the heading clicked last.
         self._column_sorter = cast(Gtk.ColumnViewSorter,
                                    self.listing.get_sorter())
@@ -2035,6 +2043,13 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
                 else tools.natural_key(display))
         return key
 
+    def _name_text(self, info: Gio.FileInfo) -> str:
+        name = info.get_name()
+        text = self._name_texts.get(name)
+        if text is None:
+            text = self._name_texts[name] = sort_text(self._name_key(info))
+        return text
+
     def _tiebreak_key(self, info: Gio.FileInfo) -> SortKey:
         # The recent files, until a heading is clicked, stay newest
         # first, as they came.
@@ -2042,6 +2057,12 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
                 and self._column_sorter.get_primary_sort_column() is None:
             return ()
         return self._name_key(info)
+
+    def _tiebreak_text(self, info: Gio.FileInfo) -> str:
+        if self._showing_recent \
+                and self._column_sorter.get_primary_sort_column() is None:
+            return ''
+        return self._name_text(info)
 
     def _set_selection(self, selection: Gtk.MultiSelection) -> None:
         selection.set_model(self._sorted)
@@ -2167,6 +2188,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         self._to_select = []
         self._renamed = None
         self._name_keys.clear()
+        self._name_texts.clear()
         self._leave_location()
         if self._showing_recent \
                 and self._column_sorter.get_primary_sort_column() is None:
@@ -3249,7 +3271,10 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
             sorter.append(self._sort_by[column].sorter(
                 self._column_sorter.get_primary_sort_order()
                 == Gtk.SortType.DESCENDING))
-        sorter.append(self._tiebreak)
+        # Files a sort by name finds alike have one name: only a search
+        # lists those, from two folders.
+        if column is not self._sort_columns['name']:
+            sorter.append(self._tiebreak)
         self._sorted.set_sorter(sorter)
 
     def _sort_changed(self, sorter: Gtk.ColumnViewSorter,
