@@ -111,9 +111,20 @@ class PrintTest(MComixTest):
     def test_a_page_named_in_another_encoding_still_prints(self):
         """A name that is not UTF-8, read with surrogate escapes, made
         the print job's name raise, and Print did nothing."""
-        with unittest.mock.patch.object(
-                self.window.imagehandler, 'get_path_to_page',
-                return_value=os.path.join(self.tmp_dir, 'B\udcfcr.png')):
+        # Only the current page's name, which is what Print asks for:
+        # the threads still loading the book's pages ask for theirs by
+        # number, and a log line of theirs naming this one killed the
+        # pytest-xdist worker, which cannot send a lone surrogate.
+        handler = self.window.imagehandler
+        page_path = handler.get_path_to_page
+
+        def path_to_page(page=None):
+            if page is None:
+                return os.path.join(self.tmp_dir, 'B\udcfcr.png')
+            return page_path(page)
+
+        with unittest.mock.patch.object(handler, 'get_path_to_page',
+                                        side_effect=path_to_page):
             operation = self.printer.operation(solid_pixbuf(20, 30, 0))
         self.assertEqual('B\ufffdr.png', operation.get_property('job-name'))
 
