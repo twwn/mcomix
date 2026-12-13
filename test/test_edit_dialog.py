@@ -17,7 +17,8 @@ from gi.repository import Gdk, Gio, GObject, Gtk
 
 from . import (MComixTest, MainWindowLaterTest, children, descendants,
                get_testfile_path, hold_open, prompts_over, pump,
-               file_dialog_standing, take_activation_from, wait_for)
+               file_dialog_standing, take_activation_from, wait_for,
+               windows_refusal)
 
 from mcomix import archive_packer
 from mcomix import archive_tools
@@ -1008,6 +1009,20 @@ class EditArchiveDialogTest(MComixTest):
         handler.forget_copies([copy, source])
         self.assertFalse(os.path.exists(copy))
         self.assertTrue(os.path.isfile(source), 'not a copy of its own')
+
+    def test_a_read_only_copy_kept_to_offer_is_forgotten_on_windows(self):
+        """libunrar leaves a RAR's pages read-only, and so is a link to
+        one; Windows removes no read-only file, and the copy stayed in
+        the temporary folder."""
+        source = os.path.join(self.tmp_dir, 'x.png')
+        shutil.copyfile(get_testfile_path('images', 'blue.png'), source)
+        os.chmod(source, 0o444)
+        handler = self.window.filehandler
+        copy = handler.keep_copy(source, link=True)
+        with windows_refusal('unlink'), windows_refusal('remove'), \
+                unittest.mock.patch('sys.platform', 'win32'):
+            handler.forget_copies([copy])
+        self.assertFalse(os.path.exists(os.path.dirname(copy)))
 
     def test_f2_asks_for_a_name_for_the_page_selected(self):
         """The key a file manager renames with, on the list that shows

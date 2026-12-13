@@ -937,7 +937,9 @@ class FileHandler:
             folder = os.path.dirname(copy)
             if os.path.dirname(folder) == os.path.normpath(
                     self._dropped_dir):
-                shutil.rmtree(folder, ignore_errors=True)
+                # A link to a read-only page, as libunrar leaves a
+                # RAR's, is read-only too.
+                tools.remove_tree(folder)
 
     def _initialize_fileprovider(self, path: str | list[str],
                                  keep_fileprovider: bool) -> str:
