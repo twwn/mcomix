@@ -152,7 +152,7 @@ Showing it changes nothing:
 
 An AI assistant finds candidates quickly, and about half of them do not hold. Check each in the code before changing it. A prompt that has worked:
 
-> Read mcomix/FILE and the tests that cover it. Find code that is longer than what it does: hand-written versions of what the Python standard library, GLib/GTK or mcomix/tools.py and mcomix/widgets.py already do; walks through a GTK widget's internal children; one state kept in several flags or attributes that must agree; a function body written twice; code nothing reads; nested main loops or callback chains that one asynchronous call replaces. Leave out style and naming. For each finding give file:line with the code quoted, the simpler form, the oldest version it needs (Python 3.12, PyGObject 3.46, GTK 4.14, Pillow 10.1), and the test that holds the behaviour, or say that none does. Report only what you have traced in the code.
+> Read mcomix/FILE and the tests that cover it. Find code that is longer than what it does: hand-written versions of what the Python standard library, GLib/GTK or mcomix/tools.py and mcomix/widgets.py already do; walks through a GTK widget's internal children; one state kept in several flags or attributes that must agree; a function body written twice; code nothing reads; nested main loops or callback chains that one asynchronous call replaces. Leave out style and naming. For each finding give file:line with the code quoted, the simpler form, the oldest version it needs (the floors under "Dependency floors" below), and the test that holds the behaviour, or say that none does. Report only what you have traced in the code.
 
 ## Dependency floors
 
