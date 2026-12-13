@@ -1579,6 +1579,15 @@ class ReadingListTest(_LibraryWindowTest):
         # be waited for by every change of what is shown.
         self.area.stop_update()
 
+    def _search(self, text):
+        """Search for <text> as Enter in the search field does. Only
+        setting the library's filter left the field empty, and a late
+        search-changed, as a slow runner delivers, then read the field
+        and took the filter away again."""
+        entry = self.dialog.control_area.search_entry
+        entry.set_text(text)
+        entry.emit('activate')
+
     def _shown(self):
         return ''.join(os.path.basename(path)[0]
                        for path in self.area.shown_paths())
@@ -1658,14 +1667,14 @@ class ReadingListTest(_LibraryWindowTest):
                   os.path.join(self.tmp_dir, '2 other.zip'))
         self.backend.update_book_path(
             self.paths['2.zip'], os.path.join(self.tmp_dir, '2 other.zip'))
-        self.dialog.filter_string = 'other'
+        self._search('other')
         self._show(self.list)
         self.assertEqual('2', self._shown())
-        self.dialog.filter_string = None
+        self._search('')
         self._show(self.list)
         self._drop([3], 0)
         self.assertEqual('4123', self._shown())
-        self.dialog.filter_string = '.zip'
+        self._search('.zip')
         self._show(self.list)
         hidden = self.backend.get_book_by_path(
             os.path.join(self.tmp_dir, '2 other.zip')).id
