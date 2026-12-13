@@ -273,6 +273,18 @@ class MakeDirectoriesTest(MComixTest):
         for directory in (constants.DATA_DIR, constants.CONFIG_DIR):
             self.assertEqual(0o700, os.stat(directory).st_mode & 0o777)
 
+    def test_one_that_cannot_be_made_is_gone_without(self):
+        """MComix quit at start, without a window or a word, where its
+        data folder could not be made; the settings' folder still is."""
+        blocked = os.path.join(self.tmp_dir, 'a file')
+        with open(blocked, 'w'):
+            pass
+        data = os.path.join(blocked, 'mcomix')
+        with unittest.mock.patch.object(constants, 'DATA_DIR', data), \
+                self.assertLogs('mcomix', 'WARNING') as logged:
+            run.make_directories()
+        self.assertIn(data, logged.output[0])
+        self.assertTrue(os.path.isdir(constants.CONFIG_DIR))
 
     def test_the_library_opens_at_start_when_asked_for(self):
         """-l asks for it once; the preference asks every time."""

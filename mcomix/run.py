@@ -263,9 +263,16 @@ def make_directories() -> None:
     Whether they are there is not asked first: MComix runs one process
     per window, and another one started at the same moment may make
     them between the question and the answer.
+
+    One that cannot be made, in a home folder that cannot be written,
+    is no reason not to read: MComix quit at once, without a window or
+    a word, and now goes on without what it would keep there.
     """
     for directory in (constants.DATA_DIR, constants.CONFIG_DIR):
-        os.makedirs(directory, 0o700, exist_ok=True)
+        try:
+            os.makedirs(directory, 0o700, exist_ok=True)
+        except OSError as error:
+            log.warning('! Could not make %s: %s', directory, error)
 
 
 def sweep_covers() -> None:
