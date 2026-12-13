@@ -2234,7 +2234,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             return Gdk.EVENT_STOP
         # As the main window's Properties are reached.
         if state & Gdk.ModifierType.ALT_MASK \
-                and keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter):
+                and keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter,
+                               Gdk.KEY_ISO_Enter):
             self.show_properties()
             return Gdk.EVENT_STOP
         # A GTK4 widget has no popup-menu signal, so the keys that

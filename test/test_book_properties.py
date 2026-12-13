@@ -238,11 +238,14 @@ class BookAreaPropertiesTest(_OneBookAreaTest):
     """Reaching the properties from the covers."""
 
     def test_alt_return_describes_the_selection(self):
-        with unittest.mock.patch.object(self.area,
-                                        'show_properties') as shown:
-            self.assertEqual(Gdk.EVENT_STOP, self.area._key_press(
-                None, Gdk.KEY_Return, 0, Gdk.ModifierType.ALT_MASK))
-        shown.assert_called_once_with()
+        """By any of the Enter keys, as Ctrl+Enter opens the books."""
+        for key in (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_ISO_Enter):
+            with self.subTest(key=Gdk.keyval_name(key)), \
+                    unittest.mock.patch.object(self.area,
+                                               'show_properties') as shown:
+                self.assertEqual(Gdk.EVENT_STOP, self.area._key_press(
+                    None, key, 0, Gdk.ModifierType.ALT_MASK))
+                shown.assert_called_once_with()
 
     def test_the_selected_books_are_described(self):
         self.area._covers.selection.select_all()
