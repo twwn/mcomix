@@ -167,15 +167,15 @@ Dropping files on the page opens them too.
 
 - CTRL+SHIFT+N and CTRL+SHIFT+P open the next and previous archive in the folder.
 - Past its last archive they go on into the next folder, as "Go on into the next folder" in the [preferences](preferences.md) describes, while that is on.
-- CTRL+N and CTRL+P open the next and previous folder with a book, the same way.
-- For a book opened from the [library](library.md), they open the next and previous of the books it shows, and stop at the last.
+- For a book opened from the [library](library.md), CTRL+SHIFT+N and CTRL+SHIFT+P open the next and previous of the books it shows, and stop at the last.
 - "Go → Books in library order" (CTRL+SHIFT+L) switches such a book between the two while it is open.
 - Off, they walk its folder in natural order, as after CTRL+Enter in the library. On, they walk the library's books again.
 - The book and its page stay.
+- CTRL+N and CTRL+P open the next and previous folder with a book, the same way.
 
 ### Shuffle
 
-With "Go → Shuffle books" on, the keys above open the folder's archives, or the books the library shows, in random order.
+With "Go → Shuffle books" on, CTRL+SHIFT+N and CTRL+SHIFT+P open the folder's archives, or the books the library shows, in random order.
 Page turns past either end of a book do too.
 
 - Next picks one not opened yet in this round.
@@ -324,4 +324,4 @@ Option | Does
 `-W debug -o mcomix.log` | Writes a log: see [Troubleshooting](troubleshooting.md#logs)
 `--help` | Lists the other options
 
-The options for the mode and the zoom are for that start only: the next one opens as before.
+`-f`, `-d`, `-m`, `-l`, `-b`, `-w` and `-h` are for that start only: the next one opens as before.
