@@ -244,6 +244,7 @@ Workflow | Runs | Does
 `docs.yml` | A push to `main` or a pull request that changes the manual, a Markdown file or an issue form | The manual's own tests: `test_wiki.py`, `test_keybindings.py`, and the variables test in `test_openwith_command.py`.
 `codeql.yml` | A push to `main` that changes Python code or a workflow, every pull request, Mondays | Code scanning of the Python code and the workflows.
 `release.yml` | A version tag, a push to `main` or a pull request that changes the build, Mondays | Builds and tests the release files: see [Releasing](releasing.md).
+`publish.yml` | Called by `release.yml` once the release is published, a release published by hand, or by hand with a tag | Puts the release out to Chocolatey and winget: see [Releasing](releasing.md#packages).
 `pages.yml` | A push to `main` that changes a page | Publishes the manual on [GitHub Pages](https://twwn.github.io/mcomix/).
 `release-notes.yml` | A push to `main` that changes `ChangeLog.md` or `tools/release_notes.py` | Makes each published release's notes its `ChangeLog.md` section again.
 `windows-tests.yml` | Every push to `main` and every pull request that changes more than the manual, by hand | The tests on Windows, in MSYS2's UCRT64 environment, as the Windows packages are built, with the UnRAR.dll they carry. The installed environment is cached for a week.

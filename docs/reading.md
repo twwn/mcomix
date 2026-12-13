@@ -76,7 +76,7 @@
 
 ### The file chooser
 
-"File → Open" and the library's "Add…" list files in a browser of MComix' own, with a preview beside it. Saving a page, the editor's "Save as" and "Import", "Move to → Other…" and choosing a folder use the desktop's own file dialog instead.
+"File → Open" and the library's "Add…" list files in a browser of MComix' own, with a preview beside it. Saving a page, the editor's "Save as" and "Import", "Move to → Other folder…" and choosing a folder use the desktop's own file dialog instead.
 
 - The places on the left go to recent files (unless the desktop's privacy settings turn them off), newest first, each with when it was used and its folder from the home folder down; the home folder and the desktop's usual folders, the bookmarks the desktop keeps, also as another program changes them while the file chooser is open, drives and network shares that are mounted, drives that are not, which are mounted when chosen, and the whole computer (on Windows, each drive). A right click on a place, or the menu key or SHIFT+F10, renames or removes a bookmark, bookmarks another place, copies its location, and unmounts or ejects a drive. A folder dropped on the places is bookmarked. ALT+P moves the focus to the places, and ALT+1 to ALT+0 go to the first ten bookmarks.
 - The buttons above the list are the folders down to the one shown, from the home folder for a folder in it, and from a mounted drive or share, by its name, for a folder on it; going up keeps the ones below it, to go back down. ALT+Up goes up one folder and ALT+Down back down one, ALT+Home goes to the home folder, ALT+D to the desktop folder (where there is one other than the home folder) and ALT+R to the recent files. ALT+Left, or the mouse's back button, goes back to the place shown before, with the folder left selected where it is the one above; ALT+Right, or the mouse's forward button, goes forward again.
@@ -113,7 +113,7 @@ On a screen scaled above 100 per cent, such as 200 or 150 per cent, pages, the m
 Zooming with the keys or the menu, or resizing the window, keeps the middle of the view on the same part of the page.
 CTRL and the mouse wheel zoom about the pointer: the part of the page under it stays under it.
 Four steps double the page; "Zoom steps to double the size" in the [preferences](preferences.md) sets how many.
-The zoom holds for every book and is kept for the next start. Choosing a fit mode or "Reset zoom" (CTRL+0) puts it back.
+The zoom holds for every book and is kept for the next start. Choosing a fit mode or "Normal size" (CTRL+0) puts it back.
 
 Two fingers spread apart or pinched together on a touchpad or a touch screen zoom in or out, in the steps the zoom keys take; in continuous mode they widen or narrow the strip.
 
@@ -149,7 +149,7 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 - Rotating turns every page of the strip where it stands. The turn is not remembered for a page, and a page's remembered turn is not applied.
 - Pages are not turned by their shape in it.
 - The strip is half the window wide to begin with, every page at that width.
-- Zoom in and zoom out change the width by a tenth of the window, from a tenth of it to twice its width. Reset zoom goes back to half.
+- Zoom in and zoom out change the width by a tenth of the window, from a tenth of it to twice its width. "Normal size" goes back to half.
 - Zooming keeps the top of the view on the same part of the strip; CTRL and the mouse wheel keep the part under the pointer instead.
 - That width is kept for strips alone. The fit modes are not offered, and the zoom of other books is not changed.
 
