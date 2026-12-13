@@ -185,6 +185,33 @@ class RequiredVersionTest(unittest.TestCase):
         self.assertIn(manager.worker_context().get_start_method(),
                       ('forkserver', 'spawn'))
 
+    @unittest.skipIf(sys.platform == 'win32', 'Windows has no forkserver')
+    def test_the_forkserver_loads_pymupdf_for_every_worker(self):
+        """Imported in each worker, PyMuPDF cost 230 ms of every PDF's
+        library cover.  The list is private to multiprocessing, whose
+        public half can only set it."""
+        from multiprocessing import forkserver
+        from mcomix.archive.native_pdf import manager
+        manager.worker_context()
+        self.assertEqual(['pymupdf'],
+                         forkserver._forkserver._preload_modules)
+
+    @unittest.skipIf(sys.platform == 'win32', 'Windows has no forkserver')
+    def test_choosing_the_worker_context_starts_and_loads_nothing(self):
+        """The forkserver, and PyMuPDF with it, waits for the first
+        worker: a session that opens no PDF pays for neither."""
+        import subprocess
+        probe = ("import sys; from multiprocessing import forkserver; "
+                 "from mcomix.archive.native_pdf import manager; "
+                 "manager.worker_context(); "
+                 "print(forkserver._forkserver._forkserver_pid, "
+                 "'pymupdf' in sys.modules)")
+        root = os.path.dirname(os.path.dirname(os.path.abspath(mcomix.__file__)))
+        answer = subprocess.run([sys.executable, '-c', probe], cwd=root,
+                                capture_output=True, text=True, timeout=60)
+        self.assertEqual(0, answer.returncode, answer.stderr)
+        self.assertEqual('None False', answer.stdout.strip())
+
     def test_no_pymupdf_at_all_has_no_version(self):
         with mock.patch('importlib.metadata.version',
                         side_effect=metadata.PackageNotFoundError('PyMuPDF')), \

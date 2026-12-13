@@ -19,8 +19,23 @@ def worker_context() -> BaseContext:
     loaded after GTK 4.  Forkserver starts workers from a clean process
     of its own, and is Python 3.14's default on Linux; Windows has only
     spawn.
+
+    The forkserver loads PyMuPDF once, before its first fork, so that
+    each worker starts with it: imported in the worker, it took 230 ms
+    of the 300 a PDF's library cover took, for every book.  Only
+    PyMuPDF, without the forkserver's default of MComix' own main
+    script, which brought what that imports into every worker.  The
+    list counts only until the forkserver has started, which the
+    first worker does: choosing the context starts nothing, so a
+    session that opens no PDF holds no forkserver and no PyMuPDF.
+    After the first PDF the forkserver keeps PyMuPDF until MComix
+    quits, about 110 MB more than without it.
     """
-    return mp.get_context('spawn' if sys.platform == 'win32' else 'forkserver')
+    if sys.platform == 'win32':
+        return mp.get_context('spawn')
+    context = mp.get_context('forkserver')
+    context.set_forkserver_preload(['pymupdf'])
+    return context
 
 
 class GeneratorProxy(BaseProxy):
