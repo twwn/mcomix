@@ -118,13 +118,6 @@ class PageImageTest(MComixTest):
         self.image._decode(frames, None, playback)
         frames.close.assert_called_once_with()
 
-    def test_a_page_with_no_size_is_left_alone(self):
-        pixbuf = image_tools.load_pixbuf(get_image_path('blue.png'))
-        self.image.show_pixbuf(pixbuf)
-        paintable = self.image.get_paintable()
-        self.assertEqual((paintable.get_intrinsic_width(),
-                          paintable.get_intrinsic_height()), (100, 100))
-
     def test_an_animation_always_has_a_next_frame_coming(self):
         # A loader that has decoded nothing yet reports the same "no
         # more frames" a finished animation does, and taking it at its

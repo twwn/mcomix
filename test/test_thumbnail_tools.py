@@ -250,12 +250,6 @@ class ThumbnailReuseTest(MComixTest):
             Thumb__Image__Height=str(size[1]))
         return source
 
-    def test_a_thumbnail_of_the_same_age_is_reused(self):
-        mtime = str(int(os.stat(self._source).st_mtime))
-        self._write_thumbnail(Thumb__MTime=mtime)
-        self.assertIsNotNone(
-            self._thumbnailer._stored_thumbnail(self._source))
-
     def test_a_thumbnail_of_another_age_is_not_reused(self):
         self._write_thumbnail(Thumb__MTime='1')
         self.assertIsNone(

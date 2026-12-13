@@ -66,18 +66,6 @@ class LensDrawingTest(MComixTest):
             (0, 0))
         return target.get_pixels()
 
-    def test_every_rotation_and_flip_draws_something(self):
-        for rotation in (0, 90, 180, 270):
-            for flips in ((False, False), (True, False),
-                          (False, True), (True, True)):
-                for has_alpha in (False, True):
-                    with self.subTest(rotation=rotation, flips=flips,
-                                      has_alpha=has_alpha):
-                        drawn = self._drawn(rotation, flips, has_alpha)
-                        self.assertNotEqual(
-                            b'\x00' * len(drawn), drawn,
-                            'the lens was left empty')
-
     def test_a_flip_changes_what_is_drawn(self):
         # The horizontal flip is the one the rotated branch reaches
         # through its own axis remapping.

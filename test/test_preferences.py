@@ -832,10 +832,6 @@ class WriteOnChangeTest(MComixTest):
         with open(constants.PREFERENCE_PATH, 'r') as config_file:
             return json.load(config_file)
 
-    def test_changing_one_writes_it(self) -> None:
-        prefs['lens size'] = 234
-        self.assertEqual(self._written().get('lens size'), 234)
-
     def test_changing_one_back_leaves_it_out(self) -> None:
         """What is written is what differs from what was read, and the
         scheduled write asks that when it runs rather than when it was

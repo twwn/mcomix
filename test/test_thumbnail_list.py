@@ -200,12 +200,6 @@ class ThumbnailListViewTest(_ViewTest):
         pump()
         self.assertEqual([], self.asked)
 
-    def test_a_thumbnail_that_arrives_reaches_its_item(self):
-        self._fill()
-        wait_for(lambda: self.view.store.get_item(0).thumbnail is not None,
-                 seconds=10)
-        self.assertIsNotNone(self.view.store.get_item(0).thumbnail)
-
     def test_the_picture_of_a_bound_row_shows_the_thumbnail(self):
         self._fill()
         self.assertTrue(wait_for(

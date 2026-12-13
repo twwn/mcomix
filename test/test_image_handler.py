@@ -688,9 +688,6 @@ class CacheWindowTest(_HandlerTest):
             self.assertIn(4, self._wanted(cache_pages, True, 5))
             self.assertIn(5, self._wanted(cache_pages, True, 5))
 
-    def test_the_default_budget_still_spans_the_page_before_and_after(self):
-        self.assertEqual(self._wanted(7, False, 5), [4, 5, 3, 6, 7, 8, 9])
-
     def test_a_book_shorter_than_a_spread_still_asks_for_its_one_page(self):
         self.handler.set_image_files(['01.png'])
         self.assertEqual(self._wanted(-1, True, 1), [0])

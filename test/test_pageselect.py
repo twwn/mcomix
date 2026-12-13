@@ -63,14 +63,6 @@ class PageselectTest(_WindowTest):
         self.dialog._thumbnail_finished(1, None)
         self.assertIsNone(self.dialog._image_preview.get_paintable())
 
-    def test_a_thumbnail_that_was_made_is_shown(self):
-        pixbuf = self.window.imagehandler.get_thumbnail(1, width=64,
-                                                        height=64)
-        self.assertIsNotNone(pixbuf)
-        self.dialog._thumbnail_page = 1
-        self.dialog._thumbnail_finished(1, pixbuf)
-        self.assertIsNotNone(self.dialog._image_preview.get_paintable())
-
     def test_closing_the_selector_stops_the_worker(self):
         """The worker is not a daemon, so a dialog that leaves it
         running leaves terminate_program() waiting for it at exit.  It

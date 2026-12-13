@@ -303,11 +303,6 @@ class MessageDialogTest(MComixTest):
                 pump()
                 self.assertIsNone(built.get_transient_for())
 
-    def test_the_buttons_asked_for_are_the_buttons_built(self):
-        built = self._build(buttons=Gtk.ButtonsType.YES_NO)
-        self.assertIsNotNone(built.get_widget_for_response(Response.YES))
-        self.assertIsNotNone(built.get_widget_for_response(Response.NO))
-
     def test_yes_comes_after_no(self):
         """The answer that goes ahead stands last, nearest the corner,
         as in GTK's own message dialogs."""

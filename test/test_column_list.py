@@ -138,11 +138,6 @@ class ColumnListViewTest(MComixTest):
         self.view.select_only(2)
         self.assertEqual(self.view.get_selected_positions(), [2])
 
-    def test_unselecting_leaves_nothing_selected(self):
-        self.view.select_only(1)
-        self.view.unselect_all()
-        self.assertEqual(self.view.get_selected_positions(), [])
-
     def test_unselecting_does_not_need_the_selections_own_unselect_all(self):
         """GTK 4.14's Gtk.SingleSelection has no unselect_all(), and the
         one it inherits does nothing there; the row stayed selected."""

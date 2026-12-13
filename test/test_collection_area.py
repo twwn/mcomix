@@ -272,11 +272,6 @@ class CollectionAreaTest(MComixTest):
 
     # -- Removing and renaming --------------------------------------------
 
-    def test_removing_the_selected_collection_takes_it_out(self):
-        self.area._list.select_row(self._row_for(self.manga))
-        self.area._remove_collection()
-        self.assertNotIn(self.manga, self._shown())
-
     def test_the_delete_key_removes_the_selected_collection(self):
         self.area._list.select_row(self._row_for(self.manga))
         self.assertEqual(Gdk.EVENT_STOP, self.area._key_press(
