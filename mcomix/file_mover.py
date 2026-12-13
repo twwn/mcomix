@@ -10,6 +10,7 @@ import tempfile
 from collections.abc import Callable
 
 from mcomix import portability
+from mcomix import tools
 
 
 def same_file_system(path: str, directory: str) -> bool:
@@ -220,14 +221,16 @@ def _move_across_file_systems(path: str, target: str, replace: bool) -> None:
         portability.rename_once_closed(_renaming(replace), part, target)
     except OSError:
         with contextlib.suppress(OSError):
-            os.unlink(part)
+            tools.remove_file(part)
         raise
+    # The copy has the original's attributes, which on Windows may be
+    # read-only, and Windows removes neither without being told to.
     try:
-        os.unlink(path)
+        tools.remove_file(path)
     except OSError:
         if not replace:
             with contextlib.suppress(OSError):
-                os.unlink(target)
+                tools.remove_file(target)
         raise
 
 

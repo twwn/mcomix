@@ -6,7 +6,8 @@ import os
 import types
 import unittest.mock
 
-from . import MComixTest, copy_rar_set, held_by_another_process
+from . import (MComixTest, copy_rar_set, held_by_another_process,
+               windows_refusal)
 
 from mcomix import file_mover
 
@@ -229,18 +230,23 @@ class FileMoverTest(MComixTest):
                 self.assertRaises(OSError):
             file_mover.move_file(self.book, self.target)
 
-    def test_an_original_that_will_not_go_leaves_no_copy(self):
-        """A folder that can be read and not written to, on another file
-        system: the copy stayed behind, and a second try was told its
-        name was taken."""
-        unlink = os.unlink
+    def _keeping_the_book(self):
+        """A stand-in for os.remove that refuses the book, as a folder
+        that can be read and not written to does, and removes any other
+        file as os.remove does now."""
+        remove = os.remove
 
         def refused(path, **kwargs):
             if path == self.book:
                 raise PermissionError(errno.EACCES, os.strerror(errno.EACCES), path)
-            unlink(path, **kwargs)
+            remove(path, **kwargs)
+        return refused
 
-        self._move_across_with('os.unlink', refused)
+    def test_an_original_that_will_not_go_leaves_no_copy(self):
+        """A folder that can be read and not written to, on another file
+        system: the copy stayed behind, and a second try was told its
+        name was taken."""
+        self._move_across_with('os.remove', self._keeping_the_book())
         self.assertTrue(os.path.isfile(self.book))
         self.assertEqual([], os.listdir(self.target))
 
@@ -263,10 +269,32 @@ class FileMoverTest(MComixTest):
         refused = PermissionError(errno.EACCES, os.strerror(errno.EACCES))
         with _across_file_systems(4096), \
                 unittest.mock.patch('shutil.copy2', half_written), \
-                unittest.mock.patch('os.unlink', side_effect=refused), \
+                unittest.mock.patch('os.remove', side_effect=refused), \
                 self.assertRaises(OSError) as raised:
             file_mover.move_file(self.book, self.target)
         self.assertEqual(errno.EIO, raised.exception.errno)
+
+    def test_a_read_only_book_moves_across_file_systems_on_windows(self):
+        """Windows removes no file with the read-only attribute, which a
+        book copied off a CD has and its copy inherits: the book stayed
+        in both folders."""
+        os.chmod(self.book, 0o444)
+        with _across_file_systems(4096), windows_refusal('remove'), \
+                windows_refusal('unlink'), \
+                unittest.mock.patch('sys.platform', 'win32'):
+            moved = file_mover.move_file(self.book, self.target)
+        self.assertEqual([], os.listdir(self.source))
+        self.assertEqual(os.path.join(self.target, 'book.cbz'), moved)
+
+    def test_a_read_only_copy_is_taken_back_on_windows(self):
+        """Where the original will not go, its copy goes, read-only as
+        it is."""
+        os.chmod(self.book, 0o444)
+        with windows_refusal('remove'), windows_refusal('unlink'), \
+                unittest.mock.patch('sys.platform', 'win32'):
+            self._move_across_with('os.remove', self._keeping_the_book())
+        self.assertTrue(os.path.isfile(self.book))
+        self.assertEqual([], os.listdir(self.target))
 
     # -- Replacing a file that holds the name ----------------------------
 
