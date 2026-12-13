@@ -159,13 +159,11 @@ class BookPropertiesDialog(Dialog):
         ngettext = i18n.get_translation().ngettext
         page.set_filename(ngettext('%d book', '%d books', len(books))
                           % len(books))
-        pages = sum(book.pages for book in books)
         # In the words the library's own summary of the books on show
         # uses, under the covers.
         stats = library.reading_statistics(book.id for book in books)
         page.set_main_info((
-            ngettext('%d page', '%d pages', pages) % pages,
-            GLib.format_size(sum(book.size for book in books)),
+            *backend_types.pages_and_size(books),
             stats.started_and_finished(),
             stats.pages_and_last_read(),
         ))

@@ -189,10 +189,8 @@ class _ControlArea(Gtk.Box, LibraryPart):
         ngettext = i18n.get_translation().ngettext
         self._namelabel.set_text(ngettext(
             '%d book', '%d books', len(books)) % len(books))
-        pages = sum(book.pages for book in books)
-        self._filelabel.set_text(', '.join((
-            ngettext('%d page', '%d pages', pages) % pages,
-            GLib.format_size(sum(book.size for book in books)))))
+        self._filelabel.set_text(', '.join(
+            backend_types.pages_and_size(books)))
         stats = library.backend.reading_statistics(ids)
         self._dirlabel.set_text(stats.started_and_finished())
 

@@ -25,6 +25,8 @@ from mcomix import log
 from mcomix import i18n
 from mcomix.i18n import _
 
+from gi.repository import GLib
+
 from collections.abc import Iterable, Sequence
 from typing import Any, NamedTuple, TYPE_CHECKING
 
@@ -190,6 +192,14 @@ class ReadingStatistics(NamedTuple):
                 'date': self.last_read.strftime('%x'),
                 'time': self.last_read.strftime('%X')})
         return ', '.join(read)
+
+
+def pages_and_size(books: Sequence["_Book"]) -> tuple[str, str]:
+    """How many pages <books> have together, and how many bytes, in the
+    words the library sums several books up in."""
+    pages = sum(book.pages for book in books)
+    return (i18n.get_translation().ngettext('%d page', '%d pages', pages)
+            % pages, GLib.format_size(sum(book.size for book in books)))
 
 
 class _Book(_BackendObject):
