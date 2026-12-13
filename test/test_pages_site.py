@@ -58,10 +58,11 @@ class PagesSiteTest(MComixTest):
         for alert in pages_site.ALERTS.values():
             with self.subTest(alert):
                 self.assertIn(f'\n  {alert}:\n    title: ', config)
-        for name in ('head_custom.html', 'title.html'):
+        for name in ('_includes/head_custom.html', '_includes/title.html',
+                     '_sass/color_schemes/black.scss',
+                     'assets/css/just-the-docs-black.scss'):
             with self.subTest(name):
-                self.assertTrue(os.path.isfile(
-                    os.path.join(site, '_includes', name)))
+                self.assertTrue(os.path.isfile(os.path.join(site, name)))
         for path in ('assets/mcomix.svg', 'assets/social-preview.png'):
             with self.subTest(path):
                 self.assertTrue(os.path.isfile(os.path.join(site, path)))

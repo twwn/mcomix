@@ -55,10 +55,31 @@ FILES = {'COPYING': 'COPYING', 'mcomix/images/mcomix.ico': 'favicon.ico',
 ALERTS = {'NOTE': 'note', 'TIP': 'tip', 'IMPORTANT': 'important',
           'WARNING': 'warning', 'CAUTION': 'caution'}
 
-#: The dark colours wherever the desktop asks for them: the theme's dark
-#: stylesheet, which overrides the light one rule for rule.
+#: The dark colours wherever the desktop asks for them: a stylesheet
+#: built like the theme's own, which overrides the light one rule for
+#: rule.
 HEAD = '''<link rel="stylesheet" media="(prefers-color-scheme: dark)"
-      href="{{ '/assets/css/just-the-docs-dark.css' | relative_url }}">
+      href="{{ '/assets/css/just-the-docs-black.css' | relative_url }}">
+'''
+
+#: The dark colours: the theme's dark scheme on black rather than its
+#: grey, as an OLED screen and a reader's dark desktop want them.
+BLACK = '''@import "./color_schemes/dark";
+
+$body-background-color: #000;
+$sidebar-color: #000;
+$feedback-color: #0a0a0a;
+$code-background-color: #111;
+$table-background-color: #111;
+$search-background-color: #111;
+$base-button-color: #1c1c1c;
+$border-color: #2c2c2c;
+'''
+
+#: The stylesheet of that scheme, built as the theme builds its own.
+BLACK_CSS = '''---
+---
+{% include css/just-the-docs.scss.liquid color_scheme="black" %}
 '''
 
 #: The sidebar's heading: the icon beside the name.  The theme's own
@@ -223,10 +244,12 @@ def stage(root: str, site: str, base: str) -> None:
     for path, name in FILES.items():
         os.makedirs(os.path.dirname(os.path.join(site, name)), exist_ok=True)
         shutil.copyfile(os.path.join(root, path), os.path.join(site, name))
-    os.makedirs(os.path.join(site, '_includes'))
-    for name, text in (('head_custom.html', HEAD), ('title.html', TITLE)):
-        with open(os.path.join(site, '_includes', name), 'w',
-                  encoding='utf-8') as fp:
+    for name, text in (('_includes/head_custom.html', HEAD),
+                       ('_includes/title.html', TITLE),
+                       ('_sass/color_schemes/black.scss', BLACK),
+                       ('assets/css/just-the-docs-black.scss', BLACK_CSS)):
+        os.makedirs(os.path.dirname(os.path.join(site, name)), exist_ok=True)
+        with open(os.path.join(site, name), 'w', encoding='utf-8') as fp:
             fp.write(text)
     with open(os.path.join(site, '_config.yml'), 'w', encoding='utf-8') as fp:
         fp.write(CONFIG.format(theme=THEME, base=base))
