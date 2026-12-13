@@ -11,8 +11,7 @@ from mcomix import process
 from mcomix.archive import archive_base
 
 
-class ExtractionError(Exception):
-    """unrar gave up on a file: what it printed, if anything, is not it."""
+ExtractionError = archive_base.ExtractionError
 
 
 class RarArchive(archive_base.ExternalExecutableArchive):
@@ -224,44 +223,14 @@ class RarArchive(archive_base.ExternalExecutableArchive):
             raise ExtractionError('%s: unrar exit code %d' % (filename, code))
 
     def iter_extract(self, entries: Iterable[str], destination_dir: str) -> Iterator[str]:
-        """Extract <entries> to <destination_dir>, yielding as each lands.
-
-        One unrar run prints the whole archive to a pipe, in the order
-        the listing gave, and the sizes recorded while listing say where
-        each file ends.  That is what makes this worth having over the
-        inherited one file at a time: a solid archive is unpacked once
-        rather than once per file.  Unwanted files are still read, since
-        the only way past a file in the stream is through it.
-        """
+        """Extract <entries> to <destination_dir>, yielding as each lands,
+        from one run of unrar over the whole archive (_split_stream())."""
         if not self._ready_to_extract():
             return
-
-        proc = process.popen(self._get_extract_arguments(),
-                             env=archive_base.utf8_environment())
-        assert proc.stdout is not None
-        try:
-            wanted = {self._original_filename(unicode_name): unicode_name
-                      for unicode_name in entries}
-
-            for filename, filesize in self._contents:
-                data = proc.stdout.read(filesize)
-                if len(data) < filesize:
-                    # unrar gave up, as over a wrong password, and every
-                    # later file would start inside this one.
-                    raise ExtractionError(
-                        '%s: %d of %d bytes' % (filename, len(data), filesize))
-                if filename not in wanted:
-                    continue
-                unicode_name = wanted.pop(filename)
-                self._write_file(
-                    os.path.join(destination_dir, unicode_name), data)
-                yield unicode_name
-                if not wanted:
-                    break
-
-        finally:
-            proc.stdout.close()
-            proc.wait()
+        yield from self._split_stream(
+            self._get_extract_arguments(), self._contents,
+            {self._original_filename(name): name for name in entries},
+            destination_dir, env=archive_base.utf8_environment())
 
     @staticmethod
     @functools.cache

@@ -293,8 +293,7 @@ class RarArchive(archive_base.BaseArchive):
             try:
                 for _name in fallback.iter_extract((filename,), destination_dir):
                     return
-            except (rar_external.ExtractionError,
-                    sevenzip_external.ExtractionError) as exc:
+            except archive_base.ExtractionError as exc:
                 log.warning('%s could not read "%s": %s',
                             fallback.helper, filename, exc)
         log.warning('libunrar left out "%s" of "%s", and no other program read it',

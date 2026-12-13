@@ -14,7 +14,7 @@ import threading
 import time
 import zipfile
 import zlib
-from collections.abc import Callable, Iterable, Iterator, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from typing import IO
 
 from mcomix import portability
@@ -567,6 +567,11 @@ def utf8_environment() -> dict[str, str] | None:
     return dict(os.environ, LC_ALL='C.UTF-8')
 
 
+class ExtractionError(Exception):
+    """An outside program gave up on a file: what it wrote, if anything,
+    is not it."""
+
+
 class ExternalExecutableArchive(NonUnicodeArchive):
     """ For archives that are extracted by spawning an external
     application. """
@@ -651,6 +656,44 @@ class ExternalExecutableArchive(NonUnicodeArchive):
             proc.wait()
 
         self.filenames_initialized = True
+
+    def _split_stream(self, arguments: Sequence[str],
+                      members: Iterable[tuple[str, int]],
+                      wanted: dict[str, str], destination_dir: str,
+                      env: Mapping[str, str] | None = None) -> Iterator[str]:
+        """Write the <wanted> members into <destination_dir>, yielding the
+        name each is written under as it lands.
+
+        One run of <arguments> prints the whole archive to a pipe, in the
+        order of <members>, the (name, size) pairs the listing gave, and
+        the sizes say where each file ends.  That is what makes this worth
+        having over extracting one file at a time: a solid archive is
+        unpacked once rather than once per file.  Unwanted files are still
+        read, since the only way past a file in the stream is through it.
+        <wanted> maps a member's name in <members> to the name it is
+        written under.
+        """
+        wanted = dict(wanted)
+        proc = process.popen(arguments, env=env)
+        assert proc.stdout is not None
+        try:
+            for stored, size in members:
+                data = proc.stdout.read(size)
+                if len(data) < size:
+                    # The program gave up, as over a wrong password, and
+                    # every later file would start inside this one.
+                    raise ExtractionError(
+                        '%s: %d of %d bytes' % (stored, len(data), size))
+                if stored not in wanted:
+                    continue
+                name = wanted.pop(stored)
+                self._write_file(os.path.join(destination_dir, name), data)
+                yield name
+                if not wanted:
+                    break
+        finally:
+            proc.stdout.close()
+            proc.wait()
 
     def _ready_to_extract(self) -> bool:
         """Whether there is a program to extract with, listing the

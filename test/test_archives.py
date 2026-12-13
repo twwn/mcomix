@@ -2156,3 +2156,50 @@ class ExternalRarLocaleTest(MComixTest):
             archive.extract('1-قفهسا.jpg', self.tmp_dir)
         extracted = os.path.join(self.tmp_dir, '1-قفهسا.jpg')
         self.assertTrue(os.path.getsize(extracted) > 0)
+
+
+class SplitStreamTest(MComixTest):
+
+    """ExternalExecutableArchive._split_stream(): the members a program
+    prints one after another, cut apart by the sizes the listing gave.
+    A Python one-liner stands in for unrar and 7z, so that these run
+    where neither is installed."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self._out = os.path.join(self.tmp_dir, 'out')
+        os.mkdir(self._out)
+
+    def _split(self, printed: bytes, members: list[tuple[str, int]],
+               wanted: dict[str, str],
+               env: dict[str, str] | None = None) -> list[str]:
+        archive = archive_base.ExternalExecutableArchive(NORMAL_ZIP)
+        script = ('import os, sys; sys.stdout.buffer.write(%r'
+                  ' + os.environ.get("SPLIT_TEST", "").encode())' % printed)
+        return list(archive._split_stream(
+            [sys.executable, '-c', script], members, wanted,
+            self._out, env=env))
+
+    def _written(self, name: str) -> bytes:
+        with open(os.path.join(self._out, name), 'rb') as written:
+            return written.read()
+
+    def test_each_wanted_member_is_written_under_the_name_it_is_given(self) -> None:
+        self.assertEqual(self._split(
+            b'AAABBBBCC', [('a', 3), ('b', 4), ('c', 2)],
+            {'b': 'bee', 'c': 'c'}), ['bee', 'c'])
+        self.assertEqual(self._written('bee'), b'BBBB')
+        self.assertEqual(self._written('c'), b'CC')
+        self.assertEqual(sorted(os.listdir(self._out)), ['bee', 'c'])
+
+    def test_a_stream_that_ends_early_is_refused(self) -> None:
+        with self.assertRaises(archive_base.ExtractionError):
+            self._split(b'AAABB', [('a', 3), ('b', 4)], {'b': 'b'})
+        self.assertFalse(os.path.exists(os.path.join(self._out, 'b')))
+
+    def test_the_program_runs_with_the_environment_given(self) -> None:
+        # unrar is given a UTF-8 locale this way, for the names it prints.
+        self.assertEqual(self._split(
+            b'A', [('a', 1), ('b', 2)], {'b': 'b'},
+            env=dict(os.environ, SPLIT_TEST='BB')), ['b'])
+        self.assertEqual(self._written('b'), b'BB')
