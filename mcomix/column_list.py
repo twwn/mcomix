@@ -338,8 +338,7 @@ class _KeyCaps(Gtk.Box):
 
     def show_accelerator(self, accelerator: str, hint: str = '') -> None:
         """Draw <accelerator>, or <hint> where it is no shortcut."""
-        while (child := self.get_first_child()) is not None:
-            self.remove(child)
+        widgets.empty(self)
         texts = _cap_texts(accelerator)
         if not texts:
             if hint:
