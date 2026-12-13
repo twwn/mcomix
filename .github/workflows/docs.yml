@@ -5,7 +5,9 @@ name: Manual
 # and what the pages say of the code, the packages and the workflows),
 # test/test_keybindings.py (the keys and buttons docs/shortcuts.md
 # lists) and DocumentedVariablesTest in test/test_openwith_command.py
-# (the variables docs/external-commands.md lists).  tests.yml leaves
+# (the variables docs/external-commands.md lists) and
+# test/test_pages_site.py (every page staged for GitHub Pages: a page the
+# index does not link stops the site's build).  tests.yml leaves
 # such a change alone and runs these with the rest for any other; a
 # push that changes both runs both.
 
@@ -80,4 +82,5 @@ jobs:
       - name: pytest
         run: >-
           xvfb-run -a python -m pytest test/test_wiki.py test/test_keybindings.py
-          test/test_openwith_command.py::DocumentedVariablesTest -q -n auto
+          test/test_openwith_command.py::DocumentedVariablesTest
+          test/test_pages_site.py -q -n auto

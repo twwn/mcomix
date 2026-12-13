@@ -2,10 +2,12 @@ name: Pages
 
 # The manual on GitHub Pages, at https://twwn.github.io/mcomix/: README.md
 # as the front page, docs/ beneath it, and the other pages they link to,
-# each at the path it has in the repository.  Jekyll and GitHub's own
-# plugins render them: links to .md files become links to the pages,
-# and the headings get the anchors GitHub gives them, which
-# test/test_wiki.py checks the links against.
+# each at the path it has in the repository.  tools/pages_site.py stages
+# them with the front matter of the just-the-docs theme (a sidebar in the
+# order of docs/README.md, search, a list of sections on long pages);
+# Jekyll and GitHub's own plugins render them: links to .md files become
+# links to the pages, and the headings get the anchors GitHub gives them,
+# which test/test_wiki.py checks the links against.
 #
 # On a push to main that changes one of those files.  The repository's
 # Pages source has to be "GitHub Actions" (Settings, Pages).
@@ -22,6 +24,7 @@ on:
       - "docs/**"
       - "artwork/README.md"
       - "mcomix/images/mcomix.ico"
+      - "tools/pages_site.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -50,26 +53,11 @@ jobs:
           persist-credentials: false
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         id: pages
-      # Jekyll does not know GitHub's alerts and would print "[!NOTE]".
-      # CONTRIBUTING.md gets an empty front matter, without which GitHub's
-      # plugins copy a file of that name as it is instead of rendering it.
+      # The theme is fetched from GitHub at the commit the script names.
       - name: The pages, and the files they link to
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-        run: |
-          mkdir -p site/artwork
-          cp README.md ChangeLog.md SECURITY.md COPYING site/
-          printf -- '---\n---\n' | cat - CONTRIBUTING.md > site/CONTRIBUTING.md
-          cp -r docs site/docs
-          cp artwork/README.md site/artwork/
-          cp mcomix/images/mcomix.ico site/favicon.ico
-          sed -i 's/^> \[!NOTE\]$/> **Note:**/' site/README.md site/docs/*.md
-          cat > site/_config.yml <<EOF
-          title: MComix
-          description: A comic and manga reader for Linux and Windows, built on GTK 4.
-          theme: jekyll-theme-primer
-          baseurl: "$BASE_PATH"
-          EOF
+        run: python3 tools/pages_site.py site "$BASE_PATH"
       - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
           source: site

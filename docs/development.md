@@ -210,7 +210,7 @@ Path | What
 `fuzz/` | The [fuzz targets](#fuzzing) and their seeds.
 `mcomixstarter.py` | The script the Windows build freezes into `MComix.exe`.
 `setup.py` | Compiles the catalogues into the wheel; the rest of the build is in `pyproject.toml`.
-`tools/` | `source_archive.py`, which builds the source archive, and `release_notes.py`, which makes a `ChangeLog.md` section the release notes: see [Releasing](releasing.md).
+`tools/` | `source_archive.py`, which builds the source archive, `release_notes.py`, which makes a `ChangeLog.md` section the release notes (see [Releasing](releasing.md)), and `pages_site.py`, which stages the manual for GitHub Pages.
 `.github/` | The [workflows](#continuous-integration), issue forms, pull request template and Dependabot's settings.
 `docs/` | This documentation. `test/test_wiki.py` checks it against the code.
 
@@ -278,11 +278,11 @@ What each workflow runs, and when.
 Workflow | Runs | Does
 ---------|------|-----
 `tests.yml` | Every push to `main`, every pull request, Mondays; not for a change to the manual or `artwork/` alone | The three checks on Python 3.12, 3.13, 3.14 and the newest Python, on Ubuntu 26.04 (GTK 4.22). The tests again on the oldest dependency versions `pyproject.toml` allows, on Ubuntu 24.04 (GTK 4.14).
-`docs.yml` | A push to `main` or a pull request that changes the manual, a Markdown file or an issue form | The manual's own tests: `test_wiki.py`, `test_keybindings.py`, and the variables test in `test_openwith_command.py`.
+`docs.yml` | A push to `main` or a pull request that changes the manual, a Markdown file or an issue form | The manual's own tests: `test_wiki.py`, `test_keybindings.py`, the variables test in `test_openwith_command.py`, and `test_pages_site.py`, which stages the site.
 `codeql.yml` | A push to `main` that changes Python code or a workflow, every pull request, Mondays | Code scanning of the Python code and the workflows.
 `release.yml` | A version tag, a push to `main` or a pull request that changes the build, Mondays | Builds and tests the release files: see [Releasing](releasing.md).
 `publish.yml` | Called by `release.yml` once the release is published, a release published by hand, or by hand with a tag | Puts the release out to Chocolatey and winget: see [Releasing](releasing.md#packages).
-`pages.yml` | A push to `main` that changes a page | Publishes the manual on [GitHub Pages](https://twwn.github.io/mcomix/).
+`pages.yml` | A push to `main` that changes a page | Publishes the manual on [GitHub Pages](https://twwn.github.io/mcomix/), with the just-the-docs theme: a sidebar in the order of [the index](README.md), search, and a list of sections on long pages.
 `release-notes.yml` | A push to `main` that changes `ChangeLog.md` or `tools/release_notes.py` | Makes each published release's notes its `ChangeLog.md` section again.
 `windows-tests.yml` | Every push to `main` and every pull request that changes more than the manual; by hand | The tests on Windows, in MSYS2's UCRT64 environment, as the Windows packages are built, with the UnRAR.dll they carry. The installed environment is cached for a week.
 `workflows.yml` | A push to `main` or a pull request that changes a workflow, Mondays | Lints the workflows: actionlint, with shellcheck over their scripts, and zizmor, with its online audits.

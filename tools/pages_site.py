@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Stage the manual for GitHub Pages, as .github/workflows/pages.yml runs it.
+
+    python3 tools/pages_site.py <site folder> <base path>
+
+Copies README.md (the front page), docs/ and the other pages they link
+to into <site folder>, each at the path it has in the repository, and
+writes the _config.yml Jekyll builds it with: the just-the-docs theme,
+fetched from GitHub at the commit THEME names.
+
+The files in the repository stay plain GitHub Markdown.  What the theme
+needs is added to the copies only:
+
+- a front matter with the page's title, its first "# " heading unless
+  TITLES names another, and its place in the sidebar: the front page,
+  the manual's index, the pages in the order docs/README.md links them,
+  then LATER.  A page of docs/ the index does not link stops the
+  staging, as does a page without a heading;
+- on a page of docs/ with CONTENTS_FROM or more "## " sections, a
+  folded list of them under its heading;
+- GitHub's "> [!NOTE]" alert, which Jekyll would print as it is, as a
+  "> **Note:**" quote.
+"""
+
+import os
+import re
+import shutil
+import sys
+
+#: just-the-docs v0.12.0.
+THEME = 'just-the-docs/just-the-docs@2ed4c0af735e95af5c0dcf7a605b07d903005b4e'
+
+#: Titles that are not the page's heading: the ChangeLog's is the
+#: latest release's.
+TITLES = {'README.md': 'Home', 'docs/README.md': 'Manual',
+          'ChangeLog.md': 'ChangeLog'}
+
+#: The pages after the manual's, in this order.
+LATER = ('ChangeLog.md', 'CONTRIBUTING.md', 'SECURITY.md')
+
+#: Pages copied but kept out of the sidebar: they describe files.
+UNLISTED = ('artwork/README.md', 'docs/images/README.md')
+
+#: The other files the pages link to.
+FILES = {'COPYING': 'COPYING', 'mcomix/images/mcomix.ico': 'favicon.ico'}
+
+#: Pages with this many sections or more get a list of them.
+CONTENTS_FROM = 4
+
+CONTENTS = '''{: .no_toc }
+
+<details markdown="block">
+<summary>On this page</summary>
+
+- Contents
+{:toc}
+</details>
+'''
+
+CONFIG = '''title: MComix
+description: A comic and manga reader for Linux and Windows, built on GTK 4.
+remote_theme: {theme}
+plugins:
+  - jekyll-remote-theme
+baseurl: "{base}"
+favicon_ico: favicon.ico
+search_enabled: true
+heading_anchors: true
+back_to_top: true
+back_to_top_text: Back to top
+aux_links:
+  MComix on GitHub:
+    - https://github.com/twwn/mcomix
+kramdown:
+  toc_levels: 2..2
+'''
+
+
+def manual_order(index: str) -> list[str]:
+    """The pages of docs/ in the order the index <index> links them."""
+    order: list[str] = []
+    for name in re.findall(r'\]\(([\w-]+\.md)[)#]', index):
+        if name not in order:
+            order.append(name)
+    return order
+
+
+def heading(text: str, path: str) -> str:
+    """The first "# " heading of the page <text>, read from <path>."""
+    found = re.search(r'^# (.+)$', text, re.M)
+    if not found:
+        raise SystemExit(f'{path}: no "# " heading to title the page')
+    return found.group(1).strip()
+
+
+def front_matter(title: str, order: int | None) -> str:
+    """The front matter of a page called <title>, <order>th in the
+    sidebar, or out of it for None."""
+    place = 'nav_exclude: true' if order is None else f'nav_order: {order}'
+    # A title in double quotes, so that a colon in it stays text.
+    quoted = title.replace('\\', '\\\\').replace('"', '\\"')
+    return f'---\ntitle: "{quoted}"\n{place}\n---\n'
+
+
+def staged(text: str, title: str, order: int | None, contents: bool) -> str:
+    """The page <text> as the site carries it, with a list of its
+    sections if <contents> and it has enough of them."""
+    text = re.sub(r'^> \[!NOTE\]$', '> **Note:**', text, flags=re.M)
+    if contents and len(re.findall(r'^## ', text, re.M)) >= CONTENTS_FROM:
+        text = re.sub(r'^# .+\n', lambda line: line.group(0) + CONTENTS,
+                      text, count=1, flags=re.M)
+    return front_matter(title, order) + text
+
+
+def pages(root: str) -> list[tuple[str, int | None]]:
+    """Each page of the site, from <root>, with its place in the
+    sidebar."""
+    with open(os.path.join(root, 'docs', 'README.md'), encoding='utf-8') as fp:
+        order = manual_order(fp.read())
+    found = sorted(name for name in os.listdir(os.path.join(root, 'docs'))
+                   if name.endswith('.md') and name != 'README.md')
+    missing = sorted(set(found) - set(order))
+    if missing:
+        raise SystemExit('docs/README.md links no ' + ', '.join(missing))
+    listed = (['README.md', 'docs/README.md']
+              + [f'docs/{name}' for name in order] + list(LATER))
+    placed: list[tuple[str, int | None]] = list(
+        zip(listed, range(1, len(listed) + 1)))
+    return placed + [(path, None) for path in UNLISTED]
+
+
+def stage(root: str, site: str, base: str) -> None:
+    """Stage the site from the checkout <root> into <site>."""
+    shutil.copytree(os.path.join(root, 'docs', 'images'),
+                    os.path.join(site, 'docs', 'images'))
+    for path, place in pages(root):
+        with open(os.path.join(root, path), encoding='utf-8') as fp:
+            text = fp.read()
+        title = TITLES.get(path) or heading(text, path)
+        target = os.path.join(site, path)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, 'w', encoding='utf-8') as fp:
+            fp.write(staged(text, title, place, path.startswith('docs/')))
+    for path, name in FILES.items():
+        shutil.copyfile(os.path.join(root, path), os.path.join(site, name))
+    with open(os.path.join(site, '_config.yml'), 'w', encoding='utf-8') as fp:
+        fp.write(CONFIG.format(theme=THEME, base=base))
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 3:
+        raise SystemExit(__doc__)
+    stage(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+          sys.argv[1], sys.argv[2])
