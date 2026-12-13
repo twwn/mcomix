@@ -149,17 +149,11 @@ class BookPropertiesDialog(Dialog):
         # In the words the library's own summary of the books on show
         # uses, under the covers.
         stats = library.reading_statistics(book.id for book in books)
-        read = [_('Pages read: %d') % stats.pages_read]
-        if stats.last_read is not None:
-            read.append(_('last read on %(date)s, %(time)s') % {
-                'date': stats.last_read.strftime('%x'),
-                'time': stats.last_read.strftime('%X')})
         page.set_main_info((
             ngettext('%d page', '%d pages', pages) % pages,
             tools.format_byte_size(sum(book.size for book in books)),
-            _('Started: %(started)d, finished: %(finished)d') % {
-                'started': stats.started, 'finished': stats.finished},
-            ', '.join(read),
+            stats.started_and_finished(),
+            stats.pages_and_last_read(),
         ))
         folders = {os.path.dirname(book.path) for book in books}
         if len(folders) == 1:

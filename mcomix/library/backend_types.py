@@ -177,6 +177,20 @@ class ReadingStatistics(NamedTuple):
     #: When the last of them was read, or None if none was.
     last_read: datetime.datetime | None
 
+    def started_and_finished(self) -> str:
+        """How many of the books were started and how many finished."""
+        return _('Started: %(started)d, finished: %(finished)d') % {
+            'started': self.started, 'finished': self.finished}
+
+    def pages_and_last_read(self) -> str:
+        """How many pages were read, and when the last of them was."""
+        read = [_('Pages read: %d') % self.pages_read]
+        if self.last_read is not None:
+            read.append(_('last read on %(date)s, %(time)s') % {
+                'date': self.last_read.strftime('%x'),
+                'time': self.last_read.strftime('%X')})
+        return ', '.join(read)
+
 
 class _Book(_BackendObject):
     """One book in the library: a row of the book table."""

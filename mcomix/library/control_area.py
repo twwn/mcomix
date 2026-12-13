@@ -195,9 +195,7 @@ class _ControlArea(Gtk.Box, LibraryPart):
             ngettext('%d page', '%d pages', pages) % pages,
             tools.format_byte_size(sum(book.size for book in books)))))
         stats = library.backend.reading_statistics(ids)
-        self._dirlabel.set_text(
-            _('Started: %(started)d, finished: %(finished)d') % {
-                'started': stats.started, 'finished': stats.finished})
+        self._dirlabel.set_text(stats.started_and_finished())
 
     def _show_statistics(self) -> None:
         """Say how many books are on show, how many of them were started
@@ -210,15 +208,8 @@ class _ControlArea(Gtk.Box, LibraryPart):
             library.book_area.shown_ids())
         self._namelabel.set_text(i18n.get_translation().ngettext(
             '%d book', '%d books', stats.books) % stats.books)
-        self._filelabel.set_text(
-            _('Started: %(started)d, finished: %(finished)d') % {
-                'started': stats.started, 'finished': stats.finished})
-        read = [_('Pages read: %d') % stats.pages_read]
-        if stats.last_read is not None:
-            read.append(_('last read on %(date)s, %(time)s') % {
-                'date': stats.last_read.strftime('%x'),
-                'time': stats.last_read.strftime('%X')})
-        self._dirlabel.set_text(', '.join(read))
+        self._filelabel.set_text(stats.started_and_finished())
+        self._dirlabel.set_text(stats.pages_and_last_read())
 
     #: How long typing has to pause before the books shown follow it.
     SEARCH_DELAY_MS = 300
