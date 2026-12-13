@@ -205,8 +205,7 @@ class ZipArchive(archive_base.NonUnicodeArchive):
         # Read before creating the destination, so a member that cannot be
         # read does not leave an empty file behind.
         content = self.zip.read(zipinfo)
-        with self._create_file(os.path.join(destination_dir, filename)) as new:
-            new.write(content)
+        self._write_file(os.path.join(destination_dir, filename), content)
 
         if isinstance(zipinfo, str):
             zipinfo = self.zip.getinfo(zipinfo)

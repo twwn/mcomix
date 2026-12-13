@@ -129,8 +129,7 @@ class MobiArchive(archive_base.NonUnicodeArchive):
         if len(fnparts) == 3:
             i = int(fnparts[1]) - 1 + self.firstimg
             data = self.sect.load_section(i)
-            with self._create_file(destination_path) as new:
-                new.write(data)
+            self._write_file(destination_path, data)
 
     def close(self) -> None:
         """Close the archive handle."""

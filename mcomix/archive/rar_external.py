@@ -253,9 +253,8 @@ class RarArchive(archive_base.ExternalExecutableArchive):
                 if filename not in wanted:
                     continue
                 unicode_name = wanted.pop(filename)
-                with self._create_file(
-                        os.path.join(destination_dir, unicode_name)) as new:
-                    new.write(data)
+                self._write_file(
+                    os.path.join(destination_dir, unicode_name), data)
                 yield unicode_name
                 if not wanted:
                     break

@@ -103,9 +103,8 @@ class FitzArchive(archive_base.BaseArchive):
         document = self._outline()
         if document is None:
             return
-        with self._create_file(os.path.join(destination_dir,
-                                            comicinfo.NAME)) as new:
-            new.write(document)
+        self._write_file(
+            os.path.join(destination_dir, comicinfo.NAME), document)
 
     def iter_extract(self, entries: Iterable[str], destination_dir: str) -> Iterator[str]:
         """Return a generator of extracted filepaths."""

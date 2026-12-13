@@ -125,8 +125,8 @@ class TarArchive(archive_base.NonUnicodeArchive):
             # A directory or a link: there is no content to write.
             return
         with file_object:
-            with self._create_file(os.path.join(destination_dir, filename)) as new:
-                new.write(file_object.read())
+            self._write_file(
+                os.path.join(destination_dir, filename), file_object.read())
 
     def iter_extract(self, entries: Iterable[str], destination_dir: str) -> Iterator[str]:
         """Extract <entries> to <destination_dir>, yielding as each lands."""

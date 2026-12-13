@@ -1160,8 +1160,7 @@ class KfxArchive(archive_base.BaseArchive):
         picture = self._listed().get(filename)
         destination_path = os.path.join(destination_dir, filename)
         if filename == comicinfo.NAME and self._comic_info is not None:
-            with self._create_file(destination_path) as new:
-                new.write(self._comic_info)
+            self._write_file(destination_path, self._comic_info)
             return
         if picture is None:
             return
@@ -1177,8 +1176,7 @@ class KfxArchive(archive_base.BaseArchive):
                 self._render_pdf_page(picture.location, data, picture.page,
                                       destination_path)
                 return
-            with self._create_file(destination_path) as new:
-                new.write(data)
+            self._write_file(destination_path, data)
         else:
             try:
                 image = self._book.tiled(picture, destination_dir)

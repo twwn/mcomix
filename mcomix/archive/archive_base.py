@@ -300,6 +300,11 @@ class BaseArchive:
         self._create_directory(dst_dir)
         return open(dst_path, 'wb')
 
+    def _write_file(self, dst_path: str, data: bytes) -> None:
+        """Write <data> to <dst_path>, making its folder first."""
+        with self._create_file(dst_path) as new:
+            new.write(data)
+
     @callback.Callback
     def _password_required(self) -> None:
         """ Asks the user for a password and sets <self._password>.

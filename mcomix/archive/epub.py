@@ -329,8 +329,7 @@ class EpubArchive(archive_base.BaseArchive):
         destination_path = os.path.join(destination_dir, filename)
         member = self._listed().get(filename)
         if filename == comicinfo.NAME and self._comic_info is not None:
-            with self._create_file(destination_path) as new:
-                new.write(self._comic_info)
+            self._write_file(destination_path, self._comic_info)
             return
         if member is None:
             return
@@ -340,8 +339,7 @@ class EpubArchive(archive_base.BaseArchive):
             # A damaged page is one not there.
             log.debug('EPUB member %s: %s', member, error)
             return
-        with self._create_file(destination_path) as new:
-            new.write(data)
+        self._write_file(destination_path, data)
 
     def close(self) -> None:
         self._zip.close()
