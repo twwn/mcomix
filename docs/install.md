@@ -93,7 +93,7 @@ The [UnRAR library](https://www.rarlab.com/rar_add.htm) (`libunrar.so` or `UnRAR
 [chardet](https://pypi.org/project/chardet/) | Guesses the encoding of file names and comments that are not UTF-8.
 [pillow-avif-plugin](https://pypi.org/project/pillow-avif-plugin/) | AVIF pages, where Pillow is older than 11.3 or was built without libavif, and gdk-pixbuf has no AVIF loader.
 
-The Windows packages include everything but `lha` and `unzip`, which `7z` stands in for, and DjVuLibre.
+The Windows packages include everything but `lha` and `unzip`, which `7z` stands in for, `xz`, and DjVuLibre.
 
 Opening a file whose program is missing says which one it needs.
 
