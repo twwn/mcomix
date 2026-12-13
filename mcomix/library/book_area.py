@@ -425,9 +425,11 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                   'rename': 'F2',
                   'properties': '<Alt>Return'}
 
-    #: The popup's plain entries: action name, label, handler.
-    def _menu_entries(self) -> "tuple[tuple[str, str, Callable[..., None]], ...]":  # type: ignore[explicit-any]  # the menu items differ in what their handlers take
-        return (
+    def _menu_groups(self) -> "dict[str, tuple[tuple[tuple[str, str, Callable[..., None]], ...], ...]]":  # type: ignore[explicit-any]  # the menu items differ in what their handlers take
+        """The popup's plain entries, (action name, label, handler) each,
+        in the sections of the menu they are shown in: those of the menu
+        itself (''), and of its "Remove" and "Free up space" submenus."""
+        return {'': ((
             ('open', _('_Open'), self.open_selected_book),
             ('open-by-hand', _("Open among its fol_der's books"),
              self.open_selected_book_by_hand),
@@ -435,21 +437,14 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
              self.open_selected_book_noclose),
             ('open-new-window', _('Open in a new w_indow'),
              self.open_selected_book_in_new_window),
+        ), (
             ('mark-read', _('_Mark as read'), self._mark_read),
             ('mark-unread', _('Mark as u_nread'), self._mark_unread),
+        ), (
             ('add', _('_Add…'),
              lambda *args: file_chooser_library_dialog.open_library_filechooser_dialog(
                  self._library)),
-            ('remove-from-collection', _('Remove _from this collection'),
-             self._remove_books_from_collection),
-            ('remove-from-library', _('Remove from the _library'),
-             self._remove_books_from_library),
-            ('completely-remove', _('_Remove and move to the trash'),
-             self._completely_remove_book),
-            # The main window's, as SHIFT+Delete is a file manager's.
-            ('delete-permanently', _('Delete permanently'),
-             self.delete_permanently),
-            ('cleanup', _('Clean _up'), self._clean_up),
+        ), (
             ('copy-to-clipboard', _('_Copy'), self._copy_selected),
             ('open-containing-folder', _('Open containing folder'),
              self._show_selected_in_folder),
@@ -458,23 +453,44 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             # Not the File menu's "Proper_ties": its letter is taken here
             # in several languages.
             ('properties', _('_Properties'), self.show_properties),
-            # A section of its own: it writes every book selected again,
-            # which none of the entries about the file beside it does.
+        )),
+        # Deleting for good and cleaning up stand apart from the three
+        # that keep the file or the trash keeps.
+        'remove': ((
+            ('remove-from-collection', _('Remove _from this collection'),
+             self._remove_books_from_collection),
+            ('remove-from-library', _('Remove from the _library'),
+             self._remove_books_from_library),
+            ('completely-remove', _('_Remove and move to the trash'),
+             self._completely_remove_book),
+        ), (
+            # The main window's, as SHIFT+Delete is a file manager's.
+            ('delete-permanently', _('Delete permanently'),
+             self.delete_permanently),
+        ), (
+            ('cleanup', _('Clean _up'), self._clean_up),
+        )),
+        # The three that write each book selected again, and the search
+        # that finds books to remove.
+        'smaller': ((
             ('store-webp', _('Make pages smaller _without loss…'),
              self.store_pages_as_webp),
             ('shrink-pages', _('Shrin_k oversized pages…'),
              self.shrink_pages),
             ('repack-zip', _('Repack as _ZIP…'), self.repack_as_zip),
+        ), (
             # Of the books on show, not those selected: what it finds
             # is selected afterwards.
             ('find-duplicates', _('Find _duplicates…'),
              self.find_duplicates),
-        )
+        ))}
 
     def _create_popup_menu(self) -> Gtk.PopoverMenu:
         """Build the right-click menu for the book list."""
         self._command_actions: list[str] = []
-        for name, _label, handler in self._menu_entries():
+        groups = self._menu_groups()
+        for name, _label, handler in (entry for menu in groups.values()
+                                      for group in menu for entry in group):
             action = Gio.SimpleAction.new(name, None)
             action.connect('activate', handler)
             self._popup_actions.add_action(action)
@@ -520,12 +536,12 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # The heading is the label of the first section, which a GTK 4
         # popover draws as a title over it.
         model = Gio.Menu()
-        entries = self._menu_entries()
         self._add_to_collection = Gio.Menu()
         self._move_to_collection = Gio.Menu()
 
-        def sections(menu: Gio.Menu, groups: "tuple[tuple[str | None, tuple[tuple[str, str, Callable[..., None]], ...]], ...]") -> None:  # type: ignore[explicit-any]  # as _menu_entries()
-            for heading, group in groups:
+        def sections(menu: Gio.Menu, key: str,
+                     heading: str | None = None) -> None:
+            for group in groups[key]:
                 section = Gio.Menu()
                 for name, label, _handler in group:
                     item = widgets.menu_item(label, 'books.' + name,
@@ -546,22 +562,16 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                         section.append_submenu(_('Move _to'),
                                                self._move_to.model)
                 menu.append_section(heading, section)
+                heading = None
 
-        sections(model, ((_('Library books'), entries[0:4]),
-                         (None, entries[4:6]), (None, entries[6:7]),
-                         (None, entries[12:16])))
+        sections(model, '', _('Library books'))
         # Five ways to take books out, and four commands that go through
         # many books to make them smaller, each in a submenu: listed
         # among the rest, they made the menu twenty-one items long.
-        # Deleting for good and cleaning up stand apart from the three
-        # that keep the file or the trash keeps.
         remove = Gio.Menu()
-        sections(remove, ((None, entries[7:10]), (None, entries[10:11]),
-                          (None, entries[11:12])))
-        # The three that write each book selected again, and the search
-        # that finds books to remove.
+        sections(remove, 'remove')
         smaller = Gio.Menu()
-        sections(smaller, ((None, entries[16:19]), (None, entries[19:20])))
+        sections(smaller, 'smaller')
         # Without a letter: the module's own items take every letter
         # they could have in several languages.
         commands = Gio.Menu()
