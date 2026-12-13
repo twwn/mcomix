@@ -3,7 +3,7 @@
 import os
 import threading
 
-from gi.repository import GdkPixbuf
+from gi.repository import GLib, GdkPixbuf
 
 from mcomix.preferences import prefs
 from mcomix import i18n
@@ -568,11 +568,11 @@ class ImageHandler:
             second_path = self.get_path_to_page(page + 1)
             if second_path is not None:
                 try:
-                    first = tools.format_byte_size(os.stat(first_path).st_size)
+                    first = GLib.format_size(os.stat(first_path).st_size)
                 except OSError:
                     first = ''
                 try:
-                    second = tools.format_byte_size(os.stat(second_path).st_size)
+                    second = GLib.format_size(os.stat(second_path).st_size)
                 except OSError:
                     second = ''
             else:
@@ -580,7 +580,7 @@ class ImageHandler:
             return first, second
 
         try:
-            size = tools.format_byte_size(os.stat(first_path).st_size)
+            size = GLib.format_size(os.stat(first_path).st_size)
         except OSError:
             size = ''
 

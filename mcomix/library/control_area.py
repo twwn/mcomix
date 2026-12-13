@@ -15,7 +15,6 @@ from gi.repository import Pango
 from mcomix.library import LibraryPart
 from mcomix import i18n
 from mcomix import labels
-from mcomix import tools
 from mcomix.library import backend_types
 from mcomix.library.watchlist import WatchListDialog
 from mcomix import widgets
@@ -159,7 +158,7 @@ class _ControlArea(Gtk.Box, LibraryPart):
                 '%d page', '%d pages', pages) % pages)
 
         if size is not None:
-            infotext.append(tools.format_byte_size(size))
+            infotext.append(GLib.format_size(size))
 
         if (pages is not None and last_page is not None and
                 last_date is not None and last_page == pages):
@@ -193,7 +192,7 @@ class _ControlArea(Gtk.Box, LibraryPart):
         pages = sum(book.pages for book in books)
         self._filelabel.set_text(', '.join((
             ngettext('%d page', '%d pages', pages) % pages,
-            tools.format_byte_size(sum(book.size for book in books)))))
+            GLib.format_size(sum(book.size for book in books)))))
         stats = library.backend.reading_statistics(ids)
         self._dirlabel.set_text(stats.started_and_finished())
 

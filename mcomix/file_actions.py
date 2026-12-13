@@ -1414,7 +1414,7 @@ class FileActions:
                    'error': error})
         if error.errno == errno.ENOSPC:
             reason = (_('There is not enough room there: the file is %s.')
-                      % tools.format_byte_size(os.path.getsize(file_path)))
+                      % GLib.format_size(os.path.getsize(file_path)))
         else:
             reason = str(error)
         dialog = message_dialog.MessageDialog(
@@ -2046,7 +2046,7 @@ class FileActions:
             reason = _('A file of that name is there already.')
         elif error.errno == errno.ENOSPC:
             reason = (_('There is not enough room there: the file is %s.')
-                      % tools.format_byte_size(os.path.getsize(current_file)))
+                      % GLib.format_size(os.path.getsize(current_file)))
         else:
             reason = str(error)
         if error.errno != errno.EEXIST:

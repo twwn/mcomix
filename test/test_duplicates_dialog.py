@@ -12,6 +12,7 @@ from gi.repository import GLib, Gtk
 from . import (children, descendants, drawn_page, encoded, pump,
                stop_on_the_second, visible_prompts, wait_for)
 from .test_library_dialog import _LibraryWindowTest
+from mcomix import tools
 from mcomix.dialog import Response
 from mcomix.library import duplicates_dialog
 from mcomix.library import fingerprint
@@ -250,7 +251,6 @@ class FindDuplicatesTest(_LibraryWindowTest):
 
     def test_the_books_ticked_are_moved_to_the_trash_once_asked(self):
         found = self._found(self.first, self.same, self.longer, self.other)
-        tools = duplicates_dialog.tools
         with unittest.mock.patch.object(tools, 'trash_refuses',
                                         return_value=False), \
                 unittest.mock.patch.object(tools, 'move_to_trash') as trash:

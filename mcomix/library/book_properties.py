@@ -117,7 +117,7 @@ class BookPropertiesDialog(Dialog):
         rows = properties_dialog.file_rows(book.path)
         if not os.path.exists(book.path):
             # What the library recorded, the file being gone.
-            rows.append((_('Size'), tools.format_byte_size(book.size)))
+            rows.append((_('Size'), GLib.format_size(book.size)))
         rows.append((_('Date added'), _written(book.added)))
         last_page = book.get_last_read_page()
         last_date = book.get_last_read_date()
@@ -165,7 +165,7 @@ class BookPropertiesDialog(Dialog):
         stats = library.reading_statistics(book.id for book in books)
         page.set_main_info((
             ngettext('%d page', '%d pages', pages) % pages,
-            tools.format_byte_size(sum(book.size for book in books)),
+            GLib.format_size(sum(book.size for book in books)),
             stats.started_and_finished(),
             stats.pages_and_last_read(),
         ))

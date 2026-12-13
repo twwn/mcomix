@@ -1,6 +1,6 @@
 """properties_dialog.py - Properties dialog that displays information about the archive/file."""
 
-from gi.repository import Gtk
+from gi.repository import GLib, Gtk
 import os
 import stat
 import sys
@@ -293,7 +293,7 @@ def file_rows(location: str) -> list[tuple[str, str]]:
             uid = pwd.getpwuid(stats.st_uid).pw_name
         except KeyError:
             pass
-    rows.append((_('Size'), tools.format_byte_size(stats.st_size)))
+    rows.append((_('Size'), GLib.format_size(stats.st_size)))
     # A time the system cannot write as a date, such as one before
     # 1970 on Windows, leaves its row out rather than the dialog.
     for label, seconds in ((_('Accessed'), stats.st_atime),

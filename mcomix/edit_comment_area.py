@@ -3,11 +3,10 @@
 import os
 import weakref
 from collections.abc import Sequence
-from gi.repository import Gio, Gdk, Gtk
+from gi.repository import GLib, Gdk, Gio, Gtk
 from mcomix import column_list
 from mcomix import rename_dialog
 from mcomix import widgets
-from mcomix import tools
 from mcomix.dialog import Response
 from mcomix.i18n import _
 
@@ -150,7 +149,7 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         """How large the file at <path> is, or nothing while it is not
         there yet."""
         try:
-            return tools.format_byte_size(os.stat(path).st_size)
+            return GLib.format_size(os.stat(path).st_size)
         except FileNotFoundError:
             return ''
 

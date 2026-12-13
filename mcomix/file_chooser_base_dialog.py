@@ -649,7 +649,7 @@ class _BaseFileChooserDialog(Dialog):
                 self._details[1] if self._details is not None
                 and self._details[0] == filepath else '')
             try:
-                size = tools.format_byte_size(os.stat(filepath).st_size)
+                size = GLib.format_size(os.stat(filepath).st_size)
             except OSError:
                 # Gone since it was selected.
                 size = ''

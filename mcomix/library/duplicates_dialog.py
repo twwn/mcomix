@@ -33,7 +33,6 @@ from gi.repository import GdkPixbuf, Gio, GLib, Gtk, Pango
 from mcomix import i18n
 from mcomix import image_tools
 from mcomix import message_dialog
-from mcomix import tools
 from mcomix import widgets
 from mcomix.dialog import Dialog, Response, WorkDialog
 from mcomix.i18n import _
@@ -544,7 +543,7 @@ class DuplicatesDialog(WorkDialog):
 
         details = [i18n.get_translation().ngettext(
             '%d page', '%d pages', made.pages) % made.pages,
-            tools.format_byte_size(made.size)]
+            GLib.format_size(made.size)]
         if made.samples and made.samples[0].width:
             details.append('%d × %d' % (made.samples[0].width,
                                         made.samples[0].height))

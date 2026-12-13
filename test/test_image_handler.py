@@ -6,6 +6,8 @@ import shutil
 import threading
 import unittest.mock
 
+from gi.repository import GLib
+
 from . import MComixTest, get_testfile_path
 
 from mcomix import callback
@@ -515,7 +517,7 @@ class PageNameAndSizeTest(_HandlerTest):
         self.assertEqual(('01-red.png', '02-blue.png'),
                          self.handler.get_page_filename(double=True))
         self.assertEqual(
-            tuple(image_handler.tools.format_byte_size(os.path.getsize(path))
+            tuple(GLib.format_size(os.path.getsize(path))
                   for path in paths[:2]),
             self.handler.get_page_filesize(double=True))
 
@@ -523,7 +525,7 @@ class PageNameAndSizeTest(_HandlerTest):
         paths = self._open('red.png', 'blue.png', 'red.png')
         os.remove(paths[1])
         first, second = self.handler.get_page_filesize(double=True)
-        self.assertEqual(image_handler.tools.format_byte_size(
+        self.assertEqual(GLib.format_size(
             os.path.getsize(paths[0])), first)
         self.assertEqual('', second)
         os.remove(paths[0])
@@ -533,7 +535,7 @@ class PageNameAndSizeTest(_HandlerTest):
         paths = self._open('red.png', 'blue.png', 'red.png')
         self.assertEqual('01-red.png', self.handler.get_page_filename())
         self.assertEqual('02-blue.png', self.handler.get_page_filename(2))
-        self.assertEqual(image_handler.tools.format_byte_size(
+        self.assertEqual(GLib.format_size(
             os.path.getsize(paths[0])), self.handler.get_page_filesize())
         os.remove(paths[0])
         self.assertEqual('', self.handler.get_page_filesize())
@@ -546,7 +548,7 @@ class PageNameAndSizeTest(_HandlerTest):
 
     def test_the_size_of_a_page_asked_for_by_number(self):
         paths = self._open('red.png', 'checkerboard.png', 'red.png')
-        self.assertEqual(image_handler.tools.format_byte_size(
+        self.assertEqual(GLib.format_size(
             os.path.getsize(paths[1])), self.handler.get_page_filesize(2))
         self.assertEqual('', self.handler.get_page_filesize(4))
 

@@ -58,7 +58,6 @@ from mcomix.library import relocate_dialog
 from mcomix.library import watchlist
 from mcomix import webp_dialog
 from mcomix.preferences import prefs
-from mcomix import tools
 
 
 class _LibraryWindowTest(MComixTest):
@@ -1977,7 +1976,7 @@ class BookInfoTest(_OneBookTest):
         # a book of 1,344 bytes read "0.0 MiB".
         info = self._select()
         self.assertTrue(info._filelabel.get_text().endswith(
-            tools.format_byte_size(os.path.getsize(self.path))))
+            GLib.format_size(os.path.getsize(self.path))))
 
     def test_a_book_left_part_read_shows_the_page_it_was_left_on(self):
         self._left_on(2)
@@ -2004,7 +2003,7 @@ class BookInfoTest(_OneBookTest):
         pump()
         info = self.dialog.control_area
         self.assertEqual('2 books', info._namelabel.get_text())
-        self.assertEqual('8 pages, %s' % tools.format_byte_size(
+        self.assertEqual('8 pages, %s' % GLib.format_size(
             2 * os.path.getsize(self.path)), info._filelabel.get_text())
         self.assertEqual('Started: 0, finished: 1', info._dirlabel.get_text())
         self.assertTrue(info._open_button.get_sensitive())

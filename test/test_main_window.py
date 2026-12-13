@@ -4475,7 +4475,7 @@ class MainWindowTest(MComixTest):
                                         side_effect=full):
             reason = self._move_refused(destination)
         self.assertEqual('There is not enough room there: the file is %s.'
-                         % tools.format_byte_size(os.path.getsize(source)),
+                         % GLib.format_size(os.path.getsize(source)),
                          reason)
 
     def test_any_other_refusal_gives_the_system_s_own_reason(self):
@@ -6061,7 +6061,7 @@ class MainWindowTest(MComixTest):
                          'nothing said why the page was not saved')
         self.addCleanup(dialogs[0].destroy)
         self.assertEqual('There is not enough room there: the file is %s.'
-                         % tools.format_byte_size(os.path.getsize(page)),
+                         % GLib.format_size(os.path.getsize(page)),
                          dialogs[0]._secondary.get_text())
 
     def test_a_save_the_disk_cannot_finish_leaves_the_old_file_whole(self):

@@ -1842,7 +1842,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
                    item: Gtk.ListItem) -> None:
         info = _bound(item)
         cast(Gtk.Label, _in_cell(item)).set_text(
-            '' if is_folder(info) else tools.format_byte_size(info.get_size()))
+            '' if is_folder(info) else GLib.format_size(info.get_size()))
 
     @staticmethod
     def _setup_type(_factory: Gtk.SignalListItemFactory,

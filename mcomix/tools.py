@@ -510,17 +510,6 @@ def _mount_has_no_trash(gio_unix: types.ModuleType, top: str) -> bool:
     return entry is None or bool(gio_unix.mount_is_system_internal(entry))
 
 
-def format_byte_size(n: int) -> str:
-    """<n> bytes, written as GTK writes a size: in powers of 1000, kB
-    and MB, in GLib's words for them.
-
-    The file chooser lists its files with sizes GTK wrote, and the
-    preview beside that list says the size of the same file, so the
-    two have to agree.
-    """
-    return GLib.format_size(n)
-
-
 def format_local_time(seconds: float) -> str | None:
     """<seconds> since the epoch as a local date and time, such as
     "2024-05-06, 07:08:09", or None for a time the C library cannot
