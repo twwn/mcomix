@@ -12,6 +12,7 @@ from unittest import mock
 from gi.repository import Gdk, Gio, GLib, Graphene, Gtk
 
 from mcomix import chooser_settings, constants, file_browser, i18n, tools
+from mcomix import widgets
 from mcomix.preferences import prefs
 
 from . import MComixTest, pump, wait_for
@@ -462,6 +463,9 @@ class GridTest(_BrowserCase):
         self.assertIs(browser.grid, browser.files)
         self.assertEqual('view-list-symbolic',
                          browser.view_button.get_icon_name())
+        # Each cell under its file's name.
+        self.assertTrue(wait_for(lambda: self._grid_names()))
+        self.assertEqual(['inner', 'a.cbz', 'b.cbz'], self._grid_names())
         # All of the selection, not its first alone.
         self.assertEqual([1, 2], browser.grid.get_selected_positions())
         self.assertEqual([os.path.join(self.folder, name)
@@ -481,6 +485,11 @@ class GridTest(_BrowserCase):
         self.assertIs(browser.listing, browser.files)
         self.assertIsNone(browser.grid.get_model())
         self.assertIs(browser.listing.selection, browser.listing.get_model())
+
+    def _grid_names(self):
+        return [widget.get_text()
+                for widget in widgets.descendants(self.browser.grid)
+                if isinstance(widget, Gtk.Label)]
 
     def test_the_next_browser_shows_what_the_last_one_was_left_at(self):
         self.browser.show_grid(True)

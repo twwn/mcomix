@@ -1465,7 +1465,8 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         #: The same files as a grid, in the same order and selection.
         grid_cells = Gtk.SignalListItemFactory()
         grid_cells.connect('setup', self._setup_grid_cell)
-        grid_cells.connect('bind', self._bind_grid_cell)
+        # An icon and the name after it, as in the list's Name column.
+        grid_cells.connect('bind', self._bind_name)
         self.grid = _Grid(factory=grid_cells, max_columns=16)
         self.grid.connect('activate', self._activated)
         # Named as the views of GTK's chooser are not, which a screen
@@ -1839,15 +1840,6 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         whole = _Cell(cell, item)
         whole.add_controller(_drag_source())
         item.set_child(whole)
-
-    @staticmethod
-    def _bind_grid_cell(_factory: Gtk.SignalListItemFactory,
-                        item: Gtk.ListItem) -> None:
-        info = _bound(item)
-        icon = cast(Gtk.Image, _in_cell(item).get_first_child())
-        show_icon(icon, info)
-        name = cast(Gtk.Label, icon.get_next_sibling())
-        name.set_text(info.get_display_name())
 
     @property
     def files(self) -> "_Listing | _Grid":
