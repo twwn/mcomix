@@ -1216,8 +1216,7 @@ def load_pixbuf(path: str) -> GdkPixbuf.Pixbuf:
     if _is_lossy_webp(path) or _is_cmyk_jpeg(path):
         attempts.reverse()
     pixbuf = _first_provider_that_loads(attempts, path)
-    if getattr(pixbuf, 'orientation', None) is None \
-            and pixbuf.get_option('orientation') is None \
+    if exif_orientation(pixbuf) is None \
             and _get_png_implied_rotation(pixbuf) is None:
         # gdk-pixbuf's own PNG loader, which a tree without glycin
         # uses (the Windows build), reads no eXIf chunk, where glycin
@@ -1309,10 +1308,7 @@ def load_pixbuf_size(path: str, width: int, height: int) -> GdkPixbuf.Pixbuf:
         # Scaling makes a new pixbuf, which knows nothing of the Exif
         # orientation the loader found; PIL's draft() nearly always
         # leaves a picture that still has to be scaled.
-        orientation = getattr(pixbuf, 'orientation', None) \
-            or pixbuf.get_option('orientation')
-        if orientation is not None:
-            setattr(fitted, 'orientation', orientation)
+        carry_orientation(pixbuf, fitted)
     return fitted
 
 
@@ -1429,13 +1425,28 @@ def get_implied_rotation(pixbuf: GdkPixbuf.Pixbuf) -> int:
     by a camera that is held sideways might store this fact in its Exif data,
     and the pixbuf loader will set the orientation option correspondingly.
     """
-    orientation = getattr(pixbuf, 'orientation', None)
-    if orientation is None:
-        orientation = pixbuf.get_option('orientation')
+    orientation = exif_orientation(pixbuf)
     if orientation is None:
         # Maybe it's a PNG? Try alternative method.
         orientation = _get_png_implied_rotation(pixbuf)
     return _implied_rotation(orientation)
+
+
+def exif_orientation(pixbuf: GdkPixbuf.Pixbuf) -> str | None:
+    """The Exif orientation found for <pixbuf>: noted on it where MComix
+    made or turned it, or as its loader's option."""
+    orientation = getattr(pixbuf, 'orientation', None) \
+        or pixbuf.get_option('orientation')
+    return str(orientation) if orientation is not None else None
+
+
+def carry_orientation(pixbuf: GdkPixbuf.Pixbuf,
+                      made: GdkPixbuf.Pixbuf) -> None:
+    """Note on <made>, a new pixbuf made from <pixbuf>, the Exif
+    orientation found for <pixbuf>: a new pixbuf has no loader options."""
+    orientation = exif_orientation(pixbuf)
+    if orientation is not None:
+        setattr(made, 'orientation', orientation)
 
 
 #: Set on a thumbnail that is stored upright - turned by its picture's

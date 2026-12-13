@@ -153,20 +153,11 @@ def _upright(pixbuf: "GdkPixbuf.Pixbuf") -> "GdkPixbuf.Pixbuf":
     every program reading the shared store expects one.  The orientation
     stays with it, which is what turns it back where MComix is told not
     to follow Exif; and it is marked upright."""
-    orientation = _orientation_of(pixbuf)
     turned = image_tools.rotate_pixbuf(
         pixbuf, image_tools.get_implied_rotation(pixbuf))
-    if orientation is not None:
-        setattr(turned, 'orientation', orientation)
+    image_tools.carry_orientation(pixbuf, turned)
     setattr(turned, image_tools.UPRIGHT, True)
     return turned
-
-
-def _orientation_of(pixbuf: "GdkPixbuf.Pixbuf") -> str | None:
-    """The Exif orientation the loader found for <pixbuf>, if any."""
-    orientation = getattr(pixbuf, 'orientation', None) \
-        or pixbuf.get_option('orientation')
-    return str(orientation) if orientation is not None else None
 
 
 def _file_uri(filepath: str) -> str:
@@ -615,7 +606,7 @@ class Thumbnailer:
                     # it.  1 is Exif's own "as stored", written rather
                     # than left out so that a thumbnail made before this
                     # was kept can be told from one of an upright cover.
-                    tEXt_data[_ORIENTATION_KEY] = _orientation_of(pixbuf) or '1'
+                    tEXt_data[_ORIENTATION_KEY] = image_tools.exif_orientation(pixbuf) or '1'
                 else:
                     tEXt_data = None
 

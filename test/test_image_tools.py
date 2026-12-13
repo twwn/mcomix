@@ -535,6 +535,24 @@ class ImageToolsTest(MComixTest):
                              msg='get_implied_rotation(%s) failed: %u instead of %u'
                              % (image, rotation, image.rotation))
 
+    def test_the_orientation_of_gdk_pixbufs_own_loader_counts(self):
+        """gdk-pixbuf's loaders, which a tree without glycin uses (the
+        Windows build), give the Exif orientation as an option of the
+        pixbuf, where PIL's is noted on it; a pixbuf made from it, as by
+        scaling, has no options and keeps the orientation noted."""
+        pixbuf = solid_pixbuf(4, 2, 0xffffffff)
+        self.assertIsNone(image_tools.exif_orientation(pixbuf))
+        self.assertTrue(pixbuf.set_option('orientation', '6'))
+        self.assertEqual('6', image_tools.exif_orientation(pixbuf))
+        self.assertEqual(90, image_tools.get_implied_rotation(pixbuf))
+        fitted = image_tools.fit_in_rectangle(pixbuf, 2, 1)
+        self.assertIsNone(fitted.get_option('orientation'))
+        image_tools.carry_orientation(pixbuf, fitted)
+        self.assertEqual(90, image_tools.get_implied_rotation(fitted))
+        # What MComix noted wins over the loader's option.
+        setattr(pixbuf, 'orientation', '8')
+        self.assertEqual('8', image_tools.exif_orientation(pixbuf))
+
     def test_get_implied_rotation_from_file(self):
         # Reading the header has to agree with decoding the image; the
         # virtual double page check relies on it instead of loading a
