@@ -3,7 +3,7 @@
 import os
 import struct
 
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 
 from mcomix import (
     archive_tools,
@@ -30,6 +30,29 @@ def _write(path, pictures, **parameters):
     return path
 
 
+def _retag(path, tag, value, which=lambda index: True):
+    """Set <tag>, a number of one short or long, to <value> in the
+    pictures of the TIFF at <path> whose index <which> takes, as a file
+    Pillow will not write has it."""
+    with open(path, 'rb') as fp:
+        data = bytearray(fp.read())
+    order = '<' if data[:2] == b'II' else '>'
+    directory, = struct.unpack_from(order + 'L', data, 4)
+    index = 0
+    while directory:
+        entries, = struct.unpack_from(order + 'H', data, directory)
+        for entry in range(directory + 2, directory + 2 + 12 * entries, 12):
+            found, kind = struct.unpack_from(order + 'HH', data, entry)
+            if found == tag and which(index):
+                struct.pack_into(order + {3: 'H', 4: 'L'}[kind], data,
+                                 entry + 8, value)
+        directory, = struct.unpack_from(order + 'L', data,
+                                        directory + 2 + 12 * entries)
+        index += 1
+    with open(path, 'wb') as fp:
+        fp.write(data)
+
+
 def _with_previews(path, pages):
     """A TIFF at <path> with a reduced copy behind each of <pages>, each
     marked as one, as a program that keeps previews writes it."""
@@ -42,22 +65,7 @@ def _with_previews(path, pages):
     # previews' are then set in the file: a Pillow before 11 gives
     # every picture of a file the same tags.
     _write(path, frames, tiffinfo={254: 0})
-    with open(path, 'rb') as fp:
-        data = bytearray(fp.read())
-    order = '<' if data[:2] == b'II' else '>'
-    directory, = struct.unpack_from(order + 'L', data, 4)
-    index = 0
-    while directory:
-        entries, = struct.unpack_from(order + 'H', data, directory)
-        for entry in range(directory + 2, directory + 2 + 12 * entries, 12):
-            tag, = struct.unpack_from(order + 'H', data, entry)
-            if tag == 254 and index % 2:
-                struct.pack_into(order + 'L', data, entry + 8, 1)
-        directory, = struct.unpack_from(order + 'L', data,
-                                        directory + 2 + 12 * entries)
-        index += 1
-    with open(path, 'wb') as fp:
-        fp.write(data)
+    _retag(path, 254, 1, lambda index: index % 2)
     return path
 
 
@@ -179,6 +187,29 @@ class HandlerTest(MComixTest):
         with Image.open(os.path.join(self.out, 'page00002.tif')) as written:
             self.assertNotIn(270, written.tag_v2)
             self.assertNotIn(305, written.tag_v2)
+
+    def test_a_page_in_a_mode_tiff_cannot_be_written_in_is_written(self):
+        """Pillow opens grey with an alpha the colour was multiplied by,
+        as some programs store it, as La, which it cannot write as a
+        TIFF: the page is written as the nearest it can."""
+        path = _write(os.path.join(self.tmp_dir, 'scan.tif'),
+                      [Image.new('LA', (8, 8), (100, 128)),
+                       Image.new('L', (8, 8), 9)])
+        _retag(path, 338, 1)  # ExtraSamples: associated alpha
+        try:
+            with Image.open(path) as document:
+                self.assertEqual('La', document.mode)
+        except UnidentifiedImageError:
+            self.skipTest('this Pillow opens no La')
+        archive = self._open(path)
+
+        written = self._extracted(archive, 'page00001.tif')
+
+        self.assertEqual('LA', written.mode)
+        grey, alpha = written.getpixel((0, 0))
+        # 100 is the grey times half: on its own it is twice that.
+        self.assertAlmostEqual(199, grey, delta=1)
+        self.assertEqual(128, alpha)
 
     def test_a_page_of_oblong_dots_is_written_with_square_ones(self):
         """A fax in standard resolution has 204 dots to the inch

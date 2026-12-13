@@ -206,7 +206,11 @@ class TiffArchive(archive_base.BaseArchive):
         for index in range(3):
             try:
                 if index == 2:
-                    plain = 'RGBA' if page.has_transparency_data else 'RGB'
+                    # Pillow turns La, grey whose alpha it was multiplied
+                    # by, into nothing but LA.
+                    plain = ('LA' if page.mode == 'La'
+                             else 'RGBA' if page.has_transparency_data
+                             else 'RGB')
                     attempts.append((page.convert(plain), None))
                 picture, compression = attempts[index]
                 with self._create_file(destination_path) as new:
