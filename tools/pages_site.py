@@ -12,10 +12,12 @@ The files in the repository stay plain GitHub Markdown.  What the theme
 needs is added to the copies only:
 
 - a front matter with the page's title, its first "# " heading unless
-  TITLES names another, and its place in the sidebar: the front page,
-  the manual's index, the pages in the order docs/README.md links them,
-  then LATER.  A page of docs/ the index does not link stops the
+  TITLES names another, the date of its last commit, and its place in
+  the sidebar: the front page, the manual's index, then a page for
+  each "## " group of docs/README.md holding the pages it links, in
+  its order.  A page of docs/ the index does not link stops the
   staging, as does a page without a heading;
+- on the front page, buttons to the latest release and the manual;
 - on a page of docs/ with CONTENTS_FROM or more "## " sections, a
   folded list of them under its heading;
 - GitHub's alerts ("> [!NOTE]"), which Jekyll would print as they
@@ -28,6 +30,7 @@ needs is added to the copies only:
 import os
 import re
 import shutil
+import subprocess
 import sys
 
 #: just-the-docs v0.12.0.
@@ -37,9 +40,6 @@ THEME = 'just-the-docs/just-the-docs@2ed4c0af735e95af5c0dcf7a605b07d903005b4e'
 #: latest release's.
 TITLES = {'README.md': 'Home', 'docs/README.md': 'Manual',
           'ChangeLog.md': 'ChangeLog'}
-
-#: The pages after the manual's, in this order.
-LATER = ('ChangeLog.md', 'CONTRIBUTING.md', 'SECURITY.md')
 
 #: Pages copied but kept out of the sidebar: they describe files.
 UNLISTED = ('artwork/README.md', 'docs/images/README.md')
@@ -74,6 +74,17 @@ $table-background-color: #111;
 $search-background-color: #111;
 $base-button-color: #1c1c1c;
 $border-color: #2c2c2c;
+$link-color: #f8b178;
+$btn-primary-color: #8a4f1f;
+'''
+
+#: The light colours the theme takes before its own: links in a brown
+#: of the MComix icon rather than the theme's purple, dark enough to
+#: read on white (5.4:1) and on the sidebar's grey; the dark scheme
+#: takes the icon's own orange (11.6:1 on black).  White on the
+#: buttons' brown reads at 6.5:1.
+SETUP = '''$link-color: #9a5b28;
+$btn-primary-color: #8a4f1f;
 '''
 
 #: The stylesheet of that scheme, built as the theme builds its own.
@@ -86,6 +97,12 @@ BLACK_CSS = '''---
 #: logo setting would show the icon in place of the name.
 TITLE = '''<img src="{{ '/assets/mcomix.svg' | relative_url }}" alt=""
      width="32" height="32" style="margin-right: 0.5rem">{{ site.title }}
+'''
+
+#: The front page's buttons, under its heading and tagline.
+BUTTONS = '''
+[Download](https://github.com/twwn/mcomix/releases/latest){: .btn .btn-primary .mr-2 }
+[Read the manual](docs/){: .btn }
 '''
 
 #: Pages with this many sections or more get a list of them.
@@ -122,6 +139,8 @@ gh_edit_repository: https://github.com/twwn/mcomix
 gh_edit_branch: main
 gh_edit_view_mode: edit
 footer_content: MComix is free software, under the GNU General Public License, version 2 or later.
+last_edit_timestamp: true
+last_edit_time_format: "%-d %B %Y"
 callouts:
   note:
     title: Note
@@ -148,13 +167,70 @@ kramdown:
 '''
 
 
+def manual_groups(index: str) -> list[tuple[str, list[str]]]:
+    """The "## " groups of the index <index>, each with the pages it
+    links, as paths in the repository, in its order."""
+    groups: list[tuple[str, list[str]]] = []
+    for line in index.splitlines():
+        if line.startswith('## '):
+            groups.append((line[3:].strip(), []))
+            continue
+        for up, name in re.findall(r'\]\((\.\./)?([\w-]+\.md)[)#]', line):
+            path = name if up else f'docs/{name}'
+            if groups and path not in groups[-1][1]:
+                groups[-1][1].append(path)
+    return groups
+
+
 def manual_order(index: str) -> list[str]:
     """The pages of docs/ in the order the index <index> links them."""
-    order: list[str] = []
-    for name in re.findall(r'\]\(([\w-]+\.md)[)#]', index):
-        if name not in order:
-            order.append(name)
-    return order
+    return [path.removeprefix('docs/')
+            for _group, paths in manual_groups(index)
+            for path in paths if path.startswith('docs/')]
+
+
+def group_page(index: str, title: str) -> str:
+    """The text of the page of the index's group <title>: its heading
+    and the list of pages the index gives under it."""
+    found = re.search(r'^## ' + re.escape(title) + r'\n(.*?)(?=^## |\Z)',
+                      index, re.M | re.S)
+    assert found, title
+    listed = [line for line in found.group(1).splitlines()
+              if line.startswith('- ')]
+    return f'# {title}\n\n' + '\n'.join(listed) + '\n'
+
+
+def slug(title: str) -> str:
+    """The address within docs/ of the page of the group <title>."""
+    return re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
+
+
+def is_shallow(root: str) -> bool:
+    """Whether the checkout <root> is a shallow clone, whose files would
+    all seem last changed by its one commit."""
+    try:
+        answer = subprocess.run(
+            ['git', '-C', root, 'rev-parse', '--is-shallow-repository'],
+            capture_output=True, text=True, check=False)
+    except OSError:
+        return False
+    return answer.stdout.strip() == 'true'
+
+
+def last_modified(root: str, path: str) -> str | None:
+    """The date of the last commit that changed <path> in the checkout
+    <root>, as YYYY-MM-DD; None outside a git checkout, in a shallow
+    clone, or for a file no commit holds.  The author's date, which a
+    rebase keeps."""
+    if is_shallow(root):
+        return None
+    try:
+        answer = subprocess.run(
+            ['git', '-C', root, 'log', '-1', '--format=%as', '--', path],
+            capture_output=True, text=True, check=False)
+    except OSError:
+        return None
+    return answer.stdout.strip() or None
 
 
 def heading(text: str, path: str) -> str:
@@ -165,13 +241,23 @@ def heading(text: str, path: str) -> str:
     return found.group(1).strip()
 
 
-def front_matter(path: str, title: str, order: int | None) -> str:
+def quoted(text: str) -> str:
+    """<text> in double quotes, so that a colon in it stays text."""
+    return '"' + text.replace('\\', '\\\\').replace('"', '\\"') + '"'
+
+
+def front_matter(path: str, title: str, order: int | None,
+                 parent: str | None = None,
+                 modified: str | None = None) -> str:
     """The front matter of the page <path> called <title>, <order>th in
-    the sidebar, or out of it for None."""
+    the sidebar, or out of it for None, under the page <parent>, last
+    changed on <modified>."""
     place = 'nav_exclude: true' if order is None else f'nav_order: {order}'
-    # A title in double quotes, so that a colon in it stays text.
-    quoted = title.replace('\\', '\\\\').replace('"', '\\"')
-    lines = [f'title: "{quoted}"', place]
+    lines = [f'title: {quoted(title)}', place]
+    if parent is not None:
+        lines.append(f'parent: {quoted(parent)}')
+    if modified is not None:
+        lines.append(f'last_modified_date: {modified}')
     # GitHub's jekyll-readme-index makes a README its folder's index
     # only while it has no front matter: with one, it would be served
     # as README.html and the folder's address would answer 404.
@@ -197,9 +283,13 @@ def site_links(text: str, path: str, staged: set[str]) -> str:
 
 
 def staged(text: str, path: str, title: str, order: int | None,
-           staged_pages: set[str]) -> str:
+           staged_pages: set[str], parent: str | None = None,
+           modified: str | None = None) -> str:
     """The page <text> from <path> as the site carries it."""
     text = site_links(text, path, staged_pages)
+    if path == 'README.md':
+        text = re.sub(r'^# .+\n\n.+\n', lambda top: top.group(0) + BUTTONS,
+                      text, count=1, flags=re.M)
     text = re.sub(r'^> \[!([A-Z]+)\]\n',
                   lambda alert: '{: .%s }\n' % ALERTS[alert.group(1)],
                   text, flags=re.M)
@@ -207,24 +297,36 @@ def staged(text: str, path: str, title: str, order: int | None,
             and len(re.findall(r'^## ', text, re.M)) >= CONTENTS_FROM):
         text = re.sub(r'^# .+\n', lambda line: line.group(0) + CONTENTS,
                       text, count=1, flags=re.M)
-    return front_matter(path, title, order) + text
+    return front_matter(path, title, order, parent, modified) + text
 
 
-def pages(root: str) -> list[tuple[str, int | None]]:
+#: Where the front page and the index sit in the sidebar; the index's
+#: groups follow them.
+TOP = ('README.md', 'docs/README.md')
+
+
+def pages(root: str) -> list[tuple[str, int | None, str | None]]:
     """Each page of the site, from <root>, with its place in the
-    sidebar."""
+    sidebar and the group it sits under there."""
     with open(os.path.join(root, 'docs', 'README.md'), encoding='utf-8') as fp:
-        order = manual_order(fp.read())
+        groups = manual_groups(fp.read())
+    order = [path.removeprefix('docs/') for _group, paths in groups
+             for path in paths if path.startswith('docs/')]
     found = sorted(name for name in os.listdir(os.path.join(root, 'docs'))
                    if name.endswith('.md') and name != 'README.md')
     missing = sorted(set(found) - set(order))
     if missing:
         raise SystemExit('docs/README.md links no ' + ', '.join(missing))
-    listed = (['README.md', 'docs/README.md']
-              + [f'docs/{name}' for name in order] + list(LATER))
-    placed: list[tuple[str, int | None]] = list(
-        zip(listed, range(1, len(listed) + 1)))
-    return placed + [(path, None) for path in UNLISTED]
+    taken = sorted({f'{slug(group)}.md' for group, _paths in groups} & set(found))
+    if taken:
+        raise SystemExit('a group of docs/README.md takes the address of '
+                         + ', '.join(taken))
+    placed: list[tuple[str, int | None, str | None]] = [
+        (path, place, None) for place, path in enumerate(TOP, start=1)]
+    for group, paths in groups:
+        placed += [(path, place, group)
+                   for place, path in enumerate(paths, start=1)]
+    return placed + [(path, None, None) for path in UNLISTED]
 
 
 def stage(root: str, site: str, base: str) -> None:
@@ -232,21 +334,36 @@ def stage(root: str, site: str, base: str) -> None:
     shutil.copytree(os.path.join(root, 'docs', 'images'),
                     os.path.join(site, 'docs', 'images'))
     listed = pages(root)
-    staged_pages = {path for path, _place in listed}
-    for path, place in listed:
+    staged_pages = {path for path, _place, _group in listed}
+    for path, place, group in listed:
         with open(os.path.join(root, path), encoding='utf-8') as fp:
             text = fp.read()
         title = TITLES.get(path) or heading(text, path)
         target = os.path.join(site, path)
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, 'w', encoding='utf-8') as fp:
-            fp.write(staged(text, path, title, place, staged_pages))
+            fp.write(staged(text, path, title, place, staged_pages, group,
+                            last_modified(root, path)))
+    with open(os.path.join(root, 'docs', 'README.md'), encoding='utf-8') as fp:
+        index = fp.read()
+    for place, (group, _paths) in enumerate(manual_groups(index),
+                                            start=len(TOP) + 1):
+        # The group's page lists its pages as the index does; its edit
+        # link leads to the index, where the list is written.
+        with open(os.path.join(site, 'docs', f'{slug(group)}.md'), 'w',
+                  encoding='utf-8') as fp:
+            fp.write(f'---\ntitle: {quoted(group)}\nnav_order: {place}\n'
+                     'has_children: true\nhas_toc: false\n'
+                     f'permalink: /docs/{slug(group)}/\n'
+                     'path: docs/README.md\n---\n'
+                     + group_page(index, group))
     for path, name in FILES.items():
         os.makedirs(os.path.dirname(os.path.join(site, name)), exist_ok=True)
         shutil.copyfile(os.path.join(root, path), os.path.join(site, name))
     for name, text in (('_includes/head_custom.html', HEAD),
                        ('_includes/title.html', TITLE),
                        ('_sass/color_schemes/black.scss', BLACK),
+                       ('_sass/custom/setup.scss', SETUP),
                        ('assets/css/just-the-docs-black.scss', BLACK_CSS)):
         os.makedirs(os.path.dirname(os.path.join(site, name)), exist_ok=True)
         with open(os.path.join(site, name), 'w', encoding='utf-8') as fp:
@@ -258,5 +375,8 @@ def stage(root: str, site: str, base: str) -> None:
 if __name__ == '__main__':
     if len(sys.argv) != 3:
         raise SystemExit(__doc__)
-    stage(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-          sys.argv[1], sys.argv[2])
+    checkout = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if is_shallow(checkout):
+        raise SystemExit('A shallow clone dates every page by its one '
+                         'commit: check out with fetch-depth 0.')
+    stage(checkout, sys.argv[1], sys.argv[2])
