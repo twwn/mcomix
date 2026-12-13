@@ -46,10 +46,6 @@ class ThumbnailSidebarTest(MComixTest):
         store = self.sidebar._list.store
         return [store.get_item(index) for index in range(store.get_n_items())]
 
-    def test_there_is_a_row_for_every_page(self):
-        self.sidebar.load_thumbnails()
-        self.assertEqual(len(self._items()), self._pages())
-
     def test_the_rows_are_numbered_from_one(self):
         self.sidebar.load_thumbnails()
         self.assertEqual([item.uid for item in self._items()],

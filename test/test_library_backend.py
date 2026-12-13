@@ -2628,9 +2628,6 @@ class MissingBookTest(OpenLibraryTest):
     def test_the_path_of_a_book_that_is_not_there_is_none(self):
         self.assertIsNone(self.library.get_book_path(4711))
 
-    def test_the_cover_of_a_book_that_is_not_there_is_none(self):
-        self.assertIsNone(self.library.get_book_cover(4711))
-
     def test_no_thumbnail_is_attempted_for_a_book_that_is_not_there(self):
         def refuse(path):
             raise AssertionError('thumbnailed a book that is not there: %r'

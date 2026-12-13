@@ -861,12 +861,24 @@ class MainWindowTest(MComixTest):
         self.assertEqual([], self._save_dialogs(),
                          'the chooser was left standing')
 
-    def test_the_right_click_menu_offers_to_save_a_page(self):
-        """It offered every other thing the File menu does, but not the
-        one that needs a page picked out - which is the one only it can
-        do, since it is opened on the page it means."""
-        self.assertIn('win.extract-page-popup',
-                      self._menu_actions(_popup_model(self.window)))
+    def test_the_menus_offer_what_is_done_to_the_page_and_the_book(self):
+        popup = self._menu_actions(_popup_model(self.window))
+        menubar = self._menu_actions(
+            self.window.uimanager.menubar.get_menu_model())
+        # It offered every other thing the File menu does, but not the
+        # one that needs a page picked out - which is the one only it
+        # can do, since it is opened on the page it means.
+        # The editor was on the Edit menu and nowhere else, so a reader
+        # with the menu bar hidden - which the right-click menu is there
+        # for - had no way to reach it at all.
+        for action in ('win.extract-page-popup', 'win.delete-page-popup',
+                       'win.copy-page-popup', 'win.rename-page-popup',
+                       'moveto.other', 'win.rename-book',
+                       'win.edit-archive'):
+            with self.subTest('the right-click menu offers ' + action):
+                self.assertIn(action, popup)
+        with self.subTest('the menu bar offers win.rename-book'):
+            self.assertIn('win.rename-book', menubar)
 
     # -- Picking a page out, and deleting it ------------------------------
 
@@ -4283,10 +4295,6 @@ class MainWindowTest(MComixTest):
             self.window.file_actions._shown_in_folder(launcher, None)
         self.assertIn('no file manager', told.call_args.args[0])
 
-    def test_the_right_click_menu_offers_to_delete_a_page(self):
-        self.assertIn('win.delete-page-popup',
-                      self._menu_actions(_popup_model(self.window)))
-
     def test_the_right_click_menu_deletes_the_page_it_was_opened_over(self):
         before = self._ready()
         self.window.popup_page = 2
@@ -4294,10 +4302,6 @@ class MainWindowTest(MComixTest):
             self.window.file_actions.delete_popup_page()
         self._pump()
         self.assertEqual(self._pages(), before[:1] + before[2:])
-
-    def test_the_right_click_menu_offers_to_copy_the_page(self):
-        self.assertIn('win.copy-page-popup',
-                      self._menu_actions(_popup_model(self.window)))
 
     def test_the_right_click_menu_copies_the_page_it_was_opened_over(self):
         """The menu bar's Copy takes the view; the popup stands on one
@@ -4333,10 +4337,6 @@ class MainWindowTest(MComixTest):
         self.assertEqual(len(copied), 1)
         self.assertEqual(copied[0][0],
                          self.window.imagehandler.get_path_to_page())
-
-    def test_the_right_click_menu_offers_to_move_the_file(self):
-        self.assertIn('moveto.other',
-                      self._menu_actions(_popup_model(self.window)))
 
     def test_the_file_menu_offers_to_move_the_file_too(self):
         """It was in the right-click menu alone, beside Delete and the
@@ -5067,11 +5067,6 @@ class MainWindowTest(MComixTest):
         self._pump()
         self.assertFalse(action.get_sensitive())
 
-    def test_the_menus_offer_to_rename_the_archive(self):
-        for menu in (self.window.uimanager.menubar.get_menu_model(),
-                     _popup_model(self.window)):
-            self.assertIn('win.rename-book', self._menu_actions(menu))
-
     def test_a_move_that_fails_leaves_the_changes_to_be_asked_about(self):
         """The answer on the way out was for a book that was leaving;
         one that stays asks again when it is closed."""
@@ -5451,10 +5446,6 @@ class MainWindowTest(MComixTest):
         self.window.filehandler.close_file()
         self._pump()
         self.assertEqual(self.window.file_actions.page_names(), {})
-
-    def test_the_menu_offers_to_rename_the_page(self):
-        self.assertIn('win.rename-page-popup',
-                      self._menu_actions(_popup_model(self.window)))
 
     def test_the_rename_dialog_offers_the_name_with_the_stem_picked_out(self):
         """A file manager leaves the extension out of what it selects,
@@ -6110,13 +6101,6 @@ class MainWindowTest(MComixTest):
 
         self.assertTrue(os.path.isfile(target))
         self.assertEqual(prompts_over(self.window), [])
-
-    def test_the_right_click_menu_offers_the_archive_editor(self):
-        """The editor was on the Edit menu and nowhere else, so a reader
-        with the menu bar hidden - which the right-click menu is there
-        for - had no way to reach it at all."""
-        self.assertIn('win.edit-archive',
-                      self._menu_actions(_popup_model(self.window)))
 
     def test_the_right_click_menu_saves_the_page_it_was_opened_over(self):
         """Save As on the menu bar offers both pages of a double page,

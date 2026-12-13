@@ -76,10 +76,6 @@ class _BindingsRecordedTest(_KeyPressWindowTest):
 
 class KeyPressTest(_BindingsRecordedTest):
 
-    def test_a_plain_letter(self):
-        self._press(Gdk.KEY_n)
-        self.assertEqual([(Gdk.KEY_n, 0)], self.executed)
-
     def test_shift_and_a_letter_is_the_lower_case_letter_with_shift(self):
         self._press(Gdk.KEY_n, Gdk.ModifierType.SHIFT_MASK)
         self.assertEqual([(Gdk.KEY_n, Gdk.ModifierType.SHIFT_MASK)],
@@ -90,24 +86,25 @@ class KeyPressTest(_BindingsRecordedTest):
         self.assertEqual([(Gdk.KEY_space, Gdk.ModifierType.SHIFT_MASK)],
                          self.executed)
 
-    def test_caps_lock_does_not_change_a_letters_binding(self):
-        """Caps Lock types the letter in upper case, and a binding is
-        written in lower case: with it on, no letter key reached its
-        action."""
-        self._press(Gdk.KEY_n, Gdk.ModifierType.LOCK_MASK)
-        self.assertEqual([(Gdk.KEY_n, 0)], self.executed)
-
-    def test_caps_lock_and_shift_is_still_shift(self):
-        """Together they type the letter in lower case, which hid that
-        Shift was held at all."""
-        self._press(Gdk.KEY_n, Gdk.ModifierType.LOCK_MASK
-                    | Gdk.ModifierType.SHIFT_MASK)
-        self.assertEqual([(Gdk.KEY_n, Gdk.ModifierType.SHIFT_MASK)],
-                         self.executed)
-
-    def test_a_modifier_no_accelerator_uses_is_left_out(self):
-        self._press(Gdk.KEY_n, Gdk.ModifierType.SUPER_MASK)
-        self.assertEqual([(Gdk.KEY_n, 0)], self.executed)
+    def test_the_modifiers_a_binding_is_looked_up_by(self):
+        shift = Gdk.ModifierType.SHIFT_MASK
+        for name, held, looked_up in (
+                ('a plain letter', Gdk.ModifierType(0), 0),
+                # Caps Lock types the letter in upper case, and a binding
+                # is written in lower case: with it on, no letter key
+                # reached its action.
+                ('Caps Lock does not change a letter\'s binding',
+                 Gdk.ModifierType.LOCK_MASK, 0),
+                # Together they type the letter in lower case, which hid
+                # that Shift was held at all.
+                ('Caps Lock and Shift is still Shift',
+                 Gdk.ModifierType.LOCK_MASK | shift, shift),
+                ('a modifier no accelerator uses is left out',
+                 Gdk.ModifierType.SUPER_MASK, 0)):
+            with self.subTest(name):
+                del self.executed[:]
+                self._press(Gdk.KEY_n, held)
+                self.assertEqual([(Gdk.KEY_n, looked_up)], self.executed)
 
     def test_the_keys_that_move_the_thumbnail_selection_are_kept(self):
         """Up, Down, Space and Enter would otherwise also move the
