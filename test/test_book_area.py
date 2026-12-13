@@ -6,6 +6,7 @@ import io
 import os
 import shutil
 import sqlite3
+import threading
 import types
 import unittest.mock
 import warnings
@@ -689,6 +690,24 @@ class AbsentBookTest(_CoverAreaTest):
             self.area._look_for_files([self.item])
             self.assertTrue(wait_for(lambda: redraw.called, seconds=10))
         redraw.assert_called_once_with(self.item)
+
+    def test_the_thread_that_looks_does_not_hold_the_area(self):
+        """Holding it, the thread was where an area closed while it
+        looked was freed, and GTK frees no widget safely off the main
+        thread."""
+        started = []
+        real = threading.Thread
+
+        def thread(*args, target, **kwargs):
+            started.append(target)
+            return real(*args, target=target, **kwargs)
+
+        with unittest.mock.patch.object(book_area.threading, 'Thread',
+                                        thread):
+            self.area._look_for_files([self.item])
+        [target] = started
+        held = [cell.cell_contents for cell in target.__closure__ or ()]
+        self.assertFalse([each for each in held if each is self.area])
 
 
 class TurnedCoverTest(_CoverAreaTest):

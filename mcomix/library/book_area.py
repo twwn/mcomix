@@ -245,6 +245,16 @@ class _BookItem(thumbnail_list.ThumbnailItem):
         return self._modified
 
 
+def _presence_changed(area: "weakref.ref[_BookArea]",
+                      items: list[_BookItem]) -> bool:
+    """Hand <area> the <items> whose files came or went, if it is still
+    there."""
+    shown = area()
+    if shown is not None:
+        shown._presence_changed(items)
+    return GLib.SOURCE_REMOVE
+
+
 class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
 
     """The _BookArea is the central area in the library where the book
@@ -755,24 +765,27 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         """
         paths = [(item, item.path) for item in items]
         absent = self._absent
+        # The thread holds the area by a weak reference alone: holding
+        # it, the thread was where an area closed meanwhile was freed,
+        # and GTK frees no widget safely off the main thread.
+        area = weakref.ref(self)
 
         def look() -> None:
             changed = [item for item, path in paths
                        if os.path.isfile(path) == (path in absent)]
             if changed:
-                GLib.idle_add(self._presence_changed, changed)
+                GLib.idle_add(_presence_changed, area, changed)
 
         thread = threading.Thread(target=look, daemon=True)
         thread.name += '-look_for_books'
         thread.start()
 
-    def _presence_changed(self, items: list[_BookItem]) -> bool:
+    def _presence_changed(self, items: list[_BookItem]) -> None:
         """Draw the covers of <items> again, whose files came or went: a
         worker looks again as it draws each."""
         if not self._closed:
             for item in items:
                 self._covers.redraw_item(item)
-        return GLib.SOURCE_REMOVE
 
     def _place(self, items: Iterable[_BookItem],
                collection: int | None) -> None:
