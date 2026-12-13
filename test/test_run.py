@@ -30,11 +30,21 @@ def _answer_enter(test):
     test.addCleanup(answer.stop)
 
 
+def _just_below(version):
+    """The version before <version>: its last nonzero component one
+    less, the ones after it as high as they go ('10.2.0' -> '10.1.999')."""
+    parts = [int(part) for part in version.split('.')]
+    last = max(index for index, part in enumerate(parts) if part)
+    parts[last] -= 1
+    parts[last + 1:] = [999] * (len(parts) - last - 1)
+    return '.'.join(map(str, parts))
+
+
 class RequiredPillowTest(MComixTest):
 
-    """run.py let MComix start with Pillow 9.1.0 while pyproject.toml
-    required 10.1.0, so a distribution packaging MComix outside pip could
-    ship a Pillow no test had been run against."""
+    """run.py let MComix start with a Pillow older than the one
+    pyproject.toml required, so a distribution packaging MComix outside
+    pip could ship a Pillow no test had been run against."""
 
     def setUp(self):
         super().setUp()
@@ -54,7 +64,9 @@ class RequiredPillowTest(MComixTest):
                 self.assertEqual([required], declared)
 
     def test_an_older_pillow_or_pygobject_exits_with_a_message(self):
-        for module, version in ((PIL, '10.0.1'), (gi, '3.46.0')):
+        for module, version in (
+                (PIL, _just_below(run.PIL_VERSION_REQUIRED)),
+                (gi, _just_below(run.PYGOBJECT_VERSION_REQUIRED))):
             with self.subTest(module=module.__name__), \
                     unittest.mock.patch.object(module, '__version__',
                                                version), \
