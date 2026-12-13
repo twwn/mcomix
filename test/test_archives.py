@@ -253,31 +253,10 @@ class ArchiveFormatTest:
             self.archive.close()
         super().tearDown()
 
-    def test_init_not_unicode(self):
-        self.assertRaises(AssertionError, self.handler, b'test')
-
-    def test_archive(self):
-        self.archive = self.handler(self.archive_path)
-        self.assertEqual(self.archive.archive, self.archive_path)
-
-    def test_list_contents(self):
-        self.archive = self.handler(self.archive_path)
-        contents = self.archive.list_contents()
-        self.assertCountEqual(contents, list(self.archive_contents.keys()))
-
     def test_iter_contents(self):
         self.archive = self.handler(self.archive_path)
         self.assertCountEqual(list(self.archive.iter_contents()),
                               list(self.archive_contents.keys()))
-
-    def test_is_solid(self):
-        self.archive = self.handler(self.archive_path)
-        self.archive.list_contents()
-        self.assertEqual(self.solid, self.archive.is_solid())
-
-    def test_iter_is_solid(self):
-        self.archive = self.handler(self.archive_path)
-        list(self.archive.iter_contents())
         self.assertEqual(self.solid, self.archive.is_solid())
 
     def _assert_unpacked_as_packed(self, name):
@@ -290,8 +269,10 @@ class ArchiveFormatTest:
 
     def test_extract(self):
         self.archive = self.handler(self.archive_path)
+        self.assertEqual(self.archive.archive, self.archive_path)
         contents = self.archive.list_contents()
         self.assertCountEqual(contents, list(self.archive_contents.keys()))
+        self.assertEqual(self.solid, self.archive.is_solid())
         # Use out-of-order extraction to try to trip implementation.
         for name in reversed(contents):
             self.archive.extract(name, self.dest_dir)
@@ -1424,6 +1405,21 @@ for name, handler, is_available, format, not_solid, solid, password, header_encr
         globals()[class_name] = type(class_name, (RecursiveArchiveFormatTest, MComixTest), class_dict)
 
 
+
+class HandlerPathTest(MComixTest):
+
+    def test_a_path_that_is_not_text_is_refused(self):
+        """Once for each handler, rather than once for each archive of
+        the format matrix above, all of which asked the same."""
+        for handler in (sevenzip_external.SevenZipArchive, tar.TarArchive,
+                        rar_external.RarArchive, rar.RarArchive,
+                        zip.ZipArchive, zip_external.ZipArchive,
+                        lha_external.LhaArchive):
+            with self.subTest(handler.__module__):
+                if not handler.is_available():
+                    continue
+                self.assertRaises(AssertionError, handler, b'test')
+
 # Custom tests for recursive archives support.
 
 class RecursiveArchiveFormatRedAndBluesTest(RecursiveArchiveFormatTest):
@@ -1536,7 +1532,6 @@ xfail_list = [
     ('LhaExternalUnicode', 'test_extract'),
     ('LhaExternalUnicode', 'test_iter_extract'),
     ('LhaExternalUnicode', 'test_iter_contents'),
-    ('LhaExternalUnicode', 'test_list_contents'),
 ]
 
 def _unrar_skips_star_names(fallback=True) -> bool:
@@ -1576,16 +1571,13 @@ if 'win32' == sys.platform:
     xfail_list.extend([
         # Not supported by 7z executable...
         ('7zExternalLhaUnicode', 'test_iter_contents'),
-        ('7zExternalLhaUnicode', 'test_list_contents'),
         ('7zExternalLhaUnicode', 'test_iter_extract'),
         ('7zExternalLhaUnicode', 'test_extract'),
         # Unicode not supported by unrar.
         ('RarExternalUnicode', 'test_iter_contents'),
-        ('RarExternalUnicode', 'test_list_contents'),
         ('RarExternalUnicode', 'test_iter_extract'),
         ('RarExternalUnicode', 'test_extract'),
         ('RarExternalSolidUnicode', 'test_iter_contents'),
-        ('RarExternalSolidUnicode', 'test_list_contents'),
         ('RarExternalSolidUnicode', 'test_iter_extract'),
         ('RarExternalSolidUnicode', 'test_extract'),
     ])
