@@ -1,5 +1,6 @@
 
 import argparse
+import gc
 import os
 import signal
 import sys
@@ -287,6 +288,40 @@ def sweep_covers() -> None:
                          daemon=True).start()
 
 
+#: How often the main thread looks whether the cyclic garbage collector
+#: is due, in milliseconds.
+COLLECT_CHECK_MS = 1000
+
+
+def collect_garbage_on_the_main_thread() -> None:
+    """Run the cyclic garbage collector from the main loop alone.
+
+    Python runs it on whichever thread happens to set it off, and a GTK
+    object it frees is finalised on that thread: a window closed in a
+    reference cycle, freed by a thumbnail worker that allocated past the
+    threshold, aborted the test suite under PyGObject 3.46 and GTK 4.14,
+    and on X11 two windows freed at once, one on each thread, abort in
+    GDK's list of X error traps, which has no lock.  So the automatic
+    collection is turned off, and the main loop runs it as Python would
+    have: the oldest generation whose count is past its threshold.
+    """
+    from gi.repository import GLib
+    gc.disable()
+    GLib.timeout_add(COLLECT_CHECK_MS, _collect_if_due)
+
+
+def _collect_if_due() -> bool:
+    """Collect the oldest generation that is due, if one is."""
+    from gi.repository import GLib
+    counts = gc.get_count()
+    thresholds = gc.get_threshold()
+    for generation in reversed(range(len(thresholds))):
+        if 0 < thresholds[generation] <= counts[generation]:
+            gc.collect(generation)
+            break
+    return GLib.SOURCE_CONTINUE
+
+
 def run() -> None:
     """Run the program."""
 
@@ -343,6 +378,9 @@ def run() -> None:
     setup_dependencies()
 
     from gi.repository import GLib
+
+    # Before any thread starts that could set the collector off.
+    collect_garbage_on_the_main_thread()
 
     make_directories()
 

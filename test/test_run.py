@@ -127,6 +127,36 @@ class ProcessNameTest(MComixTest):
         self.assertEqual('mcomix', name())
 
 
+class GarbageCollectionTest(MComixTest):
+
+    """The cyclic garbage collector runs on the main thread alone: on
+    another, a GTK object it frees is finalised there."""
+
+    def test_the_main_loop_runs_the_collector_in_place_of_python(self):
+        with unittest.mock.patch.object(run.gc, 'disable') as disable, \
+                unittest.mock.patch('gi.repository.GLib.timeout_add') \
+                as timeout_add:
+            run.collect_garbage_on_the_main_thread()
+        disable.assert_called_once_with()
+        timeout_add.assert_called_once_with(run.COLLECT_CHECK_MS,
+                                            run._collect_if_due)
+
+    def test_the_oldest_generation_due_is_collected(self):
+        for counts, collected in (((10, 0, 0), []),
+                                  ((700, 0, 0), [0]),
+                                  ((700, 10, 3), [1]),
+                                  ((700, 10, 10), [2])):
+            with self.subTest(counts=counts), \
+                    unittest.mock.patch.object(
+                        run.gc, 'get_count', return_value=counts), \
+                    unittest.mock.patch.object(
+                        run.gc, 'get_threshold', return_value=(700, 10, 10)), \
+                    unittest.mock.patch.object(run.gc, 'collect') as collect:
+                self.assertTrue(run._collect_if_due())
+                self.assertEqual(collected, [call.args[0] for call
+                                             in collect.call_args_list])
+
+
 class _StoppedHere(Exception):
 
     """Ends run() at its first step after the name."""
