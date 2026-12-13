@@ -1400,6 +1400,26 @@ class EditArchiveDialogTest(MComixTest):
                              saved.namelist())
         self.assertEqual(target, self.window.filehandler.get_path_to_base())
 
+    def test_a_zip_that_replaces_the_book_supersedes_the_window_s_changes(
+            self):
+        """The close on the way to the ZIP offered to write the window's
+        own change, and writing it made a second ZIP of the tar that
+        had just gone."""
+        prefs['save archive format'] = constants.SAVE_ALL_AS_ZIP
+        self._tar_book()
+        listing = self.window.imagehandler.get_image_files()
+        self.window.file_actions.apply_listing(listing[:1])
+        self.assertTrue(self.window.file_actions.has_unsaved_changes())
+        target = os.path.join(self.tmp_dir, 'Book.cbz')
+        self.dialog._pack_archive(target)
+        pump()
+        self.assertEqual([], [window for window in Gtk.Window.list_toplevels()
+                              if isinstance(window,
+                                            message_dialog.MessageDialog)
+                              and window.get_visible()])
+        self.assertEqual(target, self.window.filehandler.get_path_to_base())
+        self.assertEqual(2, self.window.imagehandler.get_number_of_pages())
+
     def test_a_zip_saved_under_another_name_is_a_copy(self):
         """Any name but the one the book takes as a ZIP is a new file,
         as Save as always writes, and so is one of another format."""
@@ -1585,6 +1605,31 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
         self.assertEqual('2 - Book.png',
                          self.window.filehandler.page_member(2))
         self.assertTrue(self.window.imagehandler.is_skipped(2))
+
+    def test_saved_over_the_open_book_it_supersedes_the_window_s_changes(
+            self):
+        """The window still held a change of its own as unwritten, and
+        leaving the book offered to write it over what the editor had
+        just saved: its two pages in place of the editor's three."""
+        actions = self.window.file_actions
+        listing = self.window.imagehandler.get_image_files()
+        self.assertEqual(3, len(listing), 'the book is not the fixture')
+        actions.apply_listing(listing[:2])
+        self.assertTrue(actions.has_unsaved_changes())
+        saved = list(self.dialog._image_area.get_file_listing())
+        self.assertEqual(listing, saved)
+
+        self.dialog._pack_archive(self.source)
+        pump()
+
+        self.assertEqual(saved, self.window.imagehandler.get_image_files())
+        self.assertFalse(actions.has_unsaved_changes())
+        # The window's own change is still there to take back, and is
+        # then one the archive does not hold.
+        self.assertTrue(actions.undo())
+        self.assertEqual(listing[:2],
+                         self.window.imagehandler.get_image_files())
+        self.assertTrue(actions.has_unsaved_changes())
 
     def test_with_webp_pages_a_mark_follows_its_page_to_the_new_name(self):
         """Stored as a WebP, a page is called something else again: what

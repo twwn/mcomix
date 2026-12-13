@@ -1022,15 +1022,10 @@ class FileActions:
                 except OSError:
                     tools.remove_file(target)
                     raise
-            self._written_as = (image_files, dict(self._page_names))
             if target != path:
                 self.replaced_by_zip(path, target, written)
                 return True
-            self.pages_written(path, written)
-            # What the archive holds now: an undo past this point is a
-            # change to the book as written, turns and all.
-            self._turns_written.clear()
-            self._window.filehandler.archive_written()
+            self.book_written(path, written, image_files)
         except archive_packer.Cancelled:
             # The archive on disk is the one that was there: nothing
             # went wrong to tell the reader about.
@@ -1052,6 +1047,36 @@ class FileActions:
             # pointing at a wait cursor.
             self._window.cursor_handler.set_busy(False)
         return True
+
+    def book_written(self, path: str, written: "Mapping[str, str]",
+                     listing: list[str]) -> None:
+        """Hold the open book, whose archive at <path> has just been
+        written over with <listing> as its pages, named as <written>
+        says, as the archive now holds it.
+
+        The archive editor's Save As over the book is a save like the
+        window's own: what the window still had to write is superseded,
+        not asked about again when the book closes, where writing it
+        would have put back what the editor had just replaced.  So the
+        window shows the pages as written, standing on the page it was
+        on where that is one of them, with an undo to what it showed
+        before.
+        """
+        current = self._window.imagehandler.get_image_files()
+        if listing != current:
+            page = self._window.imagehandler.get_current_page()
+            shown = current[page - 1] if 0 < page <= len(current) else None
+            self._undone.append(list(current))
+            self._redone.clear()
+            self._show_pages(list(listing),
+                             listing.index(shown) + 1 if shown in listing
+                             else max(1, min(page, len(listing))))
+        self._written_as = (list(listing), dict(self._page_names))
+        self.pages_written(path, written)
+        # What the archive holds now: an undo past this point is a
+        # change to the book as written, turns and all.
+        self._turns_written.clear()
+        self._window.filehandler.archive_written()
 
     def pages_written(self, path: str, written: "Mapping[str, str]") -> None:
         """Follow the pages of the archive at <path> to the names it
@@ -1077,8 +1102,13 @@ class FileActions:
 
         It is opened again there, as a book renamed is: what was
         unpacked, its listing and its undo history were the old
-        file's.
+        file's.  The close on the way has nothing to offer to write:
+        what the window still had to write, where the archive editor
+        saved the ZIP, is superseded by it, and writing it would make a
+        second ZIP of the file that has just gone.
         """
+        self._written_as = (self._window.imagehandler.get_image_files(),
+                            dict(self._page_names))
         handler = self._window.filehandler
         renamed = {handler.member_of(page): name
                    for page, name in written.items()}

@@ -51,7 +51,7 @@ The archive on disk is untouched until the changes are written.
 - Pictures dropped on "Images", from another MComix or a file manager, go in before the page they are dropped on; one undo takes them out again. MComix keeps its own copies of them until the book closes.
 - CTRL+Z undoes, CTRL+Y or CTRL+SHIFT+Z redoes.
 - "Apply" hands the new page list to the main window, to read before saving; nothing is written yet. It is then a change to the book like any other: Undo in the main window takes it back, and leaving the book offers to write it.
-- "Save As" writes pages and comment files as a new archive. The book it was made from stays, except under "Always a ZIP" (below); to write over it instead, "Apply" and save.
+- "Save As" writes pages and comment files as a new archive. The book it was made from stays, except under "Always a ZIP" (below); to write over it instead, "Apply" and save. Saved over the book itself, it is what the main window shows from then on, and a change the window had not written is not offered again.
 - "Cancel" leaves book and archive as they were.
 - The editor closes with its book. With changes not applied or saved, MComix asks first, and the book stays open if you go on editing.
 

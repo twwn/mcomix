@@ -316,9 +316,10 @@ class _EditArchiveDialog(Dialog):
                 # called something else now, and what is kept by their
                 # names follows them, as it does when the window writes
                 # the book back.  Written anywhere else it is another
-                # book, which starts with nothing kept for it.
-                self._window.file_actions.pages_written(book, written)
-                self.file_handler.archive_written()
+                # book, which starts with nothing kept for it.  What
+                # the window still had to write is superseded by this.
+                self._window.file_actions.book_written(book, written,
+                                                       images)
             else:
                 # Perhaps written over a book of the library.
                 backend.LibraryBackend().book_rewritten(archive_path)
