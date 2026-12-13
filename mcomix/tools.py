@@ -835,14 +835,21 @@ def remove_tree(path: str) -> None:
     it, which every file copied off a CD has, and the UnRAR library sets
     it again on what it extracts.  Windows refuses to remove a read-only
     file: shutil.rmtree() told to ignore errors left the folder, and the
-    pages in it, in the temporary folder for good.
+    pages in it, in the temporary folder for good.  Nor does Windows
+    remove a file that something has open: the thumbnail bar still
+    reading a page of the book being closed, a virus scanner looking at
+    a page just extracted.  Such a file is tried again for up to a
+    second (portability.once_closed()), as a rename is.
     """
+    # portability imports constants.
+    from mcomix import portability
+
     def writable(function: Any, name: str, error: BaseException) -> None:  # type: ignore[explicit-any]  # whichever os function failed
         if not isinstance(error, PermissionError):
             return
         try:
             os.chmod(name, stat.S_IWRITE)
-            function(name)
+            portability.once_closed(lambda: function(name))
         except OSError:
             pass
 

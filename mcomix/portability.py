@@ -133,33 +133,40 @@ def seconds_since_process_start() -> float | None:
     return None
 
 
-# What Windows answers a rename of a file that is open, in this process
-# or another: ERROR_SHARING_VIOLATION, and ERROR_ACCESS_DENIED from
-# os.replace() over one.
+# What Windows answers a rename or removal of a file that is open, in
+# this process or another: ERROR_SHARING_VIOLATION, and
+# ERROR_ACCESS_DENIED from os.replace() over one.
 _WINDOWS_ERRORS_OF_AN_OPEN_FILE = frozenset((5, 32))
 # The seconds waited before each attempt after the first: under one in all.
 _WAITS_FOR_AN_OPEN_FILE = (0.01, 0.02, 0.05, 0.1, 0.2, 0.4)
 
 
-def rename_once_closed(rename: Callable[[str, str], None], source: str,
-                       target: str) -> None:
-    """Rename <source> to <target> with <rename>, os.rename or os.replace.
+def once_closed(attempt: Callable[[], None]) -> None:
+    """Call <attempt>, a rename or removal of a file, until Windows lets
+    it through.
 
-    Windows refuses to rename a file that something has open, where
-    Linux lets it go.  The thumbnail bar reading a page again, a virus
-    scanner or Explorer's preview holds a file for a moment, so the
-    rename is tried again for up to a second, and then fails as its
-    last attempt does.
+    Windows refuses to rename or remove a file that something has open,
+    where Linux lets it go.  The thumbnail bar reading a page again, a
+    virus scanner or Explorer's preview holds a file for a moment, so
+    the attempt is made again for up to a second, and then fails as its
+    last try does.
     """
     for wait in _WAITS_FOR_AN_OPEN_FILE:
         try:
-            rename(source, target)
+            attempt()
             return
         except PermissionError as error:
             if getattr(error, "winerror", None) not in _WINDOWS_ERRORS_OF_AN_OPEN_FILE:
                 raise
         time.sleep(wait)
-    rename(source, target)
+    attempt()
+
+
+def rename_once_closed(rename: Callable[[str, str], None], source: str,
+                       target: str) -> None:
+    """Rename <source> to <target> with <rename>, os.rename or os.replace,
+    trying again while Windows holds it open (once_closed())."""
+    once_closed(lambda: rename(source, target))
 
 
 def is_system_ui_dark_themed() -> constants.SystemThemeLightness:

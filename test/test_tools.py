@@ -8,6 +8,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import types
 import unittest
@@ -15,7 +16,8 @@ import unittest.mock
 import warnings
 from unittest import mock
 
-from . import pump, replace_held_once, windows_refusal
+from . import (held_by_another_process, pump, replace_held_once,
+               windows_refusal)
 
 from mcomix import tools
 from mcomix.archive import rar
@@ -867,6 +869,42 @@ class TestRemoveTree(unittest.TestCase):
                 'os.unlink', side_effect=PermissionError(13, 'held')):
             tools.remove_tree(tree)
         self.assertTrue(os.path.isdir(tree))
+
+    def test_a_page_held_open_for_a_moment_is_removed_with_its_folder(self):
+        """Windows refuses to remove a file something has open: the
+        thumbnail bar still reading a page of the book that closed left
+        the book's temporary folder for good."""
+        tree = os.path.join(self.folder, 'book')
+        os.makedirs(tree)
+        with open(os.path.join(tree, 'page.png'), 'wb') as page:
+            page.write(b'page')
+        unlink = os.unlink
+        refusals = [held_by_another_process(), held_by_another_process()]
+
+        def held_for_a_moment(path, *, dir_fd=None):
+            if refusals:
+                raise refusals.pop()
+            unlink(path, dir_fd=dir_fd)
+
+        with unittest.mock.patch('os.unlink', held_for_a_moment):
+            tools.remove_tree(tree)
+        self.assertEqual([], refusals)
+        self.assertFalse(os.path.exists(tree))
+
+    @unittest.skipUnless(sys.platform == 'win32',
+                         'only Windows refuses to remove an open file')
+    def test_on_windows_a_page_held_open_is_removed_once_closed(self):
+        tree = os.path.join(self.folder, 'book')
+        os.makedirs(tree)
+        page = open(os.path.join(tree, 'page.png'), 'wb')
+        self.addCleanup(page.close)
+        closing = threading.Timer(0.05, page.close)
+        closing.start()
+        self.addCleanup(closing.join)
+
+        tools.remove_tree(tree)
+
+        self.assertFalse(os.path.exists(tree))
 
     def test_the_read_only_pages_of_a_rar_made_on_windows_are_removed(self):
         if not rar.RarArchive.is_available():
