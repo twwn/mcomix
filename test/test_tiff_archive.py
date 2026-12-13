@@ -1,5 +1,6 @@
 """A TIFF of several pages opens as a book of them."""
 
+import io
 import os
 import struct
 from unittest import mock
@@ -149,7 +150,11 @@ class HandlerTest(MComixTest):
 
     def _extracted(self, archive, name):
         archive.extract(name, self.out)
-        with Image.open(os.path.join(self.out, name)) as image:
+        # Read from memory: Pillow maps an uncompressed page's file, and
+        # Windows deletes no mapped file, which the image held until the
+        # collector came round.
+        with open(os.path.join(self.out, name), 'rb') as page, \
+                Image.open(io.BytesIO(page.read())) as image:
             image.load()
             self.assertEqual(1, getattr(image, 'n_frames', 1))
             return image.copy()
