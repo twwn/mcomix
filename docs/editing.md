@@ -116,8 +116,8 @@ With "Keep the original dates when saving an archive", the saved file gets the m
 
 "Save an edited archive as" | A book other than a ZIP is saved as
 ----------------------------|-------------------------------------
-"A ZIP, where it is one" (the default) | A new file through "Save As". Only a ZIP is written over itself.
-"The format it was opened in" | Its own format where MComix can: ZIP and tar always, 7z with the `7z` program, RAR with `rar`. `unrar` cannot write RAR, and a PDF is never written.
+"A ZIP, where it is one; others through Save As" (the default) | A new file through "Save As". Only a ZIP is written over itself.
+"The format it was opened in" | Its own format where MComix can: ZIP and tar always, 7z with the `7z` program, RAR with `rar`. `unrar` cannot write RAR, and a PDF is never written; those are saved as a ZIP.
 "Always a ZIP, replacing other formats" | A ZIP that takes its place.
 
 Only the last two write a book other than a ZIP over its own file.

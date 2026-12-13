@@ -14,7 +14,7 @@ Language, colours, thumbnails and fullscreen.
 Option | Explanation
 -------|------------
 Language (needs restart) | "Auto-detect (Default)" follows the system.
-Theme | "Follow the system", "Light", "Dark", or "Pitch black", dark with black backgrounds, for OLED screens.
+Theme | "Follow the system", "Light", "Dark", or "Pitch black", dark with black backgrounds, for OLED screens. The library's covers are shown on the scheme's ground.
 Hide the pointer after (in seconds) | Once the mouse rests over the page. The Leave fullscreen button goes with it. 2 by default; 0 keeps both.
 Use this colour as background | The colour behind the page.
 Use dynamic background colour | A colour taken from the page's edges instead: a page with a white border is shown on white. The default, for the page and for the thumbnails.
@@ -38,9 +38,9 @@ Reopen the last book read | Started without a file, reopen the one open last, at
 Open the library on startup | As `-l` does: the library comes up beside the window, to pick the book there.
 Show the library while no book is open | The window shows the library's covers where the pages would be, until a book opens. On by default; see [Library](library.md).
 Open files in the window that is already open | A book opened from a file manager or command line goes to the running MComix. Off by default. Read at start; needs a D-Bus session bus.
-Remember recently opened files | Keeps File → Recent and each book's last page. On by default. Turning it off offers to clear both.
+Remember recently opened files | Keeps File → Recent and each book's last page, stored two seconds after the last page turn. On by default. Turning it off offers to clear both.
 Save page as opens at the last folder saved into | Instead of the book's own directory.
-Save an edited archive as | "A ZIP, where it is one" (the default), "The format it was opened in", or "Always a ZIP, replacing other formats"; see [The format a save is written in](editing.md#the-format-a-save-is-written-in).
+Save an edited archive as | "A ZIP, where it is one; others through Save As" (the default), "The format it was opened in", or "Always a ZIP, replacing other formats"; see [The format a save is written in](editing.md#the-format-a-save-is-written-in).
 Make pages smaller without loss when saving an archive | PNG and GIF pages are written as WebP where every pixel is kept; see [Make pages smaller without loss](editing.md#make-pages-smaller-without-loss). Off by default.
 Keep the original dates when saving an archive | The saved file keeps the dates of the archive it was made from; see [Keep the original dates](editing.md#keep-the-original-dates). Off by default.
 Keep empty folders and comments when repacking as ZIP | "Repack as ZIP…" carries over a ZIP's empty folders and comments; see [Repack as ZIP…](free-up-space.md#repack-as-zip). On by default.
@@ -53,7 +53,7 @@ Scrolling, page turns, the order of books and the slideshow.
 
 Option | Explanation
 -------|------------
-Use smart scrolling | Space and the mouse wheel follow a comic page's reading order: sideways, down, sideways again. A page that cannot scroll sideways scrolls down only; see [Continuous mode](reading.md#continuous-mode).
+Use smart scrolling | Space and the mouse wheel follow a comic page's reading order: sideways, down, sideways again. A page that cannot scroll sideways scrolls down only; see [Scrolling and the lens](reading.md#scrolling-and-the-lens).
 Arrow key step (in pixels) | 50 by default.
 Mouse wheel step (in pixels) | 50 by default.
 Space key step (in percent of the page) | 50 by default.
@@ -62,7 +62,7 @@ Steps past the edge before the page turns | Scrolls past a page's end before it 
 Count the steps also when the page fits | A page that fits the window turns on the first step past it. With this, it takes as many steps as the line above says. Off by default.
 Wheel pause after a page turn (in milliseconds) | Keeps a wheel that spins on from turning several pages. 0, by default, ignores nothing.
 Flip pages with a left click | A left click turns to the next page. Off, SHIFT+LeftMouse and ALT+RightMouse still turn pages.
-Where a click lands | With the one above: "Anywhere: the next page" (the default), "Halves", or "Thirds", the middle third entering or leaving fullscreen. Manga mode swaps left and right.
+Where a click lands | With the one above: "Anywhere: the next page" (the default), "Halves: back and forward", or "Thirds: back, fullscreen, forward", the middle third entering or leaving fullscreen. Manga mode swaps left and right.
 Skip pages that cannot be shown | Turn past a damaged or unreadable page, instead of showing the broken-image icon. Off by default.
 Open the next book past the last page | Past the last page, open the next archive in the directory; past the first, the previous one. A RAR in volumes counts as one.
 Go on into the next folder | Past the last book in the directory, open the next directory with a book; past the first, the previous one. The walk stays on the shelf, the directory above the one opened by hand.
@@ -93,7 +93,7 @@ Fixed height for other pages | 1800 by default.
 Zoom steps to double the size | Steps of the zoom keys, of CTRL and the mouse wheel, or of a pinch that double the size: 4 by default, 1 to 16.
 Automatically rotate images according to their metadata | Such as an Exif orientation tag. Thumbnails, the file chooser's preview and library covers turn the same way. Thumbnails in the desktop's shared store stay upright, as other programs expect.
 Animation mode | "Normal" plays an animated image; "Never" shows its first frame. P pauses; ] and [ change the speed.
-Scaling quality | "Nearest (pixel art)", "Normal (fast)", "Bilinear", "Bicubic" or "Lanczos (slow)", the default. Slower means sharper.
+Scaling quality | "Nearest (pixel art)", "Normal (fast)", "Bilinear", "Bicubic" or "Lanczos (slow)", the default. Slower means sharper. Lanczos keeps fine lines and draws no moiré from screentones.
 Screen colour profile | The path of the screen's ICC profile. Pages are converted into it from sRGB. Empty, the default, converts nothing.
 Rendering intent | How colours the screen cannot show are fitted in: "Perceptual" (the default), "Relative colorimetric", "Saturation" or "Absolute colorimetric". Only with a screen colour profile.
 Lens size (in pixels) | The side of the square lens. 200 by default.
@@ -105,7 +105,7 @@ Threads, the folder for unpacking, and caches.
 
 Option | Explanation
 -------|------------
-Extraction threads | For formats more than one thread can unpack, such as ZIP and PDF. 0, the default, is one per processor.
+Extraction threads | For formats more than one thread can unpack, such as ZIP and PDF. 0, the default, is one per processor. Each PDF thread runs a process of about 130 MB, so for PDFs 0 also keeps to a sixteenth of the memory.
 Thumbnail threads | Read at start. 0, the default, is one per processor.
 Unpack books in | The folder archives are unpacked into while they are read, such as a RAM disk. Empty, the system's temporary folder. Takes effect with the next book.
 Pages to keep in the cache | 7 by default. -1 caches the whole book; a large number can run MComix out of memory.
