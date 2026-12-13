@@ -24,6 +24,8 @@ on:
       - "docs/**"
       - "artwork/README.md"
       - "mcomix/images/mcomix.ico"
+      - "share/icons/hicolor/scalable/apps/mcomix.svg"
+      - "artwork/social-preview.png"
       - "tools/pages_site.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:

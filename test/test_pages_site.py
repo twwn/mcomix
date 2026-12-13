@@ -55,6 +55,16 @@ class PagesSiteTest(MComixTest):
             config = fp.read()
         self.assertIn(f'remote_theme: {pages_site.THEME}\n', config)
         self.assertIn('baseurl: "/mcomix"\n', config)
+        for alert in pages_site.ALERTS.values():
+            with self.subTest(alert):
+                self.assertIn(f'\n  {alert}:\n    title: ', config)
+        for name in ('head_custom.html', 'title.html'):
+            with self.subTest(name):
+                self.assertTrue(os.path.isfile(
+                    os.path.join(site, '_includes', name)))
+        for path in ('assets/mcomix.svg', 'assets/social-preview.png'):
+            with self.subTest(path):
+                self.assertTrue(os.path.isfile(os.path.join(site, path)))
 
     def test_a_long_page_of_the_manual_lists_its_sections_under_its_heading(
             self) -> None:
@@ -68,10 +78,10 @@ class PagesSiteTest(MComixTest):
                                           encoding='utf-8') as fp:
                 self.assertNotIn('{:toc}', fp.read())
 
-    def test_githubs_note_alert_becomes_a_quote(self) -> None:
+    def test_githubs_alerts_become_the_themes_callouts(self) -> None:
         self.assertEqual(
             '---\ntitle: "A \\"note\\""\nnav_order: 3\n---\n'
-            '# A note\n\n> **Note:**\n> Read this.\n',
+            '# A note\n\n{: .note }\n> Read this.\n',
             pages_site.staged('# A note\n\n> [!NOTE]\n> Read this.\n',
                               'docs/note.md', 'A "note"', 3, set()))
 

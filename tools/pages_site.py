@@ -18,8 +18,8 @@ needs is added to the copies only:
   staging, as does a page without a heading;
 - on a page of docs/ with CONTENTS_FROM or more "## " sections, a
   folded list of them under its heading;
-- GitHub's "> [!NOTE]" alert, which Jekyll would print as it is, as a
-  "> **Note:**" quote;
+- GitHub's alerts ("> [!NOTE]"), which Jekyll would print as they
+  are, as the theme's callouts;
 - a link to one of the site's pages on GitHub, as README.md writes them
   for PyPI, as a link within the site;
 - for a README.md, the address of its folder.
@@ -44,8 +44,28 @@ LATER = ('ChangeLog.md', 'CONTRIBUTING.md', 'SECURITY.md')
 #: Pages copied but kept out of the sidebar: they describe files.
 UNLISTED = ('artwork/README.md', 'docs/images/README.md')
 
-#: The other files the pages link to.
-FILES = {'COPYING': 'COPYING', 'mcomix/images/mcomix.ico': 'favicon.ico'}
+#: The other files the site serves: what the pages link to, the icon
+#: for the sidebar and the browser's tab, and the picture a link to the
+#: site shows in a chat or a post.
+FILES = {'COPYING': 'COPYING', 'mcomix/images/mcomix.ico': 'favicon.ico',
+         'share/icons/hicolor/scalable/apps/mcomix.svg': 'assets/mcomix.svg',
+         'artwork/social-preview.png': 'assets/social-preview.png'}
+
+#: GitHub's alerts and the just-the-docs callout each becomes.
+ALERTS = {'NOTE': 'note', 'TIP': 'tip', 'IMPORTANT': 'important',
+          'WARNING': 'warning', 'CAUTION': 'caution'}
+
+#: The dark colours wherever the desktop asks for them: the theme's dark
+#: stylesheet, which overrides the light one rule for rule.
+HEAD = '''<link rel="stylesheet" media="(prefers-color-scheme: dark)"
+      href="{{ '/assets/css/just-the-docs-dark.css' | relative_url }}">
+'''
+
+#: The sidebar's heading: the icon beside the name.  The theme's own
+#: logo setting would show the icon in place of the name.
+TITLE = '''<img src="{{ '/assets/mcomix.svg' | relative_url }}" alt=""
+     width="32" height="32" style="margin-right: 0.5rem">{{ site.title }}
+'''
 
 #: Pages with this many sections or more get a list of them.
 CONTENTS_FROM = 4
@@ -69,11 +89,39 @@ baseurl: "{base}"
 favicon_ico: favicon.ico
 search_enabled: true
 heading_anchors: true
+enable_copy_code_button: true
 back_to_top: true
 back_to_top_text: Back to top
 aux_links:
   MComix on GitHub:
     - https://github.com/twwn/mcomix
+gh_edit_link: true
+gh_edit_link_text: Edit this page on GitHub
+gh_edit_repository: https://github.com/twwn/mcomix
+gh_edit_branch: main
+gh_edit_view_mode: edit
+footer_content: MComix is free software, under the GNU General Public License, version 2 or later.
+callouts:
+  note:
+    title: Note
+    color: blue
+  tip:
+    title: Tip
+    color: green
+  important:
+    title: Important
+    color: purple
+  warning:
+    title: Warning
+    color: yellow
+  caution:
+    title: Caution
+    color: red
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/social-preview.png
 kramdown:
   toc_levels: 2..2
 '''
@@ -131,7 +179,9 @@ def staged(text: str, path: str, title: str, order: int | None,
            staged_pages: set[str]) -> str:
     """The page <text> from <path> as the site carries it."""
     text = site_links(text, path, staged_pages)
-    text = re.sub(r'^> \[!NOTE\]$', '> **Note:**', text, flags=re.M)
+    text = re.sub(r'^> \[!([A-Z]+)\]\n',
+                  lambda alert: '{: .%s }\n' % ALERTS[alert.group(1)],
+                  text, flags=re.M)
     if (path.startswith('docs/')
             and len(re.findall(r'^## ', text, re.M)) >= CONTENTS_FROM):
         text = re.sub(r'^# .+\n', lambda line: line.group(0) + CONTENTS,
@@ -171,7 +221,13 @@ def stage(root: str, site: str, base: str) -> None:
         with open(target, 'w', encoding='utf-8') as fp:
             fp.write(staged(text, path, title, place, staged_pages))
     for path, name in FILES.items():
+        os.makedirs(os.path.dirname(os.path.join(site, name)), exist_ok=True)
         shutil.copyfile(os.path.join(root, path), os.path.join(site, name))
+    os.makedirs(os.path.join(site, '_includes'))
+    for name, text in (('head_custom.html', HEAD), ('title.html', TITLE)):
+        with open(os.path.join(site, '_includes', name), 'w',
+                  encoding='utf-8') as fp:
+            fp.write(text)
     with open(os.path.join(site, '_config.yml'), 'w', encoding='utf-8') as fp:
         fp.write(CONFIG.format(theme=THEME, base=base))
 
