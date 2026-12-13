@@ -116,7 +116,7 @@ While no book is open, the main window shows the covers of "Recent", or of "All 
 - Files dropped on the covers open as on a page.
 - CTRL+F opens a search field over the covers. It looks among every book by name or path; Escape closes it.
 - Letters typed over the covers stay the window's shortcuts.
-- Books are added in the library window; "Add to collection" and "Move to collection" file them from there as well.
+- Books are added in the library window only. Filing them works here too, as [above](#file-books-in-collections).
 - Drag books onto a main window to open them there, from the library window or from the covers of another main window, also between two running MComix.
 
 ## Find a book
