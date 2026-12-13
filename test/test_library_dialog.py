@@ -1214,7 +1214,7 @@ class _OneBookTest(_LibraryWindowTest):
 
 class SortKeysKeptTest(_OneBookTest):
 
-    """The keys a sort puts the covers in order by are made once a book
+    """The texts a sort puts the covers in order by are made once a book
     while the library is open.  Entries are made anew for the books a
     search had hidden, and tools.natural_key() keeps only the keys it
     made last: over 10000 books every display made all of them again,
@@ -1223,7 +1223,7 @@ class SortKeysKeptTest(_OneBookTest):
     def test_an_entry_made_again_takes_the_key_made_before(self):
         area = self.dialog.book_area
         shown = next(area._each_item())
-        key = shown.path_key
+        key = shown.path_text
         # New entries, as for the books a search had hidden.
         area._entries_reusable = False
         with unittest.mock.patch.object(
@@ -1232,15 +1232,15 @@ class SortKeysKeptTest(_OneBookTest):
             area.display_covers(constants.COLLECTION_ALL)
         again = next(area._each_item())
         self.assertIsNot(shown, again)
-        self.assertIs(key, again.path_key)
+        self.assertIs(key, again.path_text)
 
     def test_the_keys_go_with_the_window(self):
         area = self.dialog.book_area
-        self.assertTrue(area._keys)
+        self.assertTrue(area._texts)
         # What the window's close button does.
         self.dialog.close()
         pump()
-        self.assertEqual({}, area._keys)
+        self.assertEqual({}, area._texts)
 
 
 class CoverAtTheNextStartTest(_OneBookTest):

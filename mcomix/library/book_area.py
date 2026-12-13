@@ -40,6 +40,7 @@ from mcomix import tools
 from mcomix import file_actions
 from mcomix import archive_packer
 from mcomix import shrink_dialog
+from mcomix import sorting
 from mcomix import webp_books
 from mcomix import webp_dialog
 from mcomix.library import backend_types
@@ -111,6 +112,65 @@ def _frame_width(scale: float) -> int:
     return round(prefs['thumbnail border width'] * scale)
 
 
+def _cover_text(key: int, item: '_BookItem') -> str:
+    """What the covers are put in order by, as text GTK compares: the
+    value <key> names, one of the SORT_ constants - the name of the
+    file, its size, the date the book was added, when its file was last
+    changed, how many pages it has, when it was last read, the place it
+    was given by hand - and then the whole path.  A book with no place
+    by hand comes after those that have one.
+
+    Covers the key cannot tell apart - books added in one go, each
+    series' "Volume 1" - are put in order by their paths, rather than
+    left in whatever order the view held them in.
+    """
+    if key == constants.SORT_NAME:
+        # sorting.sort_text((name key, path key)), both texts kept.
+        return item.name_text + item.path_text + '\x01'
+    value: sorting.SortKey = 0
+    if key == constants.SORT_SIZE:
+        value = item.size
+    elif key == constants.SORT_LAST_MODIFIED:
+        value = item.added
+    elif key == constants.SORT_FILE_MODIFIED:
+        # In microseconds, and none before 1970: the text is made of
+        # numbers that are never negative.
+        value = max(0, int((item.modified or 0) * 1_000_000))
+    elif key == constants.SORT_PAGES:
+        value = item.pages
+    elif key == constants.SORT_LAST_READ:
+        value = item.read or ''
+    elif key == constants.SORT_HAND:
+        value = (int(item.position is None), item.position or 0)
+    # sorting.sort_text((value, path key)), the path's text kept.
+    return sorting.sort_text(value) + item.path_text + '\x01'
+
+
+def _cover_sorter(key: int, descending: bool) -> Gtk.Sorter:
+    """The sorter that puts the covers in order by <key> (see
+    _cover_text()), <descending> or not.  It makes the text of each
+    cover once and leaves comparing them to GTK: comparing the pairs in
+    Python took 58409 calls for 10000 covers in the database's order.
+
+    Books never read come last when sorted by when they were read, and
+    books whose file is gone when sorted by when it changed, whichever
+    way the order runs: they have no time to sort by.
+    """
+    # Over neither the area nor the window: GTK keeps the expression
+    # where Python's collector cannot see it, and a closure over the
+    # area would keep it alive once the library window is closed.
+    def text(item: _BookItem) -> str:
+        unknown = (key == constants.SORT_LAST_READ and item.read is None
+                   or key == constants.SORT_FILE_MODIFIED
+                   and item.modified is None)
+        made = _cover_text(key, item)
+        return ('1' if unknown else '0') + (
+            sorting.backwards_text(made) if descending else made)
+    return Gtk.StringSorter(
+        expression=Gtk.ClosureExpression.new(str, text, None),
+        ignore_case=False, collation=Gtk.Collation.NONE)
+
+
 class _BookItem(thumbnail_list.ThumbnailItem):
 
     """One cover in the view, and what the sorters compare."""
@@ -118,42 +178,43 @@ class _BookItem(thumbnail_list.ThumbnailItem):
     __gtype_name__ = 'MComixLibraryBookItem'
 
     def __init__(self, book: 'backend_types._Book',
-                 keys: dict[str, tools.NaturalKey] | None = None) -> None:
+                 texts: dict[str, str] | None = None) -> None:
         super().__init__(book.id)
         self.path = book.path
-        #: The natural-order keys made so far, by the text each is the
-        #: key of: the area's, shared by every entry it makes, or one of
-        #: this entry's own.
-        self._keys = {} if keys is None else keys
+        #: The texts the sorter compares made so far, by the name or
+        #: path each is made of: the area's, shared by every entry it
+        #: makes, or one of this entry's own.
+        self._texts = {} if texts is None else texts
         #: When the book was last read, an ISO timestamp, or None if it
         #: never was.
         self.read: str | None = None
         self.renew(book)
 
-    @functools.cached_property
-    def name_key(self) -> tools.NaturalKey:
+    @property
+    def name_text(self) -> str:
         """What the sort by name puts the cover in order by: the natural
-        order of the file's name, lower-cased.  Made the first time a
-        sort asks, and kept: a sort compares each cover with many."""
-        return self._key(os.path.basename(self.path).lower())
+        order of the file's name, lower-cased, as text GTK compares."""
+        return self._text(os.path.basename(self.path).lower())
 
-    @functools.cached_property
-    def path_key(self) -> tools.NaturalKey:
+    @property
+    def path_text(self) -> str:
         """What covers every other sort leaves tied are put in order by:
-        the natural order of the whole path."""
-        return self._key(self.path)
+        the natural order of the whole path, as text GTK compares."""
+        return self._text(self.path)
 
-    def _key(self, text: str) -> tools.NaturalKey:
-        """The natural-order key of <text>, from the keys made so far.
+    def _text(self, text: str) -> str:
+        """The text the natural-order key of <text> sorts as, from the
+        ones made so far.
 
         Entries are made anew for every book a search had hidden, and
         tools.natural_key() keeps only the 8192 it made last: in a
         library of 10000 books, each display made all of them again.
         """
-        key = self._keys.get(text)
-        if key is None:
-            key = self._keys[text] = tools.natural_key(text)
-        return key
+        made = self._texts.get(text)
+        if made is None:
+            made = self._texts[text] = sorting.sort_text(
+                tools.natural_key(text))
+        return made
 
     def renew(self, book: 'backend_types._Book') -> None:
         """Take what the library now says of <book>, this entry's book,
@@ -217,9 +278,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         #: with their covers, rather than new ones: not once the covers
         #: are to be drawn anew (load_covers()).
         self._entries_reusable = True
-        #: The natural-order keys of the books' paths and names made
+        #: The texts the sorter makes of the books' paths and names
         #: while the window is open, for the entries made for them again.
-        self._keys: dict[str, tools.NaturalKey] = {}
+        self._texts: dict[str, str] = {}
         #: The book open in the main window, as book_identity() names
         #: it, whose cover is selected wherever covers are shown until
         #: the reader selects others: see select_open_book().
@@ -599,7 +660,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # selection-changed for each one that goes.
         self._covers.unselect_all()
         self._covers.clear()
-        self._keys.clear()
+        self._texts.clear()
 
     def display_covers(self, collection_id: int | None) -> None:
         """Display the books that make up <collection_id>, the whole
@@ -637,7 +698,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         for book in books:
             item = shown.get(book.id)
             if item is None or item.path != book.path:
-                item = _BookItem(book, self._keys)
+                item = _BookItem(book, self._texts)
             else:
                 item.renew(book)
                 if item.read != read.get(item.uid):
@@ -654,7 +715,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         try:
             # An entry shown again would stay selected.
             self._covers.unselect_all()
-            self._covers.set_items(self._in_order(items))
+            self._covers.set_items(items)
         finally:
             self._selecting = False
         if items:
@@ -729,7 +790,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
     def add_books(self, books: Iterable['backend_types._Book']) -> None:
         """ Adds a cover to the grid for each of <books>. """
         for book in books:
-            self._covers.append_item(_BookItem(book, self._keys))
+            self._covers.append_item(_BookItem(book, self._texts))
 
     def _cover_changed(self, path: str) -> None:
         """Bound to the backend's book_cover_changed: draws the cover of
@@ -950,110 +1011,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
     def set_sort_order(self) -> None:
         """ Orders the covers by the "lib sort key" and "lib sort
         order" preferences. """
-        key = prefs['lib sort key']
-        ascending = prefs['lib sort order'] == constants.SORT_ASCENDING
-
-        # Through the class, not self: GTK keeps the sort function where
-        # Python's collector cannot see it, and a closure over the area
-        # would keep the area alive once the library window is closed.
-        def compare(left: object, right: object, _data: object) -> int:
-            first, second = cast(_BookItem, left), cast(_BookItem, right)
-            if key == constants.SORT_LAST_READ \
-                    and (first.read is None) != (second.read is None):
-                # Books never read come last, whichever way the order
-                # runs: they have no time to sort by.
-                return 1 if first.read is None else -1
-            if key == constants.SORT_FILE_MODIFIED \
-                    and (first.modified is None) != (second.modified is None):
-                # So do books whose file is gone.
-                return 1 if first.modified is None else -1
-            answer = _BookArea._compare_books(key, first, second)
-            return answer if ascending else -answer
-
-        items = list(self._each_item())
-        if items:
-            # Handed over in the new order, for the sorter to find them
-            # sorted (see _in_order()); without a sorter meanwhile, which
-            # would put them back in the old one first.
-            self._covers.set_sorter(None)
-            self._covers.set_items(self._in_order(items))
-        self._covers.set_sorter(Gtk.CustomSorter.new(compare))
-
-    @staticmethod
-    def _compare_books(key: int, left: _BookItem, right: _BookItem) -> int:
-        """Order two covers by <key>, one of the SORT_ constants: the
-        name of the file, its size, the date the book was added, when its
-        file was last changed, how many pages it has, when it was last
-        read, the place it was given by hand, or else the whole path.  A book with
-        no place by hand comes after those that have one.
-
-        Covers the key cannot tell apart - books added in one go, each
-        series' "Volume 1" - are put in order by their paths, rather than
-        left in whatever order the view held them in.
-        """
-        answer = 0
-        if key == constants.SORT_NAME:
-            answer = tools.cmp(left.name_key, right.name_key)
-        elif key == constants.SORT_SIZE:
-            answer = tools.cmp(left.size, right.size)
-        elif key == constants.SORT_LAST_MODIFIED:
-            answer = tools.cmp(left.added, right.added)
-        elif key == constants.SORT_FILE_MODIFIED:
-            answer = tools.cmp(left.modified or 0, right.modified or 0)
-        elif key == constants.SORT_PAGES:
-            answer = tools.cmp(left.pages, right.pages)
-        elif key == constants.SORT_LAST_READ:
-            answer = tools.cmp(left.read or '', right.read or '')
-        elif key == constants.SORT_HAND:
-            answer = tools.cmp((left.position is None, left.position or 0),
-                               (right.position is None, right.position or 0))
-        if answer:
-            return answer
-        return tools.cmp(left.path_key, right.path_key)
-
-    @staticmethod
-    def _in_order(items: list[_BookItem]) -> list[_BookItem]:
-        """<items> in the order set_sort_order()'s sorter puts them in,
-        sorted by Python on keys rather than by GTK one pair at a time.
-
-        The order the view is handed them in is what GTK sorts: its
-        sort takes runs already in order as they come, and needs one
-        comparison per cover for a list that is sorted already, where
-        10000 covers in the database's order took 58409, each a call
-        from GTK into Python.
-        """
-        key = prefs['lib sort key']
-        descending = prefs['lib sort order'] != constants.SORT_ASCENDING
-
-        def value(item: _BookItem) -> object:
-            if key == constants.SORT_NAME:
-                return item.name_key
-            if key == constants.SORT_SIZE:
-                return item.size
-            if key == constants.SORT_LAST_MODIFIED:
-                return item.added
-            if key == constants.SORT_FILE_MODIFIED:
-                return item.modified or 0
-            if key == constants.SORT_PAGES:
-                return item.pages
-            if key == constants.SORT_LAST_READ:
-                return item.read or ''
-            if key == constants.SORT_HAND:
-                return (item.position is None, item.position or 0)
-            return 0
-
-        def unknown(item: _BookItem) -> bool:
-            # Last whichever way the order runs, as in compare().
-            return (key == constants.SORT_LAST_READ and item.read is None
-                    or key == constants.SORT_FILE_MODIFIED
-                    and item.modified is None)
-
-        known = [item for item in items if not unknown(item)]
-        rest = [item for item in items if unknown(item)]
-        for part in (known, rest):
-            part.sort(key=lambda item: (value(item), item.path_key),
-                      reverse=descending)
-        return known + rest
+        self._covers.set_sorter(_cover_sorter(
+            prefs['lib sort key'],
+            prefs['lib sort order'] != constants.SORT_ASCENDING))
 
     def _sort_key_changed(self, action: Gio.SimpleAction,
                           value: GLib.Variant) -> None:
