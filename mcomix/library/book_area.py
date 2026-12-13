@@ -2202,10 +2202,10 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                 and Gdk.keyval_to_lower(keyval) == Gdk.KEY_c:
             self._copy_selected()
             return Gdk.EVENT_STOP
-        # As a page is renamed in the main window.
+        # As a page is renamed in the main window, and with SHIFT as
+        # the book is there: a cover has no pages to tell apart from it.
         if keyval == Gdk.KEY_F2 and not state & (
-                Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK
-                | Gdk.ModifierType.SHIFT_MASK):
+                Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK):
             self.rename_selected()
             return Gdk.EVENT_STOP
         # CTRL+Enter opens the book as one opened by hand: Next and

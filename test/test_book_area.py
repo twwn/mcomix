@@ -2596,12 +2596,16 @@ class RenameFromLibraryTest(_OneBookAreaTest):
         self.area.rename_selected()
         self.ask.assert_not_called()
 
-    def test_f2_renames(self):
-        with unittest.mock.patch.object(self.area,
-                                        'rename_selected') as rename:
-            self.assertEqual(Gdk.EVENT_STOP, self.area._key_press(
-                None, Gdk.KEY_F2, 0, Gdk.ModifierType(0)))
-        rename.assert_called_once_with()
+    def test_f2_and_shift_f2_rename(self):
+        """SHIFT+F2 renames the book in the main window, F2 its page; a
+        cover is the book, and SHIFT+F2 did nothing over one."""
+        for state in (Gdk.ModifierType(0), Gdk.ModifierType.SHIFT_MASK):
+            with self.subTest(state=state), \
+                    unittest.mock.patch.object(self.area,
+                                               'rename_selected') as rename:
+                self.assertEqual(Gdk.EVENT_STOP, self.area._key_press(
+                    None, Gdk.KEY_F2, 0, state))
+                rename.assert_called_once_with()
 
     def test_the_menu_offers_it_for_one_book_only(self):
         assert_offered_once_a_book_is_selected(self, self.area, 'rename')
