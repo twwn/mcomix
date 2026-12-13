@@ -955,6 +955,15 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         """Give the keyboard to the covers."""
         self._covers.grab_focus()
 
+    def when_laid_out(self, callback: Callable[[], None]) -> None:
+        """Call <callback> once the covers have been laid out, as
+        ThumbnailGridView.when_laid_out() does, unless the area has
+        been closed by then."""
+        def call() -> None:
+            if not self._closed:
+                callback()
+        self._covers.when_laid_out(call)
+
     def take_keyboard(self) -> None:
         """Give the keyboard to the covers, the first picked out where
         none is, so that the keys moving among them start from it."""

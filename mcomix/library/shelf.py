@@ -259,14 +259,19 @@ class Shelf(Gtk.Box):
         self._search.grab_focus()
 
     def take_keyboard(self) -> None:
-        """Give the keyboard to the covers, if there are any and no text
-        field has it.
+        """Give the keyboard to the covers once they are laid out, if
+        the shelf still shows them then and no text field has it.
 
         Shown at start or once a book closes, the covers had no focus,
         and the keys that move among them were the window's, which
-        turned pages there were not.
+        turned pages there were not.  Given it before they are laid
+        out, they are made three times as slowly: see
+        ThumbnailGridView.when_laid_out().
         """
-        if (self.book_area.get_visible()
+        self.book_area.when_laid_out(self._take_keyboard)
+
+    def _take_keyboard(self) -> None:
+        if (self.get_visible() and self.book_area.get_visible()
                 and not isinstance(self.main_window.get_focus(), Gtk.Text)):
             self.book_area.take_keyboard()
 

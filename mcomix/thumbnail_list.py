@@ -934,6 +934,9 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         # One until the view knows how wide it and its cells are: see
         # do_size_allocate().
         self.set_max_columns(1)
+        #: Whether the view has been given its size; see when_laid_out().
+        self._laid_out = False
+        self._after_layout: list[Callable[[], None]] = []
 
     def do_size_allocate(self, width: int, height: int,
                          baseline: int) -> None:
@@ -948,6 +951,32 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         """
         self._fit_columns(width)
         Gtk.GridView.do_size_allocate(self, width, height, baseline)
+        if not self._laid_out and width > 0:
+            self._laid_out = True
+            if self._after_layout:
+                # Not from within the layout, which they may change.
+                GLib.idle_add(self._call_after_layout)
+
+    def when_laid_out(self, callback: Callable[[], None]) -> None:
+        """Call <callback> once the view has been given its size, and
+        its cells made for as many columns as fit: at once if it has
+        been, otherwise from an idle after that.
+
+        For the keyboard focus: given it before, GTK took three times
+        as long to make those cells, 62 ms against 22 at 1200 pixels,
+        and the library's start waited 55 ms more for its first cover.
+        """
+        if self._laid_out:
+            callback()
+        else:
+            self._after_layout.append(callback)
+
+    def _call_after_layout(self) -> bool:
+        """Call what waited for the view to be laid out."""
+        waiting, self._after_layout = self._after_layout, []
+        for callback in waiting:
+            callback()
+        return GLib.SOURCE_REMOVE
 
     def _fit_columns(self, width: int) -> None:
         """Let the view have as many columns as <width> holds cells,

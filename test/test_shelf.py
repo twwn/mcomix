@@ -17,6 +17,7 @@ from mcomix import bookmark_backend
 from mcomix import constants
 from mcomix import keybindings
 from mcomix.library import backend
+from mcomix.library import book_area
 from mcomix.library import shelf
 from mcomix.preferences import prefs
 
@@ -443,6 +444,29 @@ class ShelfKeysTest(_ShelfWindowTest):
         self.window.set_focus(None)
         self.assertEqual(Gdk.EVENT_STOP, self._press(Gdk.KEY_Down))
         self.assertEqual(1, len(self.executed))
+
+
+class ShelfStartTest(_ShelfWindowTest):
+
+    def test_the_covers_take_the_keyboard_once_laid_out(self):
+        """Given it before, while GTK made their cells for the columns
+        that fit, they were made three times as slowly, and the start
+        waited 55 ms more for its first cover in a library of 2000."""
+        for path in self.books:
+            backend.LibraryBackend().add_book(path)
+        columns = []
+        real = book_area._BookArea.take_keyboard
+
+        def take_keyboard(area):
+            columns.append(area._covers.get_max_columns())
+            real(area)
+
+        with unittest.mock.patch.object(book_area._BookArea,
+                                        'take_keyboard', take_keyboard):
+            self._window()
+            self.assertTrue(wait_for(self.window.shelf_has_focus))
+        self.assertEqual(1, len(columns))
+        self.assertGreater(columns[0], 1)
 
 
 class ShelfDrawnAgainTest(_ShelfWindowTest):
