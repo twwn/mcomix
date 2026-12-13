@@ -199,6 +199,11 @@ def _size_key(info: Gio.FileInfo) -> int:
 #: When a recent file was last used, as the desktop noted it.
 _USED = 'mcomix::used'
 
+#: The recent files, as a place on the way back or forward.
+_RECENT = 'recent:///'
+#: How many places Back goes back through.
+_HISTORY_LENGTH = 100
+
 
 def _shown_time(info: Gio.FileInfo) -> GLib.DateTime | None:
     """When the Modified column says <info>'s file was changed: for a
@@ -1447,6 +1452,14 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         #: The files used of late, shown in place of a folder.
         self._recent = Gio.ListStore(item_type=Gio.FileInfo)
         self._showing_recent = False
+        #: The places shown before the one shown now, the last the
+        #: latest, and those left by going back: folders by their path,
+        #: and _RECENT.
+        self._back: list[str] = []
+        self._forward: list[str] = []
+        #: Whether Back or Forward is going to a place, which neither
+        #: list takes as a new way ahead.
+        self._travelling = False
         #: Counts the listings of the recent files, which are looked up
         #: away from the main loop: one on a mount that no longer
         #: answers would otherwise hang the window.
@@ -1717,6 +1730,9 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         # takes CTRL+V and ".", goes to the entry first.
         bindings: list[tuple[str, Callable[[], object]]] = [
             ('<Alt>Up|<Alt>KP_Up', self.go_up),
+            # As a file manager binds them; GTK's chooser has neither.
+            ('<Alt>Left|<Alt>KP_Left|Back', self.go_back),
+            ('<Alt>Right|<Alt>KP_Right|Forward', self.go_forward),
             ('<Alt>Down|<Alt>KP_Down', self.go_down),
             ('<Alt>Home|<Alt>KP_Home', self.go_home),
             ('<Alt>d', self.go_desktop),
@@ -1738,6 +1754,13 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
                 Gtk.ShortcutTrigger.parse_string(trigger),
                 Gtk.CallbackAction.new(self._shortcut(act))))
         self.add_controller(keys)
+        # The mouse's back and forward buttons, before the list or the
+        # places take the press.
+        for button, act in ((8, self.go_back), (9, self.go_forward)):
+            click = Gtk.GestureClick(button=button)
+            click.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+            click.connect('pressed', self._travel_pressed, act)
+            self.add_controller(click)
 
     def do_realize(self) -> None:
         Gtk.Box.do_realize(self)
@@ -2071,6 +2094,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         self.stop_search()
         if current is not None and current.equal(folder):
             return
+        self._leaving()
         self._to_select = []
         self._renamed = None
         self._name_keys.clear()
@@ -2094,6 +2118,8 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         where the desktop keeps none."""
         if not recent_files_enabled():
             return
+        if not self._showing_recent:
+            self._leaving()
         self._to_select = []
         self._renamed = None
         self.stop_search()
@@ -2228,6 +2254,63 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
                                Gio.FileQueryInfoFlags.NONE,
                                GLib.PRIORITY_DEFAULT, query, answered, None)
         return True
+
+    def _place(self) -> str | None:
+        """Where the browser is: the folder shown, _RECENT, or None
+        before anything is shown."""
+        return _RECENT if self._showing_recent else self.get_current_folder()
+
+    def _leaving(self) -> None:
+        """Note the place shown, which is about to be left, as the way
+        back; going somewhere new ends the way forward."""
+        if self._travelling:
+            return
+        place = self._place()
+        if place is None:
+            return
+        if not self._back or self._back[-1] != place:
+            self._back.append(place)
+            del self._back[:-_HISTORY_LENGTH]
+        self._forward.clear()
+
+    def go_back(self) -> None:
+        """Show the place shown before this one."""
+        self._travel(self._back, self._forward)
+
+    def go_forward(self) -> None:
+        """Show the place Back left."""
+        self._travel(self._forward, self._back)
+
+    def _travel(self, source: list[str], other: list[str]) -> None:
+        """Show the last place on <source>, the one shown now going on
+        <other>.  Back into the folder above has the folder left
+        selected, as Alt+Up has."""
+        while source and source[-1] == _RECENT \
+                and not recent_files_enabled():
+            source.pop()
+        if not source:
+            return
+        place = source.pop()
+        here = self._place()
+        if here is not None:
+            other.append(here)
+        self._travelling = True
+        try:
+            if place == _RECENT:
+                self.show_recent()
+            elif here not in (None, _RECENT) \
+                    and os.path.dirname(here) == place:
+                self._show_selected(here)
+            else:
+                self.set_current_folder(place)
+        finally:
+            self._travelling = False
+
+    def _travel_pressed(self, gesture: Gtk.GestureClick, _presses: int,
+                        _x: float, _y: float,
+                        act: Callable[[], None]) -> None:
+        gesture.set_state(Gtk.EventSequenceState.CLAIMED)
+        act()
 
     def go_up(self) -> None:
         """Show the folder above, with the one just left selected."""

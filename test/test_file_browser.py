@@ -255,6 +255,62 @@ class FileBrowserTest(_BrowserCase):
         self.assertTrue(wait_for(
             lambda: self.browser.get_selected_paths() == [inner]))
 
+    def test_back_and_forward_go_through_the_places_shown(self):
+        self._make('a/', 'b/', 'c/')
+        a, b, c = (os.path.join(self.folder, name) for name in 'abc')
+        for folder in (a, b):
+            self._show(folder)
+        self._shortcut('<Alt>Left')
+        self.assertEqual(a, self.browser.get_current_folder())
+        self._shortcut('<Alt>Left')
+        self.assertEqual(a, self.browser.get_current_folder())
+        self._shortcut('<Alt>Right')
+        self.assertEqual(b, self.browser.get_current_folder())
+        self._shortcut('<Alt>Right')
+        self.assertEqual(b, self.browser.get_current_folder())
+        # Going somewhere new ends the way forward.
+        self._shortcut('<Alt>Left')
+        self._show(c)
+        self._shortcut('<Alt>Right')
+        self.assertEqual(c, self.browser.get_current_folder())
+        self._shortcut('<Alt>Left')
+        self.assertEqual(a, self.browser.get_current_folder())
+
+    def test_back_into_the_folder_above_selects_the_folder_left(self):
+        self._make('inner/')
+        inner = os.path.join(self.folder, 'inner')
+        self._show()
+        self._show(inner)
+        self._shortcut('<Alt>Left')
+        self.assertEqual(self.folder, self.browser.get_current_folder())
+        self.assertTrue(wait_for(
+            lambda: self.browser.get_selected_paths() == [inner]))
+
+    def test_back_goes_to_the_recent_files_too(self):
+        with mock.patch.object(file_browser, 'recent_files_enabled',
+                               return_value=True):
+            self.browser.recent_manager = Gtk.RecentManager(
+                filename=os.path.join(self.tmp_dir, 'recent.xbel'))
+            self.browser.show_recent()
+            self._show()
+            self._shortcut('<Alt>Left')
+            self.assertTrue(self.browser.is_recent())
+            self._shortcut('<Alt>Right')
+            self.assertEqual(self.folder, self.browser.get_current_folder())
+
+    def test_the_mouse_s_back_and_forward_buttons_go_back_and_forward(self):
+        self._make('a/')
+        a = os.path.join(self.folder, 'a')
+        self._show()
+        self._show(a)
+        clicks = {controller.get_button(): controller
+                  for controller in self.browser.observe_controllers()
+                  if isinstance(controller, Gtk.GestureClick)}
+        clicks[8].emit('pressed', 1, 0.0, 0.0)
+        self.assertEqual(self.folder, self.browser.get_current_folder())
+        clicks[9].emit('pressed', 1, 0.0, 0.0)
+        self.assertEqual(a, self.browser.get_current_folder())
+
     def test_the_keys_of_gtks_chooser_go_where_it_goes(self):
         self._make('inner/', 'inner/deeper/')
         deeper = os.path.join(self.folder, 'inner', 'deeper')
