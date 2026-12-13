@@ -112,6 +112,53 @@ class EnhanceDialogTest(MComixTest):
         self.assertTrue(
             self.window.actiongroup.get_action('invert_color').get_active())
 
+    def test_each_control_sets_its_enhancement_and_save_keeps_it(self):
+        dialog = self._opened()
+        enhancer = self.window.enhancer
+        dialog._autocontrast_button.set_active(True)
+        pump()
+        # Ticked alone, without a slider moving after it.
+        self.assertTrue(enhancer.autocontrast)
+        # Automatic contrast leaves the contrast slider nothing to do.
+        self.assertFalse(dialog._contrast_scale.get_sensitive())
+        dialog._contrast_scale.set_value(0.25)
+        dialog._saturation_scale.set_value(-0.5)
+        dialog._sharpness_scale.set_value(0.75)
+        pump()
+        self.assertEqual((1.25, 0.5, 1.75), (
+            enhancer.contrast, enhancer.saturation, enhancer.sharpness))
+        dialog.response(Response.APPLY)
+        pump()
+        self.assertEqual((1.25, 0.5, 1.75, True), (
+            prefs['contrast'], prefs['saturation'], prefs['sharpness'],
+            prefs['auto contrast']))
+        dialog._autocontrast_button.set_active(False)
+        pump()
+        self.assertTrue(dialog._contrast_scale.get_sensitive())
+
+    def test_the_dialog_opens_at_the_enhancements_in_force(self):
+        """The sliders show what the page is drawn with, and moving one
+        leaves the others' enhancements as they were."""
+        enhancer = self.window.enhancer
+        (enhancer.brightness, enhancer.contrast, enhancer.saturation,
+         enhancer.sharpness, enhancer.gamma) = (1.5, 1.25, 0.5, 1.75, 2.0)
+        enhancer.autocontrast = enhancer.invert_color = True
+        dialog = self._opened()
+        self.assertEqual((0.5, 0.25, -0.5, 0.75, 1.0), tuple(
+            scale.get_value() for scale in (
+                dialog._brightness_scale, dialog._contrast_scale,
+                dialog._saturation_scale, dialog._sharpness_scale,
+                dialog._gamma_scale)))
+        self.assertTrue(dialog._autocontrast_button.get_active())
+        self.assertTrue(dialog._invert_color_button.get_active())
+        self.assertFalse(dialog._contrast_scale.get_sensitive())
+        dialog._saturation_scale.set_value(0.0)
+        pump()
+        self.assertEqual((1.5, 1.25, 1.0, 1.75, 2.0, True, True), (
+            enhancer.brightness, enhancer.contrast, enhancer.saturation,
+            enhancer.sharpness, enhancer.gamma, enhancer.autocontrast,
+            enhancer.invert_color))
+
     def test_the_gamma_slider_sets_a_ratio_either_side_of_one(self):
         """The slider runs -1 to 1, as the others do; gamma is 2 to that
         power, so that halving and doubling lie as far from 1."""
