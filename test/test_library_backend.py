@@ -350,6 +350,46 @@ class CoverSweepTest(OpenLibraryTest):
         self.assertEqual(0, self._sweep())
         self.assertTrue(os.path.exists(own))
 
+    def _old_store(self):
+        """The thumbnail store an older MComix kept in the data folder
+        on Windows, with one thumbnail in each of two sizes, as the
+        store in use names them, and a file named otherwise."""
+        store = os.path.join(constants.DATA_DIR, '.thumbnails')
+        name = os.path.basename(self.covers._stored_paths(self.book)[0])
+        made = []
+        for size in ('normal', 'large'):
+            os.makedirs(os.path.join(store, size))
+            made.append(os.path.join(store, size, name))
+            with open(made[-1], 'wb'):
+                pass
+        other = os.path.join(store, 'large', 'notes.txt')
+        with open(other, 'w'):
+            pass
+        return store, made, other
+
+    def test_the_thumbnail_store_older_versions_kept_in_the_data_folder_goes(self):
+        """On Windows it moved out of the roaming profile, and was left
+        where it was: its thumbnails go, whatever their age, and so do
+        its folders once nothing else is in them."""
+        store, made, other = self._old_store()
+        self.assertEqual(2, self._sweep())
+        self.assertEqual([False, False], list(map(os.path.exists, made)))
+        self.assertTrue(os.path.exists(other))
+        self.assertFalse(os.path.exists(os.path.join(store, 'normal')))
+        os.remove(other)
+        os.utime(os.path.join(
+            os.path.dirname(constants.LIBRARY_COVERS_SIZED_PATH),
+            'library_covers_swept'), (0, 0))
+        self.assertEqual(0, self._sweep())
+        self.assertFalse(os.path.exists(store))
+
+    def test_where_that_store_is_the_one_in_use_it_stays(self):
+        constants.THUMBNAIL_PATH = os.path.join(
+            constants.DATA_DIR, '.thumbnails', 'normal')
+        store, made, other = self._old_store()
+        self.assertEqual(0, self._sweep())
+        self.assertEqual([True, True], list(map(os.path.exists, made)))
+
     def test_once_a_day(self):
         """MComix starts once per window, many times a day."""
         self.assertIsNotNone(self.library.sweep_covers())

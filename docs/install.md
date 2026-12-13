@@ -30,7 +30,7 @@ It is also in Settings, Default apps, where you can make it the default.
 The installer changes no default itself.
 A newer version's installer replaces the installed one.
 
-Uninstalling keeps your preferences, library and bookmarks in `%APPDATA%\MComix`; delete that folder to remove them too.
+Uninstalling keeps your preferences, library and bookmarks in `%APPDATA%\MComix`, and thumbnails in `%LOCALAPPDATA%\MComix`; delete those folders to remove them too.
 
 ## Linux
 

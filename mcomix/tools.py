@@ -236,14 +236,19 @@ def get_data_directory() -> str:
 def get_cache_directory() -> str:
     """Return the path to MComix' own cache, of what it keeps only to be
     quicker and can make again. On UNIX, this will be
-    $XDG_CACHE_HOME/mcomix, on Windows it will be the same directory as
-    get_data_directory().
+    $XDG_CACHE_HOME/mcomix, on Windows %LOCALAPPDATA%/MComix: a roaming
+    profile copies %APPDATA% from machine to machine, which is no place
+    for files that can be made again on each, and grow with the
+    library.  Without %LOCALAPPDATA% it is get_data_directory().
 
     See http://standards.freedesktop.org/basedir-spec/latest/ for more
     information on the $XDG_CACHE_HOME environmental variable.
     """
     if sys.platform == 'win32':
-        return get_data_directory()
+        local = os.environ.get('LOCALAPPDATA')
+        if not local:
+            return get_data_directory()
+        return os.path.join(local, 'MComix')
     else:
         base_path = _xdg_base('XDG_CACHE_HOME', '.cache')
         return os.path.join(base_path, 'mcomix')
@@ -251,12 +256,13 @@ def get_cache_directory() -> str:
 
 def get_thumbnail_directory() -> str:
     """Return the path to the MComix thumbnail directory. On UNIX, this will
-    be in $XDG_CACHE_HOME. On Windows, DATA_DIR will be used. Refer to
+    be in $XDG_CACHE_HOME. On Windows, it is in get_cache_directory(),
+    where no other program looks. Refer to
     https://specifications.freedesktop.org/thumbnail/latest/directory.html
     for more information.
     """
     if sys.platform == 'win32':
-        cache_dir = os.path.join(get_data_directory(), '.thumbnails')
+        cache_dir = os.path.join(get_cache_directory(), 'thumbnails')
     else:
         cache_dir = os.path.join(_xdg_base('XDG_CACHE_HOME', '.cache'),
                                  'thumbnails')

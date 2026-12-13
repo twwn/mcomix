@@ -405,25 +405,44 @@ class TestWindowsDirectories(unittest.TestCase):
     checked here with ntpath's expandvars, which is what os.path is
     there: posixpath's leaves %APPDATA% as it is."""
 
+    ROAMING = '/Users/reader/AppData/Roaming'
+    LOCAL = '/Users/reader/AppData/Local'
+
     def test_everything_goes_into_mcomix_under_appdata(self):
-        roaming = '/Users/reader/AppData/Roaming'
+        """The settings and the data roam; the cache, which can be made
+        again on each machine, stays on this one."""
+        roaming, local = self.ROAMING, self.LOCAL
         with mock.patch.object(sys, 'platform', 'win32'), \
                 mock.patch.object(os.path, 'expandvars', ntpath.expandvars), \
-                mock.patch.dict(os.environ, {'APPDATA': roaming}):
+                mock.patch.dict(os.environ, {'APPDATA': roaming,
+                                             'LOCALAPPDATA': local}):
             self.assertEqual(os.path.join(roaming, 'MComix'),
                              tools.get_config_directory())
             self.assertEqual(os.path.join(roaming, 'MComix'),
                              tools.get_data_directory())
-            self.assertEqual(os.path.join(roaming, 'MComix'),
+            self.assertEqual(os.path.join(local, 'MComix'),
                              tools.get_cache_directory())
             self.assertEqual(
-                os.path.join(roaming, 'MComix', '.thumbnails', 'normal'),
+                os.path.join(local, 'MComix', 'thumbnails', 'normal'),
                 tools.get_thumbnail_directory())
             # The profile itself, where the choosers open: the MComix
             # folder in it is where the settings were before %APPDATA%,
             # and is moved away at the first start.
             self.assertEqual(os.path.expanduser('~'),
                              tools.get_home_directory())
+
+
+    def test_without_localappdata_the_cache_is_the_data_folder(self):
+        roaming = self.ROAMING
+        with mock.patch.object(sys, 'platform', 'win32'), \
+                mock.patch.object(os.path, 'expandvars', ntpath.expandvars), \
+                mock.patch.dict(os.environ, {'APPDATA': roaming}):
+            os.environ.pop('LOCALAPPDATA', None)
+            self.assertEqual(os.path.join(roaming, 'MComix'),
+                             tools.get_cache_directory())
+            self.assertEqual(
+                os.path.join(roaming, 'MComix', 'thumbnails', 'normal'),
+                tools.get_thumbnail_directory())
 
 
 class TestThreadCount(unittest.TestCase):

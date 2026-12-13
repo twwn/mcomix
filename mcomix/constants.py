@@ -24,8 +24,7 @@ LASTPAGE_DATABASE_PATH = os.path.join(DATA_DIR, 'lastreadpage.db')
 # cover again, and the others only at the cost of reading every book, so
 # a cache cleaner must not take them.
 LIBRARY_COVERS_PATH = os.path.join(DATA_DIR, 'library_covers')
-# The library's covers as last drawn: see Thumbnailer.sized().  Named so
-# on Windows too, where the cache is the data directory.
+# The library's covers as last drawn: see Thumbnailer.sized().
 LIBRARY_COVERS_SIZED_PATH = os.path.join(CACHE_DIR, 'library_covers_sized')
 PREFERENCE_PATH = os.path.join(CONFIG_DIR, 'preferences.conf')
 KEYBINDINGS_CONF_PATH = os.path.join(CONFIG_DIR, 'keybindings.conf')

@@ -975,10 +975,12 @@ class _LibraryBackend:
         records when.
 
         The books are read here, on the calling thread; the files are
-        looked at by the function.  It takes as well what an MComix
-        before 26.12 kept of drawn covers in the data folder, which
-        moved to the cache folder then and was left behind, where the
-        two are not the same folder (on Windows they are).
+        looked at by the function.  It takes as well what older
+        versions kept in the data folder of what has since moved to the
+        cache folder, and was left behind: the drawn covers, which an
+        MComix before 26.12 kept there, and on Windows the thumbnail
+        store, which a later one moved out of the roaming profile.
+        Either goes only where it is not the folder in use.
         """
         now = time.time()
         stamp = os.path.join(
@@ -1002,20 +1004,39 @@ class _LibraryBackend:
         kept: list[str] = self.fetchall('select path from book')
         before = now - thumbnail_tools.SWEEP_AFTER
         covers = self._covers()
-        left = os.path.join(constants.DATA_DIR, 'library_covers_sized')
-        obsolete = (None if os.path.normcase(os.path.abspath(left))
-                    == os.path.normcase(os.path.abspath(
-                        constants.LIBRARY_COVERS_SIZED_PATH)) else left)
+
+        def left_behind(left: str, in_use: str) -> str | None:
+            return (None if os.path.normcase(os.path.abspath(left))
+                    == os.path.normcase(os.path.abspath(in_use)) else left)
+        obsolete = left_behind(
+            os.path.join(constants.DATA_DIR, 'library_covers_sized'),
+            constants.LIBRARY_COVERS_SIZED_PATH)
+        old_store = left_behind(
+            os.path.join(constants.DATA_DIR, '.thumbnails'),
+            os.path.dirname(constants.THUMBNAIL_PATH))
+
+        def empty(folder: str) -> int:
+            # Every file in it named as a stored picture, whatever its
+            # age: nothing reads it.
+            removed = thumbnail_tools.Thumbnailer(
+                dst_dir=folder, sized_dir=folder).sweep((), float('inf'))
+            with contextlib.suppress(OSError):
+                os.rmdir(folder)
+            return removed
 
         def sweep() -> int:
             removed = covers.sweep(kept, before)
             if obsolete is not None:
-                # Every file in it, whatever its age: nothing reads it.
-                removed += thumbnail_tools.Thumbnailer(
-                    dst_dir=obsolete, sized_dir=obsolete).sweep(
-                        (), float('inf'))
+                removed += empty(obsolete)
+            if old_store is not None:
+                # One folder per size, as in the store in use.
                 with contextlib.suppress(OSError):
-                    os.rmdir(obsolete)
+                    with os.scandir(old_store) as entries:
+                        sizes = [entry.path for entry in entries
+                                 if entry.is_dir(follow_symlinks=False)]
+                    for size in sizes:
+                        removed += empty(size)
+                    os.rmdir(old_store)
             if removed:
                 log.debug('Removed %d stored covers no book has.', removed)
             return removed
