@@ -59,6 +59,15 @@ class CursorHandlerTest(unittest.TestCase):
         self.handler.set_cursor_type(object())
         self.assertEqual([None], self.window.drawn)
 
+    def test_a_move_of_the_pointer_keeps_the_cursor_asked_for(self):
+        """The lens hides the pointer, and every move refreshes it."""
+        self.handler.auto_hide_on()
+        self.handler.set_cursor_type(constants.NO_CURSOR)
+        self.window.drawn.clear()
+        self.handler.refresh()
+        self.assertEqual(1, len(self.window.drawn))
+        self.assertEqual('none', self.window.drawn[0].get_name())
+
     def test_being_busy_shows_the_wait_cursor(self):
         self.handler.set_busy(True)
         self.assertEqual(constants.WAIT_CURSOR, self.handler._current_cursor)

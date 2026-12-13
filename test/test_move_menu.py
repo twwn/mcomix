@@ -238,6 +238,18 @@ class MoveToMenuTest(_MoveMenuTest):
 
         self.assertEqual(self._destinations(menu.model), [moved])
 
+    def test_a_rebuilt_menu_offers_each_directory_once(self):
+        """The menu is rebuilt for every book opened or closed; the
+        entries of the last build go first."""
+        menu = self._menu()
+        moved = self._directory('moved')
+        menu.remember(moved)
+
+        menu.update()
+        menu.update()
+
+        self.assertEqual(self._destinations(menu.model), [moved])
+
     def test_a_released_menu_holds_no_actions(self):
         menu = self._menu()
 
@@ -377,5 +389,15 @@ class BooksMoveToMenuTest(_MoveMenuTest):
 
         self.assertEqual(self._destinations(menu.model),
                          [os.path.join(self.tmp_dir, 'opened')])
+
+    def test_a_folder_chosen_moves_the_selected_books_there(self):
+        target = self._directory('target')
+        menu = self._books_menu([self._file('books', 'a.cbz')])
+        menu.update()
+
+        menu._actions.lookup_action('move').activate(
+            GLib.Variant.new_bytestring(os.fsencode(target)))
+
+        self.assertEqual([target], self.moved)
 
 # vim: expandtab:sw=4:ts=4

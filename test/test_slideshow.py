@@ -2,7 +2,7 @@
 
 import unittest.mock
 
-from gi.repository import GLib
+from gi.repository import GLib, Gtk
 
 from . import MComixTest, NORMAL_ZIP, pump, wait_for
 
@@ -74,15 +74,17 @@ class SlideshowTest(MComixTest):
         self.assertTrue(self.slideshow.is_running())
         self.assertTrue(self.action.get_active())
 
-    def test_starting_and_stopping_says_so_on_the_button(self):
+    def test_starting_and_stopping_says_so_on_the_button_and_in_the_title(self):
         self.action.set_active(True)
         self.assertTrue(self.slideshow.is_running())
         self.assertEqual(('media-playback-stop-symbolic', 'Stop slideshow'),
                          self._button())
+        self.assertIn('[SLIDESHOW]', self.window.get_title())
         self.action.set_active(False)
         self.assertFalse(self.slideshow.is_running())
         self.assertEqual(('media-playback-start-symbolic', 'Start slideshow'),
                          self._button())
+        self.assertNotIn('[SLIDESHOW]', self.window.get_title())
 
     def test_a_tick_turns_the_page_and_keeps_going(self):
         prefs['number of pixels to scroll per slideshow event'] = 0
@@ -136,6 +138,25 @@ class SlideshowTest(MComixTest):
         self.assertEqual(page, self.window.imagehandler.get_current_page())
         question.destroy()
         pump()
+        self.assertTrue(self.slideshow._next())
+        self.assertEqual(page + 1, self.window.imagehandler.get_current_page())
+
+    def test_a_tick_goes_on_under_a_window_that_asks_nothing(self):
+        """Only a modal window shown over the main window holds the
+        show: not one that is not modal, one put away, or one that is
+        another window's question."""
+        prefs['number of pixels to scroll per slideshow event'] = 0
+        loose = Gtk.Window(transient_for=self.window, modal=False)
+        hidden = Gtk.Window(transient_for=self.window, modal=True)
+        other = Gtk.Window()
+        others_question = Gtk.Window(transient_for=other, modal=True)
+        for window in (loose, hidden, other, others_question):
+            self.addCleanup(window.destroy)
+            window.present()
+        pump()
+        hidden.set_visible(False)
+        pump()
+        page = self.window.imagehandler.get_current_page()
         self.assertTrue(self.slideshow._next())
         self.assertEqual(page + 1, self.window.imagehandler.get_current_page())
 
