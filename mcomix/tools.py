@@ -54,11 +54,6 @@ Comparable = TypeVar('Comparable', bound=SupportsLessThan)
 NUMERIC_REGEXP = re.compile(r"\d+|\D+")  # Split into numerics and characters
 
 
-def cmp(a: Comparable, b: Comparable) -> int:
-    """ Forward port of Python2's cmp function """
-    return (b < a) - (a < b)
-
-
 #: A name's natural order key (see natural_key()).
 NaturalKey = tuple[str, tuple[int | str, ...], str]
 
