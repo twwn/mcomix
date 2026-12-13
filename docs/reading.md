@@ -4,95 +4,192 @@
 
 <sub>Shown: "The Potion of Flight", episode 1 of [Pepper&Carrot](https://www.peppercarrot.com/) by David Revoy, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled down.</sub>
 
+This page covers the window, opening books, moving through them, and how pages are shown.
+[Keyboard and mouse](shortcuts.md) lists every binding.
+
 ## The window
 
-- Menu bar and toolbar at the top, page thumbnails on the left, the page in the middle, status bar at the bottom.
+The menu bar and toolbar are at the top, page thumbnails on the left, the page in the middle and the status bar at the bottom.
+
+### Bars
+
 - "View → Toolbars" shows or hides the menubar, toolbar, statusbar, scrollbars and thumbnails.
-- Right-clicking the status bar picks the fields it shows, and copies the file name or the full path of the file being read.
-- The status bar's fields keep their place from page to page of a book.
-- The status bar's date is the picture's own, as the archive records it. A PDF or MOBI book records none, and shows the file's date.
 - "Hide all", in the same menu or the I key, puts them all away at once.
-- Fullscreen, the F key, hides them too while "Automatically hide all toolbars in fullscreen" is set.
-- Escape leaves fullscreen, and so does "Leave fullscreen" at the top of the right-click menu.
-- Moving the mouse in fullscreen shows a button in the upper right corner that leaves it too. It goes again with the pointer when the mouse rests, after "Hide the pointer after" in [Preferences](preferences.md#appearance-tab).
+- Right-clicking the status bar picks the fields it shows.
+- It also copies the file name, or the full path, of the file being read.
+- The status bar's fields keep their place from page to page of a book.
+- Its date is the picture's own, as the archive records it.
+- A PDF or MOBI book records none, and shows the file's date.
+
+### Fullscreen
+
+- The F key enters fullscreen. It hides the bars too while "Automatically hide all toolbars in fullscreen" is set.
+- Escape leaves fullscreen. So does "Leave fullscreen" at the top of the right-click menu.
+- Moving the mouse in fullscreen shows a button in the upper right corner that leaves it.
+- The button goes again with the pointer when the mouse rests, after "Hide the pointer after" in [Preferences](preferences.md#appearance-tab).
 - Where "Flip pages with a left click" is off, a double click on the page enters or leaves fullscreen.
-- The arrow keys scroll the page; PageDown and PageUp turn it.
+
+### Scrolling and the lens
+
+- The arrow keys scroll the page. PageDown and PageUp turn it.
 - Space and the mouse wheel scroll in reading order: across, down, across again, then to the next page.
-- [Keyboard and mouse](shortcuts.md) lists every binding.
 - L, or the middle mouse button, shows a magnifying lens.
-- The right-click menu leads with "Page": what can be done to the page it was opened on. The menu and that submenu leave out what cannot be done there. "Delete page" stands apart, below the rest.
-- "Properties", in the File menu and the right-click menu, describes the page and its archive, with series, volume, issue, title, year, writer, artist, publisher, genre, tags, characters, age rating and summary from a ComicInfo.xml. For a file opened through a symbolic link, "Link target" names the file it leads to.
-- "Go → Go to page" (G) lists the chapters a book names, where it names any, and goes to the one picked; typing in the list finds a chapter by any part of its title. An EPUB names them in its table of contents, a PDF in its outline, a ComicInfo.xml by the bookmarks of its pages.
-- "Go → Back" (CTRL+[) returns to the page a jump left. Jumps are Home, End, Go to page, a thumbnail, a bookmark and a random page; page turns are not remembered.
-  "Go → Forward" (CTRL+]) goes there again. Both forget their pages when another book opens.
-- "File → Open containing folder" shows the open file in the file manager. The right-click menu has it too.
-- "Skip this page", under "Page" in the right-click menu, passes an advertisement or a blank page over when the pages are turned. The book is not changed.
-  The page keeps its thumbnail, drawn faint; untick "Skip this page" there to read it again.
-- "Cover in the library", in the same menu, makes the page the book's cover in the [library](library.md). It is offered for books the library holds.
-- "File → Move to", also in the right-click menu, moves the open file or archive to another folder. The folder it is in is not offered, and picked with "Other folder…" moves nothing.
-  Where a file of that name is there already, the message offers "Rename" and "Replace".
-  "Rename" asks for a new name, starting with a free numbered one such as "Book (1).cbz". Typing a name a file holds offers "Replace" there too.
-  "Replace" writes over the file. Moving to another disk needs room for the whole book first. Such a move copies the book, and one that takes more than half a second shows its progress; "Cancel" leaves the book where it was.
-  Its place in the library, last page, bookmarks and recent-files entry follow it, and so do the turns and marks given to its pages.
-  Changes to its pages not yet written are offered to be saved first, as when it closes.
-- "File → Rename archive…" (SHIFT+F2), also in the right-click menu, renames the open archive in its folder.
-  It goes on at the same page, and what follows a moved book follows a renamed one.
-  A name typed without an extension keeps the old one. A name another file holds is refused.
-- "File → Free up space → Make pages smaller without loss…" writes the open archive again with each PNG or GIF page a lossless WebP and each JPEG page optimised where that is smaller, as [Free up space](free-up-space.md) does for the books selected there.
-  It is offered for an archive MComix can write back in its own format that has PNG or GIF pages, or JPEG pages where jpegtran is installed, and not for one opened with a password or split into volumes.
-- "Shrink oversized pages…" and "Repack as ZIP…" in the same submenu do to the open archive what the commands of those names in [Free up space](free-up-space.md) do.
-  Shrink is offered for an archive MComix can write back; Repack for any archive of files, a RAR or 7z too, which becomes a .cbz.
-  Neither is offered for a book opened with a password or split into volumes.
-- The three commands can be done in one go, through the ticks in their questions, as in the library.
-  Changes to the book's pages not yet written are offered to be saved first. The book is then opened again at the page being read, and its bookmarks, marks and turns follow the renamed pages.
+
+### The right-click menu
+
+- It leads with "Page": what can be done to the page it was opened on.
+- The menu and that submenu leave out what cannot be done there.
+- "Delete page" stands apart, below the rest.
+- Right-clicking a thumbnail in the sidebar opens the menu for its page.
+
+## Go to a page
+
+- "Go → Go to page" (G) lists the chapters a book names, where it names any, and goes to the one picked.
+- Typing in the list finds a chapter by any part of its title.
+- An EPUB names its chapters in its table of contents, a PDF in its outline, a ComicInfo.xml by the bookmarks of its pages.
+- "Go → Back" (CTRL+[) returns to the page a jump left.
+- "Go → Forward" (CTRL+]) goes there again.
+- Jumps are Home, End, Go to page, a thumbnail, a bookmark and a random page. Page turns are not remembered.
+- Both forget their pages when another book opens.
+- "Skip this page", under "Page" in the right-click menu, passes an advertisement or a blank page over when the pages are turned.
+- The book is not changed. The page keeps its thumbnail, drawn faint.
+- Untick "Skip this page" there to read the page again.
+- "Cover in the library", in the same menu, makes the page the book's cover in the [library](library.md).
+- It is offered for books the library holds.
+
+## The open book's file
+
+The File menu and the right-click menu act on the file being read.
+
+### Properties and folder
+
+- "Properties" describes the page and its archive.
+- It lists series, volume, issue, title, year, writer, artist, publisher, genre, tags, characters, age rating and summary from a ComicInfo.xml.
+- For a file opened through a symbolic link, "Link target" names the file it leads to.
+- "File → Open containing folder" shows the open file in the file manager.
+
+### Move to
+
+"File → Move to" moves the open file or archive to another folder.
+
+- The folder it is in is not offered, and "Other folder…" picked moves nothing.
+- Its place in the library, last page, bookmarks and recent-files entry follow it.
+- So do the turns and marks given to its pages.
+- Changes to its pages not yet written are offered to be saved first, as when it closes.
+- Moving to another disk needs room for the whole book first.
+- Such a move copies the book. One that takes more than half a second shows its progress, and "Cancel" leaves the book where it was.
+
+Where a file of that name is there already, the message offers "Rename" and "Replace".
+
+- "Rename" asks for a new name, starting with a free numbered one such as "Book (1).cbz".
+- Typing a name a file holds offers "Replace" there too.
+- "Replace" writes over the file.
+
+### Rename archive
+
+"File → Rename archive…" (SHIFT+F2) renames the open archive in its folder.
+
+- It goes on at the same page, and what follows a moved book follows a renamed one.
+- A name typed without an extension keeps the old one.
+- A name another file holds is refused.
+
+### Free up space
+
+"File → Free up space" has the three commands of [Free up space](free-up-space.md), done to the open archive.
+
+Command | Offered for
+--------|------------
+"Make pages smaller without loss…" | An archive MComix can write back in its own format that has PNG or GIF pages, or JPEG pages where jpegtran is installed
+"Shrink oversized pages…" | An archive MComix can write back
+"Repack as ZIP…" | Any archive of files, a RAR or 7z too, which becomes a .cbz
+
+- None is offered for a book opened with a password or split into volumes.
+- The three can be done in one go, through the ticks in their questions, as in the library.
+- Changes to the book's pages not yet written are offered to be saved first.
+- The book is then opened again at the page being read.
+- Its bookmarks, marks and turns follow the renamed pages.
 
 ## Opening books
 
-- CTRL+O opens the file chooser, described [below](#the-file-chooser); dropping files on the page opens them too.
-- An archive, PDF, DjVu, EPUB, AZW3 or KFX file opens as one book. RAR, 7z, LHA, PDF and DjVu need a helper: see [Install](install.md#requirements).
-- A TIFF of several pages, as a scanner saves a document, opens as a book of them when it is the file opened. A page whose dots are not square, as a fax's in standard resolution, is shown in its true shape. Next and Previous book do not go from one such TIFF to the next: a folder's TIFFs are its images.
-- A Kindle book in KFX shows its pages in the book's reading order, each at the largest size the book holds its picture in; a picture stored in tiles is put back together, and one in JPEG XR is shown where `JxrDecApp` is installed (see [Install](install.md#requirements)). Pages that are pages of an embedded PDF, as in print replicas, are rendered as a PDF is, where PyMuPDF or MuPDF is installed. A book with DRM does not open.
-  A book kept in several files, as a Kindle or the Kindle apps keep one, opens from any of them: the others are found beside it, or in the `.sdr` folder named after the main one. A folder of such parts lists the book once, as the part with its pages, and so does a watched folder in the library. So does a KFX-ZIP, which Calibre's KFX Input plugin gathers such files into.
-  A KFX book that reads right to left opens in manga mode, and "File → Properties" gives its title, year, authors and publisher. It lists them as a ComicInfo.xml.
-- An EPUB shows the pictures of its pages in the order of its spine, whatever they are called: a comic or manga made into an EPUB, fixed-layout from a store or converted from a CBZ. A chapter of text alone is no page, and an EPUB of text alone has none. A book with DRM does not open.
-  An EPUB whose pages turn from right to left opens in manga mode, and "File → Properties" gives its title, year, authors and publisher, as for KFX.
+CTRL+O opens the [file chooser](file-chooser.md).
+Dropping files on the page opens them too.
+
+### What opens
+
+- An archive, PDF, DjVu, EPUB, AZW3 or KFX file opens as one book.
+- RAR, 7z, LHA, PDF and DjVu need a helper: see [Install](install.md#requirements).
 - An image opens with every image in its folder; a folder opens its images.
 - A folder with no images opens its first archive.
-- With "Open a folder with the folders in it as one book" in the [preferences](preferences.md), a folder opens with the images of the folders in it as well. The title names each page from that folder down. Reopened by "Reopen the last book read" or "Save and quit", the book is that folder again; a bookmark opens the folder its page is in.
-- A picture whose name has no extension counts as an image: MComix reads what the file holds. One with an extension it does not read is left out.
 - Several files picked at once open as one book of just those.
-- CTRL+SHIFT+N and CTRL+SHIFT+P open the next and previous archive in the folder. Past its last archive they go on into the next folder, as "Go on into the next folder" in the [preferences](preferences.md) describes, while that is on.
-- For a book opened from the [library](library.md), they open the next and previous of the books it shows, and stop at the last.
-- "Go → Books in library order" (CTRL+SHIFT+L) switches such a book between the two while it is open. Off, they walk its folder in natural order, as after CTRL+Enter in the library. On, the library's books again. The book and its page stay.
-- With "Go → Shuffle books" on, they open the folder's archives, or the books the library shows, in random order instead, and so do page turns past either end of a book.
-  Next picks one not opened yet in this round; Previous goes back through the ones opened, and past the first picks one too.
-  Once every archive has had its turn, a new round starts. The folder is not left, unless it holds no other archive.
-- The unpacked pages of the two books closed last are kept until MComix closes, so going back to one does not unpack it again. They are dropped sooner where they would take more than half the free room in the folder books are unpacked in, and not kept for a book whose pages were changed or handed to an outside program.
-- CTRL+N and CTRL+P open the next and previous folder with a book, the same way.
-- CTRL+SHIFT+R or F5 reloads the book. If its file has been deleted, the next one in its folder opens instead, or the last one.
-- An encrypted archive asks for its password. MComix keeps it in memory until it closes, so reopening the book does not ask again. It is never written to disk, and forgotten when a page will not unpack with it.
+- A picture whose name has no extension counts as an image: MComix reads what the file holds.
+- One with an extension it does not read is left out.
+- With "Open a folder with the folders in it as one book" in the [preferences](preferences.md), a folder opens with the images of the folders in it as well.
+- The title names each page from that folder down.
+- "Reopen the last book read" and "Save and quit" bring back that folder again. A bookmark opens the folder its page is in.
+
+### TIFF
+
+- A TIFF of several pages, as a scanner saves a document, opens as a book of them when it is the file opened.
+- A page whose dots are not square, as a fax's in standard resolution, is shown in its true shape.
+- Next and Previous book do not go from one such TIFF to the next: a folder's TIFFs are its images.
+
+### Kindle books
+
+- A KFX book shows its pages in the book's reading order, each at the largest size the book holds its picture in.
+- A picture stored in tiles is put back together.
+- One in JPEG XR is shown where `JxrDecApp` is installed (see [Install](install.md#requirements)).
+- Pages that are pages of an embedded PDF, as in print replicas, are rendered as a PDF is, where PyMuPDF or MuPDF is installed.
+- A book with DRM does not open.
+- A book kept in several files, as a Kindle or the Kindle apps keep one, opens from any of them.
+- The others are found beside it, or in the `.sdr` folder named after the main one.
+- A folder of such parts lists the book once, as the part with its pages. So does a watched folder in the library, and so does a KFX-ZIP, which Calibre's KFX Input plugin gathers such files into.
+- A KFX book that reads right to left opens in manga mode.
+- "File → Properties" gives its title, year, authors and publisher, as it lists a ComicInfo.xml.
+
+### EPUB
+
+- An EPUB shows the pictures of its pages in the order of its spine, whatever they are called.
+- That suits a comic or manga made into an EPUB, fixed-layout from a store or converted from a CBZ.
+- A chapter of text alone is no page, and an EPUB of text alone has none.
+- A book with DRM does not open.
+- An EPUB whose pages turn from right to left opens in manga mode.
+- "File → Properties" gives its title, year, authors and publisher, as for KFX.
+
+### Passwords and volumes
+
+- An encrypted archive asks for its password.
+- MComix keeps it in memory until it closes, so reopening the book does not ask again.
+- It is never written to disk, and forgotten when a page will not unpack with it.
 - A RAR book in volumes (name.part1.rar, name.part2.rar, …) is read from its first volume.
-  Opening any other volume opens the whole book from name.part1.rar, if it is there.
+- Opening any other volume opens the whole book from name.part1.rar, if it is there.
 
-### The file chooser
+### Next and previous book
 
-"File → Open" and the library's "Add…" list files in a browser of MComix' own, with a preview beside it. Saving a page, the editor's "Save as" and "Import", "Move to → Other folder…" and choosing a folder use the desktop's own file dialog instead.
+- CTRL+SHIFT+N and CTRL+SHIFT+P open the next and previous archive in the folder.
+- Past its last archive they go on into the next folder, as "Go on into the next folder" in the [preferences](preferences.md) describes, while that is on.
+- CTRL+N and CTRL+P open the next and previous folder with a book, the same way.
+- For a book opened from the [library](library.md), they open the next and previous of the books it shows, and stop at the last.
+- "Go → Books in library order" (CTRL+SHIFT+L) switches such a book between the two while it is open.
+- Off, they walk its folder in natural order, as after CTRL+Enter in the library. On, they walk the library's books again.
+- The book and its page stay.
 
-- The places on the left go to recent files (unless the desktop's privacy settings turn them off), newest first, each with when it was used and its folder from the home folder down; the home folder and the desktop's usual folders, the bookmarks the desktop keeps, also as another program changes them while the file chooser is open, drives and network shares that are mounted, drives that are not, which are mounted when chosen, and the whole computer (on Windows, each drive). A right click on a place, or the menu key or SHIFT+F10, renames or removes a bookmark, bookmarks another place, copies its location, and unmounts or ejects a drive. A folder dropped on the places is bookmarked. ALT+P moves the focus to the places, and ALT+1 to ALT+0 go to the first ten bookmarks.
-- The buttons above the list are the folders down to the one shown, from the home folder for a folder in it, and from a mounted drive or share, by its name, for a folder on it; going up keeps the ones below it, to go back down. ALT+Up goes up one folder and ALT+Down back down one, ALT+Home goes to the home folder, ALT+D to the desktop folder (where there is one other than the home folder) and ALT+R to the recent files. ALT+Left, or the mouse's back button, goes back to the place shown before, with the folder left selected where it is the one above; ALT+Right, or the mouse's forward button, goes forward again.
-- CTRL+L, or typing `/`, `~` or `.` outside a text field, takes a path typed in, or a `file://` location pasted; CTRL+L again goes back to the folder buttons, and CTRL+V outside a text field takes the path copied. A file picked in the list while it is shown is named in it, and the name goes again where several are picked or a folder. Tab completes it as far as the names under it agree, as a shell does; Enter or Open shows a folder or opens a file. A folder that cannot be read says why in the list.
-- Typing a letter into the list, CTRL+F, ALT+S, or the magnifier beside the folder buttons searches, in their place until ESC, the same key again or the magnifier ends it: the folder shown is filtered at once, then the folders under it are searched too, eight levels down, not into another drive, mount or btrfs subvolume, and up to 2000 files. Each word is looked for on its own, in any order, case and accents aside: "batman 01" finds "Batman - 01". Down goes from the search into what it found, and Up off the top row goes back to the search.
-- The button beside the folder buttons shows the files as a grid of large icons, or thumbnails where the desktop keeps them, and back as a list. The next file chooser opens the same way, sorted the same, with hidden files shown or not; where GTK is installed with its settings, its own file dialogs share these choices.
-- The menu at the bottom picks which files are listed. A folder is always listed.
-- A right click on the list, or the menu key or SHIFT+F10, offers, for the files selected or else the folder shown: "Visit File" goes to where a file found or recent is; "Open With File Manager" shows a file or folder selected in its folder, or opens the folder shown; "Copy Location"; "Add to Bookmarks" adds a folder, or a file's folder, to the places. "Rename" renames the file selected; "Move to Trash" sends the files selected to the trash, and where they cannot go there "Delete" deletes them, asking first for each, with "Cancel" as the default. "Show Hidden Files" (CTRL+H) and "Sort Folders Before Files" are kept for the next file chooser. A right click on a column heading shows or hides the Size and Type columns, and the time beside the date under Modified.
-- A double click or Enter on a file opens it, and on a folder goes into it. A folder dropped on the list is shown; a file dropped there is selected in its folder, and with it the others dropped from that folder. A file dragged out of the list is copied, with the others selected where it is one of them: into a file manager, into a text field as its path, or onto the places. Several files can be selected with CTRL or SHIFT, and open as one book of just those, by Open or by Enter on one of them.
+### Shuffle
 
-The file chooser's preview shows:
+With "Go → Shuffle books" on, the keys above open the folder's archives, or the books the library shows, in random order.
+Page turns past either end of a book do too.
 
-- name and size, then a picture's size in pixels, or a book's page count and archive type;
-- for a book whose file list is encrypted, its type alone; no password is asked;
-- for an encrypted book, a padlock; for a file that will not load, the picture MComix shows for one;
-- for a folder, its first picture, its name and its page count.
+- Next picks one not opened yet in this round.
+- Previous goes back through the ones opened, and past the first picks one too.
+- Once every archive has had its turn, a new round starts.
+- The folder is not left, unless it holds no other archive.
+
+### Reload and kept pages
+
+- CTRL+SHIFT+R or F5 reloads the book.
+- If its file has been deleted, the next one in its folder opens instead, or the last one.
+- The unpacked pages of the two books closed last are kept until MComix closes, so going back to one does not unpack it again.
+- They are dropped sooner where they would take more than half the free room in the folder books are unpacked in.
+- They are not kept for a book whose pages were changed or handed to an outside program.
 
 ## Fit modes
 
@@ -106,7 +203,16 @@ Manual zoom | A | No scaling.
 
 No mode scales a small page up unless "View → Stretch small images" is on.
 
-"View → Crop borders" (O) cuts the plain margins off each page, so the drawing fills more of the window. A margin is the plain paper around the drawing. Dust and specks in it are cut with it. So are a scanner's dark edges, the paper's own edge and a spine's shadow, up to a tenth of the page in from its edge. A drawing that only shades off into the paper, as a gradient does, keeps that side whole. So does a page that would lose more than half its width or height. Animated pages are not cropped. The lens shows the cropped page; copying and saving a page take it whole. The status bar gives the picture's own size, at the scale the cropped page is drawn at.
+"View → Crop borders" (O) cuts the plain margins off each page, so the drawing fills more of the window.
+A margin is the plain paper around the drawing.
+
+- Dust and specks in it are cut with it.
+- So are a scanner's dark edges, the paper's own edge and a spine's shadow, up to a tenth of the page in from its edge.
+- A drawing that only shades off into the paper, as a gradient does, keeps that side whole.
+- So does a page that would lose more than half its width or height.
+- Animated pages are not cropped.
+- The lens shows the cropped page; copying and saving a page take it whole.
+- The status bar gives the picture's own size, at the scale the cropped page is drawn at.
 
 On a screen scaled above 100 per cent, such as 200 or 150 per cent, pages, the magnifying lens, the thumbnails of the sidebar and the archive editor, and the library's covers are made with the screen's own pixels, so they stay sharp.
 
@@ -180,10 +286,14 @@ The "Image" menu, which the right-click menu has too:
 
 - Turns the page 90° clockwise (R), anticlockwise (SHIFT+R) or 180°, and flips it horizontally or vertically.
 - In double page mode both pages turn together.
-- A page turned by hand is shown turned again whenever it comes round, also after a restart. Turning it back upright forgets it. A JPEG page's turn can be written into its file: see [editing](editing.md#in-the-main-window).
-- Other pages are shown upright, unless "Keep transformation" (K) is on: then every page gets the same turn, also after a restart, and none is remembered on its own.
+- A page turned by hand is shown turned again whenever it comes round, also after a restart.
+- Turning it back upright forgets it.
+- A JPEG page's turn can be written into its file: see [editing](editing.md#in-the-main-window).
+- Other pages are shown upright, unless "Keep transformation" (K) is on.
+- Then every page gets the same turn, also after a restart, and none is remembered on its own.
 - "Auto-rotate image" turns every page taller than wide, or wider than tall, 90° either way, until set back to "Never".
-  It goes by what is shown: two pages side by side count as one wide page. It adds to a turn given by hand.
+- It goes by what is shown: two pages side by side count as one wide page.
+- It adds to a turn given by hand.
 - Images whose metadata, such as an Exif tag, says which way up they go are turned that way while "Automatically rotate images according to their metadata" is set.
 
 ## Recent files and bookmarks
@@ -203,16 +313,15 @@ The "Image" menu, which the right-click menu has too:
 
 ## Command line
 
-- `mcomix book.cbz` opens a book; `mcomix --page 42 book.cbz` opens it at page 42.
-- `-f`, `-d` and `-m` start in fullscreen, double page and manga mode; `-l` with the library open.
-- `-b`, `-w` and `-h` start with the zoom set to best fit, fit width or fit height.
-- These are for that start only: the next one opens as before.
-- `--new-window` opens a window of its own where "Open files in the window that is already open" is set in the [preferences](preferences.md).
-- `mcomix -W debug -o mcomix.log` writes a log: see [Troubleshooting](troubleshooting.md#logs).
-- `mcomix --help` lists the other options.
+Option | Does
+-------|-----
+`mcomix book.cbz` | Opens a book
+`--page 42` | Opens at page 42: `mcomix --page 42 book.cbz`
+`-f`, `-d`, `-m` | Starts in fullscreen, double page and manga mode
+`-l` | Starts with the library open
+`-b`, `-w`, `-h` | Starts with the zoom set to best fit, fit width or fit height
+`--new-window` | Opens a window of its own where "Open files in the window that is already open" is set in the [preferences](preferences.md)
+`-W debug -o mcomix.log` | Writes a log: see [Troubleshooting](troubleshooting.md#logs)
+`--help` | Lists the other options
 
-## See also
-
-- [Editing books](editing.md): rename, reorder and delete pages.
-- [Library](library.md): collections of books.
-- [External commands](external-commands.md): "File → Open with" runs your own programs on the open file.
+The options for the mode and the zoom are for that start only: the next one opens as before.

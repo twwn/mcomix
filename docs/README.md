@@ -8,6 +8,7 @@
 ## Use
 
 - [Reading](reading.md): the window, opening books, fit modes, double page and manga, slideshow, rotating, enhancing.
+- [Opening books: the file chooser](file-chooser.md): places, search, preview, sorting, renaming and deleting.
 - [Editing books](editing.md): rename, reorder, swap and delete pages; save archives.
 - [Library](library.md): collections, reading lists, covers, watched folders.
 - [Free up space](free-up-space.md): make books smaller, shrink oversized pages, repack as ZIP.

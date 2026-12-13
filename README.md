@@ -64,6 +64,7 @@ These channels are prepared, but not live:
 ## Documentation
 
 - [Reading](https://github.com/twwn/mcomix/blob/main/docs/reading.md) – opening books, fit modes, double page and manga, slideshow
+- [Opening books: the file chooser](https://github.com/twwn/mcomix/blob/main/docs/file-chooser.md) – places, search, preview, sorting
 - [Editing books](https://github.com/twwn/mcomix/blob/main/docs/editing.md) – rename, reorder and delete pages; save archives
 - [Library](https://github.com/twwn/mcomix/blob/main/docs/library.md) – collections, reading lists, covers, watched folders
 - [Free up space](https://github.com/twwn/mcomix/blob/main/docs/free-up-space.md) – make books smaller, shrink oversized pages, repack as ZIP
