@@ -8,6 +8,7 @@ import shutil
 import threading
 import time
 import unittest
+from unittest import mock
 
 from PIL import Image, ImageDraw, ImageOps
 
@@ -372,6 +373,9 @@ class FindTest(MComixTest):
                     cells[start:start + 6] = bytes([level]) * 6
             return bytes(cells)
 
+        # A crowd smaller than the program's keeps the search short; it
+        # is crowded the same way.
+        self.enterContext(mock.patch.object(duplicates, '_CROWDED', 32))
         books = {book: fingerprint.Fingerprint(book, 0, 2, tuple(
             fingerprint.Sample(chance.randbytes(8), picture())
             for _ in range(2))) for book in range(duplicates._CROWDED)}
