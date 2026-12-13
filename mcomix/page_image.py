@@ -2,6 +2,7 @@
 
 import threading
 import time
+import weakref
 
 from gi.repository import Gdk, GdkPixbuf, GLib, GObject, Gtk
 
@@ -141,6 +142,8 @@ class PageImage(Gtk.Picture):
         #: The file the animation on screen comes from.
         self._path: str | None = None
         self._worker: threading.Thread | None = None
+        #: Stops the playback once this page goes, if nothing has first.
+        self._stopper: "weakref.finalize[[], PageImage] | None" = None
         #: What draws the frames, while there are frames to draw.
         self._animation: _AnimationPaintable | None = None
         #: What set_speed() asked for, which a page shown later keeps.
@@ -224,7 +227,9 @@ class PageImage(Gtk.Picture):
         if self._playback is not None:
             # The thread notices and goes; nothing waits for it, and
             # whatever it hands over afterwards is thrown away.
-            self._playback.stop()
+            assert self._stopper is not None
+            self._stopper()
+            self._stopper = None
             self._playback = None
             self._worker = None
         self._animation = None
@@ -241,68 +246,83 @@ class PageImage(Gtk.Picture):
         """
         frames = animation.frames(path)
         self._path = path
-        self._playback = _Playback()
-        self._playback.set_paused(paused)
-        self._playback.speed = self._speed
-        self._worker = threading.Thread(target=self._decode,
-                                        args=(frames, self._animation,
-                                              self._playback),
+        playback = self._playback = _Playback()
+        playback.set_paused(paused)
+        playback.speed = self._speed
+        # The thread holds the page by a weak reference alone: holding
+        # it, it was where the page, its paintable and, in the tests,
+        # whole windows were freed, and GTK frees nothing safely off the
+        # main thread.  So a page that goes without being stopped stops
+        # the thread as it goes.
+        self._stopper = weakref.finalize(self, playback.stop)
+        self._worker = threading.Thread(target=_decode,
+                                        args=(frames, playback,
+                                              weakref.ref(self)),
                                         name='animation')
         self._worker.daemon = True
         self._worker.start()
 
-    def _decode(self, frames: animation.Frames,
-                paintable: _AnimationPaintable,
-                playback: _Playback) -> None:
-        """Hand <paintable> a frame at a time until asked to stop."""
-        try:
-            self._play(frames, paintable, playback)
-        finally:
-            frames.close()
-
-    def _play(self, frames: animation.Frames,
-              paintable: _AnimationPaintable,
-              playback: _Playback) -> None:
-        """The body of _decode(), which closes <frames> after it."""
-        due = time.monotonic()
-        while not playback.is_stopped():
-            if not frames.ahead:
-                # This decoder is only ever asked for the frame that
-                # belongs on screen now, so the wait has to come first
-                # and the frame is late by however long it takes.
-                waited = playback.wait_until(due)
-                if waited is None:
-                    return
-                due = waited
-            try:
-                texture, delay = frames.next()
-            except Exception as error:
-                log.error(_('! Could not draw the next frame: %s'), error)
-                return
-            if delay <= 0:
-                # The end of an animation that does not go round again.
-                return
-            if frames.ahead:
-                waited = playback.wait_until(due)
-                if waited is None:
-                    return
-                due = waited
-            if playback.is_stopped():
-                return
-            GLib.idle_add(self._show_frame, paintable, texture, playback)
-            # Frame times are counted from where the last frame was due
-            # rather than from now, so that a decode that took too long
-            # is not paid for twice; a page that cannot keep up at all
-            # starts counting again rather than running up a debt.
-            due = max(time.monotonic(),
-                      due + max(animation.MINIMUM_DELAY, delay)
-                      / 1000.0 / playback.speed)
-
-    def _show_frame(self, paintable: _AnimationPaintable,
-                    texture: Gdk.Texture, playback: _Playback) -> bool:
+    def _show_frame(self, texture: Gdk.Texture, playback: _Playback) -> None:
         """Put a decoded frame on screen, if it is still wanted."""
-        if not playback.is_stopped() and paintable is self._animation:
-            paintable.set_texture(texture)
-        return GLib.SOURCE_REMOVE
+        if not playback.is_stopped() and playback is self._playback \
+                and self._animation is not None:
+            self._animation.set_texture(texture)
+
+
+def _decode(frames: animation.Frames, playback: _Playback,
+            page: "weakref.ref[PageImage]") -> None:
+    """Hand <page> a frame at a time until asked to stop."""
+    try:
+        _play(frames, playback, page)
+    finally:
+        frames.close()
+
+
+def _play(frames: animation.Frames, playback: _Playback,
+          page: "weakref.ref[PageImage]") -> None:
+    """The body of _decode(), which closes <frames> after it."""
+    due = time.monotonic()
+    while not playback.is_stopped():
+        if not frames.ahead:
+            # This decoder is only ever asked for the frame that
+            # belongs on screen now, so the wait has to come first
+            # and the frame is late by however long it takes.
+            waited = playback.wait_until(due)
+            if waited is None:
+                return
+            due = waited
+        try:
+            texture, delay = frames.next()
+        except Exception as error:
+            log.error(_('! Could not draw the next frame: %s'), error)
+            return
+        if delay <= 0:
+            # The end of an animation that does not go round again.
+            return
+        if frames.ahead:
+            waited = playback.wait_until(due)
+            if waited is None:
+                return
+            due = waited
+        if playback.is_stopped():
+            return
+        GLib.idle_add(_show_frame, page, texture, playback)
+        # Frame times are counted from where the last frame was due
+        # rather than from now, so that a decode that took too long
+        # is not paid for twice; a page that cannot keep up at all
+        # starts counting again rather than running up a debt.
+        due = max(time.monotonic(),
+                  due + max(animation.MINIMUM_DELAY, delay)
+                  / 1000.0 / playback.speed)
+
+
+def _show_frame(page: "weakref.ref[PageImage]", texture: Gdk.Texture,
+                playback: _Playback) -> bool:
+    """Put a decoded frame on <page>, if it is still there."""
+    shown = page()
+    if shown is not None:
+        shown._show_frame(texture, playback)
+    return GLib.SOURCE_REMOVE
+
 
 # vim: expandtab:sw=4:ts=4

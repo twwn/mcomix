@@ -1,8 +1,10 @@
+import gc
 import os
 import statistics
 import threading
 import time
 import unittest.mock
+import weakref
 
 from gi.repository import Gdk
 from PIL import Image
@@ -115,7 +117,7 @@ class PageImageTest(MComixTest):
         frames.ahead = True
         playback = unittest.mock.Mock()
         playback.is_stopped.return_value = True
-        self.image._decode(frames, None, playback)
+        page_image._decode(frames, playback, weakref.ref(self.image))
         frames.close.assert_called_once_with()
 
     def test_an_animation_always_has_a_next_frame_coming(self):
@@ -318,6 +320,24 @@ class PageImageTest(MComixTest):
         self.assertFalse(worker.is_alive(),
                          'a paused decoder did not notice the stop')
 
+    def test_a_page_dropped_while_playing_goes_here_and_stops_it(self):
+        """The decoding thread held the page, so a page dropped without
+        being cleared was freed on that thread when it next let go, and
+        GTK frees nothing safely off the main thread; nor did the thread
+        ever stop, since nothing told it to."""
+        image = PageImage()
+        image.show_pixbuf(
+            image_tools.load_pixbuf(get_image_path('animated.gif')))
+        worker = image._worker
+        freed = []
+        weakref.finalize(
+            image, lambda: freed.append(threading.current_thread()))
+        del image
+        gc.collect()
+        self.assertEqual([threading.main_thread()], freed)
+        worker.join(5)
+        self.assertFalse(worker.is_alive())
+
 
 class AnimationSpeedTest(MComixTest):
 
@@ -348,7 +368,7 @@ class AnimationSpeedTest(MComixTest):
             return due
 
         playback.wait_until = wait_until
-        image._decode(Frames(), None, playback)
+        page_image._decode(Frames(), playback, weakref.ref(image))
         pump()
         return [round(later - earlier, 3)
                 for earlier, later in zip(dues, dues[1:])]
@@ -399,7 +419,7 @@ class DecoderEndsTest(MComixTest):
         with unittest.mock.patch.object(
                 page_image.GLib, 'idle_add',
                 lambda *args: events.append('shown')):
-            PageImage()._decode(frames, None, playback)
+            page_image._decode(frames, playback, weakref.ref(PageImage()))
         return events
 
     @staticmethod
