@@ -11,7 +11,8 @@ import zipfile
 from gi.repository import GLib, Gtk
 from PIL import Image
 
-from . import MComixTest, drawn_page, encoded, pump, visible_prompts, wait_for
+from . import (MComixTest, children, drawn_page, encoded, pump,
+               visible_prompts, wait_for)
 from .test_library_dialog import _LibraryWindowTest
 from mcomix import constants
 from mcomix import shrink_dialog
@@ -326,6 +327,22 @@ class ShrinkPagesTest(_LibraryWindowTest):
         self.assertEqual([True], waited)
         self.assertEqual([self.large, self.larger],
                          [path for path, _surveyed in asked.found])
+
+    def test_the_books_saving_the_largest_share_are_listed_first(self):
+        """Ticked books came mixed among the rest, in the order given."""
+        saved = {self.large: 1, self.larger: 6}
+
+        def survey(path, *args):
+            return webp_books.Surveyed(1, 10, saved[path])
+        with unittest.mock.patch.object(
+                shrink_dialog.webp_books, 'survey', survey):
+            asked = self._found(self.large, self.larger)
+        listed = [row.get_child() for row in children(asked._list)]
+        self.assertEqual([asked.ticks[self.larger], asked.ticks[self.large]],
+                         listed)
+        # What is written keeps the order the books were given.
+        asked.ticks[self.large].set_active(True)
+        self.assertEqual([self.large, self.larger], asked.ticked())
 
     def _reading_held(self):
         """The window reading the large and the larger book, one at a

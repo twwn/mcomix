@@ -89,7 +89,7 @@ A spread, wider than high, is judged by its height like any other page.
 ### Step 2: "Find Books"
 
 "Find Books" reads each book, with Stop.
-It lists the books with a page over the limit, and for each:
+It lists the books with a page over the limit, those that save the largest share first, and for each:
 
 - how many such pages it has
 - about how much smaller it would be, in size and as a share of the book

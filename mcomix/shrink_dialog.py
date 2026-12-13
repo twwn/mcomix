@@ -317,8 +317,17 @@ class ShrinkDialog(WorkDialog):
         self.surveyed = True
         ngettext = i18n.get_translation().ngettext
         least = self._least.get_value_as_int() / 100
-        for path, surveyed in self.found:
-            share = surveyed.saved / surveyed.size if surveyed.size else 0.0
+
+        def share_of(found: "tuple[str, webp_books.Surveyed]") -> float:
+            surveyed = found[1]
+            return surveyed.saved / surveyed.size if surveyed.size else 0.0
+
+        # The books worth shrinking first: those that save the largest
+        # share of themselves, which are the ones ticked, and among
+        # them those that gain the most for the detail they lose.  A
+        # list of hundreds in the order given mixed them with the rest.
+        for path, surveyed in sorted(self.found, key=share_of, reverse=True):
+            share = share_of((path, surveyed))
             worth = share >= least and surveyed.saved > 0
             tick = Gtk.CheckButton(active=worth)
             label = self._text()
