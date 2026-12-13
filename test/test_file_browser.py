@@ -1,6 +1,7 @@
 """Tests for the file browser that takes the place of GTK's file chooser."""
 
 import contextlib
+import errno
 import os
 import sys
 import threading
@@ -1905,6 +1906,27 @@ class PlacesMenuTest(_BrowserCase):
                          [folder for folder, _name in
                           file_browser.bookmarked(self.bookmarks)])
         self.assertIn(_TOP, [row.path for row in self.places.rows()])
+
+    def test_a_bookmarks_file_that_cannot_be_written_is_said(self):
+        """Add, Rename and Remove did nothing where GTK's bookmarks
+        file could not be written, and said nothing."""
+        self._bookmark(self.folder, 'Comics')
+        refused = OSError(errno.EACCES, 'Permission denied')
+        for action, change in (('places.add-bookmark', 'add_bookmarks'),
+                               ('places.remove', 'edit_bookmark')):
+            self._click(_TOP if action == 'places.add-bookmark'
+                        else self.folder)
+            with mock.patch.object(file_browser, change,
+                                   side_effect=refused), \
+                    mock.patch.object(file_browser.message_dialog,
+                                      'MessageDialog') as dialog:
+                self.places.activate_action(action, None)
+            with self.subTest(action):
+                dialog.return_value.set_text.assert_called_once_with(
+                    i18n._('Could not be written: %s') % self.bookmarks,
+                    'Permission denied')
+        self.assertEqual([(self.folder, 'Comics')],
+                         file_browser.bookmarked(self.bookmarks))
 
     def test_a_folder_not_bookmarked_is_bookmarked(self):
         self.assertEqual({'open', 'copy', 'add-bookmark'},

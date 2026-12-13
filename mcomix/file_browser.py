@@ -1273,21 +1273,41 @@ class _Places(Gtk.Box):
                    if path is not None and os.path.isdir(path)]
         if not folders:
             return False
-        add_bookmarks(self.bookmarks_file, folders)
-        self.fill()
+        self.add_bookmarks(folders)
         return True
+
+    def add_bookmarks(self, folders: list[str]) -> None:
+        """Bookmark <folders>, and list them."""
+        self._change_bookmarks(
+            lambda: add_bookmarks(self.bookmarks_file, folders))
+
+    def _change_bookmarks(self, change: Callable[[], None]) -> None:
+        """Change the bookmarks file by <change> and list the places it
+        leaves.  A file that cannot be written, in a settings folder of
+        someone else's, is said, where the click did nothing and the
+        error went only to the log."""
+        try:
+            change()
+        except OSError as error:
+            root = self.get_root()
+            dialog = message_dialog.MessageDialog(
+                root if isinstance(root, Gtk.Window) else None,
+                buttons=Gtk.ButtonsType.OK, modal=True)
+            dialog.set_text(_('Could not be written: %s') % self.bookmarks_file,
+                            error.strerror or str(error))
+            dialog.run_async(lambda _response: None)
+        self.fill()
 
     def _add_bookmark(self, *_args: object) -> None:
         path = self._clicked_path()
         if path is not None:
-            add_bookmarks(self.bookmarks_file, [path])
-            self.fill()
+            self.add_bookmarks([path])
 
     def _remove(self, *_args: object) -> None:
         path = self._clicked_path()
         if path is not None:
-            edit_bookmark(self.bookmarks_file, path, None)
-            self.fill()
+            self._change_bookmarks(
+                lambda: edit_bookmark(self.bookmarks_file, path, None))
 
     def _rename(self, *_args: object) -> None:
         """Ask for the bookmark's new name beside it, as GTK's places do;
@@ -1302,9 +1322,10 @@ class _Places(Gtk.Box):
         popover.set_parent(row)
 
         def done(*_args: object) -> None:
-            edit_bookmark(self.bookmarks_file, path, entry.get_text().strip())
             popover.popdown()
-            self.fill()
+            name = entry.get_text().strip()
+            self._change_bookmarks(
+                lambda: edit_bookmark(self.bookmarks_file, path, name))
 
         button.connect('clicked', done)
         entry.connect('activate', done)
@@ -2826,8 +2847,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         return targets
 
     def _add_bookmark(self, *_args: object) -> None:
-        add_bookmarks(self.places.bookmarks_file, self.bookmark_targets())
-        self.places.fill()
+        self.places.add_bookmarks(self.bookmark_targets())
 
     def _rename(self, *_args: object) -> None:
         """Ask for the file's new name where the menu was, as GTK's
