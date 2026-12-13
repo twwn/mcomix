@@ -1101,10 +1101,12 @@ class EventHandler:
                           fraction * viewport_size[1]]
         else:
             max_scroll = [small_step] * len(viewport_size)
-        if self._window.is_continuous:
+        if self._window.is_continuous or not prefs['smart scroll']:
             # A strip reads straight down: there is no column to finish
             # before the next, and its pages are not turned to but
-            # scrolled into.
+            # scrolled into.  Space does so on any page while "Use smart
+            # scrolling" is off, as that preference says; the wheel does
+            # not come here then.
             step = -max_scroll[1] if backwards else max_scroll[1]
             if not self._window.scroll(0, step):
                 if backwards:

@@ -32,8 +32,8 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 ### Scrolling and the lens
 
 - The arrow keys scroll the page. PageDown and PageUp turn it.
-- Space scrolls in a comic page's reading order: sideways, down, sideways again, then to the next page.
-- The mouse wheel does too with "Use smart scrolling" in the [preferences](preferences.md#navigation-tab); otherwise it scrolls down, then turns the page.
+- Space and the mouse wheel scroll in a comic page's reading order: sideways, down, sideways again, then to the next page.
+- With "Use smart scrolling" off in the [preferences](preferences.md#navigation-tab), they scroll straight down, then turn the page.
   - A page that cannot scroll sideways, as in "Fit width mode", scrolls down only.
   - Two pages side by side that scroll down only are read one after the other: the second from its top once the first is at its bottom.
   - A wide page shown alone in double page mode counts as two.

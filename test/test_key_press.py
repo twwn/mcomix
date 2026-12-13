@@ -440,6 +440,25 @@ class SmartScrollKeysTest(_ScrollablePageTest):
                 break
         self.assertEqual((self.page + 1, 0, 0), where)
 
+    def test_without_smart_scrolling_space_goes_straight_down(self):
+        """"Use smart scrolling" off, Space scrolls down by its step and
+        turns the page at its end, as the preference's tooltip says,
+        rather than reading each row across first."""
+        prefs['smart scroll'] = False
+        page, x, y = self._space()
+        self.assertEqual((self.page, 0), (page, x))
+        self.assertGreater(y, 0)
+        self.assertLessEqual(
+            y, prefs['smart scroll percentage']
+            * self.window.get_visible_area_size()[1])
+        where = None
+        for _ in range(50):
+            where = self._space()
+            if where[0] != self.page:
+                break
+            self.assertEqual(0, where[1])
+        self.assertEqual((self.page + 1, 0, 0), where)
+
     def test_shift_space_goes_back_to_the_end_of_the_page_before(self):
         """The end was set on the scroll bars before they had been told
         the page's size, which is a frame later; they cut it short to
