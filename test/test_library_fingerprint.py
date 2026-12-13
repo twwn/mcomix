@@ -114,9 +114,9 @@ class PictureTest(MComixTest):
         self.assertEqual(0, fingerprint.difference(kept, kept))
 
 
-class MakeTest(MComixTest):
+class _BooksTest(MComixTest):
 
-    """make() reads the fingerprint of a book's file."""
+    """Books of drawn pages, packed for the test."""
 
     def _pages(self, count):
         """<count> pages, by their names in the book, of three drawn
@@ -143,6 +143,11 @@ class MakeTest(MComixTest):
                 info.size = len(data)
                 book.addfile(info, io.BytesIO(data))
         return path
+
+
+class MakeTest(_BooksTest):
+
+    """make() reads the fingerprint of a book's file."""
 
     def test_the_first_pages_are_sampled_in_order(self):
         pages = self._pages(fingerprint.SAMPLED + 2)
@@ -275,7 +280,7 @@ class MakeTest(MComixTest):
         self.assertIsNone(fingerprint.digest(path, stop))
 
 
-class UpdateTest(MakeTest):
+class UpdateTest(_BooksTest):
 
     """update() reads only the fingerprints that are not current."""
 
