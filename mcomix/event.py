@@ -317,74 +317,29 @@ class EventHandler:
                          .set_active, args=[False])
 
         # View modes
-        manager.register('double_page',
-                         ['d'],
-                         self._window.actiongroup.get_action('double_page').activate)
-
-        manager.register('title_page_alone',
-                         [],
-                         self._window.actiongroup.get_action('title_page_alone').activate)
-
-        manager.register('best_fit_mode',
-                         ['b'],
-                         self._window.actiongroup.get_action('best_fit_mode').activate)
-
-        manager.register('fit_width_mode',
-                         ['w'],
-                         self._window.actiongroup.get_action('fit_width_mode').activate)
-
-        manager.register('fit_height_mode',
-                         ['h'],
-                         self._window.actiongroup.get_action('fit_height_mode').activate)
-
-        manager.register('fit_size_mode',
-                         ['s'],
-                         self._window.actiongroup.get_action('fit_size_mode').activate)
-
-        manager.register('fit_manual_mode',
-                         ['a'],
-                         self._window.actiongroup.get_action('fit_manual_mode').activate)
-
-        manager.register('manga_mode',
-                         ['m'],
-                         self._window.actiongroup.get_action('manga_mode').activate)
-
-        manager.register('continuous_mode',
-                         ['v'],
-                         self._window.actiongroup.get_action('continuous_mode').activate)
-
-        manager.register('invert_scroll',
-                         ['x'],
-                         self._window.actiongroup.get_action('invert_scroll').activate)
-
-        manager.register('keep_transformation',
-                         ['k'],
-                         self._window.actiongroup.get_action('keep_transformation').activate)
-
-        manager.register('lens',
-                         ['l'],
-                         self._window.actiongroup.get_action('lens').activate)
-
-        manager.register('stretch',
-                         ['y'],
-                         self._window.actiongroup.get_action('stretch').activate)
-
-        manager.register('crop_borders',
-                         ['o'],
-                         self._window.actiongroup.get_action('crop_borders').activate)
+        manager.register('double_page', ['d'])
+        manager.register('title_page_alone', [])
+        manager.register('best_fit_mode', ['b'])
+        manager.register('fit_width_mode', ['w'])
+        manager.register('fit_height_mode', ['h'])
+        manager.register('fit_size_mode', ['s'])
+        manager.register('fit_manual_mode', ['a'])
+        manager.register('manga_mode', ['m'])
+        manager.register('continuous_mode', ['v'])
+        manager.register('invert_scroll', ['x'])
+        manager.register('keep_transformation', ['k'])
+        manager.register('lens', ['l'])
+        manager.register('stretch', ['y'])
+        manager.register('crop_borders', ['o'])
 
         # Zooming commands for manual zoom mode
         manager.register('zoom_in',
                          ['plus', 'KP_Add', 'equal', '<Control>plus',
-                          '<Control>equal', '<Control>KP_Add'],
-                         self._window.actiongroup.get_action('zoom_in').activate)
+                          '<Control>equal', '<Control>KP_Add'])
         manager.register('zoom_out',
                          ['minus', 'KP_Subtract', '<Control>minus',
-                          '<Control>KP_Subtract'],
-                         self._window.actiongroup.get_action('zoom_out').activate)
-        manager.register('zoom_original',
-                         ['<Control>0', 'KP_0', '<Control>KP_0'],
-                         self._window.actiongroup.get_action('zoom_original').activate)
+                          '<Control>KP_Subtract'])
+        manager.register('zoom_original', ['<Control>0', 'KP_0', '<Control>KP_0'])
 
         manager.register('rotate_90',
                          ['r'],
@@ -406,24 +361,11 @@ class EventHandler:
                          [],
                          self._window.flip_vertically)
 
-        manager.register('no_autorotation',
-                         [],
-                         self._window.actiongroup.get_action('no_autorotation').activate)
-
-        manager.register('rotate_90_width',
-                         [],
-                         self._window.actiongroup.get_action('rotate_90_width').activate)
-        manager.register('rotate_270_width',
-                         [],
-                         self._window.actiongroup.get_action('rotate_270_width').activate)
-
-        manager.register('rotate_90_height',
-                         [],
-                         self._window.actiongroup.get_action('rotate_90_height').activate)
-
-        manager.register('rotate_270_height',
-                         [],
-                         self._window.actiongroup.get_action('rotate_270_height').activate)
+        manager.register('no_autorotation', [])
+        manager.register('rotate_90_width', [])
+        manager.register('rotate_270_width', [])
+        manager.register('rotate_90_height', [])
+        manager.register('rotate_270_height', [])
 
         # Arrow keys scroll the image
         manager.register('scroll_down',
@@ -521,12 +463,8 @@ class EventHandler:
         manager.register('random_page', [], self._window.random_page)
         manager.register('random_archive', [],
                          self._window.filehandler.open_random_archive)
-        manager.register('shuffle_books', [],
-                         self._window.actiongroup.get_action('shuffle_books').activate)
-
-        manager.register('library_order',
-                         ['<control><shift>L'],
-                         self._window.actiongroup.get_action('library_order').activate)
+        manager.register('shuffle_books', [])
+        manager.register('library_order', ['<control><shift>L'])
 
         manager.register('next_directory',
                          ['<control>N'],
@@ -536,45 +474,16 @@ class EventHandler:
                          ['<control>P'],
                          self._window.filehandler.open_previous_directory)
 
-        manager.register('comments',
-                         ['c'],
-                         self._window.actiongroup.get_action('comments').activate)
-
-        manager.register('properties',
-                         ['<Alt>Return', '<Alt>KP_Enter'],
-                         self._window.actiongroup.get_action('properties').activate)
-
-        manager.register('preferences',
-                         ['F12'],
-                         self._window.actiongroup.get_action('preferences').activate)
-
-        manager.register('manual',
-                         ['F1'],
-                         self._window.actiongroup.get_action('manual').activate)
-
-        manager.register('shortcuts',
-                         ['<Control>question'],
-                         self._window.actiongroup.get_action('shortcuts').activate)
-
-        manager.register('edit_archive',
-                         ['<Control>E'],
-                         self._window.actiongroup.get_action('edit_archive').activate)
-
-        manager.register('open_containing_folder',
-                         [],
-                         self._window.actiongroup.get_action('open_containing_folder').activate)
-
-        manager.register('open',
-                         ['<Control>O'],
-                         self._window.actiongroup.get_action('open').activate)
-
-        manager.register('enhance_image',
-                         ['e'],
-                         self._window.actiongroup.get_action('enhance_image').activate)
-
-        manager.register('library',
-                         ['<Control>L'],
-                         self._window.actiongroup.get_action('library').activate)
+        manager.register('comments', ['c'])
+        manager.register('properties', ['<Alt>Return', '<Alt>KP_Enter'])
+        manager.register('preferences', ['F12'])
+        manager.register('manual', ['F1'])
+        manager.register('shortcuts', ['<Control>question'])
+        manager.register('edit_archive', ['<Control>E'])
+        manager.register('open_containing_folder', [])
+        manager.register('open', ['<Control>O'])
+        manager.register('enhance_image', ['e'])
+        manager.register('library', ['<Control>L'])
 
         # The covers the window shows while no book is open.
         manager.register('search_library',
@@ -590,9 +499,7 @@ class EventHandler:
                          ['<Control>B'],
                          self._window.uimanager.bookmarks.activate, args=['edit'])
 
-        manager.register('invert_color',
-                         ['<Control>I'],
-                         self._window.actiongroup.get_action('invert_color').activate)
+        manager.register('invert_color', ['<Control>I'])
 
         # Space key scrolls down a percentage of the window height or the
         # image height at a time. When at the bottom it flips to the next
@@ -618,17 +525,9 @@ class EventHandler:
                          ['n'],
                          self._window.minimize)
 
-        manager.register('fullscreen',
-                         ['f', 'F11'],
-                         self._window.actiongroup.get_action('fullscreen').activate)
-
-        manager.register('toolbar',
-                         [],
-                         self._window.actiongroup.get_action('toolbar').activate)
-
-        manager.register('menubar',
-                         ['<Control>M'],
-                         self._window.actiongroup.get_action('menubar').activate)
+        manager.register('fullscreen', ['f', 'F11'])
+        manager.register('toolbar', [])
+        manager.register('menubar', ['<Control>M'])
 
         # The menu key and Shift+F10 are what a GTK3 widget was told to
         # show a context menu by; a GTK4 widget hears them itself, and
@@ -638,25 +537,11 @@ class EventHandler:
                          ['Menu', '<Shift>F10'],
                          self._open_popup_menu)
 
-        manager.register('statusbar',
-                         [],
-                         self._window.actiongroup.get_action('statusbar').activate)
-
-        manager.register('scrollbar',
-                         [],
-                         self._window.actiongroup.get_action('scrollbar').activate)
-
-        manager.register('thumbnails',
-                         ['F9'],
-                         self._window.actiongroup.get_action('thumbnails').activate)
-
-        manager.register('hide_all',
-                         ['i'],
-                         self._window.actiongroup.get_action('hide_all').activate)
-
-        manager.register('slideshow',
-                         ['<Control>S'],
-                         self._window.actiongroup.get_action('slideshow').activate)
+        manager.register('statusbar', [])
+        manager.register('scrollbar', [])
+        manager.register('thumbnails', ['F9'])
+        manager.register('hide_all', ['i'])
+        manager.register('slideshow', ['<Control>S'])
 
         manager.register('pause_animation',
                          ['p'],

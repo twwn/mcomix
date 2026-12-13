@@ -237,10 +237,13 @@ class _KeybindingManager:
         self._initialize()
 
     def register(self, name: str, bindings: Sequence[str],  # type: ignore[explicit-any]  # an action takes what it was registered with
-                 callback: Callable[..., Any],
+                 callback: Callable[..., Any] | None = None,
                  args: Sequence[Any] | None = None,
                  kwargs: Mapping[str, Any] | None = None) -> None:
         """Have <callback> answer the action <name>, an entry of BINDING_INFO.
+
+        Without a <callback> the key activates the window's action of the
+        same name, as the menu entry for it does.
 
         <bindings> are the accelerators the action answers to by
         default, written the way Gtk.accelerator_parse() reads them, and
@@ -254,6 +257,9 @@ class _KeybindingManager:
         same key the one registered first keeps it.
         """
         assert name in BINDING_INFO, "'%s' isn't a valid keyboard action." % name
+
+        if callback is None:
+            callback = self._window.actiongroup.get_action(name).activate
 
         if args is None:
             args = []

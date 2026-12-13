@@ -86,6 +86,27 @@ class KeybindingExecuteTest(MComixTest):
         self._press('<Control>W')
         self.assertEqual([{'confirm': False}], called)
 
+    def test_an_action_registered_without_a_callback_activates_its_namesake(self):
+        """Most keys do what the menu entry of the same name does, and
+        are registered without a callback of their own."""
+        activated = []
+
+        class _Action:
+            def __init__(self, name):
+                self.name = name
+
+            def activate(self):
+                activated.append(self.name)
+
+        class _ActionGroup:
+            def get_action(self, name):
+                return _Action(name)
+
+        self.manager._window.actiongroup = _ActionGroup()
+        self.manager.register('double_page', ['d'])
+        self._press('d')
+        self.assertEqual(['double_page'], activated)
+
     def test_a_key_bound_to_nothing_is_a_no_op(self):
         self._press('<Control>y')
         self.assertEqual([], self.fired)
