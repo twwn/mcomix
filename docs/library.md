@@ -51,7 +51,7 @@ While no book is open, the main window shows the covers of "Recent" itself, or o
 
 ## Books
 
-- The search field shows the books whose name or path contains every word typed, case aside, as soon as the typing pauses, or at once on Enter. CTRL+F goes to it.
+- The search field shows the books whose name or path contains every word typed, case aside, as soon as the typing pauses, or at once on Enter; its clear button shows every book again. CTRL+F goes to it.
 - Typing a letter or digit over the covers starts a search with it.
 - The choice beside the search field shows all books, or only the unread, started or finished ones. It holds together with the search, in every collection.
   A book left past its first page is started; one left on its last page is finished.

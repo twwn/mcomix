@@ -50,7 +50,6 @@ from mcomix.dialog import Response
 from mcomix.library import backend_types
 from mcomix.library import book_area
 from mcomix.library import collection_area
-from mcomix.library import control_area
 from mcomix.library import folder_watcher
 from mcomix.library import main_dialog
 from mcomix.library import pixbuf_cache
@@ -249,7 +248,7 @@ class LibraryDialogTest(_LibraryWindowTest):
         # See DialogTest's test of the same name.
         dialog = self._open()
         entry = next(widget for widget in widgets.descendants(dialog)
-                     if isinstance(widget, Gtk.Entry))
+                     if isinstance(widget, Gtk.SearchEntry))
         entry.grab_focus()
         self.assertIs(dialog.get_focus().get_parent(), entry)
         focus_when_unrealized = []
@@ -291,18 +290,20 @@ class LibraryDialogTest(_LibraryWindowTest):
     #: first.
     PAUSE_MS = 50
 
-    def _pausing(self):
-        return unittest.mock.patch.object(
-            control_area._ControlArea, 'SEARCH_DELAY_MS', self.PAUSE_MS)
+    def _search_entry(self, dialog):
+        """The library's search field, waiting PAUSE_MS for a pause."""
+        entry = dialog.control_area.search_entry
+        entry.set_search_delay(self.PAUSE_MS)
+        return entry
 
     def test_the_search_follows_the_typing_once_it_pauses(self):
         """Books were filtered only on Enter.  Each keystroke now waits
         for the next; the books follow once the typing pauses."""
         dialog = self._open()
-        entry = dialog.control_area.search_entry
+        entry = self._search_entry(dialog)
         # Run from the idle queue, where a true answer, as a bare mock
         # gives, would have it run again for ever.
-        with self._pausing(), unittest.mock.patch.object(
+        with unittest.mock.patch.object(
                 dialog.book_area, 'display_covers',
                 return_value=False) as shown:
             entry.set_text('nig')
@@ -318,10 +319,10 @@ class LibraryDialogTest(_LibraryWindowTest):
 
     def test_enter_searches_at_once_and_the_pause_adds_nothing(self):
         dialog = self._open()
-        entry = dialog.control_area.search_entry
+        entry = self._search_entry(dialog)
         # Run from the idle queue, where a true answer, as a bare mock
         # gives, would have it run again for ever.
-        with self._pausing(), unittest.mock.patch.object(
+        with unittest.mock.patch.object(
                 dialog.book_area, 'display_covers',
                 return_value=False) as shown:
             entry.set_text('night')
@@ -356,13 +357,15 @@ class LibraryDialogTest(_LibraryWindowTest):
 
     def test_a_search_typed_as_the_library_closes_is_dropped(self):
         dialog = self._open()
-        entry = dialog.control_area.search_entry
+        entry = self._search_entry(dialog)
         entry.set_text('night')
-        self.assertTrue(dialog.control_area._pending_filter.running)
         control = dialog.control_area
-        dialog.close()
-        pump()
-        self.assertFalse(control._pending_filter.running)
+        with unittest.mock.patch.object(
+                control, '_filter_books') as filtered:
+            dialog.close()
+            pump()
+            wait_for(lambda: False, seconds=3 * self.PAUSE_MS / 1000)
+        filtered.assert_not_called()
 
     def test_escape_in_a_search_empties_it_before_it_hides_the_library(self):
         dialog = self._open()
@@ -411,7 +414,11 @@ class LibraryDialogTest(_LibraryWindowTest):
         self.assertTrue(entry.has_focus()
                         or dialog.get_focus().get_parent() is entry)
         self.assertEqual(1, entry.get_position())
-        self.assertTrue(dialog.control_area._pending_filter.running)
+        self.assertFalse(entry.get_selection_bounds())
+        # The books follow once the typing pauses.
+        self.assertIsNone(dialog.filter_string)
+        self.assertTrue(wait_for(lambda: dialog.filter_string == 'n',
+                                 seconds=3))
 
     def test_keys_that_are_not_letters_stay_with_the_covers(self):
         dialog = self._open()

@@ -2267,7 +2267,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             return False
         entry = self._library.control_area.search_entry
         entry.set_text(entry.get_text() + character)
-        entry.grab_focus_without_selecting()
+        # A search field's focus selects nothing.
+        entry.grab_focus()
         entry.set_position(-1)
         return True
 

@@ -39,8 +39,6 @@ class _ControlArea(Gtk.Box, LibraryPart):
         widgets.set_border(self, 10)
 
         self._library_ref = weakref.ref(library)
-        #: The search typed but not yet run, while the typing goes on.
-        self._pending_filter = widgets.Timer(self._run_pending_filter)
 
         borderbox = Gtk.Frame()
         borderbox.set_size_request(350, -1)
@@ -79,10 +77,10 @@ class _ControlArea(Gtk.Box, LibraryPart):
         label.set_use_underline(True)
         widgets.pack(hbox, label, False, False, 0)
         #: The search field, which CTRL+F in the library window focuses.
-        self.search_entry = search_entry = Gtk.Entry()
+        self.search_entry = search_entry = Gtk.SearchEntry(
+            search_delay=self.SEARCH_DELAY_MS)
         search_entry.connect('activate', self._filter_books)
-        search_entry.connect('changed', self._search_typed)
-        search_entry.connect('unrealize', self._cancel_pending_filter)
+        search_entry.connect('search-changed', self._search_typed)
         search_entry.set_tooltip_text(
             _('Display only those books that have the specified text string '
               'in their full path. The search is not case sensitive.'))
@@ -225,15 +223,13 @@ class _ControlArea(Gtk.Box, LibraryPart):
     #: How long typing has to pause before the books shown follow it.
     SEARCH_DELAY_MS = 300
 
-    def _search_typed(self, entry: Gtk.Entry) -> None:
+    def _search_typed(self, entry: Gtk.SearchEntry) -> None:
         """Filter the books once the typing pauses, as a file manager's
         search does: a query per keystroke would run on every letter of
         a word, over a library of tens of thousands of books.  Enter
-        still filters at once."""
-        self._pending_filter.start(self.SEARCH_DELAY_MS)
-
-    def _run_pending_filter(self) -> None:
-        self._filter_books(self.search_entry)
+        still filters at once, and the pause then adds nothing."""
+        if (entry.get_text() or None) != self._library.filter_string:
+            self._filter_books(entry)
 
     def clear_search(self) -> bool:
         """Empty a search field that holds text and show every book of
@@ -244,9 +240,6 @@ class _ControlArea(Gtk.Box, LibraryPart):
         self._filter_books(self.search_entry)
         return True
 
-    def _cancel_pending_filter(self, *args: object) -> None:
-        self._pending_filter.stop()
-
     def _read_state_chosen(
             self, chooser: 'widgets.Chooser[backend_types.ReadState]') -> None:
         """Show only the books in the reading state picked, among those
@@ -254,12 +247,11 @@ class _ControlArea(Gtk.Box, LibraryPart):
         self._library.read_state = chooser.get_value()
         self._filter_books(self.search_entry)
 
-    def _filter_books(self, entry: Gtk.Entry, *args: object) -> None:
+    def _filter_books(self, entry: Gtk.Editable, *args: object) -> None:
         """Display only the books in the current collection whose name or
-        path contains the string in the Gtk.Entry. The string is not
+        path contains the string in the search field. The string is not
         case-sensitive.
         """
-        self._cancel_pending_filter()
         self._library.filter_string = entry.get_text()
         if not self._library.filter_string:
             self._library.filter_string = None
