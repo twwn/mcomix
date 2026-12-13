@@ -31,7 +31,7 @@ from mcomix.library import control_area as library_control_area
 from mcomix.library import add_progress_dialog as library_add_progress_dialog
 from mcomix.i18n import _
 
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -276,13 +276,7 @@ class _LibraryDialog(Gtk.Window):
         drive not connected, beside the book added anew.
         """
         self._followed = set()
-        found: dict[tuple[str, int], list[str]] = {}
-        for path in filelist:
-            try:
-                size = os.path.getsize(path)
-            except OSError:
-                continue
-            found.setdefault((os.path.basename(path), size), []).append(path)
+        found = _by_name_and_size(filelist)
         # One transaction for the lot, as in _follow_and_remove().
         with self.backend.transaction():
             for (name, size), targets in found.items():
@@ -314,13 +308,7 @@ class _LibraryDialog(Gtk.Window):
                                                   watchentry.recursive)
         if not missing:
             return list(filelist), 0
-        found: dict[tuple[str, int], list[str]] = {}
-        for path in filelist:
-            try:
-                size = os.path.getsize(path)
-            except OSError:
-                continue
-            found.setdefault((os.path.basename(path), size), []).append(path)
+        found = _by_name_and_size(filelist)
         alike: dict[tuple[str, int], list[tuple[int, str, bool]]] = {}
         for book, path, size, gone in missing:
             alike.setdefault((os.path.basename(path), size), []).append(
@@ -465,5 +453,21 @@ def _close_dialog(*args: object) -> None:
         _dialog.destroy()
         _dialog = None
         tools.garbage_collect()
+
+
+def _by_name_and_size(paths: Iterable[str]
+                      ) -> dict[tuple[str, int], list[str]]:
+    """<paths> by the name and size of the file each names, which is how
+    a book that moved is told from the others; a file that cannot be
+    read is left out."""
+    found: dict[tuple[str, int], list[str]] = {}
+    for path in paths:
+        try:
+            size = os.path.getsize(path)
+        except OSError:
+            continue
+        found.setdefault((os.path.basename(path), size), []).append(path)
+    return found
+
 
 # vim: expandtab:sw=4:ts=4
