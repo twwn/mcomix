@@ -6,8 +6,6 @@ import sys
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import IO
 
-from mcomix import i18n
-
 
 NULL = subprocess.DEVNULL
 PIPE = subprocess.PIPE
@@ -143,78 +141,16 @@ if sys.platform == 'win32':
 
         What sets this apart from popen() is that the program is looked
         up with find_executable() - MComix' own directory first, then
-        the working directory, then PATH, with '.exe' added - and
-        started with the console window it asks for and none of MComix'
-        handles, where popen() hides the console and redirects the
-        standard streams.
+        PATH, with '.exe' added - and started with the console window it
+        asks for and none of MComix' handles, where popen() hides the
+        console and redirects the standard streams.  With no stream
+        redirected, subprocess hands the new process no handle at all.
         """
-        import ctypes
-
-        # Declare common data types
-        DWORD = ctypes.c_uint
-        WORD = ctypes.c_ushort
-        LPTSTR = ctypes.c_wchar_p
-        LPBYTE = ctypes.POINTER(ctypes.c_ubyte)
-        HANDLE = ctypes.c_void_p
-
-        class StartupInfo(ctypes.Structure):
-            _fields_ = [("cb", DWORD),
-                        ("lpReserved", LPTSTR),
-                        ("lpDesktop", LPTSTR),
-                        ("lpTitle", LPTSTR),
-                        ("dwX", DWORD),
-                        ("dwY", DWORD),
-                        ("dwXSize", DWORD),
-                        ("dwYSize", DWORD),
-                        ("dwXCountChars", DWORD),
-                        ("dwYCountChars", DWORD),
-                        ("dwFillAttribute", DWORD),
-                        ("dwFlags", DWORD),
-                        ("wShowWindow", WORD),
-                        ("cbReserved2", WORD),
-                        ("lpReserved2", LPBYTE),
-                        ("hStdInput", HANDLE),
-                        ("hStdOutput", HANDLE),
-                        ("hStdError", HANDLE)]
-
-        class ProcessInformation(ctypes.Structure):
-            _fields_ = [("hProcess", HANDLE),
-                        ("hThread", HANDLE),
-                        ("dwProcessId", DWORD),
-                        ("dwThreadId", DWORD)]
-
-        LPSTRARTUPINFO = ctypes.POINTER(StartupInfo)
-        LPROCESS_INFORMATION = ctypes.POINTER(ProcessInformation)
-        ctypes.windll.kernel32.CreateProcessW.argtypes = [LPTSTR, LPTSTR,
-                                                          ctypes.c_void_p, ctypes.c_void_p, ctypes.c_bool, DWORD,
-                                                          ctypes.c_void_p, LPTSTR, LPSTRARTUPINFO, LPROCESS_INFORMATION]
-        ctypes.windll.kernel32.CreateProcessW.restype = ctypes.c_bool
-
-        # Convert list of arguments into a single string
-        cmdline = subprocess.list2cmdline(cmd)
-        buffer = ctypes.create_unicode_buffer(cmdline)
-
-        # Resolve executable path.
         exe = find_executable((cmd[0],), workdir=workdir)
-
-        # Some required structures for the method call...
-        startupinfo = StartupInfo()
-        ctypes.memset(ctypes.addressof(startupinfo), 0, ctypes.sizeof(startupinfo))
-        startupinfo.cb = ctypes.sizeof(startupinfo)
-        processinfo = ProcessInformation()
-
-        # Spawn new process
-        success = ctypes.windll.kernel32.CreateProcessW(exe, buffer,
-                                                        None, None, False, 0, None, workdir, ctypes.byref(startupinfo),
-                                                        ctypes.byref(processinfo))
-
-        if success:
-            ctypes.windll.kernel32.CloseHandle(processinfo.hProcess)
-            ctypes.windll.kernel32.CloseHandle(processinfo.hThread)
-            return int(processinfo.dwProcessId)
-        else:
-            raise ctypes.WinError(ctypes.GetLastError(),
-                                  i18n.to_unicode(ctypes.FormatError()))
+        # Not CREATIONFLAGS: a console program the reader runs, such as
+        # a script, shows its console.
+        return subprocess.Popen(cmd, executable=exe, cwd=workdir,
+                                creationflags=0).pid
 
 
 def mcomix_command() -> list[str]:

@@ -3,13 +3,14 @@ import ast
 import contextlib
 import importlib.machinery
 import os
+import shutil
 import stat
 import sys
 import tempfile
 import types
 import unittest.mock
 
-from . import MComixTest
+from . import MComixTest, wait_for
 
 from mcomix import process
 
@@ -238,6 +239,28 @@ class StreamsTest(MComixTest):
             stdout.seek(0)
             stderr.seek(0)
             self._assert_reported(folder, stdout.read(), stderr.read())
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Win32Popen is Windows only')
+    def test_on_windows_a_program_starts_on_its_own_in_its_folder(self):
+        folder = tempfile.mkdtemp(dir=self.tmp_dir)
+        started = os.path.join(folder, 'started')
+        script = ('import os, sys; open("started", "w").write('
+                  '"%d %s" % (os.getpid(), sys.argv[1]))')
+        pid = process.Win32Popen([sys.executable, '-c', script, 'two words'],
+                                 folder)
+        self.assertTrue(wait_for(lambda: os.path.isfile(started)
+                                 and os.path.getsize(started) > 0, seconds=20))
+        with open(started) as stream:
+            self.assertEqual('%d two words' % pid, stream.read())
+
+        def removed():
+            # Windows keeps a folder that a process runs in.
+            try:
+                shutil.rmtree(folder)
+            except OSError:
+                return False
+            return True
+        self.assertTrue(wait_for(removed, seconds=20))
 
     def test_call_says_whether_the_child_succeeded(self):
         self.assertTrue(process.call([sys.executable, '-c', 'pass']))
