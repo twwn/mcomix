@@ -189,8 +189,10 @@ log.setLevel('DEBUG')
 # it off, and a GTK object it frees is finalised on that thread.  Under
 # PyGObject 3.46 and GTK 4.14 - the floors job on GitHub then - a thumbnail
 # worker that set it off took its xdist worker down, with "Fatal Python
-# error: Aborted" and the worker's stack "Garbage-collecting".  So the
-# suite runs the collector itself, on the main thread, between tests,
+# error: Aborted" and the worker's stack "Garbage-collecting"; and under
+# Xvfb two windows freed at once, one on each thread, abort in GDK's list
+# of X error traps, whatever the floors.  So the suite runs the collector
+# itself, on the main thread, between tests,
 # and never lets a worker thread start it.  Every test would triple the
 # time the suite takes; every so many costs next to nothing.
 gc.disable()

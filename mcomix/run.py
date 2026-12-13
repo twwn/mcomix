@@ -306,8 +306,9 @@ def collect_garbage_on_the_main_thread() -> None:
     Python runs it on whichever thread happens to set it off, and a GTK
     object it frees is finalised on that thread: a window closed in a
     reference cycle, freed by a thumbnail worker that allocated past the
-    threshold, aborted the test suite under PyGObject 3.46 and GTK 4.14,
-    and on X11 two windows freed at once, one on each thread, abort in
+    threshold, aborted the test suite under PyGObject 3.46 and GTK 4.14
+    (GLib 2.80, the floor since, locks GObject per object, but nothing
+    has shown that abort gone), and on X11 two windows freed at once, one on each thread, abort in
     GDK's list of X error traps, which has no lock.  So the automatic
     collection is turned off, and the main loop runs it as Python would
     have: the oldest generation whose count is past its threshold.
