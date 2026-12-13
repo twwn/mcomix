@@ -357,6 +357,49 @@ class FileMoverTest(MComixTest):
             file_mover.move_file(self.book, self.target, replace=True)
         self.assertTrue(os.path.isfile(self.book))
 
+    def _link(self, target, name='book.cbz'):
+        """A symbolic link called <name> in the target folder, to
+        <target>; skipped where links cannot be made (Windows without
+        the right to make them)."""
+        link = os.path.join(self.target, name)
+        try:
+            os.symlink(target, link)
+        except OSError as error:
+            self.skipTest('no symbolic links here: %s' % error)
+        return link
+
+    def test_a_link_that_holds_the_name_is_not_replaced(self):
+        """Written over, the link's place would go and the file it leads
+        to would stay as it was; the Move to dialog does not offer it."""
+        elsewhere = os.path.join(self.tmp_dir, 'elsewhere.cbz')
+        with open(elsewhere, 'wb') as handle:
+            handle.write(b'something else')
+        link = self._link(elsewhere)
+        self.assertFalse(file_mover.can_replace(
+            file_mover.taken(self.book, self.target)))
+        with self.assertRaises(FileExistsError):
+            file_mover.move_file(self.book, self.target, replace=True)
+        self.assertTrue(os.path.islink(link))
+        self.assertTrue(os.path.isfile(self.book))
+
+    def test_a_dangling_link_holds_its_name(self):
+        """A link to nothing is still a name in the folder."""
+        link = self._link(os.path.join(self.tmp_dir, 'gone.cbz'))
+        self.assertEqual([(self.book, link)],
+                         file_mover.taken(self.book, self.target))
+        with self.assertRaises(FileExistsError):
+            file_mover.move_file(self.book, self.target)
+        self.assertTrue(os.path.islink(link))
+        self.assertTrue(os.path.isfile(self.book))
+
+    def test_a_folder_that_cannot_be_examined_holds_no_book(self):
+        """A remembered folder that was deleted, or whose drive went:
+        the book is not in it, so the move is tried and says why it
+        failed, rather than doing nothing."""
+        self.assertFalse(file_mover.lies_in(
+            self.book, os.path.join(self.tmp_dir, 'gone')))
+        self.assertTrue(file_mover.lies_in(self.book, self.source))
+
     def test_a_book_moved_into_its_own_folder_does_not_replace_itself(self):
         self.assertEqual([(self.book, self.book)],
                          file_mover.taken(self.book, self.source))
