@@ -233,6 +233,13 @@ class PageselectTest(_WindowTest):
                          prefs['pageselector height'])
 
 
+def _widgets_in(widget):
+    """Every widget inside <widget>, at any depth."""
+    for child in children(widget):
+        yield child
+        yield from _widgets_in(child)
+
+
 class ChapterTest(_WindowTest):
 
     """A book whose ComicInfo.xml names chapters is gone through by them
@@ -283,16 +290,29 @@ class ChapterTest(_WindowTest):
         self.assertEqual(3, self.window.imagehandler.get_current_page())
 
     def test_choosing_the_chapter_shown_goes_to_its_first_page(self):
-        """The drop-down tells of no change then; its list does."""
+        """The drop-down tells of no change then; its list does.  Also
+        where any part of a title typed in the list found the chapter,
+        the only one listed then."""
         self._open(self._COMICINFO)
         selector = self.dialog._chapter_selector
         adjustment = self.dialog._selector_adjustment
-        adjustment.set_value(4)
-        self.assertEqual(1, selector.get_selected())
+        entries = [widget for widget in _widgets_in(selector)
+                   if isinstance(widget, Gtk.SearchEntry)]
+        self.assertEqual(1, len(entries))
         row_list, = pageselect.Pageselector._lists_in(selector)
-        row_list.emit('activate', 1)
-        self.assertEqual(1, selector.get_selected())
-        self.assertEqual(3, adjustment.get_value())
+        listed = row_list.get_model()
+        for search, position in (('', 1), ('nig', 0)):
+            with self.subTest(search=search):
+                adjustment.set_value(4)
+                self.assertEqual(1, selector.get_selected())
+                entries[0].set_text(search)
+                self.assertTrue(wait_for(
+                    lambda: listed.get_n_items() == position + 1))
+                self.assertEqual('The Night',
+                                 listed.get_item(position).get_string())
+                row_list.emit('activate', position)
+                self.assertEqual(1, selector.get_selected())
+                self.assertEqual(3, adjustment.get_value())
 
     def test_the_list_shows_the_chapter_of_the_page_chosen(self):
         self._open(self._COMICINFO)

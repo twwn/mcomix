@@ -92,10 +92,16 @@ class Pageselector(Dialog):
         widgets.pack(selection_box, pages_label, False, False, 0)
 
         # The chapters the book names, where it names any, to go to by
-        # their titles; hidden until then.
+        # their titles, found by any part of one typed in the list;
+        # hidden until then.
         self._chapters: list[tuple[str, int]] = []
         self._chapter_list = Gtk.StringList()
-        self._chapter_selector = Gtk.DropDown.new(self._chapter_list, None)
+        self._chapter_selector = Gtk.DropDown.new(
+            self._chapter_list,
+            Gtk.PropertyExpression.new(Gtk.StringObject, None, 'string'))
+        self._chapter_selector.set_enable_search(True)
+        self._chapter_selector.set_search_match_mode(
+            Gtk.StringFilterMatchMode.SUBSTRING)
         widgets.set_border(self._chapter_selector, 5)
         self._chapter_selector.set_visible(False)
         #: Set while the list follows the page, which is no choice made.
@@ -158,10 +164,14 @@ class Pageselector(Dialog):
             child = child.get_next_sibling()
         return found
 
-    def _chapter_row_activated(self, row_list: Gtk.ListView,
-                               position: int) -> None:
-        if position == self._chapter_selector.get_selected():
-            self._chapter_chosen()
+    def _chapter_row_activated(self, _row_list: Gtk.ListView,
+                               _position: int) -> None:
+        # The drop-down tells of no change when the chapter shown is
+        # chosen again, and of the change when another is.  Which row
+        # that was cannot be told from its position: a search lists only
+        # the chapters it finds, and is emptied as the list closes.  So
+        # the chapter shown is gone to either way.
+        self._chapter_chosen()
 
     def _look_for_chapters(self) -> None:
         """List the chapters the book's ComicInfo.xml names, asking for
