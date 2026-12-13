@@ -478,7 +478,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         """Move books dragged from the _BookArea to the target collection,
         or move some collection into another collection.
         """
-        kind, _separator, payload = value.partition(':')
+        kind, _separator, _payload = value.partition(':')
         self._library.set_status_message('')
         drop = self._drop_row_at(x, y)
         if drop is None:
@@ -498,14 +498,10 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
                 src_collection, dest_collection)
             self.display_collections()
         elif kind == constants.LIBRARY_DRAG_BOOKS:
-            # The positions are read before any book is removed: taking
-            # one out moves every cover after it, so removing them one
+            # All of them found before any is removed: removing them one
             # at a time by position took the wrong books.
-            positions = [int(position) for position in payload.split(',')]
-            books = [self._library.book_area.get_book_at_path(position)
-                     for position in positions]
             self._library.book_area.file_books(
-                [book for book in books if book is not None],
+                self._library.book_area.dragged_books(value),
                 dest_collection, move=not self._copying(target))
         else:
             return False

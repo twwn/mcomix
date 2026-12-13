@@ -40,7 +40,9 @@ class _BookArea:
         self.displayed = []
         self.removed = []
 
-    # The real filing, which a drop hands its books to.
+    # The real reading of the drag and filing, which a drop hands its
+    # books to.
+    dragged_books = book_area._BookArea.dragged_books
     file_books = book_area._BookArea.file_books
 
     def display_covers(self, collection):

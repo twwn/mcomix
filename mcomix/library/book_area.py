@@ -2298,18 +2298,27 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                        x: float, y: float) -> bool:
         """Place the books dragged from this area beside the cover they
         were dropped on, or last where they were dropped on none."""
+        return self._place_books(self.dragged_books(value),
+                                 self._book_under(x, y))
+
+    def dragged_books(self, value: object) -> list[int]:
+        """The books a drag of covers from this area names in <value>,
+        by where they are shown, in that order; none where <value> is
+        not such a drag.
+
+        Each is looked up before any is moved or removed: taking one out
+        moves every cover after it.
+        """
         prefix = constants.LIBRARY_DRAG_BOOKS + ':'
         if not isinstance(value, str) or not value.startswith(prefix):
-            return False
+            return []
         try:
             positions = [int(position)
                          for position in value[len(prefix):].split(',')]
         except ValueError:
-            return False
-        books = [book for book in map(self.get_book_at_path, positions)
-                 if book is not None]
-        return self._place_books(
-            books, self._book_under(x, y))
+            return []
+        return [book for book in map(self.get_book_at_path, positions)
+                if book is not None]
 
     def _place_books(self, books: "Sequence[int]", beside: int | None) -> bool:
         """Put <books>, which are ids, beside the book <beside> in the
