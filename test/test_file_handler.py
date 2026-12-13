@@ -1078,6 +1078,34 @@ class APathThatCannotBeOpenedTest(_WindowTest):
         self._closed()
 
 
+class AReadOnlyDataFolderTest(_WindowTest):
+
+    """The data folder refuses the record of the open book and its page
+    (read-only, or full): the book opens all the same."""
+
+    def test_the_book_opens_to_the_end(self):
+        """The write raised inside the callback that finishes an open,
+        which skipped the rest of it: the book never reached the recent
+        list."""
+        atomic_write = tools.atomic_write
+
+        def refusing(path, *args, **kwargs):
+            if path == constants.FILEINFO_PICKLE_PATH:
+                raise PermissionError(13, 'Permission denied', path)
+            return atomic_write(path, *args, **kwargs)
+
+        book = os.path.join(self.tmp_dir, 'Book.zip')
+        shutil.copy(NORMAL_ZIP, book)
+        with mock.patch.object(tools, 'atomic_write', refusing), \
+                mock.patch.object(file_handler.log, 'error') as logged:
+            self.assertTrue(self.handler.open_file(book))
+            self.wait_for_pages()
+            pump()
+
+        self.assertIn(book, self.window.uimanager.recent.paths())
+        self.assertIn(constants.FILEINFO_PICKLE_PATH, logged.call_args.args)
+
+
 class _RememberingTest(MainWindowLaterTest):
 
     """A main window whose file handler remembers the page each book

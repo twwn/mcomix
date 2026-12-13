@@ -1905,20 +1905,30 @@ class FileHandler:
         del_thread.start()
 
     def write_fileinfo_file(self) -> None:
-        """Write current open file information."""
+        """Write current open file information.
+
+        A read-only or full data folder refuses it, and is only logged:
+        this runs at the end of opening a book, where an error would
+        skip the rest of the open."""
 
         if self.file_loaded:
             path, member = self.resume_point()
             page = self._window.imagehandler.get_current_page()
             current_file_info = [path, page - 1]
 
-            with tools.atomic_write(constants.FILEINFO_PICKLE_PATH, binary=True) as config:
-                pickle.dump(current_file_info, config, pickle.HIGHEST_PROTOCOL)
-                # The file of the page within an archive, in a record of
-                # its own after the pair, which an older MComix stops
-                # short of: it finds the page however the archive is
-                # sorted by the time the file is read.
-                pickle.dump(member, config, pickle.HIGHEST_PROTOCOL)
+            try:
+                with tools.atomic_write(constants.FILEINFO_PICKLE_PATH,
+                                        binary=True) as config:
+                    pickle.dump(current_file_info, config,
+                                pickle.HIGHEST_PROTOCOL)
+                    # The file of the page within an archive, in a record
+                    # of its own after the pair, which an older MComix
+                    # stops short of: it finds the page however the
+                    # archive is sorted by the time the file is read.
+                    pickle.dump(member, config, pickle.HIGHEST_PROTOCOL)
+            except OSError as error:
+                log.error('! Could not write %s: %s',
+                          constants.FILEINFO_PICKLE_PATH, error)
 
     def read_fileinfo_file(self) -> "tuple[str, int, str | None] | None":
         """The file and page index a "quit and save" left off at, and
