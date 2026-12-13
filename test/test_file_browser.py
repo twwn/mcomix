@@ -23,27 +23,53 @@ from . import MComixTest, pump, wait_for
 _TOP = os.listdrives()[0] if sys.platform == 'win32' else os.sep
 
 
-def _clipboard_text(widget):
-    """What <widget>'s clipboard holds, as text."""
+def _copied(widget, copy, read):
+    """Run <copy>, then <read> what it put on <widget>'s clipboard.
+
+    The test workers share one display, and so one clipboard: a test in
+    another worker that copied something in between took it away, and
+    the read failed with the format not supported, or would have
+    answered with what that test copied.  So <copy> runs again until
+    the clipboard is still this process's to read from, as GTK then
+    reads it without asking the display.
+    """
+    clipboard = widget.get_clipboard()
+    for _ in range(20):
+        copy()
+        if clipboard.is_local():
+            return read(clipboard)
+    raise AssertionError('the clipboard was taken after each copy')
+
+
+def _read_text(clipboard):
     copied = []
-    widget.get_clipboard().read_text_async(
+    clipboard.read_text_async(
         None, lambda clipboard, result:
         copied.append(clipboard.read_text_finish(result)))
     assert wait_for(lambda: copied)
     return copied[0]
 
 
-def _clipboard_uris(widget):
-    """The URIs <widget>'s clipboard offers another program, as a file
-    manager reads them to paste the files."""
+def _clipboard_text(widget, copy):
+    """What <copy> puts on <widget>'s clipboard, as text."""
+    return _copied(widget, copy, _read_text)
+
+
+def _read_uris(clipboard):
     read = []
-    widget.get_clipboard().read_async(
+    clipboard.read_async(
         ['text/uri-list'], GLib.PRIORITY_DEFAULT, None,
         lambda clipboard, result: read.append(
             clipboard.read_finish(result)[0]))
     assert wait_for(lambda: read)
     data = read[0].read_bytes(65536, None).get_data().decode()
     return [line for line in data.splitlines() if line]
+
+
+def _clipboard_uris(widget, copy):
+    """The URIs <copy> puts on <widget>'s clipboard for another program,
+    as a file manager reads them to paste the files."""
+    return _copied(widget, copy, _read_uris)
 
 
 @contextlib.contextmanager
@@ -1348,12 +1374,15 @@ class MenuTest(_BrowserCase):
         paths = [os.path.join(self.folder, name)
                  for name in ('a.cbz', 'b.cbz')]
         self.assertEqual(paths, self.browser.copied_paths())
-        self.browser.activate_action('browser.copy-path', None)
-        self.assertEqual('\n'.join(paths), _clipboard_text(self.browser))
+        def copy():
+            self.browser.activate_action('browser.copy-path', None)
+        self.assertEqual('\n'.join(paths),
+                         _clipboard_text(self.browser, copy))
         # The files themselves too, which a file manager pastes, as GTK's
         # chooser copies them; it copied the text alone.
         self.assertEqual([Gio.File.new_for_path(path).get_uri()
-                          for path in paths], _clipboard_uris(self.browser))
+                          for path in paths],
+                         _clipboard_uris(self.browser, copy))
 
     def test_show_hidden_files_is_ticked_as_it_is_set(self):
         self._make('.hidden.cbz', 'shown.cbz')
@@ -1768,9 +1797,10 @@ class UndecodableNameTest(_BrowserCase):
         self.browser.listing.select_only(0)
         self.browser._activated(self.browser.listing, 0)
         self.assertEqual([self.book], opened)
-        self.browser.activate_action('browser.copy-path', None)
-        self.assertEqual(i18n.to_display_string(self.book),
-                         _clipboard_text(self.browser))
+        self.assertEqual(
+            i18n.to_display_string(self.book), _clipboard_text(
+                self.browser, lambda: self.browser.activate_action(
+                    'browser.copy-path', None)))
 
     def test_a_bookmark_of_it_is_listed(self):
         bookmarks = os.path.join(self.tmp_dir, 'bookmarks')
@@ -2048,8 +2078,9 @@ class PlacesMenuTest(_BrowserCase):
         self._click(_TOP)
         self.places.activate_action('places.open', None)
         self.assertEqual(_TOP, self.browser.get_current_folder())
-        self.places.activate_action('places.copy', None)
-        self.assertEqual(_TOP, _clipboard_text(self.places))
+        self.assertEqual(_TOP, _clipboard_text(
+            self.places,
+            lambda: self.places.activate_action('places.copy', None)))
 
 
 class EditBookmarkTest(MComixTest):
