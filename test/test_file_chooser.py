@@ -59,7 +59,13 @@ class FileChooserTest(MainWindowOpenTest):
         dialog opened a fifth narrower than with GTK's chooser, which
         had 895 pixels beside the preview."""
         self.assertTrue(wait_for(lambda: self.dialog.browser.get_width() > 0))
-        self.assertGreaterEqual(self.dialog.browser.get_width(), 895)
+        width = self.dialog.browser.get_width()
+        screen = self.dialog.get_display().get_monitor_at_surface(
+            self.dialog.get_surface()).get_geometry().width
+        if screen < 895 + self.dialog.get_width() - width:
+            self.skipTest('The screen is narrower than the dialog would '
+                          'be (1024 pixels on the Windows runner).')
+        self.assertGreaterEqual(width, 895)
 
     def test_the_dialog_border_is_not_a_transparent_strip(self):
         # Margins on a toplevel fall outside what it paints.
