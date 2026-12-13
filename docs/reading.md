@@ -259,7 +259,7 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 
 ## Continuous mode
 
-![A book in continuous mode](images/mcomix-continuous.png)
+![A book in continuous mode](images/mcomix-continuous.avif)
 
 <sub>Shown: the same episode of Pepper&Carrot, pages 2 and 3 as one strip.</sub>
 
