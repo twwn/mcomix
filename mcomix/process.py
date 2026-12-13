@@ -74,7 +74,10 @@ def find_executable(candidates: Iterable[str], workdir: str | None = None,
     - MComix executable directory is prepended to the path on Windows
       (to support embedded tools/executables in the distribution).
 
-    - <workdir> will be inserted first in the path.
+    - <workdir> is not searched, as it is not on Unix: a book opened
+      from Explorer has its own folder as the working directory, and a
+      7z.exe or unrar.exe downloaded beside it would have been the one
+      run.
 
     On Unix:
 
@@ -90,7 +93,6 @@ def find_executable(candidates: Iterable[str], workdir: str | None = None,
     # KeyError the first time it looked for 7z or unrar.
     search_path = os.environ.get('PATH', os.defpath).split(os.pathsep)
     if sys.platform == 'win32':
-        search_path.insert(0, workdir)
         search_path.insert(0, _exe_dir)
 
     def is_valid_exe(exe: str) -> bool:

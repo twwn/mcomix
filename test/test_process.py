@@ -47,6 +47,21 @@ class ProcessTest(MComixTest):
         self.assertIsNotNone(found)
         self.assertIn(os.path.dirname(found), os.defpath.split(os.pathsep))
 
+    def test_on_windows_a_program_in_the_working_directory_is_not_run(self):
+        """Explorer opens a book with its folder as the working
+        directory, where a downloaded 7z.exe would have come first."""
+        root_dir = os.path.abspath(tempfile.mkdtemp(dir=self.tmp_dir))
+        _create_tree(root_dir, (('7z.exe', 'rx'), ('path/7z.exe', 'rx')))
+        self.enterContext(unittest.mock.patch.object(sys, 'platform', 'win32'))
+        self.enterContext(unittest.mock.patch.object(
+            process, '_exe_dir', os.path.join(root_dir, 'mcomix'),
+            create=True))
+        self.enterContext(unittest.mock.patch.dict(
+            os.environ, PATH=os.path.join(root_dir, 'path')))
+        self.enterContext(contextlib.chdir(root_dir))
+        self.assertEqual(os.path.join(root_dir, 'path', '7z.exe'),
+                         process.find_executable(('7z',)))
+
     def test_find_executable(self):
         root_dir = os.path.abspath(tempfile.mkdtemp(dir=self.tmp_dir))
 
@@ -72,11 +87,11 @@ class ProcessTest(MComixTest):
                 ([sys.executable[:-4]], None, sys.executable),
                 # Must still be valid, though...
                 (['C:/invalid/invalid'], None, None),
-                # bin1 in workdir should be picked up.
-                (['bin1.exe'], None, 'bin1.exe'),
-                (['bad', 'bin1.exe'], None, 'bin1.exe'),
+                # bin1 in workdir should not be picked up.
+                (['bin1.exe'], None, 'dir1/bin1.exe'),
+                (['bad', 'bin1.exe'], None, 'dir1/bin1.exe'),
                 # Same without .exe extension.
-                (['bin1'], None, 'bin1.exe'),
+                (['bin1'], None, 'dir1/bin1.exe'),
                 # bin2 in dir1 or bin2 @ind dir3 should not be picked up.
                 (['bin2'], None, 'dir3/bin2.exe'),
                 # Candidate with a directory component.
@@ -86,7 +101,7 @@ class ProcessTest(MComixTest):
                 # Check main executable directory is searched too.
                 # (with higher priority than PATH)
                 (['bin4'], None, 'dir4/bin4.exe'),
-                # And work directory.
+                # Whatever the working directory.
                 (['bin4'], 'dir3', 'dir4/bin4.exe'),
             )
         else:
