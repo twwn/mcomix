@@ -55,6 +55,25 @@ class PdfExternalTest(MComixTest):
         with open(os.path.join(destination, '2.png'), 'rb') as page:
             self.assertEqual(b'\x89PNG\r\n\x1a\n', page.read(8))
 
+    def test_a_page_rendered_for_a_box_fits_it(self):
+        """A cover took the page rendered at 288 dpi, 2380 by 3368
+        pixels for an A4 page, only to scale it down."""
+        from PIL import Image
+        archive = pdf_external.PdfArchive(self._pdf)
+        destination = os.path.join(self.tmp_dir, 'out')
+        archive.extract_for_box('2.png', destination, (60, 60))
+        with Image.open(os.path.join(destination, '2.png')) as page:
+            self.assertEqual(60, max(page.size), page.size)
+
+    def test_a_page_rendered_for_a_large_box_keeps_to_the_default(self):
+        """An A4 page, 595 by 842 points, at 288 dpi."""
+        from PIL import Image
+        archive = pdf_external.PdfArchive(self._pdf)
+        destination = os.path.join(self.tmp_dir, 'out')
+        archive.extract_for_box('2.png', destination, (5000, 5000))
+        with Image.open(os.path.join(destination, '2.png')) as page:
+            self.assertEqual((2380, 3368), page.size)
+
     def test_the_resolved_commands_name_the_installed_mutool(self):
         mupdf = pdf_external._find_mupdf()
         self.assertIsNotNone(mupdf)
