@@ -24,6 +24,8 @@ from typing import Any, IO, Protocol, TypeVar
 
 from gi.repository import Gio, GLib
 
+from mcomix import log
+
 
 def call_soon[*Ts](function: Callable[[*Ts], object], *args: *Ts,
                    priority: int = GLib.PRIORITY_DEFAULT_IDLE) -> None:
@@ -860,6 +862,21 @@ def temporary_prefix(path: str) -> str:
     a temporary name adds would then take past the limit.
     """
     return os.path.basename(path)[:_TEMPORARY_STEM] + '.'
+
+
+def keep_broken(path: str, what: str) -> bool:
+    """Keep the file at <path>, which could not be read, as
+    <path>.broken, so that the next write does not replace what a
+    reader may still mend by hand.  <what> names the file in the log.
+    Whether it was moved."""
+    broken = path + '.broken'
+    try:
+        os.replace(path, broken)
+    except OSError as error:
+        log.error('Could not keep the %s as %s: %s', what, broken, error)
+        return False
+    log.error('The %s is kept as %s', what, broken)
+    return True
 
 
 @contextlib.contextmanager

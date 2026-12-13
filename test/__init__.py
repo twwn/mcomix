@@ -1477,6 +1477,20 @@ class PageStoreCases:
         self._read_again()
         self.assertTrue(self._kept('/books/a.cbz', 'p02.jpg'))
 
+    def test_a_file_that_cannot_be_read_is_kept_beside(self):
+        """It was read as empty, and the next change wrote over it with
+        that change alone; the preferences, bookmarks and keybindings
+        files are kept as <name>.broken instead."""
+        path = self.store._store.path()
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as fd:
+            fd.write('{"/books/a.cbz": {"p01.jpg"')
+        self._read_again()
+        self._keep('/books/b.cbz', 'p02.jpg')
+        with open(path + '.broken', encoding='utf-8') as fd:
+            self.assertEqual('{"/books/a.cbz": {"p01.jpg"', fd.read())
+        self.assertEqual(['/books/b.cbz'], list(self._stored()))
+
     def test_it_follows_a_book_that_is_moved(self):
         self._keep('/books/a.cbz', 'p02.jpg')
         self.store.follow('/books/a.cbz', '/shelf/a.cbz')

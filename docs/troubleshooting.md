@@ -91,6 +91,8 @@ One it cannot open at all is left alone; the library then lasts until MComix qui
 A damaged bookmarks file (`bookmarks.pickle`) is renamed `bookmarks.pickle.broken`.
 The bookmarks read before the damage are kept.
 
+Page turns, page marks and reading directions MComix cannot read (`page_rotations.json`, `page_marks.json`, `reading_directions.json`) are renamed `<name>.broken`, and start empty.
+
 To start over, quit MComix and delete `preferences.conf`, `keybindings.conf`, or the whole folder.
 Without quitting: "Clear dialog choices" in the preferences asks every question again, and "Reset keys" on the Shortcuts tab puts back the default keys.
 

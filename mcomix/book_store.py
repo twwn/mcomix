@@ -61,9 +61,15 @@ class BookStore(Generic[Kept]):
                     stored = json.load(fd)
                 if isinstance(stored, dict):
                     books = self._read(stored)
-            except (OSError, ValueError) as error:
+            except OSError as error:
                 log.debug('%s: %s', path, error)
                 log.warning(_('! Could not read %s'), path)
+            except ValueError as error:
+                # Not JSON: what is in it would be written over with the
+                # next change alone.
+                log.debug('%s: %s', path, error)
+                log.warning(_('! Could not read %s'), path)
+                tools.keep_broken(path, self._name)
         self._loaded = (path, books)
         return books
 
