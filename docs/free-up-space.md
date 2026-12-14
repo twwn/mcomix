@@ -190,7 +190,10 @@ Some books have no trash:
 
 - those in a folder bind-mounted from another partition
 - those on a tmpfs such as `/tmp`
+- those on a mount with the option `x-gvfs-notrash`
 - those on a drive whose top folder you may not write to
+
+A folder bind-mounted from another partition, or a tmpfs, gets a trash with the mount option `x-gvfs-trash` in `/etc/fstab`, from GLib 2.82.
 
 "Shrink oversized pages…" says at its start how many there are, before it reads any book, and asks what to do with them.
 The choice counts for that run only.

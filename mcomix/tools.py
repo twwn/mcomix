@@ -343,7 +343,9 @@ def trash_refuses(path: str) -> bool:
     any other to a trash at the top of its own mount, unless it counts
     that mount as internal to the system: a tmpfs, the root file system,
     and every mount whose root is not "/", which takes in a folder
-    bind-mounted from another partition.  It refuses too where the trash
+    bind-mounted from another partition.  The mount option x-gvfs-trash
+    gives such a mount a trash, and x-gvfs-notrash takes one from any
+    mount (_options_refuse_trash()).  It refuses too where the trash
     of the mount is not there and cannot be made.  That is GLib's own
     rule (g_local_file_trash()), read here through the same calls.  A
     refusal it does not foresee still raises from move_to_trash(); where
@@ -511,9 +513,71 @@ def _mount_has_no_trash(gio_unix: types.ModuleType, top: str) -> bool:
     # Dependency floor: GLib 2.84 leaves only mount_entry_at().
     if hasattr(gio_unix, 'mount_entry_at'):
         entry, _changed = gio_unix.mount_entry_at(top)
-        return entry is None or bool(entry.is_system_internal())
-    entry, _changed = gio_unix.mount_at(top)
-    return entry is None or bool(gio_unix.mount_is_system_internal(entry))
+        if entry is None:
+            return True
+        internal = bool(entry.is_system_internal())
+        options = entry.get_options()
+        path = entry.get_mount_path()
+    else:
+        entry, _changed = gio_unix.mount_at(top)
+        if entry is None:
+            return True
+        internal = bool(gio_unix.mount_is_system_internal(entry))
+        options = gio_unix.mount_get_options(entry)
+        path = gio_unix.mount_get_mount_path(entry)
+
+    def fstab() -> str | None:
+        point, _changed = gio_unix.MountPoint.at(path)
+        return None if point is None else point.get_options()
+
+    return _options_refuse_trash(internal, options, fstab)
+
+
+def _glib_version() -> tuple[int, int, int]:
+    """The version of the GLib MComix runs on."""
+    return GLib.MAJOR_VERSION, GLib.MINOR_VERSION, GLib.MICRO_VERSION
+
+
+def _options_refuse_trash(internal: bool, options: str | None,
+                          fstab: Callable[[], str | None]) -> bool:
+    """Whether GLib keeps no trash on a mount, given whether it counts
+    the mount as <internal> to the system, the mount's <options> as the
+    system lists them, and <fstab> to read its line in /etc/fstab.
+
+    That is g_local_file_trash()'s ignore_trash_mount().  The mount
+    options x-gvfs-trash and x-gvfs-notrash overrule what GLib would
+    decide: x-gvfs-trash, from GLib 2.81.1, gives a trash to a mount
+    counted as internal, such as a folder bind-mounted from another
+    partition; x-gvfs-notrash takes it from any.  Neither is known to
+    the kernel, so the mount's own options hold them only where
+    mount(8) mounted it and noted them in /run/mount/utab, as it does
+    for the lines of /etc/fstab systemd mounts at start.  Failing that,
+    GLib reads the mount's line in /etc/fstab: where the mount has no
+    options at all, and from 2.89.4 also for a mount counted as
+    internal.  GLib skips bind lines there, so for a bind mount only
+    /run/mount/utab counts.
+    """
+    def said(options: str | None) -> bool | None:
+        if options is None:
+            return None
+        if 'x-gvfs-trash' in options:
+            return False
+        if 'x-gvfs-notrash' in options:
+            return True
+        return None
+
+    version = _glib_version()
+    if version < (2, 81, 1):
+        if internal:
+            return True
+        if options is None:
+            options = fstab()
+        return options is not None and 'x-gvfs-notrash' in options
+    refuses = said(options)
+    if refuses is None and (
+            options is None or internal and version >= (2, 89, 4)):
+        refuses = said(fstab())
+    return internal if refuses is None else refuses
 
 
 def format_local_time(seconds: float) -> str | None:

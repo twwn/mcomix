@@ -1478,7 +1478,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         books selected, the duplicates window for those ticked.
 
         Where the trash will not take one of them, as GLib's will not
-        from a folder bind-mounted from another partition, the question
+        from a folder bind-mounted from another partition without the
+        mount option x-gvfs-trash, the question
         says so before anything is done, and asks to delete for good:
         the answer to that is never remembered.
         """

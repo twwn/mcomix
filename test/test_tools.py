@@ -600,22 +600,35 @@ class TestTrashRefuses(unittest.TestCase):
         return top
 
     @staticmethod
-    def _entry():
-        """A mount entry, as GLib 2.84 hands one over."""
+    def _entry(options='rw,noatime'):
+        """A mount entry, as GLib 2.84 hands one over, with <options>."""
         entry = unittest.mock.Mock()
         entry.is_system_internal.return_value = True
+        entry.get_options.return_value = options
+        entry.get_mount_path.return_value = '/mnt/top'
         return entry
 
     @staticmethod
-    def _glib(entry, old=False, internal=True):
-        """GioUnix as GLib 2.84 has it, or as 2.80 to 2.83 had it."""
+    def _glib(entry, old=False, internal=True, fstab=None):
+        """GioUnix as GLib 2.84 has it, or as 2.80 to 2.83 had it, with
+        <fstab> the options of the mount's line in /etc/fstab, if it has
+        one."""
+        point = None if fstab is None else unittest.mock.Mock(
+            **{'get_options.return_value': fstab})
+        points = types.SimpleNamespace(
+            at=unittest.mock.Mock(return_value=(point, 0)))
         if old:
             return types.SimpleNamespace(
                 mount_at=unittest.mock.Mock(return_value=(entry, 0)),
                 mount_is_system_internal=unittest.mock.Mock(
-                    return_value=internal))
+                    return_value=internal),
+                mount_get_options=unittest.mock.Mock(return_value='rw'),
+                mount_get_mount_path=unittest.mock.Mock(
+                    return_value='/mnt/top'),
+                MountPoint=points)
         return types.SimpleNamespace(
-            mount_entry_at=unittest.mock.Mock(return_value=(entry, 0)))
+            mount_entry_at=unittest.mock.Mock(return_value=(entry, 0)),
+            MountPoint=points)
 
     def _refuses(self, glib, home='/proc', portal=False):
         """Ask about the file with <glib> as GioUnix, the home folder at
@@ -677,6 +690,59 @@ class TestTrashRefuses(unittest.TestCase):
         os.chmod(shared, 0o1777)
         self.assertFalse(self._refuses_where_the_mount_ends_here())
 
+    def test_x_gvfs_trash_gives_a_bind_mount_a_trash(self):
+        """A folder bind-mounted from another partition with the option
+        x-gvfs-trash in /etc/fstab, which mount(8) notes in
+        /run/mount/utab: GLib 2.90 trashed a book there that MComix
+        offered only to delete permanently."""
+        for version, refuses in (((2, 80, 0), True), ((2, 82, 0), False),
+                                 ((2, 90, 2), False)):
+            with self.subTest(version=version), \
+                    unittest.mock.patch.object(tools, '_glib_version',
+                                               return_value=version), \
+                    unittest.mock.patch.object(
+                        tools, '_folders_up_the_mount',
+                        return_value=[self.folder]):
+                self.assertEqual(refuses, self._refuses(self._glib(
+                    self._entry('rw,noatime,x-gvfs-trash'))))
+
+    def test_the_mount_options_overrule_glib_as_its_version_does(self):
+        """GLib's ignore_trash_mount() in each of its three forms: 2.80
+        knew only x-gvfs-notrash, 2.81.1 added x-gvfs-trash, and 2.89.4
+        reads /etc/fstab for an internal mount whose own options say
+        neither."""
+        cases = (
+            # internal, options, fstab, refusal by 2.80, 2.82, 2.90
+            (True, 'rw', None, True, True, True),
+            (False, 'rw', None, False, False, False),
+            (True, 'rw,x-gvfs-trash', None, True, False, False),
+            (False, 'rw,x-gvfs-notrash', None, True, True, True),
+            (True, 'rw,x-gvfs-notrash', None, True, True, True),
+            (True, 'rw', 'x-gvfs-trash', True, True, False),
+            (False, 'rw', 'x-gvfs-notrash', False, False, False),
+            (True, None, 'x-gvfs-trash', True, False, False),
+            (False, None, 'x-gvfs-notrash', True, True, True),
+            (False, None, None, False, False, False),
+            (True, 'rw,x-gvfs-notrash', 'x-gvfs-trash', True, True, True),
+            (True, 'rw,x-gvfs-trash,x-gvfs-notrash', None,
+             True, False, False))
+        for internal, options, fstab, *refusals in cases:
+            for version, refuses in zip(
+                    ((2, 80, 0), (2, 82, 0), (2, 90, 2)), refusals):
+                with self.subTest(internal=internal, options=options,
+                                  fstab=fstab, version=version), \
+                        unittest.mock.patch.object(
+                            tools, '_glib_version', return_value=version):
+                    self.assertEqual(refuses, tools._options_refuse_trash(
+                        internal, options, lambda fstab=fstab: fstab))
+
+    def test_the_mount_s_fstab_line_is_read_where_its_path_is(self):
+        entry = self._entry(None)
+        entry.is_system_internal.return_value = False
+        glib = self._glib(entry, fstab='defaults,x-gvfs-notrash')
+        self.assertTrue(self._refuses(glib))
+        glib.MountPoint.at.assert_called_once_with('/mnt/top')
+
     def test_a_mount_glib_does_not_know_has_no_trash(self):
         self.assertTrue(self._refuses(self._glib(None)))
 
@@ -686,6 +752,7 @@ class TestTrashRefuses(unittest.TestCase):
         self.assertTrue(self._refuses(glib))
         glib.mount_at.assert_called_once_with(self._mount_top())
         glib.mount_is_system_internal.assert_called_once_with(entry)
+        glib.mount_get_options.assert_called_once_with(entry)
         # The top of the mount may be one this user cannot write in, as
         # "/" is: the file's folder stands in for it.
         with unittest.mock.patch.object(tools, '_folders_up_the_mount',

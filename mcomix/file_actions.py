@@ -1639,7 +1639,8 @@ class FileActions:
         <refused> holds each file with the reason the trash gave.  GLib
         keeps no trash on a mount it counts as internal to the system,
         and that takes in every mount whose root is not "/": a folder
-        bind-mounted from another partition, a tmpfs.  A file browser
+        bind-mounted from another partition, a tmpfs, unless the mount
+        has the option x-gvfs-trash.  A file browser
         offers to delete such a file at once, and the reader, who has
         just said the file is to go, expects the same.  The file is
         never deleted for good without being asked, and Enter keeps it.
