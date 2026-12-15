@@ -744,6 +744,13 @@ def formats_match(target: Gtk.DropTarget | Gtk.DropTargetAsync,
     return formats is not None and formats.match(drop.get_formats())
 
 
+def local_paths(files: Gdk.FileList) -> list[str]:
+    """The paths of the dropped or pasted <files> that have one.  A file
+    of a remote place that is not mounted has none, and is left out."""
+    return [path for path in (each.get_path() for each in files.get_files())
+            if path is not None]
+
+
 def _position(cell: Gtk.Widget) -> int:
     """The position a reorderable view's <cell> is drawn at."""
     position = getattr(cell, 'position')

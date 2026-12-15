@@ -945,9 +945,7 @@ class EventHandler:
 
         # A Gdk.FileList carries the files themselves, so there are no
         # URIs left to unquote and turn back into paths by hand.
-        paths = [path for path in
-                 (dropped.get_path() for dropped in value.get_files())
-                 if path is not None]
+        paths = widgets.local_paths(value)
 
         if not paths:
             return False

@@ -2515,9 +2515,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # unquoted URIs by hand and then called .decode('utf-8') on the
         # str that came back, which has raised AttributeError ever since
         # the move to Python 3.
-        paths = [path for path in
-                 (dropped.get_path() for dropped in value.get_files())
-                 if path is not None]
+        paths = widgets.local_paths(value)
         if not paths:
             return False
 

@@ -314,9 +314,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             return
         if self._editor() is None or not isinstance(files, Gdk.FileList):
             return
-        paths = [path for path in
-                 (pasted.get_path() for pasted in files.get_files())
-                 if path is not None]
+        paths = widgets.local_paths(files)
         if paths:
             self._edit_dialog.import_dropped(paths, position)
 

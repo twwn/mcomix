@@ -1256,9 +1256,8 @@ class _Places(Gtk.Box):
         dropped between them.  Nothing is moved or copied into the place
         dropped on, as GTK's do with a file: the chooser is for picking
         files, and a drop that misses its place would move them."""
-        folders = [path for path in (each.get_path()
-                                     for each in files.get_files())
-                   if path is not None and os.path.isdir(path)]
+        folders = [path for path in widgets.local_paths(files)
+                   if os.path.isdir(path)]
         if not folders:
             return False
         self.add_bookmarks(folders)

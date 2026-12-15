@@ -1092,9 +1092,7 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
                     value: Gdk.FileList, x: float, y: float) -> bool:
         if self._files_dropped is None:
             return False
-        paths = [path for path in
-                 (dropped.get_path() for dropped in value.get_files())
-                 if path is not None]
+        paths = widgets.local_paths(value)
         if not paths:
             return False
         return self._files_dropped(paths, self._position_at(x, y))
