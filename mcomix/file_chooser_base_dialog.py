@@ -172,8 +172,8 @@ class _BaseFileChooserDialog(Dialog):
     file selected beside it.
 
     The base of the _MainFileChooserDialog and the
-    _LibraryFileChooserDialog.  It opens in <folder>, or wherever the
-    last thing that was opened came from.
+    _LibraryFileChooserDialog.  It opens wherever the last thing that
+    was opened came from.
 
     Subclasses implement files_chosen(paths), which is called once a
     choice is made, or with the empty list when the dialog is closed or
@@ -185,8 +185,7 @@ class _BaseFileChooserDialog(Dialog):
     #: Whether "All files" is the first of the filters.
     _offers_all_files = True
 
-    def __init__(self, parent: "Gtk.Window | None" = None,
-                 folder: str | None = None) -> None:
+    def __init__(self, parent: "Gtk.Window | None" = None) -> None:
         self._destroyed = False
         if parent is None:
             # This dialog maps itself at the end of construction, so a
@@ -244,10 +243,8 @@ class _BaseFileChooserDialog(Dialog):
             last_file = self.__class__._last_activated_file \
                 if prefs['store recent file info'] else None
 
-            if folder is not None:
-                self.browser.set_current_folder(folder)
             # If a file is currently open, use its path
-            elif current_file and os.path.exists(current_file):
+            if current_file and os.path.exists(current_file):
                 self.browser.set_current_folder(os.path.dirname(current_file))
             # If no file is open, use the last stored file
             elif last_file and os.path.exists(last_file):
