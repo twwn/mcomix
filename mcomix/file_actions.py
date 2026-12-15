@@ -992,6 +992,10 @@ class FileActions:
                 if archive_type == constants.ZIP \
                 and self._window.filehandler.archive_type not in (
                     constants.ZIP, constants.ZIP_EXTERNAL) else path
+            if tools.same_path(target, path):
+                # Book.CBZ, a RAR, is written as a ZIP in its own place
+                # where the disk takes Book.cbz for the same file.
+                target = path
             if target != path and os.path.lexists(target):
                 raise FileExistsError(errno.EEXIST, os.strerror(errno.EEXIST),
                                       target)

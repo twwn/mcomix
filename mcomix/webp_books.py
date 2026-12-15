@@ -486,6 +486,10 @@ def _zip_target(path: str, archive_type: int) -> str:
     if archive_type in _ZIP_TYPES:
         return path
     becomes = zip_name(path)
+    if tools.same_path(becomes, path):
+        # Not a ZIP under a ZIP's name, as a RAR named .cbz often is:
+        # the ZIP takes the place of the book itself.
+        return path
     if os.path.islink(path):
         # Renamed, the link would point at nothing; the file it points
         # at would be renamed under the reader of the folder it is in.

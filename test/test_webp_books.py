@@ -815,6 +815,20 @@ class RepackTest(_BookTest):
                 {info.filename: info.compress_type
                  for info in book.infolist()})
 
+    def test_a_tar_under_a_zip_name_becomes_a_zip_in_its_place(self):
+        """A RAR, 7z or tar named .cbz, as a RAR often is: its ZIP name
+        is its own, and the repack said it was there already."""
+        for name in ('book.cbz', 'Book.CBZ'):
+            with self.subTest(name):
+                for left in os.listdir(self.directory):
+                    os.remove(os.path.join(self.directory, left))
+                members = {'01.png': line_art_png()}
+                path = self.tar_book(members, name=name)
+                self.convert(path)
+                [repacked] = os.listdir(self.directory)
+                self.assertPackedAsZip(os.path.join(self.directory,
+                                                    repacked), members)
+
     def test_a_tar_becomes_a_zip_of_its_name(self):
         members = {'01.png': line_art_png(),
                    'sub/02.png': line_art_png(size=(200, 300)),

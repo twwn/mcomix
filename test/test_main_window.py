@@ -3039,11 +3039,11 @@ class MainWindowTest(MComixTest):
             self.assertEqual(self.window.file_actions.writeable_archive_type(),
                              constants.TAR)
 
-    def _open_a_tar(self):
-        """Open a copy of the fixture tar, Book.cbt in the test's folder,
-        held in the library, and return its path once its pages are
-        listed."""
-        source = os.path.join(self.tmp_dir, 'Book.cbt')
+    def _open_a_tar(self, name='Book.cbt'):
+        """Open a copy of the fixture tar, Book.cbt in the test's folder
+        or <name>, held in the library, and return its path once its
+        pages are listed."""
+        source = os.path.join(self.tmp_dir, name)
         shutil.copy(get_testfile_path('archives', '02-TAR-Normal.tar'),
                     source)
         self.assertTrue(backend.LibraryBackend().add_book(source))
@@ -3081,6 +3081,23 @@ class MainWindowTest(MComixTest):
         library = backend.LibraryBackend()
         self.assertIsNone(library.get_book_by_path(source))
         self.assertIsNotNone(library.get_book_by_path(target))
+
+    def test_a_tar_under_a_zip_name_is_saved_as_a_zip(self):
+        """Book.CBZ, a tar: where the disk ignores case, Book.cbz is the
+        book itself, and the save said that a file of the name was
+        there already."""
+        self._open_a_tar('Book.CBZ')
+        before = self.window.imagehandler.get_number_of_pages()
+        prefs['save archive format'] = constants.SAVE_ALL_AS_ZIP
+        self._remove_first_page_quietly()
+        self.assertTrue(self.window.file_actions.save_archive(),
+                        'the save failed')
+        [saved] = [name for name in os.listdir(self.tmp_dir)
+                   if name.casefold() == 'book.cbz']
+        with zipfile.ZipFile(os.path.join(self.tmp_dir, saved)) as written:
+            pages = [name for name in written.namelist()
+                     if image_tools.is_image_file(name)]
+        self.assertEqual(before - 1, len(pages))
 
     def _save_fails(self):
         """Remove a page and save: the save fails, logs an error and
