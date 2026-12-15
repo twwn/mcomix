@@ -1125,13 +1125,16 @@ class MainWindow(Gtk.Window):
         if not (self.imagehandler.page_is_available(pending)
                 and self.imagehandler.page_is_available(pending + 1)):
             return
-        start = self.imagehandler.spread_start(pending + 1)
+        start = self._last_spread()
         if start is None:
             if not self.imagehandler.get_virtual_double_page(pending):
-                # They can be shown together: whether turning forward
-                # shows them so waits for the pages before them.
-                return
-            start = pending + 1
+                if prefs['double step in double page mode']:
+                    # They can be shown together: whether turning
+                    # forward shows them so waits for the pages before.
+                    return
+                start = pending
+            else:
+                start = pending + 1
         self._end_pending = None
         if start != pending:
             self.set_page(start, at_bottom=at_bottom)
@@ -1750,22 +1753,33 @@ class MainWindow(Gtk.Window):
     def last_page(self) -> None:
         """Go to the last page, in double page mode to the spread turning
         forward ends with: the last two pages together where they are
-        paired so.  It showed the last page alone wherever it was not
-        the first of a pair."""
+        paired so, or where pages turn one at a time, where they can be.
+        It showed the last page alone wherever it was not the first of
+        a pair."""
         number_of_pages = self.imagehandler.get_number_of_pages()
         if not number_of_pages:
             return
         if not self.is_double_page or number_of_pages == 1:
             self.jump_to_page(number_of_pages)
             return
-        start = self.imagehandler.spread_start(number_of_pages)
+        start = self._last_spread()
         if start is not None:
             self.jump_to_page(start)
             return
-        # Not every page is out of the archive yet: the last two, until
-        # their sizes, and those of the pages before, say otherwise.
+        # The last two, until their sizes, and those of the pages
+        # before where pages turn two at a time, say otherwise.
         self.jump_to_page(number_of_pages - 1)
         self.arrive_at_end(number_of_pages - 1, at_bottom=False)
+
+    def _last_spread(self) -> int | None:
+        """The first page of the spread the last page is in turning
+        forward, in double page mode: None where a page that takes is
+        not out of the archive yet, and where pages turn one at a time,
+        which pair the last two wherever they can be."""
+        if not prefs['double step in double page mode']:
+            return None
+        return self.imagehandler.spread_start(
+            self.imagehandler.get_number_of_pages())
 
     def jump_to_page(self, num: int) -> None:
         """Go to page <num> of the open book by a jump - Home or End,

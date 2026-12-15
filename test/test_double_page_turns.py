@@ -159,6 +159,19 @@ class DoublePageTurnsTest(MainWindowLaterTest):
                 self.assertEqual(end, shown)
                 self.assertEqual(end, forward[-1])
 
+    def test_end_with_one_page_at_a_time_shows_the_last_two(self):
+        """Turned one page at a time, the pages are shown in every
+        pairing, and the last turn shows the last two where they pair."""
+        prefs['double step in double page mode'] = False
+        for layout, end in (('NNNNNN', '5+6'), ('NNNNW', '5')):
+            with self.subTest(layout=layout):
+                self._open(layout)
+                self.window.last_page()
+                pump()
+                shown = self._shown()
+                self.close_main_window()
+                self.assertEqual(end, shown)
+
     def test_end_before_the_pages_are_out_settles_once_they_are(self):
         """Without the size of every page back to the last wide one,
         End shows the last two pages, and moves on to the last alone
