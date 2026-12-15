@@ -400,6 +400,18 @@ class KfxTest(MComixTest):
             image, shown.convert('RGB')).getbbox())
         self.assertEqual((255, 255, 255), shown.convert('RGB').getpixel((15, 9)))
 
+    def test_tiles_of_a_picture_larger_than_pillow_opens(self):
+        """A picture to be put together from tiles is left out where
+        the size the book gives it is more than Pillow opens in one
+        piece: a damaged or hostile book would otherwise have a canvas
+        of any size made for it."""
+        with mock.patch.object(Image, 'MAX_IMAGE_PIXELS', 23 * 17 - 1):
+            archive, _image = self.tiled(0, primary=True)
+            self.assertEqual([], archive.list_contents())
+        with mock.patch.object(Image, 'MAX_IMAGE_PIXELS', 23 * 17):
+            archive, _image = self.tiled(0, primary=True)
+            self.assertEqual(['page00001.png'], archive.list_contents())
+
     def test_tiles_in_grey_and_a_last_cell_one_pixel_wide(self):
         """Tiles in grey make a picture in grey, and a last column or row
         of the grid one pixel across is drawn as any other."""
@@ -629,6 +641,16 @@ class KfxTest(MComixTest):
                                             'book.kfx.*protected by DRM'):
                     kfx.KfxArchive(path)
         archive = self.open(book.container(entity_info={411: 1}))
+        self.assertEqual([], archive.list_contents())
+
+    def test_compressed(self):
+        """A container or an entity that says it is compressed, which no
+        KFX known to MComix is, is read as damaged: the book is refused,
+        the entity shows nothing."""
+        book = Book().comic(picture())
+        with self.assertRaisesRegex(kfx.UnpackException, 'book.kfx'):
+            kfx.KfxArchive(self.write(book.container(info={410: 1})))
+        archive = self.open(book.container(entity_info={410: 1}))
         self.assertEqual([], archive.list_contents())
 
     def test_damaged(self):
