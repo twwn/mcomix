@@ -3541,6 +3541,40 @@ class MainWindowTest(MComixTest):
         finally:
             self._close_prompts()
 
+    def test_the_offer_to_write_a_book_goes_with_the_book(self):
+        """The offer made at a change is still up when a second MComix
+        hands another book over: once the first is closed without
+        saving, the offer naming it goes, and Save on it wrote the book
+        opened in its place."""
+        source = self._open_a_copy()
+        self.window.select_page(2)
+        self.window.file_actions.delete_page()
+        self._pump()
+        offer = self._save_prompts()
+        self.assertEqual(len(offer), 1, 'nothing offered to save the book')
+        other = get_testfile_path('archives', 'double-pages-test.cbz')
+        with unittest.mock.patch.object(self.window.file_actions,
+                                        'save_archive') as written:
+            try:
+                self.window.filehandler.open_file(other)
+                self._pump()
+                leaving = [prompt for prompt in self._save_prompts()
+                           if prompt not in offer]
+                self.assertEqual(len(leaving), 1,
+                                 'the book was replaced without a word')
+                leaving[0].emit('response', Response.NO)
+                self.assertTrue(wait_for(
+                    lambda: self.window.filehandler.get_path_to_base()
+                    == other, seconds=20), 'the other book did not open')
+                self._pump()
+                self.assertEqual([], self._save_prompts(),
+                                 'the offer for %s outlived it' % source)
+                offer[0].emit('response', Response.YES)
+                self._pump()
+            finally:
+                self._close_prompts()
+        written.assert_not_called()
+
     def test_turning_past_the_end_offers_to_write_the_changes_first(self):
         """Turning past the last page opens the next archive in the
         folder, which closed the book before the question about its

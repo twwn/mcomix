@@ -175,6 +175,8 @@ class FileActions:
         #: which is what the archive on disk holds since; None before
         #: the book has been saved.
         self._written_as: "tuple[list[str], dict[str, str]] | None" = None
+        #: The offer to write the book again now, while it is up.
+        self._save_offer: message_dialog.MessageDialog | None = None
         #: The turned copy of each page whose turn was written into its
         #: picture, by its path, with the page it stands for and the
         #: turn that page had: an undo that brings the page back as it
@@ -190,6 +192,11 @@ class FileActions:
         self._close_offer_answered = False
         self._waiting_close = None
         self._written_as = None
+        # Another book can be opened with the offer up, handed over by
+        # a second MComix, and its Save would write that book.
+        if self._save_offer is not None:
+            self._save_offer.destroy()
+            self._save_offer = None
 
     def pages_untouched(self) -> bool:
         """Whether nothing has been done to the pages of the open book:
@@ -928,9 +935,18 @@ class FileActions:
         # Enter must not overwrite an archive.  A confirmation defaults
         # to the answer that changes nothing.
         dialog.set_default_response(Response.NO)
-        dialog.run_async(self._save_answered)
+        self._save_offer = dialog
+        dialog.run_async(lambda response: self._save_answered(dialog,
+                                                              response))
 
-    def _save_answered(self, response: int) -> None:
+    def _save_answered(self, dialog: message_dialog.MessageDialog,
+                       response: int) -> None:
+        # An offer whose book has closed since (forget_changes()) is no
+        # answer for the book open now; a remembered answer comes from
+        # the main loop, after the book may have gone.
+        if self._save_offer is not dialog:
+            return
+        self._save_offer = None
         if response == Response.YES:
             self.save_archive_asking(lambda saved: None)
 
