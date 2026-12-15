@@ -191,10 +191,16 @@ class _MoveMenu:
 
     def _other_activated(self, *args: object) -> None:
         """Ask for a directory that is on none of the lists."""
+        move = self._mover()
         file_dialogs.ask(self._parent(), file_dialogs.FOLDER,
-                         lambda paths: self._move(paths[0]),
+                         lambda paths: move(paths[0]),
                          title=_('Move to folder'),
                          folder=prefs['path of last browsed in filechooser'])
+
+    def _mover(self) -> Callable[[str], None]:
+        """What moves into the directory the chooser answers with what
+        was to be moved as it opened."""
+        return self._move
 
 
 class MoveToMenu(_MoveMenu):
@@ -224,6 +230,19 @@ class MoveToMenu(_MoveMenu):
 
     def _move(self, directory: str) -> None:
         self._window.file_actions.move_current_file(directory)
+
+    def _mover(self) -> Callable[[str], None]:
+        """Nothing is moved once another file is open: the desktop's
+        chooser is no window of MComix', and a slideshow turns pages
+        behind it, into the next book, as a second MComix can hand one
+        over.  The file that was open would have stayed, and the one
+        open at the answer moved."""
+        meant = self._window.imagehandler.get_real_path()
+
+        def move(directory: str) -> None:
+            if self._window.imagehandler.get_real_path() == meant:
+                self._move(directory)
+        return move
 
     def _parent(self) -> Gtk.Window:
         return self._window

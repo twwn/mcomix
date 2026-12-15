@@ -352,6 +352,20 @@ class MoveToMenuTest(_MoveMenuTest):
         self.assertEqual(self.window.moved_to, [destination])
         self.assertIsNone(file_dialog_standing())
 
+    def test_the_chooser_answered_after_another_file_opened_moves_nothing(self):
+        """A slideshow goes on behind the desktop's chooser, and a second
+        MComix can hand a book over: the folder picked was for the file
+        open as the chooser opened."""
+        destination = self._directory('elsewhere')
+        self.window.imagehandler.path = self._file('books', 'one.cbz')
+        menu = self._menu()
+        menu._actions.activate_action('other', None)
+        pump()
+        self.window.imagehandler.path = self._file('books', 'two.cbz')
+        file_dialog_standing().files_chosen([destination])
+        pump()
+        self.assertEqual([], self.window.moved_to)
+
     def test_there_is_nothing_to_move_with_no_file_open(self):
         menu = self._menu()
         self.window.filehandler.file_loaded = False
