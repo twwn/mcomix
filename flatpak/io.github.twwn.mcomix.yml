@@ -71,8 +71,8 @@ modules:
       - install -Dm755 libunrar.so ${FLATPAK_DEST}/lib/libunrar.so
     sources:
       - type: archive
-        url: https://www.rarlab.com/rar/unrarsrc-7.2.7.tar.gz
-        sha256: 01d903a7dcf413cb2925696d7796e48e38d471f79bfe7ef3ad2aebf6c12dbefd
+        url: https://www.rarlab.com/rar/unrarsrc-7.3.3.tar.gz
+        sha256: d4221a218c58be33154e0aba4249b6f5eb022e9f72fa7ba3d61906f63be8c970
         x-checker-data:
           type: html
           url: https://www.rarlab.com/rar_add.htm
@@ -104,8 +104,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/mircomir/jxrlib.git
-        tag: '1.4.7'
-        commit: 0e9a58411bc876a2737963c54748cfc40744a326
+        tag: '1.4.9'
+        commit: 10c24b9360740ed83097319629d69bb8579b7656
         x-checker-data:
           type: git
           tag-pattern: ^([\d.]+)$
