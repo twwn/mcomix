@@ -12,8 +12,8 @@ from unittest import mock
 
 from gi.repository import Gdk, GLib, Gtk
 
-from . import (MComixTest, focused_row, keep_focus_within, pump,
-               visible_prompts)
+from . import (MComixTest, descendants, focused_row, keep_focus_within,
+               label_texts, pump, visible_prompts)
 from .test_bookmark_menu import _StubWindow
 
 from mcomix import bookmark_backend
@@ -104,6 +104,16 @@ class BookmarksDialogTest(MComixTest):
         self.assertEqual(
             {'gamma': 'where the fight starts', 'beta': '', 'alpha': ''},
             {bookmark.get_name(): bookmark.get_note() for bookmark in stored})
+
+    def test_a_note_entered_shows_in_its_row_at_once(self):
+        """Not only once the dialog is opened again."""
+        self.dialog._list.select_only(0)
+        pump()
+        self.dialog._note.set_text('where the fight starts')
+        self.dialog._note.emit('activate')
+        pump()
+        self.assertIn('where the fight starts',
+                      label_texts(self.dialog._list))
 
     def test_a_note_typed_is_kept_when_the_selection_moves_on(self):
         self.dialog._list.select_only(0)
@@ -284,6 +294,15 @@ class BookmarksDialogTest(MComixTest):
         self.assertEqual(self.store.get_bookmarks(), [],
                          'closing put the cleared bookmarks back')
 
+    def test_clearing_is_offered_no_more_once_each_one_is_removed(self):
+        for _bookmark in range(3):
+            self.dialog._list.select_only(0)
+            pump()
+            self.dialog._remove_selected()
+            pump()
+        self.assertEqual([], self._names())
+        self.assertFalse(self.dialog._clear_button.get_sensitive())
+
     def test_answering_no_keeps_them(self):
         self._clear(Response.NO)
         self.assertEqual(self._names(), ['gamma', 'beta', 'alpha'])
@@ -293,6 +312,12 @@ class BookmarksDialogTest(MComixTest):
         self.assertTrue(self.dialog._clear_button.get_sensitive())
         self._clear(Response.YES)
         self.assertFalse(self.dialog._clear_button.get_sensitive())
+
+    def test_a_double_click_or_enter_on_a_row_opens_its_bookmark(self):
+        self.dialog._list.emit('activate', 1)
+        pump()
+        self.assertEqual(self.window.filehandler.opened,
+                         [('/tmp/beta.cbz', 2)])
 
     def test_activating_a_bookmark_opens_it(self):
         self.dialog._bookmark_activated(self.dialog._list, 1)
@@ -325,6 +350,13 @@ class BookmarksDialogTest(MComixTest):
         with mock.patch.object(tools, 'atomic_write', counted):
             action()
         return len(written)
+
+    def test_the_rows_can_be_dragged(self):
+        """Into another order, which closing writes back."""
+        self.assertTrue(any(
+            isinstance(controller, Gtk.DragSource)
+            for widget in descendants(self.dialog._list)
+            for controller in widget.observe_controllers()))
 
     def test_closing_writes_the_order_it_holds_back_to_the_store(self):
         """Dragging a bookmark somewhere else is what the dialog is for.

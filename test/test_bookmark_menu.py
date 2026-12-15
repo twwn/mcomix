@@ -191,6 +191,17 @@ class BookmarksMenuTest(MComixTest):
              'Series B/Volume/book, (5 / 20)'],
             sorted(label.replace('_', '') for label in self._sections()[-1]))
 
+    def test_a_deeper_folder_is_shown_where_only_some_books_need_it(self):
+        """Two of the three share their nearest folder, so all three
+        are shown two folders deep, not two of them under one label."""
+        self._bookmark(3, '/comics/A/Volume/chapter.cbz')
+        self._bookmark(5, '/comics/B/Volume/chapter.cbz')
+        self._bookmark(7, '/comics/C/Extras/chapter.cbz')
+        self.assertEqual(
+            ['A/Volume/book, (3 / 20)', 'B/Volume/book, (5 / 20)',
+             'C/Extras/book, (7 / 20)'],
+            sorted(label.replace('_', '') for label in self._sections()[-1]))
+
     def _listed(self):
         return [label.replace('_', '') for label in self._sections()[-1]]
 
