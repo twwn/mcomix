@@ -149,6 +149,15 @@ class MainWindow(Gtk.Window):
         #: Saving, deleting and moving the files of the book, and the
         #: undo stack they are taken back through.
         self.file_actions = file_actions.FileActions(self)
+        # By a weak reference: the hook outlives the window, which must
+        # not be kept alive by it once closed.
+        window = weakref.ref(self)
+
+        def preferences_not_written(error: OSError) -> None:
+            alive = window()
+            if alive is not None:
+                alive._preferences_not_written(error)
+        preferences.write_failed = preferences_not_written
         #: Where a page that was not extracted yet when it was drawn is
         #: to be scrolled to once it arrives: kept until a redraw asks
         #: for somewhere else, not dropped by one that asks for nowhere.
@@ -2866,6 +2875,17 @@ class MainWindow(Gtk.Window):
         Gtk.Window.minimize() takes none.
         """
         super().minimize()
+
+    def _preferences_not_written(self, error: OSError) -> None:
+        """Say that a changed preference could not be written, so that
+        a setting gone at the next start does not look kept."""
+        directory, name = os.path.split(constants.PREFERENCE_PATH)
+        dialog = message_dialog.MessageDialog(
+            self, buttons=Gtk.ButtonsType.CLOSE)
+        dialog.set_text(_('Could not save "%(file)s" to "%(directory)s"')
+                        % {'file': name, 'directory': directory},
+                        error.strerror or str(error))
+        dialog.run_async(lambda response: None)
 
     def write_config_files(self) -> None:
         """Write out everything that is kept between sessions.

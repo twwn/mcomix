@@ -869,6 +869,20 @@ class WriteOnChangeTest(MComixTest):
             self.assertFalse(preferences._write_now())
         write.assert_called_once_with()
 
+    def test_a_write_refused_is_told_once(self) -> None:
+        """A settings folder that cannot be written raised out of the
+        GLib timeout, a traceback in the log and nothing on screen."""
+        told: list[OSError] = []
+        refused = PermissionError(13, 'Permission denied')
+        with mock.patch.object(preferences, 'write_failed', told.append), \
+                mock.patch.object(preferences, '_failure_told', False), \
+                mock.patch.object(preferences, 'write_preferences_file',
+                                  side_effect=refused), \
+                self.assertLogs(level='ERROR'):
+            self.assertFalse(preferences._write_now())
+            self.assertFalse(preferences._write_now())
+        self.assertEqual([refused], told)
+
     def test_a_change_inside_a_preference_read_from_the_file_is_written(
             self) -> None:
         """What was read is kept apart from what is changed, inner

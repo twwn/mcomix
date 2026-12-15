@@ -9,10 +9,11 @@ import shutil
 import sys
 import types
 import typing
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from typing import Any, TypedDict, cast
 
 from mcomix import constants
+from mcomix import log
 from mcomix import tools
 
 #: Bumped whenever a stored preference changes format, so that a file
@@ -783,11 +784,28 @@ def changed() -> None:
     _write_source = GLib.timeout_add(_WRITE_DELAY_MS, _write_now)
 
 
+#: Told when the preferences could not be written, with the error: the
+#: main window sets it to say so in a dialog, this module having no GTK
+#: of its own.  Told once a run; later failures are only logged.
+write_failed: "Callable[[OSError], None] | None" = None
+_failure_told = False
+
+
 def _write_now() -> bool:
     """Write the preferences the delay above was counting down for."""
-    global _write_source
+    global _write_source, _failure_told
     _write_source = 0
-    write_preferences_file()
+    try:
+        write_preferences_file()
+    except OSError as error:
+        # Raised out of a GLib timeout it reached only the log, as a
+        # traceback, and a setting that would be gone at the next start
+        # looked saved.
+        log.error('Could not save the preferences to %s: %s',
+                  constants.PREFERENCE_PATH, error)
+        if write_failed is not None and not _failure_told:
+            _failure_told = True
+            write_failed(error)
     return False  # GLib.SOURCE_REMOVE
 
 
