@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1147,6 +1147,24 @@ msgstr "Bladwijzers"
 
 msgid "Edit bookmarks"
 msgstr "Bladwijzers bewerken"
+
+msgid "Remove bookmark"
+msgstr "Bladwijzer verwijderen"
+
+msgid "Skip this page"
+msgstr "Deze pagina overslaan"
+
+msgid "Show this page alone"
+msgstr "Deze pagina alleen tonen"
+
+msgid "Cover in the library"
+msgstr "Omslag in de bibliotheek"
+
+msgid "Save rotation to file"
+msgstr "Draaiing in bestand opslaan"
+
+msgid "Put back pages picked out"
+msgstr "Paginaselectie opheffen"
 
 #
 msgid "Command"
@@ -3108,16 +3126,10 @@ msgstr "_Dubbele pagina modus"
 msgid "_Title page alone"
 msgstr "_Titelpagina apart"
 
-msgid "Skip this page"
-msgstr "Deze pagina overslaan"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr ""
 "Slaat deze pagina over bij het bladeren. Het boek wordt niet gewijzigd."
-
-msgid "Show this page alone"
-msgstr "Deze pagina alleen tonen"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -3125,9 +3137,6 @@ msgid ""
 msgstr ""
 "Toont deze pagina alleen in de dubbele pagina modus. De pagina's erna worden "
 "opnieuw gekoppeld."
-
-msgid "Cover in the library"
-msgstr "Omslag in de bibliotheek"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

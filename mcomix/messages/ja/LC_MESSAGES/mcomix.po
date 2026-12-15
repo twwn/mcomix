@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -968,6 +968,24 @@ msgstr "ブックマーク"
 
 msgid "Edit bookmarks"
 msgstr "ブックマークの編集"
+
+msgid "Remove bookmark"
+msgstr "ブックマークを削除"
+
+msgid "Skip this page"
+msgstr "このページをスキップ"
+
+msgid "Show this page alone"
+msgstr "このページを単独で表示"
+
+msgid "Cover in the library"
+msgstr "ライブラリーでのカバー"
+
+msgid "Save rotation to file"
+msgstr "回転をファイルに保存"
+
+msgid "Put back pages picked out"
+msgstr "ページの選択を解除"
 
 msgid "Command"
 msgstr "コマンド"
@@ -2703,24 +2721,15 @@ msgstr "見開き表示(_D)"
 msgid "_Title page alone"
 msgstr "タイトルページを単独で表示(_T)"
 
-msgid "Skip this page"
-msgstr "このページをスキップ"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "ページをめくるときにこのページを飛ばします。本は変更されません。"
-
-msgid "Show this page alone"
-msgstr "このページを単独で表示"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
 "anew."
 msgstr ""
 "見開き表示でこのページを単独で表示します。以降のページは組み直されます。"
-
-msgid "Cover in the library"
-msgstr "ライブラリーでのカバー"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -999,6 +999,24 @@ msgstr "Lesezeichen"
 
 msgid "Edit bookmarks"
 msgstr "Lesezeichen bearbeiten"
+
+msgid "Remove bookmark"
+msgstr "Lesezeichen entfernen"
+
+msgid "Skip this page"
+msgstr "Diese Seite überspringen"
+
+msgid "Show this page alone"
+msgstr "Diese Seite einzeln zeigen"
+
+msgid "Cover in the library"
+msgstr "Deckblatt in der Bibliothek"
+
+msgid "Save rotation to file"
+msgstr "Drehung in Datei speichern"
+
+msgid "Put back pages picked out"
+msgstr "Seitenauswahl aufheben"
 
 msgid "Command"
 msgstr "Befehl"
@@ -2785,15 +2803,9 @@ msgstr "_Doppelseitiger Modus"
 msgid "_Title page alone"
 msgstr "_Titelblatt allein"
 
-msgid "Skip this page"
-msgstr "Diese Seite überspringen"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "Überspringt diese Seite beim Blättern. Das Buch wird nicht verändert."
-
-msgid "Show this page alone"
-msgstr "Diese Seite einzeln zeigen"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -2801,9 +2813,6 @@ msgid ""
 msgstr ""
 "Zeigt diese Seite im doppelseitigen Modus einzeln. Die folgenden Seiten "
 "werden neu gepaart."
-
-msgid "Cover in the library"
-msgstr "Deckblatt in der Bibliothek"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

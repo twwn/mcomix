@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -981,6 +981,24 @@ msgstr "סימניות"
 
 msgid "Edit bookmarks"
 msgstr "עריכת סימניות"
+
+msgid "Remove bookmark"
+msgstr "הסרת הסימנייה"
+
+msgid "Skip this page"
+msgstr "דילוג על עמוד זה"
+
+msgid "Show this page alone"
+msgstr "הצגת עמוד זה לבדו"
+
+msgid "Cover in the library"
+msgstr "כריכה בספרייה"
+
+msgid "Save rotation to file"
+msgstr "שמירת הסיבוב לקובץ"
+
+msgid "Put back pages picked out"
+msgstr "ביטול בחירת העמודים"
 
 msgid "Command"
 msgstr "פקודה"
@@ -2710,23 +2728,14 @@ msgstr "מצב עמוד _כפול"
 msgid "_Title page alone"
 msgstr "עמוד _שער לבדו"
 
-msgid "Skip this page"
-msgstr "דילוג על עמוד זה"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "דילוג על עמוד זה בעת דפדוף. הספר אינו משתנה."
-
-msgid "Show this page alone"
-msgstr "הצגת עמוד זה לבדו"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
 "anew."
 msgstr "הצגת עמוד זה לבדו במצב עמוד כפול. העמודים שאחריו מזווגים מחדש."
-
-msgid "Cover in the library"
-msgstr "כריכה בספרייה"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

@@ -503,6 +503,22 @@ class EventHandler:
                          ['<Control>B'],
                          self._window.uimanager.bookmarks.activate, args=['edit'])
 
+        manager.register('remove_bookmark', [],
+                         self._window.on_page_on_screen,
+                         args=['remove_bookmark_popup'])
+
+        # The page menu's items for the page on screen, which have no
+        # key of their own until the reader gives them one.
+        manager.register('skip_page', [], self._window.on_page_on_screen,
+                         args=['skip_page_popup'])
+        manager.register('page_alone', [], self._window.on_page_on_screen,
+                         args=['page_alone_popup'])
+        manager.register('library_cover', [], self._window.on_page_on_screen,
+                         args=['library_cover_popup'])
+        manager.register('write_turn', [], self._window.on_page_on_screen,
+                         args=['write_turn_popup'])
+        manager.register('unpick_pages', [])
+
         manager.register('invert_color', ['<Control>I'])
 
         # Space key scrolls down a percentage of the window height or the

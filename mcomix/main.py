@@ -2819,6 +2819,30 @@ class MainWindow(Gtk.Window):
         moved to the menu by then.  None where it was opened over no
         page.
         """
+        self._ready_page_menu(page)
+        self.uimanager.ready_popup()
+        widgets.popup_at(self.popup, widget, x, y)
+
+    def on_page_on_screen(self, name: str) -> None:
+        """Do what the right-click menu's item <name> does, for the page
+        on screen: how a key reaches those items, which act on the page
+        the menu was opened over.  A toggle is turned the other way; an
+        item the menu would grey out does nothing."""
+        if not self.filehandler.file_loaded:
+            return
+        self._ready_page_menu(self.imagehandler.get_current_page())
+        action = self.actiongroup.get_action(name)
+        if not action.get_sensitive():
+            return
+        if name in ('skip_page_popup', 'page_alone_popup',
+                    'library_cover_popup'):
+            action.set_active(not action.get_active())
+        else:
+            action.activate()
+
+    def _ready_page_menu(self, page: int | None) -> None:
+        """Set the right-click menu's items for <page>, None where it is
+        opened over no page: which of them apply, and which are on."""
         self.popup_page = page
         meant = page if page is not None \
             else self.imagehandler.get_current_page()
@@ -2841,8 +2865,6 @@ class MainWindow(Gtk.Window):
         cover.show_active(
             held and chosen is not None
             and library.get_chosen_cover(chosen[0]) == chosen[1])
-        self.uimanager.ready_popup()
-        widgets.popup_at(self.popup, widget, x, y)
 
 
     def show_info_panel(self) -> None:

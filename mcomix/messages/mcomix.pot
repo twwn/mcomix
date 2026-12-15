@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -95,7 +95,7 @@ msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr ""
 
 #: mcomix/bookmark_backend.py:496 mcomix/file_actions.py:1507
-#: mcomix/main.py:2885 mcomix/webp_dialog.py:661
+#: mcomix/main.py:2907 mcomix/webp_dialog.py:661
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr ""
@@ -182,7 +182,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2866 mcomix/ui.py:559
+#: mcomix/bookmark_dialog.py:65 mcomix/main.py:2888 mcomix/ui.py:559
 #: mcomix/library/book_properties.py:126 mcomix/library/control_area.py:155
 msgid "Page"
 msgstr ""
@@ -1013,6 +1013,8 @@ msgstr ""
 #: mcomix/keybindings.py:102 mcomix/keybindings.py:103
 #: mcomix/keybindings.py:104 mcomix/keybindings.py:105
 #: mcomix/keybindings.py:182 mcomix/keybindings.py:185
+#: mcomix/keybindings.py:194 mcomix/keybindings.py:195
+#: mcomix/keybindings.py:197 mcomix/keybindings.py:198
 #: mcomix/properties_dialog.py:50 mcomix/ui.py:557
 msgid "Image"
 msgstr ""
@@ -1241,6 +1243,7 @@ msgstr ""
 #: mcomix/keybindings.py:164 mcomix/keybindings.py:165
 #: mcomix/keybindings.py:166 mcomix/keybindings.py:167
 #: mcomix/keybindings.py:177 mcomix/keybindings.py:179
+#: mcomix/keybindings.py:200
 msgid "Edit"
 msgstr ""
 
@@ -1311,8 +1314,9 @@ msgid "Add bookmark"
 msgstr ""
 
 #: mcomix/keybindings.py:188 mcomix/keybindings.py:189
-#: mcomix/library/backend.py:722 mcomix/library/backend_types.py:512
-#: mcomix/library/collection_area.py:209 mcomix/library/shelf.py:236
+#: mcomix/keybindings.py:191 mcomix/library/backend.py:722
+#: mcomix/library/backend_types.py:512 mcomix/library/collection_area.py:209
+#: mcomix/library/shelf.py:236
 msgid "Bookmarks"
 msgstr ""
 
@@ -1320,20 +1324,44 @@ msgstr ""
 msgid "Edit bookmarks"
 msgstr ""
 
-#: mcomix/keybindings.py:197 mcomix/openwith.py:655
-msgid "Command"
+#: mcomix/keybindings.py:190
+msgid "Remove bookmark"
+msgstr ""
+
+#: mcomix/keybindings.py:194 mcomix/ui.py:575
+msgid "Skip this page"
+msgstr ""
+
+#: mcomix/keybindings.py:195 mcomix/ui.py:578
+msgid "Show this page alone"
+msgstr ""
+
+#: mcomix/keybindings.py:196 mcomix/ui.py:581
+msgid "Cover in the library"
 msgstr ""
 
 #: mcomix/keybindings.py:198
+msgid "Save rotation to file"
+msgstr ""
+
+#: mcomix/keybindings.py:199
+msgid "Put back pages picked out"
+msgstr ""
+
+#: mcomix/keybindings.py:208 mcomix/openwith.py:655
+msgid "Command"
+msgstr ""
+
+#: mcomix/keybindings.py:209
 msgid "External commands"
 msgstr ""
 
-#: mcomix/keybindings.py:281
+#: mcomix/keybindings.py:292
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."
 msgstr ""
 
-#: mcomix/keybindings.py:474 mcomix/keybindings.py:486
+#: mcomix/keybindings.py:485 mcomix/keybindings.py:497
 #, python-format
 msgid "Couldn't load keybindings: %s"
 msgstr ""
@@ -3378,27 +3406,15 @@ msgstr ""
 msgid "_Title page alone"
 msgstr ""
 
-#: mcomix/ui.py:575
-msgid "Skip this page"
-msgstr ""
-
 #: mcomix/ui.py:576
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
-msgstr ""
-
-#: mcomix/ui.py:578
-msgid "Show this page alone"
 msgstr ""
 
 #: mcomix/ui.py:579
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
 "anew."
-msgstr ""
-
-#: mcomix/ui.py:581
-msgid "Cover in the library"
 msgstr ""
 
 #: mcomix/ui.py:582

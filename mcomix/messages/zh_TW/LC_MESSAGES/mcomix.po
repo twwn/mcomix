@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -959,6 +959,24 @@ msgstr "書籤"
 
 msgid "Edit bookmarks"
 msgstr "編輯書籤"
+
+msgid "Remove bookmark"
+msgstr "刪除書籤"
+
+msgid "Skip this page"
+msgstr "略過此頁"
+
+msgid "Show this page alone"
+msgstr "單獨顯示此頁"
+
+msgid "Cover in the library"
+msgstr "書庫中的封面"
+
+msgid "Save rotation to file"
+msgstr "將旋轉儲存到檔案"
+
+msgid "Put back pages picked out"
+msgstr "取消選取頁面"
 
 msgid "Command"
 msgstr "指令"
@@ -2613,23 +2631,14 @@ msgstr "雙頁模式(_D)"
 msgid "_Title page alone"
 msgstr "第一頁單獨顯示(_T)"
 
-msgid "Skip this page"
-msgstr "略過此頁"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "翻頁時略過此頁。不會變更書本。"
-
-msgid "Show this page alone"
-msgstr "單獨顯示此頁"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
 "anew."
 msgstr "在雙頁模式下單獨顯示此頁。其後的頁面重新配對。"
-
-msgid "Cover in the library"
-msgstr "書庫中的封面"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

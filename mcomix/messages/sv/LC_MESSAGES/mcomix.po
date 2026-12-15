@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -1184,6 +1184,24 @@ msgstr "Bokmärken"
 
 msgid "Edit bookmarks"
 msgstr "Redigera bokmärken"
+
+msgid "Remove bookmark"
+msgstr "Ta bort bokmärket"
+
+msgid "Skip this page"
+msgstr "Hoppa över den här sidan"
+
+msgid "Show this page alone"
+msgstr "Visa den här sidan ensam"
+
+msgid "Cover in the library"
+msgstr "Omslag i biblioteket"
+
+msgid "Save rotation to file"
+msgstr "Spara rotationen i filen"
+
+msgid "Put back pages picked out"
+msgstr "Avmarkera valda sidor"
 
 #
 # File: src/comment.py, line: 16
@@ -3162,15 +3180,9 @@ msgstr "_Dubbelsidesläge"
 msgid "_Title page alone"
 msgstr "Titelsida _ensam"
 
-msgid "Skip this page"
-msgstr "Hoppa över den här sidan"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "Hoppar över den här sidan vid bläddring. Boken ändras inte."
-
-msgid "Show this page alone"
-msgstr "Visa den här sidan ensam"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -3178,9 +3190,6 @@ msgid ""
 msgstr ""
 "Visar den här sidan ensam i dubbelsidesläge. Sidorna efter den paras ihop på "
 "nytt."
-
-msgid "Cover in the library"
-msgstr "Omslag i biblioteket"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

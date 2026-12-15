@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -1164,6 +1164,24 @@ msgstr "Marcadors"
 
 msgid "Edit bookmarks"
 msgstr "Edició dels marcadors"
+
+msgid "Remove bookmark"
+msgstr "Suprimeix el marcador"
+
+msgid "Skip this page"
+msgstr "Omet aquesta pàgina"
+
+msgid "Show this page alone"
+msgstr "Mostra aquesta pàgina sola"
+
+msgid "Cover in the library"
+msgstr "Coberta a la biblioteca"
+
+msgid "Save rotation to file"
+msgstr "Desa el gir al fitxer"
+
+msgid "Put back pages picked out"
+msgstr "Allibera les pàgines triades"
 
 #
 # File: src/comment.py, line: 16
@@ -3156,16 +3174,10 @@ msgstr "_Doble pàgina"
 msgid "_Title page alone"
 msgstr "Pàgina de _títol sola"
 
-msgid "Skip this page"
-msgstr "Omet aquesta pàgina"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr ""
 "Passa per alt aquesta pàgina en girar les pàgines. El llibre no es modifica."
-
-msgid "Show this page alone"
-msgstr "Mostra aquesta pàgina sola"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -3173,9 +3185,6 @@ msgid ""
 msgstr ""
 "Mostra aquesta pàgina sola en el mode de doble pàgina. Les pàgines següents "
 "es tornen a aparellar."
-
-msgid "Cover in the library"
-msgstr "Coberta a la biblioteca"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

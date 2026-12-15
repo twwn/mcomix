@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -979,6 +979,24 @@ msgstr "Favoritos"
 
 msgid "Edit bookmarks"
 msgstr "Editar favoritos"
+
+msgid "Remove bookmark"
+msgstr "Remover favorito"
+
+msgid "Skip this page"
+msgstr "Pular esta página"
+
+msgid "Show this page alone"
+msgstr "Mostrar esta página sozinha"
+
+msgid "Cover in the library"
+msgstr "Capa na biblioteca"
+
+msgid "Save rotation to file"
+msgstr "Gravar rotação no arquivo"
+
+msgid "Put back pages picked out"
+msgstr "Liberar as páginas escolhidas"
 
 msgid "Command"
 msgstr "Comando"
@@ -2737,15 +2755,9 @@ msgstr "Modo de _página dupla"
 msgid "_Title page alone"
 msgstr "Página de _rosto sozinha"
 
-msgid "Skip this page"
-msgstr "Pular esta página"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "Pula esta página ao virar as páginas. O livro não é alterado."
-
-msgid "Show this page alone"
-msgstr "Mostrar esta página sozinha"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -2753,9 +2765,6 @@ msgid ""
 msgstr ""
 "Mostra esta página sozinha no modo de página dupla. As páginas seguintes são "
 "pareadas de novo."
-
-msgid "Cover in the library"
-msgstr "Capa na biblioteca"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -1163,6 +1163,24 @@ msgstr "Marcadores"
 
 msgid "Edit bookmarks"
 msgstr "Editar marcadores"
+
+msgid "Remove bookmark"
+msgstr "Eliminar marcador"
+
+msgid "Skip this page"
+msgstr "Omitir esta página"
+
+msgid "Show this page alone"
+msgstr "Mostrar esta página sola"
+
+msgid "Cover in the library"
+msgstr "Portada en la biblioteca"
+
+msgid "Save rotation to file"
+msgstr "Guardar la rotación en el fichero"
+
+msgid "Put back pages picked out"
+msgstr "Soltar las páginas elegidas"
 
 #
 # File: src/comment.py, line: 16
@@ -3161,15 +3179,9 @@ msgstr "Modo a _doble página"
 msgid "_Title page alone"
 msgstr "Página de _título sola"
 
-msgid "Skip this page"
-msgstr "Omitir esta página"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "Omite esta página al pasar las páginas. El libro no se modifica."
-
-msgid "Show this page alone"
-msgstr "Mostrar esta página sola"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -3177,9 +3189,6 @@ msgid ""
 msgstr ""
 "Muestra esta página sola en el modo a doble página. Las páginas siguientes "
 "se emparejan de nuevo."
-
-msgid "Cover in the library"
-msgstr "Portada en la biblioteca"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -1175,6 +1175,24 @@ msgstr "Zakładki"
 
 msgid "Edit bookmarks"
 msgstr "Edycja zakładek"
+
+msgid "Remove bookmark"
+msgstr "Usuń zakładkę"
+
+msgid "Skip this page"
+msgstr "Pomijaj tę stronę"
+
+msgid "Show this page alone"
+msgstr "Pokaż tę stronę osobno"
+
+msgid "Cover in the library"
+msgstr "Okładka w bibliotece"
+
+msgid "Save rotation to file"
+msgstr "Zapisz obrót do pliku"
+
+msgid "Put back pages picked out"
+msgstr "Odznacz wybrane strony"
 
 #
 # File: src/comment.py, line: 16
@@ -3169,16 +3187,10 @@ msgstr "_Tryb podwójnej strony"
 msgid "_Title page alone"
 msgstr "Strona tytułowa _osobno"
 
-msgid "Skip this page"
-msgstr "Pomijaj tę stronę"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr ""
 "Pomija tę stronę podczas przewracania stron. Książka nie jest zmieniana."
-
-msgid "Show this page alone"
-msgstr "Pokaż tę stronę osobno"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -3186,9 +3198,6 @@ msgid ""
 msgstr ""
 "Pokazuje tę stronę osobno w trybie dwóch stron. Kolejne strony są łączone w "
 "pary od nowa."
-
-msgid "Cover in the library"
-msgstr "Okładka w bibliotece"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

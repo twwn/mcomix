@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -1152,6 +1152,24 @@ msgstr "Σελιδοδείκτες"
 
 msgid "Edit bookmarks"
 msgstr "Επεξεργασία σελιδοδεικτών"
+
+msgid "Remove bookmark"
+msgstr "Αφαίρεση σελιδοδείκτη"
+
+msgid "Skip this page"
+msgstr "Παράλειψη αυτής της σελίδας"
+
+msgid "Show this page alone"
+msgstr "Εμφάνιση αυτής της σελίδας μόνης"
+
+msgid "Cover in the library"
+msgstr "Εξώφυλλο στη βιβλιοθήκη"
+
+msgid "Save rotation to file"
+msgstr "Αποθήκευση περιστροφής στο αρχείο"
+
+msgid "Put back pages picked out"
+msgstr "Ακύρωση επιλογής σελίδων"
 
 #
 msgid "Command"
@@ -3117,16 +3135,10 @@ msgstr "Προβολή _διπλής σελίδας"
 msgid "_Title page alone"
 msgstr "Σελίδα _τίτλου μόνη"
 
-msgid "Skip this page"
-msgstr "Παράλειψη αυτής της σελίδας"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr ""
 "Παραλείπει αυτή τη σελίδα κατά το γύρισμα των σελίδων. Το βιβλίο δεν αλλάζει."
-
-msgid "Show this page alone"
-msgstr "Εμφάνιση αυτής της σελίδας μόνης"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -3134,9 +3146,6 @@ msgid ""
 msgstr ""
 "Εμφανίζει αυτή τη σελίδα μόνη της στην προβολή διπλής σελίδας. Οι επόμενες "
 "σελίδες ζευγαρώνουν εκ νέου."
-
-msgid "Cover in the library"
-msgstr "Εξώφυλλο στη βιβλιοθήκη"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

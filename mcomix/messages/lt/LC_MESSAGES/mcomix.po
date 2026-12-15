@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -982,6 +982,24 @@ msgstr "Žymelės"
 
 msgid "Edit bookmarks"
 msgstr "Žymelių keitimas"
+
+msgid "Remove bookmark"
+msgstr "Pašalinti žymelę"
+
+msgid "Skip this page"
+msgstr "Praleisti šį puslapį"
+
+msgid "Show this page alone"
+msgstr "Rodyti šį puslapį atskirai"
+
+msgid "Cover in the library"
+msgstr "Viršelis bibliotekoje"
+
+msgid "Save rotation to file"
+msgstr "Įrašyti pasukimą į failą"
+
+msgid "Put back pages picked out"
+msgstr "Atšaukti puslapių pasirinkimą"
 
 msgid "Command"
 msgstr "Komanda"
@@ -2726,15 +2744,9 @@ msgstr "_Dviejų puslapių veiksena"
 msgid "_Title page alone"
 msgstr "Antraštinis _puslapis atskirai"
 
-msgid "Skip this page"
-msgstr "Praleisti šį puslapį"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "Verčiant puslapius šis puslapis praleidžiamas. Knyga nekeičiama."
-
-msgid "Show this page alone"
-msgstr "Rodyti šį puslapį atskirai"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -2742,9 +2754,6 @@ msgid ""
 msgstr ""
 "Dviejų puslapių veiksenoje šis puslapis rodomas atskirai. Tolesni puslapiai "
 "suporuojami iš naujo."
-
-msgid "Cover in the library"
-msgstr "Viršelis bibliotekoje"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

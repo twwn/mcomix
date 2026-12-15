@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -987,6 +987,24 @@ msgstr "Segnalibri"
 
 msgid "Edit bookmarks"
 msgstr "Modifica i segnalibri"
+
+msgid "Remove bookmark"
+msgstr "Rimuovi il segnalibro"
+
+msgid "Skip this page"
+msgstr "Salta questa pagina"
+
+msgid "Show this page alone"
+msgstr "Mostra questa pagina da sola"
+
+msgid "Cover in the library"
+msgstr "Copertina nella libreria"
+
+msgid "Save rotation to file"
+msgstr "Salva la rotazione nel file"
+
+msgid "Put back pages picked out"
+msgstr "Rilascia le pagine scelte"
 
 msgid "Command"
 msgstr "Comando"
@@ -2770,17 +2788,11 @@ msgstr "_Modalità pagina doppia"
 msgid "_Title page alone"
 msgstr "Pagina del _titolo da sola"
 
-msgid "Skip this page"
-msgstr "Salta questa pagina"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr ""
 "Salta questa pagina quando si sfogliano le pagine. Il libro non viene "
 "modificato."
-
-msgid "Show this page alone"
-msgstr "Mostra questa pagina da sola"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -2788,9 +2800,6 @@ msgid ""
 msgstr ""
 "Mostra questa pagina da sola in modalità pagina doppia. Le pagine successive "
 "vengono accoppiate di nuovo."
-
-msgid "Cover in the library"
-msgstr "Copertina nella libreria"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

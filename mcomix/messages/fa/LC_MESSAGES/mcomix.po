@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -1139,6 +1139,24 @@ msgstr "نشانک‌ها"
 
 msgid "Edit bookmarks"
 msgstr "ویرایش نشانک‌ها"
+
+msgid "Remove bookmark"
+msgstr "حذف نشانک"
+
+msgid "Skip this page"
+msgstr "پرش از این صفحه"
+
+msgid "Show this page alone"
+msgstr "نمایش این صفحه به‌تنهایی"
+
+msgid "Cover in the library"
+msgstr "جلد در کتاب‌خانه"
+
+msgid "Save rotation to file"
+msgstr "ذخیرهٔ چرخش در پرونده"
+
+msgid "Put back pages picked out"
+msgstr "لغو گزینش صفحه‌ها"
 
 #
 msgid "Command"
@@ -3046,15 +3064,9 @@ msgstr "حالت _دو صفحه‌ای"
 msgid "_Title page alone"
 msgstr "صفحهٔ عنوان _جدا"
 
-msgid "Skip this page"
-msgstr "پرش از این صفحه"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "هنگام ورق زدن از این صفحه می‌گذرد. کتاب تغییر نمی‌کند."
-
-msgid "Show this page alone"
-msgstr "نمایش این صفحه به‌تنهایی"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -3062,9 +3074,6 @@ msgid ""
 msgstr ""
 "این صفحه را در حالت دو صفحه‌ای به‌تنهایی نشان می‌دهد. صفحه‌های پس از آن از نو "
 "جفت می‌شوند."
-
-msgid "Cover in the library"
-msgstr "جلد در کتاب‌خانه"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -1169,6 +1169,24 @@ msgstr "Oznake"
 
 msgid "Edit bookmarks"
 msgstr "Uređivanje oznaka"
+
+msgid "Remove bookmark"
+msgstr "Makni oznaku"
+
+msgid "Skip this page"
+msgstr "Preskoči ovu stranicu"
+
+msgid "Show this page alone"
+msgstr "Prikaži ovu stranicu samu"
+
+msgid "Cover in the library"
+msgstr "Naslovnica u biblioteci"
+
+msgid "Save rotation to file"
+msgstr "Spremi okretanje u datoteku"
+
+msgid "Put back pages picked out"
+msgstr "Poništi odabir stranica"
 
 #
 # File: src/comment.py, line: 16
@@ -3158,15 +3176,9 @@ msgstr "Prikaz _dvostrukih stranica"
 msgid "_Title page alone"
 msgstr "_Naslovnica zasebno"
 
-msgid "Skip this page"
-msgstr "Preskoči ovu stranicu"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "Preskače ovu stranicu pri listanju. Knjiga se ne mijenja."
-
-msgid "Show this page alone"
-msgstr "Prikaži ovu stranicu samu"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -3174,9 +3186,6 @@ msgid ""
 msgstr ""
 "Prikazuje ovu stranicu samu u prikazu dvostrukih stranica. Stranice nakon "
 "nje sparuju se iznova."
-
-msgid "Cover in the library"
-msgstr "Naslovnica u biblioteci"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

@@ -187,6 +187,17 @@ BINDING_INFO: "dict[str, dict[str, str]]" = {
     # Bookmarks
     'add_bookmark': {'title': _('Add bookmark'), 'group': _('Bookmarks')},
     'edit_bookmarks': {'title': _('Edit bookmarks'), 'group': _('Bookmarks')},
+    'remove_bookmark': {'title': _('Remove bookmark'),
+                        'group': _('Bookmarks')},
+
+    # The page on screen, as its right-click menu offers
+    'skip_page': {'title': _('Skip this page'), 'group': _('Image')},
+    'page_alone': {'title': _('Show this page alone'), 'group': _('Image')},
+    'library_cover': {'title': _('Cover in the library'),
+                      'group': _('Image')},
+    'write_turn': {'title': _('Save rotation to file'), 'group': _('Image')},
+    'unpick_pages': {'title': _('Put back pages picked out'),
+                     'group': _('Edit')},
 }
 
 # Generate 9 entries for executing command 1 to 9

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -1162,6 +1162,24 @@ msgstr "Bookmark"
 
 msgid "Edit bookmarks"
 msgstr "Sunting bookmark"
+
+msgid "Remove bookmark"
+msgstr "Hapus bookmark"
+
+msgid "Skip this page"
+msgstr "Lewati halaman ini"
+
+msgid "Show this page alone"
+msgstr "Tampilkan halaman ini sendiri"
+
+msgid "Cover in the library"
+msgstr "Sampul di perpustakaan"
+
+msgid "Save rotation to file"
+msgstr "Jadikan rotasi permanen di berkas"
+
+msgid "Put back pages picked out"
+msgstr "Lepaskan halaman yang dipilih"
 
 #
 # File: src/comment.py, line: 16
@@ -3146,15 +3164,9 @@ msgstr "Mode _halaman ganda"
 msgid "_Title page alone"
 msgstr "Halaman _judul tersendiri"
 
-msgid "Skip this page"
-msgstr "Lewati halaman ini"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "Melewati halaman ini saat membalik halaman. Buku tidak diubah."
-
-msgid "Show this page alone"
-msgstr "Tampilkan halaman ini sendiri"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -3162,9 +3174,6 @@ msgid ""
 msgstr ""
 "Menampilkan halaman ini sendiri dalam mode halaman ganda. Halaman sesudahnya "
 "dipasangkan ulang."
-
-msgid "Cover in the library"
-msgstr "Sampul di perpustakaan"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

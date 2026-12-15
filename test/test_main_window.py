@@ -4091,6 +4091,27 @@ class MainWindowTest(MComixTest):
             self._turned_to(pages - 1)
         left.assert_not_called()
 
+    def test_a_key_given_to_a_page_menu_item_acts_on_the_page_on_screen(self):
+        """The page menu's items had no key registration, so the
+        Shortcuts tab could not give them a key.  One given a key does
+        what the item does for the page on screen; one the menu would grey
+        out does nothing."""
+        self._ready()
+        self.window.set_page(2)
+        self._turned_to(2)
+        manager = keybindings.keybinding_manager(self.window)
+        self.assertIsNone(manager.edit_accel('skip_page', '<Control>k', ''))
+        self.assertIsNone(manager.edit_accel('page_alone', '<Control>j', ''))
+        manager.execute(keybindings.parse_accelerator('<Control>j'))
+        self.assertFalse(self.window.imagehandler.stands_alone(2),
+                         'a page stands alone only in double page mode')
+        manager.execute(keybindings.parse_accelerator('<Control>k'))
+        self.assertTrue(self.window.imagehandler.is_skipped(2))
+        self._turned_to(3)
+        # Pressed again, on the page now on screen, it marks that one.
+        manager.execute(keybindings.parse_accelerator('<Control>k'))
+        self.assertTrue(self.window.imagehandler.is_skipped(3))
+
     def _views(self):
         """The pages shown together, turning forward through the book
         in double page mode."""

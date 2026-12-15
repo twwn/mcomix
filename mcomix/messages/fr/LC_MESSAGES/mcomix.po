@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -989,6 +989,24 @@ msgstr "Signets"
 
 msgid "Edit bookmarks"
 msgstr "Éditer les signets"
+
+msgid "Remove bookmark"
+msgstr "Supprimer le signet"
+
+msgid "Skip this page"
+msgstr "Ignorer cette page"
+
+msgid "Show this page alone"
+msgstr "Afficher cette page seule"
+
+msgid "Cover in the library"
+msgstr "Couverture dans la bibliothèque"
+
+msgid "Save rotation to file"
+msgstr "Enregistrer la rotation dans le fichier"
+
+msgid "Put back pages picked out"
+msgstr "Désélectionner les pages"
 
 msgid "Command"
 msgstr "Commande"
@@ -2772,15 +2790,9 @@ msgstr "_Double page"
 msgid "_Title page alone"
 msgstr "Page titre _seule"
 
-msgid "Skip this page"
-msgstr "Ignorer cette page"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "Passe cette page en tournant les pages. Le livre n'est pas modifié."
-
-msgid "Show this page alone"
-msgstr "Afficher cette page seule"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -2788,9 +2800,6 @@ msgid ""
 msgstr ""
 "Affiche cette page seule en mode double page. Les pages suivantes sont "
 "appariées à nouveau."
-
-msgid "Cover in the library"
-msgstr "Couverture dans la bibliothèque"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

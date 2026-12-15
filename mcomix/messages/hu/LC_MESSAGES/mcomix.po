@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -976,6 +976,24 @@ msgstr "Könyvjelzők"
 
 msgid "Edit bookmarks"
 msgstr "Könyvjelzők szerkesztése"
+
+msgid "Remove bookmark"
+msgstr "Könyvjelző eltávolítása"
+
+msgid "Skip this page"
+msgstr "Oldal kihagyása"
+
+msgid "Show this page alone"
+msgstr "Oldal megjelenítése egyedül"
+
+msgid "Cover in the library"
+msgstr "Borító a könyvtárban"
+
+msgid "Save rotation to file"
+msgstr "Forgatás mentése a fájlba"
+
+msgid "Put back pages picked out"
+msgstr "Oldalak kijelölésének megszüntetése"
 
 msgid "Command"
 msgstr "Parancs"
@@ -2744,15 +2762,9 @@ msgstr "_Dupla lapos mód"
 msgid "_Title page alone"
 msgstr "_Címoldal külön"
 
-msgid "Skip this page"
-msgstr "Oldal kihagyása"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "Lapozáskor kihagyja ezt az oldalt. A könyv nem változik."
-
-msgid "Show this page alone"
-msgstr "Oldal megjelenítése egyedül"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -2760,9 +2772,6 @@ msgid ""
 msgstr ""
 "Dupla lapos módban egyedül jeleníti meg ezt az oldalt. Az utána következő "
 "oldalak újra párba állnak."
-
-msgid "Cover in the library"
-msgstr "Borító a könyvtárban"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

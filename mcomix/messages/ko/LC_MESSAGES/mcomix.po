@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -963,6 +963,24 @@ msgstr "책갈피"
 
 msgid "Edit bookmarks"
 msgstr "책갈피 편집"
+
+msgid "Remove bookmark"
+msgstr "책갈피 제거"
+
+msgid "Skip this page"
+msgstr "이 페이지 건너뛰기"
+
+msgid "Show this page alone"
+msgstr "이 페이지만 따로 표시"
+
+msgid "Cover in the library"
+msgstr "라이브러리의 커버"
+
+msgid "Save rotation to file"
+msgstr "회전을 파일에 저장"
+
+msgid "Put back pages picked out"
+msgstr "쪽 선택 해제"
 
 msgid "Command"
 msgstr "명령어"
@@ -2668,24 +2686,15 @@ msgstr "단면/양면 보기(_D)"
 msgid "_Title page alone"
 msgstr "타이틀 페이지 단독 표시(_T)"
 
-msgid "Skip this page"
-msgstr "이 페이지 건너뛰기"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "페이지를 넘길 때 이 페이지를 건너뜁니다. 책은 변경되지 않습니다."
-
-msgid "Show this page alone"
-msgstr "이 페이지만 따로 표시"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
 "anew."
 msgstr ""
 "양면 보기에서 이 페이지를 따로 표시합니다. 이후 페이지는 다시 짝지어집니다."
-
-msgid "Cover in the library"
-msgstr "라이브러리의 커버"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

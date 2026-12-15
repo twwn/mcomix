@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -1167,6 +1167,24 @@ msgstr "Záložky"
 
 msgid "Edit bookmarks"
 msgstr "Úprava záložek"
+
+msgid "Remove bookmark"
+msgstr "Odebrat záložku"
+
+msgid "Skip this page"
+msgstr "Přeskakovat tuto stránku"
+
+msgid "Show this page alone"
+msgstr "Zobrazit tuto stránku samostatně"
+
+msgid "Cover in the library"
+msgstr "Obálka v knihovně"
+
+msgid "Save rotation to file"
+msgstr "Uložit otočení do souboru"
+
+msgid "Put back pages picked out"
+msgstr "Zrušit výběr stránek"
 
 #
 # File: src/comment.py, line: 16
@@ -3135,15 +3153,9 @@ msgstr "_Dvoustránkový režim"
 msgid "_Title page alone"
 msgstr "_Titulní strana zvlášť"
 
-msgid "Skip this page"
-msgstr "Přeskakovat tuto stránku"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "Při listování tuto stránku přeskočí. Kniha se nemění."
-
-msgid "Show this page alone"
-msgstr "Zobrazit tuto stránku samostatně"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -3151,9 +3163,6 @@ msgid ""
 msgstr ""
 "V dvoustránkovém režimu zobrazí tuto stránku samostatně. Následující stránky "
 "se spárují znovu."
-
-msgid "Cover in the library"
-msgstr "Obálka v knihovně"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

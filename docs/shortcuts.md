@@ -140,6 +140,8 @@ Bars | Toolbar, Statusbar, Scrollbars
 Pages | Title page alone, Print page, Random page
 Books | Open containing folder, Random archive in the folder, Shuffle books
 Free up space | Make pages smaller without loss…, Shrink oversized pages…, Repack as ZIP…
+Page on screen | Skip this page, Show this page alone, Cover in the library, Save rotation to file, Remove bookmark: what the page's right-click menu does, for the page on screen
+Edit | Undo all, Put back pages picked out (Escape also puts them back)
 
 ## Changing keys
 

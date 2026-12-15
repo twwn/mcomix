@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -981,6 +981,24 @@ msgstr "Закладки"
 
 msgid "Edit bookmarks"
 msgstr "Редагування закладок"
+
+msgid "Remove bookmark"
+msgstr "Вилучити закладку"
+
+msgid "Skip this page"
+msgstr "Пропускати цю сторінку"
+
+msgid "Show this page alone"
+msgstr "Показувати цю сторінку окремо"
+
+msgid "Cover in the library"
+msgstr "Обкладинка в бібліотеці"
+
+msgid "Save rotation to file"
+msgstr "Зберегти поворот у файл"
+
+msgid "Put back pages picked out"
+msgstr "Зняти вибір сторінок"
 
 msgid "Command"
 msgstr "Команда"
@@ -2735,15 +2753,9 @@ msgstr "_Двосторінковий режим"
 msgid "_Title page alone"
 msgstr "Титульна сторінка _окремо"
 
-msgid "Skip this page"
-msgstr "Пропускати цю сторінку"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "Пропускає цю сторінку під час гортання. Книга не змінюється."
-
-msgid "Show this page alone"
-msgstr "Показувати цю сторінку окремо"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -2751,9 +2763,6 @@ msgid ""
 msgstr ""
 "Показує цю сторінку окремо у двосторінковому режимі. Наступні сторінки "
 "об'єднуються в пари заново."
-
-msgid "Cover in the library"
-msgstr "Обкладинка в бібліотеці"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."

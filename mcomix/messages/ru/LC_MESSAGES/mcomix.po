@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:44+0100\n"
+"POT-Creation-Date: 2026-12-15 23:51+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -1191,6 +1191,24 @@ msgstr "Закладки"
 
 msgid "Edit bookmarks"
 msgstr "Редактировать закладки"
+
+msgid "Remove bookmark"
+msgstr "Удалить закладку"
+
+msgid "Skip this page"
+msgstr "Пропускать эту страницу"
+
+msgid "Show this page alone"
+msgstr "Показывать эту страницу отдельно"
+
+msgid "Cover in the library"
+msgstr "Обложка в библиотеке"
+
+msgid "Save rotation to file"
+msgstr "Сохранить поворот в файл"
+
+msgid "Put back pages picked out"
+msgstr "Снять выбор страниц"
 
 #
 # File: src/comment.py, line: 16
@@ -3191,15 +3209,9 @@ msgstr "_Двухстраничный режим"
 msgid "_Title page alone"
 msgstr "_Титульная страница отдельно"
 
-msgid "Skip this page"
-msgstr "Пропускать эту страницу"
-
 msgid ""
 "Passes this page over when the pages are turned. The book is not changed."
 msgstr "Пропускать эту страницу при перелистывании. Книга не изменяется."
-
-msgid "Show this page alone"
-msgstr "Показывать эту страницу отдельно"
 
 msgid ""
 "Shows this page on its own in double page mode. The pages after it pair up "
@@ -3207,9 +3219,6 @@ msgid ""
 msgstr ""
 "Показывать эту страницу отдельно в двухстраничном режиме. Следующие страницы "
 "объединяются в пары заново."
-
-msgid "Cover in the library"
-msgstr "Обложка в библиотеке"
 
 msgid ""
 "Shows this page as the book's cover in the library. The book is not changed."
