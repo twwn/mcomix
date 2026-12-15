@@ -340,4 +340,4 @@ Option | Does
 `-W debug -o mcomix.log` | Writes a log: see [Troubleshooting](troubleshooting.md#logs)
 `--help` | Lists the other options
 
-`-f`, `-d`, `-m`, `-l`, `-b`, `-w` and `-h` are for that start only: the next one opens as before.
+`-f`, `-d`, `-m`, `-l`, `-b`, `-w` and `-h` are for that start only: the next one opens as before. A book handed to a window that is already open takes none of them, only `--page`: add `--new-window` to start with them.
