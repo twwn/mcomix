@@ -25,7 +25,7 @@ import PIL.Image
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
 from . import (FolderDialogStub, MComixTest, NORMAL_ZIP, children,
-               descendants,
+               descendants, file_dialog_standing,
                get_testfile_path, line_art_png, mounted_at, pixel,
                prompts_over, pump,
                solid_pixbuf, visible_prompts, wait_for, wait_frames)
@@ -3330,6 +3330,39 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
                           '    the disk went away'],
                          sections[3].splitlines())
         self.assertEqual(4, len(sections))
+
+    def test_the_log_is_saved_where_the_reader_says(self):
+        """Save Log asks where, under a name for the work and the time;
+        a folder it cannot write in is said so over the window, and the
+        folder of a log it wrote is the one offered next time."""
+        progress = self._store(self.book)
+        logs = os.path.join(self.tmp_dir, 'logs')
+        os.mkdir(logs)
+        for folder, written in ((os.path.join(self.tmp_dir, 'missing'), False),
+                                (logs, True)):
+            with self.subTest(written=written):
+                progress.response(webp_dialog._SAVE_LOG)
+                pump()
+                chooser = file_dialog_standing()
+                self.assertRegex(chooser.save_name,
+                                 r'^mcomix-webp-\d{4}-\d\d-\d\d-\d{4}\.txt$')
+                chooser.files_chosen([os.path.join(folder, 'webp.txt')])
+                pump()
+                prompts = prompts_over(progress)
+                if written:
+                    self.assertEqual([], prompts)
+                    self.assertTrue(os.path.isfile(
+                        os.path.join(logs, 'webp.txt')))
+                else:
+                    self.assertEqual(
+                        ['Could not save "webp.txt" to "%s"' % folder],
+                        [prompt._primary.get_text() for prompt in prompts])
+                    prompts[0].destroy()
+        progress.response(webp_dialog._SAVE_LOG)
+        pump()
+        self.assertEqual(logs, file_dialog_standing().folder)
+        file_dialog_standing().files_chosen([])
+        pump()
 
     def test_the_books_with_errors_are_put_in_a_collection(self):
         """A run over a whole library ends with a few books to move or
