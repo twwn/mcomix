@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -504,6 +504,10 @@ msgstr "コンピューター"
 
 msgid "Home"
 msgstr "ホーム"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "書き込めませんでした: %s"
 
 msgid "Files"
 msgstr "ファイル"
@@ -3006,10 +3010,6 @@ msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "残り約 %d 分"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "書き込めませんでした: %s"
-
 msgid "_Save Log…"
 msgstr "ログを保存(_S)…"
 
@@ -3106,6 +3106,18 @@ msgstr ""
 "ライブラリーデータベースのバージョンを %(from)d から %(to)d へアップグレード"
 "しています。"
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "読み始め: %(started)d、読了: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "読んだページ: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "最後に読んだのは %(date)s 、%(time)s"
+
 msgid "All books"
 msgstr "全ての本"
 
@@ -3131,6 +3143,12 @@ msgstr "未読にする(_N)"
 msgid "_Add…"
 msgstr "追加(_A)…"
 
+msgid "R_ename"
+msgstr "名称変更(_E)"
+
+msgid "_Properties"
+msgstr "プロパティー(_T)"
+
 msgid "Remove _from this collection"
 msgstr "このコレクションから削除(_C)"
 
@@ -3142,12 +3160,6 @@ msgstr "削除してゴミ箱へ移動(_R)"
 
 msgid "Clean _up"
 msgstr "クリーンアップ(_U)"
-
-msgid "R_ename"
-msgstr "名称変更(_E)"
-
-msgid "_Properties"
-msgstr "プロパティー(_T)"
 
 msgid "Find _duplicates…"
 msgstr "重複を検索(_F)…"
@@ -3234,6 +3246,10 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "%d 個の本がライブラリーから削除されました。"
 
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "ライブラリーを変更できませんでした: %s"
+
 msgid "Remove books from the library?"
 msgstr "ライブラリーから本を削除しますか?"
 
@@ -3311,18 +3327,6 @@ msgstr "コレクション"
 msgid "%d book"
 msgid_plural "%d books"
 msgstr[0] "%d 冊の本"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "読んだページ: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "最後に読んだのは %(date)s 、%(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "読み始め: %(started)d、読了: %(finished)d"
 
 msgid "New"
 msgstr "新規"

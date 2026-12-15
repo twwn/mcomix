@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -516,6 +516,10 @@ msgstr "Комп'ютер"
 
 msgid "Home"
 msgstr "Домівка"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "Не вдалося записати: %s"
 
 msgid "Files"
 msgstr "Файли"
@@ -3064,10 +3068,6 @@ msgstr[0] "Лишилося близько %d хвилини"
 msgstr[1] "Лишилося близько %d хвилин"
 msgstr[2] "Лишилося близько %d хвилин"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "Не вдалося записати: %s"
-
 msgid "_Save Log…"
 msgstr "З_берегти журнал…"
 
@@ -3165,6 +3165,18 @@ msgstr "Не вдалося визначити версію бази даних 
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Оновлення версії бази даних бібліотеки з %(from)d до %(to)d."
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "Розпочато: %(started)d, дочитано: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "Прочитано сторінок: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "востаннє читано %(date)s о %(time)s"
+
 msgid "All books"
 msgstr "Усі книжки"
 
@@ -3190,6 +3202,12 @@ msgstr "Позначити як _непрочитане"
 msgid "_Add…"
 msgstr "_Додати…"
 
+msgid "R_ename"
+msgstr "Пере_йменувати"
+
+msgid "_Properties"
+msgstr "Вл_астивості"
+
 msgid "Remove _from this collection"
 msgstr "Вилучити з цієї _збірки"
 
@@ -3201,12 +3219,6 @@ msgstr "Вилучити і перемістити у _смітник"
 
 msgid "Clean _up"
 msgstr "_Очистити"
-
-msgid "R_ename"
-msgstr "Пере_йменувати"
-
-msgid "_Properties"
-msgstr "Вл_астивості"
 
 msgid "Find _duplicates…"
 msgstr "Знайт_и дублікати…"
@@ -3296,6 +3308,10 @@ msgid_plural "Removed %d books from the library."
 msgstr[0] "З бібліотеки вилучено %d книжку."
 msgstr[1] "З бібліотеки вилучено %d книжки."
 msgstr[2] "З бібліотеки вилучено %d книжок."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Не вдалося змінити бібліотеку: %s"
 
 msgid "Remove books from the library?"
 msgstr "Видалити книжки з колекції?"
@@ -3390,18 +3406,6 @@ msgid_plural "%d books"
 msgstr[0] "%d книжка"
 msgstr[1] "%d книжки"
 msgstr[2] "%d книжок"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "Прочитано сторінок: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "востаннє читано %(date)s о %(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "Розпочато: %(started)d, дочитано: %(finished)d"
 
 msgid "New"
 msgstr "Створити"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -568,6 +568,10 @@ msgstr "Computer"
 
 msgid "Home"
 msgstr "Persoonlijke map"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "Kon niet worden geschreven: %s"
 
 #
 # File: src/preferences.py, line: 196
@@ -3468,10 +3472,6 @@ msgid_plural "About %d minutes left"
 msgstr[0] "Nog ongeveer %d minuut"
 msgstr[1] "Nog ongeveer %d minuten"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "Kon niet worden geschreven: %s"
-
 msgid "_Save Log…"
 msgstr "Logboek _opslaan…"
 
@@ -3578,6 +3578,18 @@ msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr ""
 "De bibliotheekdatabase wordt bijgewerkt van versie %(from)d naar %(to)d."
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "Begonnen: %(started)d, uitgelezen: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "Gelezen pagina's: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "laatst gelezen op %(date)s, %(time)s"
+
 #
 # File: src/library.py, line: 202
 msgid "All books"
@@ -3605,6 +3617,12 @@ msgstr "Als o_ngelezen markeren"
 msgid "_Add…"
 msgstr "_Toevoegen…"
 
+msgid "R_ename"
+msgstr "_Hernoemen"
+
+msgid "_Properties"
+msgstr "_Eigenschappen"
+
 msgid "Remove _from this collection"
 msgstr "Uit deze co_llectie verwijderen"
 
@@ -3616,12 +3634,6 @@ msgstr "_Verwijderen en naar prullenbak verplaatsen"
 
 msgid "Clean _up"
 msgstr "O_pschonen"
-
-msgid "R_ename"
-msgstr "_Hernoemen"
-
-msgid "_Properties"
-msgstr "_Eigenschappen"
 
 msgid "Find _duplicates…"
 msgstr "D_ubbele boeken zoeken…"
@@ -3709,6 +3721,10 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "%d boek uit de bibliotheek gehaald."
 msgstr[1] "%d boeken uit de bibliotheek gehaald."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "De bibliotheek kon niet worden gewijzigd: %s"
 
 #
 # File: src/library.py, line: 597
@@ -3805,18 +3821,6 @@ msgid "%d book"
 msgid_plural "%d books"
 msgstr[0] "%d boek"
 msgstr[1] "%d boeken"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "Gelezen pagina's: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "laatst gelezen op %(date)s, %(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "Begonnen: %(started)d, uitgelezen: %(finished)d"
 
 msgid "New"
 msgstr "Nieuw"

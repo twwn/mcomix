@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -512,6 +512,10 @@ msgstr "מחשב"
 
 msgid "Home"
 msgstr "תיקיית הבית"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "לא ניתן היה לכתוב: %s"
 
 msgid "Files"
 msgstr "קבצים"
@@ -3022,10 +3026,6 @@ msgid_plural "About %d minutes left"
 msgstr[0] "נותרה כ־%d דקה"
 msgstr[1] "נותרו כ־%d דקות"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "לא ניתן היה לכתוב: %s"
-
 msgid "_Save Log…"
 msgstr "_שמירת היומן…"
 
@@ -3121,6 +3121,18 @@ msgstr "לא ניתן היה לקבוע את גרסת מסד הנתונים של
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "שדרוג גרסת מסד הנתונים של הספרייה מ־%(from)d ל־%(to)d."
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "נפתחו: %(started)d, הושלמו: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "עמודים שנקראו: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "קריאה אחרונה ב־%(date)s, %(time)s"
+
 msgid "All books"
 msgstr "כל החוברות"
 
@@ -3146,6 +3158,12 @@ msgstr "ס_ימון כלא נקרא"
 msgid "_Add…"
 msgstr "ה_וספה…"
 
+msgid "R_ename"
+msgstr "_שינוי שם"
+
+msgid "_Properties"
+msgstr "מאפייני_ם"
+
 msgid "Remove _from this collection"
 msgstr "הסרה מ_אוסף זה"
 
@@ -3157,12 +3175,6 @@ msgstr "הסרה וה_עברה לאשפה"
 
 msgid "Clean _up"
 msgstr "_טיהור"
-
-msgid "R_ename"
-msgstr "_שינוי שם"
-
-msgid "_Properties"
-msgstr "מאפייני_ם"
 
 msgid "Find _duplicates…"
 msgstr "חיפוש _כפילויות…"
@@ -3253,6 +3265,10 @@ msgid_plural "Removed %d books from the library."
 msgstr[0] "הוסרה חוברת %d מן הספרייה."
 msgstr[1] "הוסרו %d חוברות מן הספרייה."
 
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "לא ניתן לשנות את הספרייה: %s"
+
 msgid "Remove books from the library?"
 msgstr "להסיר חוברות מן הספרייה?"
 
@@ -3338,18 +3354,6 @@ msgid "%d book"
 msgid_plural "%d books"
 msgstr[0] "%d חוברת"
 msgstr[1] "%d חוברות"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "עמודים שנקראו: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "קריאה אחרונה ב־%(date)s, %(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "נפתחו: %(started)d, הושלמו: %(finished)d"
 
 msgid "New"
 msgstr "חדש"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -584,6 +584,10 @@ msgstr "Računalo"
 
 msgid "Home"
 msgstr "Osobna mapa"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "Nije bilo moguće zapisati: %s"
 
 #
 # File: src/preferences.py, line: 196
@@ -3528,10 +3532,6 @@ msgstr[0] "Preostala je otprilike %d minuta"
 msgstr[1] "Preostale su otprilike %d minute"
 msgstr[2] "Preostalo je otprilike %d minuta"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "Nije bilo moguće zapisati: %s"
-
 msgid "_Save Log…"
 msgstr "_Spremi zapisnik…"
 
@@ -3639,6 +3639,18 @@ msgstr "Nije moguće utvrditi inačicu baze podataka biblioteke!"
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Nadogradnja inačice baze podataka biblioteke s %(from)d na %(to)d."
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "Započeto: %(started)d, pročitano: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "Pročitane stranice: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "zadnje čitano %(date)s u %(time)s"
+
 #
 # File: src/library.py, line: 202
 msgid "All books"
@@ -3666,6 +3678,14 @@ msgstr "Ozna_či kao nepročitano"
 msgid "_Add…"
 msgstr "_Dodaj…"
 
+msgid "R_ename"
+msgstr "Pre_imenuj"
+
+#
+# File: src/ui.py, line: 121
+msgid "_Properties"
+msgstr "Svo_jstva"
+
 msgid "Remove _from this collection"
 msgstr "Ukloni iz ove _zbirke"
 
@@ -3677,14 +3697,6 @@ msgstr "Ukloni i _premjesti u smeće"
 
 msgid "Clean _up"
 msgstr "Očis_ti"
-
-msgid "R_ename"
-msgstr "Pre_imenuj"
-
-#
-# File: src/ui.py, line: 121
-msgid "_Properties"
-msgstr "Svo_jstva"
 
 msgid "Find _duplicates…"
 msgstr "Pronađi d_uplikate…"
@@ -3776,6 +3788,10 @@ msgid_plural "Removed %d books from the library."
 msgstr[0] "Iz biblioteke je uklonjena %d knjiga."
 msgstr[1] "Iz biblioteke su uklonjene %d knjige."
 msgstr[2] "Iz biblioteke je uklonjeno %d knjiga."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Biblioteku nije moguće promijeniti: %s"
 
 #
 # File: src/library.py, line: 597
@@ -3878,18 +3894,6 @@ msgid_plural "%d books"
 msgstr[0] "%d knjiga"
 msgstr[1] "%d knjige"
 msgstr[2] "%d knjiga"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "Pročitane stranice: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "zadnje čitano %(date)s u %(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "Započeto: %(started)d, pročitano: %(finished)d"
 
 msgid "New"
 msgstr "Nova"

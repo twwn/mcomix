@@ -13,6 +13,7 @@ import gettext
 import io
 import os
 import shutil
+import sqlite3
 import tarfile
 import threading
 import time
@@ -1217,6 +1218,38 @@ class _OneBookTest(_LibraryWindowTest):
                      and not covers._thread._orders_set),
             seconds=10))
         pump()
+
+
+class ReadOnlyLibraryTest(_OneBookTest):
+
+    """A library SQLite may only read: a read-only file, or a share.
+
+    Removing a book or filing it in a collection raised out of the
+    menu's handler, and the window said nothing at all."""
+
+    def _refused(self, method):
+        return unittest.mock.patch.object(
+            self.dialog.backend, method,
+            side_effect=sqlite3.OperationalError(
+                'attempt to write a readonly database'))
+
+    def _status(self):
+        return self.dialog._statusbar.get_tooltip_text() or ''
+
+    def test_a_book_not_removed_says_so_and_stays(self):
+        book = self._item().uid
+        with self._refused('remove_book'):
+            self.dialog.book_area.remove_from_library([book])
+        self.assertIn('readonly database', self._status())
+        self.assertEqual([book], [item.uid for item in
+                                  self.dialog.book_area._covers.each_item()])
+
+    def test_a_book_not_filed_says_so(self):
+        collection = self.dialog.backend.add_collection('Shelf')
+        with self._refused('add_book_to_collection'):
+            self.dialog.book_area.file_books([self._item().uid],
+                                             collection, False)
+        self.assertIn('readonly database', self._status())
 
 
 class SortKeysKeptTest(_OneBookTest):

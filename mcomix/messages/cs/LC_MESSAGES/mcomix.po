@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -582,6 +582,10 @@ msgstr "Počítač"
 
 msgid "Home"
 msgstr "Domů"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "Nelze zapsat: %s"
 
 #
 # File: src/preferences.py, line: 196
@@ -3503,10 +3507,6 @@ msgstr[0] "Zbývá asi %d minuta"
 msgstr[1] "Zbývají asi %d minuty"
 msgstr[2] "Zbývá asi %d minut"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "Nelze zapsat: %s"
-
 msgid "_Save Log…"
 msgstr "_Uložit záznam…"
 
@@ -3614,6 +3614,18 @@ msgstr "Nepodařilo se zjistit verzi databáze knihovny!"
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Aktualizace verze databáze knihovny z %(from)d na %(to)d."
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "Rozečteno: %(started)d, dočteno: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "Přečteno stran: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "naposledy čteno %(date)s v %(time)s"
+
 #
 # File: src/library.py, line: 202
 msgid "All books"
@@ -3641,6 +3653,14 @@ msgstr "Označit jako _nepřečtené"
 msgid "_Add…"
 msgstr "_Přidat…"
 
+msgid "R_ename"
+msgstr "Pře_jmenovat"
+
+#
+# File: src/ui.py, line: 121
+msgid "_Properties"
+msgstr "Vl_astnosti"
+
 msgid "Remove _from this collection"
 msgstr "Odebrat z této _sbírky"
 
@@ -3652,14 +3672,6 @@ msgstr "Odebrat a přes_unout do koše"
 
 msgid "Clean _up"
 msgstr "_Vyčistit"
-
-msgid "R_ename"
-msgstr "Pře_jmenovat"
-
-#
-# File: src/ui.py, line: 121
-msgid "_Properties"
-msgstr "Vl_astnosti"
 
 msgid "Find _duplicates…"
 msgstr "Najít _duplicity…"
@@ -3751,6 +3763,10 @@ msgid_plural "Removed %d books from the library."
 msgstr[0] "Z knihovny byla odebrána %d kniha."
 msgstr[1] "Z knihovny byly odebrány %d knihy."
 msgstr[2] "Z knihovny bylo odebráno %d knih."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Knihovnu se nepodařilo změnit: %s"
 
 #
 # File: src/library.py, line: 597
@@ -3853,18 +3869,6 @@ msgid_plural "%d books"
 msgstr[0] "%d kniha"
 msgstr[1] "%d knihy"
 msgstr[2] "%d knih"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "Přečteno stran: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "naposledy čteno %(date)s v %(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "Rozečteno: %(started)d, dočteno: %(finished)d"
 
 msgid "New"
 msgstr "Nová"

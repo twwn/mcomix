@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -511,6 +511,10 @@ msgstr "Számítógép"
 
 msgid "Home"
 msgstr "Saját mappa"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "Nem sikerült írni: %s"
 
 msgid "Files"
 msgstr "Fájlok"
@@ -3065,10 +3069,6 @@ msgid_plural "About %d minutes left"
 msgstr[0] "Kb. %d perc van hátra"
 msgstr[1] "Kb. %d perc van hátra"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "Nem sikerült írni: %s"
-
 msgid "_Save Log…"
 msgstr "Napló m_entése…"
 
@@ -3170,6 +3170,18 @@ msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr ""
 "A könyvtár adatbázisának frissítése %(from)d verzióról %(to)d verzióra."
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "Elkezdve: %(started)d, befejezve: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "Elolvasott oldalak: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "utoljára olvasva: %(date)s, %(time)s"
+
 msgid "All books"
 msgstr "Minden könyv"
 
@@ -3195,6 +3207,12 @@ msgstr "Megjelölés olvasatla_nként"
 msgid "_Add…"
 msgstr "Hozzá_adás…"
 
+msgid "R_ename"
+msgstr "_Átnevezés"
+
+msgid "_Properties"
+msgstr "T_ulajdonságok"
+
 msgid "Remove _from this collection"
 msgstr "Eltávolítás a _gyűjteményből"
 
@@ -3206,12 +3224,6 @@ msgstr "Eltávolítás és át_helyezés a Kukába"
 
 msgid "Clean _up"
 msgstr "T_isztítás"
-
-msgid "R_ename"
-msgstr "_Átnevezés"
-
-msgid "_Properties"
-msgstr "T_ulajdonságok"
 
 msgid "Find _duplicates…"
 msgstr "_Duplikátumok keresése…"
@@ -3300,6 +3312,10 @@ msgid_plural "Removed %d books from the library."
 msgstr[0] "%d könyv eltávolítva a könyvtárból."
 msgstr[1] "%d könyv eltávolítva a könyvtárból."
 
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "A könyvtárat nem sikerült módosítani: %s"
+
 msgid "Remove books from the library?"
 msgstr "Eltávolítja a könyveket a könyvtárból?"
 
@@ -3387,18 +3403,6 @@ msgid "%d book"
 msgid_plural "%d books"
 msgstr[0] "%d könyv"
 msgstr[1] "%d könyv"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "Elolvasott oldalak: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "utoljára olvasva: %(date)s, %(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "Elkezdve: %(started)d, befejezve: %(finished)d"
 
 msgid "New"
 msgstr "Új"

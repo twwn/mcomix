@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -579,6 +579,10 @@ msgstr "Ordinador"
 
 msgid "Home"
 msgstr "Carpeta de l'usuari"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "No s'ha pogut escriure: %s"
 
 #
 # File: src/preferences.py, line: 196
@@ -3518,10 +3522,6 @@ msgid_plural "About %d minutes left"
 msgstr[0] "Queda %d minut aproximadament"
 msgstr[1] "Queden %d minuts aproximadament"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "No s'ha pogut escriure: %s"
-
 msgid "_Save Log…"
 msgstr "_Desa el registre…"
 
@@ -3633,6 +3633,18 @@ msgstr ""
 "S'actualitza la versió de la base de dades de la biblioteca de %(from)d a "
 "%(to)d."
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "Començats: %(started)d, acabats: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "Pàgines llegides: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "llegit per última vegada el %(date)s a les %(time)s"
+
 #
 # File: src/library.py, line: 202
 msgid "All books"
@@ -3660,6 +3672,14 @@ msgstr "Marca com a _no llegit"
 msgid "_Add…"
 msgstr "_Afegeix…"
 
+msgid "R_ename"
+msgstr "Can_via el nom"
+
+#
+# File: src/ui.py, line: 121
+msgid "_Properties"
+msgstr "Prop_ietats"
+
 msgid "Remove _from this collection"
 msgstr "Treu d'aquesta _col·lecció"
 
@@ -3671,14 +3691,6 @@ msgstr "_Treu i mou a la paperera"
 
 msgid "Clean _up"
 msgstr "N_eteja"
-
-msgid "R_ename"
-msgstr "Can_via el nom"
-
-#
-# File: src/ui.py, line: 121
-msgid "_Properties"
-msgstr "Prop_ietats"
 
 msgid "Find _duplicates…"
 msgstr "Cerca e_xemplars duplicats…"
@@ -3768,6 +3780,10 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "S'ha tret %d llibre de la biblioteca."
 msgstr[1] "S'han tret %d llibres de la biblioteca."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "No s'ha pogut modificar la biblioteca: %s"
 
 #
 # File: src/library.py, line: 597
@@ -3863,18 +3879,6 @@ msgid "%d book"
 msgid_plural "%d books"
 msgstr[0] "%d llibre"
 msgstr[1] "%d llibres"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "Pàgines llegides: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "llegit per última vegada el %(date)s a les %(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "Començats: %(started)d, acabats: %(finished)d"
 
 msgid "New"
 msgstr "Nova"

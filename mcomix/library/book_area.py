@@ -10,6 +10,7 @@ that hands books to the collection tree.
 
 import functools
 import os
+import sqlite3
 import sys
 import threading
 import weakref
@@ -1407,20 +1408,25 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # otherwise, so a failure anywhere in here would leave every
         # later write waiting for a commit that never comes; the context
         # manager commits on the way out either way.
-        with self._library.backend.transaction():
-            for item in selected:
-                self._library.backend.remove_book_from_collection(item.uid,
-                                                                  collection)
-            # The covers are those of every collection under this one as
-            # well, so a book that is also filed in one of those is still
-            # among them and keeps its cover.
-            shown = self._library.backend.get_collection_by_id(collection)
-            still_here = ({book.id for book in shown.get_books()}
-                          if shown is not None else set())
-            gone = [item for item in selected if item.uid not in still_here]
-            self._covers.remove_items(gone)
-            for item in gone:
-                self._cache.invalidate(item.path)
+        try:
+            with self._library.backend.transaction():
+                for item in selected:
+                    self._library.backend.remove_book_from_collection(
+                        item.uid, collection)
+                # The covers are those of every collection under this one
+                # as well, so a book that is also filed in one of those is
+                # still among them and keeps its cover.
+                shown = self._library.backend.get_collection_by_id(collection)
+                still_here = ({book.id for book in shown.get_books()}
+                              if shown is not None else set())
+                gone = [item for item in selected
+                        if item.uid not in still_here]
+                self._covers.remove_items(gone)
+                for item in gone:
+                    self._cache.invalidate(item.path)
+        except sqlite3.Error as error:
+            self._write_failed(error)
+            return
 
         coll_name = self._library.backend.get_collection_name(collection)
         message = i18n.get_translation().ngettext(
@@ -1443,16 +1449,31 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         wanted = set(book_ids)
         # As above: the mode has to be put back whatever happens, or the
         # library stops committing anything for the rest of the session.
-        with self._library.backend.transaction():
-            for book in book_ids:
-                self._library.backend.remove_book(book)
-            self.drop_books(wanted)
+        try:
+            with self._library.backend.transaction():
+                for book in book_ids:
+                    self._library.backend.remove_book(book)
+                self.drop_books(wanted)
+        except sqlite3.Error as error:
+            self._write_failed(error)
+            return
 
         msg = i18n.get_translation().ngettext(
             'Removed %d book from the library.',
             'Removed %d books from the library.',
             len(book_ids))
         self._library.set_status_message(msg % len(book_ids))
+
+    def _write_failed(self, error: sqlite3.Error) -> None:
+        """Say that the library could not be changed.
+
+        A library SQLite may only read - a read-only file, or one on a
+        read-only share - refuses every write, and the error raised in
+        a menu's or a drop's handler showed nowhere but in the log.
+        """
+        log.error('Could not change the library: %s', error)
+        self._library.set_status_message(
+            _('Could not change the library: %s') % error)
 
     def drop_books(self, book_ids: Collection[int]) -> None:
         """Take the covers of the books with <book_ids>, gone from the
@@ -1996,11 +2017,15 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                      else None)
         # Two writes a book: as transactions of their own, a few hundred
         # books held the window up for seconds.
-        with backend.transaction():
-            for book in books:
-                backend.add_book_to_collection(book, collection)
-                if move_from is not None:
-                    backend.remove_book_from_collection(book, move_from)
+        try:
+            with backend.transaction():
+                for book in books:
+                    backend.add_book_to_collection(book, collection)
+                    if move_from is not None:
+                        backend.remove_book_from_collection(book, move_from)
+        except sqlite3.Error as error:
+            self._write_failed(error)
+            return
         # The covers on show are those of every collection under this
         # one as well: books moved into one of those are still among
         # them, and so is a book that is also filed in one - the move

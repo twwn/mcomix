@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -533,6 +533,10 @@ msgstr "Rechner"
 
 msgid "Home"
 msgstr "Persönlicher Ordner"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "Konnte nicht geschrieben werden: %s"
 
 msgid "Files"
 msgstr "Dateien"
@@ -3107,10 +3111,6 @@ msgid_plural "About %d minutes left"
 msgstr[0] "Noch etwa %d Minute"
 msgstr[1] "Noch etwa %d Minuten"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "Konnte nicht geschrieben werden: %s"
-
 msgid "_Save Log…"
 msgstr "Protokoll _speichern…"
 
@@ -3213,6 +3213,18 @@ msgstr "Konnte Bibliothek-Datenbankversion nicht bestimmen!"
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Aktualisiere Bibliothek-Datenbankversion von %(from)d auf %(to)d."
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "Begonnen: %(started)d, beendet: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "Gelesene Seiten: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "zuletzt gelesen am %(date)s, um %(time)s Uhr"
+
 msgid "All books"
 msgstr "Alle Bücher"
 
@@ -3238,6 +3250,12 @@ msgstr "Als u_ngelesen markieren"
 msgid "_Add…"
 msgstr "_Hinzufügen…"
 
+msgid "R_ename"
+msgstr "_Umbenennen"
+
+msgid "_Properties"
+msgstr "Eigenschaf_ten"
+
 msgid "Remove _from this collection"
 msgstr "Aus Sa_mmlung entfernen"
 
@@ -3249,12 +3267,6 @@ msgstr "Aus Bibliothek entfernen und in den Papierkorb _verschieben"
 
 msgid "Clean _up"
 msgstr "Säube_rn"
-
-msgid "R_ename"
-msgstr "_Umbenennen"
-
-msgid "_Properties"
-msgstr "Eigenschaf_ten"
 
 msgid "Find _duplicates…"
 msgstr "Dup_likate suchen…"
@@ -3342,6 +3354,10 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "%d Buch wurde aus der Bibliothek entfernt."
 msgstr[1] "%d Bücher wurden aus der Bibliothek entfernt."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Die Bibliothek konnte nicht geändert werden: %s"
 
 msgid "Remove books from the library?"
 msgstr "Bücher aus der Bibliothek entfernen?"
@@ -3431,18 +3447,6 @@ msgid "%d book"
 msgid_plural "%d books"
 msgstr[0] "%d Buch"
 msgstr[1] "%d Bücher"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "Gelesene Seiten: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "zuletzt gelesen am %(date)s, um %(time)s Uhr"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "Begonnen: %(started)d, beendet: %(finished)d"
 
 msgid "New"
 msgstr "Neu"

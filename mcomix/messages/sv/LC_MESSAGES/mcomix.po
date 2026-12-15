@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -597,6 +597,10 @@ msgstr "Dator"
 
 msgid "Home"
 msgstr "Hem"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "Kunde inte skrivas: %s"
 
 #
 # File: src/preferences.py, line: 196
@@ -3524,10 +3528,6 @@ msgid_plural "About %d minutes left"
 msgstr[0] "Ungefär %d minut kvar"
 msgstr[1] "Ungefär %d minuter kvar"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "Kunde inte skrivas: %s"
-
 msgid "_Save Log…"
 msgstr "_Spara loggen…"
 
@@ -3645,6 +3645,18 @@ msgstr "Kunde inte bestämma biblioteksdatabasversionen!"
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Uppgradering av biblioteksdatabasversionen från %(from)d till %(to)d."
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "Påbörjade: %(started)d, utlästa: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "Lästa sidor: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "senast läst den %(date)s, %(time)s"
+
 #
 # File: src/library.py, line: 202
 msgid "All books"
@@ -3672,6 +3684,12 @@ msgstr "M_arkera som oläst"
 msgid "_Add…"
 msgstr "_Lägg till…"
 
+msgid "R_ename"
+msgstr "_Döpa om"
+
+msgid "_Properties"
+msgstr "E_genskaper"
+
 #
 # File: src/library.py, line: 492
 msgid "Remove _from this collection"
@@ -3687,12 +3705,6 @@ msgstr "_Radera och flytta till papperskorgen"
 
 msgid "Clean _up"
 msgstr "Städa _upp"
-
-msgid "R_ename"
-msgstr "_Döpa om"
-
-msgid "_Properties"
-msgstr "E_genskaper"
 
 msgid "Find _duplicates…"
 msgstr "_Hitta dubbletter…"
@@ -3782,6 +3794,10 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "Tog bort %d bok från biblioteket."
 msgstr[1] "Tog bort %d böcker från biblioteket."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Det gick inte att ändra biblioteket: %s"
 
 #
 # File: src/library.py, line: 597
@@ -3877,18 +3893,6 @@ msgid "%d book"
 msgid_plural "%d books"
 msgstr[0] "%d bok"
 msgstr[1] "%d böcker"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "Lästa sidor: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "senast läst den %(date)s, %(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "Påbörjade: %(started)d, utlästa: %(finished)d"
 
 msgid "New"
 msgstr "Ny"

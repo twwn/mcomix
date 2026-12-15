@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -499,6 +499,10 @@ msgstr "컴퓨터"
 
 msgid "Home"
 msgstr "홈"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "쓸 수 없음: %s"
 
 msgid "Files"
 msgstr "파일"
@@ -2972,10 +2976,6 @@ msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "약 %d분 남음"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "쓸 수 없음: %s"
-
 msgid "_Save Log…"
 msgstr "로그 저장(_S)…"
 
@@ -3071,6 +3071,18 @@ msgstr "라이브러리 데이터베이스 버전을 특정할 수 없습니다!
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "라이브러리 버전을 %(from)d 에서 %(to)d 으로 업그레이드합니다."
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "시작함: %(started)d, 다 읽음: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "읽은 페이지: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "마지막으로 읽은 때: %(date)s, %(time)s"
+
 msgid "All books"
 msgstr "모든 책"
 
@@ -3096,6 +3108,12 @@ msgstr "읽지 않음으로 표시(_N)"
 msgid "_Add…"
 msgstr "추가(_A)"
 
+msgid "R_ename"
+msgstr "이름 변경(_E)"
+
+msgid "_Properties"
+msgstr "등록정보(_T)"
+
 msgid "Remove _from this collection"
 msgstr "모음집에서 제거(_C)"
 
@@ -3107,12 +3125,6 @@ msgstr "제거하고 휴지통으로 옮기기(_R)"
 
 msgid "Clean _up"
 msgstr "정리(_U)"
-
-msgid "R_ename"
-msgstr "이름 변경(_E)"
-
-msgid "_Properties"
-msgstr "등록정보(_T)"
 
 msgid "Find _duplicates…"
 msgstr "중복 찾기(_F)…"
@@ -3199,6 +3211,10 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "%d 권의 책을 라이브러리에서 제거했습니다."
 
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "라이브러리를 변경할 수 없습니다: %s"
+
 msgid "Remove books from the library?"
 msgstr "라이브러리에서 책을 제거하시겠습니까?"
 
@@ -3276,18 +3292,6 @@ msgstr "새 모음집"
 msgid "%d book"
 msgid_plural "%d books"
 msgstr[0] "%d 권의 책"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "읽은 페이지: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "마지막으로 읽은 때: %(date)s, %(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "시작함: %(started)d, 다 읽음: %(finished)d"
 
 msgid "New"
 msgstr "새로"

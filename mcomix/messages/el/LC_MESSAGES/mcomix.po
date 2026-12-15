@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -573,6 +573,10 @@ msgstr "Υπολογιστής"
 
 msgid "Home"
 msgstr "Προσωπικός φάκελος"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "Δεν ήταν δυνατή η εγγραφή: %s"
 
 #
 # File: src/preferences.py, line: 196
@@ -3481,10 +3485,6 @@ msgid_plural "About %d minutes left"
 msgstr[0] "Απομένει περίπου %d λεπτό"
 msgstr[1] "Απομένουν περίπου %d λεπτά"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "Δεν ήταν δυνατή η εγγραφή: %s"
-
 msgid "_Save Log…"
 msgstr "Απ_οθήκευση καταγραφής…"
 
@@ -3596,6 +3596,18 @@ msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr ""
 "Αναβάθμιση της βάσης της βιβλιοθήκης από την έκδοση %(from)d στην %(to)d."
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "Ξεκινημένα: %(started)d, ολοκληρωμένα: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "Σελίδες που διαβάστηκαν: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "τελευταία ανάγνωση στις %(date)s, %(time)s"
+
 #
 # File: src/library.py, line: 202
 msgid "All books"
@@ -3623,6 +3635,12 @@ msgstr "Σήμα_νση ως μη αναγνωσμένο"
 msgid "_Add…"
 msgstr "_Προσθήκη…"
 
+msgid "R_ename"
+msgstr "Μ_ετονομασία"
+
+msgid "_Properties"
+msgstr "Ι_διότητες"
+
 msgid "Remove _from this collection"
 msgstr "Αφαίρεση από αυτή τη _συλλογή"
 
@@ -3634,12 +3652,6 @@ msgstr "Αφαίρεση και _μετακίνηση στα απορρίμμα�
 
 msgid "Clean _up"
 msgstr "_Καθαρισμός"
-
-msgid "R_ename"
-msgstr "Μ_ετονομασία"
-
-msgid "_Properties"
-msgstr "Ι_διότητες"
 
 msgid "Find _duplicates…"
 msgstr "Εύ_ρεση διπλοτύπων…"
@@ -3727,6 +3739,10 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "Αφαιρέθηκε %d βιβλίο από τη βιβλιοθήκη."
 msgstr[1] "Αφαιρέθηκαν %d βιβλία από τη βιβλιοθήκη."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Δεν ήταν δυνατή η αλλαγή της βιβλιοθήκης: %s"
 
 #
 # File: src/library.py, line: 597
@@ -3823,18 +3839,6 @@ msgid "%d book"
 msgid_plural "%d books"
 msgstr[0] "%d βιβλίο"
 msgstr[1] "%d βιβλία"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "Σελίδες που διαβάστηκαν: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "τελευταία ανάγνωση στις %(date)s, %(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "Ξεκινημένα: %(started)d, ολοκληρωμένα: %(finished)d"
 
 msgid "New"
 msgstr "Νέα"

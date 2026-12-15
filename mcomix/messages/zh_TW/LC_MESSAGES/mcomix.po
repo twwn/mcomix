@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -498,6 +498,10 @@ msgstr "電腦"
 
 msgid "Home"
 msgstr "家目錄"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "無法寫入：%s"
 
 msgid "Files"
 msgstr "檔案"
@@ -2909,10 +2913,6 @@ msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "大約還剩 %d 分鐘"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "無法寫入：%s"
-
 msgid "_Save Log…"
 msgstr "儲存記錄(_S)…"
 
@@ -3006,6 +3006,18 @@ msgstr "無法偵測書庫的資料版本！"
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "將書庫的資料庫版本從 %(from)d 升級到 %(to)d 。"
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "已開始：%(started)d，已讀完：%(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "已讀頁數：%d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "最近閱讀於 %(date)s %(time)s"
+
 msgid "All books"
 msgstr "所有書籍"
 
@@ -3031,6 +3043,12 @@ msgstr "標記為未讀(_N)"
 msgid "_Add…"
 msgstr "加入(_A)…"
 
+msgid "R_ename"
+msgstr "重新命名(_E)"
+
+msgid "_Properties"
+msgstr "屬性(_T)"
+
 msgid "Remove _from this collection"
 msgstr "從這個書集中移除(_C)"
 
@@ -3042,12 +3060,6 @@ msgstr "移除並丟進垃圾桶(_R)"
 
 msgid "Clean _up"
 msgstr "清除(_U)"
-
-msgid "R_ename"
-msgstr "重新命名(_E)"
-
-msgid "_Properties"
-msgstr "屬性(_T)"
 
 msgid "Find _duplicates…"
 msgstr "尋找重複(_F)…"
@@ -3134,6 +3146,10 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "已經從這個書庫移除 %d 本書。"
 
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "無法變更書庫：%s"
+
 msgid "Remove books from the library?"
 msgstr "從這個書庫移除書籍？"
 
@@ -3210,18 +3226,6 @@ msgstr "書集"
 msgid "%d book"
 msgid_plural "%d books"
 msgstr[0] "%d 本書"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "已讀頁數：%d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "最近閱讀於 %(date)s %(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "已開始：%(started)d，已讀完：%(finished)d"
 
 msgid "New"
 msgstr "新增"

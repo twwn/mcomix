@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -517,6 +517,10 @@ msgstr "Kompiuteris"
 
 msgid "Home"
 msgstr "Asmeninis aplankas"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "Nepavyko įrašyti: %s"
 
 msgid "Files"
 msgstr "Failai"
@@ -3054,10 +3058,6 @@ msgstr[0] "Liko apie %d minutę"
 msgstr[1] "Liko apie %d minutes"
 msgstr[2] "Liko apie %d minučių"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "Nepavyko įrašyti: %s"
-
 msgid "_Save Log…"
 msgstr "Į_rašyti žurnalą…"
 
@@ -3155,6 +3155,18 @@ msgstr "Nepavyko nustatyti bibliotekos duomenų bazės versijos!"
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Bibliotekos duomenų bazės versija atnaujinama iš %(from)d į %(to)d."
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "Pradėta: %(started)d, perskaityta: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "Perskaityta puslapių: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "paskutinį kartą skaityta %(date)s %(time)s"
+
 msgid "All books"
 msgstr "Visos knygos"
 
@@ -3180,6 +3192,12 @@ msgstr "Ž_ymėti kaip neperskaitytą"
 msgid "_Add…"
 msgstr "_Pridėti…"
 
+msgid "R_ename"
+msgstr "P_ervadinti"
+
+msgid "_Properties"
+msgstr "_Savybės"
+
 msgid "Remove _from this collection"
 msgstr "Pašalinti iš šios _kolekcijos"
 
@@ -3191,12 +3209,6 @@ msgstr "Pašalinti ir perkelti į _šiukšlinę"
 
 msgid "Clean _up"
 msgstr "Iš_valyti"
-
-msgid "R_ename"
-msgstr "P_ervadinti"
-
-msgid "_Properties"
-msgstr "_Savybės"
 
 msgid "Find _duplicates…"
 msgstr "_Ieškoti dublikatų…"
@@ -3286,6 +3298,10 @@ msgid_plural "Removed %d books from the library."
 msgstr[0] "Iš bibliotekos pašalinta %d knyga."
 msgstr[1] "Iš bibliotekos pašalintos %d knygos."
 msgstr[2] "Iš bibliotekos pašalinta %d knygų."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Bibliotekos pakeisti nepavyko: %s"
 
 msgid "Remove books from the library?"
 msgstr "Pašalinti knygas iš bibliotekos?"
@@ -3381,18 +3397,6 @@ msgid_plural "%d books"
 msgstr[0] "%d knyga"
 msgstr[1] "%d knygos"
 msgstr[2] "%d knygų"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "Perskaityta puslapių: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "paskutinį kartą skaityta %(date)s %(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "Pradėta: %(started)d, perskaityta: %(finished)d"
 
 msgid "New"
 msgstr "Nauja"

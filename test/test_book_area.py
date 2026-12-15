@@ -1581,10 +1581,11 @@ class RemovalTransactionTest(MComixTest):
 
     def test_a_removal_that_raises_ends_it_too(self):
         area, library = self._area(refuse=True)
-        with self.assertRaises(sqlite3.OperationalError):
-            area._remove_books_from_library()
+        area._remove_books_from_library()
         self.assertEqual(1, library.backend.ended,
                          'the connection was left in transactional mode')
+        # Said in the status bar rather than raised out of the handler.
+        self.assertIn('database is locked', library.messages[-1])
 
     def test_removing_from_a_collection_ends_the_transaction(self):
         area, library = self._area(refuse=False)
@@ -1619,10 +1620,10 @@ class RemovalTransactionTest(MComixTest):
 
     def test_a_collection_removal_that_raises_ends_it_too(self):
         area, library = self._area(refuse=True)
-        with self.assertRaises(sqlite3.OperationalError):
-            area._remove_books_from_collection()
+        area._remove_books_from_collection()
         self.assertEqual(1, library.backend.ended,
                          'the connection was left in transactional mode')
+        self.assertIn('database is locked', library.messages[-1])
 
 
 class _CoverlessBackend(_Backend):

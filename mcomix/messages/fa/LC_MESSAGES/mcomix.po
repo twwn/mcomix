@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -559,6 +559,10 @@ msgstr "رایانه"
 
 msgid "Home"
 msgstr "خانه"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "نوشتن ممکن نشد: %s"
 
 #
 # File: src/preferences.py, line: 196
@@ -3404,10 +3408,6 @@ msgid_plural "About %d minutes left"
 msgstr[0] "حدود %d دقیقه مانده"
 msgstr[1] "حدود %d دقیقه مانده"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "نوشتن ممکن نشد: %s"
-
 msgid "_Save Log…"
 msgstr "_ذخیرهٔ گزارش…"
 
@@ -3510,6 +3510,18 @@ msgstr "تعیین نسخهٔ پایگاه دادهٔ کتاب‌خانه ممک
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "ارتقای نسخهٔ پایگاه دادهٔ کتاب‌خانه از %(from)d به %(to)d."
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "آغازشده: %(started)d، پایان‌یافته: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "صفحه‌های خوانده‌شده: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "آخرین خواندن در %(date)s، %(time)s"
+
 #
 # File: src/library.py, line: 202
 msgid "All books"
@@ -3537,6 +3549,12 @@ msgstr "علامت‌گذاری به‌عنوان _نخوانده"
 msgid "_Add…"
 msgstr "_افزودن…"
 
+msgid "R_ename"
+msgstr "_تغییر نام"
+
+msgid "_Properties"
+msgstr "_ویژگی‌ها"
+
 msgid "Remove _from this collection"
 msgstr "برداشتن از این _مجموعه"
 
@@ -3548,12 +3566,6 @@ msgstr "برداشتن و انتقال به _زباله‌دان"
 
 msgid "Clean _up"
 msgstr "_پاک‌سازی"
-
-msgid "R_ename"
-msgstr "_تغییر نام"
-
-msgid "_Properties"
-msgstr "_ویژگی‌ها"
 
 msgid "Find _duplicates…"
 msgstr "یا_فتن نسخه‌های تکراری…"
@@ -3641,6 +3653,10 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "%d کتاب از کتاب‌خانه برداشته شد."
 msgstr[1] "%d کتاب از کتاب‌خانه برداشته شدند."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "تغییر کتاب‌خانه ممکن نشد: %s"
 
 #
 # File: src/library.py, line: 597
@@ -3734,18 +3750,6 @@ msgid "%d book"
 msgid_plural "%d books"
 msgstr[0] "%d کتاب"
 msgstr[1] "%d کتاب"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "صفحه‌های خوانده‌شده: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "آخرین خواندن در %(date)s، %(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "آغازشده: %(started)d، پایان‌یافته: %(finished)d"
 
 msgid "New"
 msgstr "جدید"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-12 23:53+0100\n"
+"POT-Creation-Date: 2026-12-15 23:06+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -578,6 +578,10 @@ msgstr "Komputer"
 
 msgid "Home"
 msgstr "Rumah"
+
+#, python-format
+msgid "Could not be written: %s"
+msgstr "Tidak dapat ditulis: %s"
 
 #
 # File: src/preferences.py, line: 196
@@ -3495,10 +3499,6 @@ msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "Sekitar %d menit lagi"
 
-#, python-format
-msgid "Could not be written: %s"
-msgstr "Tidak dapat ditulis: %s"
-
 msgid "_Save Log…"
 msgstr "_Simpan log…"
 
@@ -3604,6 +3604,18 @@ msgstr "Tidak dapat menentukan versi basis data perpustakaan!"
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Memutakhirkan versi basis data perpustakaan dari %(from)d ke %(to)d."
 
+#, python-format
+msgid "Started: %(started)d, finished: %(finished)d"
+msgstr "Dimulai: %(started)d, selesai: %(finished)d"
+
+#, python-format
+msgid "Pages read: %d"
+msgstr "Halaman dibaca: %d"
+
+#, python-format
+msgid "last read on %(date)s, %(time)s"
+msgstr "terakhir dibaca pada %(date)s, %(time)s"
+
 #
 # File: src/library.py, line: 202
 msgid "All books"
@@ -3631,6 +3643,14 @@ msgstr "_Tandai belum dibaca"
 msgid "_Add…"
 msgstr "Tam_bah…"
 
+msgid "R_ename"
+msgstr "_Ganti nama"
+
+#
+# File: src/ui.py, line: 121
+msgid "_Properties"
+msgstr "Pr_operti"
+
 msgid "Remove _from this collection"
 msgstr "Hapus dari _koleksi ini"
 
@@ -3642,14 +3662,6 @@ msgstr "_Hapus dan pindahkan ke Tong Sampah"
 
 msgid "Clean _up"
 msgstr "B_ersihkan"
-
-msgid "R_ename"
-msgstr "_Ganti nama"
-
-#
-# File: src/ui.py, line: 121
-msgid "_Properties"
-msgstr "Pr_operti"
 
 msgid "Find _duplicates…"
 msgstr "Te_mukan duplikat…"
@@ -3738,6 +3750,10 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "%d buku dikeluarkan dari perpustakaan."
 
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Perpustakaan tidak dapat diubah: %s"
+
 #
 # File: src/library.py, line: 597
 msgid "Remove books from the library?"
@@ -3825,18 +3841,6 @@ msgstr "Koleksi"
 msgid "%d book"
 msgid_plural "%d books"
 msgstr[0] "%d buku"
-
-#, python-format
-msgid "Pages read: %d"
-msgstr "Halaman dibaca: %d"
-
-#, python-format
-msgid "last read on %(date)s, %(time)s"
-msgstr "terakhir dibaca pada %(date)s, %(time)s"
-
-#, python-format
-msgid "Started: %(started)d, finished: %(finished)d"
-msgstr "Dimulai: %(started)d, selesai: %(finished)d"
 
 msgid "New"
 msgstr "Baru"
