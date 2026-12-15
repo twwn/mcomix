@@ -44,6 +44,7 @@ from PIL import Image
 from mcomix import comicinfo
 from mcomix import image_tools
 from mcomix import log
+from mcomix import portability
 from mcomix import process
 from mcomix.archive import archive_base
 from mcomix.archive import ion
@@ -195,7 +196,7 @@ def _decode_jpeg_xr(data: bytes, destination: str) -> None:
                              '-o', os.path.abspath(destination)]):
             raise _Unreadable('JxrDecApp could not decode it')
     finally:
-        os.unlink(source)
+        portability.once_closed(lambda: os.unlink(source))
 
 
 def _open_picture(data: bytes, stored_as: int, folder: str) -> Image.Image:
@@ -210,7 +211,7 @@ def _open_picture(data: bytes, stored_as: int, folder: str) -> Image.Image:
         with open(decoded, 'rb') as fp:
             return Image.open(io.BytesIO(fp.read()))
     finally:
-        os.unlink(decoded)
+        portability.once_closed(lambda: os.unlink(decoded))
 
 
 def _integer(value: object) -> int | None:
@@ -1214,7 +1215,10 @@ class KfxArchive(archive_base.BaseArchive):
         assert self._pdf_folder is not None
         rendered = os.path.join(self._pdf_folder, 'pages')
         handler.extract(names[page], rendered)
-        os.replace(os.path.join(rendered, names[page]), destination_path)
+        # The page just written: Windows refuses the move for a moment
+        # while a virus scanner reads it.
+        portability.rename_once_closed(
+            os.replace, os.path.join(rendered, names[page]), destination_path)
 
     def close(self) -> None:
         for container in self._book.containers:

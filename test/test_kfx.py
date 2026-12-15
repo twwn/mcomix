@@ -17,7 +17,7 @@ from unittest import mock
 
 from PIL import Image, ImageChops
 
-from . import MComixTest, wait_for
+from . import MComixTest, held_by_another_process, replace_held_once, wait_for
 from .test_file_handler import _WindowTest
 from .test_ion import Annotated, dumps
 
@@ -435,6 +435,35 @@ class KfxTest(MComixTest):
                                  os.listdir(os.path.join(self.tmp_dir, 'out')))
 
     @with_jxrlib
+    def test_jpeg_xr_decoded_while_windows_holds_its_files(self):
+        """The JPEG XR given to JxrDecApp and the TIFF it writes are
+        removed once read; Windows refuses that for a moment while a
+        virus scanner reads them, which made the page fail."""
+        unlink, refused = os.unlink, set()
+
+        def held_once(path, *args, **kwargs):
+            if path.endswith(('.jxr', '.tif')) and path not in refused:
+                refused.add(path)
+                raise held_by_another_process()
+            return unlink(path, *args, **kwargs)
+
+        book = Book()
+        book.page('c0', 'e0')
+        book.resource('e0', 'xr', size=(30, 40), format=JXR)
+        book.add(RAW_MEDIA, 'xr', jpeg_xr(gradient(30, 40)))
+        book.reading_order('c0')
+        archive = self.open(book.container())
+        with mock.patch('os.unlink', held_once):
+            shown = Image.open(io.BytesIO(
+                self.extracted(archive, 'page00001.tif')))
+            # Tiles are decoded each to a TIFF of their own.
+            tiled, _image = self.tiled(2, stored_as=JXR, encode=jpeg_xr)
+            self.extracted(tiled, 'page00001.png')
+        self.assertEqual((30, 40), shown.size)
+        self.assertEqual({'.jxr', '.tif'},
+                         {os.path.splitext(path)[1] for path in refused})
+
+    @with_jxrlib
     def test_jpeg_xr_tiles(self):
         archive, image = self.tiled(2, stored_as=JXR, encode=jpeg_xr)
         self.assertEqual(['page00001.png'], archive.list_contents())
@@ -486,6 +515,20 @@ class KfxTest(MComixTest):
         self.assertTrue(os.path.isdir(folder))
         archive.close()
         self.assertFalse(os.path.exists(folder))
+
+    @unittest.skipUnless(archive_tools.pdf_available(),
+                         'neither PyMuPDF nor MuPDF is installed')
+    def test_a_page_of_an_embedded_pdf_while_windows_holds_it(self):
+        """A page is rendered beside the book's PDF and moved into
+        place; Windows refuses the move for a moment while a virus
+        scanner reads the page just written."""
+        archive = kfx.KfxArchive(self.write(self._pdf_book()))
+        self.addCleanup(archive.close)
+        with replace_held_once() as refusals:
+            page = Image.open(io.BytesIO(
+                self.extracted(archive, 'page00001.png')))
+        self.assertEqual([], refusals)
+        self.assertEqual({'blue'}, {self._colour(page.convert('RGB').getpixel((2, 2)))})
 
     @staticmethod
     def _colour(pixel):
