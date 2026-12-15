@@ -127,6 +127,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             action = Gio.SimpleAction.new(name, None)
             action.connect('activate', activated)
             actions.add_action(action)
+        self._actions = actions
         self.insert_action_group('imagearea', actions)
 
         model = Gio.Menu()
@@ -407,6 +408,26 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             # clicked before.
             self._grid.select_and_focus(position)
 
+        self._popup(x, y)
+
+    def _popup(self, x: float = 0, y: float = 0) -> None:
+        """Open the menu at (<x>, <y>) in the grid, offering what can be
+        done with the pages selected.
+
+        Rename and Save page as take one page, and Rename one of the
+        book's own: a page pasted or dropped in is a file the window
+        does not list.  Copy and Remove take at least one.  Each did
+        nothing where that was not so.
+        """
+        items = self._grid.get_selected_items()
+        one = len(items) == 1
+        for name, enabled in (
+                ('rename', one and items[0].uid
+                 in self._window.imagehandler.get_image_files()),
+                ('save', one),
+                ('copy', bool(items)),
+                ('remove', bool(items))):
+            widgets.simple_action(self._actions, name).set_enabled(enabled)
         widgets.popup_at(self._popup_menu, self._grid, x, y)
 
     def _key_press(self, controller: Gtk.EventControllerKey, keyval: int,
@@ -431,7 +452,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
                 return Gdk.EVENT_STOP
         if widgets.list_key(
                 keyval, state, self._remove_pages, self._rename_page,
-                lambda: widgets.popup_at(self._popup_menu, self._grid, 0, 0)):
+                self._popup):
             return Gdk.EVENT_STOP
         return Gdk.EVENT_PROPAGATE
 

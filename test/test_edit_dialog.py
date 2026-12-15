@@ -616,6 +616,35 @@ class EditArchiveDialogTest(MComixTest):
             area._popup_menu.popdown()
             pump()
 
+    def _offered(self, *positions):
+        """The page actions the menu offers, opened from the keyboard
+        with the pages at <positions> selected."""
+        area = self.dialog._image_area
+        area._grid.select_positions(list(positions))
+        hold_open(area._popup_menu)
+        area._key_press(None, Gdk.KEY_Menu, 0, Gdk.ModifierType(0))
+        pump()
+        area._popup_menu.popdown()
+        pump()
+        return [name for name in ('rename', 'save', 'copy', 'remove')
+                if area._actions.lookup_action(name).get_enabled()]
+
+    def test_the_page_menu_offers_only_what_the_selection_allows(self):
+        """Rename and Save page as did nothing over several pages, and
+        Copy and Remove nothing over none."""
+        self._load()
+        self.assertEqual(['rename', 'save', 'copy', 'remove'],
+                         self._offered(1))
+        self.assertEqual(['copy', 'remove'], self._offered(0, 2))
+        self.assertEqual([], self._offered())
+
+    def test_a_page_pasted_in_is_not_offered_a_rename(self):
+        """The window renames the book's own pages: a file brought in
+        is not one of them, and Rename did nothing over it."""
+        self._load()
+        self._paste_after_the_first()
+        self.assertEqual(['save', 'copy', 'remove'], self._offered(1))
+
     def test_the_keyboard_opens_the_comment_menu(self):
         area = self.dialog._comment_area
         hold_open(area._popup_menu)
