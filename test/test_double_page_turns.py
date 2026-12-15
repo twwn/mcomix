@@ -179,4 +179,42 @@ class DoublePageTurnsTest(MainWindowLaterTest):
         pump()
         self.assertEqual('6', self._shown())
 
+    def test_one_page_back_from_a_wide_page_shows_two_before_it(self):
+        """A turn of one page back from a wide page after narrow ones
+        showed the narrow page before it alone, as a turn of two does."""
+        self._open('WNNNW')
+        self.window.last_page()
+        pump()
+        self.assertEqual('5', self._shown())
+        self.assertEqual(['3+4', '2+3', '1'],
+                         [self._turn(-1, single_step=True)
+                          for _turn in range(3)])
+
+    def test_one_page_on_before_a_wide_page_shows_the_wide_page(self):
+        """A turn of one page on from the two narrow pages before a
+        wide one showed the second of them again, alone."""
+        self._open('WNNNW')
+        self.assertEqual(['2+3', '3+4', '5'],
+                         [self._turn(+1, single_step=True)
+                          for _turn in range(3)])
+
+    def test_one_page_at_a_time_turns_the_same_way(self):
+        """With pages turned one at a time by the preference, as by
+        CTRL+PageDown and CTRL+PageUp."""
+        prefs['double step in double page mode'] = False
+        self._open('NWNNNW')
+        self.assertEqual(['2', '3+4', '4+5', '6', '4+5', '3+4', '2', '1'],
+                         [self._turn(step) for step in (1,) * 4 + (-1,) * 4])
+
+    def test_one_page_on_from_the_last_two_opens_the_next_book(self):
+        """Nothing is left to come in: the last page alone was shown
+        again before."""
+        self._open('NNNNN')
+        self.window.last_page()
+        pump()
+        self.assertEqual('4+5', self._shown())
+        with unittest.mock.patch.object(self.window, 'next_book') as on:
+            self._turn(+1, single_step=True)
+        on.assert_called_once_with()
+
 # vim: expandtab:sw=4:ts=4

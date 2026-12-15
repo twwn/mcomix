@@ -247,6 +247,7 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 - "View → Title page alone" turns the cover's half of that on or off, for a book that pairs wrongly with it. Its key can be set under Shortcuts.
 - Pages turn two at a time; turning back, End and going back from the next book show the same pairs as forward.
 - CTRL with PageDown or PageUp turns one page, which shifts the pairing by one.
+  - The page that comes in is paired with the page on screen beside it, or, where one of the two stands alone, with the page beyond it.
 - "Show this page alone", under "Page" in the right-click menu, shifts it for good: that page stands alone in this book, and the pages after it pair up anew.
 - Manga mode, the M key, lays out and scrolls pages from right to left.
 - A book keeps the way it was set with M, and opens so again, whatever the books read since.

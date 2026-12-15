@@ -1665,11 +1665,10 @@ class MainWindow(Gtk.Window):
         number_of_pages = self.imagehandler.get_number_of_pages()
 
         new_page = current_page + step
-        if (abs(step) == 1 and
-                not single_step and
-                self.is_double_page and
-                prefs['double step in double page mode']):
-            if +1 == step and not self.imagehandler.get_virtual_double_page():
+        if abs(step) == 1 and self.is_double_page:
+            if single_step or not prefs['double step in double page mode']:
+                new_page = self._single_step(current_page, step)
+            elif +1 == step and not self.imagehandler.get_virtual_double_page():
                 new_page += 1
             elif -1 == step:
                 new_page = self._previous_spread(current_page)
@@ -1690,6 +1689,35 @@ class MainWindow(Gtk.Window):
         if new_page != current_page:
             self.set_page(new_page, at_bottom=(-1 == step),
                           turning=abs(step) == 1)
+
+    def _single_step(self, current_page: int, step: int) -> int:
+        """The page a turn of one page, <step> 1 or -1, lands on from
+        <current_page>, in double page mode.
+
+        The next page that way comes in, beside the page on screen next
+        to it where the two are shown together, which shifts the pairing
+        by one.  Where they are not - one of them wide, or marked to
+        stand alone - it comes in beside the page beyond it where those
+        two are, else alone.  Going back from a wide page after three
+        narrow ones showed the narrow one before it alone, and going
+        forward from the two narrow pages before a wide one showed the
+        second of them again, alone.
+        """
+        handler = self.imagehandler
+        last = handler.get_number_of_pages()
+
+        def pairs(page: int) -> bool:
+            # Whether <page> is shown beside the page after it.
+            return 1 <= page < last and not handler.get_virtual_double_page(page)
+
+        if step > 0:
+            if pairs(current_page) and not pairs(current_page + 1):
+                return current_page + 2
+            return current_page + 1
+        if current_page > 2 and not pairs(current_page - 1) \
+                and pairs(current_page - 2):
+            return current_page - 2
+        return current_page - 1
 
     def _previous_spread(self, current_page: int) -> int:
         """The page a turn back from <current_page> lands on, in double
