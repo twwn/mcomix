@@ -136,6 +136,25 @@ class RecentFilesMenuTest(MComixTest):
         menu = recent.RecentFilesMenu(self.window)
         self.assertEqual(self._labels(menu), ['book.cbz'])
 
+    def test_a_remote_file_is_not(self):
+        """Another program's entry for a file on the web: picking it
+        would open nothing."""
+        data = Gtk.RecentData()
+        data.display_name = 'comic.cbz'
+        data.mime_type = 'application/zip'
+        data.app_name = 'browser'
+        data.app_exec = 'browser %u'
+        data.is_private = False
+        self.manager.add_full('https://example.com/comic.cbz', data)
+        menu = recent.RecentFilesMenu(self.window)
+        self.assertEqual(self._labels(menu), ['No entries found'])
+
+    def test_a_book_is_told_by_its_extension_in_any_case(self):
+        """Where the list holds no comic mime type for it."""
+        self._add('BOOK.CBZ', mime_type='application/octet-stream')
+        menu = recent.RecentFilesMenu(self.window)
+        self.assertEqual(self._labels(menu), ['BOOK.CBZ'])
+
     def test_an_unsupported_file_is_not(self):
         self._add('notes.txt', mime_type='text/plain')
         menu = recent.RecentFilesMenu(self.window)

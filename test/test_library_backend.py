@@ -1799,6 +1799,14 @@ class ClearAllTest(OpenLibraryTest):
         self.assertTrue(self._in_library(path),
                         msg='clearing the recent list removed a book '
                             'that is filed in a collection')
+        # Kept, it is no longer recent: neither its page nor the Recent
+        # collection remember it.
+        self.assertIsNone(self.lastread.get_page(path))
+        self.assertEqual(0, self.lastread.count())
+        self.assertNotIn(
+            self.library.get_book_by_path(path).id,
+            self.library.get_books_in_collection(
+                self.library.get_recent_collection().id))
 
     def test_keeps_book_that_is_in_no_collection(self):
         # add_book(path, None) is how the library takes a book without

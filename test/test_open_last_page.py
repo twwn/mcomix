@@ -53,9 +53,21 @@ class OpenLastPageBasicTest(OpenLibraryTest):
         self.assertEqual(2, self.lastread.get_page(self.archive1))
 
     def test_enabled(self):
+        """With the recent history off, a book read is neither stored
+        nor taken into the library: get_page() alone would answer None
+        whatever set_page() had done."""
         self.lastread.set_enabled(False)
         self.lastread.set_page(self.archive1, 1)
         self.assertIsNone(self.lastread.get_page(self.archive1))
+        self.assertIsNone(self.library.get_book_of_file(self.archive1))
+
+    def test_a_book_the_library_holds_already_joins_recent_when_read(self):
+        self.library.add_book(self.archive1, None)
+        self.lastread.set_page(self.archive1, 2)
+        book = self.library.get_book_of_file(self.archive1)
+        recent = self.library.get_recent_collection().id
+        self.assertIn(book.id, self.library.get_books_in_collection(recent))
+        self.assertEqual(2, self.lastread.get_page(self.archive1))
 
     def test_a_page_stored_before_disabling_is_neither_read_nor_cleared(self):
         self.lastread.set_page(self.archive1, 1)
