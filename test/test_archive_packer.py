@@ -1223,6 +1223,22 @@ class WebpPagesTest(_PackingTest):
         self.assertEqual(1, len(refused))
         self.assertEqual([], os.listdir(self.work))
 
+    def test_a_png_pillow_refuses_is_written_as_it_was(self):
+        """A page cut short refuses to be read when it is made a WebP;
+        the save goes on and packs it as it was."""
+        drawing = self._png('drawing.png')
+        broken = os.path.join(self.tmp_dir, 'broken.png')
+        with open(drawing, 'rb') as file, open(broken, 'wb') as cut:
+            cut.write(file.read()[:-40])
+        pages = [broken, self.pages[2]]
+        written = archive_packer.write_archive(
+            self.archive, pages, [], webp_pages=True)
+        self.assertEqual({broken: '1 - packed.png',
+                          pages[1]: '2 - packed.webp'}, written)
+        with zipfile.ZipFile(self.archive) as packed, \
+                open(broken, 'rb') as file:
+            self.assertEqual(file.read(), packed.read('1 - packed.png'))
+
     def test_a_save_writes_the_png_pages_as_webps_and_says_so(self):
         drawing = self._png('drawing.png')
         pages = [self.pages[0], drawing, self.pages[2]]
