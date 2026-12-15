@@ -31,10 +31,15 @@ foreach ($candidate in $candidates) {
 }
 if (-not $unrar) { throw "No released UnRAR.dll below the one rar_add.htm links, $linked" }
 
+# UnRAR.dll 7.30 moved x64/ under Binary/.  7-Zip extracts what matches
+# and still succeeds when nothing does, so what it wrote is checked.
 New-Item -ItemType Directory -Force $Destination | Out-Null
-& $SevenZip e $installer x64/UnRAR64.dll license.txt "-o$Destination" -y | Out-Null
+& $SevenZip e $installer x64/UnRAR64.dll Binary/x64/UnRAR64.dll license.txt "-o$Destination" -y | Out-Null
 if ($LASTEXITCODE) { throw "7-Zip could not unpack UnRAR.dll $unrar" }
 Remove-Item $installer
+foreach ($file in 'UnRAR64.dll', 'license.txt') {
+    if (-not (Test-Path (Join-Path $Destination $file))) { throw "The installer of UnRAR.dll $unrar holds no $file where it is looked for" }
+}
 
 # 713 is UnRAR 7.13.
 $unrar.ToString().Insert(1, '.')

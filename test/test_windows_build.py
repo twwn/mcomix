@@ -820,15 +820,23 @@ class FetchUnrarTest(MComixTest):
     bundled UnRAR.dll with and the Windows tests the one they load: the
     newest release RARLAB has, never the beta its page links to."""
 
-    def _fetch(self, linked, present):
+    LAYOUT_7_20 = ('x64/UnRAR64.dll', 'UnRAR.dll', 'license.txt')
+
+    def _fetch(self, linked, present, layout=LAYOUT_7_20):
         """Run the script against a page linking <linked>, with the
-        installers <present> there to download, and 7-Zip played by a
-        script that writes the two files it is asked for."""
+        installers <present> there to download, each holding the paths
+        <layout>, and 7-Zip played by a script that writes each path it
+        is asked for that the installer holds, as `7z e` does."""
         work = pathlib.Path(self.tmp_dir)
         (work / '7z.ps1').write_text(
             "$to = ($args | Where-Object { $_ -like '-o*' }).Substring(2)\n"
-            "Set-Content (Join-Path $to 'UnRAR64.dll') 'dll'\n"
-            "Set-Content (Join-Path $to 'license.txt') 'license'\n")
+            "$held = Get-Content $args[1]\n"
+            "New-Item -ItemType Directory -Force $to | Out-Null\n"
+            "foreach ($path in $args[2..($args.Count - 1)]) {\n"
+            "  if ($held -contains $path) {\n"
+            "    Set-Content (Join-Path $to (Split-Path -Leaf $path)) $path\n"
+            "  }\n"
+            "}\n")
         script = pathlib.Path(__file__).parent.parent / 'win32' / 'fetch_unrar.ps1'
         (work / 'run.ps1').write_text(
             "$fakePage = '<a href=\"rar/%s\">UnRAR.dll</a>'\n"
@@ -837,12 +845,13 @@ class FetchUnrarTest(MComixTest):
             "  param([Parameter(Position = 0)] [string] $Uri, [string] $OutFile)\n"
             "  if ($Uri.EndsWith('rar_add.htm')) { return [pscustomobject]@{ Content = $fakePage } }\n"
             "  if ($fakePresent -notcontains $Uri) { throw \"404 $Uri\" }\n"
-            "  Set-Content -Path $OutFile -Value 'installer'\n"
+            "  Set-Content -Path $OutFile -Value @(%s)\n"
             "}\n"
             "& '%s' -Destination '%s' -SevenZip '%s'\n"
             % (linked,
                ', '.join("'https://www.rarlab.com/rar/%s'" % name
                          for name in present),
+               ', '.join("'%s'" % path for path in layout),
                script, work / 'unrar', work / '7z.ps1'))
         return subprocess.run(
             ['pwsh', '-NoProfile', '-File', str(work / 'run.ps1')],
@@ -861,6 +870,26 @@ class FetchUnrarTest(MComixTest):
                                                   'unrardll-722.exe'])
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertEqual('7.23', result.stdout.strip())
+
+    def test_the_layout_of_7_30_is_unpacked(self):
+        """UnRAR.dll 7.30 moved x64/ under Binary/, beside arm64/."""
+        result = self._fetch(
+            'unrardll-730.exe', ['unrardll-730.exe'],
+            ('Binary/x86/UnRAR.dll', 'Binary/arm64/UnRAR64.dll',
+             'Binary/x64/UnRAR64.dll', 'license.txt'))
+        self.assertEqual(0, result.returncode, result.stderr)
+        dll = pathlib.Path(self.tmp_dir) / 'unrar' / 'UnRAR64.dll'
+        self.assertEqual('Binary/x64/UnRAR64.dll', dll.read_text().strip())
+
+    def test_an_installer_without_the_dll_where_looked_for_fails(self):
+        """7-Zip succeeds when nothing matches, as it did when 7.30
+        moved the DLL; the script must fail instead of printing a
+        version it unpacked nothing of."""
+        result = self._fetch('unrardll-731.exe', ['unrardll-731.exe'],
+                             ('Lib/x64/UnRAR64.dll', 'license.txt'))
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn('holds no UnRAR64.dll', result.stderr + result.stdout)
+        self.assertNotIn('7.31', result.stdout)
 
     def test_no_release_to_fetch_fails(self):
         result = self._fetch('unrardll-724b1.exe', [])
