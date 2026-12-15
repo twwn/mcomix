@@ -53,6 +53,24 @@ class BookmarksDialogTest(MComixTest):
     def _names(self):
         return [row.name for row in self.dialog._list.each_row()]
 
+    def _noted(self, name, page, day, note='', path=None):
+        """A bookmark on <page> of 20, added on day <day> of January
+        2020, carrying <note>."""
+        return bookmark_menu_item._Bookmark(
+            self.window, self.window.filehandler, name,
+            path or '/tmp/%s.cbz' % name, page, 20, None,
+            datetime.datetime(2020, 1, day), note=note)
+
+    def _reopen_with(self, *bookmarks):
+        """Add <bookmarks> and open the dialog again, which lists the
+        newest first, as it lists what it finds when it opens."""
+        for bookmark in bookmarks:
+            self.store.add_bookmark(bookmark)
+        self.dialog._close()
+        pump()
+        self.dialog = bookmark_dialog._BookmarksDialog(self.window, self.store)
+        pump()
+
     # -- What it lists ----------------------------------------------------
 
     def test_the_bookmarks_are_listed_newest_first(self):
@@ -106,6 +124,20 @@ class BookmarksDialogTest(MComixTest):
              for bookmark in self.store._bookmarks})
         self.assertEqual(order, [bookmark.get_name()
                                  for bookmark in self.store._bookmarks])
+
+    def test_a_note_written_before_is_shown_and_kept(self):
+        self._reopen_with(self._noted('delta', 4, 4, note='the duel'))
+        self.assertEqual(self._names(), ['delta', 'gamma', 'beta', 'alpha'])
+        self.assertEqual('the duel', self.dialog._list.get_row(0).note)
+        self.dialog._list.select_only(0)
+        pump()
+        self.assertEqual('the duel', self.dialog._note.get_text())
+        self.dialog._list.select_only(1)
+        pump()
+        self.assertEqual(
+            {'delta': 'the duel'},
+            {mark.get_name(): mark.get_note()
+             for mark in self.store.get_bookmarks() if mark.get_note()})
 
     def test_an_unchanged_note_writes_nothing(self):
         self.dialog._list.select_only(0)
@@ -162,6 +194,20 @@ class BookmarksDialogTest(MComixTest):
         """The name of the row the dialog's focus widget shows."""
         row = focused_row(self.dialog)
         return None if row is None else row.name
+
+    def test_the_remove_button_selects_whatever_takes_its_place(self):
+        """Clicked, the button holds the focus, not the list: the row
+        that takes the removed one's place is selected all the same."""
+        self.dialog._list.select_only(0)
+        button = self.dialog.get_widget_for_response(
+            constants.RESPONSE_REMOVE)
+        self.assertTrue(button.grab_focus(), 'the button took no focus')
+        pump()
+        self.assertIsNone(self.dialog._list.get_focus_child())
+        button.emit('clicked')
+        pump()
+        self.assertEqual(self._names(), ['beta', 'alpha'])
+        self.assertEqual('beta', self.dialog._list.get_selected_row().name)
 
     def test_removing_the_last_one_selects_the_one_above_it(self):
         self.dialog._list.select_only(2)
@@ -252,6 +298,11 @@ class BookmarksDialogTest(MComixTest):
         self.dialog._bookmark_activated(self.dialog._list, 1)
         self.assertEqual(self.window.filehandler.opened,
                          [('/tmp/beta.cbz', 2)])
+
+    def test_activating_a_bookmark_closes_the_dialog(self):
+        self.dialog._bookmark_activated(self.dialog._list, 1)
+        pump()
+        self.assertNotIn(self.dialog, Gtk.Window.list_toplevels())
 
     def test_activating_a_position_that_is_not_there_opens_nothing(self):
         self.dialog._bookmark_activated(self.dialog._list, 99)
@@ -421,6 +472,16 @@ class BookmarksDialogTest(MComixTest):
         self.assertEqual(moved[::-1], [bookmark._path for bookmark
                                        in self.store.get_bookmarks()])
 
+    def test_a_bookmark_replaced_while_it_is_open_is_listed_in_its_place(self):
+        old = next(mark for mark in self.store.get_bookmarks()
+                   if mark.get_name() == 'alpha')
+        self.store.replace_bookmark(old, self._noted(
+            'alpha', 1, 1, path='/tmp/moved/alpha.cbz'))
+        pump()
+        self.assertEqual(
+            sorted(row.path for row in self.dialog._list.each_row()),
+            ['/tmp/beta.cbz', '/tmp/gamma.cbz', '/tmp/moved/alpha.cbz'])
+
     def test_a_closed_dialog_no_longer_follows_the_store(self):
         """The store keeps the callbacks it is given, so a dialog that
         does not take them back is one the store still talks to."""
@@ -433,6 +494,40 @@ class BookmarksDialogTest(MComixTest):
     def test_sorting_by_name_orders_the_rows_by_it(self):
         self.dialog._list.sort_by(self.dialog._name_col)
         self.assertEqual(self._names(), ['alpha', 'beta', 'gamma'])
+
+    def test_one_name_twice_sorts_by_page(self):
+        self._reopen_with(self._noted('alpha', 9, 9, path='/tmp/again.cbz'))
+        self.dialog._list.sort_by(self.dialog._name_col)
+        self.assertEqual(
+            [(row.name, row.page) for row in self.dialog._list.each_row()],
+            [('alpha', '1 / 20'), ('alpha', '9 / 20'), ('beta', '2 / 20'),
+             ('gamma', '3 / 20')])
+
+    def _sort_by(self, attr):
+        """Sort by the heading of the column showing <attr>."""
+        self.dialog._list.sort_by(next(
+            column for shown, column in self.dialog._list._columns
+            if shown == attr))
+
+    def test_sorting_by_page_counts_and_then_names(self):
+        """Page 11 after page 2, as numbers and not as text; on one
+        page, by name."""
+        self._reopen_with(self._noted('aaron', 11, 4),
+                          self._noted('zed', 2, 5))
+        self._sort_by('page')
+        self.assertEqual(self._names(),
+                         ['alpha', 'beta', 'zed', 'gamma', 'aaron'])
+
+    def test_sorting_by_added_orders_by_the_day(self):
+        self._reopen_with(self._noted('aaron', 5, 9))
+        self._sort_by('added')
+        self.assertEqual(self._names(), ['alpha', 'beta', 'gamma', 'aaron'])
+
+    def test_sorting_by_note_sets_case_aside(self):
+        self._reopen_with(self._noted('zeta', 5, 5, note='b'),
+                          self._noted('abel', 6, 6, note='Z'))
+        self._sort_by('note')
+        self.assertEqual(self._names()[-2:], ['zeta', 'abel'])
 
     def test_sorting_the_other_way_reverses_it(self):
         self.dialog._list.sort_by(self.dialog._name_col, descending=True)
