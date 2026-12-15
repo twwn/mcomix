@@ -8,6 +8,7 @@ main window.
 """
 
 import os
+import sqlite3
 from gi.repository import Gdk, Gio, GLib, Gtk, Pango
 
 from mcomix.preferences import prefs
@@ -15,6 +16,7 @@ from mcomix import bookmark_backend
 from mcomix import constants
 from mcomix import file_actions
 from mcomix import i18n
+from mcomix import log
 from mcomix import page_marks
 from mcomix import page_rotations
 from mcomix import reading_directions
@@ -218,7 +220,16 @@ class _LibraryDialog(Gtk.Window):
         followed, what was deleted from it removed, what is new added.
         """
 
-        filelist, removed = self._follow_and_remove(filelist, watchentry)
+        try:
+            filelist, removed = self._follow_and_remove(filelist,
+                                                        watchentry)
+        except sqlite3.Error as error:
+            # A library SQLite may only read (a read-only file or share):
+            # what a scan would add could not be added either.
+            log.error('Could not change the library: %s', error)
+            self.set_status_message(
+                _('Could not change the library: %s') % error)
+            return
         parts = []
         if filelist:
             # A watch list entry that has been removed keeps its

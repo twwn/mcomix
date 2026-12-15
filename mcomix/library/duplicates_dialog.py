@@ -26,11 +26,13 @@ the cover were taken out.
 """
 
 import os
+import sqlite3
 import threading
 
 from gi.repository import GdkPixbuf, Gio, GLib, Gtk, Pango
 
 from mcomix import i18n
+from mcomix import log
 from mcomix import image_tools
 from mcomix import message_dialog
 from mcomix import widgets
@@ -298,9 +300,19 @@ class DuplicatesDialog(WorkDialog):
         collection = held.id if held is not None \
             else self._backend.add_collection(name)
         if collection is None:
+            # A library SQLite may only read, most likely.
+            self._status.set_text(
+                _("Could not add a new collection called '%s'.") % name)
             return
-        for book in self._ticks:
-            self._backend.add_book_to_collection(book, collection)
+        try:
+            with self._backend.transaction():
+                for book in self._ticks:
+                    self._backend.add_book_to_collection(book, collection)
+        except sqlite3.Error as error:
+            log.error('Could not change the library: %s', error)
+            self._status.set_text(
+                _('Could not change the library: %s') % error)
+            return
         self._collected(collection)
 
     def _ask_to_remove(self) -> None:

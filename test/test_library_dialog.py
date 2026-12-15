@@ -52,6 +52,7 @@ from mcomix.dialog import Response
 from mcomix.library import backend_types
 from mcomix.library import book_area
 from mcomix.library import collection_area
+from mcomix.library import duplicates_dialog
 from mcomix.library import folder_watcher
 from mcomix.library import main_dialog
 from mcomix.library import pixbuf_cache
@@ -1250,6 +1251,39 @@ class ReadOnlyLibraryTest(_OneBookTest):
             self.dialog.book_area.file_books([self._item().uid],
                                              collection, False)
         self.assertIn('readonly database', self._status())
+
+    def test_a_scan_that_cannot_remove_says_so(self):
+        entry = types.SimpleNamespace(
+            collection=backend_types.DefaultCollection, directory='/comics',
+            recursive=False)
+        with unittest.mock.patch.object(
+                self.dialog, '_follow_and_remove',
+                side_effect=sqlite3.OperationalError(
+                    'attempt to write a readonly database')):
+            self.dialog._new_files_found([self.path], entry)
+        self.assertIn('readonly database', self._status())
+
+    def test_books_with_errors_not_collected_says_so(self):
+        with unittest.mock.patch.object(self.dialog.backend,
+                                        'add_collection', return_value=None):
+            self.dialog.book_area._collect_faulty([self.path])
+        self.assertIn('Books with errors', self._status())
+        with self._refused('add_book_to_collection'):
+            self.dialog.book_area._collect_faulty([self.path])
+        self.assertIn('readonly database', self._status())
+
+    def test_duplicates_not_collected_say_so(self):
+        status = Gtk.Label()
+        stand_in = types.SimpleNamespace(
+            _ticks=[self._item().uid], _backend=self.dialog.backend,
+            _status=status, _collected=lambda collection: None)
+        with unittest.mock.patch.object(self.dialog.backend,
+                                        'add_collection', return_value=None):
+            duplicates_dialog.DuplicatesDialog._collect(stand_in)
+        self.assertIn('Duplicates', status.get_text())
+        with self._refused('add_book_to_collection'):
+            duplicates_dialog.DuplicatesDialog._collect(stand_in)
+        self.assertIn('readonly database', status.get_text())
 
 
 class SortKeysKeptTest(_OneBookTest):

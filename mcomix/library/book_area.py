@@ -2228,11 +2228,19 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         collection = held.id if held is not None \
             else backend.add_collection(name)
         if collection is None:
+            # A library SQLite may only read, most likely.
+            self._library.set_status_message(
+                _("Could not add a new collection called '%s'.") % name)
             return
-        for path in paths:
-            book = backend.get_book_by_path(path)
-            if book is not None:
-                backend.add_book_to_collection(book.id, collection)
+        try:
+            with backend.transaction():
+                for path in paths:
+                    book = backend.get_book_by_path(path)
+                    if book is not None:
+                        backend.add_book_to_collection(book.id, collection)
+        except sqlite3.Error as error:
+            self._write_failed(error)
+            return
         # Chosen first, so that the collection's row, selected as the
         # list is drawn again, asks for no second drawing of the covers.
         prefs['last library collection'] = collection
