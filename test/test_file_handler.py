@@ -1588,6 +1588,15 @@ class ABookOpenedAtItsEndInDoublePageTest(_WindowTest):
         self.assertEqual(3, self.window.imagehandler.get_current_page())
         self.assertEqual(2, self.window.displayed_page_count())
 
+    def test_the_last_page_stands_alone_where_turning_forward_has_it(self):
+        """Turning forward pairs the narrow pages after the wide one
+        3+4, and shows 5 on its own: so does turning back into the
+        book, which showed 4+5."""
+        self._open([(100, 150), (300, 150), (100, 150), (100, 150),
+                    (100, 150)])
+        self.assertEqual(5, self.window.imagehandler.get_current_page())
+        self.assertEqual(1, self.window.displayed_page_count())
+
 
 class ABookWithNoPagesTest(_RememberingTest):
 

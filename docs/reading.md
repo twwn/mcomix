@@ -245,7 +245,7 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 - Double page mode, the D key, shows two pages side by side, so a spread reads as one.
 - The cover and pages wider than tall are shown alone, unless the preferences say otherwise.
 - "View → Title page alone" turns the cover's half of that on or off, for a book that pairs wrongly with it. Its key can be set under Shortcuts.
-- Pages turn two at a time; turning back shows the same pairs as forward.
+- Pages turn two at a time; turning back, End and going back from the next book show the same pairs as forward.
 - CTRL with PageDown or PageUp turns one page, which shifts the pairing by one.
 - "Show this page alone", under "Page" in the right-click menu, shifts it for good: that page stands alone in this book, and the pages after it pair up anew.
 - Manga mode, the M key, lays out and scrolls pages from right to left.

@@ -285,8 +285,11 @@ class ImageHandler:
     def _starts_pairing_anew(self, page: int) -> bool:
         """Whether <page> is never the second of a pair, so that the
         pages after it are paired from the one that follows: a wide
-        page, or one the reader has marked."""
-        return self._is_wide(page) or self._is_marked(page)
+        page, where wide pages are shown alone, or one the reader has
+        marked."""
+        return bool(prefs['virtual double page for fitting images']
+                    & constants.SHOW_DOUBLE_AS_ONE_WIDE
+                    and self._is_wide(page)) or self._is_marked(page)
 
     def is_broken(self, page: int) -> bool:
         """Whether <page> has been read, and would not load.

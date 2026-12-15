@@ -183,9 +183,10 @@ class MainWindow(Gtk.Window):
         self._skip_reversed = False
         self._skip_gave_up = False
         #: The last page but one, where a book opened at its end in
-        #: double page mode stands until the sizes of its last two pages
-        #: say whether they are shown together; see arrive_at_end().
-        self._end_pending: int | None = None
+        #: double page mode stands until the sizes of its pages say
+        #: whether its last two are shown together, and whether the last
+        #: is then shown from its bottom; see arrive_at_end().
+        self._end_pending: tuple[int, bool] | None = None
 
         self.page_area = canvas.PageCanvas()
         # A style provider applies to the whole display rather than to
@@ -1094,26 +1095,29 @@ class MainWindow(Gtk.Window):
                 dates.append(written)
         return status.join_pages(dates)
 
-    def arrive_at_end(self, page: int) -> None:
+    def arrive_at_end(self, page: int, at_bottom: bool = True) -> None:
         """Note that the book was opened at <page>, its last but one, to
-        show its last two pages together.
+        show its last two pages together, as turning forward does.
 
-        Whether they are shown together is known only once both are out
-        of the archive: a wide one is shown on its own, and the last page
-        was then never shown at all - going back from the next book stood
-        on the wide page before it (upstream bug 95).  _page_available()
-        moves on to the last page if so, or this, where both are out
+        Whether they are shown together is known only once the pages are
+        out of the archive: a wide one is shown on its own, and the last
+        page was then never shown at all - going back from the next book
+        stood on the wide page before it (upstream bug 95).  Nor are two
+        narrow pages, where turning forward through the run of narrow
+        pages they end shows the last page alone.  _page_available()
+        moves on to the last page if so, <at_bottom> saying whether it
+        is shown from its bottom, or this, where the pages are out
         already.
         """
-        self._end_pending = page
+        self._end_pending = (page, at_bottom)
         self._settle_at_end()
 
     def _settle_at_end(self) -> None:
         """Move from the last page but one to the last, if the two are
         not shown together; see arrive_at_end()."""
-        pending = self._end_pending
-        if pending is None:
+        if self._end_pending is None:
             return
+        pending, at_bottom = self._end_pending
         if self.imagehandler.get_current_page() != pending:
             # The reader has moved on; where they went stands.
             self._end_pending = None
@@ -1121,9 +1125,16 @@ class MainWindow(Gtk.Window):
         if not (self.imagehandler.page_is_available(pending)
                 and self.imagehandler.page_is_available(pending + 1)):
             return
+        start = self.imagehandler.spread_start(pending + 1)
+        if start is None:
+            if not self.imagehandler.get_virtual_double_page(pending):
+                # They can be shown together: whether turning forward
+                # shows them so waits for the pages before them.
+                return
+            start = pending + 1
         self._end_pending = None
-        if self.imagehandler.get_virtual_double_page(pending):
-            self.set_page(pending + 1, at_bottom=True)
+        if start != pending:
+            self.set_page(start, at_bottom=at_bottom)
 
     def _page_available(self, page: int) -> None:
         """ Called whenever a new page is ready for displaying. """
@@ -1709,9 +1720,24 @@ class MainWindow(Gtk.Window):
             self.jump_to_page(1)
 
     def last_page(self) -> None:
+        """Go to the last page, in double page mode to the spread turning
+        forward ends with: the last two pages together where they are
+        paired so.  It showed the last page alone wherever it was not
+        the first of a pair."""
         number_of_pages = self.imagehandler.get_number_of_pages()
-        if number_of_pages:
+        if not number_of_pages:
+            return
+        if not self.is_double_page or number_of_pages == 1:
             self.jump_to_page(number_of_pages)
+            return
+        start = self.imagehandler.spread_start(number_of_pages)
+        if start is not None:
+            self.jump_to_page(start)
+            return
+        # Not every page is out of the archive yet: the last two, until
+        # their sizes, and those of the pages before, say otherwise.
+        self.jump_to_page(number_of_pages - 1)
+        self.arrive_at_end(number_of_pages - 1, at_bottom=False)
 
     def jump_to_page(self, num: int) -> None:
         """Go to page <num> of the open book by a jump - Home or End,

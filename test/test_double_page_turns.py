@@ -10,6 +10,7 @@ ones read 1+2, 3, 4, 5 forward and 5, 4, 2+3, 1+2 back.
 
 import os
 import shutil
+import tempfile
 import unittest.mock
 import zipfile
 
@@ -36,8 +37,7 @@ class DoublePageTurnsTest(MainWindowLaterTest):
                 for number, kind in enumerate(layout, 1):
                     book.write(_PAGES[kind], '%02d.png' % number)
         else:
-            folder = os.path.join(self.tmp_dir, layout)
-            os.mkdir(folder)
+            folder = tempfile.mkdtemp(prefix=layout + '-', dir=self.tmp_dir)
             for number, kind in enumerate(layout, 1):
                 shutil.copy(_PAGES[kind],
                             os.path.join(folder, '%02d.png' % number))
@@ -133,5 +133,50 @@ class DoublePageTurnsTest(MainWindowLaterTest):
         self.assertEqual(self._turn(+1), '3+4')
         self.assertEqual(self._turn(+1, single_step=True), '4+5')
         self.assertEqual(self.window._previous_spread(4), 3)
+
+    def test_end_shows_the_spread_turning_forward_ends_with(self):
+        """End showed the last page alone, even where turning forward
+        shows it beside the page before."""
+        title, wide = (constants.SHOW_DOUBLE_AS_ONE_TITLE,
+                       constants.SHOW_DOUBLE_AS_ONE_WIDE)
+        for layout, alone, end in (('NNNNN', title | wide, '4+5'),
+                                   ('NNNNNN', title | wide, '6'),
+                                   ('WNNNW', title | wide, '5'),
+                                   ('NWNN', title | wide, '3+4'),
+                                   # Wide pages paired as any other.
+                                   ('NNWWNN', title, '6'),
+                                   ('NNWWNN', 0, '5+6')):
+            with self.subTest(layout=layout, alone=alone):
+                prefs['virtual double page for fitting images'] = alone
+                self._open(layout)
+                self.window.last_page()
+                pump()
+                shown = self._shown()
+                forward, _back = self._both_ways()
+                # Closed before anything is asserted, so that a failure
+                # leaves no window for the next layout's to meet.
+                self.close_main_window()
+                self.assertEqual(end, shown)
+                self.assertEqual(end, forward[-1])
+
+    def test_end_before_the_pages_are_out_settles_once_they_are(self):
+        """Without the size of every page back to the last wide one,
+        End shows the last two pages, and moves on to the last alone
+        once the sizes say turning forward shows it so."""
+        self._open('NNNNNN')
+        handler = self.window.imagehandler
+        available = handler.page_is_available
+
+        def not_page_one(page=None):
+            return page != 1 and available(page)
+
+        with unittest.mock.patch.object(handler, 'page_is_available',
+                                        not_page_one):
+            self.window.last_page()
+            pump()
+            self.assertEqual('5+6', self._shown())
+        self.window._page_available(1)
+        pump()
+        self.assertEqual('6', self._shown())
 
 # vim: expandtab:sw=4:ts=4
