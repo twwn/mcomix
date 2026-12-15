@@ -938,6 +938,26 @@ class TestRemoveTree(unittest.TestCase):
             tools.remove_file(path)
         self.assertFalse(os.path.exists(path))
 
+    def test_a_file_held_for_a_moment_is_removed_on_windows(self):
+        """A virus scanner or Explorer holds a page just extracted:
+        Check books and the shrink survey remove each one as they go."""
+        path = os.path.join(self.folder, 'page.png')
+        with open(path, 'wb') as page:
+            page.write(b'page')
+        remove, refusals = os.remove, []
+
+        def held(name):
+            # Longer than one more try after os.chmod() takes.
+            if len(refusals) < 3:
+                refusals.append(name)
+                raise held_by_another_process()
+            remove(name)
+        with unittest.mock.patch('os.remove', held), \
+                unittest.mock.patch('sys.platform', 'win32'):
+            tools.remove_file(path)
+        self.assertEqual([path] * 3, refusals)
+        self.assertFalse(os.path.exists(path))
+
     def test_the_refusal_is_raised_when_the_attribute_cannot_change(self):
         """Not the error os.chmod() gave: Windows' "cannot find the
         file" replaced "Permission denied" in the message the window

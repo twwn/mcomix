@@ -878,7 +878,10 @@ def remove_file(path: str) -> None:
     which every file copied off a CD has and an archive written over
     one inherits; Explorer asks and then removes it, and so does this,
     by the reader's having asked.  Elsewhere the attribute is the
-    folder's to give, and an error is raised as it is.
+    folder's to give, and an error is raised as it is.  Windows also
+    refuses while a virus scanner or Explorer holds a file just written,
+    so the removal is tried again for up to a second, as remove_tree()
+    tries it (portability.once_closed()).
     """
     try:
         os.remove(path)
@@ -892,7 +895,9 @@ def remove_file(path: str) -> None:
                 # gone meanwhile is "cannot find the file", which says
                 # nothing.
                 raise refusal from None
-            os.remove(path)
+            # portability imports constants.
+            from mcomix import portability
+            portability.once_closed(lambda: os.remove(path))
         else:
             raise
 
