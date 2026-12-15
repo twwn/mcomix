@@ -492,8 +492,11 @@ class _AccelCell(Gtk.Button, _Cell):
     accelerator = ''
 
 
-class ColumnListView(widgets.Selecting, Gtk.ColumnView, widgets.Releasable,
-                     widgets.DragReorderable):
+# DragReorderable comes before Gtk.ColumnView: the view's own
+# set_reorderable() only lets the headings be dragged, and found first it
+# would take the call, leaving every row where it is.
+class ColumnListView(widgets.Selecting, widgets.DragReorderable,
+                     Gtk.ColumnView, widgets.Releasable):
 
     """A list of rows under titled columns.
 

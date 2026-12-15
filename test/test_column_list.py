@@ -248,6 +248,23 @@ class ColumnListViewTest(MComixTest):
         self.assertEqual([row.name for row in view.each_row()],
                          ['two', 'three', 'one'])
 
+    def test_set_reorderable_gives_each_cell_a_drag_source(self):
+        """Gtk.ColumnView has a set_reorderable() of its own, which only
+        lets the headings be dragged.  Found first among the view's bases
+        it took the call, so no cell got a drag source and no row of the
+        bookmarks or the Open with commands could be dragged."""
+        view = column_list.ColumnListView()
+        view.add_text_column('Name', 'name')
+        view.set_rows(column_list.Row(name=name) for name in self.NAMES)
+        view.set_reorderable(True)
+        self._present(view)
+        cell = self._cell_at(0, view)
+        self.assertIsNotNone(cell, 'no cell was drawn where the first row is')
+        controllers = cell.observe_controllers()
+        self.assertTrue(any(
+            isinstance(controllers.get_item(index), Gtk.DragSource)
+            for index in range(controllers.get_n_items())))
+
     def test_a_cell_says_where_it_sits_now_not_where_it_was_bound(self):
         """GTK does not bind a cell again for rows removed before it, so
         a position remembered from the last bind named whichever row had
