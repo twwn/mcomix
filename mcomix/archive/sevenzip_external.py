@@ -10,6 +10,7 @@ from collections.abc import Iterable, Iterator
 
 from mcomix import process
 from mcomix import log
+from mcomix import portability
 from mcomix.archive import archive_base
 from mcomix.i18n import _
 
@@ -322,7 +323,9 @@ class SevenZipArchive(archive_base.ExternalExecutableArchive):
             finally:
                 output.close()
         finally:
-            os.unlink(tmplistfile.name)
+            # Read by 7z a moment before: Windows refuses for a moment
+            # while a virus scanner reads it.
+            portability.once_closed(lambda: os.unlink(tmplistfile.name))
 
     def iter_extract(self, entries: Iterable[str], destination_dir: str) -> Iterator[str]:
         """Extract <entries> to <destination_dir>, yielding as each lands,

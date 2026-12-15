@@ -1217,7 +1217,7 @@ class WebpPagesTest(_PackingTest):
         noise = os.path.join(self.tmp_dir, 'noise.png')
         Image.frombytes('RGB', (64, 64), os.urandom(64 * 64 * 3)).save(noise)
         with unittest.mock.patch.object(Image.Image, 'save', lossy), \
-                removal_held_once('.webp') as refused:
+                removal_held_once('*.webp') as refused:
             self.assertIsNone(archive_packer.webp_instead(
                 noise, self.work, 'page.webp'))
         self.assertEqual(1, len(refused))

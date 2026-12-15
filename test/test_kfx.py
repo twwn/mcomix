@@ -445,7 +445,7 @@ class KfxTest(MComixTest):
         book.add(RAW_MEDIA, 'xr', jpeg_xr(gradient(30, 40)))
         book.reading_order('c0')
         archive = self.open(book.container())
-        with removal_held_once('.jxr', '.tif') as refused:
+        with removal_held_once('*.jxr', '*.tif') as refused:
             shown = Image.open(io.BytesIO(
                 self.extracted(archive, 'page00001.tif')))
             # Tiles are decoded each to a TIFF of their own.

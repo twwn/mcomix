@@ -116,7 +116,7 @@ class ShrinkInsteadTest(MComixTest):
         while a virus scanner reads it."""
         path = self._page('page.png', encoded(
             Image.new('P', (1000, 1500)), 'PNG', optimize=True))
-        with removal_held_once('.webp') as refused:
+        with removal_held_once('*.webp') as refused:
             self.assertIsNone(self._shrunk(path, Shrink(600, 100)))
         self.assertEqual(1, len(refused))
         self.assertEqual(['page.png'], os.listdir(self.folder))

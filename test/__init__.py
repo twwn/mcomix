@@ -954,16 +954,19 @@ def replace_held_once():
 
 
 @contextlib.contextmanager
-def removal_held_once(*suffixes):
+def removal_held_once(*patterns):
     """Patch os.remove and os.unlink to refuse once each file whose name
-    ends in one of <suffixes>, as Windows does while another process
-    holds it (a sharing violation, winerror 32), and to remove it after;
-    yields the paths refused."""
+    matches one of the fnmatch <patterns>, as Windows does while another
+    process holds it (a sharing violation, winerror 32), and to remove
+    it after; yields the paths refused."""
+    import fnmatch
     from unittest import mock
     remove, refused = os.remove, set()
 
     def held_once(path, *args, **kwargs):
-        if path.endswith(suffixes) and path not in refused:
+        name = os.path.basename(path)
+        if any(fnmatch.fnmatchcase(name, pattern) for pattern in patterns) \
+                and path not in refused:
             refused.add(path)
             raise held_by_another_process()
         return remove(path, *args, **kwargs)

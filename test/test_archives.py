@@ -20,7 +20,7 @@ import zipfile
 import zlib
 
 from . import (MComixTest, NORMAL_ZIP, get_testfile_path,
-               held_by_another_process, posix_byte_names)
+               held_by_another_process, posix_byte_names, removal_held_once)
 
 try:
     import chardet
@@ -1085,6 +1085,24 @@ class SevenZipTarAtLegacyPathTest(MComixTest):
             self.assertEqual(['archive.tar'], archive.list_contents())
         finally:
             archive.close()
+
+
+@unittest.skipUnless(sevenzip_external.SevenZipArchive.is_available(),
+                     '7z is not installed')
+class SevenZipListFileTest(MComixTest):
+
+    def test_the_list_file_is_taken_away_while_windows_holds_it(self):
+        """The name goes to 7z in a list file, removed after the run;
+        Windows refuses that for a moment while a virus scanner reads
+        it, which failed the page."""
+        archive = sevenzip_external.SevenZipArchive(
+            get_testfile_path('archives', '04-7Z-Normal.7z'))
+        self.addCleanup(archive.close)
+        name = archive.list_contents()[0]
+        with removal_held_once('mcomix.7z.*') as refused:
+            archive.extract(name, self.tmp_dir)
+        self.assertEqual(1, len(refused))
+        self.assertTrue(os.path.isfile(os.path.join(self.tmp_dir, name)))
 
 
 class TarUpdatedMemberTest(MComixTest):
