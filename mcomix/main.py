@@ -2171,11 +2171,6 @@ class MainWindow(Gtk.Window):
         return not all(tools.smaller_or_equal(self.layout.get_union_box().get_size(),
                                               self.get_visible_area_size()))
 
-    def scroll_with_flipping(self, x: float, y: float) -> bool:
-        """Returns true if able to scroll without flipping to
-        a new page and False otherwise."""
-        return self.event_handler.scroll_with_flipping(x, y)
-
     def scroll(self, x: float, y: float) -> bool:
         """Scroll <x> px horizontally and <y> px vertically.
 
