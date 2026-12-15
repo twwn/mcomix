@@ -87,6 +87,20 @@ class MergeTest(_StoreTest):
         self.assertEqual([bookmark._page
                           for bookmark in self.store.get_bookmarks()], [1])
 
+    def test_the_bookmarks_another_instance_wrote_are_the_ones_listed(self):
+        """The menu and the dialog ask get_bookmarks() for what to list,
+        and a file written since this instance read it is read again:
+        the bookmark another window added is listed here too."""
+        self.store._bookmarks = [self._bookmark(1)]
+        self.store.write_bookmarks_file()
+        self._write_pickle([self._bookmark(1), self._bookmark(2)])
+        later = self.store._bookmarks_mtime + 10**9
+        os.utime(constants.BOOKMARK_PICKLE_PATH, ns=(later, later))
+
+        self.assertEqual([1, 2], [bookmark._page
+                                  for bookmark in self.store.get_bookmarks()])
+        self.assertFalse(self.store.file_was_modified())
+
     def test_a_write_by_another_instance_in_the_same_second_is_merged(self):
         """The file's time was compared in whole seconds, and a later
         one wanted: another instance writing within the second of this
