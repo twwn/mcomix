@@ -179,6 +179,9 @@ class FileHandler:
         self._window = window
         #: Path to opened archive file, or directory containing current images.
         self._base_path: str | None = None
+        #: What book_identity() named for the book closed last, for the
+        #: covers to come back to: see _BookArea.select_open_book().
+        self.book_left: str | None = None
         #: Temporary directory used for extracting archives.
         self._tmp_dir: str | None = None
         #: Where the copies of files dropped into the archive editor
@@ -850,6 +853,9 @@ class FileHandler:
             if self._resume_prompt is not None:
                 self._resume_prompt.destroy()
                 self._resume_prompt = None
+            # A book that never finished opening has none, and leaves
+            # the one closed before it as the book last read.
+            self.book_left = self.book_identity() or self.book_left
             if self.archive_type is not None:
                 # Wake whatever is parked in wait_on_file() before the
                 # extractor stops.  The only notify_all() there is fires

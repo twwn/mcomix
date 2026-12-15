@@ -1226,6 +1226,8 @@ class MainWindow(Gtk.Window):
             if not self._shelf.get_visible():
                 self._shelf.show_books()
                 self._shelf.set_visible(True)
+                # Back at the book just closed, not at the first.
+                self._shelf.book_area.select_open_book()
                 self._shelf.take_keyboard()
         elif self._shelf is not None:
             self._shelf.set_visible(False)

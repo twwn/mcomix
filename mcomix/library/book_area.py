@@ -919,15 +919,18 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         """Select the cover of the book open in the main window, alone,
         scroll to it and give it the keyboard focus, as the library
         opens or is shown again: the reader finds the book being read
-        among the others, and the keys go on from there.
+        among the others, and the keys go on from there.  With no book
+        open, the book closed last is the one: the covers the main
+        window shows once a book closes went back to the first.
 
         So it stays while the covers are shown again - the window's
         first covers are shown from the idle queue, and again once the
         screen's scale is known - until the reader selects others.  A
-        book not among the covers on show, or none open, changes
+        book not among the covers on show, or none read yet, changes
         nothing.
         """
-        identity = self._library.main_window.filehandler.book_identity()
+        handler = self._library.main_window.filehandler
+        identity = handler.book_identity() or handler.book_left
         if identity is not None:
             # Opened through a link, or another name of its file, it is
             # the book the library holds under the path stored first.

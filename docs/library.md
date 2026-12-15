@@ -111,7 +111,7 @@ While no book is open, the main window shows the covers of "Recent", or of "All 
 [Preferences](preferences.md) turns this off.
 
 - "Collection" in the covers' right-click menu shows another collection, or every book. The main window keeps showing it until another is picked.
-- The first cover is picked out. The arrow and page keys move among them.
+- The cover of the book last closed is picked out, else the first. The arrow and page keys move among them.
 - A double click or Enter opens a book. The right-click menu is the library's.
 - Files dropped on the covers open as on a page.
 - CTRL+F opens a search field over the covers. It looks among every book by name or path; Escape closes it.

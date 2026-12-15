@@ -236,6 +236,40 @@ class ShelfTest(_ShelfWindowTest):
         self.assertTrue(wait_for(
             lambda: self._shown() is not None, seconds=10))
 
+    def test_the_book_closed_is_selected_when_the_covers_come_back(self):
+        """Drawn again once the book closed, the covers had the first
+        selected, scrolled to the top: the book just read had to be
+        looked for again."""
+        library = backend.LibraryBackend()
+        for index in range(12):
+            path = os.path.join(self.tmp_dir, 'b-%02d.zip' % index)
+            shutil.copy(self.books[0], path)
+            library.add_book(path)
+        prefs['library cover size'] = constants.SIZE_HUGE
+        prefs['shelf collection'] = constants.COLLECTION_ALL
+        self._window()
+        self.assertTrue(wait_for(self.window.shelf_has_focus))
+        area = self._shown().book_area
+        read = area.shown_paths()[-1]
+        area._book_activated(area._covers, len(area.shown_paths()) - 1)
+        self.assertTrue(wait_for(self._has_pages, seconds=20))
+        pump()
+        self.window.filehandler.close_file()
+        self.assertTrue(wait_for(self.window.shelf_has_focus, seconds=10))
+        selected = area._covers.get_selected_positions()
+        self.assertEqual([read], [area.shown_paths()[position]
+                                  for position in selected])
+        # Scrolled to, with the keyboard on it.
+        adjustment = area.get_vadjustment()
+        self.assertTrue(wait_for(lambda: adjustment.get_value() > 0),
+                        adjustment.get_value())
+        focus = self.window.get_focus()
+        self.assertEqual([read], [
+            cell.list_item.get_item().path
+            for cell in area._covers._each_cell()
+            if focus is not None and focus.is_ancestor(cell)
+            or cell.is_ancestor(focus) or cell is focus])
+
     def test_moving_to_the_next_book_shows_no_covers_between(self):
         """The book going is closed before the next is listed, and the
         covers came up for that moment: drawn, and taken away again

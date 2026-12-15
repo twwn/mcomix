@@ -2181,13 +2181,13 @@ class OpenBookSelectedTest(_LibraryWindowTest):
         self.assertIs(main_dialog._dialog, dialog)
         self.assertEqual([open_book], self._selected_paths(dialog))
 
-    def test_no_book_open_selects_nothing(self):
+    def test_with_no_book_open_the_book_closed_last_is_selected(self):
         open_book, others = self._books()
         self.window.filehandler.close_file()
         pump()
         dialog = self._open_all()
         self._shown(dialog)
-        self.assertEqual([], self._selected_paths(dialog))
+        self.assertEqual([open_book], self._selected_paths(dialog))
 
 
 class OpenAsByHandTest(_OneBookTest):
