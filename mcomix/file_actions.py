@@ -13,6 +13,7 @@ import contextlib
 import errno
 import os
 import shutil
+import sqlite3
 import sys
 import tempfile
 
@@ -1781,7 +1782,16 @@ class FileActions:
         library = backend.LibraryBackend()
         book = library.get_book_by_path(path)
         if book is not None and book.id is not None:
-            library.remove_book(book.id)
+            try:
+                library.remove_book(book.id)
+            except sqlite3.Error as error:
+                # A library SQLite may only read (a read-only file or
+                # share): the entry stays for "Clean up", and what comes
+                # after the delete - its bookmarks offered for removal -
+                # still has to happen, the file being gone all the same.
+                log.error('Could not take %s out of the library: %s',
+                          path, error)
+                return
             self._window.library_books_gone([book.id])
 
     def move_current_file(self, directory: str) -> None:

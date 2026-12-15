@@ -12,6 +12,7 @@ import json
 import os
 import pickle
 import shutil
+import sqlite3
 import sys
 import tarfile
 import threading
@@ -2816,6 +2817,28 @@ class MainWindowTest(MComixTest):
 
         self.assertFalse(os.path.exists(source), 'the file is still there')
         self.assertIsNone(library.get_book_by_path(source))
+
+    def test_a_library_that_cannot_be_written_still_lets_bookmarks_go(self):
+        """With a library SQLite may only read, taking the deleted book
+        out of it raised, and its bookmarks were never offered for
+        removal, though the file was gone."""
+        source = self._movable_book()
+        library = backend.LibraryBackend()
+        self.assertTrue(library.add_book(source))
+        offered = []
+        actions = self.window.file_actions
+        with unittest.mock.patch.object(
+                library, 'remove_book',
+                side_effect=sqlite3.OperationalError(
+                    'attempt to write a readonly database')), \
+                unittest.mock.patch.object(actions,
+                                           '_offer_to_remove_bookmarks',
+                                           offered.append):
+            actions._delete_answered(Response.OK, source)
+            self._pump()
+
+        self.assertFalse(os.path.exists(source), 'the file is still there')
+        self.assertEqual([source], offered)
 
     def test_the_recent_list_lets_go_of_a_file_that_was_deleted(self):
         """A deleted file can never be opened again, and the entry for
