@@ -80,7 +80,6 @@ class _EditArchiveDialog(Dialog):
         #: or to a new archive with Save As.  What it shows now, where
         #: it differs from this, is work that would go with the book.
         # Whether closing picks the editor's selection out in the window.
-        self._carry_selection = True
         self._handed_over: "tuple[tuple[str, ...], tuple[tuple[str, str], ...]]" = ((), ())
 
         widgets.set_border(self, 4)
@@ -166,8 +165,8 @@ class _EditArchiveDialog(Dialog):
             self._comment_area.fetch_comments()
             # The pages the reader picked out in the window are the ones
             # the editor was opened to do something about, so they are
-            # picked out here too; what is picked out when it closes
-            # goes back the same way.
+            # selected here.  Nothing goes back the other way: a
+            # selection here is no reason to remove a page there.
             self._image_area.select_paths(self._window.selected_page_paths())
             # What the book was when the editor opened it, which is
             # what everything since is a change to.
@@ -340,13 +339,8 @@ class _EditArchiveDialog(Dialog):
             self._window.cursor_handler.set_busy(False)
 
         if saved:
-            # The pages the editor was opened for have been dealt with
-            # by the save, and what is selected in it now is mostly what
-            # a click to drag a page left selected: handed back, it
-            # would be picked out in the window to be taken out of the
-            # book just written.  Written over the open book, nothing
-            # the window had picked out is one of its pages any longer.
-            self._carry_selection = False
+            # Written over the open book, nothing the window had picked
+            # out is one of its pages any longer.
             if replaces or over_book:
                 self._window.select_page_paths(())
             close_dialog()
@@ -509,7 +503,10 @@ class _EditArchiveDialog(Dialog):
 
         elif response == Response.APPLY:
 
-            picked_out = self._image_area.selected_paths()
+            # What the window had picked out stays on its pages, found
+            # by file in the new order; the editor's own selection is
+            # no pick, and is not handed over.
+            picked_out = self._window.selected_page_paths()
             self._window.file_actions.apply_listing(
                 self._image_area.get_file_listing())
             self._window.select_page_paths(picked_out)
@@ -523,14 +520,6 @@ class _EditArchiveDialog(Dialog):
             close_dialog()
 
     def destroy(self) -> None:
-        # What is picked out here is picked out in the window when the
-        # editor closes, whether the listing was applied or not: a
-        # selection is not a change to the book, and carrying it back is
-        # what lets the two be used together.  Not after a save, which
-        # has dealt with them (see _pack_archive()).
-        if self._carry_selection:
-            self._window.select_page_paths(
-                self._image_area.selected_paths())
         self._image_area.cleanup()
         # The snapshots hold the pages' entries, thumbnails and all, and
         # a closed editor is never collected (see _ImageArea.cleanup()).

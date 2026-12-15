@@ -1361,21 +1361,33 @@ class EditArchiveDialogTest(MComixTest):
         self.assertEqual(self.dialog._image_area.selected_paths(),
                          [listing[1]])
 
-    def test_closing_the_editor_picks_its_pages_out_in_the_window(self):
+    def test_closing_the_editor_picks_nothing_out_in_the_window(self):
+        """A selection in the editor is only that: closing it used to
+        pick the selected pages out in the window, outlined in red to be
+        removed."""
         self._three_pages_or_more()
         self.dialog._image_area._grid.select_positions([0, 2])
         self.dialog.destroy()
         pump()
-        self.assertEqual(self.window.selected_pages, {1, 3})
+        self.assertEqual(set(), self.window.selected_pages)
 
-    def test_applying_keeps_the_editors_pages_picked_out(self):
-        """The listing is a new one, so the numbers are new too: what
-        was picked out is carried over by its file rather than by where
-        it stood."""
+    def test_applying_picks_out_nothing_the_editor_selected(self):
+        """Apply used to pick the editor's selection out in the window,
+        to be removed."""
         listing = self._three_pages_or_more()
         self.dialog._image_area._grid.select_positions([2])
         self._apply(list(reversed(listing)))
-        self.assertEqual(self.window.selected_page_paths(), [listing[2]])
+        self.assertEqual([], self.window.selected_page_paths())
+
+    def test_applying_keeps_the_windows_picks_on_their_pages(self):
+        """The listing is a new one, so the numbers are new too: what
+        the window had picked out is carried over by its file rather
+        than by where it stood, and one the editor took out is gone."""
+        listing = self._three_pages_or_more()
+        self.window.select_page_paths([listing[0], listing[1]])
+        self.dialog._image_area._grid.unselect_all()
+        self._apply([listing[2], listing[0]] + listing[3:])
+        self.assertEqual([listing[0]], self.window.selected_page_paths())
 
     # -- Which format a save writes ---------------------------------------
 
