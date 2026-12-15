@@ -1607,8 +1607,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             main_window = self._library.main_window
             open_book = main_window.filehandler.get_path_to_base()
             if sys.platform == 'win32' and open_book is not None \
-                    and os.path.abspath(open_book) in [
-                        os.path.abspath(path) for path in paths]:
+                    and any(tools.same_path(open_book, path)
+                            for path in paths):
                 # Windows neither trashes nor deletes a file that is
                 # open, and the extractor holds the open book's archive
                 # open until every member is out, as the window's own
@@ -1684,8 +1684,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # just deleted from.  The window's own delete forgets the
         # changes the same way.
         open_book = main_window.filehandler.get_path_to_base()
-        if open_book is not None and os.path.abspath(open_book) in [
-                os.path.abspath(path) for path in gone]:
+        if open_book is not None and any(
+                tools.same_path(open_book, path) for path in gone):
             main_window.file_actions.forget_changes()
         self._offer_to_remove_bookmarks(gone, parent)
 

@@ -297,6 +297,22 @@ class TestFormatLocalTime(unittest.TestCase):
                 self.assertIsNone(tools.format_local_time(seconds))
 
 
+class TestSamePath(unittest.TestCase):
+
+    def test_case_is_set_aside_only_where_the_system_sets_it_aside(self):
+        typed = os.path.join(os.sep, 'comics', 'vol1.cbz')
+        spelled = os.path.join(os.sep, 'Comics', 'Vol1.cbz')
+        with unittest.mock.patch.object(tools, '_CASE_BLIND', True):
+            self.assertTrue(tools.same_path(typed, spelled))
+        with unittest.mock.patch.object(tools, '_CASE_BLIND', False):
+            self.assertFalse(tools.same_path(typed, spelled))
+
+    def test_paths_are_made_absolute(self):
+        self.assertTrue(tools.same_path(
+            'Vol1.cbz', os.path.join(os.getcwd(), '.', 'Vol1.cbz')))
+        self.assertFalse(tools.same_path('Vol1.cbz', 'Vol2.cbz'))
+
+
 class TestDiskSpelling(unittest.TestCase):
 
     """A path as the file system spells it, where case does not matter

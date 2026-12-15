@@ -4370,6 +4370,20 @@ class MainWindowTest(MComixTest):
         self._ready()
         return source
 
+    def test_the_open_book_spelled_in_another_case_is_the_open_book(self):
+        """Where case does not matter to the file system: the library
+        passes a book as it was given, the window keeps it as the disk
+        spells it."""
+        source = self._movable_book()
+        other = os.path.join(self.tmp_dir, 'MOVABLE.cbz')
+        actions = self.window.file_actions
+        with unittest.mock.patch.object(tools, '_CASE_BLIND', True):
+            self.assertTrue(actions._is_open_book(other))
+            self.assertTrue(actions._holds(other))
+        with unittest.mock.patch.object(tools, '_CASE_BLIND', False):
+            self.assertFalse(actions._is_open_book(other))
+        self.assertTrue(actions._is_open_book(source))
+
     def test_a_moved_book_s_shared_thumbnails_go(self):
         """Not moved after it: they name the old place inside."""
         source = self._movable_book()

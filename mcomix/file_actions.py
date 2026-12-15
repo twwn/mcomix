@@ -1946,7 +1946,7 @@ class FileActions:
         open_book = filehandler.get_path_to_base()
         return filehandler.archive_type is not None \
             and open_book is not None \
-            and os.path.abspath(open_book) == os.path.abspath(path)
+            and tools.same_path(open_book, path)
 
     def _holds(self, path: str) -> bool:
         """Whether the open book is the archive at <path>, or the folder
@@ -1956,8 +1956,7 @@ class FileActions:
             return self._is_open_book(path)
         folder = filehandler.get_path_to_base()
         return folder is not None \
-            and os.path.abspath(folder) == os.path.dirname(
-                os.path.abspath(path))
+            and tools.same_path(folder, os.path.dirname(os.path.abspath(path)))
 
     def _book_rename_answered(self, response: int, path: str, typed: str,
                               parent: Gtk.Window) -> None:

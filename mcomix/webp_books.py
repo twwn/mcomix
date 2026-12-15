@@ -460,8 +460,7 @@ def skip_if_open(path: str, open_book: str | None) -> None:
     """Leave the book at <path> as it was where it is <open_book>, the
     book open in the main window, which reads its pages as it shows
     them."""
-    if open_book is not None \
-            and os.path.abspath(open_book) == os.path.abspath(path):
+    if open_book is not None and tools.same_path(open_book, path):
         raise Skipped(_('open in the main window'))
 
 

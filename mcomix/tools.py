@@ -836,6 +836,24 @@ def disk_spelling(path: str) -> str:
     return spelled
 
 
+def same_path(left: str, right: str) -> bool:
+    """Whether <left> and <right> are one path: made absolute, and
+    with case set aside where it does not matter to the file system.
+
+    The open book is kept as disk_spelling() spells it, and a book in
+    the library as it was given, so c:\\comics\\vol1.cbz in the library
+    is C:\\Comics\\Vol1.cbz open in the main window.  Taken for another
+    book, Shrink and the conversion to WebP wrote over the archive the
+    window held open, and the library deleted it without the window
+    letting go of it, which Windows refuses.  No file is asked, so a
+    path whose file is gone compares too.
+    """
+    left, right = os.path.abspath(left), os.path.abspath(right)
+    if _CASE_BLIND:
+        return left.casefold() == right.casefold()
+    return left == right
+
+
 def directory_size(path: str) -> int:
     """How many bytes the files under <path> hold, by their own sizes.
     A file that cannot be asked counts as nothing."""

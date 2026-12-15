@@ -412,6 +412,16 @@ class SkippedTest(_BookTest):
         webp_books.skip_if_open(path, None)
         webp_books.skip_if_open(path, os.path.join(self.tmp_dir, 'b.cbz'))
 
+    def test_the_open_book_spelled_in_another_case_is_left_alone(self):
+        """Where case does not matter to the file system, the open book
+        is spelled as the disk spells it and a book in the library as
+        it was given."""
+        path = os.path.join(self.tmp_dir, 'open.cbz')
+        with unittest.mock.patch.object(tools, '_CASE_BLIND', True), \
+                self.assertRaises(webp_books.Skipped):
+            webp_books.skip_if_open(
+                path, os.path.join(self.tmp_dir, 'Open.CBZ'))
+
     def test_a_book_without_png_pages(self):
         """Nor GIF or JPEG pages: only pictures stored as they are."""
         webp = io.BytesIO()

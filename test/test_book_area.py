@@ -33,6 +33,7 @@ from mcomix import preview
 from mcomix import thumbnail_list
 from mcomix import theme
 from mcomix import thumbnail_tools
+from mcomix import tools
 from mcomix.dialog import Response
 from mcomix.library import backend, backend_types
 from mcomix.library import book_area
@@ -1337,6 +1338,22 @@ class DeleteFromDiskTest(MComixTest):
         self.library.open_book.release_archive = \
             lambda: released.append(os.path.exists(path))
         with unittest.mock.patch.object(book_area.sys, 'platform', 'win32'):
+            self.area._remove_answered(Response.YES)
+        pump()
+        self.assertEqual([True], released,
+                         'the archive was not let go of before it went')
+
+    def test_on_windows_the_open_book_spelled_another_way_lets_go(self):
+        """The open book is spelled as the disk spells it, a book in the
+        library as it was given: case does not tell them apart there."""
+        path = self._deletable()
+        released = []
+        self.library.open_book.path = os.path.join(
+            os.path.dirname(path), os.path.basename(path).upper())
+        self.library.open_book.release_archive = \
+            lambda: released.append(os.path.exists(path))
+        with unittest.mock.patch.object(book_area.sys, 'platform', 'win32'), \
+                unittest.mock.patch.object(tools, '_CASE_BLIND', True):
             self.area._remove_answered(Response.YES)
         pump()
         self.assertEqual([True], released,
