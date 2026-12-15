@@ -4728,6 +4728,34 @@ class MainWindowTest(MComixTest):
         self.assertTrue(replace.has_css_class('destructive-action'))
         return message
 
+    def test_replace_answered_after_another_book_opened_moves_nothing(self):
+        """A second MComix can hand a book over while the question about
+        a taken name is up; Replace then moved the book opened in its
+        place, under a question that named the first."""
+        source = self._movable_book()
+        destination = self._destination()
+        message = self._replace_offered(
+            lambda: self.window.file_actions.move_current_file(destination),
+            destination)
+        other = os.path.join(self.tmp_dir, 'Other.cbz')
+        shutil.copy(NORMAL_ZIP, other)
+        self.window.filehandler.open_file(other)
+        self.assertTrue(wait_for(
+            lambda: self.window.filehandler.get_path_to_base() == other,
+            seconds=20), 'the other book did not open')
+
+        message.get_widget_for_response(Response.OK).emit('clicked')
+        self._pump()
+
+        self.assertTrue(os.path.isfile(other), 'the other book was moved')
+        self.assertTrue(os.path.isfile(source))
+        self.assertEqual(['Movable.cbz'], os.listdir(destination))
+        with open(os.path.join(destination, 'Movable.cbz'), 'rb') as held:
+            self.assertEqual(b'not the book', held.read())
+        for dialog in prompts_over(self.window):
+            dialog.destroy()
+        self._pump()
+
     def test_a_name_taken_by_a_file_offers_to_replace_it(self):
         """The message offered Close alone: the reader had to remove the
         file by hand and move the book again."""

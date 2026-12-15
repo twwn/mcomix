@@ -1830,11 +1830,16 @@ class FileActions:
             if error.errno == errno.ECANCELED:
                 # Stopped by the reader, who knows why.
                 return
-            self._move_failed(
-                current_file, directory, error, parent,
-                lambda name, replace: self.before_closing(
-                    lambda: self._move_now(directory, parent, name=name,
-                                           replace=replace)))
+
+            def again(name: str | None, replace: bool) -> None:
+                # Another book can be opened with the question up, handed
+                # over by a second MComix; the answer is about this one.
+                if self._window.imagehandler.get_real_path() != current_file:
+                    return
+                self.before_closing(lambda: self._move_now(
+                    directory, parent, name=name, replace=replace))
+
+            self._move_failed(current_file, directory, error, parent, again)
             return
         self._window.uimanager.move_to.remember(directory)
         if replace:
