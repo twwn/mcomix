@@ -953,6 +953,26 @@ def replace_held_once():
         yield refusals
 
 
+@contextlib.contextmanager
+def removal_held_once(*suffixes):
+    """Patch os.remove and os.unlink to refuse once each file whose name
+    ends in one of <suffixes>, as Windows does while another process
+    holds it (a sharing violation, winerror 32), and to remove it after;
+    yields the paths refused."""
+    from unittest import mock
+    remove, refused = os.remove, set()
+
+    def held_once(path, *args, **kwargs):
+        if path.endswith(suffixes) and path not in refused:
+            refused.add(path)
+            raise held_by_another_process()
+        return remove(path, *args, **kwargs)
+
+    with mock.patch('os.remove', held_once), \
+            mock.patch('os.unlink', held_once):
+        yield refused
+
+
 def process_name(test):
     """This process's name as the kernel keeps it (Linux only), given
     back after <test> for a test that lets MComix rename it."""

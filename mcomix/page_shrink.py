@@ -15,6 +15,7 @@ import os
 from dataclasses import dataclass
 
 from mcomix import log
+from mcomix import portability
 
 #: How many times taller than wide a page is at least to be a long strip.
 #: A comic's page is about one and a half; a strip's page of a webtoon
@@ -137,7 +138,9 @@ def shrink_instead(path: str, directory: str, name: str,
         shrunk = picture.convert(mode).resize(size, Image.Resampling.LANCZOS)
     shrunk.save(target, 'WEBP', quality=shrink.quality, method=4, **options)
     if os.path.getsize(target) >= os.path.getsize(path):
-        os.remove(target)
+        # Just written: Windows refuses for a moment while a virus
+        # scanner reads it.
+        portability.once_closed(lambda: os.remove(target))
         _kept_as_it_was(path, 'the WebP was no smaller')
         return None
     return target

@@ -299,7 +299,9 @@ def webp_instead(path: str, directory: str, name: str) -> "str | None":
             if not written(webp):
                 raise ValueError('not the same pixels')
     except ValueError as reason:
-        os.remove(target)
+        # Just written: Windows refuses for a moment while a virus
+        # scanner reads it.
+        portability.once_closed(lambda: os.remove(target))
         _kept_as_it_was(path, kind, 'the WebP was %s' % reason)
         return None
     return target

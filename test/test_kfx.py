@@ -17,7 +17,7 @@ from unittest import mock
 
 from PIL import Image, ImageChops
 
-from . import MComixTest, held_by_another_process, replace_held_once, wait_for
+from . import MComixTest, removal_held_once, replace_held_once, wait_for
 from .test_file_handler import _WindowTest
 from .test_ion import Annotated, dumps
 
@@ -439,21 +439,13 @@ class KfxTest(MComixTest):
         """The JPEG XR given to JxrDecApp and the TIFF it writes are
         removed once read; Windows refuses that for a moment while a
         virus scanner reads them, which made the page fail."""
-        unlink, refused = os.unlink, set()
-
-        def held_once(path, *args, **kwargs):
-            if path.endswith(('.jxr', '.tif')) and path not in refused:
-                refused.add(path)
-                raise held_by_another_process()
-            return unlink(path, *args, **kwargs)
-
         book = Book()
         book.page('c0', 'e0')
         book.resource('e0', 'xr', size=(30, 40), format=JXR)
         book.add(RAW_MEDIA, 'xr', jpeg_xr(gradient(30, 40)))
         book.reading_order('c0')
         archive = self.open(book.container())
-        with mock.patch('os.unlink', held_once):
+        with removal_held_once('.jxr', '.tif') as refused:
             shown = Image.open(io.BytesIO(
                 self.extracted(archive, 'page00001.tif')))
             # Tiles are decoded each to a TIFF of their own.

@@ -19,8 +19,8 @@ import unittest.mock
 import zipfile
 import xml.etree.ElementTree as ElementTree
 
-from . import (NORMAL_ZIP, MComixTest, get_testfile_path, line_art_png, replace_held_once,
-               sample_pages)
+from . import (NORMAL_ZIP, MComixTest, get_testfile_path, line_art_png, removal_held_once,
+               replace_held_once, sample_pages)
 
 from mcomix import archive_packer
 from mcomix import archive_tools
@@ -1203,6 +1203,25 @@ class WebpPagesTest(_PackingTest):
                 self.assertIsNone(archive_packer.webp_instead(
                     png, self.work, 'page.webp'))
                 self.assertEqual([], os.listdir(self.work))
+
+    def test_a_webp_not_kept_is_taken_away_while_windows_holds_it(self):
+        """Windows refuses for a moment to remove the WebP just written
+        while a virus scanner reads it."""
+        from PIL import Image
+        save = Image.Image.save
+
+        def lossy(picture, target, *args, **options):
+            options.update(lossless=False, quality=10)
+            save(picture, target, *args, **options)
+
+        noise = os.path.join(self.tmp_dir, 'noise.png')
+        Image.frombytes('RGB', (64, 64), os.urandom(64 * 64 * 3)).save(noise)
+        with unittest.mock.patch.object(Image.Image, 'save', lossy), \
+                removal_held_once('.webp') as refused:
+            self.assertIsNone(archive_packer.webp_instead(
+                noise, self.work, 'page.webp'))
+        self.assertEqual(1, len(refused))
+        self.assertEqual([], os.listdir(self.work))
 
     def test_a_save_writes_the_png_pages_as_webps_and_says_so(self):
         drawing = self._png('drawing.png')

@@ -72,6 +72,7 @@ Class or helper | For
 `mounted_at(*folders)` | Drives mounted at those folders, for `os.path.ismount()`; take one out of the set it yields to unmount it.
 `windows_refusal(name)` | `os.remove` or `os.unlink` refusing a read-only file, as on Windows.
 `replace_held_once()` | `os.replace` refusing once, as on Windows while another process holds the file.
+`removal_held_once(*suffixes)` | `os.remove` and `os.unlink` refusing each file with one of those endings once, the same way; yields the paths refused.
 `held_by_another_process()` | The error Windows raises for a file another process holds open (winerror 32), for a stand-in of your own.
 `skip_unless_rar_reads(test)` | Skip where neither libunrar nor an unrar program is installed.
 `junction(test, target, link)` | A Windows directory junction at `link` to the folder `target`; skips elsewhere.

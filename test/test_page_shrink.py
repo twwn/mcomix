@@ -7,7 +7,7 @@ import zipfile
 
 from PIL import Image, PngImagePlugin
 
-from . import MComixTest, drawn_page, encoded
+from . import MComixTest, drawn_page, encoded, removal_held_once
 from mcomix import archive_packer
 from mcomix import page_shrink
 from mcomix.page_shrink import Shrink, scaled_size
@@ -109,6 +109,16 @@ class ShrinkInsteadTest(MComixTest):
         path = self._page('page.png', encoded(
             Image.new('P', (1000, 1500)), 'PNG', optimize=True))
         self.assertIsNone(self._shrunk(path, Shrink(600, 100)))
+        self.assertEqual(['page.png'], os.listdir(self.folder))
+
+    def test_a_webp_no_smaller_is_taken_away_while_windows_holds_it(self):
+        """Windows refuses for a moment to remove the WebP just written
+        while a virus scanner reads it."""
+        path = self._page('page.png', encoded(
+            Image.new('P', (1000, 1500)), 'PNG', optimize=True))
+        with removal_held_once('.webp') as refused:
+            self.assertIsNone(self._shrunk(path, Shrink(600, 100)))
+        self.assertEqual(1, len(refused))
         self.assertEqual(['page.png'], os.listdir(self.folder))
 
     def test_pages_that_would_lose_more_than_detail_are_left_alone(self):
