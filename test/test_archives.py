@@ -112,7 +112,10 @@ def make_archive(outfile, contents, format='zip', solid=False, password=None, he
                 raise UnsupportedOption(format, 'solid')
             cmd = ['lha', 'a', outpath, '--']
         elif 'rar' == format:
-            cmd = ['rar', 'a', '-r']
+            # No -r: since 7.30 rar takes each name for a pattern under -r
+            # and adds no file named with a '*'; a folder named is added
+            # with what it holds either way.
+            cmd = ['rar', 'a']
             cmd.append('-s' if solid else '-s-')
             if password is not None:
                 if header_encryption:
@@ -445,12 +448,20 @@ class RarStarNameTest(MComixTest):
         return md5(page) if os.path.isfile(page) else None
 
     def test_the_outside_unrar_reads_it(self):
+        if _outside_unrar_hides_star_names():
+            self.skipTest('this unrar shows no member named with a "*"')
         self.assertEqual(md5(get_testfile_path('images', '04-PNG-Indexed.png')),
                          self._extract(unrar=True, sevenzip=False))
 
     def test_7z_reads_it(self):
         self.assertEqual(md5(get_testfile_path('images', '04-PNG-Indexed.png')),
                          self._extract(unrar=False, sevenzip=True))
+
+    def test_7z_reads_it_after_an_unrar_that_shows_nothing(self):
+        """unrar 7.30 neither lists nor writes such a member, and says
+        nothing about it; 7z, asked next, still reads it."""
+        self.assertEqual(md5(get_testfile_path('images', '04-PNG-Indexed.png')),
+                         self._extract(unrar=True, sevenzip=True))
 
     def test_left_out_without_either(self):
         with self.assertLogs(level='WARNING'):
@@ -518,6 +529,8 @@ class WildcardNameTest(MComixTest):
                            cwd=folder, check=True)
 
     def test_unrar(self):
+        if _outside_unrar_hides_star_names():
+            self.skipTest('this unrar shows no member named with a "*"')
         self._check('rar', rar_external.RarArchive)
 
     def test_7z_on_a_rar(self):
@@ -1589,6 +1602,33 @@ def _unrar_skips_star_names(fallback=True) -> bool:
             archive.close()
         return not os.path.isfile(os.path.join(dest_dir, name))
 
+
+def _outside_unrar_hides_star_names() -> bool:
+    """Whether the outside unrar leaves a member whose name holds a '*'
+    out of what it prints.
+
+    unrar 7.30 filters names it prints (RARLAB's notes for 7.30: "additional
+    output filtering in console RAR"), and drops such a member from its
+    listing and from what it extracts, without a word; 7z still reads it."""
+    if not rar_external.RarArchive.is_available():
+        return False
+    archive = rar_external.RarArchive(
+        get_testfile_path('archives', 'GlobEntries.rar'))
+    try:
+        return len(archive.list_contents()) < 4
+    finally:
+        archive.close()
+
+
+if _outside_unrar_hides_star_names():
+    xfail_list.extend([
+        ('RarExternalGlobEntries', 'test_iter_contents'),
+        ('RarExternalGlobEntries', 'test_iter_extract'),
+        ('RarExternalGlobEntries', 'test_extract'),
+        ('RarExternalSolidGlobEntries', 'test_iter_contents'),
+        ('RarExternalSolidGlobEntries', 'test_iter_extract'),
+        ('RarExternalSolidGlobEntries', 'test_extract'),
+    ])
 
 if _unrar_skips_star_names():
     xfail_list.extend([
