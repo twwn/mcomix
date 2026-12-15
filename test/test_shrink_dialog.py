@@ -4,6 +4,7 @@ the limit asked for to the books written smaller."""
 import errno
 import os
 import threading
+import time
 import types
 import unittest.mock
 import zipfile
@@ -446,8 +447,9 @@ class ShrinkPagesTest(_LibraryWindowTest):
 
 class BooksAtOnceTest(MComixTest):
 
-    """How many books the progress window writes at once, and the order
-    it lists them in whichever is done first."""
+    """How many books the progress window writes at once, the order it
+    lists them in whichever is done first, and the time it says is
+    left."""
 
     def setUp(self):
         super().setUp()
@@ -484,6 +486,40 @@ class BooksAtOnceTest(MComixTest):
             self.assertTrue(wait_for(lambda: progress.finished, seconds=10))
         self.assertEqual(self.books, progress._left['looked at'])
         return waited == [True]
+
+    def test_the_time_left_is_guessed_once_the_work_has_gone_on_a_while(self):
+        """From the share of the work done in the time taken so far: a
+        quarter of it in half a minute leaves about two, rounded up.  Not
+        in the first ten seconds, when the guess would change at every
+        turn."""
+        release = threading.Event()
+
+        def convert(path, stop, progress, *args):
+            progress(0.25)
+            release.wait(10)
+            raise webp_books.Skipped('looked at')
+        with unittest.mock.patch.object(webp_dialog.webp_books, 'convert',
+                                        convert):
+            progress = webp_dialog._ProgressDialog(
+                self.parent, list(self.books), lambda: None,
+                lambda path, converted: None, lambda: None, repack=True)
+            self.addCleanup(progress.destroy)
+            try:
+                self.assertTrue(wait_for(
+                    lambda: sum(progress._fractions) == 0.75, seconds=10))
+                for elapsed, left in ((30, 'About 2 minutes left'),
+                                      (9, None)):
+                    with self.subTest(elapsed=elapsed):
+                        progress._started = time.monotonic() - elapsed
+                        progress._show_progress()
+                        last = progress._status.get_text().split('\n')[-1]
+                        if left is None:
+                            self.assertNotIn('left', last)
+                        else:
+                            self.assertEqual(left, last)
+            finally:
+                release.set()
+            self.assertTrue(wait_for(lambda: progress.finished, seconds=10))
 
     def test_a_repack_alone_writes_a_book_for_each_processor(self):
         self.assertTrue(self._waits(5, repack=True))
