@@ -74,6 +74,8 @@ Class or helper | For
 `replace_held_once()` | `os.replace` refusing once, as on Windows while another process holds the file.
 `removal_held_once(*patterns)` | `os.remove` and `os.unlink` refusing each file whose name matches one of those patterns once, the same way; yields the paths refused.
 `held_by_another_process()` | The error Windows raises for a file another process holds open (winerror 32), for a stand-in of your own.
+`clipboard_text(widget, copy)` | What `copy()` put on the clipboard, as text; copies again where another test worker took the clipboard in between.
+`copied(widget, copy, read)` | The same, read by `read(clipboard)`, for other formats.
 `skip_unless_rar_reads(test)` | Skip where neither libunrar nor an unrar program is installed.
 `junction(test, target, link)` | A Windows directory junction at `link` to the folder `target`; skips elsewhere.
 `copy_rar_set(directory, stem)` | The RAR set packed in three volumes, copied as `<stem>.partN.rar`; their paths.

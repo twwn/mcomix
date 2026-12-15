@@ -909,6 +909,38 @@ def skip_unless_rar_reads(test):
         test.skipTest('nothing here reads RAR')
 
 
+def copied(widget, copy, read):
+    """Run <copy>, then <read> what it put on <widget>'s clipboard.
+
+    The test workers share one display, and so one clipboard: a test in
+    another worker that copied something in between took it away, and
+    the read failed with the format not supported, or would have
+    answered with what that test copied.  So <copy> runs again until
+    the clipboard is still this process's to read from, as GTK then
+    reads it without asking the display.
+    """
+    clipboard = widget.get_clipboard()
+    for _ in range(20):
+        copy()
+        if clipboard.is_local():
+            return read(clipboard)
+    raise AssertionError('the clipboard was taken after each copy')
+
+
+def _read_text(clipboard):
+    texts = []
+    clipboard.read_text_async(
+        None, lambda clipboard, result:
+        texts.append(clipboard.read_text_finish(result)))
+    assert wait_for(lambda: texts)
+    return texts[0]
+
+
+def clipboard_text(widget, copy):
+    """What <copy> puts on <widget>'s clipboard, as text."""
+    return copied(widget, copy, _read_text)
+
+
 def junction(test, target, link):
     """Make <link> a Windows directory junction to the folder <target>;
     skip <test> elsewhere.  A junction is no symbolic link: os.path.islink()

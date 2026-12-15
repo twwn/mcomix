@@ -28,6 +28,8 @@ def shown_text(bar):
     """What <bar> shows: its message, or its fields joined by " | "."""
     if bar.message.get_visible():
         return bar.message.get_text()
+    if not bar._field_box.get_visible():
+        return ''
     return ' | '.join(field.get_text() for field in bar._fields.values()
                       if field.get_visible())
 
@@ -130,6 +132,15 @@ class StatusbarTextTest(StatusbarTest):
         self.assertEqual('3,2 / 12', self.bar.get_page_number())
         self.bar.set_page_number([2, 3], 12)
         self.assertEqual('2,3 / 12', self.bar.get_page_number())
+
+    def test_the_fields_come_back_after_a_message_was_cleared(self):
+        """A book closed clears the message, which hides the fields as
+        well; the next book's update shows them again."""
+        self.bar.set_message('')
+        self.bar.set_page_number([1], 1)
+        self.bar.set_filename('only.jpg')
+        self.bar.update()
+        self.assertIn('only.jpg', self._text())
 
     def test_update_replaces_a_message_rather_than_stacking_on_it(self):
         self.bar.set_message('an error nobody cleared')

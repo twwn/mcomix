@@ -5,8 +5,8 @@ import unittest.mock
 
 from gi.repository import GLib, Gtk
 
-from . import MComixTest
-from .test_statusbar import StatusbarTest
+from . import MComixTest, clipboard_text
+from .test_statusbar import StatusbarTest, shown_text
 
 from mcomix import constants
 from mcomix import status
@@ -48,6 +48,27 @@ class StatusbarFieldsMenuTest(StatusbarTest):
         self.assertFalse(prefs['statusbar fields'] & constants.STATUS_PAGE)
         self.assertFalse(self._ticks()['Show page numbers'])
 
+    def test_a_field_unticked_leaves_the_bar_at_once(self):
+        self.bar.set_page_number([3], 12)
+        self.bar.set_filename('page-003.jpg')
+        self.bar.update()
+        self._set('filename', False)
+        self.assertNotIn('page-003.jpg', shown_text(self.bar))
+
+    def test_a_right_click_on_the_bar_opens_the_menu_where_it_was(self):
+        clicks = [controller for controller in self.bar.observe_controllers()
+                  if isinstance(controller, Gtk.GestureClick)]
+        self.assertEqual([0], [click.get_button() for click in clicks],
+                         'one gesture, for every button')
+        gesture = unittest.mock.Mock()
+        with unittest.mock.patch('mcomix.widgets.popup_at') as popup_at:
+            gesture.get_current_button.return_value = 1
+            self.bar._button_released(gesture, 1, 10, 5)
+            popup_at.assert_not_called()
+            gesture.get_current_button.return_value = 3
+            self.bar._button_released(gesture, 1, 10, 5)
+        popup_at.assert_called_once_with(self.bar._fields_menu, self.bar, 10, 5)
+
     def test_the_other_fields_are_left_alone(self):
         before = prefs['statusbar fields']
         self._set('resolution', True)
@@ -84,6 +105,13 @@ class StatusbarCopyTest(MComixTest):
         self.bar.set_path('/books/Some Book.cbz')
         self.bar._field_actions.activate_action('copy-path', None)
         self.assertEqual(['/books/Some Book.cbz'], self.copied)
+
+    def test_the_text_copied_is_on_the_clipboard(self):
+        """The tests above stand in for the clipboard; this one reads
+        it."""
+        self.assertEqual('/books/Some Book.cbz', clipboard_text(
+            self.bar, lambda: status.Statusbar._put_on_clipboard(
+                '/books/Some Book.cbz')))
 
     def test_nothing_to_copy_leaves_the_entry_insensitive(self):
         self.bar.set_filename('01.jpg')

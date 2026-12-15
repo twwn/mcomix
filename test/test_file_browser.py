@@ -16,43 +16,11 @@ from mcomix import chooser_settings, constants, file_browser, i18n, tools
 from mcomix import widgets
 from mcomix.preferences import prefs
 
-from . import MComixTest, pump, wait_for
+from . import MComixTest, clipboard_text, copied, pump, wait_for
 
 #: The place at the top of every other: the root, or on Windows the
 #: first drive.
 _TOP = os.listdrives()[0] if sys.platform == 'win32' else os.sep
-
-
-def _copied(widget, copy, read):
-    """Run <copy>, then <read> what it put on <widget>'s clipboard.
-
-    The test workers share one display, and so one clipboard: a test in
-    another worker that copied something in between took it away, and
-    the read failed with the format not supported, or would have
-    answered with what that test copied.  So <copy> runs again until
-    the clipboard is still this process's to read from, as GTK then
-    reads it without asking the display.
-    """
-    clipboard = widget.get_clipboard()
-    for _ in range(20):
-        copy()
-        if clipboard.is_local():
-            return read(clipboard)
-    raise AssertionError('the clipboard was taken after each copy')
-
-
-def _read_text(clipboard):
-    copied = []
-    clipboard.read_text_async(
-        None, lambda clipboard, result:
-        copied.append(clipboard.read_text_finish(result)))
-    assert wait_for(lambda: copied)
-    return copied[0]
-
-
-def _clipboard_text(widget, copy):
-    """What <copy> puts on <widget>'s clipboard, as text."""
-    return _copied(widget, copy, _read_text)
 
 
 def _read_uris(clipboard):
@@ -69,7 +37,7 @@ def _read_uris(clipboard):
 def _clipboard_uris(widget, copy):
     """The URIs <copy> puts on <widget>'s clipboard for another program,
     as a file manager reads them to paste the files."""
-    return _copied(widget, copy, _read_uris)
+    return copied(widget, copy, _read_uris)
 
 
 @contextlib.contextmanager
@@ -1377,7 +1345,7 @@ class MenuTest(_BrowserCase):
         def copy():
             self.browser.activate_action('browser.copy-path', None)
         self.assertEqual('\n'.join(paths),
-                         _clipboard_text(self.browser, copy))
+                         clipboard_text(self.browser, copy))
         # The files themselves too, which a file manager pastes, as GTK's
         # chooser copies them; it copied the text alone.
         self.assertEqual([Gio.File.new_for_path(path).get_uri()
@@ -1798,7 +1766,7 @@ class UndecodableNameTest(_BrowserCase):
         self.browser._activated(self.browser.listing, 0)
         self.assertEqual([self.book], opened)
         self.assertEqual(
-            i18n.to_display_string(self.book), _clipboard_text(
+            i18n.to_display_string(self.book), clipboard_text(
                 self.browser, lambda: self.browser.activate_action(
                     'browser.copy-path', None)))
 
@@ -2078,7 +2046,7 @@ class PlacesMenuTest(_BrowserCase):
         self._click(_TOP)
         self.places.activate_action('places.open', None)
         self.assertEqual(_TOP, self.browser.get_current_folder())
-        self.assertEqual(_TOP, _clipboard_text(
+        self.assertEqual(_TOP, clipboard_text(
             self.places,
             lambda: self.places.activate_action('places.copy', None)))
 
