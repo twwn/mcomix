@@ -229,7 +229,7 @@ def follow_theme() -> None:
     apply_colour_scheme()
 
 
-def show_own_styles(display: "Gdk.Display | None" = None) -> None:
+def show_own_styles() -> None:
     """Draw the outline round pages picked out or marked to swap and
     the lines between the status bar's fields, and no line under the
     file chooser in MComix' own dialogs.
@@ -238,8 +238,7 @@ def show_own_styles(display: "Gdk.Display | None" = None) -> None:
     stylesheet can still draw them differently.  Once per display.
     """
     global _own_styles
-    if display is None:
-        display = Gdk.Display.get_default()
+    display = Gdk.Display.get_default()
     if display is None or _own_styles is not None:
         return
     define_fallback_colours(display)
@@ -379,12 +378,10 @@ def _parse_colours(text: str, dark: bool) -> dict[str, str]:
             if name in _SURFACE}
 
 
-def _state_colours(colours: dict[str, str],
-                   display: "Gdk.Display | None" = None) -> None:
+def _state_colours(colours: dict[str, str]) -> None:
     """State <colours>, and the rules that read them, or stop stating."""
     global _stated
-    if display is None:
-        display = Gdk.Display.get_default()
+    display = Gdk.Display.get_default()
     if display is None:
         return
     if _stated is not None:
@@ -446,16 +443,15 @@ def _start_libadwaita() -> bool:
     return True
 
 
-def follow_palette(display: "Gdk.Display | None" = None) -> None:
-    """Paint MComix in the colours <display>'s theme defines.
+def follow_palette() -> None:
+    """Paint MComix in the colours the display's theme defines.
 
     The provider goes on at application priority, below the user's own
     stylesheet, so anything that stylesheet states for itself still
     wins.  This only fills in what plain GTK4 leaves out.
     """
     global _provider
-    if display is None:
-        display = Gdk.Display.get_default()
+    display = Gdk.Display.get_default()
     if display is None or _provider is not None:
         return
     _provider = Gtk.CssProvider()
