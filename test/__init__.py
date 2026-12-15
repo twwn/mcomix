@@ -909,6 +909,16 @@ def skip_unless_rar_reads(test):
         test.skipTest('nothing here reads RAR')
 
 
+def junction(test, target, link):
+    """Make <link> a Windows directory junction to the folder <target>;
+    skip <test> elsewhere.  A junction is no symbolic link: os.path.islink()
+    says False of it, and os.walk() goes into it."""
+    if sys.platform != 'win32':
+        test.skipTest('directory junctions are of Windows')
+    import _winapi
+    _winapi.CreateJunction(target, link)
+
+
 def copy_rar_set(directory, stem='Set', width=1, parts=(1, 2, 3)):
     """Copy the volumes <parts> of test/files' RAR set packed in three
     into <directory>, made if missing, as <stem>.partN.rar with N

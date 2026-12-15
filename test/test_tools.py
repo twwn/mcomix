@@ -16,7 +16,7 @@ import unittest.mock
 import warnings
 from unittest import mock
 
-from . import (held_by_another_process, pump, replace_held_once,
+from . import (held_by_another_process, junction, pump, replace_held_once,
                windows_refusal)
 
 from mcomix import tools
@@ -819,6 +819,21 @@ class TestTrashRefuses(unittest.TestCase):
         with warnings.catch_warnings():
             warnings.simplefilter('error')
             self.assertIsInstance(tools._mount_has_no_trash(glib, '/'), bool)
+
+
+class TestWalkOutsideTrash(unittest.TestCase):
+
+    def test_a_junction_is_not_gone_into(self):
+        top = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, top)
+        for folder in ('watched', 'elsewhere'):
+            os.mkdir(os.path.join(top, folder))
+        watched = os.path.join(top, 'watched')
+        junction(self, os.path.join(top, 'elsewhere'),
+                 os.path.join(watched, 'link'))
+        self.assertEqual([watched],
+                         [path for path, _folders, _files
+                          in tools.walk_outside_trash(watched)])
 
 
 @unittest.skipIf(sys.platform == 'win32', 'Windows keeps a recycle bin')

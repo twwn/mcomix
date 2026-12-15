@@ -326,11 +326,15 @@ def walk_outside_trash(folder: str) -> Iterator[
     """os.walk() over <folder>, passing over any trash below it: a book
     thrown away is an archive like any other, and a scan for new books
     found it again.  Nor does it list what macOS writes beside each
-    file, which is named like the book it describes."""
+    file, which is named like the book it describes.  Nor does it go
+    into a Windows junction, which os.walk() follows as it does not a
+    symbolic link: one to a folder above would be walked again and
+    again."""
     for path, folders, files in os.walk(folder):
         folders[:] = [name for name in folders
                       if not is_trash(os.path.join(path, name))
-                      and not is_finder_file(name)]
+                      and not is_finder_file(name)
+                      and not os.path.isjunction(os.path.join(path, name))]
         yield path, folders, [name for name in files
                               if not is_finder_file(name)]
 

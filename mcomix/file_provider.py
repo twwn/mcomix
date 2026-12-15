@@ -75,9 +75,10 @@ def _is_file(entry: "os.DirEntry[str]") -> bool:
 
 
 def _is_folder(entry: "os.DirEntry[str]") -> bool:
-    """Whether <entry> is a folder, and not a link to one."""
+    """Whether <entry> is a folder, and not a link to one: neither a
+    symbolic link nor a Windows junction."""
     try:
-        return entry.is_dir(follow_symlinks=False)
+        return entry.is_dir(follow_symlinks=False) and not entry.is_junction()
     except OSError:
         return False
 
@@ -412,7 +413,8 @@ class OrderedFileProvider(FileProvider):
                         and not here.startswith(os.path.join(child, '')):
                     continue
                 walk.append(child)
-                if depth < levels and not os.path.islink(child):
+                if depth < levels and not os.path.islink(child) \
+                        and not os.path.isjunction(child):
                     visit(child, depth + 1)
 
         visit(self.shelf, 1)

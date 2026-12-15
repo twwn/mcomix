@@ -74,6 +74,7 @@ Class or helper | For
 `replace_held_once()` | `os.replace` refusing once, as on Windows while another process holds the file.
 `held_by_another_process()` | The error Windows raises for a file another process holds open (winerror 32), for a stand-in of your own.
 `skip_unless_rar_reads(test)` | Skip where neither libunrar nor an unrar program is installed.
+`junction(test, target, link)` | A Windows directory junction at `link` to the folder `target`; skips elsewhere.
 `copy_rar_set(directory, stem)` | The RAR set packed in three volumes, copied as `<stem>.partN.rar`; their paths.
 `fresh_bookmarks_store()` | The bookmarks store read again from the test's home. `setUp()` does it already.
 `PageStoreCases` | The cases every store of what is kept per page shares (moved books, moved folders, renamed pages): mix it into the test of such a store and give it `store`, `_keep()` and `_kept()`.

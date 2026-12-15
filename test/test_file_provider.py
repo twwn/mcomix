@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from . import MComixTest, NORMAL_ZIP, get_testfile_path
+from . import MComixTest, NORMAL_ZIP, get_testfile_path, junction
 
 from mcomix import constants
 from mcomix import file_provider
@@ -98,6 +98,15 @@ class OrderedFileProviderTest(MComixTest):
                        target_is_directory=True)
         except (OSError, NotImplementedError):
             self.skipTest('no symbolic links here')
+        provider = self._provider('b')
+        self.assertEqual(self._walk(provider, OrderedFileProvider.next_directory),
+                         ['b', 'b2', 'c'])
+
+    def test_a_junction_is_visited_but_not_gone_into(self) -> None:
+        elsewhere = tempfile.mkdtemp(prefix='file_provider.')
+        self.addCleanup(shutil.rmtree, elsewhere)
+        os.mkdir(os.path.join(elsewhere, 'inside'))
+        junction(self, elsewhere, os.path.join(self.root, 'b2'))
         provider = self._provider('b')
         self.assertEqual(self._walk(provider, OrderedFileProvider.next_directory),
                          ['b', 'b2', 'c'])
@@ -331,6 +340,13 @@ class AFolderReadWithTheFoldersInItTest(MComixTest):
                        target_is_directory=True)
         except (OSError, NotImplementedError):
             self.skipTest('no symbolic links here')
+        self.assertEqual(['a/1.jpg'], self._listed('a'))
+
+    def test_a_junction_is_not_gone_into(self) -> None:
+        prefs['open folder tree as one book'] = True
+        self._touch('a/1.jpg', 'elsewhere/2.jpg')
+        junction(self, os.path.join(self.root, 'elsewhere'),
+                 os.path.join(self.root, 'a', 'link'))
         self.assertEqual(['a/1.jpg'], self._listed('a'))
 
     def test_a_folder_that_cannot_be_read_leaves_the_rest_listed(self) -> None:
