@@ -6,7 +6,7 @@ whole line back.  It then was one label joining the fields with "|",
 and now is a label per field.  These pin what the labels carry.
 """
 
-from gi.repository import Gsk, Gtk
+from gi.repository import Gsk, Gtk, Pango
 
 from . import MComixTest, remove_own_styles, wait_for
 
@@ -142,6 +142,27 @@ class StatusbarTextTest(StatusbarTest):
         self.bar.update()
         self.assertIn('only.jpg', self._text())
 
+    def test_a_page_drawn_out_of_its_proportions_is_marked(self):
+        prefs['statusbar fields'] |= constants.STATUS_RESOLUTION
+        self.bar.set_resolution(((800, 600, 1.0, True), (800, 600, 1.0, False)))
+        self.bar.update()
+        self.assertIn('800x600 (100.0%*)', self._text())
+        self.assertIn('800x600 (100.0%)', self._text())
+
+    def test_no_file_number_is_shown_where_there_are_no_files(self):
+        prefs['statusbar fields'] |= constants.STATUS_FILENUMBER
+        self.bar.set_file_number(0, 0)
+        self.bar.set_filename('only.jpg')
+        self.bar.update()
+        self.assertEqual('only.jpg', self._text())
+
+    def test_a_name_too_long_keeps_its_end_and_so_its_extension(self):
+        fields = self.bar._fields
+        self.assertEqual(
+            [Pango.EllipsizeMode.MIDDLE] * 2,
+            [fields[bit].get_ellipsize() for bit in (constants.STATUS_FILENAME,
+                                                     constants.STATUS_PATH)])
+
     def test_update_replaces_a_message_rather_than_stacking_on_it(self):
         self.bar.set_message('an error nobody cleared')
         self.bar.set_page_number([1], 1)
@@ -216,6 +237,22 @@ class StatusbarLayoutTest(MComixTest):
         places = set()
         for page in (1, 9, 10, 88, 111):
             self._show([page], 'page.jpg')
+            places.add(self._x(constants.STATUS_FILENAME))
+        self.assertEqual(1, len(places), places)
+
+    def test_a_double_page_with_more_digits_moves_nothing(self):
+        places = set()
+        for pages in ((1, 2), (9, 10), (99, 100), (110, 111)):
+            self._show(list(pages), 'page.jpg')
+            places.add(self._x(constants.STATUS_FILENAME))
+        self.assertEqual(1, len(places), places)
+
+    def test_a_file_number_with_more_digits_moves_nothing(self):
+        prefs['statusbar fields'] |= constants.STATUS_FILENUMBER
+        places = set()
+        for number in (1, 12, 3):
+            self.bar.set_file_number(number, 12)
+            self._show([1], 'page.jpg')
             places.add(self._x(constants.STATUS_FILENAME))
         self.assertEqual(1, len(places), places)
 
