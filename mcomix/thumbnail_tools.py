@@ -226,7 +226,8 @@ class Thumbnailer:
         thumbnails' preference if not set.
 
         The dimensions for the created thumbnails is set by <size>, a (width,
-        height) tupple. Defaults to the 'thumbnail size' preference if not set.
+        height) tuple. Defaults to the 'thumbnail size' preference, as it is
+        when the Thumbnailer is made, if not set.
 
         If <force_recreation> is True, thumbnails stored on disk
         will always be re-created instead of being re-used.
@@ -274,10 +275,8 @@ class Thumbnailer:
             self.store_on_disk = store_on_disk
         if size is None:
             self.width = self.height = prefs['thumbnail size']
-            self.default_sizes = True
         else:
             self.width, self.height = size
-            self.default_sizes = False
         self.force_recreation = force_recreation
         self.archive_support = archive_support
         self.cover_orientation_required = cover_orientation_required
@@ -341,11 +340,6 @@ class Thumbnailer:
 
         Returns None if thumbnail creation failed, or if the thumbnail creation
         is run asynchrounosly. """
-
-        # Update width and height from preferences if they haven't been set explicitly
-        if self.default_sizes:
-            self.width = prefs['thumbnail size']
-            self.height = prefs['thumbnail size']
 
         pixbuf = self._as_asked(self._stored_thumbnail(filepath))
         if pixbuf is not None:
