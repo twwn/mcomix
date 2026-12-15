@@ -7,7 +7,9 @@ package document, and the package's manifest and spine.
 
 import io
 import os
+import re
 import time
+import unittest.mock
 import zipfile
 
 from PIL import Image
@@ -101,6 +103,8 @@ class Book:
             'xmlns:dc="http://purl.org/dc/elements/1.1/">%s</metadata>'
             '<manifest>%s</manifest><spine%s>%s</spine></package>'
             % (self.metadata, manifest, direction, spine))
+        if self.metadata is None:
+            package = re.sub('<metadata .*</metadata>', '', package)
         container = (
             '<?xml version="1.0"?>\n<container version="1.0" '
             'xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles>'
@@ -157,6 +161,36 @@ class EpubTest(MComixTest):
         self.assertEqual(constants.ZIP, archive_tools.archive_mime_type(
             self.write(book, 'other.zip', mimetype=b'application/zip')))
         self.assertTrue(archive_tools.is_archive_file('A Book.epub'))
+
+    def test_what_is_not_an_epub(self):
+        """A "mimetype" member is read only while it is short enough to
+        be one, and a file that is no ZIP is no EPUB either."""
+        book = Book().page('p1', 'a.png')
+        padded = epub.MIMETYPE.ljust(64)
+        self.assertEqual(constants.EPUB, archive_tools.archive_mime_type(
+            self.write(book, 'padded.zip', mimetype=padded)))
+        self.assertEqual(constants.ZIP, archive_tools.archive_mime_type(
+            self.write(book, 'long.zip', mimetype=padded + b' ')))
+        text = os.path.join(self.tmp_dir, 'text.epub')
+        with open(text, 'wb') as file:
+            file.write(b'PK\x03\x04 and then words')
+        self.assertFalse(epub.is_epub(text))
+
+    def test_a_package_document_too_large_to_read(self):
+        """is read as no package: the pictures by their names."""
+        book = Book().page('p1', 'b.png').page('p2', 'a.png')
+        size = self.open(book)._zip.getinfo(book.package).file_size
+        for largest, names in ((size, ['page00001.png', 'page00002.png']),
+                               (size - 1, ['OEBPS/images/b.png',
+                                           'OEBPS/images/a.png'])):
+            with self.subTest(largest=largest), \
+                    unittest.mock.patch.object(epub, '_LARGEST_DOCUMENT',
+                                               largest):
+                listed = self.open(book, name='%d.epub' % largest
+                                   ).list_contents()
+                self.assertEqual(names, [name.replace(os.sep, '/')
+                                         for name in listed
+                                         if name != comicinfo.NAME])
 
     def test_pages_come_in_the_order_of_the_spine(self):
         """Not in the order of the pictures' names: a converter names
@@ -339,6 +373,24 @@ class EpubTest(MComixTest):
         names = self.open(book).list_contents()
         self.assertEqual(['OEBPS/images/a.png'],
                          [name.replace(os.sep, '/') for name in names])
+
+    def test_what_the_book_does_not_hold_or_cannot_give(self):
+        """A spine document missing from the archive is passed over, a
+        package without metadata says nothing of the book, and a page
+        that is not there or will not read extracts as nothing."""
+        book = Book().page('p1', 'a.png').page('p2', 'b.png')
+        del book.files['OEBPS/p1.xhtml']
+        book.metadata = None
+        archive = self.open(book)
+        self.assertEqual(['page00001.png'], archive.list_contents())
+        self.assertEqual(picture(), self.extracted(archive, 'page00001.png'))
+        out = os.path.join(self.tmp_dir, 'out')
+        os.remove(os.path.join(out, 'page00001.png'))
+        archive.extract('missing.png', out)
+        with unittest.mock.patch.object(archive._zip, 'read',
+                                        side_effect=zipfile.BadZipFile('CRC')):
+            archive.extract('page00001.png', out)
+        self.assertEqual([], os.listdir(out))
 
     def test_a_book_of_text_alone_has_no_pages(self):
         book = Book().add('t.xhtml', xhtml('<p>Words</p>'),
