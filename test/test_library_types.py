@@ -77,10 +77,10 @@ class CollectionTest(OpenLibraryTest):
                          ['03-RAR-Normal.rar'])
         self.assertEqual(names(test_col, states.UNREAD), ['04-7Z-Normal.7z'])
         # Together with the search.
-        self.assertEqual(names(default, states.STARTED, 'tar'),
+        self.assertEqual(names(default, states.STARTED, 'TAR-Normal'),
                          ['02-TAR-Normal.tar'])
-        self.assertEqual(names(default, states.STARTED, 'zip'), [])
-        self.assertEqual(names(test_col, states.UNREAD, 'rar'), [])
+        self.assertEqual(names(default, states.STARTED, 'ZIP-Normal'), [])
+        self.assertEqual(names(test_col, states.UNREAD, 'RAR-Normal'), [])
 
     def test_a_book_whose_pages_were_never_counted_is_not_finished(self):
         book = self._read('01-ZIP-Normal.zip', 4)
@@ -100,7 +100,7 @@ class CollectionTest(OpenLibraryTest):
         books = default_col.get_books()
         self.assertEqual(len(books), 4)
         # Only RAR
-        books = default_col.get_books('rar')
+        books = default_col.get_books('RAR-Normal')
         self.assertEqual(len(books), 1)
         # No matches
         books = default_col.get_books('NOMATCH')
@@ -112,9 +112,9 @@ class CollectionTest(OpenLibraryTest):
         # Two books should be stored (including subcollections)
         self.assertEqual(len(test_col.get_books()), 2)
         # Only RAR
-        self.assertEqual(len(test_col.get_books('rar')), 1)
+        self.assertEqual(len(test_col.get_books('RAR-Normal')), 1)
         # ZIP shouldn't be included
-        self.assertEqual(len(test_col.get_books('zip')), 0)
+        self.assertEqual(len(test_col.get_books('ZIP-Normal')), 0)
 
     def test_a_book_in_a_collection_and_its_subcollection_is_listed_once(self):
         """The books were collected one collection at a time and the
@@ -137,9 +137,9 @@ class CollectionTest(OpenLibraryTest):
         the WHERE clause; with both in the WHERE clause an unparenthesised
         OR would hand back every book in the library whose path matched."""
         test_col = self.library.get_collection_by_name("Test")
-        self.assertEqual([book.name for book in test_col.get_books('rar')],
+        self.assertEqual([book.name for book in test_col.get_books('RAR-Normal')],
                          ['03-RAR-Normal.rar'])
-        self.assertEqual(test_col.get_books('zip'), [])
+        self.assertEqual(test_col.get_books('ZIP-Normal'), [])
 
     def _books_named(self, *names):
         """Add a copy of the fixture archive under each of <names>."""
@@ -242,7 +242,7 @@ class CollectionTest(OpenLibraryTest):
                          ['50% off.zip'])
 
     def test_get_book_with_attribs(self):
-        books = backend_types.DefaultCollection.get_books('zip')
+        books = backend_types.DefaultCollection.get_books('ZIP-Normal')
 
         self.assertEqual(len(books), 1)
 
