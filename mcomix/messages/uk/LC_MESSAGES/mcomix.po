@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -196,6 +196,9 @@ msgstr "Видалити з архіву"
 
 msgid "_Undo"
 msgstr "_Скасувати"
+
+msgid "Undo a_ll"
+msgstr "Скасувати _все"
 
 msgid "_Redo"
 msgstr "П_овторити"
@@ -927,6 +930,9 @@ msgstr "Зміни"
 
 msgid "Redo"
 msgstr "Повторити"
+
+msgid "Undo all"
+msgstr "Скасувати все"
 
 msgid "Copy"
 msgstr "Копіювати"
@@ -2577,6 +2583,9 @@ msgstr "Знімає вибір з усіх сторінок, вибраних �
 msgid "Takes back the last page removed from the book."
 msgstr "Повертає останню вилучену з книги сторінку."
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "Скасовує всі зміни сторінок, які можна скасувати."
+
 msgid "Removes again the page the last undo brought back."
 msgstr "Знову вилучає сторінку, яку повернуло останнє скасування."
 
@@ -3350,6 +3359,10 @@ msgstr "Відкрити за допомогою"
 msgid "Books with errors"
 msgstr "Книжки з помилками"
 
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "Не можу додати нову колекцію з ім’ям '%s'."
+
 msgid "Books that cannot be read in full"
 msgstr "Книжки, які не читаються повністю"
 
@@ -3478,10 +3491,6 @@ msgstr "Додати нову колекцію?"
 
 msgid "Please enter a name for the new collection."
 msgstr "Будь ласка введіть ім’я для нової колекції."
-
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "Не можу додати нову колекцію з ім’ям '%s'."
 
 msgid "A collection by that name already exists."
 msgstr "Колекція з таким ім’ям вже існує."
@@ -3681,6 +3690,9 @@ msgstr "З підкаталогами"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#~ msgid "Undo _all"
+#~ msgstr "Скасувати _все"
 
 #~ msgid "The view as shown"
 #~ msgstr "Вигляд, як показано"

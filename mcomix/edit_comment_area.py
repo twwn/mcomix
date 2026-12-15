@@ -103,6 +103,7 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         for name, activated in (('rename', self._rename_file),
                                 ('remove', self._remove_file),
                                 ('undo', self._undo),
+                                ('undo-all', self._undo_all),
                                 ('redo', self._redo)):
             action = Gio.SimpleAction.new(name, None)
             action.connect('activate', activated)
@@ -117,12 +118,16 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         model.append_section(None, removal)
         history = Gio.Menu()
         history.append(_('_Undo'), 'commentarea.undo')
+        history.append(_('Undo a_ll'), 'commentarea.undo-all')
         history.append(_('_Redo'), 'commentarea.redo')
         model.append_section(None, history)
         return widgets.context_menu(model)
 
     def _undo(self, *args: object) -> None:
         self._edit_dialog.undo()
+
+    def _undo_all(self, *args: object) -> None:
+        self._edit_dialog.undo_all()
 
     def _redo(self, *args: object) -> None:
         self._edit_dialog.redo()

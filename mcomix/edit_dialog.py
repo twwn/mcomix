@@ -399,6 +399,15 @@ class _EditArchiveDialog(Dialog):
         self._restore(self._undone.pop())
         return True
 
+    def undo_all(self) -> bool:
+        """Take back every change made since the editor opened, one
+        undo after another, so that Redo makes them again in turn."""
+        if not self._undone:
+            return False
+        while self.undo():
+            pass
+        return True
+
     def redo(self) -> bool:
         """Make the last undone change again."""
         if not self._redone:

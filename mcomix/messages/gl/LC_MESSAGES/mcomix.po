@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -193,6 +193,9 @@ msgstr "Eliminar do arquivo"
 
 msgid "_Undo"
 msgstr "_Desfacer"
+
+msgid "Undo a_ll"
+msgstr "Desf_acer todo"
 
 msgid "_Redo"
 msgstr "_Refacer"
@@ -919,6 +922,9 @@ msgstr "Editar"
 
 msgid "Redo"
 msgstr "Refacer"
+
+msgid "Undo all"
+msgstr "Desfacer todo"
 
 msgid "Copy"
 msgstr "Copiar"
@@ -2566,6 +2572,9 @@ msgstr "Solta todas as páxinas escollidas con CTRL e un clic."
 msgid "Takes back the last page removed from the book."
 msgstr "Recupera a última páxina quitada do libro."
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "Desfai todos os cambios nas páxinas que se poden desfacer."
+
 msgid "Removes again the page the last undo brought back."
 msgstr "Volve quitar a páxina que recuperou a última acción de desfacer."
 
@@ -3326,6 +3335,10 @@ msgstr "Abrir con"
 msgid "Books with errors"
 msgstr "Libros con erros"
 
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "Imposíbel engadir unha nova colección chamada '%s'."
+
 msgid "Books that cannot be read in full"
 msgstr "Libros que non se poden ler enteiros"
 
@@ -3450,10 +3463,6 @@ msgstr "Engadir nova colección?"
 
 msgid "Please enter a name for the new collection."
 msgstr "Por favor, introduza o nome da nova colección."
-
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "Imposíbel engadir unha nova colección chamada '%s'."
 
 msgid "A collection by that name already exists."
 msgstr "Unha colección con ese nome xa existe."
@@ -3647,6 +3656,9 @@ msgstr "Con subdirectorios"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Buscar automaticamente libros novos ao _abrir a biblioteca"
+
+#~ msgid "Undo _all"
+#~ msgstr "Desfacer _todo"
 
 #~ msgid "The view as shown"
 #~ msgstr "A vista tal como se mostra"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -201,6 +201,9 @@ msgstr "הסר מן ארכיון"
 
 msgid "_Undo"
 msgstr "_ביטול"
+
+msgid "Undo a_ll"
+msgstr "בט_ל הכול"
 
 msgid "_Redo"
 msgstr "בי_צוע חוזר"
@@ -927,6 +930,9 @@ msgstr "עריכה"
 
 msgid "Redo"
 msgstr "ביצוע חוזר"
+
+msgid "Undo all"
+msgstr "בטל הכול"
 
 msgid "Copy"
 msgstr "העתקה"
@@ -2551,6 +2557,9 @@ msgstr "מבטל את בחירת כל העמודים שנבחרו ב־CTRL ול�
 msgid "Takes back the last page removed from the book."
 msgstr "מחזיר את העמוד האחרון שהוסר מהספר."
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "מבטל את כל השינויים בעמודים שניתן לבטל."
+
 msgid "Removes again the page the last undo brought back."
 msgstr "מסיר שוב את העמוד שהביטול האחרון החזיר."
 
@@ -3304,6 +3313,11 @@ msgstr "פתיחה באמצעות"
 msgid "Books with errors"
 msgstr "חוברות עם שגיאות"
 
+# בשם, שנקרא
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "לא ניתן להוסיף אוסף חדש בשם '%s'."
+
 msgid "Books that cannot be read in full"
 msgstr "ספרים שלא ניתן לקרוא במלואם"
 
@@ -3429,11 +3443,6 @@ msgstr "להוסיף אוסף חדש?"
 
 msgid "Please enter a name for the new collection."
 msgstr "נא להזין שם עבור האוסף החדש."
-
-# בשם, שנקרא
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "לא ניתן להוסיף אוסף חדש בשם '%s'."
 
 msgid "A collection by that name already exists."
 msgstr "אוסף הקרוי בשם זה כבר קיים."
@@ -3624,6 +3633,9 @@ msgstr "עם מדורי משנה"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "Undo _all"
+#~ msgstr "בטל ה_כול"
 
 #~ msgid "The view as shown"
 #~ msgstr "התצוגה כפי שהיא מוצגת"

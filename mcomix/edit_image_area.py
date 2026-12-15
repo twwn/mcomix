@@ -123,6 +123,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
                                 ('remove', self._remove_pages),
                                 ('select-all', self._select_all),
                                 ('undo', self._undo),
+                                ('undo-all', self._undo_all),
                                 ('redo', self._redo)):
             action = Gio.SimpleAction.new(name, None)
             action.connect('activate', activated)
@@ -141,6 +142,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         model.append_section(None, pages)
         history = Gio.Menu()
         history.append(_('_Undo'), 'imagearea.undo')
+        history.append(_('Undo a_ll'), 'imagearea.undo-all')
         history.append(_('_Redo'), 'imagearea.redo')
         model.append_section(None, history)
         return widgets.context_menu(model)
@@ -189,6 +191,9 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
 
     def _undo(self, *args: object) -> None:
         self._edit_dialog.undo()
+
+    def _undo_all(self, *args: object) -> None:
+        self._edit_dialog.undo_all()
 
     def _redo(self, *args: object) -> None:
         self._edit_dialog.redo()

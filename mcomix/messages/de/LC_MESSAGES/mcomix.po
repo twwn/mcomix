@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -206,6 +206,9 @@ msgstr "Aus Archiv entfernen"
 
 msgid "_Undo"
 msgstr "_Rückgängig"
+
+msgid "Undo a_ll"
+msgstr "Alles r_ückgängig"
 
 msgid "_Redo"
 msgstr "_Wiederholen"
@@ -945,6 +948,9 @@ msgstr "Bearbeiten"
 
 msgid "Redo"
 msgstr "Wiederholen"
+
+msgid "Undo all"
+msgstr "Alles rückgängig"
 
 msgid "Copy"
 msgstr "Kopieren"
@@ -2622,6 +2628,11 @@ msgstr ""
 msgid "Takes back the last page removed from the book."
 msgstr "Holt die zuletzt aus dem Buch entfernte Seite zurück."
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr ""
+"Nimmt alle Änderungen an den Seiten zurück, die sich rückgängig machen "
+"lassen."
+
 msgid "Removes again the page the last undo brought back."
 msgstr "Entfernt die Seite wieder, die das letzte Rückgängig zurückgeholt hat."
 
@@ -3397,6 +3408,10 @@ msgstr "Öffnen mit"
 msgid "Books with errors"
 msgstr "Bücher mit Fehlern"
 
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "Eine neue Sammlung mit Namen »%s« konnte nicht hinzugefügt werden."
+
 msgid "Books that cannot be read in full"
 msgstr "Bücher, die sich nicht vollständig lesen lassen"
 
@@ -3524,10 +3539,6 @@ msgstr "Neue Sammlung hinzufügen?"
 
 msgid "Please enter a name for the new collection."
 msgstr "Bitte geben Sie einen Namen für die neue Sammlung ein."
-
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "Eine neue Sammlung mit Namen »%s« konnte nicht hinzugefügt werden."
 
 msgid "A collection by that name already exists."
 msgstr "Eine Sammlung mit diesem Namen existiert bereits."
@@ -3729,6 +3740,9 @@ msgstr "Mit Unterverzeichnissen"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Aut_omatisch nach Büchern suchen, wenn Bibliothek geöffnet wird"
+
+#~ msgid "Undo _all"
+#~ msgstr "_Alles rückgängig"
 
 #~ msgid "The view as shown"
 #~ msgstr "Die Ansicht wie angezeigt"

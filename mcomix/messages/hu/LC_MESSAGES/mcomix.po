@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -194,6 +194,9 @@ msgstr "Törlés a gyűjteményből."
 
 msgid "_Undo"
 msgstr "_Visszavonás"
+
+msgid "Undo a_ll"
+msgstr "Az _összes visszavonása"
 
 msgid "_Redo"
 msgstr "Új_ra"
@@ -922,6 +925,9 @@ msgstr "Szerkesztés"
 
 msgid "Redo"
 msgstr "Újra"
+
+msgid "Undo all"
+msgstr "Az összes visszavonása"
 
 msgid "Copy"
 msgstr "Másolás"
@@ -2583,6 +2589,9 @@ msgstr ""
 msgid "Takes back the last page removed from the book."
 msgstr "Visszahozza a könyvből utoljára eltávolított oldalt."
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "Visszavonja az oldalak minden visszavonható módosítását."
+
 msgid "Removes again the page the last undo brought back."
 msgstr ""
 "Ismét eltávolítja azt az oldalt, amelyet az utolsó visszavonás hozott vissza."
@@ -3353,6 +3362,10 @@ msgstr "Megnyitás ezzel"
 msgid "Books with errors"
 msgstr "Hibás könyvek"
 
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "Nem lehetett hozzáadni a '%s' nevű gyűjteményt."
+
 msgid "Books that cannot be read in full"
 msgstr "Nem teljesen olvasható könyvek"
 
@@ -3480,10 +3493,6 @@ msgstr "Új gyűjtemény hozzáadása?"
 
 msgid "Please enter a name for the new collection."
 msgstr "Adja meg az új gyűjtemény nevét."
-
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "Nem lehetett hozzáadni a '%s' nevű gyűjteményt."
 
 msgid "A collection by that name already exists."
 msgstr "A megadott nevű gyűjtemény már létezik."
@@ -3676,6 +3685,9 @@ msgstr "Almappákkal együtt"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "Undo _all"
+#~ msgstr "Az ö_sszes visszavonása"
 
 #~ msgid "The view as shown"
 #~ msgstr "A nézet a látottak szerint"

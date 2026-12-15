@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -241,6 +241,9 @@ msgstr "Ta bort från arkiv"
 
 msgid "_Undo"
 msgstr "Å_ngra"
+
+msgid "Undo a_ll"
+msgstr "_Ångra allt"
 
 msgid "_Redo"
 msgstr "_Gör om"
@@ -1112,6 +1115,9 @@ msgstr "Redigera"
 
 msgid "Redo"
 msgstr "Gör om"
+
+msgid "Undo all"
+msgstr "Ångra allt"
 
 msgid "Copy"
 msgstr "Kopiera"
@@ -2965,6 +2971,9 @@ msgstr "Avmarkerar alla sidor som valts med CTRL och ett klick."
 msgid "Takes back the last page removed from the book."
 msgstr "Hämtar tillbaka den sida som senast togs bort ur boken."
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "Ångrar alla ändringar av sidorna som kan ångras."
+
 msgid "Removes again the page the last undo brought back."
 msgstr "Tar bort sidan som den senaste ångringen hämtade tillbaka igen."
 
@@ -3837,6 +3846,12 @@ msgstr "Öppna med"
 msgid "Books with errors"
 msgstr "Böcker med fel"
 
+#
+# File: src/library.py, line: 876
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "Kunde inte lägga till en ny samling med namnet '%s'."
+
 msgid "Books that cannot be read in full"
 msgstr "Böcker som inte kan läsas helt"
 
@@ -3985,12 +4000,6 @@ msgstr "Lägg till ny samling?"
 # File: src/library.py, line: 856
 msgid "Please enter a name for the new collection."
 msgstr "Ange ett namn åt den nya samlingen."
-
-#
-# File: src/library.py, line: 876
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "Kunde inte lägga till en ny samling med namnet '%s'."
 
 #
 # File: src/library.py, line: 275
@@ -4199,6 +4208,9 @@ msgstr "Med underkataloger"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "Undo _all"
+#~ msgstr "Ångra _allt"
 
 #~ msgid "The view as shown"
 #~ msgstr "Vyn som den visas"

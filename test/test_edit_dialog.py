@@ -588,14 +588,16 @@ class EditArchiveDialogTest(MComixTest):
                 self.dialog._image_area._popup_menu.get_menu_model()),
             ['imagearea.rename', 'imagearea.save', 'imagearea.copy',
              'imagearea.paste', 'imagearea.remove',
-             'imagearea.select-all', 'imagearea.undo', 'imagearea.redo'])
+             'imagearea.select-all', 'imagearea.undo', 'imagearea.undo-all',
+             'imagearea.redo'])
 
     def test_the_comment_menu_names_undo_and_redo_too(self):
         self.assertEqual(
             self._popup_actions(
                 self.dialog._comment_area._popup_menu.get_menu_model()),
             ['commentarea.rename', 'commentarea.remove',
-             'commentarea.undo', 'commentarea.redo'])
+             'commentarea.undo', 'commentarea.undo-all',
+             'commentarea.redo'])
 
     def test_the_keyboard_opens_the_page_menu(self):
         """The editor has no menu bar, and its popup was reachable with
@@ -1261,10 +1263,29 @@ class EditArchiveDialogTest(MComixTest):
 
         self.assertEqual(self._pages(), before[1:])
 
+    def test_the_page_menu_takes_every_change_back_at_once(self):
+        """Undo all returns the pages to how the editor opened them, and
+        Redo makes each change again in turn."""
+        self._load()
+        before = self._pages()
+        grid = self.dialog._image_area._grid
+        for _ in range(2):
+            grid.select_only(0)
+            self.dialog._image_area._remove_pages()
+        self.assertEqual(self._pages(), before[2:])
+
+        self.dialog._image_area._undo_all()
+
+        self.assertEqual(self._pages(), before)
+        self.assertFalse(self.dialog.undo_all())
+        self.assertTrue(self.dialog.redo())
+        self.assertEqual(self._pages(), before[1:])
+
     def test_undoing_what_was_never_changed_is_not_an_error(self):
         self._load()
         before = self._pages()
         self.assertFalse(self.dialog.undo())
+        self.assertFalse(self.dialog.undo_all())
         self.assertFalse(self.dialog.redo())
         self.assertEqual(self._pages(), before)
 

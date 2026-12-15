@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -228,6 +228,9 @@ msgstr "Αφαίρεση από το αρχείο"
 
 msgid "_Undo"
 msgstr "Α_ναίρεση"
+
+msgid "Undo a_ll"
+msgstr "Αναίρεση _όλων"
 
 msgid "_Redo"
 msgstr "Ε_πανάληψη"
@@ -1082,6 +1085,9 @@ msgstr "Επεξεργασία"
 
 msgid "Redo"
 msgstr "Επανάληψη"
+
+msgid "Undo all"
+msgstr "Αναίρεση όλων"
 
 msgid "Copy"
 msgstr "Αντιγραφή"
@@ -2920,6 +2926,9 @@ msgstr ""
 msgid "Takes back the last page removed from the book."
 msgstr "Επαναφέρει την τελευταία σελίδα που αφαιρέθηκε από το βιβλίο."
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "Αναιρεί όλες τις αλλαγές στις σελίδες που μπορούν να αναιρεθούν."
+
 msgid "Removes again the page the last undo brought back."
 msgstr "Αφαιρεί ξανά τη σελίδα που επανέφερε η τελευταία αναίρεση."
 
@@ -3784,6 +3793,12 @@ msgstr "Άνοιγμα με"
 msgid "Books with errors"
 msgstr "Βιβλία με σφάλματα"
 
+#
+# File: src/library.py, line: 876
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "Δεν ήταν δυνατή η προσθήκη νέας συλλογής με το όνομα «%s»."
+
 msgid "Books that cannot be read in full"
 msgstr "Βιβλία που δεν διαβάζονται ολόκληρα"
 
@@ -3936,12 +3951,6 @@ msgstr "Προσθήκη νέας συλλογής;"
 # File: src/library.py, line: 856
 msgid "Please enter a name for the new collection."
 msgstr "Δώστε ένα όνομα για τη νέα συλλογή."
-
-#
-# File: src/library.py, line: 876
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "Δεν ήταν δυνατή η προσθήκη νέας συλλογής με το όνομα «%s»."
 
 #
 # File: src/library.py, line: 275
@@ -4146,6 +4155,9 @@ msgstr "Με τους υποκαταλόγους"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid "Undo _all"
+#~ msgstr "Αναίρεση ό_λων"
 
 #~ msgid "The view as shown"
 #~ msgstr "Η προβολή όπως εμφανίζεται"

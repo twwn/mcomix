@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -197,6 +197,9 @@ msgstr "從壓縮檔移除"
 
 msgid "_Undo"
 msgstr "復原(_U)"
+
+msgid "Undo a_ll"
+msgstr "全部復原(_L)"
 
 msgid "_Redo"
 msgstr "重做(_R)"
@@ -905,6 +908,9 @@ msgstr "編輯"
 
 msgid "Redo"
 msgstr "重做"
+
+msgid "Undo all"
+msgstr "全部復原"
 
 msgid "Copy"
 msgstr "複製"
@@ -2456,6 +2462,9 @@ msgstr "取消所有以 CTRL 加點按選取的頁面。"
 msgid "Takes back the last page removed from the book."
 msgstr "取回最後一次從書中移除的頁面。"
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "復原所有可以復原的頁面變更。"
+
 msgid "Removes again the page the last undo brought back."
 msgstr "再次移除上一次復原所取回的頁面。"
 
@@ -3182,6 +3191,10 @@ msgstr "用其他工具開啟"
 msgid "Books with errors"
 msgstr "有錯誤的書籍"
 
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "無法新增 %s 書集。"
+
 msgid "Books that cannot be read in full"
 msgstr "無法完整讀取的書"
 
@@ -3291,10 +3304,6 @@ msgstr "要新增書集嗎？"
 
 msgid "Please enter a name for the new collection."
 msgstr "請輸入新書集的名稱。"
-
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "無法新增 %s 書集。"
 
 msgid "A collection by that name already exists."
 msgstr "已有相同名稱的書集。"
@@ -3473,6 +3482,9 @@ msgstr "含子目錄"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#~ msgid "Undo _all"
+#~ msgstr "全部復原(_A)"
 
 #~ msgid "The view as shown"
 #~ msgstr "目前顯示的檢視"

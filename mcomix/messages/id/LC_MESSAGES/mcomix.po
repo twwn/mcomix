@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -233,6 +233,9 @@ msgstr "Hapus dari arsip"
 
 msgid "_Undo"
 msgstr "_Tak jadi"
+
+msgid "Undo a_ll"
+msgstr "_Batalkan semua"
 
 msgid "_Redo"
 msgstr "_Jadi lagi"
@@ -1090,6 +1093,9 @@ msgstr "Sunting"
 
 msgid "Redo"
 msgstr "Jadi lagi"
+
+msgid "Undo all"
+msgstr "Batalkan semua"
 
 msgid "Copy"
 msgstr "Salin"
@@ -2951,6 +2957,9 @@ msgstr "Membatalkan pilihan semua halaman yang dipilih dengan CTRL dan klik."
 msgid "Takes back the last page removed from the book."
 msgstr "Mengembalikan halaman terakhir yang dihapus dari buku."
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "Membatalkan semua perubahan halaman yang dapat dibatalkan."
+
 msgid "Removes again the page the last undo brought back."
 msgstr "Menghapus lagi halaman yang dikembalikan oleh pembatalan terakhir."
 
@@ -3791,6 +3800,12 @@ msgstr "Buka dengan"
 msgid "Books with errors"
 msgstr "Buku yang galat"
 
+#
+# File: src/library.py, line: 876
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "Tak dapat menambah koleksi baru bernama '%s'."
+
 msgid "Books that cannot be read in full"
 msgstr "Buku yang tidak bisa dibaca seluruhnya"
 
@@ -3930,12 +3945,6 @@ msgstr "Tambah koleksi baru?"
 # File: src/library.py, line: 856
 msgid "Please enter a name for the new collection."
 msgstr "Silakan masukkan nama untuk koleksi baru."
-
-#
-# File: src/library.py, line: 876
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "Tak dapat menambah koleksi baru bernama '%s'."
 
 #
 # File: src/library.py, line: 275
@@ -4136,6 +4145,9 @@ msgstr "Dengan subdirektori"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "Undo _all"
+#~ msgstr "Batalkan _semua"
 
 #~ msgid "The view as shown"
 #~ msgstr "Tampilan seperti yang ditampilkan"

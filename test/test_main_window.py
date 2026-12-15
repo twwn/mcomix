@@ -2324,6 +2324,27 @@ class MainWindowTest(MComixTest):
         self._pump()
         self.assertEqual(self._pages(), before[:1] + before[2:])
 
+    def test_undo_all_takes_every_deletion_back_and_redo_each_again(self):
+        """Edit -> Undo all, for a reader who has removed several pages
+        and wants the book as it was without undoing one by one."""
+        before = self._ready()
+        with self._quietly():
+            for _ in range(2):
+                self.window.select_page(1)
+                self.window.file_actions.delete_page()
+                self._pump()
+        self.assertEqual(self._pages(), before[2:])
+        self.assertTrue(self.window.file_actions.undo_all())
+        self._pump()
+        self.assertEqual(self._pages(), before)
+        self.assertFalse(self.window.file_actions.can_undo())
+        self.assertTrue(self.window.file_actions.redo())
+        self._pump()
+        self.assertEqual(self._pages(), before[1:])
+        self.assertTrue(self.window.file_actions.redo())
+        self._pump()
+        self.assertEqual(self._pages(), before[2:])
+
     def test_there_is_nothing_to_take_back_before_a_page_goes(self):
         self.assertFalse(self.window.file_actions.can_undo())
         self.assertFalse(self.window.file_actions.can_redo())

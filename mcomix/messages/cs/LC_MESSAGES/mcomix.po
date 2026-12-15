@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -234,6 +234,9 @@ msgstr "Odstranit z archivu"
 
 msgid "_Undo"
 msgstr "_Zpět"
+
+msgid "Undo a_ll"
+msgstr "Vr_átit vše"
 
 msgid "_Redo"
 msgstr "Zn_ovu"
@@ -1095,6 +1098,9 @@ msgstr "Úpravy"
 
 msgid "Redo"
 msgstr "Znovu"
+
+msgid "Undo all"
+msgstr "Vrátit vše"
 
 msgid "Copy"
 msgstr "Kopírovat"
@@ -2942,6 +2948,9 @@ msgstr "Zruší výběr všech stránek vybraných pomocí CTRL a kliknutí."
 msgid "Takes back the last page removed from the book."
 msgstr "Vrátí zpět poslední stránku odebranou z knihy."
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "Vrátí zpět všechny změny stránek, které lze vrátit."
+
 msgid "Removes again the page the last undo brought back."
 msgstr "Znovu odebere stránku, kterou poslední vrácení zpět vrátilo."
 
@@ -3807,6 +3816,12 @@ msgstr "Otevřít pomocí"
 msgid "Books with errors"
 msgstr "Knihy s chybami"
 
+#
+# File: src/library.py, line: 876
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "Nelze přidat novou sbírku jménem „%s“."
+
 msgid "Books that cannot be read in full"
 msgstr "Knihy, které nelze přečíst celé"
 
@@ -3963,12 +3978,6 @@ msgstr "Přidat novou sbírku?"
 # File: src/library.py, line: 856
 msgid "Please enter a name for the new collection."
 msgstr "Prosím vložte jméno nové sbírky."
-
-#
-# File: src/library.py, line: 876
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "Nelze přidat novou sbírku jménem „%s“."
 
 #
 # File: src/library.py, line: 275
@@ -4183,6 +4192,9 @@ msgstr "S podadresáři"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "Undo _all"
+#~ msgstr "Vrátit _vše"
 
 #~ msgid "The view as shown"
 #~ msgstr "Zobrazení tak, jak je vidět"

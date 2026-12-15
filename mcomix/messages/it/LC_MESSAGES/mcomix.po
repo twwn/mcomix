@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -203,6 +203,9 @@ msgstr "Rimuovi dall'archivio"
 
 msgid "_Undo"
 msgstr "_Annulla"
+
+msgid "Undo a_ll"
+msgstr "A_nnulla tutto"
 
 msgid "_Redo"
 msgstr "_Ripeti"
@@ -933,6 +936,9 @@ msgstr "Modifica"
 
 msgid "Redo"
 msgstr "Ripeti"
+
+msgid "Undo all"
+msgstr "Annulla tutto"
 
 msgid "Copy"
 msgstr "Copia"
@@ -2610,6 +2616,9 @@ msgstr "Rilascia tutte le pagine scelte con CTRL e un clic."
 msgid "Takes back the last page removed from the book."
 msgstr "Recupera l'ultima pagina rimossa dal libro."
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "Annulla tutte le modifiche alle pagine che si possono annullare."
+
 msgid "Removes again the page the last undo brought back."
 msgstr "Rimuove di nuovo la pagina recuperata dall'ultimo annullamento."
 
@@ -3381,6 +3390,10 @@ msgstr "Apri con"
 msgid "Books with errors"
 msgstr "Libri con errori"
 
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "Impossibile aggiungere una nuova collezione chiamata '%s'."
+
 msgid "Books that cannot be read in full"
 msgstr "Libri che non si leggono per intero"
 
@@ -3504,10 +3517,6 @@ msgstr "Vuoi aggiungere una nuova collezione?"
 
 msgid "Please enter a name for the new collection."
 msgstr "Digitare un nome per la nuova collezione."
-
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "Impossibile aggiungere una nuova collezione chiamata '%s'."
 
 msgid "A collection by that name already exists."
 msgstr "Esiste già una collezione con quel nome."
@@ -3703,6 +3712,9 @@ msgstr "Con le sottodirectory"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"
+
+#~ msgid "Undo _all"
+#~ msgstr "Annulla _tutto"
 
 #~ msgid "The view as shown"
 #~ msgstr "La vista così come appare"

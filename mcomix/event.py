@@ -428,6 +428,10 @@ class EventHandler:
                          ['<Control>z'],
                          self._window.file_actions.undo)
 
+        manager.register('undo_all',
+                         [],
+                         self._window.file_actions.undo_all)
+
         manager.register('redo',
                          ['<Control>y', '<Control><Shift>z'],
                          self._window.file_actions.redo)

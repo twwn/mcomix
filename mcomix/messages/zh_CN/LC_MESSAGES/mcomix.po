@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -204,6 +204,9 @@ msgstr "从文件包中删除"
 
 msgid "_Undo"
 msgstr "撤消(_U)"
+
+msgid "Undo a_ll"
+msgstr "全部撤销(_L)"
 
 msgid "_Redo"
 msgstr "重做(_R)"
@@ -914,6 +917,9 @@ msgstr "编辑"
 
 msgid "Redo"
 msgstr "重做"
+
+msgid "Undo all"
+msgstr "全部撤销"
 
 msgid "Copy"
 msgstr "复制"
@@ -2465,6 +2471,9 @@ msgstr "取消所有用 CTRL 加单击选中的页面。"
 msgid "Takes back the last page removed from the book."
 msgstr "取回最后一次从书中移除的页面。"
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "撤销所有可以撤销的页面更改。"
+
 msgid "Removes again the page the last undo brought back."
 msgstr "再次移除上一次撤消所取回的页面。"
 
@@ -3195,6 +3204,10 @@ msgstr "打开方式"
 msgid "Books with errors"
 msgstr "有错误的书籍"
 
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "无法添加名为“%s”的新收藏。"
+
 msgid "Books that cannot be read in full"
 msgstr "无法完整读取的书"
 
@@ -3304,10 +3317,6 @@ msgstr "添加新的收藏？"
 
 msgid "Please enter a name for the new collection."
 msgstr "请输入新收藏的名称。"
-
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "无法添加名为“%s”的新收藏。"
 
 msgid "A collection by that name already exists."
 msgstr "已经存在使用该名称的收藏。"
@@ -3485,6 +3494,9 @@ msgstr "包含子目录"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "当打开收藏库时自动扫描新书(_O)"
+
+#~ msgid "Undo _all"
+#~ msgstr "全部撤销(_A)"
 
 #~ msgid "The view as shown"
 #~ msgstr "当前显示的视图"

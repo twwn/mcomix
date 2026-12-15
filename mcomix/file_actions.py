@@ -1299,6 +1299,15 @@ class FileActions:
         """Make the last undone change again."""
         return self._go_back_to(self._redone, self._undone)
 
+    def undo_all(self, *args: object) -> bool:
+        """Take back every change to the pages that can be undone, one
+        undo after another, so that Redo makes them again in turn."""
+        if not self._undone:
+            return False
+        while self.undo():
+            pass
+        return True
+
     def _go_back_to(self, taking: list[list[str]],
                     keeping: list[list[str]]) -> bool:
         """Show the pages as the listing last put on <taking> has them,

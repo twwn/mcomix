@@ -49,8 +49,8 @@ The archive on disk is untouched until the changes are written.
 - "Copy pages" (CTRL+C), in the page's right-click menu, puts the selected pages on the clipboard as files.
 - "Paste" (CTRL+V) adds what the clipboard holds after the last page selected, or at the end: pages copied in another MComix, files copied in a file manager, or a picture, such as one "Copy page" copied.
 - Pictures dropped on "Images", from another MComix or a file manager, go in before the page they are dropped on; one undo takes them out again. MComix keeps its own copies of them until the book closes.
-- CTRL+Z undoes, CTRL+Y or CTRL+SHIFT+Z redoes.
-- "Apply" hands the new page list to the main window, to read before saving; nothing is written yet. It is then a change to the book like any other: Undo in the main window takes it back, and leaving the book offers to write it. Pages picked out in the main window stay picked out; what is selected in the editor is not picked out there, on Apply or on closing.
+- CTRL+Z undoes, CTRL+Y or CTRL+SHIFT+Z redoes. "Undo all", in either list's right-click menu, takes back every change since the editor opened; Redo makes them again.
+- "Apply" hands the new page list to the main window, to read before saving; nothing is written yet. It is then a change to the book like any other: Undo in the main window takes it back ("Edit → Undo all" takes back every change to the pages at once), and leaving the book offers to write it. Pages picked out in the main window stay picked out; what is selected in the editor is not picked out there, on Apply or on closing.
 - "Save As" writes pages and comment files as a new archive. The book it was made from stays, except under "Always a ZIP" (below); to write over it instead, "Apply" and save. Saved over the book itself, it is what the main window shows from then on, with no page picked out, and a change the window had not written is not offered again.
 - "Cancel" leaves book and archive as they were.
 - The editor closes with its book. With changes not applied or saved, MComix asks first, and the book stays open if you go on editing.

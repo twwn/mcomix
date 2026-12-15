@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -222,6 +222,9 @@ msgstr "برداشتن از بایگانی"
 
 msgid "_Undo"
 msgstr "_واگرد"
+
+msgid "Undo a_ll"
+msgstr "_بازگردانی همه"
 
 msgid "_Redo"
 msgstr "_ازنو"
@@ -1069,6 +1072,9 @@ msgstr "ویرایش"
 
 msgid "Redo"
 msgstr "ازنو"
+
+msgid "Undo all"
+msgstr "بازگردانی همه"
 
 msgid "Copy"
 msgstr "رونوشت"
@@ -2852,6 +2858,9 @@ msgstr "گزینش همهٔ صفحه‌هایی را که با CTRL و یک کل
 msgid "Takes back the last page removed from the book."
 msgstr "آخرین صفحهٔ حذف‌شده از کتاب را بازمی‌گرداند."
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "همهٔ تغییرات صفحه‌ها را که بازگرداندنی است بازمی‌گرداند."
+
 msgid "Removes again the page the last undo brought back."
 msgstr "صفحه‌ای را که آخرین واگرد بازگرداند دوباره حذف می‌کند."
 
@@ -3695,6 +3704,12 @@ msgstr "گشودن با"
 msgid "Books with errors"
 msgstr "کتاب‌های دارای خطا"
 
+#
+# File: src/library.py, line: 876
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "افزودن مجموعهٔ تازه‌ای با نام «%s» ممکن نشد."
+
 msgid "Books that cannot be read in full"
 msgstr "کتاب‌هایی که کامل خوانده نمی‌شوند"
 
@@ -3842,12 +3857,6 @@ msgstr "مجموعهٔ تازه افزوده شود؟"
 # File: src/library.py, line: 856
 msgid "Please enter a name for the new collection."
 msgstr "برای مجموعهٔ تازه نامی وارد کنید."
-
-#
-# File: src/library.py, line: 876
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "افزودن مجموعهٔ تازه‌ای با نام «%s» ممکن نشد."
 
 #
 # File: src/library.py, line: 275
@@ -4048,6 +4057,9 @@ msgstr "همراه با زیرشاخه‌ها"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "Undo _all"
+#~ msgstr "بازگردانی _همه"
 
 #~ msgid "The view as shown"
 #~ msgstr "نما به‌همان‌صورت که نشان داده می‌شود"

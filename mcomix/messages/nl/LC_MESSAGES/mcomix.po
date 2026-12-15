@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -223,6 +223,9 @@ msgstr "Uit archief verwijderen"
 
 msgid "_Undo"
 msgstr "_Ongedaan maken"
+
+msgid "Undo a_ll"
+msgstr "Alles ongedaan _maken"
 
 msgid "_Redo"
 msgstr "Op_nieuw"
@@ -1077,6 +1080,9 @@ msgstr "Bewerken"
 
 msgid "Redo"
 msgstr "Opnieuw"
+
+msgid "Undo all"
+msgstr "Alles ongedaan maken"
 
 msgid "Copy"
 msgstr "Kopiëren"
@@ -2908,6 +2914,11 @@ msgstr ""
 msgid "Takes back the last page removed from the book."
 msgstr "Haalt de laatst uit het boek verwijderde pagina terug."
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr ""
+"Maakt alle wijzigingen aan de pagina’s ongedaan die ongedaan gemaakt kunnen "
+"worden."
+
 msgid "Removes again the page the last undo brought back."
 msgstr ""
 "Verwijdert opnieuw de pagina die de laatste ongedaanmaking terughaalde."
@@ -3766,6 +3777,12 @@ msgstr "Openen met"
 msgid "Books with errors"
 msgstr "Boeken met fouten"
 
+#
+# File: src/library.py, line: 876
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "Kon geen nieuwe collectie met de naam \"%s\" toevoegen."
+
 msgid "Books that cannot be read in full"
 msgstr "Boeken die niet volledig te lezen zijn"
 
@@ -3918,12 +3935,6 @@ msgstr "Nieuwe collectie toevoegen?"
 # File: src/library.py, line: 856
 msgid "Please enter a name for the new collection."
 msgstr "Voer een naam in voor de nieuwe collectie."
-
-#
-# File: src/library.py, line: 876
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "Kon geen nieuwe collectie met de naam \"%s\" toevoegen."
 
 #
 # File: src/library.py, line: 275
@@ -4128,6 +4139,9 @@ msgstr "Met submappen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "Undo _all"
+#~ msgstr "_Alles ongedaan maken"
 
 #~ msgid "The view as shown"
 #~ msgstr "De weergave zoals getoond"

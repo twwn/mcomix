@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -199,6 +199,9 @@ msgstr "Pašalinti iš archyvo"
 
 msgid "_Undo"
 msgstr "_Atšaukti"
+
+msgid "Undo a_ll"
+msgstr "Atšaukti _viską"
 
 msgid "_Redo"
 msgstr "A_tstatyti"
@@ -928,6 +931,9 @@ msgstr "Taisa"
 
 msgid "Redo"
 msgstr "Atstatyti"
+
+msgid "Undo all"
+msgstr "Atšaukti viską"
 
 msgid "Copy"
 msgstr "Kopijuoti"
@@ -2569,6 +2575,9 @@ msgstr "Atšaukia visų su CTRL ir spustelėjimu pasirinktų puslapių pasirinki
 msgid "Takes back the last page removed from the book."
 msgstr "Grąžina paskutinį iš knygos pašalintą puslapį."
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "Atšaukia visus puslapių pakeitimus, kuriuos galima atšaukti."
+
 msgid "Removes again the page the last undo brought back."
 msgstr "Vėl pašalina puslapį, kurį grąžino paskutinis atšaukimas."
 
@@ -3341,6 +3350,10 @@ msgstr "Atverti su"
 msgid "Books with errors"
 msgstr "Knygos su klaidomis"
 
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "Nepavyko pridėti naujos kolekcijos pavadinimu „%s“."
+
 msgid "Books that cannot be read in full"
 msgstr "Knygos, kurių nepavyksta perskaityti visų"
 
@@ -3468,10 +3481,6 @@ msgstr "Pridėti naują kolekciją?"
 
 msgid "Please enter a name for the new collection."
 msgstr "Įveskite naujos kolekcijos pavadinimą."
-
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "Nepavyko pridėti naujos kolekcijos pavadinimu „%s“."
 
 msgid "A collection by that name already exists."
 msgstr "Kolekcija tokiu pavadinimu jau yra."
@@ -3671,6 +3680,9 @@ msgstr "Su poaplankiais"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "Undo _all"
+#~ msgstr "Atšaukti _viską"
 
 #~ msgid "The view as shown"
 #~ msgstr "Rodinys, kaip rodomas"

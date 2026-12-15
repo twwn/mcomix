@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -200,6 +200,9 @@ msgstr "アーカイブファイルから削除"
 
 msgid "_Undo"
 msgstr "元に戻す(_U)"
+
+msgid "Undo a_ll"
+msgstr "すべて元に戻す(_L)"
 
 msgid "_Redo"
 msgstr "やり直す(_R)"
@@ -914,6 +917,9 @@ msgstr "編集"
 
 msgid "Redo"
 msgstr "やり直す"
+
+msgid "Undo all"
+msgstr "すべて元に戻す"
 
 msgid "Copy"
 msgstr "コピー"
@@ -2541,6 +2547,9 @@ msgstr "CTRL とクリックで選んだページをすべて選択解除しま�
 msgid "Takes back the last page removed from the book."
 msgstr "本から最後に取り除いたページを戻します。"
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "元に戻せるページの変更をすべて元に戻します。"
+
 msgid "Removes again the page the last undo brought back."
 msgstr "直前の取り消しで戻したページを、もう一度取り除きます。"
 
@@ -3283,6 +3292,10 @@ msgstr "外部プログラムで開く"
 msgid "Books with errors"
 msgstr "エラーのある本"
 
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "'%s' という新規コレクションを追加できませんでした。"
+
 msgid "Books that cannot be read in full"
 msgstr "すべては読み込めない本"
 
@@ -3399,10 +3412,6 @@ msgstr "新規コレクションを追加しますか?"
 
 msgid "Please enter a name for the new collection."
 msgstr "新規コレクションの名称を入力してください。"
-
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "'%s' という新規コレクションを追加できませんでした。"
 
 msgid "A collection by that name already exists."
 msgstr "その名前のコレクションは既に存在します。"
@@ -3590,6 +3599,9 @@ msgstr "サブディレクトリー含む"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid "Undo _all"
+#~ msgstr "すべて元に戻す(_A)"
 
 #~ msgid "The view as shown"
 #~ msgstr "表示されているとおり"

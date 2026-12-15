@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:06+0100\n"
+"POT-Creation-Date: 2026-12-15 23:44+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -237,6 +237,9 @@ msgstr "Usuń z archiwum"
 
 msgid "_Undo"
 msgstr "_Cofnij"
+
+msgid "Undo a_ll"
+msgstr "Cofnij _wszystko"
 
 msgid "_Redo"
 msgstr "P_onów"
@@ -1103,6 +1106,9 @@ msgstr "Edycja"
 
 msgid "Redo"
 msgstr "Ponów"
+
+msgid "Undo all"
+msgstr "Cofnij wszystko"
 
 msgid "Copy"
 msgstr "Skopiuj"
@@ -2975,6 +2981,9 @@ msgstr "Odznacza wszystkie strony wybrane klawiszem CTRL i kliknięciem."
 msgid "Takes back the last page removed from the book."
 msgstr "Przywraca ostatnią stronę usuniętą z książki."
 
+msgid "Takes back every change to the pages that can be undone."
+msgstr "Cofa wszystkie zmiany stron, które można cofnąć."
+
 msgid "Removes again the page the last undo brought back."
 msgstr "Ponownie usuwa stronę przywróconą przez ostatnie cofnięcie."
 
@@ -3850,6 +3859,12 @@ msgstr "Otwórz za pomocą"
 msgid "Books with errors"
 msgstr "Książki z błędami"
 
+#
+# File: src/library.py, line: 876
+#, python-format
+msgid "Could not add a new collection called '%s'."
+msgstr "Nie można dodać nowej kolekcji o nazwie „%s“."
+
 msgid "Books that cannot be read in full"
 msgstr "Książki, których nie da się odczytać w całości"
 
@@ -4006,12 +4021,6 @@ msgstr "Dodać nową kolekcję?"
 # File: src/library.py, line: 856
 msgid "Please enter a name for the new collection."
 msgstr "Proszę wstawić nazwę nowej kolekcji."
-
-#
-# File: src/library.py, line: 876
-#, python-format
-msgid "Could not add a new collection called '%s'."
-msgstr "Nie można dodać nowej kolekcji o nazwie „%s“."
 
 #
 # File: src/library.py, line: 275
@@ -4226,6 +4235,9 @@ msgstr "Z podkatalogami"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
+
+#~ msgid "Undo _all"
+#~ msgstr "Cofnij _wszystko"
 
 #~ msgid "The view as shown"
 #~ msgstr "Widok jak wyświetlany"
