@@ -1571,12 +1571,28 @@ class EditArchiveDialogTest(MComixTest):
         chooser = file_dialog_standing()
         self.assertEqual('open', chooser.kind)
         self.assertIsNone(chooser.title)
-        self.assertEqual('All images', chooser.filters[0].get_name())
+        self.assertEqual(['All images', 'Comment files'],
+                         [each.get_name() for each in chooser.filters[:2]])
         # Absolute on every system: Windows reads "/a.jpg" as "\\a.jpg".
         paths = [os.path.join(self.tmp_dir, name)
                  for name in ('a.jpg', 'b.png')]
         chooser.files_chosen(paths)
         self.assertEqual([paths], imported)
+
+
+    def test_import_offers_a_filter_that_shows_the_comment_files(self):
+        self.dialog._response(self.dialog, constants.RESPONSE_IMPORT)
+        pump()
+        chooser = file_dialog_standing()
+        comments = chooser.filters[1]
+        chooser.files_chosen([])
+        for name, wanted in (('info.txt', True), ('ComicInfo.XML', True),
+                             ('01.png', False)):
+            with self.subTest(name):
+                info = Gio.FileInfo()
+                info.set_name(name)
+                info.set_display_name(name)
+                self.assertEqual(wanted, comments.match(info))
 
 
 class SavedArchiveContentsTest(MainWindowLaterTest):

@@ -484,9 +484,15 @@ class _EditArchiveDialog(Dialog):
 
         elif response == constants.RESPONSE_IMPORT:
 
-            file_dialogs.ask(
-                self, file_dialogs.OPEN, self._import_files,
-                filters=file_dialogs.format_filters(images=True))
+            # The comment files have a filter of their own: the dialog
+            # takes them as it takes images (_importable()), but the
+            # chooser held only image filters, and so no way to pick one.
+            comments = Gtk.FileFilter(name=_('Comment files'))
+            file_dialogs.add_extensions(comments,
+                                        prefs['comment extensions'])
+            filters = file_dialogs.format_filters(images=True)
+            file_dialogs.ask(self, file_dialogs.OPEN, self._import_files,
+                             filters=filters[:1] + [comments] + filters[1:])
 
         elif response == Response.APPLY:
 
