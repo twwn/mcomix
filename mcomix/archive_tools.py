@@ -644,13 +644,17 @@ def get_archive_handler(path: str, mimetype: int | None = None) -> archive_base.
     return None
 
 
+#: What a write fails with once the disk, or the reader's share of it,
+#: has no room left: every write after it would fail the same way.
+NO_ROOM = frozenset((errno.ENOSPC, errno.EDQUOT))
+
 #: The errors of unpacking that say the disk or the system failed, and
 #: not the file being unpacked: a book that meets one is not written
 #: (webp_books) or checked (library.book_check), where one with a file
 #: that cannot be read is written without it, or told damaged.
-NOT_THE_FILE = frozenset((
-    errno.ENOSPC, errno.EDQUOT, errno.EACCES, errno.EPERM, errno.EROFS,
-    errno.EIO, errno.ENAMETOOLONG, errno.EMFILE, errno.ENFILE))
+NOT_THE_FILE = NO_ROOM | frozenset((
+    errno.EACCES, errno.EPERM, errno.EROFS, errno.EIO, errno.ENAMETOOLONG,
+    errno.EMFILE, errno.ENFILE))
 
 
 def extract_each(archive: archive_base.BaseArchive, names: list[str],

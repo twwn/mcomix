@@ -17,7 +17,6 @@ without unpacking the other hundred and ninety-nine first.
 """
 
 
-import errno
 import threading
 import traceback
 
@@ -31,13 +30,6 @@ from mcomix.worker_thread import WorkerThread
 from mcomix.i18n import _
 
 from collections.abc import Iterable, Sequence
-
-#: What a write answers with where the disk, or the reader's share of
-#: it, is full.  Windows has no EDQUOT.
-_NO_ROOM = frozenset(code for code in (errno.ENOSPC,
-                                       getattr(errno, 'EDQUOT', None))
-                     if code is not None)
-
 
 class Extractor:
 
@@ -280,7 +272,7 @@ class Extractor:
     def _tell_if_no_room(self, error: Exception) -> None:
         """unpacking_failed() if <error> says the disk is full."""
         if not (isinstance(error, OSError)
-                and error.errno in _NO_ROOM):
+                and error.errno in archive_tools.NO_ROOM):
             return
         with self._condition:
             if self._told_no_room:

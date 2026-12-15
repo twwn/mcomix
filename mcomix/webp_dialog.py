@@ -25,7 +25,6 @@ none of it.
 
 import collections
 import concurrent.futures
-import errno
 import math
 import os
 import shutil
@@ -35,6 +34,7 @@ import time
 from gi.repository import GLib, Gtk, Pango
 
 from mcomix import archive_packer
+from mcomix import archive_tools
 from mcomix import constants
 from mcomix import file_dialogs
 from mcomix import i18n
@@ -215,11 +215,6 @@ def left_line(reason: str, count: int) -> str:
         '%(count)d book left as it was: %(reason)s',
         '%(count)d books left as they were: %(reason)s',
         count) % {'count': count, 'reason': reason}
-
-
-#: What a write fails with once the disk has no room left for it, or the
-#: reader's quota none: every book after it would fail the same way.
-_NO_ROOM = frozenset((errno.ENOSPC, getattr(errno, 'EDQUOT', errno.ENOSPC)))
 
 
 def stopped_line(count: int) -> str:
@@ -430,7 +425,7 @@ class _ProgressDialog(WorkDialog):
                         {'archivefile': path, 'error': failure})
             # Each book after it would be unpacked only to fail the same
             # way, filling the folder it is unpacked in too.
-            if failure.errno in _NO_ROOM:
+            if failure.errno in archive_tools.NO_ROOM:
                 self._disk_full = True
         except Exception as failure:
             # A fault of MComix's own: uncaught, it ended the thread, and
