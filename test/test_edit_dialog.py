@@ -917,14 +917,10 @@ class EditArchiveDialogTest(MComixTest):
             widgets, 'display', return_value=unittest.mock.Mock(
                 get_clipboard=lambda: clipboard))
 
-    def test_pages_copied_go_on_the_clipboard_as_files(self):
-        self._load()
-        pages = self._pages()
-        handler = self.window.filehandler
-        self.assertTrue(wait_for(
-            lambda: all(handler.file_is_available(page) for page in pages)))
+    def _copy_selected(self):
+        """CTRL+C over the pages selected; the paths it put on the
+        clipboard."""
         area = self.dialog._image_area
-        area._grid.select_positions([0, 2])
         clipboard, patched = self._clipboard()
         listed = []
         made = Gdk.FileList.new_from_list
@@ -941,15 +937,25 @@ class EditArchiveDialogTest(MComixTest):
         self.assertTrue(clipboard.content.ref_formats().contain_gtype(
             Gdk.FileList))
         copied, = listed
+        return copied
+
+    def test_pages_copied_go_on_the_clipboard_as_files(self):
+        self._load()
+        pages = self._pages()
+        handler = self.window.filehandler
+        self.assertTrue(wait_for(
+            lambda: all(handler.file_is_available(page) for page in pages)))
+        self.dialog._image_area._grid.select_positions([0, 2])
+        copied = self._copy_selected()
         self.assertEqual([os.path.basename(pages[0]),
                           os.path.basename(pages[2])],
                          [os.path.basename(path) for path in copied])
         self.assertNotIn(pages[0], copied, 'the page\'s own file')
         self.assertEqual(pages, self._pages())
 
-    def test_files_pasted_go_in_after_the_page_selected(self):
-        self._load()
-        before = self._pages()
+    def _paste_after_the_first(self):
+        """CTRL+V with the first page selected and x.png, a file of the
+        test's folder, on the clipboard; that file."""
         source = os.path.join(self.tmp_dir, 'x.png')
         shutil.copyfile(get_testfile_path('images', 'blue.png'), source)
         files = Gdk.FileList.new_from_list([Gio.File.new_for_path(source)])
@@ -959,6 +965,12 @@ class EditArchiveDialogTest(MComixTest):
         with patched:
             self.assertEqual(Gdk.EVENT_STOP, area._key_press(
                 None, Gdk.KEY_v, 0, Gdk.ModifierType.CONTROL_MASK))
+        return source
+
+    def test_files_pasted_go_in_after_the_page_selected(self):
+        self._load()
+        before = self._pages()
+        source = self._paste_after_the_first()
         pages = self._pages()
         self.assertEqual(len(before) + 1, len(pages))
         self.assertEqual(before[:1] + before[1:], pages[:1] + pages[2:])
@@ -966,6 +978,17 @@ class EditArchiveDialogTest(MComixTest):
         self.assertNotEqual(source, pages[1], 'not a copy of its own')
         self.assertTrue(self.dialog.undo())
         self.assertEqual(before, self._pages())
+
+    def test_a_page_pasted_in_can_be_copied_out_again(self):
+        """A page brought into the editor is a file of its own, which the
+        book's handler does not list."""
+        self._load()
+        source = self._paste_after_the_first()
+        self.dialog._image_area._grid.select_only(1)
+        copied, = self._copy_selected()
+        self.assertEqual('x.png', os.path.basename(copied))
+        with open(source, 'rb') as one, open(copied, 'rb') as other:
+            self.assertEqual(one.read(), other.read())
 
     def test_a_picture_pasted_goes_in_at_the_end_as_a_png(self):
         """Such as a page Copy page put on the clipboard."""
