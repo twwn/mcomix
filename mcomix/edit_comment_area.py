@@ -107,6 +107,7 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
             action = Gio.SimpleAction.new(name, None)
             action.connect('activate', activated)
             actions.add_action(action)
+        self._actions = actions
         self.insert_action_group('commentarea', actions)
 
         model = Gio.Menu()
@@ -286,6 +287,15 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
             # in the list of pages beside this one.
             self._list.select_row(row, focus=True)
 
+        self._popup(x, y)
+
+    def _popup(self, x: float = 0, y: float = 0) -> None:
+        """Open the menu at (<x>, <y>) in the list, offering Rename and
+        Remove only where a file is selected: the keys open it with none,
+        and both then did nothing."""
+        selected = self._list.get_selected_row() is not None
+        for name in ('rename', 'remove'):
+            widgets.simple_action(self._actions, name).set_enabled(selected)
         widgets.popup_at(self._popup_menu, self._list, x, y)
 
     def _key_press(self, controller: Gtk.EventControllerKey, keyval: int,
@@ -294,7 +304,7 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         pages beside it."""
         if widgets.list_key(
                 keyval, state, self._remove_file, self._rename_file,
-                lambda: widgets.popup_at(self._popup_menu, self._list, 0, 0)):
+                self._popup):
             return Gdk.EVENT_STOP
         return Gdk.EVENT_PROPAGATE
 

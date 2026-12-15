@@ -656,6 +656,24 @@ class EditArchiveDialogTest(MComixTest):
         area._popup_menu.popdown()
         pump()
 
+    def test_the_comment_menu_offers_rename_and_remove_over_a_file(self):
+        """Opened from the keyboard with no file selected, both did
+        nothing."""
+        self._load()
+        area = self.dialog._comment_area
+        hold_open(area._popup_menu)
+        for selected in (False, True):
+            if selected:
+                area._list.select_row(next(area._list.each_row()))
+            area._key_press(None, Gdk.KEY_Menu, 0, Gdk.ModifierType(0))
+            pump()
+            area._popup_menu.popdown()
+            pump()
+            self.assertEqual(
+                [selected] * 2,
+                [area._actions.lookup_action(name).get_enabled()
+                 for name in ('rename', 'remove')])
+
     def test_f10_on_its_own_is_left_to_gtk_in_the_editor(self):
         area = self.dialog._image_area
         self.assertEqual(Gdk.EVENT_PROPAGATE,
