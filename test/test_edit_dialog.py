@@ -1717,6 +1717,44 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
                          self.window.imagehandler.get_image_files())
         self.assertTrue(actions.has_unsaved_changes())
 
+    def test_saved_over_the_open_book_no_page_is_left_picked_out(self):
+        """A page is selected in the editor by the click that drags it,
+        and the editor handed its selection to the window when it closed
+        after the save: the moved page came back outlined in red, picked
+        out to be removed from the book just written."""
+        area = self.dialog._image_area
+        if not area.get_file_listing():
+            self.dialog._load_original_files()
+            pump()
+        self.window.select_page(3)
+        grid = area._grid
+        grid.select_positions([0])
+        area._remove_pages()
+        last = len(area.get_file_listing()) - 1
+        grid.select_positions([last])
+        self.assertTrue(grid.move_items([last], 0, False, last))
+        self.assertTrue(area.selected_paths())
+        # Opened as the menu opens it, so that the save closes it.
+        edit_dialog._dialog = self.dialog
+
+        self.dialog._pack_archive(self.source)
+        pump()
+
+        self.assertEqual(set(), self.window.selected_pages)
+
+    def test_saved_under_another_name_the_window_keeps_its_picks(self):
+        """The open book is not the one written, so what the reader had
+        picked out in it stays, and the editor's selection is not added."""
+        area = self.dialog._image_area
+        if not area.get_file_listing():
+            self.dialog._load_original_files()
+            pump()
+        self.window.select_page(2)
+        area._grid.select_positions([0])
+        edit_dialog._dialog = self.dialog
+        self._saved()
+        self.assertEqual({2}, self.window.selected_pages)
+
     def test_with_webp_pages_a_mark_follows_its_page_to_the_new_name(self):
         """Stored as a WebP, a page is called something else again: what
         is kept by its name has to find it under that one, from the

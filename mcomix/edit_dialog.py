@@ -79,6 +79,8 @@ class _EditArchiveDialog(Dialog):
         #: What the editor last handed over - to the window with Apply,
         #: or to a new archive with Save As.  What it shows now, where
         #: it differs from this, is work that would go with the book.
+        # Whether closing picks the editor's selection out in the window.
+        self._carry_selection = True
         self._handed_over: "tuple[tuple[str, ...], tuple[tuple[str, str], ...]]" = ((), ())
 
         widgets.set_border(self, 4)
@@ -275,7 +277,7 @@ class _EditArchiveDialog(Dialog):
         # The archive may be the one being written over.
         self.file_handler.release_archive()
 
-        saved = False
+        saved = over_book = False
         try:
             written = archive_packer.write_archive(
                 archive_path,
@@ -296,6 +298,10 @@ class _EditArchiveDialog(Dialog):
                 webp_pages=prefs['png pages as webp when saving'])
             book = self.file_handler.get_path_to_base()
             replaces = replaces and book is not None
+            over_book = (not replaces
+                         and self.file_handler.archive_type is not None
+                         and book is not None and os.path.exists(book)
+                         and os.path.samefile(book, archive_path))
             if replaces:
                 # The book goes for good once the ZIP takes its place,
                 # so the ZIP is read back first.
@@ -309,9 +315,7 @@ class _EditArchiveDialog(Dialog):
                 assert book is not None
                 self._window.file_actions.replaced_by_zip(
                     book, archive_path, written)
-            elif (self.file_handler.archive_type is not None
-                    and book is not None and os.path.exists(book)
-                    and os.path.samefile(book, archive_path)):
+            elif over_book and book is not None:
                 # Written over the book that is open: its pages are
                 # called something else now, and what is kept by their
                 # names follows them, as it does when the window writes
@@ -336,6 +340,15 @@ class _EditArchiveDialog(Dialog):
             self._window.cursor_handler.set_busy(False)
 
         if saved:
+            # The pages the editor was opened for have been dealt with
+            # by the save, and what is selected in it now is mostly what
+            # a click to drag a page left selected: handed back, it
+            # would be picked out in the window to be taken out of the
+            # book just written.  Written over the open book, nothing
+            # the window had picked out is one of its pages any longer.
+            self._carry_selection = False
+            if replaces or over_book:
+                self._window.select_page_paths(())
             close_dialog()
             return
 
@@ -513,8 +526,11 @@ class _EditArchiveDialog(Dialog):
         # What is picked out here is picked out in the window when the
         # editor closes, whether the listing was applied or not: a
         # selection is not a change to the book, and carrying it back is
-        # what lets the two be used together.
-        self._window.select_page_paths(self._image_area.selected_paths())
+        # what lets the two be used together.  Not after a save, which
+        # has dealt with them (see _pack_archive()).
+        if self._carry_selection:
+            self._window.select_page_paths(
+                self._image_area.selected_paths())
         self._image_area.cleanup()
         # The snapshots hold the pages' entries, thumbnails and all, and
         # a closed editor is never collected (see _ImageArea.cleanup()).
