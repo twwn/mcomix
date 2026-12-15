@@ -18,7 +18,8 @@ import time
 
 from gi.repository import Gtk
 
-from . import MComixTest, pump, solid_pixbuf, wait_for
+from . import (MComixTest, pixels_of, pump, rendered, solid_pixbuf,
+               wait_for)
 
 from mcomix import image_tools
 from mcomix import thumbnail_list
@@ -653,5 +654,39 @@ class ThumbnailGridViewTest(_ViewTest):
             self.assertEqual(self.view.get_max_columns() - 1,
                              self._columns(), width)
 
+
+
+class BadgeTest(MComixTest):
+
+    """The badge a thumbnail carries, a bookmarked page's in the
+    sidebar, hangs from the top edge of the picture at its right."""
+
+    WHITE, RED = (255, 255, 255), (255, 0, 0)
+
+    def _drawn(self, width, height):
+        """A white thumbnail of <width> by <height> with a red badge of
+        12 by 16, drawn at its size."""
+        badged = thumbnail_list._Badged(
+            image_tools.pixbuf_to_texture(
+                solid_pixbuf(width, height, 0xffffffff)),
+            image_tools.pixbuf_to_texture(solid_pixbuf(12, 16, 0xff0000ff)))
+        return pixels_of(rendered(
+            self, lambda snapshot: badged.snapshot(snapshot, width, height),
+            (width, height)))
+
+    def test_the_badge_is_drawn_in_from_the_right_edge(self):
+        """At its own size, a quarter of its width in from the edge."""
+        pixels = self._drawn(60, 90)
+        self.assertEqual(self.RED, pixels[0][45])
+        self.assertEqual(self.RED, pixels[15][56])
+        self.assertEqual(self.WHITE, pixels[8][44])
+        self.assertEqual(self.WHITE, pixels[8][57])
+        self.assertEqual(self.WHITE, pixels[16][50])
+
+    def test_the_badge_takes_at_most_a_third_of_a_wide_picture(self):
+        pixels = self._drawn(24, 40)
+        row = [pixel == self.RED for pixel in pixels[2]]
+        self.assertEqual(8, row.count(True))
+        self.assertEqual(14, row.index(True))
 
 # vim: expandtab:sw=4:ts=4

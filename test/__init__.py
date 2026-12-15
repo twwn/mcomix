@@ -43,6 +43,8 @@ gi.require_version('PangoCairo', '1.0')
 gi.require_version('Gtk', '4.0')
 gi.require_version('Gdk', '4.0')
 gi.require_version('GdkPixbuf', '2.0')
+gi.require_version('Graphene', '1.0')
+gi.require_version('Gsk', '4.0')
 
 # Pin the temporary directory GLib hands out.
 
@@ -102,7 +104,7 @@ _SESSION_HOME = os.path.join(_SESSION_TMPDIR, 'home')
 os.makedirs(_SESSION_HOME, exist_ok=True)
 os.environ['HOME'] = _SESSION_HOME
 
-from gi.repository import GdkPixbuf, Gio, GLib, Gtk
+from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Graphene, Gsk, Gtk
 
 assert GLib.get_tmp_dir() == _SESSION_TMPDIR, GLib.get_tmp_dir()
 assert GLib.get_user_config_dir() == os.environ['XDG_CONFIG_HOME'], \
@@ -697,6 +699,32 @@ def pixel(pixbuf, x, y):
     channels = pixbuf.get_n_channels()
     offset = y * pixbuf.get_rowstride() + x * channels
     return tuple(pixbuf.get_pixels()[offset:offset + channels])
+
+
+def rendered(test, draw, size):
+    """Render what <draw> puts on a snapshot over a <size> field of
+    grey, and answer with the rendered texture."""
+    snapshot = Gtk.Snapshot()
+    field = Graphene.Rect().init(0, 0, *size)
+    grey = Gdk.RGBA()
+    grey.parse('#808080')
+    snapshot.append_color(grey, field)
+    draw(snapshot)
+    renderer = Gsk.CairoRenderer()
+    renderer.realize_for_display(Gdk.Display.get_default())
+    test.addCleanup(renderer.unrealize)
+    return renderer.render_texture(snapshot.to_node(), field)
+
+
+def pixels_of(texture):
+    """The texture's pixels, as rows of (red, green, blue)."""
+    downloader = Gdk.TextureDownloader.new(texture)
+    downloader.set_format(Gdk.MemoryFormat.R8G8B8)
+    data, stride = downloader.download_bytes()
+    data = data.get_data()
+    return [[tuple(data[y * stride + 3 * x:y * stride + 3 * x + 3])
+             for x in range(texture.get_width())]
+            for y in range(texture.get_height())]
 
 
 def solid_pixbuf(width, height, colour, has_alpha=False):

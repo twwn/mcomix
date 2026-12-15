@@ -11,10 +11,10 @@ import types
 from unittest import mock
 
 import cairo
-from gi.repository import Gdk, Graphene, Gsk, Gtk
+from gi.repository import Gtk
 from gi.repository import Pango
 
-from . import MComixTest
+from . import MComixTest, pixels_of, rendered
 
 from mcomix import osd
 from mcomix.osd import LeaveFullscreenButton, OnScreenDisplay, PageCounter
@@ -84,34 +84,10 @@ class DrawTest(MComixTest):
         layout = Gtk.Label().create_pango_layout(text)
         osd._draw_osd(layout, rect)
         self.assertEqual([OnScreenDisplay._OVERLAY], list(overlays))
-        return self._render(overlays[OnScreenDisplay._OVERLAY], size)
-
-    def _render(self, draw, size):
-        """Render what <draw> puts on a snapshot over a <size> field of
-        grey, and answer with the rendered texture."""
-        snapshot = Gtk.Snapshot()
-        field = Graphene.Rect().init(0, 0, *size)
-        grey = Gdk.RGBA()
-        grey.parse('#808080')
-        snapshot.append_color(grey, field)
-        draw(snapshot)
-        renderer = Gsk.CairoRenderer()
-        renderer.realize_for_display(Gdk.Display.get_default())
-        self.addCleanup(renderer.unrealize)
-        return renderer.render_texture(snapshot.to_node(), field)
-
-    def _pixels(self, texture):
-        """The texture's pixels, as rows of (red, green, blue)."""
-        downloader = Gdk.TextureDownloader.new(texture)
-        downloader.set_format(Gdk.MemoryFormat.R8G8B8)
-        data, stride = downloader.download_bytes()
-        data = data.get_data()
-        return [[tuple(data[y * stride + 3 * x:y * stride + 3 * x + 3])
-                 for x in range(texture.get_width())]
-                for y in range(texture.get_height())]
+        return rendered(self, overlays[OnScreenDisplay._OVERLAY], size)
 
     def test_the_box_is_black_and_drawn_where_it_is_asked(self):
-        pixels = self._pixels(self._rendered('', (20, 30, 100, 40)))
+        pixels = pixels_of(self._rendered('', (20, 30, 100, 40)))
         self.assertEqual((0, 0, 0), pixels[31][21])
         self.assertEqual((0, 0, 0), pixels[68][118])
         self.assertEqual((128, 128, 128), pixels[29][21])
@@ -126,7 +102,7 @@ class DrawTest(MComixTest):
             get_visible_area_size=lambda: (200, 100),
             scroll_offset=lambda: (0, 0)))
         layout = Gtk.Label().create_pango_layout('')
-        pixels = self._pixels(self._render(
+        pixels = pixels_of(rendered(self, 
             lambda snapshot: counter._draw(snapshot, layout), (200, 100)))
         for value in pixels[100 - PageCounter._MARGIN - 3][
                 200 - PageCounter._MARGIN - 3]:
@@ -138,7 +114,7 @@ class DrawTest(MComixTest):
         # The drawing is clipped to the box, so text laid out anywhere
         # but at the box would not show at all: the box stands well
         # away from the origin for that to tell.
-        pixels = self._pixels(self._rendered('MMMM', (100, 30, 90, 60)))
+        pixels = pixels_of(self._rendered('MMMM', (100, 30, 90, 60)))
         # Near white rather than white: how much of a glyph comes out
         # at full white is the font renderer's to decide.
         white = [(x, y) for y, row in enumerate(pixels)
