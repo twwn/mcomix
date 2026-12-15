@@ -27,14 +27,13 @@ from gi.repository import Gio, GLib
 from mcomix import log
 
 
-def call_soon[*Ts](function: Callable[[*Ts], object], *args: *Ts,
-                   priority: int = GLib.PRIORITY_DEFAULT_IDLE) -> None:
+def call_soon[*Ts](function: Callable[[*Ts], object], *args: *Ts) -> None:
     """Call <function> with <args> once, from the main loop, when it is
-    next idle at <priority>."""
+    next idle."""
     def once() -> bool:
         function(*args)
         return GLib.SOURCE_REMOVE
-    GLib.idle_add(once, priority=priority)
+    GLib.idle_add(once)
 
 
 Numeric = TypeVar('Numeric', int, float)

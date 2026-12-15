@@ -197,8 +197,7 @@ def _opened(path: str, repack: bool = False
     return archive, archive_type, unwritable
 
 
-def survey(path: str, shrink: page_shrink.Shrink, stop: threading.Event,
-           progress: Callable[[float], None] = _ignore_progress
+def survey(path: str, shrink: page_shrink.Shrink, stop: threading.Event
            ) -> Surveyed:
     """How many pages of the archive at <path> are over the limit of
     <shrink>, and roughly how much room shrinking them would save, told
@@ -213,7 +212,7 @@ def survey(path: str, shrink: page_shrink.Shrink, stop: threading.Event,
     book = os.path.join(directory, 'book')
     try:
         try:
-            pages = _unpack(archive, book, stop, progress, unwritable,
+            pages = _unpack(archive, book, stop, _ignore_progress, unwritable,
                             any_page=_('no page over the limit'))[0]
         finally:
             archive.close()
