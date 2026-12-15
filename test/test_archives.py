@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import threading
 import time
 import unittest
 import unittest.mock
@@ -19,7 +20,7 @@ import warnings
 import zipfile
 import zlib
 
-from . import (MComixTest, NORMAL_ZIP, get_testfile_path,
+from . import (MComixTest, NORMAL_ZIP, copy_rar_set, get_testfile_path,
                held_by_another_process, posix_byte_names, removal_held_once)
 
 try:
@@ -466,6 +467,82 @@ class RarStarNameTest(MComixTest):
     def test_left_out_without_either(self):
         with self.assertLogs(level='WARNING'):
             self.assertIsNone(self._extract(unrar=False, sevenzip=False))
+
+
+class RarHandlerEndsTest(MComixTest):
+
+    """Where libunrar's handler stops looking instead of going round
+    without end."""
+
+    def setUp(self):
+        super().setUp()
+        if not rar.RarArchive.is_available():
+            self.skipTest('libunrar is not installed')
+
+    def test_a_member_that_is_not_there_is_looked_for_twice(self):
+        """Once from where the last read left off and once from the
+        start, which is where a member out of order is found."""
+        path = copy_rar_set(self.tmp_dir)[0]
+        archive = rar.RarArchive(path)
+        destination = os.path.join(self.tmp_dir, 'out')
+        opened = []
+        reopen = archive._open
+
+        def open_again():
+            # A handler that goes round without end fails here instead.
+            opened.append(None)
+            self.assertLess(len(opened), 4, 'the archive is read again and again')
+            reopen()
+
+        try:
+            with unittest.mock.patch.object(archive, '_open', open_again):
+                archive.extract('missing.png', destination)
+            self.assertEqual(2, len(opened))
+            archive.extract('01.png', destination)
+        finally:
+            archive.close()
+        self.assertEqual(['01.png'], os.listdir(destination))
+
+    def test_the_pages_before_a_missing_volume_are_read(self):
+        """libunrar asks for a volume of the set that is not there, and
+        answered "go on" asks again without end: the handler gives up
+        on the rest of the set instead."""
+        whole = copy_rar_set(os.path.join(self.tmp_dir, 'whole'))[0]
+        first = copy_rar_set(os.path.join(self.tmp_dir, 'gap'),
+                             parts=(1, 3))[0]
+        destination = os.path.join(self.tmp_dir, 'out')
+        found = {}
+
+        def read():
+            archive = rar.RarArchive(first)
+            try:
+                found['listed'] = archive.list_contents()
+                archive.extract('01.png', destination)
+                try:
+                    archive.extract('02.jpg', destination)
+                except rar.UnrarException:
+                    found['refused'] = '02.jpg'
+            finally:
+                archive.close()
+
+        # On a thread of its own, since a handler that loops does not
+        # come back.
+        reader = threading.Thread(target=read, daemon=True)
+        with self.assertLogs(level='WARNING'):
+            reader.start()
+            reader.join(20)
+        self.assertFalse(reader.is_alive(),
+                         'the missing volume was asked for without end')
+        self.assertEqual({'listed': ['01.png', '02.jpg'],
+                          'refused': '02.jpg'}, found)
+        reference = os.path.join(self.tmp_dir, 'reference')
+        archive = rar.RarArchive(whole)
+        try:
+            archive.extract('01.png', reference)
+        finally:
+            archive.close()
+        self.assertEqual(md5(os.path.join(reference, '01.png')),
+                         md5(os.path.join(destination, '01.png')))
 
 
 class WildcardNameTest(MComixTest):
