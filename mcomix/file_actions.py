@@ -727,7 +727,30 @@ class FileActions:
                                     0 if copy in listing else degrees)
         self._window.selected_pages = {number for number in self._window.selected_pages
                                if number <= len(listing)}
+        self._window.swap_page = self._marked_after(listing)
         self._window.pages_replaced(listing, page)
+
+    def _marked_after(self, listing: list[str]) -> "int | None":
+        """The number the page marked to be swapped has in <listing>.
+
+        The mark is on a picture, not on a number: a page taken out in
+        front of it, an undo, or a new order from the archive editor
+        would otherwise leave it on whatever page came to stand there,
+        and the next swap would move that one.  A page whose file was
+        replaced where it stands (renamed, or turned) keeps it; a page
+        that has gone takes it with it.
+        """
+        marked = self._window.swap_page
+        current = self._window.imagehandler.get_image_files()
+        if marked is None or not 0 < marked <= len(current):
+            return None
+        path = current[marked - 1]
+        if path in listing:
+            return listing.index(path) + 1
+        if (len(listing) == len(current)
+                and listing[marked - 1] not in current):
+            return marked
+        return None
 
     # -- Writing the book back over the archive it came from --------------
 

@@ -6037,6 +6037,28 @@ class MainWindowTest(MComixTest):
         self.assertEqual(self._pages(),
                          [before[2], before[1], before[0]] + before[3:])
 
+    def test_the_swap_mark_follows_its_page(self):
+        """A page taken out in front of the marked one moves it up; the
+        mark goes with the picture, not with the number."""
+        before = self._ready()
+        self.window.mark_for_swap(3)
+        with self._quietly():
+            self.assertTrue(self.window.file_actions.remove_pages({1}))
+        self._pump()
+        self.assertEqual(2, self.window.swap_page)
+        with self._quietly():
+            self.window.file_actions.undo()
+        self._pump()
+        self.assertEqual(3, self.window.swap_page)
+        with self._quietly():
+            self.window.file_actions.apply_listing(before[2:] + before[:2])
+        self._pump()
+        self.assertEqual(1, self.window.swap_page)
+        with self._quietly():
+            self.assertTrue(self.window.file_actions.remove_pages({1}))
+        self._pump()
+        self.assertIsNone(self.window.swap_page, 'a mark on a page gone')
+
     def test_marking_the_marked_page_again_takes_the_mark_off(self):
         before = self._ready()
         self.window.mark_for_swap(2)

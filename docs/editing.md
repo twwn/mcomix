@@ -23,7 +23,7 @@ The archive on disk is untouched until the changes are written.
   - Where the picture's size lets them, its compressed blocks are turned with `jpegtran` ([Install](install.md#requirements); the Windows packages and the Flatpak bring it). Otherwise only its Exif orientation tag is turned; with "Automatically rotate images according to their metadata" off MComix would not show that turn, so it refuses and says why.
   - In a folder of images the file is written at once. In an archive the page is turned for the next save, and "Edit → Undo" gives back the page and its turn.
   - Not offered for other formats, in an archive MComix cannot write, with "Keep transformation" on, or in continuous mode.
-- CTRL+SHIFT and a click, on a page or its thumbnail, marks that page, drawn with a dashed outline; the next such click swaps the two. Clicking the marked page again unmarks it.
+- CTRL+SHIFT and a click, on a page or its thumbnail, marks that page, drawn with a dashed outline; the next such click swaps the two. Clicking the marked page again unmarks it. The mark stays on its picture when other pages are taken out, put back or reordered, and goes with it when it is taken out.
   The same keys drag one page onto the other, in double page mode or among the thumbnails.
 - "Delete page", in the page's menu, removes that page; "Edit → Undo" puts it back.
 - CTRL and a click, on a page or its thumbnail, picks that page out (outlined in red, in the thumbnails too); again puts it back.
