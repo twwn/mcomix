@@ -391,6 +391,62 @@ class NoRoomTest(_ExtractorTest):
     def test_another_error_is_not_said_to_be_a_full_folder(self):
         self.assertEqual([], self._unpack(errno.EIO, False))
 
+    def test_the_next_book_in_the_full_folder_is_said_too(self):
+        """The extractor is the window's, set up again for each book:
+        only the first book to meet the full folder was said to."""
+        self._unpack(errno.ENOSPC, False)
+        self.extractor.close()
+        self.extractor.setup(NORMAL_ZIP, self.destination)
+        self.assertTrue(wait_for(
+            lambda: self.extractor.get_files() is not None, seconds=20))
+        self._assert_said_once(self._unpack(errno.ENOSPC, False))
+
+
+class PageTurnTest(_ExtractorTest):
+
+    """A page asked for while others are being unpacked comes next.
+
+    The reader who jumps to the last page of a big archive would
+    otherwise wait for every page queued before it."""
+
+    def _second_out(self, asked):
+        """The name unpacked second when <asked> is the list given once
+        the first file is being unpacked, one thread at a time."""
+        prefs['max extract threads'] = 1
+        names = sorted(self.MEMBERS)
+        order = []
+        holding = threading.Event()
+        go_on = threading.Event()
+        self.addCleanup(go_on.set)
+        extract_file = archive_extractor.Extractor._extract_file
+
+        def held(extractor, name):
+            order.append(name)
+            if len(order) == 1:
+                holding.set()
+                go_on.wait(10)
+            extract_file(extractor, name)
+
+        with unittest.mock.patch.object(archive_extractor.Extractor,
+                                        '_extract_file', held):
+            self.extractor.set_files(names)
+            self.extractor.extract()
+            self.assertTrue(holding.wait(10), 'nothing was unpacked')
+            self.extractor.set_files(asked)
+            go_on.set()
+            self.assertTrue(wait_for(
+                lambda: self.extractor.is_ready(asked[0]), seconds=20))
+        return order[1]
+
+    def test_the_page_turned_to_is_unpacked_next(self):
+        names = sorted(self.MEMBERS)
+        last = names[-1]
+        self.assertEqual(last, self._second_out([last] + names[:-1]))
+
+    def test_a_page_turned_to_alone_is_unpacked_next(self):
+        last = sorted(self.MEMBERS)[-1]
+        self.assertEqual(last, self._second_out([last]))
+
 
 class ShortBatchTest(_ExtractorTest):
 
