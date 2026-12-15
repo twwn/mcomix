@@ -172,6 +172,32 @@ class ArchiveToolsTest(MComixTest):
                     volume_file.write(header(flags))
                 self.assertEqual(later, archive_tools.is_later_volume(path))
 
+    def test_a_rar_head_read_as_far_as_its_main_header(self):
+        """RAR 5 gives the archive flags after the header's own, and
+        after the sizes of an extra and a data area where the header
+        says it has them; a head whose first header is not the main
+        archive header, or which is cut short, is no later volume."""
+        rar5 = b'Rar!\x1a\x07\x01\x00' + bytes(4)
+        rar4 = b'Rar!\x1a\x07\x00' + bytes(2)
+        for name, head, later in (
+                # Size, type 1, flags 3, the two areas' sizes, then the
+                # archive flags: a volume, with its number, 1.
+                ('RAR 5 with both areas', rar5 + b'\x08\x01\x03\x05\x00\x03\x01'
+                 + bytes(8), True),
+                ('RAR 5 first volume with both areas',
+                 rar5 + b'\x08\x01\x03\x05\x00\x01' + bytes(8), False),
+                ('RAR 5 file header first',
+                 rar5 + b'\x08\x02\x00\x03\x01' + bytes(8), False),
+                ('RAR 5 cut short', rar5 + b'\x08\x01\x03', False),
+                ('RAR 4 file header first',
+                 rar4 + b'\x74\x11\x00\x0d\x00' + bytes(6), False),
+                ('RAR 4 cut short', rar4, False)):
+            with self.subTest(name):
+                path = os.path.join(self.tmp_dir, 'set.part2.rar')
+                with open(path, 'wb') as volume_file:
+                    volume_file.write(head)
+                self.assertEqual(later, archive_tools.is_later_volume(path))
+
     def _later_rar_4_volume(self, name, later=True, age=3600):
         """A RAR 4 main header, of a later volume or a first one, written
         <age> seconds ago."""
