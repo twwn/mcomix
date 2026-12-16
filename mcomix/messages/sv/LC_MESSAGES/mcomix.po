@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:51+0100\n"
+"POT-Creation-Date: 2026-12-16 17:13+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -308,6 +308,19 @@ msgstr "Originalfilerna har inte tagits bort."
 msgid "Save as a ZIP archive"
 msgstr "Spara som ZIP-arkiv"
 
+msgid "Close the archive editor?"
+msgstr "Stänga arkivredigeraren?"
+
+msgid ""
+"The editor holds changes that have not been applied or saved. They are lost "
+"when it closes."
+msgstr ""
+"Redigeraren har ändringar som varken tillämpats eller sparats. De går "
+"förlorade när den stängs."
+
+msgid "_Go on editing"
+msgstr "_Fortsätt redigera"
+
 msgid "Close the book the archive editor is working on?"
 msgstr "Stänga boken som arkivredigeraren arbetar med?"
 
@@ -317,9 +330,6 @@ msgid ""
 msgstr ""
 "Redigeraren har ändringar som varken tillämpats eller sparats. De följer med "
 "boken."
-
-msgid "_Go on editing"
-msgstr "_Fortsätt redigera"
 
 msgid "_Close the book"
 msgstr "_Stäng boken"

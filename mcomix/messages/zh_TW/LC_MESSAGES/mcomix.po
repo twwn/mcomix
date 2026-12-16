@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:51+0100\n"
+"POT-Creation-Date: 2026-12-16 17:13+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -249,6 +249,17 @@ msgstr "原始檔案沒有被移除。"
 msgid "Save as a ZIP archive"
 msgstr "另存為 ZIP 壓縮檔"
 
+msgid "Close the archive editor?"
+msgstr "要關閉壓縮檔編輯器嗎？"
+
+msgid ""
+"The editor holds changes that have not been applied or saved. They are lost "
+"when it closes."
+msgstr "編輯器中有尚未套用也未儲存的變更。關閉後它們會遺失。"
+
+msgid "_Go on editing"
+msgstr "繼續編輯(_G)"
+
 msgid "Close the book the archive editor is working on?"
 msgstr "要關閉壓縮檔編輯器正在處理的書嗎？"
 
@@ -256,9 +267,6 @@ msgid ""
 "The editor holds changes that have not been applied or saved. They go with "
 "the book."
 msgstr "編輯器中有尚未套用也未儲存的變更。它們會隨書一起消失。"
-
-msgid "_Go on editing"
-msgstr "繼續編輯(_G)"
 
 msgid "_Close the book"
 msgstr "關閉這本書(_C)"

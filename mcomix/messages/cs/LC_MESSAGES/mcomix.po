@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:51+0100\n"
+"POT-Creation-Date: 2026-12-16 17:13+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -301,6 +301,17 @@ msgstr "Původní soubory nebyly odstraněny."
 msgid "Save as a ZIP archive"
 msgstr "Uložit jako archiv ZIP"
 
+msgid "Close the archive editor?"
+msgstr "Zavřít editor archivu?"
+
+msgid ""
+"The editor holds changes that have not been applied or saved. They are lost "
+"when it closes."
+msgstr "Editor má změny, které nebyly použity ani uloženy. Při zavření zmizí."
+
+msgid "_Go on editing"
+msgstr "_Pokračovat v úpravách"
+
 msgid "Close the book the archive editor is working on?"
 msgstr "Zavřít knihu, na které pracuje editor archivu?"
 
@@ -309,9 +320,6 @@ msgid ""
 "the book."
 msgstr ""
 "Editor má změny, které nebyly použity ani uloženy. Zmizí spolu s knihou."
-
-msgid "_Go on editing"
-msgstr "_Pokračovat v úpravách"
 
 msgid "_Close the book"
 msgstr "Zavří_t knihu"

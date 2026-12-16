@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:51+0100\n"
+"POT-Creation-Date: 2026-12-16 17:13+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -310,6 +310,19 @@ msgstr "Оригинальные файлы не были удалены."
 msgid "Save as a ZIP archive"
 msgstr "Сохранить как архив ZIP"
 
+msgid "Close the archive editor?"
+msgstr "Закрыть редактор архива?"
+
+msgid ""
+"The editor holds changes that have not been applied or saved. They are lost "
+"when it closes."
+msgstr ""
+"В редакторе есть изменения, которые не были ни применены, ни сохранены. Они "
+"пропадут при закрытии."
+
+msgid "_Go on editing"
+msgstr "_Продолжить правку"
+
 msgid "Close the book the archive editor is working on?"
 msgstr "Закрыть книгу, над которой работает редактор архива?"
 
@@ -319,9 +332,6 @@ msgid ""
 msgstr ""
 "В редакторе есть изменения, которые не были ни применены, ни сохранены. Они "
 "уйдут вместе с книгой."
-
-msgid "_Go on editing"
-msgstr "_Продолжить правку"
 
 msgid "_Close the book"
 msgstr "_Закрыть книгу"

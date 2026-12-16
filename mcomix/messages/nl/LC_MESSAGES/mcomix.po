@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:51+0100\n"
+"POT-Creation-Date: 2026-12-16 17:13+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -287,6 +287,19 @@ msgstr "De oorspronkelijke bestanden zijn niet verwijderd."
 msgid "Save as a ZIP archive"
 msgstr "Opslaan als ZIP-archief"
 
+msgid "Close the archive editor?"
+msgstr "De archiefbewerker sluiten?"
+
+msgid ""
+"The editor holds changes that have not been applied or saved. They are lost "
+"when it closes."
+msgstr ""
+"De bewerker heeft wijzigingen die niet zijn toegepast of opgeslagen. Ze gaan "
+"verloren bij het sluiten."
+
+msgid "_Go on editing"
+msgstr "_Verder bewerken"
+
 msgid "Close the book the archive editor is working on?"
 msgstr "Het boek sluiten waaraan de archiefbewerker werkt?"
 
@@ -296,9 +309,6 @@ msgid ""
 msgstr ""
 "De bewerker heeft wijzigingen die niet zijn toegepast of opgeslagen. Ze gaan "
 "met het boek mee."
-
-msgid "_Go on editing"
-msgstr "_Verder bewerken"
 
 msgid "_Close the book"
 msgstr "Boek _sluiten"

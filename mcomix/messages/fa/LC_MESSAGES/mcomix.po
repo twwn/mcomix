@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:51+0100\n"
+"POT-Creation-Date: 2026-12-16 17:13+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -286,6 +286,19 @@ msgstr "پرونده‌های اصلی برداشته نشده‌اند."
 msgid "Save as a ZIP archive"
 msgstr "ذخیره به‌صورت بایگانی ZIP"
 
+msgid "Close the archive editor?"
+msgstr "ویرایشگر بایگانی بسته شود؟"
+
+msgid ""
+"The editor holds changes that have not been applied or saved. They are lost "
+"when it closes."
+msgstr ""
+"ویرایشگر تغییرهایی دارد که نه اعمال شده‌اند و نه ذخیره. با بسته شدن آن از دست "
+"می‌روند."
+
+msgid "_Go on editing"
+msgstr "_ادامهٔ ویرایش"
+
 msgid "Close the book the archive editor is working on?"
 msgstr "کتابی که ویرایشگر بایگانی روی آن کار می‌کند بسته شود؟"
 
@@ -294,9 +307,6 @@ msgid ""
 "the book."
 msgstr ""
 "ویرایشگر تغییرهایی دارد که نه اعمال شده‌اند و نه ذخیره. با کتاب از دست می‌روند."
-
-msgid "_Go on editing"
-msgstr "_ادامهٔ ویرایش"
 
 msgid "_Close the book"
 msgstr "_بستن کتاب"

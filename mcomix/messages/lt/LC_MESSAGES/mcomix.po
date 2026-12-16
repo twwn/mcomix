@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:51+0100\n"
+"POT-Creation-Date: 2026-12-16 17:13+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -251,6 +251,19 @@ msgstr "Pradiniai failai nepašalinti."
 msgid "Save as a ZIP archive"
 msgstr "Įrašyti kaip ZIP archyvą"
 
+msgid "Close the archive editor?"
+msgstr "Užverti archyvo rengyklę?"
+
+msgid ""
+"The editor holds changes that have not been applied or saved. They are lost "
+"when it closes."
+msgstr ""
+"Rengyklėje yra pakeitimų, kurie nebuvo nei pritaikyti, nei įrašyti. Jie "
+"dings, kai rengyklė bus užverta."
+
+msgid "_Go on editing"
+msgstr "_Tęsti redagavimą"
+
 msgid "Close the book the archive editor is working on?"
 msgstr "Užverti knygą, su kuria dirba archyvo rengyklė?"
 
@@ -260,9 +273,6 @@ msgid ""
 msgstr ""
 "Rengyklėje yra pakeitimų, kurie nebuvo nei pritaikyti, nei įrašyti. Jie "
 "dings kartu su knyga."
-
-msgid "_Go on editing"
-msgstr "_Tęsti redagavimą"
 
 msgid "_Close the book"
 msgstr "_Užverti knygą"

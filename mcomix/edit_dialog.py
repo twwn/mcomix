@@ -56,6 +56,10 @@ class _EditArchiveDialog(Dialog):
     result can be saved as a ZIP archive.
     """
 
+    # Closing the window is answered DELETE_EVENT, and the editor decides
+    # whether it goes: at once, or after asking about work it holds.
+    stays_until_destroyed = True
+
     def __init__(self, window: "main.MainWindow") -> None:
         super().__init__(
             title=_('Edit archive'), transient_for=window, modal=True)
@@ -530,7 +534,40 @@ class _EditArchiveDialog(Dialog):
             self._handed_over = self._contents()
 
         else:
-            close_dialog()
+            self._cancelled()
+
+    def _cancelled(self) -> None:
+        """Cancel, Escape and the window's close: the editor goes, unless
+        it holds work that nothing has applied.  That work was made
+        nowhere else and no undo brings it back once the editor is gone,
+        so the question is asked first, as a click on Cancel would
+        otherwise throw it away unasked.
+        """
+        if not self.changes_not_applied():
+            self._close_now()
+            return
+
+        def answered(response: int) -> None:
+            if response == Response.YES:
+                self._close_now()
+
+        dialog = message_dialog.MessageDialog(
+            self, modal=True, buttons=Gtk.ButtonsType.NONE)
+        dialog.set_text(
+            _('Close the archive editor?'),
+            _('The editor holds changes that have not been applied or '
+              'saved. They are lost when it closes.'))
+        # Going on is the answer that changes nothing, so it is the one
+        # the keyboard's Enter presses.
+        dialog.add_confirmation_buttons(_('_Go on editing'), Response.NO,
+                                        _('_Close'), Response.YES)
+        dialog.run_async(answered)
+
+    def _close_now(self) -> None:
+        """Let the editor go: the menu no longer opens it, and it lets
+        go of its thumbnails and snapshots."""
+        _forget_dialog(self)
+        self.destroy()
 
     def destroy(self) -> None:
         self._image_area.cleanup()

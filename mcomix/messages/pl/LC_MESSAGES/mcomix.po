@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:51+0100\n"
+"POT-Creation-Date: 2026-12-16 17:13+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -304,6 +304,19 @@ msgstr "Oryginalne pliki nie zostały usunięte."
 msgid "Save as a ZIP archive"
 msgstr "Zapisz jako archiwum ZIP"
 
+msgid "Close the archive editor?"
+msgstr "Zamknąć edytor archiwum?"
+
+msgid ""
+"The editor holds changes that have not been applied or saved. They are lost "
+"when it closes."
+msgstr ""
+"Edytor ma zmiany, których nie zastosowano ani nie zapisano. Przepadną po "
+"zamknięciu."
+
+msgid "_Go on editing"
+msgstr "_Kontynuuj edycję"
+
 msgid "Close the book the archive editor is working on?"
 msgstr "Zamknąć książkę, nad którą pracuje edytor archiwum?"
 
@@ -313,9 +326,6 @@ msgid ""
 msgstr ""
 "Edytor ma zmiany, których nie zastosowano ani nie zapisano. Przepadną razem "
 "z książką."
-
-msgid "_Go on editing"
-msgstr "_Kontynuuj edycję"
 
 msgid "_Close the book"
 msgstr "_Zamknij książkę"

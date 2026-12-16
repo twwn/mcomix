@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:51+0100\n"
+"POT-Creation-Date: 2026-12-16 17:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -45,7 +45,7 @@ msgid "! Extraction error: %s"
 msgstr ""
 
 #: mcomix/archive_extractor.py:452 mcomix/archive_tools.py:255
-#: mcomix/book_store.py:66 mcomix/book_store.py:71 mcomix/edit_dialog.py:469
+#: mcomix/book_store.py:66 mcomix/book_store.py:71 mcomix/edit_dialog.py:477
 #: mcomix/edit_image_area.py:283 mcomix/image_tools.py:521
 #, python-format
 msgid "! Could not read %s"
@@ -108,7 +108,7 @@ msgstr ""
 msgid "_No"
 msgstr ""
 
-#: mcomix/bookmark_backend.py:513 mcomix/edit_dialog.py:67
+#: mcomix/bookmark_backend.py:513 mcomix/edit_dialog.py:71
 #: mcomix/file_actions.py:995 mcomix/file_actions.py:1548
 #: mcomix/file_actions.py:1732 mcomix/file_actions.py:2159
 #: mcomix/file_chooser_base_dialog.py:231
@@ -165,11 +165,11 @@ msgid "_Remove"
 msgstr ""
 
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
-#: mcomix/message_dialog.py:26 mcomix/preferences_dialog.py:110
-#: mcomix/properties_dialog.py:37 mcomix/shrink_dialog.py:357
-#: mcomix/webp_dialog.py:595 mcomix/library/book_check_dialog.py:166
-#: mcomix/library/book_properties.py:79 mcomix/library/duplicates_dialog.py:427
-#: mcomix/library/watchlist.py:41
+#: mcomix/edit_dialog.py:563 mcomix/message_dialog.py:26
+#: mcomix/preferences_dialog.py:110 mcomix/properties_dialog.py:37
+#: mcomix/shrink_dialog.py:357 mcomix/webp_dialog.py:595
+#: mcomix/library/book_check_dialog.py:166 mcomix/library/book_properties.py:79
+#: mcomix/library/duplicates_dialog.py:427 mcomix/library/watchlist.py:41
 msgid "_Close"
 msgstr ""
 
@@ -292,63 +292,73 @@ msgstr ""
 msgid "Please enter a new name for this file."
 msgstr ""
 
-#: mcomix/edit_dialog.py:61 mcomix/keybindings.py:179
+#: mcomix/edit_dialog.py:65 mcomix/keybindings.py:179
 msgid "Edit archive"
 msgstr ""
 
-#: mcomix/edit_dialog.py:65
+#: mcomix/edit_dialog.py:69
 msgid "_Import"
 msgstr ""
 
-#: mcomix/edit_dialog.py:68
+#: mcomix/edit_dialog.py:72
 msgid "Save _As"
 msgstr ""
 
-#: mcomix/edit_dialog.py:69
+#: mcomix/edit_dialog.py:73
 msgid "A_pply"
 msgstr ""
 
-#: mcomix/edit_dialog.py:114 mcomix/preferences_dialog.py:501
+#: mcomix/edit_dialog.py:118 mcomix/preferences_dialog.py:501
 msgid "Images"
 msgstr ""
 
-#: mcomix/edit_dialog.py:115 mcomix/edit_dialog.py:506
+#: mcomix/edit_dialog.py:119 mcomix/edit_dialog.py:514
 msgid "Comment files"
 msgstr ""
 
-#: mcomix/edit_dialog.py:335 mcomix/file_actions.py:1079
+#: mcomix/edit_dialog.py:343 mcomix/file_actions.py:1079
 #: mcomix/webp_dialog.py:423
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr ""
 
-#: mcomix/edit_dialog.py:352 mcomix/file_actions.py:1084
+#: mcomix/edit_dialog.py:360 mcomix/file_actions.py:1084
 msgid "The new archive could not be saved!"
 msgstr ""
 
-#: mcomix/edit_dialog.py:353 mcomix/file_actions.py:1085
+#: mcomix/edit_dialog.py:361 mcomix/file_actions.py:1085
 msgid "The original files have not been removed."
 msgstr ""
 
-#: mcomix/edit_dialog.py:496
+#: mcomix/edit_dialog.py:504
 msgid "Save as a ZIP archive"
 msgstr ""
 
-#: mcomix/edit_dialog.py:575
+#: mcomix/edit_dialog.py:557
+msgid "Close the archive editor?"
+msgstr ""
+
+#: mcomix/edit_dialog.py:558
+msgid ""
+"The editor holds changes that have not been applied or saved. They are lost "
+"when it closes."
+msgstr ""
+
+#: mcomix/edit_dialog.py:562 mcomix/edit_dialog.py:621
+msgid "_Go on editing"
+msgstr ""
+
+#: mcomix/edit_dialog.py:616
 msgid "Close the book the archive editor is working on?"
 msgstr ""
 
-#: mcomix/edit_dialog.py:576
+#: mcomix/edit_dialog.py:617
 msgid ""
 "The editor holds changes that have not been applied or saved. They go with "
 "the book."
 msgstr ""
 
-#: mcomix/edit_dialog.py:580
-msgid "_Go on editing"
-msgstr ""
-
-#: mcomix/edit_dialog.py:581
+#: mcomix/edit_dialog.py:622
 msgid "_Close the book"
 msgstr ""
 

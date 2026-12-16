@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:51+0100\n"
+"POT-Creation-Date: 2026-12-16 17:13+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -301,6 +301,18 @@ msgstr "No s'han eliminat els fitxers originals."
 msgid "Save as a ZIP archive"
 msgstr "Desa com a arxiu ZIP"
 
+msgid "Close the archive editor?"
+msgstr "Voleu tancar l’editor d’arxius?"
+
+msgid ""
+"The editor holds changes that have not been applied or saved. They are lost "
+"when it closes."
+msgstr ""
+"L’editor té canvis que no s’han aplicat ni desat. Es perdran quan es tanqui."
+
+msgid "_Go on editing"
+msgstr "_Continua editant"
+
 msgid "Close the book the archive editor is working on?"
 msgstr "Voleu tancar el llibre que s’està editant a l’editor d’arxius?"
 
@@ -309,9 +321,6 @@ msgid ""
 "the book."
 msgstr ""
 "L’editor té canvis que no s’han aplicat ni desat. Es perdran amb el llibre."
-
-msgid "_Go on editing"
-msgstr "_Continua editant"
 
 msgid "_Close the book"
 msgstr "Tanca el _llibre"

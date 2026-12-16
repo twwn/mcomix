@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:51+0100\n"
+"POT-Creation-Date: 2026-12-16 17:13+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -292,6 +292,19 @@ msgstr "Τα αρχικά αρχεία δεν αφαιρέθηκαν."
 msgid "Save as a ZIP archive"
 msgstr "Αποθήκευση ως αρχείο ZIP"
 
+msgid "Close the archive editor?"
+msgstr "Κλείσιμο του επεξεργαστή αρχείου;"
+
+msgid ""
+"The editor holds changes that have not been applied or saved. They are lost "
+"when it closes."
+msgstr ""
+"Ο επεξεργαστής έχει αλλαγές που δεν εφαρμόστηκαν ούτε αποθηκεύτηκαν. "
+"Χάνονται όταν κλείσει."
+
+msgid "_Go on editing"
+msgstr "_Συνέχεια επεξεργασίας"
+
 msgid "Close the book the archive editor is working on?"
 msgstr "Κλείσιμο του βιβλίου στο οποίο εργάζεται ο επεξεργαστής αρχείου;"
 
@@ -301,9 +314,6 @@ msgid ""
 msgstr ""
 "Ο επεξεργαστής έχει αλλαγές που δεν εφαρμόστηκαν ούτε αποθηκεύτηκαν. "
 "Χάνονται μαζί με το βιβλίο."
-
-msgid "_Go on editing"
-msgstr "_Συνέχεια επεξεργασίας"
 
 msgid "_Close the book"
 msgstr "_Κλείσιμο του βιβλίου"

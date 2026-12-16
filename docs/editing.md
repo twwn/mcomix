@@ -52,7 +52,7 @@ The archive on disk is untouched until the changes are written.
 - CTRL+Z undoes, CTRL+Y or CTRL+SHIFT+Z redoes. "Undo all", in either list's right-click menu, takes back every change since the editor opened; Redo makes them again.
 - "Apply" hands the new page list to the main window, to read before saving; nothing is written yet. It is then a change to the book like any other: Undo in the main window takes it back ("Edit → Undo all" takes back every change to the pages at once), and leaving the book offers to write it. Pages picked out in the main window stay picked out; what is selected in the editor is not picked out there, on Apply or on closing.
 - "Save As" writes pages and comment files as a new archive. The book it was made from stays, except under "Always a ZIP" (below); to write over it instead, "Apply" and save. Saved over the book itself, it is what the main window shows from then on, with no page picked out, and a change the window had not written is not offered again.
-- "Cancel" leaves book and archive as they were.
+- "Cancel", Escape or closing the window leaves book and archive as they were. With changes not yet applied, MComix asks first: "Close" throws them away, "Go on editing" keeps the editor open.
 - The editor closes with its book. With changes not applied or saved, MComix asks first, and the book stays open if you go on editing.
 
 ## Writing the changes

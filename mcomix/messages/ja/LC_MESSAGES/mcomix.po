@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-15 23:51+0100\n"
+"POT-Creation-Date: 2026-12-16 17:13+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -252,6 +252,18 @@ msgstr "元のファイルは削除されません。"
 msgid "Save as a ZIP archive"
 msgstr "ZIP アーカイブファイルとして保存"
 
+msgid "Close the archive editor?"
+msgstr "書庫エディタを閉じますか?"
+
+msgid ""
+"The editor holds changes that have not been applied or saved. They are lost "
+"when it closes."
+msgstr ""
+"エディタには、適用も保存もされていない変更があります。閉じると失われます。"
+
+msgid "_Go on editing"
+msgstr "編集を続ける(_G)"
+
 msgid "Close the book the archive editor is working on?"
 msgstr "書庫エディタが編集中の本を閉じますか?"
 
@@ -260,9 +272,6 @@ msgid ""
 "the book."
 msgstr ""
 "エディタには、適用も保存もされていない変更があります。本と一緒に失われます。"
-
-msgid "_Go on editing"
-msgstr "編集を続ける(_G)"
 
 msgid "_Close the book"
 msgstr "本を閉じる(_C)"

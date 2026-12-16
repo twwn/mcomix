@@ -197,6 +197,60 @@ class EditArchiveDialogTest(MComixTest):
                 prompt.destroy()
             pump()
 
+    def test_cancelling_asks_before_it_throws_away_changes_not_applied(self):
+        """Cancel, Escape and the window's close all answer DELETE_EVENT.
+        What the editor holds was made nowhere else, so it asks first and
+        stays open while the reader goes on editing."""
+        self._edited()
+        edit_dialog._dialog = self.dialog
+        try:
+            self.dialog.response(Response.CANCEL)
+            pump()
+            prompts = prompts_over(self.dialog)
+            self.assertEqual(len(prompts), 1,
+                             'the editor was closed without a word')
+            self.assertIs(edit_dialog._dialog, self.dialog,
+                          'the editor closed before the question was answered')
+            prompts[0].emit('response', Response.NO)
+            pump()
+            self.assertIs(edit_dialog._dialog, self.dialog,
+                          'the editor closed although the reader went on')
+        finally:
+            edit_dialog._dialog = None
+            for prompt in prompts_over(self.dialog):
+                prompt.destroy()
+            pump()
+
+    def test_cancelling_closes_the_editor_when_the_reader_lets_it_go(self):
+        self._edited()
+        edit_dialog._dialog = self.dialog
+        try:
+            self.dialog.response(Response.CANCEL)
+            pump()
+            prompts = prompts_over(self.dialog)
+            self.assertEqual(len(prompts), 1)
+            prompts[0].emit('response', Response.YES)
+            pump()
+            self.assertIsNone(edit_dialog._dialog,
+                              'the editor was kept although the reader let go')
+        finally:
+            edit_dialog._dialog = None
+            for prompt in prompts_over(self.dialog):
+                prompt.destroy()
+            pump()
+
+    def test_cancelling_an_editor_holding_nothing_unapplied_asks_nothing(self):
+        self._load()
+        edit_dialog._dialog = self.dialog
+        try:
+            self.dialog.response(Response.CANCEL)
+            pump()
+            self.assertEqual([], prompts_over(self.dialog))
+            self.assertIsNone(edit_dialog._dialog)
+        finally:
+            edit_dialog._dialog = None
+            pump()
+
     def test_an_editor_holding_nothing_new_is_not_asked_about(self):
         self._load()
         edit_dialog._dialog = self.dialog
