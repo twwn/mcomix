@@ -102,6 +102,11 @@ jobs:
           # read again and the rest fetched after a minute, twice, before
           # the job fails.
           for attempt in 1 2 3; do
+            # The runner image's Microsoft repository answers 403 and
+            # its key is no longer valid (the floors job, 2026-12-15):
+            # apt-get update fails on it, and the tools here do not come
+            # from it.  Its list is removed before the update.
+            sudo rm -f /etc/apt/sources.list.d/*microsoft*
             sudo apt-get update &&
             sudo apt-get install -y --no-install-recommends \
               gir1.2-gtk-4.0 gir1.2-adw-1 libgirepository-2.0-dev \
@@ -164,6 +169,8 @@ jobs:
           # read again and the rest fetched after a minute, twice, before
           # the job fails.
           for attempt in 1 2 3; do
+            # The runner image's Microsoft repository, see above.
+            sudo rm -f /etc/apt/sources.list.d/*microsoft*
             sudo apt-get update &&
             sudo apt-get install -y --no-install-recommends \
               gir1.2-gtk-4.0 gir1.2-adw-1 libgirepository1.0-dev \
