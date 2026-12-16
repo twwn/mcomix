@@ -569,13 +569,21 @@ class ShelfDrawnAgainTest(_ShelfWindowTest):
             library.add_book(path)
         prefs['library cover size'] = constants.SIZE_HUGE
         shelf = self._shown()
+        # Closing the search bar clears the filter and shows every book
+        # (the shelf's _search_mode_changed).  A failure of this test on
+        # CI showed ten covers, which is what that gives, so the closings
+        # are recorded and named in the message.
+        closings = []
+        shelf._search_bar.connect(
+            'notify::search-mode-enabled',
+            lambda bar, _param: closings.append(bar.get_search_mode()))
         shelf.filter_string = 'b-0'
         self.area.load_covers()
         adjustment = self.area.get_vadjustment()
         # Two waits, so that a failure says which of them timed out
         # and what it saw (one in a full suite under eight workers).
         self.assertTrue(wait_for(lambda: len(self._entries()) == 8),
-                        len(self._entries()))
+                        (len(self._entries()), shelf.filter_string, closings))
         self.assertTrue(wait_for(lambda: adjustment.get_upper()
                                  > 2 * adjustment.get_page_size()),
                         (adjustment.get_upper(), adjustment.get_page_size()))
