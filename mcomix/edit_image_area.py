@@ -14,7 +14,7 @@ from mcomix import thumbnail_tools
 from mcomix.i18n import _
 
 from collections.abc import Iterable
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 if TYPE_CHECKING:
     from mcomix import edit_panel as edit_panel_module
@@ -24,6 +24,11 @@ if TYPE_CHECKING:
 #: The name a picture pasted into the editor is given; the page is
 #: named after the book when the archive is written.
 _PASTED_NAME = 'pasted.png'
+
+#: The keys with which a click is a pick, a swap or a range of pages, not
+#: a double click on one page.
+_CLICK_KEYS = (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK
+               | Gdk.ModifierType.ALT_MASK)
 
 
 class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
@@ -73,6 +78,23 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         clicks.set_button(3)
         clicks.connect('pressed', self._button_press)
         self._grid.add_controller(clicks)
+        # A double click with the left button shows its page in the window:
+        # see _double_click().  The grid takes the second press of a double
+        # click for its own activation of the page, so no gesture on the grid
+        # gets that press's release.  The presses are counted by a gesture in
+        # the capture phase that claims nothing, and the releases come from
+        # the raw events, which nothing cancels.
+        self._pressed_at: tuple[float, float] = (0.0, 0.0)
+        self._double: tuple[float, float] | None = None
+        self._counts = Gtk.GestureClick()
+        self._counts.set_button(1)
+        self._counts.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        self._counts.connect('pressed', self._pressed_on_page)
+        self._grid.add_controller(self._counts)
+        self._raw = Gtk.EventControllerLegacy()
+        self._raw.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        self._raw.connect('event', self._raw_event)
+        self._grid.add_controller(self._raw)
 
         keys = Gtk.EventControllerKey()
         keys.connect('key-pressed', self._key_press)
@@ -453,6 +475,71 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             self._grid.select_and_focus(position)
 
         self._popup(x, y)
+
+    def _pressed_on_page(self, gesture: Gtk.GestureClick, n_press: int,
+                         x: float, y: float) -> None:
+        """Count a press of the left button for _double_click().  The gesture
+        is denied the press at once, so that it claims nothing: a claim would
+        cancel the grid's handling of the press and of its release.
+
+        The point is the grid's own, as position_at() takes it.
+        """
+        gesture.set_state(Gtk.EventSequenceState.DENIED)
+        if n_press == 2 and not (gesture.get_current_event_state()
+                                 & _CLICK_KEYS):
+            self._double = (x, y)
+        else:
+            self._double = None
+
+    def _raw_event(self, controller: Gtk.EventControllerLegacy,
+                   _event: object) -> bool:
+        """Read where the left button went down and came up, from the raw
+        events.  The controller claims nothing, so the grid still gets them
+        all.  The positions are the window's, and only how far the pointer
+        moved between the two is measured, so their origin does not matter.
+        """
+        event = controller.get_current_event()
+        if event is None:
+            return False
+        kind = event.get_event_type()
+        if kind not in (Gdk.EventType.BUTTON_PRESS,
+                        Gdk.EventType.BUTTON_RELEASE):
+            return False
+        if Gdk.ButtonEvent.get_button(cast(Gdk.ButtonEvent, event)) != 1:
+            return False
+        ok, x, y = event.get_position()
+        if not ok:
+            return False
+        if kind == Gdk.EventType.BUTTON_PRESS:
+            self._pressed_at = (x, y)
+        else:
+            self._double_click(x, y)
+        return False
+
+    def _double_click(self, x: float, y: float) -> None:
+        """A double click with the left button on a page shows that page in
+        the window, and the editor leaves, as Close does, without a question.
+
+        It is acted on at the second release, and not when the pointer has
+        moved from where it went down beyond the drag threshold: that is a
+        drag, which leaves the editor as it was.  With CTRL, SHIFT or ALT
+        held the click keeps its meaning among the pages instead.
+        """
+        double, self._double = self._double, None
+        if double is None:
+            return
+        start_x, start_y = self._pressed_at
+        if self._grid.drag_check_threshold(int(start_x), int(start_y),
+                                           int(x), int(y)):
+            return
+        position = self._grid.position_at(*double)
+        editor = self._editor()
+        if position < 0 or editor is None:
+            return
+        editor.close()
+        # The grid's positions are the book's pages, counted from 0, as
+        # remove_pages() counts them.
+        self._window.set_page(position + 1)
 
     def _popup(self, x: float = 0, y: float = 0) -> None:
         """Open the menu at (<x>, <y>) in the grid, offering what can be

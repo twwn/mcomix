@@ -678,6 +678,116 @@ class EditArchiveTest(MComixTest):
             area._popup_menu.popdown()
             pump()
 
+    def _page_point(self, position):
+        """A point in the middle of the page at <position> of the grid, in
+        the grid's own coordinates, at which the grid shows that page.  A
+        slow system lays the grid out later, so the main loop is run until
+        it does."""
+        grid = self.panel._image_area._grid
+
+        def middle():
+            stack = [grid]
+            while stack:
+                widget = stack.pop()
+                if (isinstance(widget, thumbnail_list._ThumbnailCell)
+                        and widget.position == position):
+                    ok, bounds = widget.compute_bounds(grid)
+                    if not ok:
+                        return None
+                    return (bounds.get_x() + bounds.get_width() / 2,
+                            bounds.get_y() + bounds.get_height() / 2)
+                stack.extend(children(widget))
+            return None
+
+        found = []
+
+        def shown():
+            point = middle()
+            if point is not None and grid.position_at(*point) == position:
+                found[:] = [point]
+                return True
+            return False
+        self.assertTrue(wait_for(shown), 'the grid does not show the page '
+                        'at position %d' % position)
+        return found[0]
+
+    def _press_on_page(self, n_press, point, held=0):
+        """The press of the left button at <point>, counted by the grid's
+        gesture as <n_press>, with <held> keys down.  It returns the
+        gesture, a mock, so that a test can ask what was done to it."""
+        area = self.panel._image_area
+        gesture = unittest.mock.Mock()
+        gesture.get_current_event_state.return_value = held
+        area._pressed_at = point
+        area._pressed_on_page(gesture, n_press, *point)
+        return gesture
+
+    def _double_click_from(self, press, release, held=0):
+        """The second press of a double click at <press>, and its release
+        at <release>, as the raw events deliver them."""
+        self._press_on_page(2, press, held)
+        self.panel._image_area._double_click(*release)
+
+    def test_a_double_click_on_a_page_shows_it_in_the_window(self):
+        """A double click with the left button on a page leaves the editor
+        without a question, and the window shows that page: the one the
+        grid numbers as <position>, counted from 0."""
+        self._load()
+        x, y = self._page_point(2)
+        self._double_click_from((x, y), (x, y))
+        pump()
+        self.assertIsNone(self.window._editor_panel)
+        self.assertEqual(3, self.window.imagehandler.get_current_page())
+
+    def test_a_double_click_with_changes_keeps_them_and_asks_nothing(self):
+        self._edited()
+        x, y = self._page_point(0)
+        self._double_click_from((x, y), (x, y))
+        pump()
+        self.assertIsNone(self.window._editor_panel)
+        self.assertTrue(self.window.file_actions.has_unsaved_changes(),
+                        'the double click lost the change')
+        self.assertEqual([], prompts_over(self.window))
+
+    def test_a_double_click_with_control_held_leaves_the_editor_open(self):
+        """CTRL, SHIFT and ALT keep their meaning among the pages: a click
+        with one of them is a pick, a swap or a range, not a way out."""
+        self._load()
+        x, y = self._page_point(1)
+        self._double_click_from((x, y), (x, y),
+                                held=Gdk.ModifierType.CONTROL_MASK)
+        pump()
+        self.assertIsNotNone(self.window._editor_panel)
+
+    def test_a_drag_from_a_page_does_not_leave_the_editor(self):
+        """A double click whose pointer moved beyond the drag threshold
+        between the press and the release is a drag, which leaves the
+        editor as it was."""
+        self._load()
+        x, y = self._page_point(1)
+        self._double_click_from((x, y), (x + 60, y + 60))
+        pump()
+        self.assertIsNotNone(self.window._editor_panel)
+
+    def test_the_second_press_alone_leaves_the_editor_open(self):
+        """The editor leaves at the second release, not at the press, so a
+        drag that starts with the second press still finds the editor. The
+        gesture that counts the press is denied it: it claims nothing."""
+        self._load()
+        gesture = self._press_on_page(2, self._page_point(1))
+        pump()
+        self.assertIsNotNone(self.window._editor_panel)
+        gesture.set_state.assert_called_once_with(
+            Gtk.EventSequenceState.DENIED)
+
+    def test_a_single_click_on_a_page_leaves_the_editor_open(self):
+        self._load()
+        point = self._page_point(1)
+        self._press_on_page(1, point)
+        self.panel._image_area._double_click(*point)
+        pump()
+        self.assertIsNotNone(self.window._editor_panel)
+
     def _offered(self, *positions):
         """The page actions the menu offers, opened from the keyboard
         with the pages at <positions> selected."""

@@ -53,6 +53,7 @@ The archive on disk is untouched until the changes are written.
 - A change made in the editor is a change to the book, as one made in the main window is: nothing is written until it is saved, Undo in the main window takes it back ("Edit → Undo all" takes back every change to the pages at once), and leaving the book offers to write it. A reordering shows the book's first page in the main window, and the pages picked out there stay picked out.
 - "Save As" writes pages and comment files as a new archive. The book it was made from stays, except under "Always a ZIP" (below). Saved over the book itself, it is what the main window shows from then on, with no page picked out, and a change the window had not written is not offered again.
 - "Close" and Escape leave the editor without a question: nothing is written, and the book keeps the changes made in it.
+- A double-click on a page, with the left button and no CTRL, SHIFT or ALT held, shows that page in the main window and leaves the editor as "Close" does. A drag from a page leaves the editor where it is.
 - The editor closes with its book. A book holding changes that no archive holds is asked about first: a ZIP's write offer, under "Writing the changes", or for a folder, "Close the book with changes that are not saved?", where "Go on editing" keeps the book open and "Close the book" lets it go with its changes.
 
 ## Writing the changes
