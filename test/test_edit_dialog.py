@@ -101,6 +101,13 @@ class EditArchiveTest(MComixTest):
         self.assertIsNone(self.window._editor_panel,
                           'the editor stood over a book that had gone')
 
+    def test_the_keyboard_is_on_the_editor_as_it_opens(self):
+        """The editor's keys, Escape among them, reach its panel only
+        while the focus is inside it: it has the focus as it opens, so
+        Escape closes it without a click on a page first."""
+        self.assertTrue(self.window.editor_has_focus(),
+                        'nothing in the editor had the keyboard')
+
     def test_a_closed_editor_is_let_go_of(self):
         """Nothing keeps a hidden editor alive: not the window, not the
         book's listeners, and not its own buttons' handlers."""

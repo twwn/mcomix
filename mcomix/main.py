@@ -1243,6 +1243,7 @@ class MainWindow(Gtk.Window):
         panel.add_css_class('background')
         self._page_overlay.add_overlay(panel)
         panel.set_visible(True)
+        panel.take_keyboard()
         self._update_toggles_visibility()
         self.uimanager.set_sensitivities()
 
@@ -1252,6 +1253,10 @@ class MainWindow(Gtk.Window):
         panel = self._editor_panel
         if panel is None:
             return
+        if self.editor_has_focus():
+            # Let the focus go first: a focus left in the panel's list
+            # keeps the panel's widgets alive after the panel is gone.
+            self.set_focus(None)
         self._editor_panel = None
         self._page_overlay.remove_overlay(panel)
         panel.cleanup()

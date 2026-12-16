@@ -97,6 +97,13 @@ class EditPanel(Gtk.Box):
         assert isinstance(root, Gtk.Window), 'the editor is not in a window'
         return root
 
+    def take_keyboard(self) -> None:
+        """Put the keyboard on the page list as the editor opens.  The
+        panel's keys, Escape among them, reach it only while the focus is
+        inside it, so until a click on a page nothing in the editor took
+        them."""
+        self._image_area.take_keyboard()
+
     def cleanup(self) -> None:
         """Let go of the buttons' handlers, the thumbnails and the snapshots:
         a closed editor is never collected (see _ImageArea.cleanup())."""

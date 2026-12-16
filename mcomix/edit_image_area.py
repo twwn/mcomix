@@ -629,6 +629,10 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
     # itself; a Gtk.GridView does not, so every cell carries a drag
     # source and a drop target of its own. See ThumbnailGridView.
 
+    def take_keyboard(self) -> None:
+        """Give the focus to the grid of pages."""
+        self._grid.grab_focus()
+
     def cleanup(self) -> None:
         """Stop making thumbnails, stop listening for pages, and drop
         the entries.
