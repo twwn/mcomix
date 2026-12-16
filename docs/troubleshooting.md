@@ -38,16 +38,23 @@ If that helps, set `GSK_RENDERER=cairo` in your environment for good, and mentio
 
 ## MComix stops responding
 
-On Linux and macOS, MComix writes where each of its threads is when it receives `SIGUSR1`.
-`pgrep -af mcomix` lists its process; send the signal to its number, not to a process naming `multiprocessing`:
+On Linux and macOS, MComix writes where each of its threads is when it receives `SIGUSR1`, and keeps running.
+`pgrep -af mcomix` lists its process (`pidof` finds nothing: the process is Python's); send the signal to its number, not to a process naming `multiprocessing`:
 
 ```bash
-kill -USR1 <number>
+/bin/kill -USR1 <number>
 ```
 
-The threads go to the log file `-o` names, or to standard error without one.
-MComix keeps running.
-Attach what it wrote, and the log, to a bug report.
+`/bin/kill` takes the signal's name in every shell, nushell's included.
+
+The threads go to MComix' standard error, or to the file `-o` names:
+
+- Started from the desktop's menu on Linux: usually the journal. `journalctl --user -e` shows its end, the threads last.
+- Started from a terminal: that terminal.
+- `ls -l /proc/<number>/fd/2` says which on Linux: `socket:` is the journal, `/dev/pts/` a terminal, and `/dev/null` means the threads are lost. Start MComix with `-o mcomix.log` to catch the next hang.
+- On macOS, a MComix started from the Finder writes nowhere: start it from a terminal.
+
+Attach what it wrote to a bug report.
 
 ## MComix takes long to start
 
