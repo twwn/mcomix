@@ -40,7 +40,7 @@ from mcomix import page_rotations
 from mcomix import page_marks
 from mcomix import reading_directions
 from mcomix import dialog as dialog_module
-from mcomix import edit_dialog
+from mcomix import edit_panel
 from mcomix import image_tools
 from mcomix import keybindings
 from mcomix import layout
@@ -3059,9 +3059,9 @@ class MainWindowTest(MComixTest):
         """set_layout_cursor() asks callers to go through the handler, and
         the reason is HandSetCursorTest: a cursor set behind its back is
         replaced by the hidden one when the hide timer runs out.  Four call
-        sites in edit_dialog.py and three in main.py did it anyway."""
+        sites in the editor and three in main.py did it anyway."""
         direct = []
-        for module in (main, edit_dialog):
+        for module in (main, edit_panel):
             with open(module.__file__, encoding='utf-8') as fp:
                 for number, line in enumerate(fp, 1):
                     if ('set_layout_cursor(' in line
@@ -5565,6 +5565,116 @@ class MainWindowTest(MComixTest):
                 self.window.file_actions.rename_page(1, 'Cover.png'),
                 'Cover.png')
         self.assertEqual(self.window.file_actions.page_name(1), 'Cover.png')
+
+    def test_a_rename_is_taken_back_by_undo_with_the_page_changes(self):
+        """A page's name is part of the book's pages: Undo takes a
+        rename back as it takes back a removal, and Redo makes it
+        again."""
+        self._ready()
+        old = self.window.file_actions.page_name(1)
+        with self._quietly():
+            self.window.file_actions.rename_page(1, 'Cover.png')
+        self.assertEqual(self.window.file_actions.page_name(1), 'Cover.png')
+
+        self.assertTrue(self.window.file_actions.undo())
+        self._pump()
+        self.assertEqual(self.window.file_actions.page_name(1), old)
+        self.assertFalse(self.window.file_actions.has_unsaved_changes())
+
+        self.assertTrue(self.window.file_actions.redo())
+        self._pump()
+        self.assertEqual(self.window.file_actions.page_name(1), 'Cover.png')
+
+    # -- Comment files ----------------------------------------------------
+
+    def test_a_comment_file_taken_out_in_the_window_is_not_written(self):
+        self._ready()
+        comments = self.window.file_actions.comment_paths()
+        self.assertTrue(comments, 'the fixture holds no comment')
+        with self._quietly():
+            self.assertTrue(self.window.file_actions.remove_comments([1]))
+        self.assertEqual(self.window.file_actions.comment_paths(),
+                         comments[1:])
+        with unittest.mock.patch.object(
+                file_actions.archive_packer, 'write_archive') as write:
+            self.assertTrue(self.window.file_actions.save_archive())
+        self.assertEqual(write.call_args.args[2], comments[1:])
+
+    def test_a_comment_file_renamed_in_the_window_is_written_so(self):
+        self._ready()
+        comments = self.window.file_actions.comment_paths()
+        self.assertTrue(comments, 'the fixture holds no comment')
+        with self._quietly():
+            self.assertEqual(
+                self.window.file_actions.rename_comment(1, 'Notes.txt'),
+                'Notes.txt')
+        with unittest.mock.patch.object(
+                file_actions.archive_packer, 'write_archive') as write:
+            self.assertTrue(self.window.file_actions.save_archive())
+        self.assertEqual(write.call_args.kwargs['comment_names'],
+                         {comments[0]: 'Notes.txt'})
+
+    def test_a_comment_file_taken_out_is_put_back_by_undo(self):
+        self._ready()
+        comments = self.window.file_actions.comment_paths()
+        with self._quietly():
+            self.window.file_actions.remove_comments([1])
+        self.assertTrue(self.window.file_actions.undo())
+        self._pump()
+        self.assertEqual(self.window.file_actions.comment_paths(), comments)
+        self.assertFalse(self.window.file_actions.has_unsaved_changes())
+
+    def test_a_comment_renamed_to_its_own_name_is_no_change(self):
+        """A rename that leaves the name as it was records no undo step,
+        so Undo has nothing to take back and the book is not changed."""
+        self._ready()
+        old = os.path.basename(self.window.file_actions.comment_paths()[0])
+        with self._quietly():
+            self.assertEqual(
+                self.window.file_actions.rename_comment(1, old), old)
+        self.assertFalse(self.window.file_actions.has_unsaved_changes())
+        self.assertFalse(self.window.file_actions.undo())
+
+    def test_an_import_of_pages_and_comments_is_one_undo_step(self):
+        self._ready()
+        images = os.path.join(os.path.dirname(__file__), 'files', 'images')
+        picture = os.path.join(images, sorted(
+            name for name in os.listdir(images)
+            if name.lower().endswith('.png'))[0])
+        comments = self.window.file_actions.comment_paths()
+        pages = self.window.imagehandler.get_image_files()
+        with self._quietly():
+            self.assertTrue(self.window.file_actions.add_files(
+                [picture], 1, [picture + '.txt']))
+            self.assertEqual(self.window.imagehandler.get_image_files()[1:2],
+                             [picture])
+            self.assertEqual(len(self.window.file_actions.comment_paths()),
+                             len(comments) + 1)
+            self.assertTrue(self.window.file_actions.undo())
+        self._pump()
+        self.assertEqual(self.window.imagehandler.get_image_files(), pages)
+        self.assertEqual(self.window.file_actions.comment_paths(), comments)
+
+    def test_saving_is_not_offered_while_the_editor_is_shown(self):
+        """The archive editor writes the book from its own Save As, so a
+        change it makes is not offered for saving here; with no editor
+        shown the offer is made as it always is."""
+        self._ready()
+        with unittest.mock.patch.object(
+                self.window, 'editor_shown', return_value=True), \
+                unittest.mock.patch.object(
+                    file_actions.message_dialog, 'MessageDialog') as dialog:
+            self.window.file_actions.offer_to_save()
+        dialog.assert_not_called()
+        with unittest.mock.patch.object(
+                self.window, 'editor_shown', return_value=False), \
+                unittest.mock.patch.object(
+                    file_actions.message_dialog, 'MessageDialog') as dialog:
+            self.window.file_actions.offer_to_save()
+        self.assertIsNotNone(
+            self.window.file_actions.writeable_archive_type(),
+            'the fixture book cannot be written back')
+        self.assertTrue(dialog.called)
 
     def test_a_name_with_no_extension_keeps_the_old_one(self):
         """What MComix and every other reader take for a page is

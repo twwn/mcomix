@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -255,19 +255,31 @@ msgstr "Přejmenovat soubor?"
 msgid "Please enter a new name for this file."
 msgstr "Prosím vložte nové jméno tohoto souboru."
 
+msgid "Re_name page…"
+msgstr "Př_ejmenovat stránku…"
+
+msgid "_Save page as…"
+msgstr "Uložit stránku _jako…"
+
+msgid "_Copy pages"
+msgstr "_Kopírovat stránky"
+
+msgid "_Paste"
+msgstr "V_ložit"
+
 #
-# File: src/edit.py, line: 28
-msgid "Edit archive"
-msgstr "Upravit archiv"
+# File: src/edit.py, line: 36
+msgid "Import…"
+msgstr "Importovat…"
+
+msgid "Select _All"
+msgstr "V_ybrat vše"
 
 msgid "_Import"
 msgstr "_Importovat"
 
 msgid "Save _As"
 msgstr "Uložit _jako"
-
-msgid "A_pply"
-msgstr "_Použít"
 
 #
 # File: src/edit.py, line: 50
@@ -301,43 +313,18 @@ msgstr "Původní soubory nebyly odstraněny."
 msgid "Save as a ZIP archive"
 msgstr "Uložit jako archiv ZIP"
 
-msgid "Close the archive editor?"
-msgstr "Zavřít editor archivu?"
+msgid "Close the book with changes that are not saved?"
+msgstr "Zavřít knihu se změnami, které nejsou uloženy?"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
-msgstr "Editor má změny, které nebyly použity ani uloženy. Při zavření zmizí."
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr ""
+"Kniha má změny, které žádný archiv neobsahuje. Zaniknou spolu s knihou."
 
 msgid "_Go on editing"
 msgstr "_Pokračovat v úpravách"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "Zavřít knihu, na které pracuje editor archivu?"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"Editor má změny, které nebyly použity ani uloženy. Zmizí spolu s knihou."
-
 msgid "_Close the book"
 msgstr "Zavří_t knihu"
-
-msgid "Re_name page…"
-msgstr "Př_ejmenovat stránku…"
-
-msgid "_Save page as…"
-msgstr "Uložit stránku _jako…"
-
-msgid "_Copy pages"
-msgstr "_Kopírovat stránky"
-
-msgid "_Paste"
-msgstr "V_ložit"
-
-msgid "Select _All"
-msgstr "V_ybrat vše"
 
 #
 # File: src/enhance.py, line: 51
@@ -1148,6 +1135,11 @@ msgstr "Vlastnosti"
 # File: src/preferences.py, line: 78
 msgid "Preferences"
 msgstr "Nastavení"
+
+#
+# File: src/edit.py, line: 28
+msgid "Edit archive"
+msgstr "Upravit archiv"
 
 msgid "Open containing folder"
 msgstr "Otevřít nadřazenou složku"
@@ -4210,6 +4202,21 @@ msgstr "S podadresáři"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
 
+#~ msgid "A_pply"
+#~ msgstr "_Použít"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "Zavřít editor archivu?"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "Editor má změny, které nebyly použity ani uloženy. Při zavření zmizí."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "Zavřít knihu, na které pracuje editor archivu?"
+
 #~ msgid "Undo _all"
 #~ msgstr "Vrátit _vše"
 
@@ -5190,11 +5197,6 @@ msgstr "Automaticky hledat nové knihy při _otevření knihovny"
 #~ "(uživatelské nastavení, knihovna, záložky atd.). Pokud neplánujete další "
 #~ "používání některé ze starších verzí, je možno odstraněním těchto souborů "
 #~ "uvolnit trochu místa na disku. Přejete si tyto soubory nyní odstranit?"
-
-#
-# File: src/edit.py, line: 36
-#~ msgid "Import"
-#~ msgstr "Importovat"
 
 #
 # File: src/enhance.py, line: 52

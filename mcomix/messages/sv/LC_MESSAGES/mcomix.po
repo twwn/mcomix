@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -262,19 +262,31 @@ msgstr "Döp om filen?"
 msgid "Please enter a new name for this file."
 msgstr "Ange ett nytt namn för den här filen."
 
+msgid "Re_name page…"
+msgstr "Dö_p om sidan…"
+
+msgid "_Save page as…"
+msgstr "Spara sidan _som…"
+
+msgid "_Copy pages"
+msgstr "Kopi_era sidorna"
+
+msgid "_Paste"
+msgstr "Klistra _in"
+
 #
-# File: src/edit.py, line: 28
-msgid "Edit archive"
-msgstr "Redigera arkiv"
+# File: src/edit.py, line: 36
+msgid "Import…"
+msgstr "Importera…"
+
+msgid "Select _All"
+msgstr "Markera _allt"
 
 msgid "_Import"
 msgstr "_Importera"
 
 msgid "Save _As"
 msgstr "Spara _som"
-
-msgid "A_pply"
-msgstr "_Verkställ"
 
 #
 # File: src/edit.py, line: 50
@@ -308,46 +320,19 @@ msgstr "Originalfilerna har inte tagits bort."
 msgid "Save as a ZIP archive"
 msgstr "Spara som ZIP-arkiv"
 
-msgid "Close the archive editor?"
-msgstr "Stänga arkivredigeraren?"
+msgid "Close the book with changes that are not saved?"
+msgstr "Stänga boken med osparade ändringar?"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
+msgid "The book has changes that no archive holds. They go with the book."
 msgstr ""
-"Redigeraren har ändringar som varken tillämpats eller sparats. De går "
-"förlorade när den stängs."
+"Boken har ändringar som inget arkiv innehåller. De försvinner tillsammans "
+"med boken."
 
 msgid "_Go on editing"
 msgstr "_Fortsätt redigera"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "Stänga boken som arkivredigeraren arbetar med?"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"Redigeraren har ändringar som varken tillämpats eller sparats. De följer med "
-"boken."
-
 msgid "_Close the book"
 msgstr "_Stäng boken"
-
-msgid "Re_name page…"
-msgstr "Dö_p om sidan…"
-
-msgid "_Save page as…"
-msgstr "Spara sidan _som…"
-
-msgid "_Copy pages"
-msgstr "Kopi_era sidorna"
-
-msgid "_Paste"
-msgstr "Klistra _in"
-
-msgid "Select _All"
-msgstr "Markera _allt"
 
 #
 # File: src/enhance.py, line: 51
@@ -1167,6 +1152,11 @@ msgstr "Egenskaper"
 # File: src/preferences.py, line: 78
 msgid "Preferences"
 msgstr "Inställningar"
+
+#
+# File: src/edit.py, line: 28
+msgid "Edit archive"
+msgstr "Redigera arkiv"
 
 msgid "Open containing folder"
 msgstr "Öppna innehållande katalog"
@@ -4228,6 +4218,22 @@ msgstr "Med underkataloger"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
 
+#~ msgid "A_pply"
+#~ msgstr "_Verkställ"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "Stänga arkivredigeraren?"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "Redigeraren har ändringar som varken tillämpats eller sparats. De går "
+#~ "förlorade när den stängs."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "Stänga boken som arkivredigeraren arbetar med?"
+
 #~ msgid "Undo _all"
 #~ msgstr "Ångra _allt"
 
@@ -5220,11 +5226,6 @@ msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
 #~ "Om du inte planerar att använda de äldre versionerna av MComix igen, så "
 #~ "bör du ta bort dessa filer för att spara diskutrymme. Vill du att dessa "
 #~ "filer tas bort åt dig nu?"
-
-#
-# File: src/edit.py, line: 36
-#~ msgid "Import"
-#~ msgstr "Importera"
 
 #
 # File: src/enhance.py, line: 52

@@ -301,6 +301,8 @@ class _ThumbnailViewBase(widgets.Releasable):
         self._thumbnail_height = 0
         self._labels_visible = False
         self._label_width = 0
+        #: Whether each label is kept within the width of its thumbnail.
+        self._labels_fit = False
         #: The items whose cells are on screen right now.
         self._bound: dict[ThumbnailItem, int] = {}
         #: The entries bound since the main loop last turned, whose
@@ -381,8 +383,7 @@ class _ThumbnailViewBase(widgets.Releasable):
                 # Before the thumbnail, as _thumbnail_finished() does.
                 item.scale = self.device_scale
                 item.thumbnail = image_tools.pixbuf_to_texture(pixbuf)
-        cell.label.set_text(item.label)
-        cell.set_tooltip_text(item.tooltip or None)
+        self._show_text(cell, item)
         self._show_thumbnail(cell, item)
         # The thumbnail and the badge are the only properties there are.
         cell.handler = item.connect('notify', self._thumbnail_arrived, cell)
@@ -508,6 +509,30 @@ class _ThumbnailViewBase(widgets.Releasable):
         cell.label.set_visible(self._labels_visible)
         if self._label_width:
             cell.label.set_width_chars(self._label_width)
+        if self._labels_fit:
+            # Centred under the thumbnail: the label is cut to its width in
+            # _fit_text, not to a count of characters, which a grid's average
+            # character width gets wrong for a name in wide letters.
+            cell.label.set_halign(Gtk.Align.CENTER)
+
+    def _fit_text(self, label: Gtk.Label, text: str) -> str:
+        """<text> as <label> draws it within the thumbnail's width: the
+        longest start of it, ending in an ellipsis, that fits; all of it
+        when it fits already."""
+        layout = label.create_pango_layout(text)
+        if layout.get_pixel_size()[0] <= self._thumbnail_width:
+            return text
+        # The width of a cut is not in step with its length, so the longest
+        # cut that fits is found by a search, not by counting characters.
+        low, high = 0, len(text)
+        while low < high:
+            middle = (low + high + 1) // 2
+            layout.set_text(text[:middle] + '…', -1)
+            if layout.get_pixel_size()[0] <= self._thumbnail_width:
+                low = middle
+            else:
+                high = middle - 1
+        return text[:low] + '…'
 
     def _each_cell(self) -> Iterator[_ThumbnailCell]:
         """The cell widget of every list item that has one right now."""
@@ -535,10 +560,17 @@ class _ThumbnailViewBase(widgets.Releasable):
         for cell in self._each_cell():
             self._size_cell(cell)
 
-    def set_labels_visible(self, visible: bool, width: int = 0) -> None:
-        """Show or hide the label that goes with each thumbnail."""
+    def set_labels_visible(self, visible: bool, width: int = 0,
+                           fit: bool = False) -> None:
+        """Show or hide the label that goes with each thumbnail.
+
+        <width> is the label's width in characters, as a minimum.  <fit>
+        keeps each label within its thumbnail's width instead, centred
+        under it.
+        """
         self._labels_visible = visible
         self._label_width = width
+        self._labels_fit = fit
         for cell in self._each_cell():
             self._size_cell(cell)
 
@@ -726,15 +758,23 @@ class _ThumbnailViewBase(widgets.Releasable):
         yield from self.model
 
     def refresh_item(self, item: ThumbnailItem) -> None:
-        """Draw <item> again, whatever has changed about it.
+        """Draw <item>'s label and tooltip again, whatever has changed.
 
-        A cell reads the entry when it is bound, so a label or a
-        tooltip that changes afterwards is not shown until the store
-        says the entry has: this is that word.
+        A cell reads the entry when it is bound.  GTK does not bind a
+        cell again when the store says its entry changed but it is the
+        same entry, so the cell showing <item> is given the text here.
         """
-        found, position = self.store.find(item)
-        if found:
-            self.store.items_changed(position, 1, 1)
+        for cell in self._each_cell():
+            if cell.list_item is not None and cell.list_item.get_item() is item:
+                self._show_text(cell, item)
+
+    def _show_text(self, cell: _ThumbnailCell, item: ThumbnailItem) -> None:
+        """Write <item>'s label and tooltip on <cell>."""
+        text = item.label
+        if self._labels_fit:
+            text = self._fit_text(cell.label, text)
+        cell.label.set_text(text)
+        cell.set_tooltip_text(item.tooltip or None)
 
     def redraw_item(self, item: ThumbnailItem) -> None:
         """Make <item>'s thumbnail again, after something drawn on it
@@ -909,10 +949,10 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         self.model = self._sort_model
         self.selection = Gtk.MultiSelection(model=self.model)
         _ThumbnailViewBase._init_thumbnails(self)
-        #: Called just before a drag moves an entry, for whoever wants
-        #: to remember the order it was in.  The archive editor does,
-        #: for its undo.
-        self.about_to_reorder: "Callable[[], None] | None" = None
+        #: Called once a move has put the entries in their new order,
+        #: for whoever keeps the order elsewhere.  The archive editor
+        #: does: the book takes the order it was dragged into.
+        self.reordered: "Callable[[], None] | None" = None
         #: The files a drag from the entry at a position carries, for
         #: another program to copy, or to move with SHIFT held; None,
         #: or nothing returned, carries none.  Set before the view is
@@ -1154,8 +1194,6 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         if not moved or moved[0] < 0 or moved[-1] >= count \
                 or not 0 <= destination < count or destination in moved:
             return False
-        if self.about_to_reorder is not None:
-            self.about_to_reorder()
         items = [cast(ThumbnailItem, self.store.get_item(position))
                  for position in moved]
         selected = [self.selection.is_selected(position)
@@ -1185,6 +1223,8 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
                 self.selection.select_item(landing + offset, False)
         if had_focus:
             self._focus_after_layout(item)
+        if self.reordered is not None:
+            self.reordered()
         return True
 
     def _focus_after_layout(self, item: ThumbnailItem) -> None:

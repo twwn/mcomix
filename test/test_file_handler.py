@@ -1428,7 +1428,8 @@ class UnpackedPagesKeptTest(_WindowTest):
         # What a page taken out and put back with Undo leaves: nothing
         # to write, and a book that has been worked on.
         self.window.file_actions._redone.append(
-            self.window.imagehandler.get_image_files())
+            self.window.file_actions._state(
+                self.window.imagehandler.get_image_files()))
         self.assertFalse(self.window.file_actions.pages_untouched())
         self._open(2)
         self.assertTrue(self._gone(first))

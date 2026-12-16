@@ -19,7 +19,7 @@ from . import (MComixTest, NORMAL_ZIP, fresh_bookmarks_store, pump,
 
 from mcomix import archive_packer
 from mcomix import save_progress
-from mcomix import edit_dialog
+from mcomix import edit_panel
 from mcomix import file_mover
 from mcomix.dialog import Response
 
@@ -302,16 +302,16 @@ class LongSaveTest(MComixTest):
 
     def test_save_as_from_the_editor_can_be_cancelled_as_well(self):
         self.window.file_actions.forget_changes()
-        edit_dialog.open_dialog(None, self.window)
-        editor = edit_dialog._dialog
+        edit_panel.open_editor(None, self.window)
+        editor = self.window._editor_panel
         self.assertIsNotNone(editor)
-        self.addCleanup(edit_dialog.close_dialog)
+        self.addCleanup(self.window.hide_editor)
         target = os.path.join(self.shelf, 'copy.cbz')
         seen = []
 
         def step(dialog):
-            seen.append((self.window.get_sensitive(), editor.get_sensitive(),
-                         dialog.get_transient_for() is editor))
+            seen.append((self.window.get_sensitive(), editor.is_sensitive(),
+                         dialog.get_transient_for() is self.window))
             dialog.response(Response.CANCEL)
             self.go_on.set()
 
@@ -321,9 +321,9 @@ class LongSaveTest(MComixTest):
         self.assertEqual([(False, False, True)], seen)
         self.assertFalse(os.path.exists(target))
         self.assertEqual(['book.zip'], os.listdir(self.shelf))
-        self.assertIs(edit_dialog._dialog, editor,
+        self.assertIs(self.window._editor_panel, editor,
                       'the editor closed after Cancel')
-        self.assertTrue(editor.get_sensitive())
+        self.assertTrue(editor.is_sensitive())
         self.assertTrue(self.window.get_sensitive())
         self.assertEqual([], visible_prompts())
 

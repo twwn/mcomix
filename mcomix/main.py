@@ -16,7 +16,7 @@ from mcomix import cursor_handler
 from mcomix import i18n
 from mcomix import enhance_backend
 from mcomix import event
-from mcomix import edit_dialog
+from mcomix import edit_panel
 from mcomix import file_actions
 from mcomix import file_handler
 from mcomix import image_handler
@@ -242,6 +242,9 @@ class MainWindow(Gtk.Window):
         #: The library's covers, shown over the page area while no book
         #: is open; made when they are first wanted.
         self._shelf: shelf.Shelf | None = None
+        #: The archive editor's panel, while it has the pages' place in
+        #: the window (see show_editor()).
+        self._editor_panel: edit_panel.EditPanel | None = None
         self.zoom = zoom.ZoomModel()
         self.uimanager = ui.MainUI(self)
         self.menubar = self.uimanager.menubar
@@ -531,6 +534,8 @@ class MainWindow(Gtk.Window):
         if preference == 'show thumbnails':
             visible &= self.filehandler.file_loaded
             visible &= self.imagehandler.get_number_of_pages() > 0
+            # The archive editor's panel lists the pages in place of them.
+            visible &= not self.editor_shown()
         return bool(visible)
 
     def update_toggles_sensitivity(self) -> None:
@@ -1214,6 +1219,45 @@ class MainWindow(Gtk.Window):
         return (self._shelf is not None and self._shelf.get_visible()
                 and focus is not None and focus.is_ancestor(self._shelf))
 
+    def editor_has_focus(self) -> bool:
+        """Whether the keyboard is on the archive editor's panel, while the
+        panel has the pages' place in the window."""
+        focus = self.get_focus()
+        return (self._editor_panel is not None and focus is not None
+                and focus.is_ancestor(self._editor_panel))
+
+    def editor_shown(self) -> bool:
+        """Whether the archive editor's panel has the pages' place."""
+        return (self._editor_panel is not None
+                and self._editor_panel.get_visible())
+
+    def show_editor(self, panel: edit_panel.EditPanel) -> None:
+        """Give the pages' place in the window to the archive editor's
+        <panel>, which edits the open book: the sidebar of thumbnails is
+        hidden, and the page turns, the transformations and the window's
+        undo wait until hide_editor().  The panel is the window's from
+        here on, and is let go of when it is hidden."""
+        if self._editor_panel is not None:
+            self.hide_editor()
+        self._editor_panel = panel
+        panel.add_css_class('background')
+        self._page_overlay.add_overlay(panel)
+        panel.set_visible(True)
+        self._update_toggles_visibility()
+        self.uimanager.set_sensitivities()
+
+    def hide_editor(self) -> None:
+        """Take the archive editor's panel away, and give the pages' place
+        back to the pages."""
+        panel = self._editor_panel
+        if panel is None:
+            return
+        self._editor_panel = None
+        self._page_overlay.remove_overlay(panel)
+        panel.cleanup()
+        self._update_toggles_visibility()
+        self.uimanager.set_sensitivities()
+
     def shelf_drag(self) -> 'Gdk.Drag | None':
         """The drag of the covers over the page area in the air, or None."""
         return self._shelf.book_area.drag if self._shelf is not None else None
@@ -1325,6 +1369,8 @@ class MainWindow(Gtk.Window):
 
     def _on_file_closed(self) -> None:
         """Follow a book being closed: empty the window and the sidebar."""
+        # The editor's panel lists the pages of the book that is going.
+        self.hide_editor()
         # All of them stand against the pages of the book that is
         # going, and none means anything against the next one.
         self._end_pending = None
@@ -1457,8 +1503,9 @@ class MainWindow(Gtk.Window):
     def pages_replaced(self, image_files: list[str], page: int = 1) -> None:
         """Show the open book with <image_files> as its pages, at <page>.
 
-        What the archive editor's Apply leaves behind, and what deleting
-        a page from the window does: the listing is a new one, so every
+        What an edit to the pages leaves behind, in the window or in the
+        archive editor, which makes its edits here: the listing is a new
+        one, so every
         page number the window is holding stands against the book that
         was there before.  set_page() will not do on its own, since it
         returns early when it is asked for the page that is current
@@ -1471,6 +1518,8 @@ class MainWindow(Gtk.Window):
         applying an edit was asked to do.
         """
         self.imagehandler.replace_pages(image_files)
+        if self._editor_panel is not None:
+            self._editor_panel.book_changed()
         self._skip_origin = None
         self._forget_jumps()
         self.thumbnailsidebar.clear()
@@ -3153,7 +3202,7 @@ class MainWindow(Gtk.Window):
         # the same reason - it is asked about before the quit, and a
         # question raised from here would never be answered.
         self.file_actions.forget_changes()
-        edit_dialog.close_dialog()
+        self.hide_editor()
         self.filehandler.discard_kept_pages()
         self.filehandler.close_file()
         library = main_dialog.get_dialog()

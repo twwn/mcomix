@@ -755,6 +755,30 @@ def prompts_over(window):
             and dialog.get_transient_for() is window]
 
 
+def closing_prompts():
+    """The questions asked before a book the archive editor holds work in
+    closes, shown or not yet.  The offer to write the archive has an id of
+    its own, and is not one of them."""
+    from gi.repository import Gtk
+    from mcomix import message_dialog
+    from mcomix.dialog import Response
+    return [window for window in Gtk.Window.list_toplevels()
+            if isinstance(window, message_dialog.MessageDialog)
+            and window.get_widget_for_response(Response.NO) is not None
+            and window.dialog_id is None]
+
+
+def closing_offers():
+    """The offers to write the book before it closes, shown or not yet:
+    the window's question when the book holds changes its archive does
+    not, which has an id of its own (closing_prompts() is not that)."""
+    from gi.repository import Gtk
+    from mcomix import message_dialog
+    return [window for window in Gtk.Window.list_toplevels()
+            if isinstance(window, message_dialog.MessageDialog)
+            and window.dialog_id == message_dialog.RememberedDialog.SAVE_EDITED_ARCHIVE]
+
+
 def dismissed():
     """The error Gtk.FileDialog finishes with when the dialog is closed
     without an answer."""

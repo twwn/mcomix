@@ -97,7 +97,7 @@ class ThumbnailGridViewTest(MComixTest):
         """Every entry selected goes, in the order they are shown, as
         the files the drag offers another program do."""
         reorders = []
-        self.view.about_to_reorder = lambda: reorders.append(True)
+        self.view.reordered = lambda: reorders.append(True)
         self.view.select_positions([0, 2])
         self.assertTrue(self.view._move_dragged(0, 3))
         self.assertEqual(self._order(),

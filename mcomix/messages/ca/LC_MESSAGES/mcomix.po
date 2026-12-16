@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -255,19 +255,31 @@ msgstr "Voleu reanomenar el fitxer?"
 msgid "Please enter a new name for this file."
 msgstr "Introduïu un nom nou per a aquest fitxer."
 
+msgid "Re_name page…"
+msgstr "Rea_nomena la pàgina…"
+
+msgid "_Save page as…"
+msgstr "An_omena i desa la pàgina…"
+
+msgid "_Copy pages"
+msgstr "_Copia les pàgines"
+
+msgid "_Paste"
+msgstr "_Enganxa"
+
 #
-# File: src/edit.py, line: 28
-msgid "Edit archive"
-msgstr "Edita l'arxiu"
+# File: src/edit.py, line: 36
+msgid "Import…"
+msgstr "Importa…"
+
+msgid "Select _All"
+msgstr "Seleccion_a-ho tot"
 
 msgid "_Import"
 msgstr "_Importa"
 
 msgid "Save _As"
 msgstr "_Anomena i desa"
-
-msgid "A_pply"
-msgstr "A_plica"
 
 #
 # File: src/edit.py, line: 50
@@ -301,44 +313,17 @@ msgstr "No s'han eliminat els fitxers originals."
 msgid "Save as a ZIP archive"
 msgstr "Desa com a arxiu ZIP"
 
-msgid "Close the archive editor?"
-msgstr "Voleu tancar l’editor d’arxius?"
+msgid "Close the book with changes that are not saved?"
+msgstr "Tancar el llibre amb canvis que no s'han desat?"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
-msgstr ""
-"L’editor té canvis que no s’han aplicat ni desat. Es perdran quan es tanqui."
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr "El llibre té canvis que cap arxiu no conté. Es perden amb el llibre."
 
 msgid "_Go on editing"
 msgstr "_Continua editant"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "Voleu tancar el llibre que s’està editant a l’editor d’arxius?"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"L’editor té canvis que no s’han aplicat ni desat. Es perdran amb el llibre."
-
 msgid "_Close the book"
 msgstr "Tanca el _llibre"
-
-msgid "Re_name page…"
-msgstr "Rea_nomena la pàgina…"
-
-msgid "_Save page as…"
-msgstr "An_omena i desa la pàgina…"
-
-msgid "_Copy pages"
-msgstr "_Copia les pàgines"
-
-msgid "_Paste"
-msgstr "_Enganxa"
-
-msgid "Select _All"
-msgstr "Seleccion_a-ho tot"
 
 #
 # File: src/enhance.py, line: 51
@@ -1146,6 +1131,11 @@ msgstr "Propietats"
 # File: src/preferences.py, line: 78
 msgid "Preferences"
 msgstr "Preferències"
+
+#
+# File: src/edit.py, line: 28
+msgid "Edit archive"
+msgstr "Edita l'arxiu"
 
 msgid "Open containing folder"
 msgstr "Obre la carpeta contenidora"
@@ -4218,6 +4208,22 @@ msgstr "Amb subdirectoris"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
 
+#~ msgid "A_pply"
+#~ msgstr "A_plica"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "Voleu tancar l’editor d’arxius?"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "L’editor té canvis que no s’han aplicat ni desat. Es perdran quan es "
+#~ "tanqui."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "Voleu tancar el llibre que s’està editant a l’editor d’arxius?"
+
 #~ msgid "Undo _all"
 #~ msgstr "_Desfés-ho tot"
 
@@ -5210,11 +5216,6 @@ msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
 #~ "Si no preteneu tornar a usar les versions antigues de Comix, hauríeu "
 #~ "d'esborrar-los per tal d'estalviar espai. Voleu esborrar aquests fitxers "
 #~ "ara?"
-
-#
-# File: src/edit.py, line: 36
-#~ msgid "Import"
-#~ msgstr "Importa"
 
 #
 # File: src/enhance.py, line: 52

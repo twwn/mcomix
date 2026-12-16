@@ -14,6 +14,7 @@ from gi.repository import Gdk, GLib
 from . import MComixTest, pump, wait_for
 
 from mcomix import edit_comment_area
+from mcomix import rename_dialog
 from mcomix.dialog import Response
 
 
@@ -29,16 +30,59 @@ class _StubHandler:
         return self._paths[number - 1]
 
 
+class _StubBook:
+
+    """The book's comment files, as FileActions keeps them: the calls the
+    list makes, and a count of the changes that really changed them."""
+
+    def __init__(self, paths):
+        self.pairs = [(path, os.path.basename(path)) for path in paths]
+        self.changes = 0
+        #: The number of the page a name the list is asked to take is
+        #: held by, or None: a page is in the other tab.
+        self.page_holding = None
+
+    def comment_pairs(self):
+        return tuple(self.pairs)
+
+    def page_called(self, name, number):
+        return self.page_holding
+
+    def change_comments(self, pairs):
+        pairs = list(pairs)
+        if pairs != self.pairs:
+            self.pairs = pairs
+            self.changes += 1
+
+    def rename_comment(self, number, name):
+        path, old = self.pairs[number - 1]
+        typed = rename_dialog.name_of(old, name)
+        if typed is not None:
+            self.change_comments((p, typed if p == path else n)
+                                 for p, n in self.pairs)
+        return typed
+
+    def remove_comments(self, numbers):
+        gone = {self.pairs[number - 1][0] for number in numbers
+                if 1 <= number <= len(self.pairs)}
+        if not gone:
+            return False
+        self.change_comments(pair for pair in self.pairs
+                             if pair[0] not in gone)
+        return True
+
+
 class _StubDialog:
+
+    """The editor the list is part of: it shows the book's comment files
+    again whenever they change."""
 
     def __init__(self, paths):
         self.file_handler = _StubHandler(paths)
-        #: What record_change() was told, so that a test can see the
-        #: area asking for a change to be undoable.
-        self.changes = 0
+        self.book_changed = lambda: None
 
-    def record_change(self):
-        self.changes += 1
+    def editor_window(self):
+        return self
 
 
 class _Event:
@@ -75,14 +119,15 @@ class CommentAreaTest(MComixTest):
         # Held here: the area holds its editor only weakly, as the
         # editor holds the area.
         self.dialog = _StubDialog(self.paths)
-        # The area asks the window whether a page holds a name a
-        # comment file is being renamed to; this book has no pages.
+        # The book the list is a view of, and the window that holds it.
+        self.book = _StubBook(self.paths)
         self.main_window = unittest.mock.MagicMock()
-        self.main_window.file_actions.page_called.return_value = None
+        self.main_window.file_actions = self.book
         self.file_available = _Event()
         self.main_window.filehandler.file_available = self.file_available
         self.area = edit_comment_area._CommentArea(self.dialog,
                                                    self.main_window)
+        self.dialog.book_changed = self.area.fetch_comments
         self.window = self.window_holding(self.area, (400, 300))
 
     def test_fetching_the_comments_lists_every_one_of_them(self):
@@ -97,20 +142,13 @@ class CommentAreaTest(MComixTest):
         self.area.fetch_comments()
         self.assertEqual(self.area.get_file_listing(), self.paths)
 
-    def test_an_imported_file_goes_on_the_end(self):
-        self.area.fetch_comments()
-        extra = os.path.join(self.tmp_dir, 'extra.txt')
-        with open(extra, 'w') as comment:
-            comment.write('extra')
-        self.area.add_extra_file(extra)
-        self.assertEqual(self.area.get_file_listing(), self.paths + [extra])
-
     def test_a_comment_not_out_of_the_archive_yet_is_listed_all_the_same(self):
         """The editor lists the comments as soon as the book is open,
         and reading the size of one the extractor had not reached raised
         FileNotFoundError: no comment was listed at all."""
         late = os.path.join(self.tmp_dir, 'late.txt')
         self.paths.append(late)
+        self.book.pairs.append((late, os.path.basename(late)))
         self.area.fetch_comments()
         rows = list(self.area._list.each_row())
         self.assertEqual([row.path for row in rows], self.paths)
@@ -214,9 +252,8 @@ class CommentAreaTest(MComixTest):
         self.assertIsNone(clash('Notes.txt'))
         answered(Response.OK, 'Notes.txt')
         self.assertEqual(self.area._list.get_row(0).name, 'Notes.txt')
-        self.assertEqual(self.area.file_names()[self.paths[0]], 'Notes.txt')
-        self.assertEqual(self.dialog.changes, 1,
-                         'the name cannot be undone')
+        self.assertEqual(self.book.pairs[0], (self.paths[0], 'Notes.txt'))
+        self.assertEqual(self.book.changes, 1, 'the name cannot be undone')
 
     def test_a_name_with_no_extension_keeps_the_old_one(self):
         clash, answered = self._asked_for_a_name()
@@ -233,7 +270,7 @@ class CommentAreaTest(MComixTest):
     def test_a_name_a_page_holds_is_warned_about_with_nothing_offered(self):
         """The page is in the other tab, which this list does not
         touch: it can be neither renamed nor removed from here."""
-        self.main_window.file_actions.page_called.return_value = 4
+        self.book.page_holding = 4
         clash, answered = self._asked_for_a_name()
         taken = clash('Cover.png')
         self.assertIsNotNone(taken)
@@ -259,7 +296,7 @@ class CommentAreaTest(MComixTest):
         answered(Response.OK, 'one.txt')
         self.assertEqual([row.name for row in self.area._list.each_row()],
                          ['one.txt', 'two.txt', 'three.txt'])
-        self.assertEqual(self.dialog.changes, 0)
+        self.assertEqual(self.book.changes, 0)
 
     def test_f2_asks_for_a_name(self):
         self.area.fetch_comments()

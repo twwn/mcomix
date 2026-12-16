@@ -10,7 +10,7 @@ from mcomix import bookmark_backend
 from mcomix import bookmark_menu
 from mcomix import move_menu
 from mcomix import openwith_menu
-from mcomix import edit_dialog
+from mcomix import edit_panel
 from mcomix import enhance_dialog
 from mcomix import preferences_dialog
 from mcomix import recent
@@ -640,7 +640,7 @@ class MainUI:
         # Some actions added separately since they need extra arguments.
         self._actions.add_with_data([
             _Entry('edit_archive', 'document-edit-symbolic', _('_Edit archive…'), _('Opens the archive editor.'),
-                   edit_dialog.open_dialog),
+                   edit_panel.open_editor),
             _Entry('open', 'document-open', _('_Open…'), None, file_chooser_main_dialog.open_main_filechooser_dialog),
             _Entry('enhance_image', 'mcomix-enhance-image', _('Enha_nce image…'), None, enhance_dialog.open_dialog)], window)
 
@@ -774,6 +774,15 @@ class MainUI:
     #: The submenus of the right-click menu that act on the open book.
     _NEEDS_A_BOOK = ('menu_page_popup', 'menu_move_to_popup',
                      'menu_open_with_popup')
+
+    #: What waits while the archive editor's panel has the pages' place:
+    #: turning and transforming the pages, and the window's undo, which
+    #: the editor's own stack stands in for.
+    _EDITOR_GREYED = frozenset((
+        'next_page', 'previous_page', 'first_page', 'last_page', 'go_to',
+        'slideshow', 'rotate_90', 'rotate_180', 'rotate_270', 'flip_horiz',
+        'flip_vert', 'keep_transformation', 'enhance_image',
+        'undo', 'redo', 'undo_all'))
 
     #: The submenus of the right-click menu that leave out what is
     #: disabled, as its top level does: what can be done to the page it
@@ -955,9 +964,12 @@ class MainUI:
                    'enhance_image') + self._NEEDS_A_BOOK
 
         general_sensitive = self._window.filehandler.file_loaded
+        editing = self._window.editor_shown()
 
         for name in general:
-            self._actions.get_action(name).set_sensitive(general_sensitive)
+            sensitive = general_sensitive and not (
+                editing and name in self._EDITOR_GREYED)
+            self._actions.get_action(name).set_sensitive(sensitive)
 
         self._actions.get_action('comments').set_sensitive(
             general_sensitive

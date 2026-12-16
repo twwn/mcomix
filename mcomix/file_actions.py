@@ -23,7 +23,7 @@ from mcomix import archive_packer
 from mcomix import archive_tools
 from mcomix import bookmark_backend
 from mcomix import constants
-from mcomix import edit_dialog
+from mcomix import edit_panel
 from mcomix import file_dialogs
 from mcomix import file_mover
 from mcomix import i18n
@@ -48,10 +48,20 @@ from mcomix.library import backend
 from mcomix.preferences import prefs
 
 from collections.abc import Callable, Iterable, Mapping
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
     from mcomix import main
+
+
+class _PagesState(NamedTuple):
+    """The book's pages as an undo or a redo brings them back: the
+    listing, the names the reader had given its pages by the path of
+    each file, as a sorted tuple of pairs, and the comment files with
+    the name each is written under, in their order."""
+    pages: tuple[str, ...]
+    names: tuple[tuple[str, str], ...]
+    comments: tuple[tuple[str, str], ...]
 
 #: What a command that writes the open book again is given, as
 #: webp_dialog.offer() takes them: the book's path, what to call for
@@ -152,17 +162,21 @@ class FileActions:
 
     def __init__(self, window: "main.MainWindow") -> None:
         self._window = window
-        #: What the pages were before each change made from the window,
-        #: and what they were before each undo.  Deleting a page from
-        #: the book being read has to be as easy to take back as it was
-        #: to do.
-        self._undone: list[list[str]] = []
-        self._redone: list[list[str]] = []
+        #: What the book was before each change made from the window,
+        #: pages and names together, and what it was before each undo.
+        #: Deleting a page from the book being read has to be as easy
+        #: to take back as it was to do, and so does renaming one.
+        self._undone: list[_PagesState] = []
+        self._redone: list[_PagesState] = []
         #: The name the reader has given a page, by the path of the
         #: file behind it.  A page keeps the name it is given until the
         #: book is written, where the packer writes it under that name
         #: instead of the numbered one it would make up.
         self._page_names: dict[str, str] = {}
+        #: The comment files of the book, as (path, name) pairs in
+        #: order, once one has been taken out, renamed or put back;
+        #: None until then, when the book's own comment files stand.
+        self._comments: tuple[tuple[str, str], ...] | None = None
         #: Whether the offer to write the book out before it closes has
         #: been answered.  The offer is made once per set of changes:
         #: an answer of "not now" has to close the book rather than be
@@ -175,7 +189,7 @@ class FileActions:
         #: The pages and their given names as the last save wrote them,
         #: which is what the archive on disk holds since; None before
         #: the book has been saved.
-        self._written_as: "tuple[list[str], dict[str, str]] | None" = None
+        self._written_as: "_PagesState | None" = None
         #: The offer to write the book again now, while it is up.
         self._save_offer: message_dialog.MessageDialog | None = None
         #: The turned copy of each page whose turn was written into its
@@ -189,6 +203,7 @@ class FileActions:
         self._undone.clear()
         self._redone.clear()
         self._page_names.clear()
+        self._comments = None
         self._turns_written.clear()
         self._close_offer_answered = False
         self._waiting_close = None
@@ -199,6 +214,19 @@ class FileActions:
             self._save_offer.destroy()
             self._save_offer = None
 
+    def _state(self, listing: "Iterable[str]") -> _PagesState:
+        """The book as <listing> has its pages and the names now given."""
+        return _PagesState(
+            tuple(listing), tuple(sorted(self._page_names.items())),
+            self.comment_pairs())
+
+    def _record(self, listing: "Iterable[str]") -> None:
+        """Remember the book as it is before a change, so that an undo
+        goes back to it.  A fresh change is the end of whatever was
+        undone before it: there is no longer a redo to arrive at."""
+        self._undone.append(self._state(listing))
+        self._redone.clear()
+
     def pages_untouched(self) -> bool:
         """Whether nothing has been done to the pages of the open book:
         none taken out, moved or renamed, and none of it taken back."""
@@ -207,6 +235,105 @@ class FileActions:
     def page_names(self) -> dict[str, str]:
         """The name each renamed page is to be written under, by path."""
         return dict(self._page_names)
+
+    def comment_pairs(self) -> tuple[tuple[str, str], ...]:
+        """The comment files of the book, in order, each with the name it
+        is written under: the one it is read as until it is given another."""
+        if self._comments is not None:
+            return self._comments
+        handler = self._window.filehandler
+        paths = [handler.get_comment_name(number)
+                 for number in range(1, handler.get_number_of_comments() + 1)]
+        return tuple((path, os.path.basename(path)) for path in paths)
+
+    def comment_paths(self) -> list[str]:
+        """The comment files the book holds now, by path, in order."""
+        return [path for path, _name in self.comment_pairs()]
+
+    def comment_names(self) -> dict[str, str]:
+        """The name of each comment file given one other than its own, by
+        path: what the archive is written with."""
+        return {path: name for path, name in self.comment_pairs()
+                if name != os.path.basename(path)}
+
+    def change_comments(self, pairs: "Iterable[tuple[str, str]]") -> None:
+        """Make <pairs>, the comment files and the names they are written
+        under, the book's own, as the archive editor has them.
+
+        One change however many files it touches, so one undo takes it
+        back.  Nothing is written until the book is, and the change is not
+        offered for saving: the editor that made it is open, and writes
+        the book from there.  Pairs the book has already are no change.
+        """
+        new = tuple(pairs)
+        if new == self.comment_pairs():
+            return
+        self._record(self._window.imagehandler.get_image_files())
+        self._comments = new
+
+    def add_files(self, images: "Iterable[str]", position: int | None,
+                  comments: "Iterable[str]") -> bool:
+        """Add <images> to the pages, at the end or before the page at the
+        insertion index <position>, and <comments> to the comment files;
+        one change, so one undo takes the whole import back.  Whether
+        anything was added."""
+        new = list(images)
+        added_comments = list(comments)
+        if not new and not added_comments:
+            return False
+        listing = self._window.imagehandler.get_image_files()
+        self._record(listing)
+        if added_comments:
+            self._comments = self.comment_pairs() + tuple(
+                (path, os.path.basename(path)) for path in added_comments)
+        if not new:
+            return True
+        at = (len(listing) if position is None
+              else max(0, min(position, len(listing))))
+        page = self._window.imagehandler.get_current_page()
+        # Numbers from the insertion on move on by what was added, the
+        # picked-out pages and the page shown alike.
+        self._window.selected_pages = {
+            number + len(new) if number > at else number
+            for number in self._window.selected_pages}
+        if page > at:
+            page += len(new)
+        listing[at:at] = new
+        self._show_pages(listing, page)
+        return True
+
+    def remove_comments(self, numbers: "Iterable[int]") -> bool:
+        """Take the comment files at <numbers>, counted from 1, out of
+        the book, and say whether any was there to take out.
+
+        The archive on disk keeps them until the book is written again.
+        """
+        comments = self.comment_pairs()
+        gone = {comments[number - 1][0] for number in numbers
+                if 1 <= number <= len(comments)}
+        if not gone:
+            return False
+        self.change_comments(pair for pair in comments if pair[0] not in gone)
+        return True
+
+    def rename_comment(self, number: int, name: str) -> "str | None":
+        """Call the comment file at <number>, counted from 1, <name>,
+        and answer with the name it took, or None if it took none.
+
+        The rule is the one a page is renamed by (rename_dialog.name_of()).
+        A name the file has already is no change at all: change_comments()
+        records nothing for it.
+        """
+        comments = self.comment_pairs()
+        if not 1 <= number <= len(comments):
+            return None
+        path, old = comments[number - 1]
+        typed = rename_dialog.name_of(old, name)
+        if typed is None:
+            return None
+        self.change_comments((p, typed if p == path else n)
+                             for p, n in comments)
+        return typed
 
     def name_typed(self, page: int, name: str) -> "str | None":
         """What <name>, typed for <page>, would call it, or None where
@@ -256,6 +383,7 @@ class FileActions:
         name = typed
         if self._window.filehandler.archive_type is None:
             return self._rename_on_disk(path, name)
+        self._record(listing)
         self._give_name(path, name)
         self._close_offer_answered = False
         self.offer_to_save()
@@ -290,6 +418,7 @@ class FileActions:
             return self._swap_names_on_disk(page, holder, typed)
         listing = self._window.imagehandler.get_image_files()
         held = self.page_name(page)
+        self._record(listing)
         self._give_name(listing[page - 1], typed)
         self._give_name(listing[holder - 1], held)
         self._close_offer_answered = False
@@ -398,10 +527,22 @@ class FileActions:
         in one pass, because two files that change names with each
         other would otherwise be followed one into the other.
         """
-        for kept in [listing] + self._undone + self._redone:
-            for index, held in enumerate(kept):
-                if held in moved:
-                    kept[index] = moved[held]
+        for index, held in enumerate(listing):
+            if held in moved:
+                listing[index] = moved[held]
+        self._undone = [self._moved(state, moved) for state in self._undone]
+        self._redone = [self._moved(state, moved) for state in self._redone]
+
+    @staticmethod
+    def _moved(state: _PagesState, moved: Mapping[str, str]) -> _PagesState:
+        """<state> with each file of <moved> under the path it now has,
+        its name with it."""
+        return _PagesState(
+            tuple(moved.get(page, page) for page in state.pages),
+            tuple(sorted((moved.get(path, path), name)
+                         for path, name in state.names)),
+            tuple((moved.get(path, path), name)
+                  for path, name in state.comments))
 
     def _rename_on_disk(self, path: str, name: str) -> "str | None":
         """Rename the file of a page that is a file: a book read as a
@@ -616,10 +757,9 @@ class FileActions:
         listing = self._window.imagehandler.get_image_files()
         if in_archive:
             self._window.filehandler.stand_for(copy, path)
+            self._record(listing)
             self._give_name(copy, self.page_name(page))
             self._turns_written[copy] = (identity, degrees)
-            self._undone.append(list(listing))
-            self._redone.clear()
             listing[page - 1] = copy
         else:
             # Read again: what was read of it is the picture unturned.
@@ -655,8 +795,7 @@ class FileActions:
         going = {number for number in numbers if 1 <= number <= len(listing)}
         if not going or len(listing) <= len(going):
             return False
-        self._undone.append(list(listing))
-        self._redone.clear()
+        self._record(listing)
         # Highest first: removing one moves every page after it up, so
         # taking them in the other order would take the wrong ones.
         for number in sorted(going, reverse=True):
@@ -685,8 +824,7 @@ class FileActions:
         if first == second or not (1 <= first <= len(listing)
                                    and 1 <= second <= len(listing)):
             return False
-        self._undone.append(list(listing))
-        self._redone.clear()
+        self._record(listing)
         listing[first - 1], listing[second - 1] = \
             listing[second - 1], listing[first - 1]
         selected = self._window.selected_pages
@@ -698,23 +836,28 @@ class FileActions:
         return True
 
     def apply_listing(self, listing: list[str]) -> None:
-        """Make <listing>, the pages as the archive editor has them, the
-        book's pages, standing on the first.
+        """Make <listing>, the book's pages in the order the archive
+        editor's grid now has them, the order of the book.
 
-        A change like any other made in the window: it can be undone,
-        and the book holds it against the archive on disk, so that
-        leaving the book asks to write it.  Not offered for saving at
-        once, as a removal or a swap is: the editor that applied it is
-        still open, working on these pages, and Save As there is how it
-        writes them.  A listing with no pages is shown and not held as a
-        change: a book with no pages is no book to write, as
-        remove_pages() will not take the last page either.
+        The editor's grid is a view of the book, so a reordering in it
+        is made here: one change, which undo takes back, and nothing
+        is offered for saving, since the editor that made it is still
+        open and Save As there is how the book is written.  The pages
+        picked out in the window stay picked out, found by their files
+        in the new order.  A listing with no pages, or none that changes
+        the order, is no change.
         """
         current = self._window.imagehandler.get_image_files()
-        if listing and listing != current:
-            self._undone.append(list(current))
-            self._redone.clear()
+        if not listing or listing == current:
+            return
+        picked = {current[number - 1]
+                  for number in self._window.selected_pages
+                  if 0 < number <= len(current)}
+        self._record(current)
         self._show_pages(list(listing), 1)
+        self._window.selected_pages = {
+            number for number, path in enumerate(listing, 1)
+            if path in picked}
 
     def _show_pages(self, listing: list[str], page: int) -> None:
         """Draw the book as <listing>, standing on <page>."""
@@ -817,10 +960,19 @@ class FileActions:
             return False
         listing = self._window.imagehandler.get_image_files()
         if self._written_as is not None:
-            return self._written_as != (listing, self._page_names)
+            return self._written_as != self._state(listing)
         if self._page_names:
             return True
-        return bool(self._undone) and listing != self._undone[0]
+        return bool(self._undone) and self._state(listing) != self._undone[0]
+
+    def edits_pending(self) -> bool:
+        """Whether the book has changes made since it was opened that no
+        archive on disk can take them back to: a book read from a folder
+        has no archive to be written over.  The archive editor's work is
+        such a change, and closing the book throws it away, so the close
+        asks first.  A writeable book's changes are asked about as the
+        book's own, by has_unsaved_changes()."""
+        return self.writeable_archive_type() is None and bool(self._undone)
 
     def before_closing(self, then: "Callable[[], None]") -> None:
         """Offer to write the book out if it has changes, then run <then>.
@@ -869,10 +1021,14 @@ class FileActions:
             self._close_offer_answered = False
             self._waiting_close = None
 
-        edit_dialog.ask_before_closing(
-            self._window,
-            closing=lambda: self._write_before_closing(self._close_now),
-            keeping=go_on_editing)
+        def close() -> None:
+            self._write_before_closing(self._close_now)
+
+        if not self.edits_pending():
+            close()
+            return
+        edit_panel.ask_before_closing(
+            self._window, closing=close, keeping=go_on_editing)
 
     def _close_now(self) -> None:
         """Run the close that waited for the offer to be answered."""
@@ -940,7 +1096,12 @@ class FileActions:
         swapped, one renamed - until the reader ticks "Do not ask
         again", which is how every other prompt with a lasting answer
         works.
+
+        Not asked while the archive editor is shown: it is working on the
+        book, and its Save As is where the book is written.
         """
+        if self._window.editor_shown():
+            return
         archive_type = self.writeable_archive_type()
         path = self._window.filehandler.get_path_to_base()
         if archive_type is None or path is None:
@@ -1040,10 +1201,8 @@ class FileActions:
                 raise FileExistsError(errno.EEXIST, os.strerror(errno.EEXIST),
                                       target)
             image_files = self._window.imagehandler.get_image_files()
-            comment_files = [self._window.filehandler.get_comment_name(number)
-                             for number in range(
-                                 1, self._window.filehandler
-                                 .get_number_of_comments() + 1)]
+            comment_files = self.comment_paths()
+            comment_names = self.comment_names()
             # Both lists, not just the pages: a comment is extracted
             # like anything else in the archive, and the packer reads
             # its size before it writes it, so saving before it was out
@@ -1056,6 +1215,7 @@ class FileActions:
                 carried_files=carried_files,
                 archive_type=archive_type, permissions_from=path,
                 page_names=self._page_names,
+                comment_names=comment_names,
                 waiting=save_progress.waiting(self._window, path),
                 webp_pages=prefs['png pages as webp when saving'])
             if target != path:
@@ -1110,12 +1270,11 @@ class FileActions:
         if listing != current:
             page = self._window.imagehandler.get_current_page()
             shown = current[page - 1] if 0 < page <= len(current) else None
-            self._undone.append(list(current))
-            self._redone.clear()
+            self._record(current)
             self._show_pages(list(listing),
                              listing.index(shown) + 1 if shown in listing
                              else max(1, min(page, len(listing))))
-        self._written_as = (list(listing), dict(self._page_names))
+        self._written_as = self._state(listing)
         self.pages_written(path, written)
         # What the archive holds now: an undo past this point is a
         # change to the book as written, turns and all.
@@ -1151,8 +1310,8 @@ class FileActions:
         saved the ZIP, is superseded by it, and writing it would make a
         second ZIP of the file that has just gone.
         """
-        self._written_as = (self._window.imagehandler.get_image_files(),
-                            dict(self._page_names))
+        self._written_as = self._state(
+            self._window.imagehandler.get_image_files())
         handler = self._window.filehandler
         renamed = {handler.member_of(page): name
                    for page, name in written.items()}
@@ -1308,19 +1467,22 @@ class FileActions:
             pass
         return True
 
-    def _go_back_to(self, taking: list[list[str]],
-                    keeping: list[list[str]]) -> bool:
-        """Show the pages as the listing last put on <taking> has them,
-        and put the pages shown now on <keeping>, to go back to; False
-        when <taking> holds nothing."""
+    def _go_back_to(self, taking: list[_PagesState],
+                    keeping: list[_PagesState]) -> bool:
+        """Show the book as the state last put on <taking> has it, its
+        pages and the names given them, and put the book shown now on
+        <keeping>, to go back to; False when <taking> holds nothing."""
         if not taking:
             return False
-        keeping.append(self._window.imagehandler.get_image_files())
+        keeping.append(self._state(self._window.imagehandler.get_image_files()))
         # The pages an undo or a redo brings back were never picked out,
         # and every number after them has moved: there is nothing to
         # carry over.
         self._window.selected_pages = set()
-        listing = taking.pop()
+        state = taking.pop()
+        self._page_names = dict(state.names)
+        self._comments = state.comments
+        listing = list(state.pages)
         self._show_pages(listing, min(self._window.imagehandler.get_current_page(),
                                       len(listing)))
         return True

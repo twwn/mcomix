@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -244,19 +244,29 @@ msgstr "Bestand hernoemen?"
 msgid "Please enter a new name for this file."
 msgstr "Voer een nieuwe naam in voor dit bestand."
 
-#
-# File: src/edit.py, line: 28
-msgid "Edit archive"
-msgstr "Archief bewerken"
+msgid "Re_name page…"
+msgstr "Pagina _hernoemen…"
+
+msgid "_Save page as…"
+msgstr "Pagina op_slaan als…"
+
+msgid "_Copy pages"
+msgstr "Pagina's _kopiëren"
+
+msgid "_Paste"
+msgstr "_Plakken"
+
+msgid "Import…"
+msgstr "Importeren…"
+
+msgid "Select _All"
+msgstr "_Alles selecteren"
 
 msgid "_Import"
 msgstr "_Importeren"
 
 msgid "Save _As"
 msgstr "Opslaan _als"
-
-msgid "A_pply"
-msgstr "Toe_passen"
 
 #
 # File: src/edit.py, line: 50
@@ -287,46 +297,19 @@ msgstr "De oorspronkelijke bestanden zijn niet verwijderd."
 msgid "Save as a ZIP archive"
 msgstr "Opslaan als ZIP-archief"
 
-msgid "Close the archive editor?"
-msgstr "De archiefbewerker sluiten?"
+msgid "Close the book with changes that are not saved?"
+msgstr "Boek sluiten met wijzigingen die niet zijn opgeslagen?"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
+msgid "The book has changes that no archive holds. They go with the book."
 msgstr ""
-"De bewerker heeft wijzigingen die niet zijn toegepast of opgeslagen. Ze gaan "
-"verloren bij het sluiten."
+"Het boek heeft wijzigingen die geen archief bevat. Ze gaan verloren samen "
+"met het boek."
 
 msgid "_Go on editing"
 msgstr "_Verder bewerken"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "Het boek sluiten waaraan de archiefbewerker werkt?"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"De bewerker heeft wijzigingen die niet zijn toegepast of opgeslagen. Ze gaan "
-"met het boek mee."
-
 msgid "_Close the book"
 msgstr "Boek _sluiten"
-
-msgid "Re_name page…"
-msgstr "Pagina _hernoemen…"
-
-msgid "_Save page as…"
-msgstr "Pagina op_slaan als…"
-
-msgid "_Copy pages"
-msgstr "Pagina's _kopiëren"
-
-msgid "_Paste"
-msgstr "_Plakken"
-
-msgid "Select _All"
-msgstr "_Alles selecteren"
 
 #
 # File: src/enhance.py, line: 51
@@ -1130,6 +1113,11 @@ msgstr "Eigenschappen"
 # File: src/preferences.py, line: 78
 msgid "Preferences"
 msgstr "Voorkeuren"
+
+#
+# File: src/edit.py, line: 28
+msgid "Edit archive"
+msgstr "Archief bewerken"
 
 msgid "Open containing folder"
 msgstr "Bovenliggende map openen"
@@ -4158,6 +4146,22 @@ msgstr "Met submappen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "A_pply"
+#~ msgstr "Toe_passen"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "De archiefbewerker sluiten?"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "De bewerker heeft wijzigingen die niet zijn toegepast of opgeslagen. Ze "
+#~ "gaan verloren bij het sluiten."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "Het boek sluiten waaraan de archiefbewerker werkt?"
 
 #~ msgid "Undo _all"
 #~ msgstr "_Alles ongedaan maken"

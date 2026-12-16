@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -258,19 +258,31 @@ msgstr "Zmienić nazwę pliku?"
 msgid "Please enter a new name for this file."
 msgstr "Wpisz nową nazwę dla tego pliku."
 
+msgid "Re_name page…"
+msgstr "Z_mień nazwę strony…"
+
+msgid "_Save page as…"
+msgstr "Zapi_sz stronę jako…"
+
+msgid "_Copy pages"
+msgstr "S_kopiuj strony"
+
+msgid "_Paste"
+msgstr "Wk_lej"
+
 #
-# File: src/edit.py, line: 28
-msgid "Edit archive"
-msgstr "Edytuj archiwum"
+# File: src/edit.py, line: 36
+msgid "Import…"
+msgstr "Importuj…"
+
+msgid "Select _All"
+msgstr "Z_aznacz wszystko"
 
 msgid "_Import"
 msgstr "_Importuj"
 
 msgid "Save _As"
 msgstr "Zapi_sz jako"
-
-msgid "A_pply"
-msgstr "_Zastosuj"
 
 #
 # File: src/edit.py, line: 50
@@ -304,46 +316,19 @@ msgstr "Oryginalne pliki nie zostały usunięte."
 msgid "Save as a ZIP archive"
 msgstr "Zapisz jako archiwum ZIP"
 
-msgid "Close the archive editor?"
-msgstr "Zamknąć edytor archiwum?"
+msgid "Close the book with changes that are not saved?"
+msgstr "Zamknąć książkę z niezapisanymi zmianami?"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
+msgid "The book has changes that no archive holds. They go with the book."
 msgstr ""
-"Edytor ma zmiany, których nie zastosowano ani nie zapisano. Przepadną po "
-"zamknięciu."
+"Książka ma zmiany, których żadne archiwum nie zawiera. Przepadną razem z "
+"książką."
 
 msgid "_Go on editing"
 msgstr "_Kontynuuj edycję"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "Zamknąć książkę, nad którą pracuje edytor archiwum?"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"Edytor ma zmiany, których nie zastosowano ani nie zapisano. Przepadną razem "
-"z książką."
-
 msgid "_Close the book"
 msgstr "_Zamknij książkę"
-
-msgid "Re_name page…"
-msgstr "Z_mień nazwę strony…"
-
-msgid "_Save page as…"
-msgstr "Zapi_sz stronę jako…"
-
-msgid "_Copy pages"
-msgstr "S_kopiuj strony"
-
-msgid "_Paste"
-msgstr "Wk_lej"
-
-msgid "Select _All"
-msgstr "Z_aznacz wszystko"
 
 #
 # File: src/enhance.py, line: 51
@@ -1158,6 +1143,11 @@ msgstr "Właściwości"
 # File: src/preferences.py, line: 78
 msgid "Preferences"
 msgstr "Preferencje"
+
+#
+# File: src/edit.py, line: 28
+msgid "Edit archive"
+msgstr "Edytuj archiwum"
 
 msgid "Open containing folder"
 msgstr "Otwórz katalog zawierający"
@@ -4255,6 +4245,22 @@ msgstr "Z podkatalogami"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
 
+#~ msgid "A_pply"
+#~ msgstr "_Zastosuj"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "Zamknąć edytor archiwum?"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "Edytor ma zmiany, których nie zastosowano ani nie zapisano. Przepadną po "
+#~ "zamknięciu."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "Zamknąć książkę, nad którą pracuje edytor archiwum?"
+
 #~ msgid "Undo _all"
 #~ msgstr "Cofnij _wszystko"
 
@@ -5247,11 +5253,6 @@ msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
 #~ "Comix). Jeżeli nie planujesz używać starszej wersji programu Comix, "
 #~ "powinieneś usunąć te pliki, aby oszczędzić miejsce na dysku. Czy chcesz "
 #~ "usunąć te pliki?"
-
-#
-# File: src/edit.py, line: 36
-#~ msgid "Import"
-#~ msgstr "Importuj"
 
 #
 # File: src/enhance.py, line: 52

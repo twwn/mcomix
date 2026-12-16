@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -220,17 +220,29 @@ msgstr "Pervadinti failą?"
 msgid "Please enter a new name for this file."
 msgstr "Įveskite naują šio failo pavadinimą."
 
-msgid "Edit archive"
-msgstr "Keisti archyvą"
+msgid "Re_name page…"
+msgstr "Pervad_inti puslapį…"
+
+msgid "_Save page as…"
+msgstr "_Įrašyti puslapį taip…"
+
+msgid "_Copy pages"
+msgstr "Kopij_uoti puslapius"
+
+msgid "_Paste"
+msgstr "Į_dėti"
+
+msgid "Import…"
+msgstr "Importuoti…"
+
+msgid "Select _All"
+msgstr "_Pažymėti viską"
 
 msgid "_Import"
 msgstr "_Importuoti"
 
 msgid "Save _As"
 msgstr "Įrašyti t_aip"
-
-msgid "A_pply"
-msgstr "_Pritaikyti"
 
 msgid "Images"
 msgstr "Vaizdai"
@@ -251,46 +263,19 @@ msgstr "Pradiniai failai nepašalinti."
 msgid "Save as a ZIP archive"
 msgstr "Įrašyti kaip ZIP archyvą"
 
-msgid "Close the archive editor?"
-msgstr "Užverti archyvo rengyklę?"
+msgid "Close the book with changes that are not saved?"
+msgstr "Uždaryti knygą su neišsaugotais pakeitimais?"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
+msgid "The book has changes that no archive holds. They go with the book."
 msgstr ""
-"Rengyklėje yra pakeitimų, kurie nebuvo nei pritaikyti, nei įrašyti. Jie "
-"dings, kai rengyklė bus užverta."
+"Knyga turi pakeitimų, kurių joks archyvas neturi. Jie prarasis kartu su "
+"knyga."
 
 msgid "_Go on editing"
 msgstr "_Tęsti redagavimą"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "Užverti knygą, su kuria dirba archyvo rengyklė?"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"Rengyklėje yra pakeitimų, kurie nebuvo nei pritaikyti, nei įrašyti. Jie "
-"dings kartu su knyga."
-
 msgid "_Close the book"
 msgstr "_Užverti knygą"
-
-msgid "Re_name page…"
-msgstr "Pervad_inti puslapį…"
-
-msgid "_Save page as…"
-msgstr "_Įrašyti puslapį taip…"
-
-msgid "_Copy pages"
-msgstr "Kopij_uoti puslapius"
-
-msgid "_Paste"
-msgstr "Į_dėti"
-
-msgid "Select _All"
-msgstr "_Pažymėti viską"
 
 msgid "Enhance image"
 msgstr "Pagerinti vaizdą"
@@ -971,6 +956,9 @@ msgstr "Savybės"
 
 msgid "Preferences"
 msgstr "Nustatymai"
+
+msgid "Edit archive"
+msgstr "Keisti archyvą"
 
 msgid "Open containing folder"
 msgstr "Atverti talpinantį aplanką"
@@ -3699,6 +3687,22 @@ msgstr "Su poaplankiais"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "A_pply"
+#~ msgstr "_Pritaikyti"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "Užverti archyvo rengyklę?"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "Rengyklėje yra pakeitimų, kurie nebuvo nei pritaikyti, nei įrašyti. Jie "
+#~ "dings, kai rengyklė bus užverta."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "Užverti knygą, su kuria dirba archyvo rengyklė?"
 
 #~ msgid "Undo _all"
 #~ msgstr "Atšaukti _viską"

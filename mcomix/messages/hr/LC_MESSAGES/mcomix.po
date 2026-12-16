@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -254,19 +254,31 @@ msgstr "Preimenuj datoteku?"
 msgid "Please enter a new name for this file."
 msgstr "Unesite novo ime za ovu datoteku."
 
+msgid "Re_name page…"
+msgstr "Pr_eimenuj stranicu…"
+
+msgid "_Save page as…"
+msgstr "Spremi stranicu _kao…"
+
+msgid "_Copy pages"
+msgstr "Kopir_aj stranice"
+
+msgid "_Paste"
+msgstr "_Zalijepi"
+
 #
-# File: src/edit.py, line: 28
-msgid "Edit archive"
-msgstr "Uredi arhivu"
+# File: src/edit.py, line: 36
+msgid "Import…"
+msgstr "Uvezi…"
+
+msgid "Select _All"
+msgstr "Odaberi _sve"
 
 msgid "_Import"
 msgstr "_Uvezi"
 
 msgid "Save _As"
 msgstr "Spremi _kao"
-
-msgid "A_pply"
-msgstr "_Primijeni"
 
 #
 # File: src/edit.py, line: 50
@@ -300,46 +312,17 @@ msgstr "Izvorne datoteke nisu obrisane."
 msgid "Save as a ZIP archive"
 msgstr "Spremi kao ZIP arhivu"
 
-msgid "Close the archive editor?"
-msgstr "Zatvoriti uređivač arhive?"
+msgid "Close the book with changes that are not saved?"
+msgstr "Zatvoriti knjigu s nespremljenim promjenama?"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
-msgstr ""
-"Uređivač ima promjene koje nisu primijenjene ni spremljene. Nestat će kad se "
-"zatvori."
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr "Knjiga ima promjene koje arhiv ne sadrži. Nestaju zajedno s knjigom."
 
 msgid "_Go on editing"
 msgstr "_Nastavi uređivanje"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "Zatvoriti knjigu na kojoj radi uređivač arhive?"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"Uređivač ima promjene koje nisu primijenjene ni spremljene. Nestat će s "
-"knjigom."
-
 msgid "_Close the book"
 msgstr "_Zatvori knjigu"
-
-msgid "Re_name page…"
-msgstr "Pr_eimenuj stranicu…"
-
-msgid "_Save page as…"
-msgstr "Spremi stranicu _kao…"
-
-msgid "_Copy pages"
-msgstr "Kopir_aj stranice"
-
-msgid "_Paste"
-msgstr "_Zalijepi"
-
-msgid "Select _All"
-msgstr "Odaberi _sve"
 
 #
 # File: src/enhance.py, line: 51
@@ -1152,6 +1135,11 @@ msgstr "Svojstva"
 # File: src/preferences.py, line: 78
 msgid "Preferences"
 msgstr "Postavke"
+
+#
+# File: src/edit.py, line: 28
+msgid "Edit archive"
+msgstr "Uredi arhivu"
 
 msgid "Open containing folder"
 msgstr "Otvori sadržajni direktorij"
@@ -4237,6 +4225,22 @@ msgstr "S poddirektorijima"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
 
+#~ msgid "A_pply"
+#~ msgstr "_Primijeni"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "Zatvoriti uređivač arhive?"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "Uređivač ima promjene koje nisu primijenjene ni spremljene. Nestat će kad "
+#~ "se zatvori."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "Zatvoriti knjigu na kojoj radi uređivač arhive?"
+
 #~ msgid "Undo _all"
 #~ msgstr "Poništi _sve"
 
@@ -5227,11 +5231,6 @@ msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
 #~ "Ukoliko više ne planirate koristiti starije Comix inačice, trebali bi "
 #~ "obrisati te datoteke da sačuvate prostor na disku. Želite li da se te "
 #~ "datoteke uklone za vas sada?"
-
-#
-# File: src/edit.py, line: 36
-#~ msgid "Import"
-#~ msgstr "Uvoz"
 
 #
 # File: src/enhance.py, line: 52

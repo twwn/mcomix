@@ -13,7 +13,7 @@ from mcomix.i18n import _
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from mcomix import edit_dialog as edit_dialog_module
+    from mcomix import edit_panel as edit_panel_module
     from mcomix import main
 
 
@@ -21,10 +21,10 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
 
     """The area used for displaying and handling non-image files."""
 
-    def __init__(self, edit_dialog: "edit_dialog_module._EditArchiveDialog",
+    def __init__(self, panel: "edit_panel_module.EditPanel",
                  window: "main.MainWindow") -> None:
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-        self._editor = weakref.ref(edit_dialog)
+        self._editor = weakref.ref(panel)
         self._window = window
 
         scrolled = Gtk.ScrolledWindow()
@@ -82,7 +82,7 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         self.insert_action_group('commentarea', None)
 
     @property
-    def _edit_dialog(self) -> "edit_dialog_module._EditArchiveDialog":
+    def _panel(self) -> "edit_panel_module.EditPanel":
         """The editor this area is part of.
 
         Held weakly: GTK holds the area for as long as the editor's
@@ -125,31 +125,30 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         return widgets.context_menu(model)
 
     def _undo(self, *args: object) -> None:
-        self._edit_dialog.undo()
+        self._panel.undo()
 
     def _undo_all(self, *args: object) -> None:
-        self._edit_dialog.undo_all()
+        self._panel.undo_all()
 
     def _redo(self, *args: object) -> None:
-        self._edit_dialog.redo()
+        self._panel.redo()
 
     def fetch_comments(self) -> None:
-        """Show the comment files the archive holds, and nothing else.
+        """Show the comment files the book holds, in its order, each under
+        the name it is written with.
 
-        What is there is replaced rather than added to, as the list of
-        pages beside this one replaces what it shows: a second fetch
-        would otherwise list every comment twice, and the name each is
-        written under is read back by the path it came from, which two
-        rows for one file cannot answer for.
+        The list is a view of the book's comment files
+        (FileActions.comment_pairs()): what is there is replaced, not
+        added to, so a second fetch does not list every comment twice.
         """
-        handler = self._edit_dialog.file_handler
         self._list.set_rows([
-            self._row_for(handler.get_comment_name(number))
-            for number in range(1, handler.get_number_of_comments() + 1)])
+            self._row_for(path, name)
+            for path, name in self._window.file_actions.comment_pairs()])
 
-    def add_extra_file(self, path: str) -> None:
-        """Add an extra imported file (at <path>) to the list."""
-        self._list.append_row(self._row_for(path))
+    def _changed(self) -> None:
+        """A change to the comment files was made here: the book has
+        changed, and so does what the editor shows of it."""
+        self._panel.book_changed()
 
     @staticmethod
     def _size_of(path: str) -> str:
@@ -161,9 +160,9 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
             return ''
 
     @classmethod
-    def _row_for(cls, path: str) -> column_list.Row:
-        """The row for the file at <path>: what it is called, how large
-        it is written out, and the file itself.
+    def _row_for(cls, path: str, name: str) -> column_list.Row:
+        """The row for the file at <path>, called <name>: how large it is
+        written out, and the file itself.
 
         The editor lists the comments as soon as the book is open, and
         the extractor may not have reached one yet: its size comes when
@@ -171,20 +170,18 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         FileNotFoundError, and the editor opened with no comments listed
         and without the pages picked out in the window.
         """
-        return column_list.Row(
-            name=os.path.basename(path),
-            size=cls._size_of(path),
-            path=path)
+        return column_list.Row(name=name, size=cls._size_of(path), path=path)
 
     def get_file_listing(self) -> list[str]:
-        """Return a list with the full paths to all the files, in order."""
+        """The full paths of the files the list shows, in order."""
         return [row.path for row in self._list.each_row()]
 
-    def file_names(self) -> dict[str, str]:
-        """The name each file is written under, by the path it is read
-        from: what the list shows, which is the name of its file until
-        the reader gives it another."""
-        return {row.path: row.name for row in self._list.each_row()}
+    def _numbers(self, rows: Sequence[column_list.Row]) -> list[int]:
+        """The numbers of <rows> in the list, counted from 1 as the book
+        counts its comment files."""
+        picked = {id(row) for row in rows}
+        return [number for number, row
+                in enumerate(self._list.each_row(), 1) if id(row) in picked]
 
     def _rename_file(self, *args: object) -> None:
         """Ask what to call the file that is selected.
@@ -223,7 +220,7 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
             return None
 
         rename_dialog.ask(
-            self._edit_dialog, title=_('Rename file?'),
+            self._panel.editor_window(), title=_('Rename file?'),
             prompt=_('Please enter a new name for this file.'),
             name=row.name, clash=clash,
             answered=lambda response, typed: self._rename_answered(
@@ -239,50 +236,40 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
 
     def _rename_answered(self, row: column_list.Row, response: int,
                          typed: str) -> None:
-        """Do what was answered with the name that was typed."""
+        """Do what was answered with the name that was typed.
+
+        Each answer is one change to the book, so one undo takes it back:
+        a rename of one file, or a swap or replacement, which changes two
+        files or takes one away.
+        """
         name = rename_dialog.read(row.name, typed)
         if name is None:
             return
+        files = self._window.file_actions
         other = self._row_called(name, row)
         if response == Response.OK and other is None:
-            self._give_name(row, name)
+            files.rename_comment(self._numbers([row])[0], typed)
         elif response == rename_dialog.SWAP and other is not None:
-            held = row.name
-            self._give_name(row, name)
-            self._give_name(other, held)
+            names = dict(files.comment_pairs())
+            names[row.path], names[other.path] = \
+                names[other.path], names[row.path]
+            files.change_comments(list(names.items()))
         elif response == rename_dialog.REPLACE and other is not None:
-            self._edit_dialog.record_change()
-            self._list.remove_row(other)
-            row.name = name
-            row.changed()
-
-    def _give_name(self, row: column_list.Row, name: str) -> None:
-        """Call the file of <row> <name>, and say so on the row.
-
-        Through the editor's undo, as everything else here is: a name
-        is as much a change to the archive that will be written as a
-        file taken out of it.
-        """
-        self._edit_dialog.record_change()
-        row.name = name
-        row.changed()
-
-    def snapshot(self) -> list[column_list.Row]:
-        """The rows as they stand, for the dialog's undo."""
-        return list(self._list.each_row())
-
-    def restore(self, rows: list[column_list.Row]) -> None:
-        """Show <rows>, from a snapshot(), and nothing else."""
-        self._list.set_rows(rows)
+            files.change_comments(
+                [(path, name if path == row.path else called)
+                 for path, called in files.comment_pairs()
+                 if path != other.path])
+        else:
+            return
+        self._changed()
 
     def _remove_file(self, *args: object) -> None:
-        """Remove every selected file from the list, as one change: one
+        """Take every selected file out of the book, as one change: one
         undo puts them all back."""
         rows = self._list.get_selected_rows()
-        if rows:
-            self._edit_dialog.record_change()
-        for row in rows:
-            self._list.remove_row(row)
+        if rows and self._window.file_actions.remove_comments(
+                self._numbers(rows)):
+            self._changed()
 
     def _button_press(self, gesture: Gtk.GestureClick, n_press: int,
                       x: float, y: float) -> None:

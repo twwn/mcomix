@@ -28,6 +28,27 @@ _SHELF_KEYS = frozenset((
     Gdk.KEY_KP_Page_Down, Gdk.KEY_Return, Gdk.KEY_KP_Enter,
     Gdk.KEY_ISO_Enter, Gdk.KEY_space, Gdk.KEY_KP_Space))
 
+#: The keys the archive editor's panel takes while the keyboard is on
+#: it: the ones that move among its pages and pick them out, as they do
+#: among the covers, and its own Delete, Rename and Escape.
+_EDITOR_KEYS = _SHELF_KEYS | frozenset((
+    Gdk.KEY_Delete, Gdk.KEY_KP_Delete, Gdk.KEY_F2, Gdk.KEY_Escape))
+
+#: The Ctrl shortcuts the editor takes: copy, paste, undo and redo.
+_EDITOR_CONTROL_KEYS = frozenset((Gdk.KEY_c, Gdk.KEY_v, Gdk.KEY_z, Gdk.KEY_y))
+
+
+def _editor_takes(keyval: int, state: Gdk.ModifierType) -> bool:
+    """Whether the archive editor's panel takes the key when the keyboard
+    is on it.  Alt and the Super key are the window's still, so Alt+Left
+    goes back, as it does among the covers."""
+    if state & (Gdk.ModifierType.ALT_MASK | Gdk.ModifierType.SUPER_MASK):
+        return False
+    if keyval in _EDITOR_KEYS:
+        return True
+    return bool(state & Gdk.ModifierType.CONTROL_MASK
+                and Gdk.keyval_to_lower(keyval) in _EDITOR_CONTROL_KEYS)
+
 
 def is_swap_gesture(state: Gdk.ModifierType) -> bool:
     """Whether <state> is the modifiers a swap is asked for with."""
@@ -595,6 +616,11 @@ class EventHandler:
         # up to the Shelf, which hands it to shortcut_key_press().
         if self._window.shelf_search_has_focus():
             return Gdk.EVENT_PROPAGATE
+        # With the keyboard on the archive editor's panel, the keys it
+        # takes go on to the panel, which has them as its own window
+        # would; the window keeps the rest, such as Ctrl+Q.
+        if self._window.editor_has_focus() and _editor_takes(keyval, state):
+            return Gdk.EVENT_PROPAGATE
         return self.shortcut_key_press(controller, keyval, keycode, state)
 
     def shortcut_key_press(self, controller: Gtk.EventControllerKey,
@@ -703,6 +729,10 @@ class EventHandler:
         The middle button is the magnifying lens, and the wheel belongs to
         whatever is under it while the lens is up.
         """
+        if self._window.editor_shown():
+            # The archive editor has the pages' place: the wheel turns
+            # nothing under it.
+            return Gdk.EVENT_PROPAGATE
         state = controller.get_current_event_state()
         if state & Gdk.ModifierType.BUTTON2_MASK:
             return Gdk.EVENT_PROPAGATE
@@ -762,6 +792,10 @@ class EventHandler:
         # root window to give them in.  Both the press and the release are
         # measured against it, and the page area does not move under the
         # pointer while it scrolls, so the comparisons still hold.
+        if self._window.editor_shown():
+            # The archive editor has the pages' place: a click on the page
+            # area turns nothing, and starts no drag of the book.
+            return
         button = gesture.get_current_button()
         state = gesture.get_current_event_state()
 
@@ -820,6 +854,9 @@ class EventHandler:
                             x: float, y: float) -> None:
         """Handle mouse button release events on the main layout area."""
 
+        if self._window.editor_shown():
+            # Nothing was pressed on the book while the editor had it.
+            return
         button = gesture.get_current_button()
         state = gesture.get_current_event_state()
 

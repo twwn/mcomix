@@ -6,24 +6,27 @@ Save As branch with it.
 """
 
 import errno
+import gc
 import os
 import shutil
 import tarfile
 import threading
 import unittest.mock
+import weakref
 import zipfile
 
 from gi.repository import Gdk, Gio, GObject, Gtk
 
-from . import (MComixTest, MainWindowLaterTest, children, descendants,
-               get_testfile_path, hold_open, prompts_over, pump,
+from . import (MComixTest, MainWindowLaterTest, children, closing_offers,
+               descendants, get_testfile_path, hold_open, prompts_over, pump,
                file_dialog_standing, take_activation_from, wait_for,
                windows_refusal)
 
 from mcomix import archive_packer
 from mcomix import archive_tools
 from mcomix import constants
-from mcomix import edit_dialog
+from mcomix import edit_comment_area
+from mcomix import edit_panel
 from mcomix import page_marks
 from mcomix import thumbnail_list
 from mcomix import widgets
@@ -33,27 +36,31 @@ from mcomix.library import backend
 from mcomix.preferences import prefs
 
 
-class EditArchiveDialogTest(MComixTest):
+class EditArchiveTest(MComixTest):
 
     def setUp(self):
         super().setUp()
         self.open_main_window_on_a_book()
-        self.dialog = edit_dialog._EditArchiveDialog(self.window)
+        # Edit archive, as the menu opens it: the editor takes the pages'
+        # place in the window and lists the book's pages once they are read.
+        edit_panel.open_editor(None, self.window)
         pump()
+        self.panel = self.window._editor_panel
 
     def tearDown(self):
-        self.dialog.destroy()
-        edit_dialog.close_dialog()
+        self.window.hide_editor()
         self.close_main_window()
         super().tearDown()
 
-    def test_the_buttons_end_with_the_one_that_applies(self):
-        """Import, which closes nothing, came last, after Apply."""
-        labels = [child.get_label()
-                  for child in children(self.dialog._button_row)]
-        self.assertEqual(['_Import', '_Cancel', 'Save _As', 'A_pply'], labels)
-        self.assertTrue(self.dialog.get_widget_for_response(
-            Response.APPLY).has_css_class('suggested-action'))
+    def test_the_buttons_end_with_save_as(self):
+        """Import, which closes nothing, stands apart at the start, and
+        Save As ends the row: there is no Apply, the book takes the
+        editor's changes as they are made."""
+        row = self.panel._import_button.get_parent()
+        labels = [child.get_label() for child in children(row)
+                  if isinstance(child, Gtk.Button)]
+        self.assertEqual(['_Import', '_Cancel', 'Save _As'], labels)
+        self.assertFalse(hasattr(self.panel, '_apply_button'))
 
     def test_a_popup_menu_is_let_go_of_when_the_editor_closes(self):
         """A Gtk.PopoverMenu is parented to the widget it opens over,
@@ -61,15 +68,15 @@ class EditArchiveDialogTest(MComixTest):
         "Finalizing MComixColumnListView, but it still has children
         left: GtkPopoverMenu"."""
         self._load()
-        menus = [self.dialog._image_area._popup_menu,
-                 self.dialog._comment_area._popup_menu]
-        widgets.popup_at(menus[0], self.dialog._image_area._grid, 0, 0)
-        widgets.popup_at(menus[1], self.dialog._comment_area._list, 0, 0)
+        menus = [self.panel._image_area._popup_menu,
+                 self.panel._comment_area._popup_menu]
+        widgets.popup_at(menus[0], self.panel._image_area._grid, 0, 0)
+        widgets.popup_at(menus[1], self.panel._comment_area._list, 0, 0)
         pump()
         self.assertTrue(all(menu.get_parent() is not None for menu in menus),
                         'neither menu was parented, so this proves nothing')
 
-        self.dialog.destroy()
+        self.window.hide_editor()
         pump()
 
         self.assertEqual([menu for menu in menus
@@ -78,273 +85,176 @@ class EditArchiveDialogTest(MComixTest):
 
     # -- The editor and the book it belongs to ----------------------------
 
-    def _editors(self):
-        """Every archive editor on screen."""
-        return [window for window in Gtk.Window.list_toplevels()
-                if isinstance(window, edit_dialog._EditArchiveDialog)
-                and window.get_visible()]
-
-    def _editors_listening(self):
-        """How many editors are still told when a book closes.
-
-        Read off the callback list itself: a destroyed dialog is not
-        collected, so one that never unsubscribed goes on answering.
-        """
-        callbacks = self.window.filehandler.__dict__.get('file_closed')
-        if callbacks is None:
-            return 0
-        held = getattr(callbacks, '_CallbackList__callbacks')
-        return len([1 for reference, _function in held
-                    if reference is not None
-                    and isinstance(reference(),
-                                   edit_dialog._EditArchiveDialog)])
-
     def test_the_editor_closes_with_the_book_it_edits(self):
         """Its lists are one book's pages and comment files, out of a
         temporary directory that goes when the book does: a save then
         fails on files that have been cleaned up, and Apply would hand
         the window a listing of them."""
-        self.assertEqual(len(self._editors()), 1, 'no editor was open')
+        self.assertIsNotNone(self.window._editor_panel, 'no editor was open')
         self.window.filehandler.close_file()
         pump()
-        self.assertEqual(self._editors(), [],
-                         'the editor stood over a book that had gone')
+        self.assertIsNone(self.window._editor_panel,
+                          'the editor stood over a book that had gone')
 
-    def test_the_editor_that_closed_is_not_the_one_the_menu_opens(self):
-        """open_dialog() presents the editor it holds, so an editor that
-        closed itself has to be let go of or the menu presents a window
-        that is not there."""
-        edit_dialog._dialog = self.dialog
-        try:
-            self.window.filehandler.close_file()
-            pump()
-            self.assertIsNone(edit_dialog._dialog)
-        finally:
-            edit_dialog._dialog = None
-
-    def test_a_closed_editor_stops_hearing_about_books(self):
-        self.assertEqual(self._editors_listening(), 1,
-                         'the editor is not listening at all')
-        self.dialog.destroy()
+    def test_a_closed_editor_is_let_go_of(self):
+        """Nothing keeps a hidden editor alive: not the window, not the
+        book's listeners, and not its own buttons' handlers."""
+        reference = weakref.ref(self.panel)
+        self.window.hide_editor()
+        self.panel = None
         pump()
-        self.assertEqual(self._editors_listening(), 0,
-                         'a closed editor would answer the next book too')
+        gc.collect()
+        self.assertIsNone(reference(), 'a closed editor was kept alive')
 
     def _apply(self, listing=None):
-        """Press Apply, the editor's pages being <listing> where given,
-        and let the window take them."""
+        """Reorder the editor's pages into <listing>, as a drag does, and
+        let the grid's reordering reach the book."""
         if listing is not None:
-            self.dialog._image_area.get_file_listing = lambda: listing
-        self.dialog._response(self.dialog, Response.APPLY)
+            grid = self.panel._image_area._grid
+            items = {item.uid: item for item in grid.each_item()}
+            grid.set_items([items[path] for path in listing])
+            self.panel._image_area._reordered()
         pump()
 
     def _edited(self):
         """Take a page out in the editor, which nothing else knows of."""
         self._load()
-        self.assertGreater(self.dialog._image_area._grid.model.get_n_items(), 1,
+        self.assertGreater(self.panel._image_area._grid.model.get_n_items(), 1,
                            'the fixture has too few pages')
-        self.dialog._image_area._grid.select_only(0)
-        self.dialog._image_area._remove_pages()
-        self.assertTrue(self.dialog.changes_not_applied())
-
-    def _closing_prompts(self):
-        """The question asked before a book the editor is working on
-        closes, as opposed to the offer to write the archive."""
-        return [window for window in Gtk.Window.list_toplevels()
-                if isinstance(window, message_dialog.MessageDialog)
-                and window.get_widget_for_response(Response.NO) is not None
-                and window.dialog_id is None]
+        self.panel._image_area._grid.select_only(0)
+        self.panel._image_area._remove_pages()
 
     def test_the_editors_work_is_asked_about_before_the_book_closes(self):
-        """What the editor holds cannot be written from anywhere else
-        once the book has gone, so this is the one question on the way
-        out that can stop the close."""
+        """The changes the editor made are the book's, which an archive
+        does not hold: the one question on the way out is asked before
+        the close, and the close waits for it."""
         self._edited()
-        edit_dialog._dialog = self.dialog
         try:
             self.window.filehandler.close_file()
             pump()
-            prompts = self._closing_prompts()
-            self.assertEqual(len(prompts), 1,
-                             'the editor was emptied without a word')
+            self.assertEqual(len(closing_offers()), 1,
+                             'the book was closed without a word')
             self.assertTrue(self.window.filehandler.file_loaded,
                             'the book closed before the question was answered')
-            prompts[0].emit('response', Response.NO)
+            closing_offers()[0].emit('response', Response.NO)
             pump()
-            self.assertTrue(self.window.filehandler.file_loaded,
-                            'the book closed although the reader said no')
+            self.assertFalse(self.window.filehandler.file_loaded)
         finally:
-            edit_dialog._dialog = None
-            for prompt in self._closing_prompts():
-                prompt.destroy()
+            for offer in closing_offers():
+                offer.destroy()
             pump()
 
-    def test_letting_the_book_go_closes_it(self):
+    def test_closing_the_book_without_saving_closes_it(self):
         self._edited()
-        edit_dialog._dialog = self.dialog
         try:
             self.window.filehandler.close_file()
             pump()
-            prompts = self._closing_prompts()
-            self.assertEqual(len(prompts), 1)
-            prompts[0].emit('response', Response.YES)
+            offers = closing_offers()
+            self.assertEqual(len(offers), 1)
+            self.assertTrue(self.window.filehandler.file_loaded,
+                            'the book closed before the question was answered')
+            offers[0].emit('response', Response.NO)
             pump()
             self.assertFalse(self.window.filehandler.file_loaded,
                              'the book was kept although the reader let it go')
         finally:
-            edit_dialog._dialog = None
-            for prompt in self._closing_prompts():
-                prompt.destroy()
+            for offer in closing_offers():
+                offer.destroy()
             pump()
 
-    def test_cancelling_asks_before_it_throws_away_changes_not_applied(self):
-        """Cancel, Escape and the window's close all answer DELETE_EVENT.
-        What the editor holds was made nowhere else, so it asks first and
-        stays open while the reader goes on editing."""
+    def test_cancelling_keeps_the_changes_in_the_book(self):
+        """Cancel, Escape and the window's close all leave the editor
+        without a question: its changes are the book's, and the book
+        keeps them until it is written or closed."""
         self._edited()
-        edit_dialog._dialog = self.dialog
-        try:
-            self.dialog.response(Response.CANCEL)
-            pump()
-            prompts = prompts_over(self.dialog)
-            self.assertEqual(len(prompts), 1,
-                             'the editor was closed without a word')
-            self.assertIs(edit_dialog._dialog, self.dialog,
-                          'the editor closed before the question was answered')
-            prompts[0].emit('response', Response.NO)
-            pump()
-            self.assertIs(edit_dialog._dialog, self.dialog,
-                          'the editor closed although the reader went on')
-        finally:
-            edit_dialog._dialog = None
-            for prompt in prompts_over(self.dialog):
-                prompt.destroy()
-            pump()
-
-    def test_cancelling_closes_the_editor_when_the_reader_lets_it_go(self):
-        self._edited()
-        edit_dialog._dialog = self.dialog
-        try:
-            self.dialog.response(Response.CANCEL)
-            pump()
-            prompts = prompts_over(self.dialog)
-            self.assertEqual(len(prompts), 1)
-            prompts[0].emit('response', Response.YES)
-            pump()
-            self.assertIsNone(edit_dialog._dialog,
-                              'the editor was kept although the reader let go')
-        finally:
-            edit_dialog._dialog = None
-            for prompt in prompts_over(self.dialog):
-                prompt.destroy()
-            pump()
+        self.panel.cancel()
+        pump()
+        self.assertIsNone(self.window._editor_panel)
+        self.assertTrue(self.window.file_actions.has_unsaved_changes(),
+                        'cancelling lost the change')
 
     def test_cancelling_an_editor_holding_nothing_unapplied_asks_nothing(self):
         self._load()
-        edit_dialog._dialog = self.dialog
         try:
-            self.dialog.response(Response.CANCEL)
+            self.panel.cancel()
             pump()
-            self.assertEqual([], prompts_over(self.dialog))
-            self.assertIsNone(edit_dialog._dialog)
+            self.assertEqual([], prompts_over(self.window))
+            self.assertIsNone(self.window._editor_panel)
         finally:
-            edit_dialog._dialog = None
             pump()
 
-    def test_an_editor_holding_nothing_new_is_not_asked_about(self):
+    def test_an_editor_with_no_change_is_not_asked_about_on_close(self):
         self._load()
-        edit_dialog._dialog = self.dialog
         try:
-            self.assertFalse(self.dialog.changes_not_applied())
             self.window.filehandler.close_file()
             pump()
-            self.assertEqual(self._closing_prompts(), [],
-                             'it asked about an editor with nothing in it')
+            self.assertEqual(closing_offers(), [],
+                             'it asked about a book with nothing changed')
             self.assertFalse(self.window.filehandler.file_loaded)
         finally:
-            edit_dialog._dialog = None
+            pump()
 
-    def test_a_listing_handed_to_the_window_is_no_longer_held(self):
-        self._edited()
-        self._apply()
-        self.assertFalse(self.dialog.changes_not_applied(),
-                         'the window has the listing, so the editor is not '
-                         'the only place it lives')
-
-    def test_a_change_made_after_applying_is_held_again(self):
-        self._edited()
-        self._apply()
-        self.dialog._image_area._grid.select_only(0)
-        self.dialog._image_area._remove_pages()
-        self.assertTrue(self.dialog.changes_not_applied())
-
-    def test_a_comment_renamed_and_not_saved_is_held(self):
-        """Apply hands the window the pages alone, so a name given to a
-        comment file lives in the editor until the book is written."""
+    def test_a_reordering_in_the_editor_is_a_change_of_the_book(self):
         self._load()
-        rows = list(self.dialog._comment_area._list.each_row())
+        listing = self.panel._image_area.get_file_listing()
+        self._apply(list(reversed(listing)))
+        self.assertTrue(self.window.file_actions.has_unsaved_changes(),
+                        'the reordering is not held by the book')
+        self.assertTrue(self.window.file_actions.undo())
+        self.assertEqual(listing, self.panel._image_area.get_file_listing())
+
+    def test_a_removal_in_the_editor_is_a_change_of_the_book(self):
+        self._load()
+        count = self.window.imagehandler.get_number_of_pages()
+        self.panel._image_area._grid.select_only(0)
+        self.panel._image_area._remove_pages()
+        self.assertEqual(count - 1, self.window.imagehandler.get_number_of_pages())
+        self.assertTrue(self.window.file_actions.has_unsaved_changes())
+        self.assertTrue(self.window.file_actions.undo())
+        self.assertEqual(count, self.window.imagehandler.get_number_of_pages())
+
+    def test_a_comment_renamed_in_the_editor_is_a_change_of_the_book(self):
+        self._load()
+        rows = list(self.panel._comment_area._list.each_row())
         self.assertTrue(rows, 'the fixture holds no comment file')
-        self.dialog._comment_area._give_name(rows[0], 'Notes.txt')
-        self.assertTrue(self.dialog.changes_not_applied())
+        self.panel._comment_area._rename_answered(rows[0], Response.OK, 'Notes.txt')
+        self.assertEqual('Notes.txt', self.window.file_actions.comment_pairs()[0][1])
+        self.assertTrue(self.window.file_actions.has_unsaved_changes())
 
     def test_quitting_asks_once_and_not_again_from_the_quit_itself(self):
         """close_program() asks, and terminate_program() closes the
         book under it: a question raised from there would stand with
         the main loop already gone."""
         self._edited()
-        edit_dialog._dialog = self.dialog
         try:
             with unittest.mock.patch.object(self.window,
                                             'terminate_program') as quit_now:
                 self.window.close_program()
                 pump()
-                prompts = self._closing_prompts()
-                self.assertEqual(len(prompts), 1, 'MComix quit without a word')
-                prompts[0].emit('response', Response.YES)
+                offers = closing_offers()
+                self.assertEqual(len(offers), 1, 'MComix quit without a word')
+                offers[0].emit('response', Response.NO)
                 pump()
             quit_now.assert_called_once_with()
 
             self.window.terminate_program()
             pump()
-            self.assertEqual(self._closing_prompts(), [],
+            self.assertEqual(closing_offers(), [],
                              'the quit itself asked a second time')
-            self.assertIsNone(edit_dialog._dialog,
+            self.assertIsNone(self.window._editor_panel,
                               'the editor outlived the program')
         finally:
-            edit_dialog._dialog = None
-            for prompt in self._closing_prompts():
-                prompt.destroy()
+            for offer in closing_offers():
+                offer.destroy()
             pump()
-
-    def test_a_page_with_no_path_is_left_out_of_the_image_area(self):
-        """The page count is read once and the paths one at a time, so a
-        book closed in between leaves pages that answer with no path at
-        all - and os.path.basename() does not take None."""
-        area = self.dialog._image_area
-        handler = self.window.imagehandler
-        pages = handler.get_number_of_pages()
-        self.assertGreater(pages, 1, 'the fixture archive has too few pages')
-        real = handler.get_path_to_page
-
-        def gone(page=None):
-            return None if page == 1 else real(page)
-
-        handler.get_path_to_page = gone
-        try:
-            area.fetch_images()
-        finally:
-            handler.get_path_to_page = real
-
-        self.assertEqual(len(area.get_file_listing()), pages - 1,
-                         'the page with no path was not left out')
 
     def test_a_page_arriving_after_the_editor_closed_leaves_it_closed(self):
         """cleanup() stops the thumbnailing thread, and the
         page_available listener's refresh() starts it again: a page
         extracted afterwards put a destroyed editor back to work, for as
         long as Python had not collected it."""
-        area = self.dialog._image_area
-        self.dialog.destroy()
+        area = self.panel._image_area
+        self.window.hide_editor()
         pump()
         self.assertTrue(area._grid._updates_stopped,
                         'cleanup() left the thumbnailer running')
@@ -362,7 +272,7 @@ class EditArchiveDialogTest(MComixTest):
         """The sidebar's cost again: one refresh of every empty cell per
         page let out, while the editor was open on a book still being
         unpacked."""
-        area = self.dialog._image_area
+        area = self.panel._image_area
         pump()
         with unittest.mock.patch.object(area._grid, 'refresh') as refresh:
             for page in range(1, self.window.imagehandler.get_number_of_pages() + 1):
@@ -375,11 +285,11 @@ class EditArchiveDialogTest(MComixTest):
     def test_a_refresh_pending_when_the_editor_closes_is_dropped(self):
         """Run after the close, it would clear the flag stop_update()
         set, as a page arriving afterwards did."""
-        area = self.dialog._image_area
+        area = self.panel._image_area
         area._on_page_available(1)
         timer = area._grid._refresh_source
         self.assertTrue(timer.running)
-        self.dialog.destroy()
+        self.window.hide_editor()
         pump()
         self.assertFalse(timer.running)
         self.assertTrue(area._grid._updates_stopped)
@@ -392,39 +302,38 @@ class EditArchiveDialogTest(MComixTest):
         def refuse():
             raise OSError(5, 'Input/output error')
 
-        with unittest.mock.patch.object(self.dialog._image_area,
+        with unittest.mock.patch.object(self.panel._image_area,
                                         'fetch_images', refuse):
             with self.assertRaises(OSError):
-                self.dialog._load_original_files()
+                self.panel.load_original_files()
         pump()
         self.assertIsNone(self.window.page_area.get_cursor(),
                           'the window was left pointing at a wait cursor')
-        self.assertTrue(self.dialog._save_button.get_sensitive())
-        self.assertTrue(self.dialog._import_button.get_sensitive())
+        self.assertTrue(self.panel._save_button.get_sensitive())
+        self.assertTrue(self.panel._import_button.get_sensitive())
 
     def test_a_load_that_finishes_leaves_no_cursor_behind_either(self):
         self._load()
         self.assertIsNone(self.window.page_area.get_cursor())
-        self.assertTrue(self.dialog._save_button.get_sensitive())
+        self.assertTrue(self.panel._save_button.get_sensitive())
 
-    def test_applying_waits_for_the_pages_to_load(self):
-        """Apply hands the window the listing the grid holds, which is
-        empty or partial until the pages are in: it is held back with
-        Save As and Import rather than left to a click that comes too
-        early."""
-        apply_button = self.dialog.get_widget_for_response(Response.APPLY)
+    def test_loading_holds_save_as_and_import_until_the_pages_are_in(self):
+        """The grid is empty or partial until the pages are in, so Save
+        As and Import are held back until they are, rather than left to
+        a click that comes too early."""
+        save_button = self.panel._save_button
         seen = []
-        fetch = self.dialog._image_area.fetch_images
+        fetch = self.panel._image_area.fetch_images
 
         def record():
-            seen.append(apply_button.get_sensitive())
+            seen.append(save_button.get_sensitive())
             fetch()
 
-        with unittest.mock.patch.object(self.dialog._image_area,
+        with unittest.mock.patch.object(self.panel._image_area,
                                         'fetch_images', record):
             self._load()
         self.assertEqual([False], seen)
-        self.assertTrue(apply_button.get_sensitive())
+        self.assertTrue(save_button.get_sensitive())
 
     def test_a_save_that_will_not_fit_is_refused_before_it_starts(self):
         """The packer unwinds from a disk that fills up under it, but
@@ -440,7 +349,7 @@ class EditArchiveDialogTest(MComixTest):
             return usage.__class__(usage.total, usage.used, 1)
 
         with unittest.mock.patch('shutil.disk_usage', nearly_full):
-            self.dialog._pack_archive(target)
+            self.panel._pack_archive(target)
         pump()
 
         try:
@@ -458,7 +367,7 @@ class EditArchiveDialogTest(MComixTest):
     def test_a_save_that_fits_is_not_refused(self):
         target = os.path.join(self.tmp_dir, 'saved.cbz')
         self._load()
-        self.dialog._pack_archive(target)
+        self.panel._pack_archive(target)
         pump()
         self.assertTrue(os.path.exists(target), 'the archive was not written')
 
@@ -475,7 +384,7 @@ class EditArchiveDialogTest(MComixTest):
 
         with unittest.mock.patch('os.rename', refuse), \
                 unittest.mock.patch('os.replace', refuse):
-            self.dialog._pack_archive(target)
+            self.panel._pack_archive(target)
         pump()
 
         try:
@@ -495,12 +404,12 @@ class EditArchiveDialogTest(MComixTest):
 
     # -- Applying the edited listing --------------------------------------
 
-    def test_applying_shows_the_page_that_is_first_in_the_new_order(self):
+    def test_reordering_shows_the_page_that_is_first_in_the_new_order(self):
         """The pixbufs the handler is holding stand against the page
         numbers of the listing that was there before, so a book whose
         pages have been reordered must not be drawn from them."""
         self._load()
-        listing = list(self.dialog._image_area.get_file_listing())
+        listing = list(self.panel._image_area.get_file_listing())
         self.assertGreater(len(listing), 1, 'the fixture has too few pages')
         handler = self.window.imagehandler
         # Every page of this archive is the same one-pixel picture, so
@@ -517,8 +426,8 @@ class EditArchiveDialogTest(MComixTest):
                          'page 1 was drawn from the pixbuf read for the '
                          'page that used to be first')
 
-    def test_applying_a_removal_redraws_the_book_it_shortened(self):
-        """Applying went through set_page(1), which returns early when
+    def test_a_removal_in_the_editor_redraws_the_book_it_shortened(self):
+        """Removing went through set_page(1), which returns early when
         it is asked for the page that is current already - page 1, as
         often as not - so nothing was drawn or counted again and the
         window went on describing the book that had just been replaced.
@@ -528,14 +437,18 @@ class EditArchiveDialogTest(MComixTest):
         self.assertEqual(handler.get_current_page(), 1,
                          'the book does not start where this test needs it')
 
-        kept = listing[:-1]
-        self._apply(kept)
+        grid = self.panel._image_area._grid
+        grid.select_positions([len(listing) - 1])
+        self.panel._image_area._remove_pages()
+        kept = len(listing) - 1
 
-        self.assertEqual(handler.get_number_of_pages(), len(kept))
-        self.assertIn('/ %d]' % len(kept), self.window.get_title(),
+        self.assertEqual(handler.get_number_of_pages(), kept)
+        self.assertIn('/ %d]' % kept, self.window.get_title(),
                       'the title still counts the pages that were removed')
+        # The reader stays where the page taken out was, which is the last
+        # page now, as the window's own removal leaves it.
         self.assertEqual(self.window.statusbar.get_page_number(),
-                         '1 / %d' % len(kept))
+                         '%d / %d' % (kept, kept))
 
     def test_an_applied_change_is_written_when_the_book_is_left(self):
         """Apply hands the window the editor's listing, and the window
@@ -555,19 +468,21 @@ class EditArchiveDialogTest(MComixTest):
         self._apply(self.window.imagehandler.get_image_files())
         self.assertFalse(self.window.file_actions.has_unsaved_changes())
 
-    def test_applying_a_book_with_no_pages_left_leaves_the_window_alone(self):
-        """There is no page to move to, and applying an edit was not
-        asked to close the file."""
+    def test_an_editor_grid_left_with_no_pages_leaves_the_book_alone(self):
+        """There is no page to move to, and an order with no pages is no
+        change to make to the book."""
         self._load()
+        count = self.window.imagehandler.get_number_of_pages()
         self._apply([])
-        self.assertEqual(self.window.imagehandler.get_number_of_pages(), 0)
+        self.assertEqual(self.window.imagehandler.get_number_of_pages(), count)
+        self.assertFalse(self.window.file_actions.has_unsaved_changes())
 
     # -- Taking a change back ---------------------------------------------
 
     def _shortcut(self, accelerator):
         """The dialog's Gtk.Shortcut for <accelerator>, if it has one."""
         wanted = Gtk.ShortcutTrigger.parse_string(accelerator).to_string()
-        for controller in self.dialog.observe_controllers():
+        for controller in self.panel.observe_controllers():
             if not isinstance(controller, Gtk.ShortcutController):
                 continue
             for index in range(controller.get_n_items()):
@@ -581,20 +496,20 @@ class EditArchiveDialogTest(MComixTest):
         shortcut = self._shortcut(accelerator)
         self.assertIsNotNone(shortcut, '%s is not bound' % accelerator)
         return shortcut.get_action().activate(
-            Gtk.ShortcutActionFlags(0), self.dialog, None)
+            Gtk.ShortcutActionFlags(0), self.panel, None)
 
     def _save_as_chooser(self):
         """Answer the editor with Save as; the chooser that opens."""
-        self.dialog._response(self.dialog, constants.RESPONSE_SAVE_AS)
+        self.panel.save_as()
         pump()
         return file_dialog_standing()
 
     def _pages(self):
-        return list(self.dialog._image_area.get_file_listing())
+        return list(self.panel._image_area.get_file_listing())
 
     def _load(self):
         """Load the book's pages into the editor, as opening it does."""
-        self.dialog._load_original_files()
+        self.panel.load_original_files()
         pump()
 
     def _first_page_removed(self):
@@ -602,8 +517,8 @@ class EditArchiveDialogTest(MComixTest):
         before."""
         self._load()
         before = self._pages()
-        self.dialog._image_area._grid.select_only(0)
-        self.dialog._image_area._remove_pages()
+        self.panel._image_area._grid.select_only(0)
+        self.panel._image_area._remove_pages()
         return before
 
     def _three_pages_or_more(self):
@@ -618,9 +533,9 @@ class EditArchiveDialogTest(MComixTest):
         self._load()
         before = self._pages()
         self.assertGreater(len(before), 1, 'the fixture has too few pages')
-        grid = self.dialog._image_area._grid
+        grid = self.panel._image_area._grid
         grid.select_only(0)
-        self.dialog._image_area._remove_pages()
+        self.panel._image_area._remove_pages()
         self.assertEqual(self._pages(), before[1:])
 
         self._press('<Control>z')
@@ -658,16 +573,83 @@ class EditArchiveDialogTest(MComixTest):
         name them on: nothing said they were there at all."""
         self.assertEqual(
             self._popup_actions(
-                self.dialog._image_area._popup_menu.get_menu_model()),
+                self.panel._image_area._popup_menu.get_menu_model()),
             ['imagearea.rename', 'imagearea.save', 'imagearea.copy',
-             'imagearea.paste', 'imagearea.remove',
+             'imagearea.paste', 'imagearea.import', 'imagearea.remove',
              'imagearea.select-all', 'imagearea.undo', 'imagearea.undo-all',
              'imagearea.redo'])
+
+    def _move_by_key(self, keyval, state=Gdk.ModifierType.CONTROL_MASK):
+        """Press <keyval> with <state> on the page grid, as its keyboard
+        would, and return the order of the pages after it."""
+        area = self.panel._image_area
+        area._move_key(None, keyval, 0, state)
+        pump()
+        return [item.uid for item in area._grid.each_item()]
+
+    def test_ctrl_down_and_up_move_the_selected_page_one_place(self):
+        self._load()
+        grid = self.panel._image_area._grid
+        before = [item.uid for item in grid.each_item()]
+        self.assertGreater(len(before), 2, 'the fixture has too few pages')
+        grid.select_only(1)
+        self.assertEqual(
+            self._move_by_key(Gdk.KEY_Down),
+            [before[0], before[2], before[1]] + before[3:])
+        self.assertEqual(
+            self._move_by_key(Gdk.KEY_Up),
+            before,
+            'Ctrl+Up does not put the page back where it was')
+        self.assertEqual(
+            self.window.imagehandler.get_image_files(), before,
+            'the book does not take the order the grid has')
+
+    def test_ctrl_home_and_end_move_the_selected_page_to_the_ends(self):
+        self._load()
+        grid = self.panel._image_area._grid
+        before = [item.uid for item in grid.each_item()]
+        grid.select_only(1)
+        self.assertEqual(self._move_by_key(Gdk.KEY_End),
+                         [before[0]] + before[2:] + [before[1]])
+        self.assertEqual(self._move_by_key(Gdk.KEY_Home),
+                         [before[1], before[0]] + before[2:])
+
+    def test_a_move_past_an_end_changes_nothing(self):
+        self._load()
+        grid = self.panel._image_area._grid
+        before = [item.uid for item in grid.each_item()]
+        grid.select_only(0)
+        self.assertEqual(self._move_by_key(Gdk.KEY_Up), before)
+        self.assertEqual(self._move_by_key(Gdk.KEY_Home), before)
+        grid.select_only(len(before) - 1)
+        self.assertEqual(self._move_by_key(Gdk.KEY_Down), before)
+        self.assertEqual(self._move_by_key(Gdk.KEY_End), before)
+
+    def test_the_move_keys_reach_the_editor_when_it_has_the_keyboard(self):
+        """The window passes the move keys on to the editor when the keyboard
+        is on it, Ctrl or not, as it does the arrows among the pages; Alt
+        stays the window's."""
+        from mcomix import event
+        ctrl = Gdk.ModifierType.CONTROL_MASK
+        self.assertEqual(
+            [event._editor_takes(key, ctrl) for key in (
+                Gdk.KEY_Home, Gdk.KEY_End, Gdk.KEY_Up, Gdk.KEY_Down)],
+            [True] * 4)
+        self.assertFalse(event._editor_takes(Gdk.KEY_Up,
+                                             Gdk.ModifierType.ALT_MASK))
+
+    def test_the_page_menu_imports_as_the_button_does(self):
+        """Import is on the page grid's menu as well as on its button:
+        the menu's entry asks for the same files, in the same dialog."""
+        area = self.panel._image_area
+        with unittest.mock.patch.object(self.panel, 'ask_import') as ask:
+            area._actions.lookup_action('import').activate(None)
+        ask.assert_called_once_with()
 
     def test_the_comment_menu_names_undo_and_redo_too(self):
         self.assertEqual(
             self._popup_actions(
-                self.dialog._comment_area._popup_menu.get_menu_model()),
+                self.panel._comment_area._popup_menu.get_menu_model()),
             ['commentarea.rename', 'commentarea.remove',
              'commentarea.undo', 'commentarea.undo-all',
              'commentarea.redo'])
@@ -677,7 +659,7 @@ class EditArchiveDialogTest(MComixTest):
         the pointer alone.  A GTK4 widget has no popup-menu signal, so
         the two keys that asked for one through it are heard by the
         area itself, as the library's areas hear them."""
-        area = self.dialog._image_area
+        area = self.panel._image_area
         hold_open(area._popup_menu)
         for keyval, state in ((Gdk.KEY_Menu, Gdk.ModifierType(0)),
                               (Gdk.KEY_F10, Gdk.ModifierType.SHIFT_MASK)):
@@ -694,7 +676,7 @@ class EditArchiveDialogTest(MComixTest):
     def _offered(self, *positions):
         """The page actions the menu offers, opened from the keyboard
         with the pages at <positions> selected."""
-        area = self.dialog._image_area
+        area = self.panel._image_area
         area._grid.select_positions(list(positions))
         hold_open(area._popup_menu)
         area._key_press(None, Gdk.KEY_Menu, 0, Gdk.ModifierType(0))
@@ -713,15 +695,15 @@ class EditArchiveDialogTest(MComixTest):
         self.assertEqual(['copy', 'remove'], self._offered(0, 2))
         self.assertEqual([], self._offered())
 
-    def test_a_page_pasted_in_is_not_offered_a_rename(self):
-        """The window renames the book's own pages: a file brought in
-        is not one of them, and Rename did nothing over it."""
+    def test_a_page_pasted_in_is_a_page_of_the_book_and_offered_a_rename(self):
+        """A picture brought in is a page of the book from the moment it
+        is in, so the window's rename is offered for it as for any."""
         self._load()
         self._paste_after_the_first()
-        self.assertEqual(['save', 'copy', 'remove'], self._offered(1))
+        self.assertEqual(['rename', 'save', 'copy', 'remove'], self._offered(1))
 
     def test_the_keyboard_opens_the_comment_menu(self):
-        area = self.dialog._comment_area
+        area = self.panel._comment_area
         hold_open(area._popup_menu)
         self.assertEqual(Gdk.EVENT_STOP,
                          area._key_press(None, Gdk.KEY_F10, 0,
@@ -735,7 +717,7 @@ class EditArchiveDialogTest(MComixTest):
         """Opened from the keyboard with no file selected, both did
         nothing."""
         self._load()
-        area = self.dialog._comment_area
+        area = self.panel._comment_area
         hold_open(area._popup_menu)
         for selected in (False, True):
             if selected:
@@ -750,7 +732,7 @@ class EditArchiveDialogTest(MComixTest):
                  for name in ('rename', 'remove')])
 
     def test_f10_on_its_own_is_left_to_gtk_in_the_editor(self):
-        area = self.dialog._image_area
+        area = self.panel._image_area
         self.assertEqual(Gdk.EVENT_PROPAGATE,
                          area._key_press(None, Gdk.KEY_F10, 0,
                                          Gdk.ModifierType(0)))
@@ -760,13 +742,13 @@ class EditArchiveDialogTest(MComixTest):
         self.assertIn(
             'imagearea.rename',
             self._popup_actions(
-                self.dialog._image_area._popup_menu.get_menu_model()))
+                self.panel._image_area._popup_menu.get_menu_model()))
 
     def test_renaming_from_the_editor_names_the_page_the_window_holds(self):
         """The editor and the window are the same book: a name given
         here is the name the page is written under either way."""
         self._load()
-        grid = self.dialog._image_area._grid
+        grid = self.panel._image_area._grid
         self.assertTrue(grid.model.get_n_items() > 1,
                         'the fixture has too few pages')
         grid.select_only(0)
@@ -775,7 +757,7 @@ class EditArchiveDialogTest(MComixTest):
         # what it asks about is not this test's business.
         with unittest.mock.patch.object(self.window.file_actions,
                                         'offer_to_save'):
-            self.dialog._image_area._rename_page()
+            self.panel._image_area._rename_page()
             pump()
 
         dialogs = [window for window in Gtk.Window.list_toplevels()
@@ -794,24 +776,70 @@ class EditArchiveDialogTest(MComixTest):
         self.assertEqual(grid.get_item(0).tooltip, 'Cover.png',
                          'the thumbnail still shows the old name')
 
+    def test_each_page_shows_its_file_name_under_its_thumbnail(self):
+        """The name under a thumbnail is the page's file name as the book
+        has it, and the tooltip holds the same whole name."""
+        self._load()
+        grid = self.panel._image_area._grid
+        pages = self.window.imagehandler.get_image_files()
+        for page, item in enumerate(grid.each_item(), 1):
+            name = os.path.basename(pages[page - 1])
+            self.assertEqual(item.label, name)
+            self.assertEqual(item.tooltip, name)
+        for _ in range(10):
+            pump()
+        cells = list(grid._each_cell())
+        self.assertTrue(cells, 'no thumbnail is on screen to show its name')
+        for cell in cells:
+            self.assertTrue(cell.label.get_visible(),
+                            'the name under a thumbnail is hidden')
+
+    def test_a_long_name_is_cut_to_the_width_of_its_thumbnail(self):
+        """A name longer than the thumbnail is cut where the thumbnail
+        ends, not where the cell does: the whole name is in the tooltip."""
+        self._load()
+        image_area = self.panel._image_area
+        grid = image_area._grid
+        long_name = 'a-page-name-far-too-long-for-any-thumbnail-0001.png'
+        self.window.file_actions.rename_page(1, long_name)
+        image_area._rename_done(grid.get_item(0), 1)
+        for _ in range(10):
+            pump()
+        renamed = grid.get_item(0)
+        cells = [cell for cell in grid._each_cell()
+                 if cell.list_item is not None
+                 and cell.list_item.get_item() is renamed]
+        self.assertEqual(len(cells), 1, 'the renamed page is not on screen')
+        shown = cells[0].label.get_text()
+        self.assertTrue(shown.endswith('…'),
+                        'a name too long for its thumbnail is not cut: '
+                        + repr(shown))
+        self.assertTrue(long_name.startswith(shown[:-1]),
+                        'the cut name is not the start of the name')
+        self.assertLessEqual(cells[0].label.get_width(),
+                             image_area._thumbnail_size,
+                             'the name runs past its thumbnail')
+        self.assertEqual(renamed.tooltip, long_name)
+
     def test_a_page_is_saved_from_the_page_menu(self):
         """The editor's menu had no Save page as, which the main
         window's has: its chooser stands over the editor, and the page
         selected is what is copied."""
         self._load()
-        grid = self.dialog._image_area._grid
+        grid = self.panel._image_area._grid
         grid.select_only(1)
         page = grid.get_item(1).uid
         target = os.path.join(self.tmp_dir, 'saved.png')
         asked = []
 
-        self.dialog._image_area._save_page()
+        self.panel._image_area._save_page()
         pump()
         chooser = file_dialog_standing()
         asked.append(chooser.get_transient_for())
         chooser.files_chosen([target])
         pump()
-        self.assertEqual([self.dialog], asked)
+        self.assertEqual([self.window], asked,
+                         'the chooser is not a child of the window it is in')
         with open(page, 'rb') as original, open(target, 'rb') as saved:
             self.assertEqual(original.read(), saved.read())
 
@@ -820,7 +848,7 @@ class EditArchiveDialogTest(MComixTest):
         may not have been extracted yet: the copy waited for nothing,
         found no file, and put up an error instead of saving it."""
         self._load()
-        grid = self.dialog._image_area._grid
+        grid = self.panel._image_area._grid
         grid.select_only(1)
         page = grid.get_item(1).uid
         handler = self.window.filehandler
@@ -854,7 +882,7 @@ class EditArchiveDialogTest(MComixTest):
         landing = threading.Timer(0.2, extracted)
         landing.start()
         try:
-            self.dialog._image_area._save_page()
+            self.panel._image_area._save_page()
             pump()
             file_dialog_standing().files_chosen([target])
             pump()
@@ -871,13 +899,13 @@ class EditArchiveDialogTest(MComixTest):
         os.makedirs(other)
         source = os.path.join(other, 'imported.png')
         shutil.copyfile(self._pages()[0], source)
-        self.assertTrue(self.dialog._image_area._files_dropped([source], 1))
-        grid = self.dialog._image_area._grid
+        self.assertTrue(self.panel._image_area._files_dropped([source], 1))
+        grid = self.panel._image_area._grid
         grid.select_only(1)
         page = grid.get_item(1).uid
         self.assertNotIn(page, self.window.filehandler._name_table)
         target = os.path.join(self.tmp_dir, 'saved.png')
-        self.dialog._image_area._save_page()
+        self.panel._image_area._save_page()
         pump()
         file_dialog_standing().files_chosen([target])
         pump()
@@ -900,7 +928,7 @@ class EditArchiveDialogTest(MComixTest):
         with open(junk, 'wb') as handle:
             handle.write(b'not a picture')
 
-        self.assertTrue(self.dialog._image_area._files_dropped(
+        self.assertTrue(self.panel._image_area._files_dropped(
             sources + [junk], 1))
         pages = self._pages()
         self.assertEqual(len(before) + 2, len(pages))
@@ -914,7 +942,7 @@ class EditArchiveDialogTest(MComixTest):
             with open(copy, 'rb') as page, open(before[0], 'rb') as original:
                 self.assertEqual(original.read(), page.read())
 
-        self.assertTrue(self.dialog.undo())
+        self.assertTrue(self.panel.undo())
         self.assertEqual(before, self._pages())
 
     def test_a_drop_of_nothing_to_import_changes_nothing(self):
@@ -923,9 +951,9 @@ class EditArchiveDialogTest(MComixTest):
         junk = os.path.join(self.tmp_dir, 'notes.bin')
         with open(junk, 'wb') as handle:
             handle.write(b'not a picture')
-        self.assertFalse(self.dialog._image_area._files_dropped([junk], 0))
+        self.assertFalse(self.panel._image_area._files_dropped([junk], 0))
         self.assertEqual(before, self._pages())
-        self.assertFalse(self.dialog.undo(), 'an empty change to undo')
+        self.assertFalse(self.panel.undo(), 'an empty change to undo')
 
     def test_the_copies_dropped_in_go_when_the_book_closes(self):
         source = os.path.join(self.tmp_dir, 'x.png')
@@ -943,7 +971,7 @@ class EditArchiveDialogTest(MComixTest):
         handler = self.window.filehandler
         self.assertTrue(wait_for(
             lambda: all(handler.file_is_available(page) for page in pages)))
-        area = self.dialog._image_area
+        area = self.panel._image_area
         area._grid.select_positions([0, 2])
         offered = area._files_to_drag(2)
         self.assertEqual([os.path.basename(pages[0]),
@@ -970,7 +998,7 @@ class EditArchiveDialogTest(MComixTest):
         pages = self._pages()
         self.assertTrue(wait_for(
             lambda: all(handler.file_is_available(page) for page in pages)))
-        area = self.dialog._image_area
+        area = self.panel._image_area
         area._grid.select_positions(positions)
         offered = area._files_to_drag(positions[0])
         self.assertEqual(len(positions), len(offered))
@@ -986,7 +1014,7 @@ class EditArchiveDialogTest(MComixTest):
         for page in before:
             self.assertTrue(os.path.isfile(page),
                             'a page\'s own file went with the move')
-        self.assertTrue(self.dialog.undo())
+        self.assertTrue(self.panel.undo())
         self.assertEqual(before, self._pages())
 
     def test_a_drag_copied_from_leaves_its_copies_and_pages(self):
@@ -997,7 +1025,7 @@ class EditArchiveDialogTest(MComixTest):
         self.assertEqual(before, self._pages())
         for path in offered:
             self.assertTrue(os.path.isfile(path))
-        self.assertFalse(self.dialog.undo(), 'a change to undo')
+        self.assertFalse(self.panel.undo(), 'a change to undo')
 
     def test_a_reordering_drops_the_copies_it_made(self):
         self._load()
@@ -1042,7 +1070,7 @@ class EditArchiveDialogTest(MComixTest):
     def _copy_selected(self):
         """CTRL+C over the pages selected; the paths it put on the
         clipboard."""
-        area = self.dialog._image_area
+        area = self.panel._image_area
         clipboard, patched = self._clipboard()
         listed = []
         made = Gdk.FileList.new_from_list
@@ -1067,7 +1095,7 @@ class EditArchiveDialogTest(MComixTest):
         handler = self.window.filehandler
         self.assertTrue(wait_for(
             lambda: all(handler.file_is_available(page) for page in pages)))
-        self.dialog._image_area._grid.select_positions([0, 2])
+        self.panel._image_area._grid.select_positions([0, 2])
         copied = self._copy_selected()
         self.assertEqual([os.path.basename(pages[0]),
                           os.path.basename(pages[2])],
@@ -1081,7 +1109,7 @@ class EditArchiveDialogTest(MComixTest):
         source = os.path.join(self.tmp_dir, 'x.png')
         shutil.copyfile(get_testfile_path('images', 'blue.png'), source)
         files = Gdk.FileList.new_from_list([Gio.File.new_for_path(source)])
-        area = self.dialog._image_area
+        area = self.panel._image_area
         area._grid.select_only(0)
         clipboard, patched = self._clipboard(files, Gdk.FileList)
         with patched:
@@ -1098,7 +1126,7 @@ class EditArchiveDialogTest(MComixTest):
         self.assertEqual(before[:1] + before[1:], pages[:1] + pages[2:])
         self.assertEqual('x.png', os.path.basename(pages[1]))
         self.assertNotEqual(source, pages[1], 'not a copy of its own')
-        self.assertTrue(self.dialog.undo())
+        self.assertTrue(self.panel.undo())
         self.assertEqual(before, self._pages())
 
     def test_a_page_pasted_in_can_be_copied_out_again(self):
@@ -1106,7 +1134,7 @@ class EditArchiveDialogTest(MComixTest):
         book's handler does not list."""
         self._load()
         source = self._paste_after_the_first()
-        self.dialog._image_area._grid.select_only(1)
+        self.panel._image_area._grid.select_only(1)
         copied, = self._copy_selected()
         self.assertEqual('x.png', os.path.basename(copied))
         with open(source, 'rb') as one, open(copied, 'rb') as other:
@@ -1118,7 +1146,7 @@ class EditArchiveDialogTest(MComixTest):
         before = self._pages()
         texture = Gdk.Texture.new_from_filename(
             get_testfile_path('images', 'blue.png'))
-        area = self.dialog._image_area
+        area = self.panel._image_area
         area._grid.selection.unselect_all()
         clipboard, patched = self._clipboard(texture, Gdk.Texture)
         with patched:
@@ -1135,9 +1163,9 @@ class EditArchiveDialogTest(MComixTest):
         before = self._pages()
         clipboard, patched = self._clipboard('text', str)
         with patched:
-            self.dialog._image_area._paste()
+            self.panel._image_area._paste()
         self.assertEqual(before, self._pages())
-        self.assertFalse(self.dialog.undo(), 'a change to undo')
+        self.assertFalse(self.panel.undo(), 'a change to undo')
 
     def test_a_copy_kept_to_offer_is_a_link_where_the_disk_allows(self):
         source = os.path.join(self.tmp_dir, 'x.png')
@@ -1173,7 +1201,7 @@ class EditArchiveDialogTest(MComixTest):
         """The key a file manager renames with, on the list that shows
         the pages: the menu's rename was the only way to reach it."""
         self._load()
-        area = self.dialog._image_area
+        area = self.panel._image_area
         area._grid.select_only(0)
         with unittest.mock.patch.object(area, '_rename_page') as asked:
             self.assertEqual(
@@ -1183,7 +1211,7 @@ class EditArchiveDialogTest(MComixTest):
 
     def test_a_right_click_on_a_page_picks_it_and_opens_the_menu(self):
         self._load()
-        area = self.dialog._image_area
+        area = self.panel._image_area
         area._grid.select_only(0)
         hold_open(area._popup_menu)
         with unittest.mock.patch.object(area._grid, 'position_at',
@@ -1207,16 +1235,16 @@ class EditArchiveDialogTest(MComixTest):
         self._right_click_on_the_second_page(take_activation=True)
 
     def _right_click_on_the_second_page(self, take_activation=False):
-        self.dialog._load_original_files()
-        self.dialog.present()
+        self.panel.load_original_files()
+        self.window.present()
         pump()
-        area = self.dialog._image_area
+        area = self.panel._image_area
         area._grid.grab_focus()
         area._grid.select_only(0)
         for _each in range(10):
             pump()
         if take_activation:
-            self.assertTrue(take_activation_from(self, self.dialog))
+            self.assertTrue(take_activation_from(self, self.window))
         with unittest.mock.patch.object(area._grid, 'position_at',
                                         return_value=1), \
                 unittest.mock.patch.object(widgets, 'popup_at'):
@@ -1227,11 +1255,11 @@ class EditArchiveDialogTest(MComixTest):
         # GTK 4.22 reports a critical, gtk_root_get_focus on no root,
         # when a window is destroyed with the focus in a grid view's
         # cell; it does so without the right click too.
-        self.dialog.set_focus(None)
+        self.window.set_focus(None)
 
     def _focused_page(self, grid):
         """The position of the page whose cell holds the focus."""
-        cell = self.dialog.get_focus()
+        cell = self.window.get_focus()
         while cell is not None and cell.get_parent() is not grid:
             cell = cell.get_parent()
         if cell is None:
@@ -1243,7 +1271,7 @@ class EditArchiveDialogTest(MComixTest):
 
     def test_a_right_click_on_a_page_already_picked_keeps_the_others(self):
         self._load()
-        area = self.dialog._image_area
+        area = self.panel._image_area
         area._grid.select_all()
         hold_open(area._popup_menu)
         with unittest.mock.patch.object(area._grid, 'position_at',
@@ -1259,7 +1287,7 @@ class EditArchiveDialogTest(MComixTest):
 
     def test_a_right_click_between_pages_does_nothing(self):
         self._load()
-        area = self.dialog._image_area
+        area = self.panel._image_area
         area._grid.select_only(0)
         with unittest.mock.patch.object(area._grid, 'position_at',
                                         return_value=-1):
@@ -1273,7 +1301,7 @@ class EditArchiveDialogTest(MComixTest):
         and takes that page out."""
         self._load()
         before = self._pages()
-        area = self.dialog._image_area
+        area = self.panel._image_area
         area._grid.select_only(0)
         self.assertEqual(Gdk.EVENT_STOP, area._key_press(
             None, key, 0, Gdk.ModifierType(0)))
@@ -1289,7 +1317,7 @@ class EditArchiveDialogTest(MComixTest):
         """Removing needs a page picked out, and renaming exactly one."""
         self._load()
         before = self._pages()
-        area = self.dialog._image_area
+        area = self.panel._image_area
         # A removal of nothing is no change: the redo of what was undone
         # before it is still there to be had.
         area._grid.select_only(0)
@@ -1309,12 +1337,12 @@ class EditArchiveDialogTest(MComixTest):
 
     def test_the_page_menu_selects_every_page(self):
         self._load()
-        grid = self.dialog._image_area._grid
+        grid = self.panel._image_area._grid
         self.assertGreater(grid.model.get_n_items(), 1,
                            'the fixture has too few pages')
         grid.unselect_all()
 
-        self.dialog._image_area._select_all()
+        self.panel._image_area._select_all()
         pump()
 
         self.assertEqual(grid.get_selected_positions(),
@@ -1324,15 +1352,15 @@ class EditArchiveDialogTest(MComixTest):
         before = self._first_page_removed()
         self.assertEqual(self._pages(), before[1:])
 
-        self.dialog._image_area._undo()
+        self.panel._image_area._undo()
 
         self.assertEqual(self._pages(), before)
 
     def test_the_page_menu_makes_an_undone_removal_again(self):
         before = self._first_page_removed()
-        self.dialog._image_area._undo()
+        self.panel._image_area._undo()
 
-        self.dialog._image_area._redo()
+        self.panel._image_area._redo()
 
         self.assertEqual(self._pages(), before[1:])
 
@@ -1341,74 +1369,73 @@ class EditArchiveDialogTest(MComixTest):
         Redo makes each change again in turn."""
         self._load()
         before = self._pages()
-        grid = self.dialog._image_area._grid
+        grid = self.panel._image_area._grid
         for _ in range(2):
             grid.select_only(0)
-            self.dialog._image_area._remove_pages()
+            self.panel._image_area._remove_pages()
         self.assertEqual(self._pages(), before[2:])
 
-        self.dialog._image_area._undo_all()
+        self.panel._image_area._undo_all()
 
         self.assertEqual(self._pages(), before)
-        self.assertFalse(self.dialog.undo_all())
-        self.assertTrue(self.dialog.redo())
+        self.assertFalse(self.panel.undo_all())
+        self.assertTrue(self.panel.redo())
         self.assertEqual(self._pages(), before[1:])
 
     def test_undoing_what_was_never_changed_is_not_an_error(self):
         self._load()
         before = self._pages()
-        self.assertFalse(self.dialog.undo())
-        self.assertFalse(self.dialog.undo_all())
-        self.assertFalse(self.dialog.redo())
+        self.assertFalse(self.panel.undo())
+        self.assertFalse(self.panel.undo_all())
+        self.assertFalse(self.panel.redo())
         self.assertEqual(self._pages(), before)
 
     def test_a_change_after_an_undo_leaves_nothing_to_redo(self):
         """The undone change is not one the editor can arrive at any
         more: the listing went somewhere else instead."""
         self._load()
-        area = self.dialog._image_area
+        area = self.panel._image_area
         area._grid.select_only(0)
         area._remove_pages()
-        self.dialog.undo()
+        self.panel.undo()
 
         area._grid.select_only(1)
         area._remove_pages()
-        self.assertFalse(self.dialog.redo())
+        self.assertFalse(self.panel.redo())
 
     def test_a_closed_editor_lets_go_of_its_thumbnails(self):
         """A closed editor is never collected - GTK 4 no longer disposes
         the widgets of a destroyed window, and the handlers they hold
         keep the dialog alive - so it has to drop its pages' entries,
-        each with a thumbnail, and the undo snapshots that hold them."""
+        each with a thumbnail, and the entries it remembers for undo."""
         self._load()
-        grid = self.dialog._image_area._grid
+        grid = self.panel._image_area._grid
         self.assertGreater(grid.store.get_n_items(), 0)
         grid.select_only(0)
-        self.dialog._image_area._remove_pages()
-        self.dialog.undo()
-        self.assertTrue(self.dialog._redone)
-        self.dialog.destroy()
+        self.panel._image_area._remove_pages()
+        self.panel.undo()
+        self.window.hide_editor()
         self.assertEqual(grid.store.get_n_items(), 0)
-        self.assertEqual((self.dialog._undone, self.dialog._redone), ([], []))
+        self.assertEqual(self.panel._image_area._made, {})
 
     def test_an_undone_page_keeps_the_thumbnail_that_was_made_for_it(self):
         """A snapshot is the entries themselves, not their paths."""
         self._load()
-        grid = self.dialog._image_area._grid
+        grid = self.panel._image_area._grid
         first = grid.get_item(0)
         grid.select_only(0)
-        self.dialog._image_area._remove_pages()
-        self.dialog.undo()
+        self.panel._image_area._remove_pages()
+        self.panel.undo()
         self.assertIs(grid.get_item(0), first)
 
     def test_a_reordering_drag_can_be_undone(self):
         self._load()
         before = self._pages()
         self.assertGreater(len(before), 2, 'the fixture has too few pages')
-        self.assertTrue(self.dialog._image_area._grid.move_item(0, 2))
+        self.assertTrue(self.panel._image_area._grid.move_item(0, 2))
         self.assertNotEqual(self._pages(), before)
 
-        self.dialog.undo()
+        self.panel.undo()
         self.assertEqual(self._pages(), before)
 
     def test_an_import_is_one_change_however_many_files_it_added(self):
@@ -1421,19 +1448,19 @@ class EditArchiveDialogTest(MComixTest):
                     as source, open(path, 'wb') as copy:
                 copy.write(source.read())
             added.append(path)
-        self.dialog._import_files(added)
+        self.panel.import_files(added)
         self.assertEqual(self._pages(), pages + added)
 
-        self.assertTrue(self.dialog.undo())
+        self.assertTrue(self.panel.undo())
         self.assertEqual(self._pages(), pages)
 
     def test_importing_nothing_is_not_a_change_to_undo(self):
         self._load()
-        self.dialog._import_files([os.path.join(self.tmp_dir, 'not there')])
-        self.assertFalse(self.dialog.undo())
+        self.panel.import_files([os.path.join(self.tmp_dir, 'not there')])
+        self.assertFalse(self.panel.undo())
 
     def test_removing_a_comment_file_can_be_undone(self):
-        area = self.dialog._comment_area
+        area = self.panel._comment_area
         before = area.get_file_listing()
         self.assertTrue(before, 'the fixture archive has no comment file')
 
@@ -1445,7 +1472,7 @@ class EditArchiveDialogTest(MComixTest):
         self.assertEqual(area.get_file_listing(), before)
 
     def test_several_comment_files_go_at_once_and_one_undo_brings_them_back(self):
-        area = self.dialog._comment_area
+        area = self.panel._comment_area
         before = self._two_comment_files_added()
 
         area._list.select_only(0)
@@ -1457,7 +1484,7 @@ class EditArchiveDialogTest(MComixTest):
         self.assertEqual(area.get_file_listing(), before)
 
     def test_a_comment_file_is_not_renamed_while_several_are_picked_out(self):
-        area = self.dialog._comment_area
+        area = self.panel._comment_area
         before = self._two_comment_files_added()
 
         area._list.select_only(0)
@@ -1465,17 +1492,17 @@ class EditArchiveDialogTest(MComixTest):
         try:
             area._rename_file()
             pump()
-            self.assertEqual([], prompts_over(self.dialog),
+            self.assertEqual([], prompts_over(self.window),
                              'a name was asked for several files at once')
         finally:
-            for prompt in prompts_over(self.dialog):
+            for prompt in prompts_over(self.window):
                 prompt.destroy()
             pump()
         self.assertEqual(area.get_file_listing(), before)
 
     def test_the_comment_menu_offers_remove_not_rename_over_several(self):
         self._load()
-        area = self.dialog._comment_area
+        area = self.panel._comment_area
         self._two_comment_files_added()
         hold_open(area._popup_menu)
         area._list.select_only(0)
@@ -1491,12 +1518,13 @@ class EditArchiveDialogTest(MComixTest):
 
     def _two_comment_files_added(self) -> list[str]:
         """Two more comment files in the editor; the listing they make."""
-        area = self.dialog._comment_area
+        area = self.panel._comment_area
         for name in ('first.txt', 'second.txt'):
             path = os.path.join(self.tmp_dir, name)
             with open(path, 'w', encoding='utf-8') as handle:
                 handle.write('a note')
-            area.add_extra_file(path)
+        self.panel.import_files(
+            [os.path.join(self.tmp_dir, name) for name in ('first.txt', 'second.txt')])
         return area.get_file_listing()
 
     # -- The pages picked out in the window --------------------------------
@@ -1506,8 +1534,8 @@ class EditArchiveDialogTest(MComixTest):
         opened to do something about."""
         self.window.select_page(2)
         self._load()
-        listing = self.dialog._image_area.get_file_listing()
-        self.assertEqual(self.dialog._image_area.selected_paths(),
+        listing = self.panel._image_area.get_file_listing()
+        self.assertEqual(self.panel._image_area.selected_paths(),
                          [listing[1]])
 
     def test_closing_the_editor_picks_nothing_out_in_the_window(self):
@@ -1515,8 +1543,8 @@ class EditArchiveDialogTest(MComixTest):
         pick the selected pages out in the window, outlined in red to be
         removed."""
         self._three_pages_or_more()
-        self.dialog._image_area._grid.select_positions([0, 2])
-        self.dialog.destroy()
+        self.panel._image_area._grid.select_positions([0, 2])
+        self.window.hide_editor()
         pump()
         self.assertEqual(set(), self.window.selected_pages)
 
@@ -1524,7 +1552,7 @@ class EditArchiveDialogTest(MComixTest):
         """Apply used to pick the editor's selection out in the window,
         to be removed."""
         listing = self._three_pages_or_more()
-        self.dialog._image_area._grid.select_positions([2])
+        self.panel._image_area._grid.select_positions([2])
         self._apply(list(reversed(listing)))
         self.assertEqual([], self.window.selected_page_paths())
 
@@ -1534,21 +1562,21 @@ class EditArchiveDialogTest(MComixTest):
         than by where it stood, and one the editor took out is gone."""
         listing = self._three_pages_or_more()
         self.window.select_page_paths([listing[0], listing[1]])
-        self.dialog._image_area._grid.unselect_all()
+        self.panel._image_area._grid.unselect_all()
         self._apply([listing[2], listing[0]] + listing[3:])
         self.assertEqual([listing[0]], self.window.selected_page_paths())
 
     # -- Which format a save writes ---------------------------------------
 
     def test_a_save_is_a_cbz_unless_the_reader_asks_otherwise(self):
-        self.assertEqual(self.dialog._save_format(),
+        self.assertEqual(self.panel.save_format(),
                          (constants.ZIP, '.cbz'))
 
     def test_a_save_can_keep_the_format_the_book_was_opened_in(self):
         """A ZIP saved back as a ZIP keeps the extension it had, rather
         than being renamed to the one MComix would have given it."""
         prefs['save archive format'] = constants.SAVE_KEEP_FORMAT
-        self.assertEqual(self.dialog._save_format(),
+        self.assertEqual(self.panel.save_format(),
                          (constants.ZIP, '.zip'))
         chooser = self._save_as_chooser()
         self.assertEqual(chooser.save_name, '01-ZIP-Normal.zip')
@@ -1559,9 +1587,9 @@ class EditArchiveDialogTest(MComixTest):
     def test_a_format_that_cannot_be_written_is_still_saved_as_a_cbz(self):
         """Nothing makes an LHA out of a book."""
         prefs['save archive format'] = constants.SAVE_KEEP_FORMAT
-        with unittest.mock.patch.object(self.dialog.file_handler,
+        with unittest.mock.patch.object(self.window.filehandler,
                                         'archive_type', constants.LHA):
-            self.assertEqual(self.dialog._save_format(),
+            self.assertEqual(self.panel.save_format(),
                              (constants.ZIP, '.cbz'))
 
     def test_saving_every_archive_as_a_zip_comes_first(self):
@@ -1572,12 +1600,12 @@ class EditArchiveDialogTest(MComixTest):
                               ('Book.tar.gz', 'Book.zip')):
             with self.subTest(name), \
                     unittest.mock.patch.object(
-                        self.dialog.file_handler, 'archive_type',
+                        self.window.filehandler, 'archive_type',
                         constants.TAR), \
                     unittest.mock.patch.object(
-                        self.dialog.file_handler, 'get_path_to_base',
+                        self.window.filehandler, 'get_path_to_base',
                         lambda name=name: os.path.join(self.tmp_dir, name)):
-                self.assertEqual(self.dialog._save_format(),
+                self.assertEqual(self.panel.save_format(),
                                  (constants.ZIP, offered[-4:]))
                 chooser = self._save_as_chooser()
                 self.assertEqual(chooser.save_name, offered)
@@ -1589,7 +1617,7 @@ class EditArchiveDialogTest(MComixTest):
         """A ZIP is one already: Save as offered "Book.cbz" for
         "Book.zip", which wrote a copy of the book beside it."""
         prefs['save archive format'] = constants.SAVE_ALL_AS_ZIP
-        self.assertEqual(self.dialog._save_format(),
+        self.assertEqual(self.panel.save_format(),
                          (constants.ZIP, '.zip'))
         chooser = self._save_as_chooser()
         self.assertEqual(chooser.save_name, '01-ZIP-Normal.zip')
@@ -1605,12 +1633,12 @@ class EditArchiveDialogTest(MComixTest):
                                            '03-PNG-RGB.png'), 1):
                 tar.add(get_testfile_path('images', name),
                         arcname='%02d.%s' % (number, name[-3:]))
-        self.dialog.destroy()
-        edit_dialog.close_dialog()
+        self.window.hide_editor()
         self.window.filehandler.open_file(book)
         self.wait_for_pages()
-        self.dialog = edit_dialog._EditArchiveDialog(self.window)
+        edit_panel.open_editor(None, self.window)
         pump()
+        self.panel = self.window._editor_panel
         return book
 
     def test_saving_every_archive_as_a_zip_replaces_the_book(self):
@@ -1622,7 +1650,7 @@ class EditArchiveDialogTest(MComixTest):
         book = self._tar_book()
         target = os.path.join(self.tmp_dir, self._save_as_chooser().save_name)
         self.assertEqual(target, os.path.join(self.tmp_dir, 'Book.cbz'))
-        self.dialog._pack_archive(target)
+        self.panel._pack_archive(target)
         pump()
         self.assertFalse(os.path.exists(book), 'the tar is still there')
         with zipfile.ZipFile(target) as saved:
@@ -1631,25 +1659,25 @@ class EditArchiveDialogTest(MComixTest):
                              saved.namelist())
         self.assertEqual(target, self.window.filehandler.get_path_to_base())
 
-    def test_a_zip_that_replaces_the_book_supersedes_the_window_s_changes(
-            self):
+    def test_a_zip_that_replaces_the_book_holds_the_book_as_it_stands(self):
         """The close on the way to the ZIP offered to write the window's
         own change, and writing it made a second ZIP of the tar that
-        had just gone."""
+        had just gone.  The ZIP holds the book's pages as they stand,
+        the window's change among them, and nothing is left unwritten."""
         prefs['save archive format'] = constants.SAVE_ALL_AS_ZIP
         self._tar_book()
         listing = self.window.imagehandler.get_image_files()
         self.window.file_actions.apply_listing(listing[:1])
         self.assertTrue(self.window.file_actions.has_unsaved_changes())
         target = os.path.join(self.tmp_dir, 'Book.cbz')
-        self.dialog._pack_archive(target)
+        self.panel._pack_archive(target)
         pump()
         self.assertEqual([], [window for window in Gtk.Window.list_toplevels()
                               if isinstance(window,
                                             message_dialog.MessageDialog)
                               and window.get_visible()])
         self.assertEqual(target, self.window.filehandler.get_path_to_base())
-        self.assertEqual(2, self.window.imagehandler.get_number_of_pages())
+        self.assertEqual(1, self.window.imagehandler.get_number_of_pages())
 
     def test_a_zip_saved_under_another_name_is_a_copy(self):
         """Any name but the one the book takes as a ZIP is a new file,
@@ -1660,7 +1688,7 @@ class EditArchiveDialogTest(MComixTest):
                 prefs['save archive format'] = chosen
                 book = self._tar_book()
                 target = os.path.join(self.tmp_dir, name)
-                self.dialog._pack_archive(target)
+                self.panel._pack_archive(target)
                 pump()
                 self.assertTrue(os.path.exists(book))
                 self.assertTrue(os.path.exists(target))
@@ -1674,7 +1702,7 @@ class EditArchiveDialogTest(MComixTest):
         with unittest.mock.patch.object(
                 archive_packer, 'check_zip',
                 side_effect=OSError(errno.EIO, 'bad CRC')):
-            self.dialog._pack_archive(target)
+            self.panel._pack_archive(target)
             pump()
         try:
             self.assertEqual(len(prompts_over(self.window)), standing + 1,
@@ -1694,22 +1722,22 @@ class EditArchiveDialogTest(MComixTest):
         for archive_type, finder, found in (
                 (constants.SEVENZIP, 'szip_executable', '/usr/bin/7z'),
                 (constants.RAR, 'rar_executable', '/usr/bin/rar')):
-            with unittest.mock.patch.object(self.dialog.file_handler,
+            with unittest.mock.patch.object(self.window.filehandler,
                                             'archive_type', archive_type):
                 with unittest.mock.patch.object(archive_packer, finder,
                                                 lambda: None):
-                    self.assertEqual(self.dialog._save_format(),
+                    self.assertEqual(self.panel.save_format(),
                                      (constants.ZIP, '.cbz'))
                 with unittest.mock.patch.object(archive_packer, finder,
                                                 lambda found=found: found):
-                    self.assertEqual(self.dialog._save_format(),
+                    self.assertEqual(self.panel.save_format(),
                                      (archive_type, '.zip'))
 
     def test_a_page_thumbnail_is_turned_as_the_page_is_shown(self):
         """The editor's thumbnails stood a page with an Exif rotation
         the way the file stores it, not the way MComix shows it."""
         path = get_testfile_path('images', 'landscape-exif-270-rotation.jpg')
-        pixbuf = self.dialog._image_area._generate_thumbnail(path)
+        pixbuf = self.panel._image_area._generate_thumbnail(path)
         self.assertGreater(pixbuf.get_width(), pixbuf.get_height())
 
     def test_save_as_opens_a_chooser_saying_what_it_writes(self):
@@ -1725,9 +1753,9 @@ class EditArchiveDialogTest(MComixTest):
 
     def test_import_asks_for_images(self):
         imported = []
-        with unittest.mock.patch.object(self.dialog, '_import_files',
+        with unittest.mock.patch.object(self.panel, 'import_files',
                                         imported.append):
-            self.dialog._response(self.dialog, constants.RESPONSE_IMPORT)
+            self.panel.ask_import()
             pump()
         chooser = file_dialog_standing()
         self.assertEqual('open', chooser.kind)
@@ -1742,7 +1770,7 @@ class EditArchiveDialogTest(MComixTest):
 
 
     def test_import_offers_a_filter_that_shows_the_comment_files(self):
-        self.dialog._response(self.dialog, constants.RESPONSE_IMPORT)
+        self.panel.ask_import()
         pump()
         chooser = file_dialog_standing()
         comments = chooser.filters[1]
@@ -1785,8 +1813,9 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
             book.writestr('._info.txt', 'junk')
         self.open_main_window(open_path=self.source)
         self.wait_for_pages()
-        self.dialog = edit_dialog._EditArchiveDialog(self.window)
+        edit_panel.open_editor(None, self.window)
         pump()
+        self.panel = self.window._editor_panel
 
     def test_a_save_ends_with_a_picture_imported_from_another_drive(self):
         """On Windows os.path.relpath() raises ValueError for two paths
@@ -1797,10 +1826,10 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
         imported = os.path.join(self.tmp_dir, 'elsewhere', 'imported.png')
         os.makedirs(os.path.dirname(imported))
         shutil.copy(get_testfile_path('images', '03-PNG-RGB.png'), imported)
-        if not self.dialog._image_area.get_file_listing():
-            self.dialog._load_original_files()
+        if not self.panel._image_area.get_file_listing():
+            self.panel.load_original_files()
             pump()
-        self.dialog._import_files([imported])
+        self.panel.import_files([imported])
         pump()
         real = os.path.relpath
 
@@ -1810,9 +1839,9 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
             return real(path, start)
 
         with unittest.mock.patch('os.path.relpath', side_effect=relpath), \
-                unittest.mock.patch.object(edit_dialog,
-                                           'close_dialog') as closed:
-            self.dialog._pack_archive(self.source)
+                unittest.mock.patch.object(self.window,
+                                           'hide_editor') as closed:
+            self.panel._pack_archive(self.source)
             pump()
         closed.assert_called_once_with()
         with zipfile.ZipFile(self.source) as saved:
@@ -1821,14 +1850,13 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
                      if name.endswith('.png')]), 4)
 
     def tearDown(self):
-        self.dialog.destroy()
-        edit_dialog.close_dialog()
+        self.window.hide_editor()
         super().tearDown()
 
     def _saved(self):
         """Save the book under a new name, and say what is in it."""
         target = os.path.join(self.tmp_dir, 'Saved.cbz')
-        self.dialog._pack_archive(target)
+        self.panel._pack_archive(target)
         pump()
         with zipfile.ZipFile(target) as saved:
             return sorted(saved.namelist())
@@ -1846,7 +1874,7 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
         followed nothing: the second page was skipped until the book
         was next opened, and not after."""
         page_marks.mark(self.source, 'pages/02.png', page_marks.SKIP, True)
-        self.dialog._pack_archive(self.source)
+        self.panel._pack_archive(self.source)
         pump()
         self.assertEqual(['2 - Book.png'], self._skipped_names())
         self.assertEqual('2 - Book.png',
@@ -1855,26 +1883,24 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
 
     def test_saved_over_the_open_book_it_supersedes_the_window_s_changes(
             self):
-        """The window still held a change of its own as unwritten, and
-        leaving the book offered to write it over what the editor had
-        just saved: its two pages in place of the editor's three."""
+        """The book's changes are what the editor saves, and once saved
+        they are the archive's: an undo after the save is a change of
+        its own, which the archive does not hold."""
         actions = self.window.file_actions
         listing = self.window.imagehandler.get_image_files()
         self.assertEqual(3, len(listing), 'the book is not the fixture')
         actions.apply_listing(listing[:2])
         self.assertTrue(actions.has_unsaved_changes())
-        saved = list(self.dialog._image_area.get_file_listing())
-        self.assertEqual(listing, saved)
+        saved = list(self.panel._image_area.get_file_listing())
+        self.assertEqual(listing[:2], saved)
 
-        self.dialog._pack_archive(self.source)
+        self.panel._pack_archive(self.source)
         pump()
 
         self.assertEqual(saved, self.window.imagehandler.get_image_files())
         self.assertFalse(actions.has_unsaved_changes())
-        # The window's own change is still there to take back, and is
-        # then one the archive does not hold.
         self.assertTrue(actions.undo())
-        self.assertEqual(listing[:2],
+        self.assertEqual(listing,
                          self.window.imagehandler.get_image_files())
         self.assertTrue(actions.has_unsaved_changes())
 
@@ -1883,9 +1909,9 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
         and the editor handed its selection to the window when it closed
         after the save: the moved page came back outlined in red, picked
         out to be removed from the book just written."""
-        area = self.dialog._image_area
+        area = self.panel._image_area
         if not area.get_file_listing():
-            self.dialog._load_original_files()
+            self.panel.load_original_files()
             pump()
         self.window.select_page(3)
         grid = area._grid
@@ -1896,9 +1922,8 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
         self.assertTrue(grid.move_items([last], 0, False, last))
         self.assertTrue(area.selected_paths())
         # Opened as the menu opens it, so that the save closes it.
-        edit_dialog._dialog = self.dialog
 
-        self.dialog._pack_archive(self.source)
+        self.panel._pack_archive(self.source)
         pump()
 
         self.assertEqual(set(), self.window.selected_pages)
@@ -1906,13 +1931,12 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
     def test_saved_under_another_name_the_window_keeps_its_picks(self):
         """The open book is not the one written, so what the reader had
         picked out in it stays, and the editor's selection is not added."""
-        area = self.dialog._image_area
+        area = self.panel._image_area
         if not area.get_file_listing():
-            self.dialog._load_original_files()
+            self.panel.load_original_files()
             pump()
         self.window.select_page(2)
         area._grid.select_positions([0])
-        edit_dialog._dialog = self.dialog
         self._saved()
         self.assertEqual({2}, self.window.selected_pages)
 
@@ -1922,7 +1946,7 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
         editor and from the main window alike."""
         prefs['png pages as webp when saving'] = True
         page_marks.mark(self.source, 'pages/02.png', page_marks.SKIP, True)
-        self.dialog._pack_archive(self.source)
+        self.panel._pack_archive(self.source)
         pump()
         with zipfile.ZipFile(self.source) as saved:
             self.assertEqual(['1 - Book.webp', '2 - Book.webp',
@@ -1967,7 +1991,7 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
         os.utime(self.source, (1_000_000_000, 1_100_000_000))
         self.window.filehandler._archive_stamp = \
             self.window.filehandler._stamp(self.source)
-        self.dialog._pack_archive(self.source)
+        self.panel._pack_archive(self.source)
         pump()
         self.assertEqual(1_100_000_000, int(os.stat(self.source).st_mtime))
         self.assertFalse(self.window.filehandler.archive_changed_outside())
@@ -2004,12 +2028,12 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
     def test_a_comment_file_is_saved_under_the_name_it_was_given(self):
         """The name a comment is renamed to in the editor is the name
         the save writes it under, as a page's is."""
-        area = self.dialog._comment_area
+        area = self.panel._comment_area
         rows = [row.name for row in area._list.each_row()]
         self.assertIn('info.txt', rows, 'the fixture holds no comment file')
         area._list.select_only(rows.index('info.txt'))
         with unittest.mock.patch.object(
-                edit_dialog.edit_comment_area.rename_dialog, 'ask') as asked:
+                edit_comment_area.rename_dialog, 'ask') as asked:
             area._rename_file()
         asked.call_args.kwargs['answered'](Response.OK, 'Notes.txt')
 

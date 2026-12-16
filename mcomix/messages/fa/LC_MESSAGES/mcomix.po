@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -243,19 +243,29 @@ msgstr "نام پرونده تغییر کند؟"
 msgid "Please enter a new name for this file."
 msgstr "برای این پرونده نام تازه‌ای وارد کنید."
 
-#
-# File: src/edit.py, line: 28
-msgid "Edit archive"
-msgstr "ویرایش بایگانی"
+msgid "Re_name page…"
+msgstr "ت_غییر نام صفحه…"
+
+msgid "_Save page as…"
+msgstr "ذخ_یره صفحه با نام…"
+
+msgid "_Copy pages"
+msgstr "_رونوشت صفحه‌ها"
+
+msgid "_Paste"
+msgstr "_چسباندن"
+
+msgid "Import…"
+msgstr "درون‌ریزی…"
+
+msgid "Select _All"
+msgstr "انتخاب _همه"
 
 msgid "_Import"
 msgstr "_درون‌ریزی"
 
 msgid "Save _As"
 msgstr "ذخ_یره با نام"
-
-msgid "A_pply"
-msgstr "ا_عمال"
 
 #
 # File: src/edit.py, line: 50
@@ -286,45 +296,19 @@ msgstr "پرونده‌های اصلی برداشته نشده‌اند."
 msgid "Save as a ZIP archive"
 msgstr "ذخیره به‌صورت بایگانی ZIP"
 
-msgid "Close the archive editor?"
-msgstr "ویرایشگر بایگانی بسته شود؟"
+msgid "Close the book with changes that are not saved?"
+msgstr "کتاب با تغییرات ذخیره‌نشده بسته شود؟"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
+msgid "The book has changes that no archive holds. They go with the book."
 msgstr ""
-"ویرایشگر تغییرهایی دارد که نه اعمال شده‌اند و نه ذخیره. با بسته شدن آن از دست "
+"کتاب تغییراتی دارد که هیچ بایگانی‌ای آن‌ها را ندارد. با بستن کتاب از بین "
 "می‌روند."
 
 msgid "_Go on editing"
 msgstr "_ادامهٔ ویرایش"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "کتابی که ویرایشگر بایگانی روی آن کار می‌کند بسته شود؟"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"ویرایشگر تغییرهایی دارد که نه اعمال شده‌اند و نه ذخیره. با کتاب از دست می‌روند."
-
 msgid "_Close the book"
 msgstr "_بستن کتاب"
-
-msgid "Re_name page…"
-msgstr "ت_غییر نام صفحه…"
-
-msgid "_Save page as…"
-msgstr "ذخ_یره صفحه با نام…"
-
-msgid "_Copy pages"
-msgstr "_رونوشت صفحه‌ها"
-
-msgid "_Paste"
-msgstr "_چسباندن"
-
-msgid "Select _All"
-msgstr "انتخاب _همه"
 
 #
 # File: src/enhance.py, line: 51
@@ -1122,6 +1106,11 @@ msgstr "ویژگی‌ها"
 # File: src/preferences.py, line: 78
 msgid "Preferences"
 msgstr "ترجیحات"
+
+#
+# File: src/edit.py, line: 28
+msgid "Edit archive"
+msgstr "ویرایش بایگانی"
 
 msgid "Open containing folder"
 msgstr "گشودن شاخهٔ دربرگیرنده"
@@ -4076,6 +4065,22 @@ msgstr "همراه با زیرشاخه‌ها"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "A_pply"
+#~ msgstr "ا_عمال"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "ویرایشگر بایگانی بسته شود؟"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "ویرایشگر تغییرهایی دارد که نه اعمال شده‌اند و نه ذخیره. با بسته شدن آن از "
+#~ "دست می‌روند."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "کتابی که ویرایشگر بایگانی روی آن کار می‌کند بسته شود؟"
 
 #~ msgid "Undo _all"
 #~ msgstr "بازگردانی _همه"

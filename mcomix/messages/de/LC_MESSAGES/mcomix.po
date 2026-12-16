@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -227,17 +227,29 @@ msgstr "Datei umbenennen?"
 msgid "Please enter a new name for this file."
 msgstr "Bitte geben Sie einen neuen Namen für diese Datei ein."
 
-msgid "Edit archive"
-msgstr "Archiv bearbeiten"
+msgid "Re_name page…"
+msgstr "_Seite umbenennen…"
+
+msgid "_Save page as…"
+msgstr "Seite speichern _unter…"
+
+msgid "_Copy pages"
+msgstr "Seiten _kopieren"
+
+msgid "_Paste"
+msgstr "E_infügen"
+
+msgid "Import…"
+msgstr "Importieren…"
+
+msgid "Select _All"
+msgstr "A_lles markieren"
 
 msgid "_Import"
 msgstr "_Importieren"
 
 msgid "Save _As"
 msgstr "Speichern _unter"
-
-msgid "A_pply"
-msgstr "An_wenden"
 
 msgid "Images"
 msgstr "Bilder"
@@ -258,46 +270,19 @@ msgstr "Die Originaldateien wurden nicht entfernt."
 msgid "Save as a ZIP archive"
 msgstr "Als ZIP-Archiv speichern"
 
-msgid "Close the archive editor?"
-msgstr "Den Archiv-Editor schließen?"
+msgid "Close the book with changes that are not saved?"
+msgstr "Buch mit ungespeicherten Änderungen schließen?"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
+msgid "The book has changes that no archive holds. They go with the book."
 msgstr ""
-"Der Editor hält Änderungen, die weder übernommen noch gespeichert wurden. "
-"Sie gehen beim Schließen verloren."
+"Das Buch enthält Änderungen, die kein Archiv hat. Sie gehen mit dem Buch "
+"verloren."
 
 msgid "_Go on editing"
 msgstr "_Weiter bearbeiten"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "Das Buch schließen, an dem der Archiv-Editor arbeitet?"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"Der Editor hält Änderungen, die weder übernommen noch gespeichert wurden. "
-"Sie gehen mit dem Buch."
-
 msgid "_Close the book"
 msgstr "Buch _schließen"
-
-msgid "Re_name page…"
-msgstr "_Seite umbenennen…"
-
-msgid "_Save page as…"
-msgstr "Seite speichern _unter…"
-
-msgid "_Copy pages"
-msgstr "Seiten _kopieren"
-
-msgid "_Paste"
-msgstr "E_infügen"
-
-msgid "Select _All"
-msgstr "A_lles markieren"
 
 msgid "Enhance image"
 msgstr "Bild aufbessern"
@@ -988,6 +973,9 @@ msgstr "Eigenschaften"
 
 msgid "Preferences"
 msgstr "Einstellungen"
+
+msgid "Edit archive"
+msgstr "Archiv bearbeiten"
 
 msgid "Open containing folder"
 msgstr "Enthaltendes Verzeichnis öffnen"
@@ -3759,6 +3747,22 @@ msgstr "Mit Unterverzeichnissen"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Aut_omatisch nach Büchern suchen, wenn Bibliothek geöffnet wird"
+
+#~ msgid "A_pply"
+#~ msgstr "An_wenden"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "Den Archiv-Editor schließen?"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "Der Editor hält Änderungen, die weder übernommen noch gespeichert wurden. "
+#~ "Sie gehen beim Schließen verloren."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "Das Buch schließen, an dem der Archiv-Editor arbeitet?"
 
 #~ msgid "Undo _all"
 #~ msgstr "_Alles rückgängig"

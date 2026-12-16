@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -214,17 +214,29 @@ msgstr "Renomear o ficheiro?"
 msgid "Please enter a new name for this file."
 msgstr "Por favor, introduza un novo nome para este ficheiro."
 
-msgid "Edit archive"
-msgstr "Editar arquivo"
+msgid "Re_name page…"
+msgstr "Renomear p_áxina…"
+
+msgid "_Save page as…"
+msgstr "_Gardar a páxina como…"
+
+msgid "_Copy pages"
+msgstr "_Copiar páxinas"
+
+msgid "_Paste"
+msgstr "_Pegar"
+
+msgid "Import…"
+msgstr "Importar…"
+
+msgid "Select _All"
+msgstr "Seleccionar _todo"
 
 msgid "_Import"
 msgstr "_Importar"
 
 msgid "Save _As"
 msgstr "_Gardar como"
-
-msgid "A_pply"
-msgstr "_Aplicar"
 
 msgid "Images"
 msgstr "Imaxes"
@@ -245,45 +257,17 @@ msgstr "Os arquivos orixinais non foron eliminados."
 msgid "Save as a ZIP archive"
 msgstr "Gardar como arquivo ZIP"
 
-msgid "Close the archive editor?"
-msgstr "Fechar o editor de arquivos?"
+msgid "Close the book with changes that are not saved?"
+msgstr "Pechar o libro con cambios sen gardar?"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
-msgstr ""
-"O editor ten cambios que non se aplicaron nin se gardaron. Pérdense ao "
-"fechalo."
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr "O libro ten cambios que ningún arquivo contén. Perderanse co libro."
 
 msgid "_Go on editing"
 msgstr "_Seguir editando"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "Fechar o libro no que traballa o editor de arquivos?"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"O editor ten cambios que non se aplicaron nin se gardaron. Pérdense co libro."
-
 msgid "_Close the book"
 msgstr "_Fechar o libro"
-
-msgid "Re_name page…"
-msgstr "Renomear p_áxina…"
-
-msgid "_Save page as…"
-msgstr "_Gardar a páxina como…"
-
-msgid "_Copy pages"
-msgstr "_Copiar páxinas"
-
-msgid "_Paste"
-msgstr "_Pegar"
-
-msgid "Select _All"
-msgstr "Seleccionar _todo"
 
 msgid "Enhance image"
 msgstr "Mellorar imaxe"
@@ -962,6 +946,9 @@ msgstr "Propiedades"
 
 msgid "Preferences"
 msgstr "Preferencias"
+
+msgid "Edit archive"
+msgstr "Editar arquivo"
 
 msgid "Open containing folder"
 msgstr "Abrir o directorio contedor"
@@ -3676,6 +3663,22 @@ msgstr "Con subdirectorios"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Buscar automaticamente libros novos ao _abrir a biblioteca"
 
+#~ msgid "A_pply"
+#~ msgstr "_Aplicar"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "Fechar o editor de arquivos?"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "O editor ten cambios que non se aplicaron nin se gardaron. Pérdense ao "
+#~ "fechalo."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "Fechar o libro no que traballa o editor de arquivos?"
+
 #~ msgid "Undo _all"
 #~ msgstr "Desfacer _todo"
 
@@ -4484,9 +4487,6 @@ msgstr "Buscar automaticamente libros novos ao _abrir a biblioteca"
 #~ "encontrados no seu ordenador. Se vostede non ten pensado usar as versións "
 #~ "antigas do Comix novamente, debe eliminar eses arquivos para economizar "
 #~ "espazo no disco duro. Desexa que eses arquivos sexan eliminados agora?"
-
-#~ msgid "Import"
-#~ msgstr "Importar"
 
 #~ msgid "Defaults"
 #~ msgstr "Preferencias por defecto"

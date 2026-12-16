@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -216,17 +216,29 @@ msgstr "Renomear arquivo?"
 msgid "Please enter a new name for this file."
 msgstr "Por favor, digite um novo nome para este arquivo."
 
-msgid "Edit archive"
-msgstr "Editar arquivo"
+msgid "Re_name page…"
+msgstr "Re_nomear página…"
+
+msgid "_Save page as…"
+msgstr "Salvar página _como…"
+
+msgid "_Copy pages"
+msgstr "Co_piar páginas"
+
+msgid "_Paste"
+msgstr "C_olar"
+
+msgid "Import…"
+msgstr "Importar…"
+
+msgid "Select _All"
+msgstr "_Selecionar tudo"
 
 msgid "_Import"
 msgstr "_Importar"
 
 msgid "Save _As"
 msgstr "Salvar _como"
-
-msgid "A_pply"
-msgstr "_Aplicar"
 
 msgid "Images"
 msgstr "Imagens"
@@ -247,46 +259,19 @@ msgstr "Os arquivos originais não foram removidos."
 msgid "Save as a ZIP archive"
 msgstr "Salvar como arquivo ZIP"
 
-msgid "Close the archive editor?"
-msgstr "Fechar o editor de arquivo?"
+msgid "Close the book with changes that are not saved?"
+msgstr "Fechar o livro com alterações não salvas?"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
+msgid "The book has changes that no archive holds. They go with the book."
 msgstr ""
-"O editor tem alterações que não foram aplicadas nem salvas. Elas se perdem "
-"ao fechá-lo."
+"O livro tem alterações que nenhum arquivo contém. Elas são perdidas junto "
+"com o livro."
 
 msgid "_Go on editing"
 msgstr "_Continuar editando"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "Fechar o livro em que o editor de arquivo está trabalhando?"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"O editor tem alterações que não foram aplicadas nem salvas. Elas se perdem "
-"com o livro."
-
 msgid "_Close the book"
 msgstr "_Fechar o livro"
-
-msgid "Re_name page…"
-msgstr "Re_nomear página…"
-
-msgid "_Save page as…"
-msgstr "Salvar página _como…"
-
-msgid "_Copy pages"
-msgstr "Co_piar páginas"
-
-msgid "_Paste"
-msgstr "C_olar"
-
-msgid "Select _All"
-msgstr "_Selecionar tudo"
 
 msgid "Enhance image"
 msgstr "Melhorar imagem"
@@ -968,6 +953,9 @@ msgstr "Propriedades"
 
 msgid "Preferences"
 msgstr "Preferências"
+
+msgid "Edit archive"
+msgstr "Editar arquivo"
 
 msgid "Open containing folder"
 msgstr "Abrir o diretório do arquivo"
@@ -3687,6 +3675,22 @@ msgstr "Com subdiretórios"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
 
+#~ msgid "A_pply"
+#~ msgstr "_Aplicar"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "Fechar o editor de arquivo?"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "O editor tem alterações que não foram aplicadas nem salvas. Elas se "
+#~ "perdem ao fechá-lo."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "Fechar o livro em que o editor de arquivo está trabalhando?"
+
 #~ msgid "Undo _all"
 #~ msgstr "Desfazer _tudo"
 
@@ -4490,9 +4494,6 @@ msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
 #~ "antigas do Comix novamente, você deve remover esses arquivos para "
 #~ "economizar espaço em disco. Deseja que esses arquivos sejam removidos "
 #~ "para você agora?"
-
-#~ msgid "Import"
-#~ msgstr "Importar"
 
 #~ msgid "Defaults"
 #~ msgstr "Padrões"

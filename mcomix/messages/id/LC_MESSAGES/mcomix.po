@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -254,19 +254,31 @@ msgstr "Ganti nama berkas?"
 msgid "Please enter a new name for this file."
 msgstr "Silakan masukkan nama baru untuk berkas ini."
 
+msgid "Re_name page…"
+msgstr "_Ganti nama halaman…"
+
+msgid "_Save page as…"
+msgstr "_Simpan halaman sebagai…"
+
+msgid "_Copy pages"
+msgstr "Sa_lin halaman"
+
+msgid "_Paste"
+msgstr "Tem_pel"
+
 #
-# File: src/edit.py, line: 28
-msgid "Edit archive"
-msgstr "Sunting arsip"
+# File: src/edit.py, line: 36
+msgid "Import…"
+msgstr "Impor…"
+
+msgid "Select _All"
+msgstr "Pilih Semu_a"
 
 msgid "_Import"
 msgstr "_Impor"
 
 msgid "Save _As"
 msgstr "Simp_an Sebagai"
-
-msgid "A_pply"
-msgstr "Tera_pkan"
 
 #
 # File: src/edit.py, line: 50
@@ -300,46 +312,19 @@ msgstr "Berkas asli belum dihapus."
 msgid "Save as a ZIP archive"
 msgstr "Simpan sebagai arsip ZIP"
 
-msgid "Close the archive editor?"
-msgstr "Tutup penyunting arsip?"
+msgid "Close the book with changes that are not saved?"
+msgstr "Tutup buku dengan perubahan yang belum disimpan?"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
+msgid "The book has changes that no archive holds. They go with the book."
 msgstr ""
-"Penyunting memiliki perubahan yang belum diterapkan atau disimpan. Perubahan "
-"itu hilang saat penyunting ditutup."
+"Buku memiliki perubahan yang tidak ada di arsip mana pun. Perubahan itu "
+"hilang bersama buku."
 
 msgid "_Go on editing"
 msgstr "_Lanjutkan menyunting"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "Tutup buku yang sedang dikerjakan penyunting arsip?"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"Penyunting memiliki perubahan yang belum diterapkan atau disimpan. Perubahan "
-"itu hilang bersama buku."
-
 msgid "_Close the book"
 msgstr "_Tutup buku"
-
-msgid "Re_name page…"
-msgstr "_Ganti nama halaman…"
-
-msgid "_Save page as…"
-msgstr "_Simpan halaman sebagai…"
-
-msgid "_Copy pages"
-msgstr "Sa_lin halaman"
-
-msgid "_Paste"
-msgstr "Tem_pel"
-
-msgid "Select _All"
-msgstr "Pilih Semu_a"
 
 #
 # File: src/enhance.py, line: 51
@@ -1145,6 +1130,11 @@ msgstr "Properti"
 # File: src/preferences.py, line: 78
 msgid "Preferences"
 msgstr "Pengaturan"
+
+#
+# File: src/edit.py, line: 28
+msgid "Edit archive"
+msgstr "Sunting arsip"
 
 msgid "Open containing folder"
 msgstr "Buka direktori yang memuat"
@@ -4165,6 +4155,22 @@ msgstr "Dengan subdirektori"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
 
+#~ msgid "A_pply"
+#~ msgstr "Tera_pkan"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "Tutup penyunting arsip?"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "Penyunting memiliki perubahan yang belum diterapkan atau disimpan. "
+#~ "Perubahan itu hilang saat penyunting ditutup."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "Tutup buku yang sedang dikerjakan penyunting arsip?"
+
 #~ msgid "Undo _all"
 #~ msgstr "Batalkan _semua"
 
@@ -5148,11 +5154,6 @@ msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
 #~ "anda. Jika anda tidak berencana untuk menggunakan versi lama Comix lagi, "
 #~ "anda harus menghapus berkas ini agar menghemat ruang kosong di cakram. "
 #~ "Anda ingin berkas ini dihapus sekarang?"
-
-#
-# File: src/edit.py, line: 36
-#~ msgid "Import"
-#~ msgstr "Impor"
 
 #
 # File: src/enhance.py, line: 52

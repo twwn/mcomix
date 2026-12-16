@@ -442,6 +442,21 @@ def descendants(root: Gtk.Widget,
         child = child.get_next_sibling()
 
 
+def unparent_popups(root: Gtk.Widget) -> None:
+    """Close the popovers popup_at() opened in <root>'s tree and take them
+    off the widgets they were parented to.
+
+    What release() does for a window that closes, for a part of one that
+    is taken away while the window stays: a popover left on its widget is
+    finalized with it (see release()).  Popovers GTK builds of its own are
+    left alone, as release() leaves them.
+    """
+    for widget in descendants(root):
+        if isinstance(widget, Gtk.Popover) and widget in _parented:
+            widget.popdown()
+            widget.unparent()
+
+
 def _released(root: Gtk.Widget) -> Iterator[Gtk.Widget]:
     """The widgets in <root>'s tree that release() goes through.
 

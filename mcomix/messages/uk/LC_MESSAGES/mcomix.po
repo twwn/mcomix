@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -217,17 +217,29 @@ msgstr "Перейменувати файл?"
 msgid "Please enter a new name for this file."
 msgstr "Будь ласка введіть нове ім’я для цього файлу."
 
-msgid "Edit archive"
-msgstr "Редагувати архів"
+msgid "Re_name page…"
+msgstr "Перей_менувати сторінку…"
+
+msgid "_Save page as…"
+msgstr "Зберегти сторінку _як…"
+
+msgid "_Copy pages"
+msgstr "_Копіювати сторінки"
+
+msgid "_Paste"
+msgstr "Вст_авити"
+
+msgid "Import…"
+msgstr "Імпортувати…"
+
+msgid "Select _All"
+msgstr "Виді_лити все"
 
 msgid "_Import"
 msgstr "_Імпортувати"
 
 msgid "Save _As"
 msgstr "Зберегти _як"
-
-msgid "A_pply"
-msgstr "Заст_осувати"
 
 msgid "Images"
 msgstr "Зображення"
@@ -248,46 +260,19 @@ msgstr "Оригінальні файли не були видалені."
 msgid "Save as a ZIP archive"
 msgstr "Зберегти як архів ZIP"
 
-msgid "Close the archive editor?"
-msgstr "Закрити редактор архіву?"
+msgid "Close the book with changes that are not saved?"
+msgstr "Закрити книгу з незбереженими змінами?"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
+msgid "The book has changes that no archive holds. They go with the book."
 msgstr ""
-"У редакторі є зміни, які не застосовано й не збережено. Вони зникнуть після "
-"закриття."
+"У книзі є зміни, яких немає в жодному архіві. Вони втратяться разом із "
+"книгою."
 
 msgid "_Go on editing"
 msgstr "_Продовжити редагування"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "Закрити книгу, над якою працює редактор архіву?"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"У редакторі є зміни, які не застосовано й не збережено. Вони підуть разом із "
-"книгою."
-
 msgid "_Close the book"
 msgstr "_Закрити книгу"
-
-msgid "Re_name page…"
-msgstr "Перей_менувати сторінку…"
-
-msgid "_Save page as…"
-msgstr "Зберегти сторінку _як…"
-
-msgid "_Copy pages"
-msgstr "_Копіювати сторінки"
-
-msgid "_Paste"
-msgstr "Вст_авити"
-
-msgid "Select _All"
-msgstr "Виді_лити все"
 
 msgid "Enhance image"
 msgstr "Покращення зображення"
@@ -970,6 +955,9 @@ msgstr "Властивості"
 
 msgid "Preferences"
 msgstr "Параметри"
+
+msgid "Edit archive"
+msgstr "Редагувати архів"
 
 msgid "Open containing folder"
 msgstr "Відкрити каталог із файлом"
@@ -3710,6 +3698,22 @@ msgstr "З підкаталогами"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
 
+#~ msgid "A_pply"
+#~ msgstr "Заст_осувати"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "Закрити редактор архіву?"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "У редакторі є зміни, які не застосовано й не збережено. Вони зникнуть "
+#~ "після закриття."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "Закрити книгу, над якою працює редактор архіву?"
+
 #~ msgid "Undo _all"
 #~ msgstr "Скасувати _все"
 
@@ -4509,9 +4513,6 @@ msgstr "Автоматично шукати нові книжки при _від
 #~ "комп’ютері. Якщо ви не плануєте використовувати стару версію Comix знову, "
 #~ "ви можете видалити ці файли та звільнити трохи місця. Бажаєте, аби ці "
 #~ "файли були видалені зараз?"
-
-#~ msgid "Import"
-#~ msgstr "Імпорт"
 
 #~ msgid "Defaults"
 #~ msgstr "За замовченням"

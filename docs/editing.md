@@ -38,27 +38,27 @@ The archive on disk is untouched until the changes are written.
 
 "Edit → Edit archive…" or CTRL+E opens it on the book: an archive or a folder of images.
 
-- "Images" shows the pages as thumbnails; drag them into another order. With several pages selected, a drag from one of them moves them all, in their order. Hold a dragged page near the top or bottom edge to scroll.
+- "Images" shows the pages as thumbnails, each with its file name under it, cut to the thumbnail's width; the whole name is in the tooltip. Drag them into another order, or with the keyboard: Ctrl+Home and Ctrl+End move the selected pages to the first or last place, Ctrl+Up and Ctrl+Down one place up or down. With several pages selected, a drag from one of them moves them all, in their order. Hold a dragged page near the top or bottom edge to scroll.
 - "Comment files" lists the text files that came with them.
 - "Remove from archive", in either list's right-click menu, or Delete, takes out what is selected.
-- "Rename page…" or F2 names the selected page, one of the book's own, not one imported, pasted or dropped in; "Rename file…" or F2 names a comment file, when it is the only one picked out.
+- "Rename page…" or F2 names the selected page, pasted or dropped in pages too; "Rename file…" or F2 names a comment file, when it is the only one picked out.
 - "Save page as…" in the page's right-click menu saves a copy of the selected page to a file of its own.
-- "Import" adds images and comment files from disk.
+- "Import" adds images and comment files from disk. It is also "Import…" in the page grid's right-click menu.
 - A page dragged out of "Images" is copied to where it is dropped: another MComix's archive editor, or a file manager. With several pages selected, a drag from one of them takes them all.
 - Hold Shift as you drop to move the pages instead: they leave this book, and Undo puts them back.
 - "Copy pages" (CTRL+C), in the page's right-click menu, puts the selected pages on the clipboard as files.
 - "Paste" (CTRL+V) adds what the clipboard holds after the last page selected, or at the end: pages copied in another MComix, files copied in a file manager, or a picture, such as one "Copy page" copied.
 - Pictures dropped on "Images", from another MComix or a file manager, go in before the page they are dropped on; one undo takes them out again. MComix keeps its own copies of them until the book closes.
-- CTRL+Z undoes, CTRL+Y or CTRL+SHIFT+Z redoes. "Undo all", in either list's right-click menu, takes back every change since the editor opened; Redo makes them again.
-- "Apply" hands the new page list to the main window, to read before saving; nothing is written yet. It is then a change to the book like any other: Undo in the main window takes it back ("Edit → Undo all" takes back every change to the pages at once), and leaving the book offers to write it. Pages picked out in the main window stay picked out; what is selected in the editor is not picked out there, on Apply or on closing.
-- "Save As" writes pages and comment files as a new archive. The book it was made from stays, except under "Always a ZIP" (below); to write over it instead, "Apply" and save. Saved over the book itself, it is what the main window shows from then on, with no page picked out, and a change the window had not written is not offered again.
-- "Cancel", Escape or closing the window leaves book and archive as they were. With changes not yet applied, MComix asks first: "Close" throws them away, "Go on editing" keeps the editor open.
-- The editor closes with its book. With changes not applied or saved, MComix asks first, and the book stays open if you go on editing.
+- CTRL+Z undoes, CTRL+Y or CTRL+SHIFT+Z redoes. "Undo all", in either list's right-click menu, takes back every change to the book that can be undone; Redo makes them again.
+- A change made in the editor is a change to the book, as one made in the main window is: nothing is written until it is saved, Undo in the main window takes it back ("Edit → Undo all" takes back every change to the pages at once), and leaving the book offers to write it. A reordering shows the book's first page in the main window, and the pages picked out there stay picked out.
+- "Save As" writes pages and comment files as a new archive. The book it was made from stays, except under "Always a ZIP" (below). Saved over the book itself, it is what the main window shows from then on, with no page picked out, and a change the window had not written is not offered again.
+- "Cancel" and Escape leave the editor without a question: nothing is written, and the book keeps the changes made in it.
+- The editor closes with its book. A book holding changes that no archive holds is asked about first: a ZIP's write offer, under "Writing the changes", or for a folder, "Close the book with changes that are not saved?", where "Go on editing" keeps the book open and "Close the book" lets it go with its changes.
 
 ## Writing the changes
 
 - MComix offers to write the archive after any change made to the pages in the main window, and when a book with pages picked out is left.
-- A change not yet written, one applied from the archive editor too, is offered on the way out: closing the book, opening another (also by turning past the last page), and quitting.
+- A change not yet written, one made in the archive editor too, is offered on the way out: closing the book, opening another (also by turning past the last page), and quitting.
 - Each offer can be answered for good, and that answer also stands on the way out. Take it back under "Prompts answered for good" in the preferences.
 - Nothing is asked when every change was undone, when the book was saved after its last change, or when MComix deleted the archive.
 - An archive another program has written since the book was opened is not written over unasked: what that program changed would be lost. "Cancel" leaves it as it is, and on the way out keeps the book open.

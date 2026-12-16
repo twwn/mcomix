@@ -1,0 +1,280 @@
+"""The archive editor's panel in the window, in place of the pages.
+
+While the panel has the pages' place, the sidebar of thumbnails is
+hidden, the pages cannot be turned or transformed, the window's undo
+waits for the editor's own, and the book can still be closed, which
+takes the panel away.
+"""
+
+import os
+import shutil
+import unittest.mock
+
+from . import (MComixTest, closing_offers, closing_prompts, get_testfile_path,
+               pump, wait_for)
+
+from mcomix import edit_panel
+from mcomix.dialog import Response
+from mcomix.preferences import prefs
+
+
+class _Click:
+    """What a Gtk.GestureClick tells a handler: the button, no modifiers."""
+
+    def __init__(self, button):
+        self._button = button
+
+    def get_current_button(self):
+        return self._button
+
+    def get_current_event_state(self):
+        return 0
+
+
+class _Scroll:
+    """What a Gtk.EventControllerScroll tells a handler: no modifiers."""
+
+    def get_current_event_state(self):
+        return 0
+
+    def get_current_event_time(self):
+        return 0
+
+
+class _EditorBookTest(MComixTest):
+    """What the editor tests share: the editor is hidden and its questions
+    answered when a test ends, and a page is taken out in the panel."""
+
+    def tearDown(self):
+        self.window.hide_editor()
+        for prompt in closing_prompts() + closing_offers():
+            prompt.destroy()
+        pump()
+        self.close_main_window()
+        super().tearDown()
+
+    def _take_out_a_page(self):
+        """Take a page out in the panel, which nothing else knows of."""
+        self.panel._image_area._grid.select_only(0)
+        self.panel._image_area._remove_pages()
+        pump()
+
+
+class EditorModeTest(_EditorBookTest):
+
+    def setUp(self):
+        super().setUp()
+        self.open_main_window_on_a_book()
+        self.panel = edit_panel.EditPanel(self.window)
+        pump()
+
+    def test_closing_the_book_asks_about_its_changes_and_waits(self):
+        """The panel's changes are the book's, so the window's question
+        about changes the archive does not hold is the one asked: the
+        close waits for the answer, and Close without saving closes."""
+        self.window.show_editor(self.panel)
+        self.panel.fetch()
+        pump()
+        self._take_out_a_page()
+        self.assertTrue(self.window.file_actions.has_unsaved_changes(),
+                        'nothing was changed, so this proves nothing')
+
+        self.window.filehandler.close_file()
+        pump()
+        offers = closing_offers()
+        self.assertEqual(1, len(offers))
+        self.assertTrue(self.window.filehandler.file_loaded,
+                        'the book closed before the question was answered')
+        offers[0].emit('response', Response.NO)
+        pump()
+        self.assertFalse(self.window.filehandler.file_loaded,
+                         'the book was kept although the reader let it go')
+        self.assertFalse(self.window.editor_shown())
+
+    def test_closing_the_book_with_no_change_asks_nothing(self):
+        self.window.show_editor(self.panel)
+        self.panel.fetch()
+        pump()
+        self.window.filehandler.close_file()
+        pump()
+        self.assertEqual([], closing_prompts())
+        self.assertFalse(self.window.filehandler.file_loaded)
+
+    def _sensitive(self, name):
+        return self.window.uimanager.actions.get_action(name).get_sensitive()
+
+    def test_the_panel_takes_the_pages_place_and_the_sidebar_goes(self):
+        self.window.show_editor(self.panel)
+        pump()
+        self.assertTrue(self.window.editor_shown())
+        self.assertTrue(self.panel.get_visible())
+        self.assertFalse(self.window.thumbnailsidebar.get_visible())
+
+        self.window.hide_editor()
+        pump()
+        self.assertFalse(self.window.editor_shown())
+        self.assertIsNone(self.panel.get_parent(),
+                          'a hidden panel is still in the window')
+        self.assertEqual(self.window._should_toggle_be_visible('show thumbnails'),
+                         self.window.thumbnailsidebar.get_visible(),
+                         'the sidebar does not follow its preference again')
+
+    def test_the_pages_wait_while_the_panel_has_their_place(self):
+        waiting = ('next_page', 'previous_page', 'rotate_90', 'flip_horiz',
+                   'undo', 'redo')
+        self.assertEqual([True] * len(waiting),
+                         [self._sensitive(name) for name in waiting],
+                         'the book is open, so nothing waits yet')
+
+        self.window.show_editor(self.panel)
+        self.assertEqual([False] * len(waiting),
+                         [self._sensitive(name) for name in waiting])
+        self.assertTrue(self._sensitive('close'),
+                        'the book must still be closable from the editor')
+
+        self.window.hide_editor()
+        self.assertEqual([True] * len(waiting),
+                         [self._sensitive(name) for name in waiting])
+
+    def test_the_wheel_does_not_turn_the_pages_under_the_panel(self):
+        """The page area's wheel turns the book.  The panel covers the page
+        area, but a turn must not come from the wheel while the panel has
+        the pages' place; once the editor is hidden the same turns move the
+        book, which is the check that they can."""
+        handler = self.window.event_handler
+        imagehandler = self.window.imagehandler
+        self.assertGreater(imagehandler.get_number_of_pages(), 1,
+                           'the fixture has too few pages to turn')
+        self.window.show_editor(self.panel)
+        pump()
+        start = imagehandler.get_current_page()
+        for _ in range(8):
+            handler.scroll_wheel_event(_Scroll(), 0, 1)
+            pump()
+        self.assertEqual(start, imagehandler.get_current_page(),
+                         'the wheel turned the book under the editor')
+
+        self.window.hide_editor()
+        pump()
+        # A tall page is scrolled before it turns, so the wheel is turned
+        # until the book moves, within a limit.
+        for _ in range(60):
+            if imagehandler.get_current_page() != start:
+                break
+            handler.scroll_wheel_event(_Scroll(), 0, 1)
+            pump()
+        self.assertNotEqual(start, imagehandler.get_current_page(),
+                            'the wheel does not turn the book at all')
+
+    def test_a_click_on_the_page_area_does_not_turn_the_pages_under_the_panel(self):
+        """A click turns the page where the preference says a click turns
+        it; under the panel it must not, and without the panel it does."""
+        handler = self.window.event_handler
+        imagehandler = self.window.imagehandler
+        with unittest.mock.patch.dict(prefs, {'flip with click': True}):
+            self.window.show_editor(self.panel)
+            pump()
+            start = imagehandler.get_current_page()
+            # The right half of the page area turns forward, whatever its width.
+            right = self.window.page_area.get_width() * 3 // 4
+            for _ in range(3):
+                self.window.was_out_of_focus = False
+                handler.mouse_press_event(_Click(1), 1, right, 300)
+                handler.mouse_release_event(_Click(1), 1, right, 300)
+                pump()
+            self.assertEqual(start, imagehandler.get_current_page(),
+                             'a click turned the book under the editor')
+
+            self.window.hide_editor()
+            pump()
+            # A press while the window is out of focus only raises it, and
+            # the focus that clears the flag may never come here, so each
+            # click is made as one from a window with the focus.
+            for _ in range(10):
+                if imagehandler.get_current_page() != start:
+                    break
+                self.window.was_out_of_focus = False
+                handler.mouse_press_event(_Click(1), 1, right, 300)
+                handler.mouse_release_event(_Click(1), 1, right, 300)
+                pump()
+            self.assertNotEqual(start, imagehandler.get_current_page(),
+                                'a click does not turn the book at all')
+
+    def test_closing_the_book_takes_the_panel_away(self):
+        self.window.show_editor(self.panel)
+        self.window.filehandler.close_file()
+        pump()
+        self.assertFalse(self.window.editor_shown())
+        self.assertIsNone(self.panel.get_parent())
+
+    def test_the_keyboard_on_the_panel_is_the_editors(self):
+        self.window.show_editor(self.panel)
+        pump()
+        self.panel._image_area._grid.grab_focus()
+        pump()
+        self.assertTrue(self.window.editor_has_focus())
+
+        self.window.hide_editor()
+        self.assertFalse(self.window.editor_has_focus())
+
+
+class EditorFolderBookTest(_EditorBookTest):
+    """A book read from a folder has no archive to be written over, so
+    the editor's changes are asked about on the way out by the folder
+    question, which waits for its answer and has no write offer."""
+
+    def setUp(self):
+        super().setUp()
+        folder = os.path.join(self.tmp_dir, 'Pages')
+        os.mkdir(folder)
+        sources = sorted(os.listdir(get_testfile_path('images')))[:3]
+        for name in sources:
+            shutil.copy(get_testfile_path('images', name),
+                        os.path.join(folder, name))
+        self.open_main_window(open_path=os.path.join(folder, sources[0]))
+        handler = self.window.imagehandler
+        self.assertTrue(wait_for(
+            lambda: handler.get_number_of_pages() == len(sources), seconds=20))
+        self.panel = edit_panel.EditPanel(self.window)
+        pump()
+
+    def test_closing_a_folder_book_with_changes_waits_for_the_answer(self):
+        self.window.show_editor(self.panel)
+        self.panel.fetch()
+        pump()
+        self._take_out_a_page()
+        self.assertTrue(self.window.file_actions.edits_pending(),
+                        'a folder book holds the change: nothing to prove')
+
+        self.window.filehandler.close_file()
+        pump()
+        self.assertEqual([], closing_offers(), 'a folder has no write offer')
+        prompts = closing_prompts()
+        self.assertEqual(1, len(prompts))
+        self.assertTrue(self.window.filehandler.file_loaded,
+                        'the book closed before the question was answered')
+        prompts[0].emit('response', Response.NO)
+        pump()
+        self.assertTrue(self.window.filehandler.file_loaded,
+                        'Go on editing closed the book')
+        self.assertTrue(self.window.editor_shown())
+
+        self.window.filehandler.close_file()
+        pump()
+        prompts = closing_prompts()
+        self.assertEqual(1, len(prompts), 'the next close asks again')
+        prompts[0].emit('response', Response.YES)
+        pump()
+        self.assertFalse(self.window.filehandler.file_loaded,
+                         'Close the book kept the book open')
+        self.assertFalse(self.window.editor_shown())
+
+    def test_closing_a_folder_book_with_no_change_asks_nothing(self):
+        self.window.show_editor(self.panel)
+        self.panel.fetch()
+        pump()
+        self.assertFalse(self.window.file_actions.edits_pending())
+        self.window.filehandler.close_file()
+        pump()
+        self.assertEqual([], closing_prompts())
+        self.assertFalse(self.window.filehandler.file_loaded)

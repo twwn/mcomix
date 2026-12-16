@@ -17,7 +17,7 @@ from collections.abc import Iterable
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from mcomix import edit_dialog as edit_dialog_module
+    from mcomix import edit_panel as edit_panel_module
     from mcomix import main
 
 
@@ -30,12 +30,12 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
 
     """The area used for displaying and handling image files."""
 
-    def __init__(self, edit_dialog: "edit_dialog_module._EditArchiveDialog",
+    def __init__(self, panel: "edit_panel_module.EditPanel",
                  window: "main.MainWindow") -> None:
         super().__init__()
 
         self._window = window
-        self._editor = weakref.ref(edit_dialog)
+        self._editor = weakref.ref(panel)
 
         # As every other preview in MComix, as large as this screen
         # wants it.
@@ -46,13 +46,16 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         self._made_size = round(self._thumbnail_size * window.device_scale())
 
         # An entry's uid is the full path to its image, which is what
-        # the thumbnailer takes; its tooltip is the basename.
+        # the thumbnailer takes; its label and tooltip are the name its
+        # page has in the book (_give_name).
         self._grid = thumbnail_list.ThumbnailGridView()
         self._grid.generate_thumbnail = self._generate_thumbnail
         self._grid.set_thumbnail_size(self._thumbnail_size)
+        # The name under each thumbnail, cut to the thumbnail's width.
+        self._grid.set_labels_visible(True, fit=True)
         self._grid.device_scale = window.device_scale()
         self._grid.set_reorderable(True)
-        self._grid.about_to_reorder = lambda: self._edit_dialog.record_change()
+        self._grid.reordered = self._reordered
         # Pages dragged to another MComix's editor, or a file manager,
         # are copied there, or moved with SHIFT held; pages and pictures
         # dropped from them are added.
@@ -62,6 +65,9 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         #: their files it offers.
         self._dragged: list[thumbnail_list.ThumbnailItem] = []
         self._drag_copies: list[str] = []
+        #: The entry made for each page's file, by path: what a page
+        #: brings back when an undo puts it in the book again.
+        self._made: dict[str, thumbnail_list.ThumbnailItem] = {}
         self._grid.accept_dropped_files(self._files_dropped)
         clicks = Gtk.GestureClick()
         clicks.set_button(3)
@@ -71,6 +77,12 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         keys = Gtk.EventControllerKey()
         keys.connect('key-pressed', self._key_press)
         self._grid.add_controller(keys)
+        # In the capture phase, so the moves go before the grid's own keys,
+        # which move the focus among the pages with the same keys.
+        moves = Gtk.EventControllerKey()
+        moves.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        moves.connect('key-pressed', self._move_key)
+        self._grid.add_controller(moves)
         self.set_child(self._grid)
 
         self._thumbnailer = thumbnail_tools.Thumbnailer(store_on_disk=False,
@@ -95,7 +107,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         self.set_child(None)
 
     @property
-    def _edit_dialog(self) -> "edit_dialog_module._EditArchiveDialog":
+    def _panel(self) -> "edit_panel_module.EditPanel":
         """The editor this area is part of.
 
         Held weakly: GTK holds the area for as long as the editor's
@@ -120,6 +132,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
                                 ('save', self._save_page),
                                 ('copy', self._copy_pages),
                                 ('paste', self._paste),
+                                ('import', self._import_pages),
                                 ('remove', self._remove_pages),
                                 ('select-all', self._select_all),
                                 ('undo', self._undo),
@@ -137,6 +150,9 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         pages.append(_('_Save page as…'), 'imagearea.save')
         pages.append(_('_Copy pages'), 'imagearea.copy')
         pages.append(_('_Paste'), 'imagearea.paste')
+        # What the Import button does, as a dialog's entry: its mnemonic would
+        # have to be free beside Paste's in every language, and none is.
+        pages.append(_('Import…'), 'imagearea.import')
         pages.append(_('Remove from archive'), 'imagearea.remove')
         pages.append(_('Select _All'), 'imagearea.select-all')
         model.append_section(None, pages)
@@ -146,6 +162,10 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         history.append(_('_Redo'), 'imagearea.redo')
         model.append_section(None, history)
         return widgets.context_menu(model)
+
+    def _import_pages(self, *args: object) -> None:
+        """Ask for files to add to the book, as the Import button does."""
+        self._panel.ask_import()
 
     def _save_page(self, *args: object) -> None:
         """Ask where to save a copy of the page that is selected, as
@@ -157,7 +177,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             return
         path = items[0].uid
         assert isinstance(path, str)
-        self._window.file_actions.save_page_as(path, self._edit_dialog)
+        self._window.file_actions.save_page_as(path, self._panel.editor_window())
 
     def _rename_page(self, *args: object) -> None:
         """Ask what to call the page that is selected.
@@ -177,44 +197,87 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             return
         page = pages.index(path) + 1
         self._window.file_actions.rename_page_dialog(
-            page, self._edit_dialog, lambda: self._rename_done(items[0], page))
+            page, self._panel.editor_window(), lambda: self._rename_done(items[0], page))
 
     def _rename_done(self, item: thumbnail_list.ThumbnailItem,
                      page: int) -> None:
         """Show the name the page has been given on its thumbnail."""
-        item.tooltip = i18n.to_unicode(
-            self._window.file_actions.page_name(page))
-        self._grid.refresh_item(item)
+        self._give_name(item, page)
 
     def _select_all(self, *args: object) -> None:
         self._grid.select_all()
 
     def _undo(self, *args: object) -> None:
-        self._edit_dialog.undo()
+        self._panel.undo()
 
     def _undo_all(self, *args: object) -> None:
-        self._edit_dialog.undo_all()
+        self._panel.undo_all()
 
     def _redo(self, *args: object) -> None:
-        self._edit_dialog.redo()
+        self._panel.redo()
 
     def fetch_images(self) -> None:
-        """Load all the images in the archive or directory."""
-        items = []
-        for page in range(1, self._window.imagehandler.get_number_of_pages() + 1):
-            path = self._window.imagehandler.get_path_to_page(page)
-            # The page count is read once and the paths one at a time,
-            # so a book that is closed in between - which empties the
-            # list both of them answer from - leaves pages with no path
-            # at all.  There is nothing to show for one of those.
-            if path is not None:
-                items.append(self._item_for(path))
-        self._grid.set_items(items)
+        """Show the book's pages in the order the window holds them.
 
-    @staticmethod
-    def _item_for(path: str) -> thumbnail_list.ThumbnailItem:
-        name = i18n.to_unicode(os.path.basename(path))
-        return thumbnail_list.ThumbnailItem(path, tooltip=name)
+        The grid is a view of the book: when the book has changed, what
+        it shows is what it holds now.  An entry already made for a page
+        is kept, with the thumbnail it has, so a page that has only moved,
+        or comes back by an undo, is not made again.  The pages picked
+        out here stay picked out, by their files.
+        """
+        pages = self._window.imagehandler.get_image_files()
+        shown = list(self._grid.each_item())
+        if [item.uid for item in shown] == pages:
+            self._name_entries(shown)
+            return
+        # Every entry made is remembered, so a page taken out and put back
+        # by an undo gets the entry it had; cleanup() lets them go.
+        spare: dict[str, list[thumbnail_list.ThumbnailItem]] = {}
+        for item in shown:
+            self._made.setdefault(item.uid, item)
+            spare.setdefault(item.uid, []).append(item)
+        picked = self.selected_paths()
+        items: list[thumbnail_list.ThumbnailItem] = []
+        used: set[int] = set()
+        for path in pages:
+            kept = spare.get(path)
+            if kept:
+                item = kept.pop(0)
+            elif path in self._made and id(self._made[path]) not in used:
+                item = self._made[path]
+            else:
+                item = self._item_for(path)
+                self._made.setdefault(path, item)
+            used.add(id(item))
+            items.append(item)
+        self._grid.set_items(items)
+        self._name_entries(items)
+        self.select_paths(picked)
+
+    def _item_for(self, path: str) -> thumbnail_list.ThumbnailItem:
+        return thumbnail_list.ThumbnailItem(path)
+
+    def _name_entries(self, items: list[thumbnail_list.ThumbnailItem]) -> None:
+        """Give each entry the name its page has in the book now: a page
+        renamed, or renamed back by an undo, shows it.  The entries are
+        in the order of the pages, so the entry at a position is the page
+        at that number."""
+        for page, item in enumerate(items, 1):
+            self._give_name(item, page)
+
+    def _give_name(self, item: thumbnail_list.ThumbnailItem, page: int) -> None:
+        """Show <page>'s name, as the book has it, under <item>'s thumbnail;
+        the whole name is in its tooltip, since the label is cut short."""
+        name = i18n.to_unicode(self._window.file_actions.page_name(page))
+        if item.label != name or item.tooltip != name:
+            item.label = name
+            item.tooltip = name
+            self._grid.refresh_item(item)
+
+    def _reordered(self) -> None:
+        """The grid was reordered: the book takes the order it has now."""
+        self._window.file_actions.apply_listing(
+            [item.uid for item in self._grid.each_item()])
 
     def _generate_thumbnail(self, uid: str) -> "GdkPixbuf.Pixbuf | None":
         assert isinstance(uid, str)
@@ -232,14 +295,6 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             pixbuf = image_tools.missing_image_icon(self._made_size,
                                                     self._made_size)
         return pixbuf
-
-    def add_extra_image(self, path: str, position: int | None = None) -> None:
-        """Add an imported image (at <path>) to the end of the image
-        list, or before the page at <position>."""
-        if position is None:
-            self._grid.append_item(self._item_for(path))
-        else:
-            self._grid.insert_item(position, self._item_for(path))
 
     def _files_to_drag(self, position: int) -> list[str]:
         """The files a drag from the page at <position> offers another
@@ -322,7 +377,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             return
         paths = widgets.local_paths(files)
         if paths:
-            self._edit_dialog.import_dropped(paths, position)
+            self._panel.import_dropped(paths, position)
 
     def _picture_pasted(self, clipboard: Gdk.Clipboard,
                         result: Gio.AsyncResult, position: int) -> None:
@@ -341,7 +396,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             log.warning('%s', error)
             return
         if texture.save_to_png(path):
-            self._edit_dialog.import_kept([path], position)
+            self._panel.import_kept([path], position)
 
     def _files_drag_ended(self, moved: bool, reordered: bool) -> None:
         """Take the pages out that another program moved away, with an
@@ -358,14 +413,13 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
                      in enumerate(self._grid.each_item())
                      if any(item is gone for gone in dragged)]
         if positions:
-            self._edit_dialog.record_change()
-            self._grid.remove_positions(positions)
+            self._window.file_actions.remove_pages(p + 1 for p in positions)
 
     def _files_dropped(self, paths: list[str], position: int) -> bool:
-        return self._edit_dialog.import_dropped(paths, position)
+        return self._panel.import_dropped(paths, position)
 
     def get_file_listing(self) -> list[str]:
-        """Return a list with the full paths to all the images, in order."""
+        """The full paths of the pages the grid shows, in order."""
         return [item.uid for item in self._grid.each_item()]
 
     def selected_paths(self) -> list[str]:
@@ -379,26 +433,11 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             position for position, item in enumerate(self._grid.each_item())
             if item.uid in wanted)
 
-    def snapshot(self) -> list[thumbnail_list.ThumbnailItem]:
-        """The entries as they stand, for the dialog's undo.
-
-        The entries themselves rather than their paths: an entry carries
-        the thumbnail that was made for it, so putting one back does not
-        make it again.
-        """
-        return list(self._grid.each_item())
-
-    def restore(self, items: list[thumbnail_list.ThumbnailItem]) -> None:
-        """Show <items>, from a snapshot(), and nothing else."""
-        self._grid.set_items(items)
-
     def _remove_pages(self, *args: object) -> None:
-        """Remove the currently selected pages from the list."""
+        """Remove the currently selected pages from the book."""
         positions = self._grid.get_selected_positions()
-        if not positions:
-            return
-        self._edit_dialog.record_change()
-        self._grid.remove_positions(positions)
+        if positions:
+            self._window.file_actions.remove_pages(p + 1 for p in positions)
 
     def _button_press(self, gesture: Gtk.GestureClick, n_press: int,
                       x: float, y: float) -> None:
@@ -419,9 +458,9 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         """Open the menu at (<x>, <y>) in the grid, offering what can be
         done with the pages selected.
 
-        Rename and Save page as take one page, and Rename one of the
-        book's own: a page pasted or dropped in is a file the window
-        does not list.  Copy and Remove take at least one.  Each did
+        Rename and Save page as take one page; Rename needs the page to
+        be one of the book's, which a page pasted or dropped in is too,
+        once it is in.  Copy and Remove take at least one.  Each did
         nothing where that was not so.
         """
         items = self._grid.get_selected_items()
@@ -461,6 +500,44 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             return Gdk.EVENT_STOP
         return Gdk.EVENT_PROPAGATE
 
+    def _move_key(self, controller: Gtk.EventControllerKey, keyval: int,
+                  keycode: int, state: Gdk.ModifierType) -> bool:
+        """Move the selected pages with Ctrl and the keys that go with a
+        place in the book: Home to the first, End to the last, Up and Down
+        one place.  The same moves as a drag, and the book takes them."""
+        if not state & Gdk.ModifierType.CONTROL_MASK or state & (
+                Gdk.ModifierType.SHIFT_MASK | Gdk.ModifierType.ALT_MASK):
+            return Gdk.EVENT_PROPAGATE
+        move = {Gdk.KEY_Home: self._move_to_first,
+                Gdk.KEY_End: self._move_to_last,
+                Gdk.KEY_Up: self._move_up,
+                Gdk.KEY_Down: self._move_down}.get(keyval)
+        if move is None:
+            return Gdk.EVENT_PROPAGATE
+        move()
+        return Gdk.EVENT_STOP
+
+    def _move_to_first(self) -> None:
+        selected = self._grid.get_selected_positions()
+        if selected and selected[0] != 0:
+            self._grid.move_items(selected, 0, False, selected[0])
+
+    def _move_to_last(self) -> None:
+        selected = self._grid.get_selected_positions()
+        last = self._grid.store.get_n_items() - 1
+        if selected and selected[-1] != last:
+            self._grid.move_items(selected, last, True, selected[0])
+
+    def _move_up(self) -> None:
+        selected = self._grid.get_selected_positions()
+        if selected and selected[0] > 0:
+            self._grid.move_items(selected, selected[0] - 1, False, selected[0])
+
+    def _move_down(self) -> None:
+        selected = self._grid.get_selected_positions()
+        if selected and selected[-1] < self._grid.store.get_n_items() - 1:
+            self._grid.move_items(selected, selected[-1] + 1, True, selected[0])
+
     # The pages are reordered by dragging. Gtk.IconView did that for
     # itself; a Gtk.GridView does not, so every cell carries a drag
     # source and a drop target of its own. See ThumbnailGridView.
@@ -485,6 +562,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         """
         self._window.imagehandler.page_available -= self._on_page_available
         self._grid.clear()
+        self._made.clear()
 
     def _on_page_available(self, page: int) -> None:
         """ Called whenever a new page is ready for display. """

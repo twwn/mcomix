@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -215,17 +215,29 @@ msgstr "Átnevezi a fájlt?"
 msgid "Please enter a new name for this file."
 msgstr "Adja meg a fájl új nevét."
 
-msgid "Edit archive"
-msgstr "Archívum szerkesztése"
+msgid "Re_name page…"
+msgstr "Új név me_gadása…"
+
+msgid "_Save page as…"
+msgstr "Oldal men_tése másként…"
+
+msgid "_Copy pages"
+msgstr "_Oldalak másolása"
+
+msgid "_Paste"
+msgstr "_Beillesztés"
+
+msgid "Import…"
+msgstr "Importálás…"
+
+msgid "Select _All"
+msgstr "Ö_sszes kijelölése"
 
 msgid "_Import"
 msgstr "_Importálás"
 
 msgid "Save _As"
 msgstr "Men_tés másként"
-
-msgid "A_pply"
-msgstr "_Alkalmaz"
 
 msgid "Images"
 msgstr "Képek"
@@ -246,46 +258,19 @@ msgstr "Az eredeti fájlok megmaradtak."
 msgid "Save as a ZIP archive"
 msgstr "Mentés Zip archívumként"
 
-msgid "Close the archive editor?"
-msgstr "Bezárja az archívumszerkesztőt?"
+msgid "Close the book with changes that are not saved?"
+msgstr "Bezárja a könyvet a nem mentett módosításokkal?"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
+msgid "The book has changes that no archive holds. They go with the book."
 msgstr ""
-"A szerkesztőben olyan változások vannak, amelyeket nem alkalmaztak és nem "
-"mentettek. Bezáráskor elvesznek."
+"A könyvben olyan módosítások vannak, amelyeket egyetlen archívum sem "
+"tartalmaz. A könyvvel együtt vesznek el."
 
 msgid "_Go on editing"
 msgstr "_Szerkesztés folytatása"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "Bezárja a könyvet, amelyen az archívumszerkesztő dolgozik?"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"A szerkesztőben olyan változások vannak, amelyeket nem alkalmaztak és nem "
-"mentettek. A könyvvel együtt elvesznek."
-
 msgid "_Close the book"
 msgstr "Könyv _bezárása"
-
-msgid "Re_name page…"
-msgstr "Új név me_gadása…"
-
-msgid "_Save page as…"
-msgstr "Oldal men_tése másként…"
-
-msgid "_Copy pages"
-msgstr "_Oldalak másolása"
-
-msgid "_Paste"
-msgstr "_Beillesztés"
-
-msgid "Select _All"
-msgstr "Ö_sszes kijelölése"
 
 msgid "Enhance image"
 msgstr "Kép kiemelése"
@@ -965,6 +950,9 @@ msgstr "Tulajdonságok"
 
 msgid "Preferences"
 msgstr "Beállítások"
+
+msgid "Edit archive"
+msgstr "Archívum szerkesztése"
 
 msgid "Open containing folder"
 msgstr "Tartalmazó mappa megnyitása"
@@ -3705,6 +3693,22 @@ msgstr "Almappákkal együtt"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
 
+#~ msgid "A_pply"
+#~ msgstr "_Alkalmaz"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "Bezárja az archívumszerkesztőt?"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "A szerkesztőben olyan változások vannak, amelyeket nem alkalmaztak és nem "
+#~ "mentettek. Bezáráskor elvesznek."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "Bezárja a könyvet, amelyen az archívumszerkesztő dolgozik?"
+
 #~ msgid "Undo _all"
 #~ msgstr "Az ö_sszes visszavonása"
 
@@ -4504,9 +4508,6 @@ msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
 #~ "könyvtárak könyvjelzők, stb. tárolására) található a számítógépén. Ha már "
 #~ "nem fog régebbi Comix verziókat használni, akkor tanácsos ezeket "
 #~ "eltávolítani helymegtakarítás miatt. Szeretné eltávolítani őket most?"
-
-#~ msgid "Import"
-#~ msgstr "Importálás"
 
 #~ msgid "Defaults"
 #~ msgstr "Alapértelmezések"

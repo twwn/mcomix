@@ -19,8 +19,8 @@ import unittest
 from mcomix import comicinfo
 from mcomix import constants
 from mcomix import edit_comment_area
-from mcomix import edit_dialog
 from mcomix import edit_image_area
+from mcomix import edit_panel
 from mcomix import enhance_dialog
 from mcomix import preferences
 from mcomix import preferences_dialog
@@ -220,8 +220,8 @@ class ManualTest(unittest.TestCase):
     #: in.  A label short enough to be part of another word, such as "OK",
     #: could not be looked for on the page, so it is not listed.
     QUOTED_DIALOG_LABELS = {
-        edit_dialog: ('Apply', 'Save As', 'Cancel', 'Import',
-                      'Images', 'Comment files'),
+        edit_panel: ('Save As', 'Cancel', 'Import', 'Images',
+                     'Comment files', 'Go on editing', 'Close the book'),
         edit_image_area: ('Remove from archive',),
         edit_comment_area: ('Remove from archive',),
         enhance_dialog: ('Automatically adjust contrast',

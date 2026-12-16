@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -218,17 +218,29 @@ msgstr "重新命名檔案？"
 msgid "Please enter a new name for this file."
 msgstr "請輸入這個檔案的新名稱。"
 
-msgid "Edit archive"
-msgstr "編輯壓縮檔"
+msgid "Re_name page…"
+msgstr "重新命名頁面(_N)…"
+
+msgid "_Save page as…"
+msgstr "頁面另存為(_S)…"
+
+msgid "_Copy pages"
+msgstr "複製頁面(_C)"
+
+msgid "_Paste"
+msgstr "貼上(_P)"
+
+msgid "Import…"
+msgstr "匯入…"
+
+msgid "Select _All"
+msgstr "全選(_A)"
 
 msgid "_Import"
 msgstr "匯入(_I)"
 
 msgid "Save _As"
 msgstr "另存為(_A)"
-
-msgid "A_pply"
-msgstr "套用(_P)"
 
 msgid "Images"
 msgstr "圖片"
@@ -249,42 +261,17 @@ msgstr "原始檔案沒有被移除。"
 msgid "Save as a ZIP archive"
 msgstr "另存為 ZIP 壓縮檔"
 
-msgid "Close the archive editor?"
-msgstr "要關閉壓縮檔編輯器嗎？"
+msgid "Close the book with changes that are not saved?"
+msgstr "關閉有未儲存變更的書？"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
-msgstr "編輯器中有尚未套用也未儲存的變更。關閉後它們會遺失。"
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr "這本書有未被任何壓縮檔保存的變更，關閉時將一併遺失。"
 
 msgid "_Go on editing"
 msgstr "繼續編輯(_G)"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "要關閉壓縮檔編輯器正在處理的書嗎？"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr "編輯器中有尚未套用也未儲存的變更。它們會隨書一起消失。"
-
 msgid "_Close the book"
 msgstr "關閉這本書(_C)"
-
-msgid "Re_name page…"
-msgstr "重新命名頁面(_N)…"
-
-msgid "_Save page as…"
-msgstr "頁面另存為(_S)…"
-
-msgid "_Copy pages"
-msgstr "複製頁面(_C)"
-
-msgid "_Paste"
-msgstr "貼上(_P)"
-
-msgid "Select _All"
-msgstr "全選(_A)"
 
 msgid "Enhance image"
 msgstr "強化圖片"
@@ -946,6 +933,9 @@ msgstr "屬性"
 
 msgid "Preferences"
 msgstr "偏好設定"
+
+msgid "Edit archive"
+msgstr "編輯壓縮檔"
 
 msgid "Open containing folder"
 msgstr "開啟所在目錄"
@@ -3500,6 +3490,20 @@ msgstr "含子目錄"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
 
+#~ msgid "A_pply"
+#~ msgstr "套用(_P)"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "要關閉壓縮檔編輯器嗎？"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr "編輯器中有尚未套用也未儲存的變更。關閉後它們會遺失。"
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "要關閉壓縮檔編輯器正在處理的書嗎？"
+
 #~ msgid "Undo _all"
 #~ msgstr "全部復原(_A)"
 
@@ -4295,9 +4299,6 @@ msgstr "書庫開啟時自動搜尋新書(_O)"
 #~ msgstr ""
 #~ "在你的電腦中找到舊版本 MComix 的設定、書庫、書籤等檔案。如果你以後不會再使"
 #~ "用舊版 MComix，可以刪除它們以節省磁碟空間。你想要現在就刪除這些檔案嗎？"
-
-#~ msgid "Import"
-#~ msgstr "匯入"
 
 #~ msgid "Defaults"
 #~ msgstr "預設值"

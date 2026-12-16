@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -222,17 +222,29 @@ msgstr "לשנות שם קובץ?"
 msgid "Please enter a new name for this file."
 msgstr "נא להזין שם חדש עבור קובץ זה."
 
-msgid "Edit archive"
-msgstr "עריכת ארכיון"
+msgid "Re_name page…"
+msgstr "_שינוי שם עמוד…"
+
+msgid "_Save page as…"
+msgstr "ש_מירת העמוד בשם…"
+
+msgid "_Copy pages"
+msgstr "העת_קת עמודים"
+
+msgid "_Paste"
+msgstr "ה_דבקה"
+
+msgid "Import…"
+msgstr "ייבוא…"
+
+msgid "Select _All"
+msgstr "בחירת ה_כול"
 
 msgid "_Import"
 msgstr "_ייבוא"
 
 msgid "Save _As"
 msgstr "שמירה _בשם"
-
-msgid "A_pply"
-msgstr "ה_חלה"
 
 msgid "Images"
 msgstr "תמונות"
@@ -254,42 +266,17 @@ msgstr "הקבצים הנוכחיים לא הוסרו."
 msgid "Save as a ZIP archive"
 msgstr "שמירה כארכיון ZIP"
 
-msgid "Close the archive editor?"
-msgstr "לסגור את עורך הארכיון?"
+msgid "Close the book with changes that are not saved?"
+msgstr "לסגור את הספר עם שינויים שלא נשמרו?"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
-msgstr "לעורך יש שינויים שלא הוחלו ולא נשמרו. הם יאבדו עם סגירתו."
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr "לספר יש שינויים שאין בארכיון שום גרסה שלהם. הם יאבדו יחד עם הספר."
 
 msgid "_Go on editing"
 msgstr "_המשך עריכה"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "לסגור את הספר שעורך הארכיון עובד עליו?"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr "לעורך יש שינויים שלא הוחלו ולא נשמרו. הם ילכו עם הספר."
-
 msgid "_Close the book"
 msgstr "_סגירת הספר"
-
-msgid "Re_name page…"
-msgstr "_שינוי שם עמוד…"
-
-msgid "_Save page as…"
-msgstr "ש_מירת העמוד בשם…"
-
-msgid "_Copy pages"
-msgstr "העת_קת עמודים"
-
-msgid "_Paste"
-msgstr "ה_דבקה"
-
-msgid "Select _All"
-msgstr "בחירת ה_כול"
 
 msgid "Enhance image"
 msgstr "שיפור תמונה"
@@ -968,6 +955,9 @@ msgstr "מאפיינים"
 
 msgid "Preferences"
 msgstr "העדפות"
+
+msgid "Edit archive"
+msgstr "עריכת ארכיון"
 
 msgid "Open containing folder"
 msgstr "פתיחת המדור המכיל"
@@ -3650,6 +3640,20 @@ msgstr "עם מדורי משנה"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "A_pply"
+#~ msgstr "ה_חלה"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "לסגור את עורך הארכיון?"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr "לעורך יש שינויים שלא הוחלו ולא נשמרו. הם יאבדו עם סגירתו."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "לסגור את הספר שעורך הארכיון עובד עליו?"
 
 #~ msgid "Undo _all"
 #~ msgstr "בטל ה_כול"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 17:13+0100\n"
+"POT-Creation-Date: 2026-12-16 19:20+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -249,19 +249,29 @@ msgstr "Μετονομασία αρχείου;"
 msgid "Please enter a new name for this file."
 msgstr "Δώστε ένα νέο όνομα για αυτό το αρχείο."
 
-#
-# File: src/edit.py, line: 28
-msgid "Edit archive"
-msgstr "Επεξεργασία αρχείου"
+msgid "Re_name page…"
+msgstr "Μετονομασ_ία σελίδας…"
+
+msgid "_Save page as…"
+msgstr "Αποθήκευση σελίδας _ως…"
+
+msgid "_Copy pages"
+msgstr "_Αντιγραφή σελίδων"
+
+msgid "_Paste"
+msgstr "_Επικόλληση"
+
+msgid "Import…"
+msgstr "Εισαγωγή…"
+
+msgid "Select _All"
+msgstr "Επιλογή ό_λων"
 
 msgid "_Import"
 msgstr "Ει_σαγωγή"
 
 msgid "Save _As"
 msgstr "Αποθήκευση _ως"
-
-msgid "A_pply"
-msgstr "_Εφαρμογή"
 
 #
 # File: src/edit.py, line: 50
@@ -292,46 +302,19 @@ msgstr "Τα αρχικά αρχεία δεν αφαιρέθηκαν."
 msgid "Save as a ZIP archive"
 msgstr "Αποθήκευση ως αρχείο ZIP"
 
-msgid "Close the archive editor?"
-msgstr "Κλείσιμο του επεξεργαστή αρχείου;"
+msgid "Close the book with changes that are not saved?"
+msgstr "Να κλείσει το βιβλίο με μη αποθηκευμένες αλλαγές;"
 
-msgid ""
-"The editor holds changes that have not been applied or saved. They are lost "
-"when it closes."
+msgid "The book has changes that no archive holds. They go with the book."
 msgstr ""
-"Ο επεξεργαστής έχει αλλαγές που δεν εφαρμόστηκαν ούτε αποθηκεύτηκαν. "
-"Χάνονται όταν κλείσει."
+"Το βιβλίο έχει αλλαγές που δεν περιέχει κανένα αρχείο. Χάνονται μαζί με το "
+"βιβλίο."
 
 msgid "_Go on editing"
 msgstr "_Συνέχεια επεξεργασίας"
 
-msgid "Close the book the archive editor is working on?"
-msgstr "Κλείσιμο του βιβλίου στο οποίο εργάζεται ο επεξεργαστής αρχείου;"
-
-msgid ""
-"The editor holds changes that have not been applied or saved. They go with "
-"the book."
-msgstr ""
-"Ο επεξεργαστής έχει αλλαγές που δεν εφαρμόστηκαν ούτε αποθηκεύτηκαν. "
-"Χάνονται μαζί με το βιβλίο."
-
 msgid "_Close the book"
 msgstr "_Κλείσιμο του βιβλίου"
-
-msgid "Re_name page…"
-msgstr "Μετονομασ_ία σελίδας…"
-
-msgid "_Save page as…"
-msgstr "Αποθήκευση σελίδας _ως…"
-
-msgid "_Copy pages"
-msgstr "_Αντιγραφή σελίδων"
-
-msgid "_Paste"
-msgstr "_Επικόλληση"
-
-msgid "Select _All"
-msgstr "Επιλογή ό_λων"
 
 #
 # File: src/enhance.py, line: 51
@@ -1135,6 +1118,11 @@ msgstr "Ιδιότητες"
 # File: src/preferences.py, line: 78
 msgid "Preferences"
 msgstr "Προτιμήσεις"
+
+#
+# File: src/edit.py, line: 28
+msgid "Edit archive"
+msgstr "Επεξεργασία αρχείου"
 
 msgid "Open containing folder"
 msgstr "Άνοιγμα του καταλόγου που το περιέχει"
@@ -4174,6 +4162,22 @@ msgstr "Με τους υποκαταλόγους"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid "A_pply"
+#~ msgstr "_Εφαρμογή"
+
+#~ msgid "Close the archive editor?"
+#~ msgstr "Κλείσιμο του επεξεργαστή αρχείου;"
+
+#~ msgid ""
+#~ "The editor holds changes that have not been applied or saved. They are "
+#~ "lost when it closes."
+#~ msgstr ""
+#~ "Ο επεξεργαστής έχει αλλαγές που δεν εφαρμόστηκαν ούτε αποθηκεύτηκαν. "
+#~ "Χάνονται όταν κλείσει."
+
+#~ msgid "Close the book the archive editor is working on?"
+#~ msgstr "Κλείσιμο του βιβλίου στο οποίο εργάζεται ο επεξεργαστής αρχείου;"
 
 #~ msgid "Undo _all"
 #~ msgstr "Αναίρεση ό_λων"

@@ -543,3 +543,48 @@ class SidewaysWheelTest(_ScrollablePageTest):
                              'the page turned before its tilts were up')
         self._tilt(1)
         self.assertEqual(self.page + 1, self._where()[0])
+
+
+class EditorKeysTest(_BindingsRecordedTest):
+
+    """With the keyboard on the archive editor's panel, the keys it takes
+    go on to the panel, and the rest stay the window's."""
+
+    def _editor_focused(self):
+        patcher = unittest.mock.patch.object(
+            self.window, 'editor_has_focus', return_value=True)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_the_keys_the_editor_takes_go_on_to_it(self):
+        self._editor_focused()
+        ctrl = Gdk.ModifierType.CONTROL_MASK
+        shift = Gdk.ModifierType.SHIFT_MASK
+        for keyval, state in (
+                (Gdk.KEY_Delete, 0), (Gdk.KEY_F2, 0), (Gdk.KEY_Escape, 0),
+                (Gdk.KEY_Left, 0), (Gdk.KEY_Right, ctrl),
+                (Gdk.KEY_space, 0), (Gdk.KEY_Page_Down, 0),
+                (Gdk.KEY_Home, 0), (Gdk.KEY_Return, 0),
+                (Gdk.KEY_c, ctrl), (Gdk.KEY_v, ctrl), (Gdk.KEY_y, ctrl),
+                (Gdk.KEY_z, ctrl), (Gdk.KEY_Z, ctrl | shift)):
+            with self.subTest(key=Gdk.keyval_name(keyval), state=int(state)):
+                del self.executed[:]
+                self.assertEqual(Gdk.EVENT_PROPAGATE,
+                                 self._press(keyval, state))
+                self.assertEqual([], self.executed)
+
+    def test_the_windows_own_keys_stay_with_the_window(self):
+        self._editor_focused()
+        ctrl = Gdk.ModifierType.CONTROL_MASK
+        alt = Gdk.ModifierType.ALT_MASK
+        for keyval, state in ((Gdk.KEY_q, ctrl), (Gdk.KEY_o, ctrl),
+                              (Gdk.KEY_Left, alt), (Gdk.KEY_F11, 0)):
+            with self.subTest(key=Gdk.keyval_name(keyval), state=int(state)):
+                del self.executed[:]
+                self._press(keyval, state)
+                self.assertEqual([(keyval, state)], self.executed)
+
+    def test_without_the_editor_its_keys_are_the_windows(self):
+        self.assertFalse(self.window.editor_has_focus())
+        self._press(Gdk.KEY_Delete)
+        self.assertEqual([(Gdk.KEY_Delete, 0)], self.executed)
