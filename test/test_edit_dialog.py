@@ -353,6 +353,25 @@ class EditArchiveDialogTest(MComixTest):
         self.assertIsNone(self.window.page_area.get_cursor())
         self.assertTrue(self.dialog._save_button.get_sensitive())
 
+    def test_applying_waits_for_the_pages_to_load(self):
+        """Apply hands the window the listing the grid holds, which is
+        empty or partial until the pages are in: it is held back with
+        Save As and Import rather than left to a click that comes too
+        early."""
+        apply_button = self.dialog.get_widget_for_response(Response.APPLY)
+        seen = []
+        fetch = self.dialog._image_area.fetch_images
+
+        def record():
+            seen.append(apply_button.get_sensitive())
+            fetch()
+
+        with unittest.mock.patch.object(self.dialog._image_area,
+                                        'fetch_images', record):
+            self._load()
+        self.assertEqual([False], seen)
+        self.assertTrue(apply_button.get_sensitive())
+
     def test_a_save_that_will_not_fit_is_refused_before_it_starts(self):
         """The packer unwinds from a disk that fills up under it, but
         only after writing until it does.  All of the new archive has to

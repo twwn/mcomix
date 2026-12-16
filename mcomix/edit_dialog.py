@@ -159,6 +159,9 @@ class _EditArchiveDialog(Dialog):
         """
         self._save_button.set_sensitive(False)
         self._import_button.set_sensitive(False)
+        # Apply hands the window what the grid holds, which is nothing or
+        # part of the book until the pages are in, so it waits as well.
+        self.set_response_sensitive(Response.APPLY, False)
         self._window.cursor_handler.set_busy(True)
         try:
             self._image_area.fetch_images()
@@ -179,6 +182,7 @@ class _EditArchiveDialog(Dialog):
             self._window.cursor_handler.set_busy(False)
             self._save_button.set_sensitive(True)
             self._import_button.set_sensitive(True)
+            self.set_response_sensitive(Response.APPLY, True)
 
         return False
 
