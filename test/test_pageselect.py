@@ -6,8 +6,9 @@ extractor has not reached yet.
 """
 
 import os
+import random
 import zipfile
-from unittest import mock
+from unittest import TestCase, mock
 
 from gi.repository import Gdk, Gtk
 
@@ -232,10 +233,17 @@ def _widgets_in(widget):
         yield from _widgets_in(child)
 
 
+def _pictures():
+    """NORMAL_ZIP's pictures, as (name, bytes) pairs in its order."""
+    with zipfile.ZipFile(NORMAL_ZIP) as source:
+        return [(name, source.read(name)) for name in source.namelist()
+                if name.endswith(('.jpg', '.png'))]
+
+
 class ChapterTest(_WindowTest):
 
     """A book whose ComicInfo.xml names chapters is gone through by them
-    in Go to page."""
+    in Go to page, and a book that names none by its folders."""
 
     _COMICINFO = (
         '<ComicInfo><PageCount>4</PageCount><Pages>'
@@ -243,15 +251,42 @@ class ChapterTest(_WindowTest):
         '<Page Image="2" Bookmark="The Night"/><Page Image="3"/>'
         '</Pages></ComicInfo>')
 
-    def _open(self, comicinfo_xml):
+    #: Two folders down, as Series/Volume/Chapter lies when the book is opened
+    #: at Series: the chapters are the folders below the folder all the pages
+    #: share.
+    _FOLDERS = ('Vol/Ch 1', 'Vol/Ch 1', 'Vol/Ch 2', 'Vol/Ch 2')
+
+    def _open(self, comicinfo_xml, folders=None):
+        """Open a book of NORMAL_ZIP's four pictures, with <comicinfo_xml>
+        as its ComicInfo.xml where it is not None.  With <folders>, one
+        folder name for each picture puts it in that folder."""
         path = os.path.join(self.tmp_dir, 'book.cbz')
-        with zipfile.ZipFile(NORMAL_ZIP) as source, \
-                zipfile.ZipFile(path, 'w') as book:
-            for name in source.namelist():
-                if name.endswith(('.jpg', '.png')):
-                    book.writestr(name, source.read(name))
+        with zipfile.ZipFile(path, 'w') as book:
+            for index, (name, data) in enumerate(_pictures()):
+                target = name
+                if folders is not None:
+                    target = f'{folders[index]}/{os.path.basename(name)}'
+                book.writestr(target, data)
             if comicinfo_xml is not None:
                 book.writestr('ComicInfo.xml', comicinfo_xml)
+        self._open_book(path)
+
+    def _folder_book(self, folders):
+        """Open a folder of the pictures, one folder name for each."""
+        book = os.path.join(self.tmp_dir, 'Book')
+        for index, (name, data) in enumerate(_pictures()):
+            folder = os.path.join(book, folders[index])
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, os.path.basename(name)), 'wb') as page:
+                page.write(data)
+        #: Subfolders join a folder's book only with the preference that
+        #: makes a folder tree one book; it is off by default and is
+        #: restored when the test ends.
+        self.enterContext(mock.patch.dict(
+            prefs, {'open folder tree as one book': True}))
+        self._open_book(book)
+
+    def _open_book(self, path):
         self.prepare_main_window()
         self.open_main_window(open_path=path)
         self.wait_for_pages(4)
@@ -340,6 +375,94 @@ class ChapterTest(_WindowTest):
         self.assertFalse(self.dialog._chapter_selector.get_visible())
         filehandler.file_available([path])
         self.assertTrue(self.dialog._chapter_selector.get_visible())
+
+    def test_a_book_naming_no_chapters_lists_the_folders_its_pages_lie_in(self):
+        self._open(None, folders=self._FOLDERS)
+        selector = self.dialog._chapter_selector
+        self.assertTrue(selector.get_visible())
+        self.assertEqual(['Ch 1', 'Ch 2'], self._titles())
+        self.dialog._selector_adjustment.set_value(4)
+        self.assertEqual(1, selector.get_selected())
+
+    def test_the_chapters_the_comicinfo_names_come_before_the_folders(self):
+        self._open(self._COMICINFO, folders=self._FOLDERS)
+        self.assertEqual(['Prologue', 'The Night'], self._titles())
+
+    def test_a_comicinfo_naming_no_chapters_gives_way_to_the_folders(self):
+        self._open('<ComicInfo><Title>T</Title></ComicInfo>',
+                   folders=self._FOLDERS)
+        self.assertEqual(['Ch 1', 'Ch 2'], self._titles())
+
+    def test_a_folder_book_lists_the_folders_its_pages_lie_in(self):
+        self._folder_book(self._FOLDERS)
+        self.assertEqual(['Ch 1', 'Ch 2'], self._titles())
+
+    def test_a_folder_book_in_one_folder_shows_no_list(self):
+        self._folder_book(('', '', '', ''))
+        self.assertFalse(self.dialog._chapter_selector.get_visible())
+
+
+class FolderChaptersTest(TestCase):
+
+    """The chapters a book's folders make, where its ComicInfo names none."""
+
+    @staticmethod
+    def _chapters(folders):
+        """The chapters of a book whose page <n> lies in folders[n], a
+        path below the book's own folder."""
+        book = os.path.join(os.sep, 'book')
+        return pageselect.folder_chapters(
+            [os.path.join(book, folder, f'{index}.jpg')
+             for index, folder in enumerate(folders)])
+
+    def test_pages_in_one_folder_make_no_chapters(self):
+        self.assertEqual([], self._chapters(['Ch 1'] * 3))
+
+    def test_each_run_of_pages_in_a_folder_is_a_chapter_from_its_first_page(self):
+        self.assertEqual([('Ch 1', 1), ('Ch 2', 3)],
+                         self._chapters(['Ch 1', 'Ch 1', 'Ch 2', 'Ch 2', 'Ch 2']))
+
+    def test_pages_in_the_books_own_folder_make_no_chapter(self):
+        self.assertEqual([('Ch 1', 3), ('Ch 2', 5)],
+                         self._chapters(['', '', 'Ch 1', 'Ch 1', 'Ch 2']))
+
+    def test_a_run_split_by_another_folder_starts_a_chapter_again(self):
+        self.assertEqual([('A', 1), ('B', 3), ('A', 4)],
+                         self._chapters(['A', 'A', 'B', 'A']))
+
+    def test_one_chapter_is_no_list(self):
+        self.assertEqual([], self._chapters(['', 'Ch 1', 'Ch 1']))
+
+    def test_chapters_are_titled_below_the_folders_the_pages_share(self):
+        self.assertEqual([(os.path.join('Vol 1', 'Ch 1'), 1),
+                          (os.path.join('Vol 2', 'Ch 1'), 3)],
+                         self._chapters(['Vol 1/Ch 1', 'Vol 1/Ch 1', 'Vol 2/Ch 1']))
+
+    def test_no_pages_make_no_chapters(self):
+        self.assertEqual([], pageselect.folder_chapters([]))
+
+    def test_seeded_books_give_chapters_at_the_runs_below_the_shared_folder(self):
+        """Books drawn from a seed: the chapters are the runs of pages in
+        folders other than the shared one, titled below it, and there are
+        none or at least two."""
+        for seed in range(200):
+            rng = random.Random(seed)
+            folders = [rng.choice(('', 'A', 'B', 'A/x'))
+                       for _ in range(rng.randint(0, 12))]
+            with self.subTest(folders=folders):
+                self._check_runs(folders)
+
+    def _check_runs(self, folders):
+        book = os.path.join(os.sep, 'book')
+        paths = [os.path.normpath(os.path.join(book, folder))
+                 for folder in folders]
+        shared = os.path.commonpath(paths or [book])
+        runs = [(os.path.relpath(paths[index], shared), index + 1)
+                for index in range(len(folders))
+                if (index == 0 or folders[index - 1] != folders[index])
+                and paths[index] != shared]
+        self.assertEqual(runs if len(runs) >= 2 else [],
+                         self._chapters(folders))
 
 
 class NoBookTest(_WindowTest):

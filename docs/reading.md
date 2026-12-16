@@ -48,9 +48,10 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 
 ## Go to a page
 
-- "Go → Go to page…" (G) lists the chapters a book names, where it names any, and goes to the one picked.
+- "Go → Go to page…" (G) lists the chapters a book names, or where it names none the folders its pages lie in, and goes to the one picked.
 - Typing in the list finds a chapter by any part of its title.
 - An EPUB names its chapters in its table of contents, a PDF in its outline, a ComicInfo.xml by the bookmarks of its pages.
+- A book that names none lists the folders its pages lie in: each run of pages in one folder is a chapter, titled by the folder's path below the folders all the pages share. A book in one folder, or with fewer than two such chapters, has no list.
 - "Go → Back" (CTRL+[) returns to the page a jump left.
 - "Go → Forward" (CTRL+]) goes there again.
 - Jumps are Home, End, Go to page, a thumbnail, a bookmark and a random page. Page turns are not remembered.

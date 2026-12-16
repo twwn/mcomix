@@ -12,12 +12,35 @@ from mcomix import callback
 from mcomix.i18n import _
 from mcomix.dialog import Response
 
+import os
 from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from gi.repository import GdkPixbuf
     from mcomix import main
+
+
+def folder_chapters(page_files: Sequence[str]) -> list[tuple[str, int]]:
+    """The chapters a book's folders make, as (title, page) pairs in the
+    order of their pages, pages counted from one.
+
+    Each run of consecutive pages in one folder is a chapter, titled by
+    that folder's path below the folders all the pages lie in.  That
+    shared folder is the book's own and makes no chapter, so a book whose
+    pages lie in one folder has none; with fewer than two chapters there
+    is no list.
+    """
+    folders = [os.path.dirname(path) for path in page_files]
+    if not folders:
+        return []
+    shared = os.path.commonpath(folders)
+    chapters: list[tuple[str, int]] = []
+    for index, folder in enumerate(folders):
+        if folder == shared or (index > 0 and folders[index - 1] == folder):
+            continue
+        chapters.append((os.path.relpath(folder, shared), index + 1))
+    return chapters if len(chapters) >= 2 else []
 
 
 class Pageselector(Dialog):
@@ -168,11 +191,14 @@ class Pageselector(Dialog):
         self._chapter_chosen()
 
     def _look_for_chapters(self) -> None:
-        """List the chapters the book's ComicInfo.xml names, asking for
-        the file first where it is not out yet."""
+        """List the chapters the book names: those of its ComicInfo.xml,
+        asking for the file first where it is not out yet, or else those
+        of the folders its pages lie in, where it names none."""
         filehandler = self._window.filehandler
+        pages = self._window.imagehandler.get_image_files()
         carried = comicinfo.carried(filehandler.get_member_names())
         if carried is None:
+            self._list_chapters(folder_chapters(pages))
             return
         path = carried[0]
         if not filehandler.file_is_available(path):
@@ -180,7 +206,13 @@ class Pageselector(Dialog):
             filehandler.ask_for_files([path])
             return
         self._awaited_comicinfo = None
-        self._chapters = comicinfo.chapters(path, self._number_of_pages)
+        self._list_chapters(comicinfo.chapters(path, self._number_of_pages)
+                            or folder_chapters(pages))
+
+    def _list_chapters(self, chapters: list[tuple[str, int]]) -> None:
+        """Show <chapters> in the list, which follows the page; with none,
+        the list stays hidden."""
+        self._chapters = chapters
         if not self._chapters:
             return
         self._following_page = True
