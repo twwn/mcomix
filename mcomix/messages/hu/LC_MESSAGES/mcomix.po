@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -254,6 +254,18 @@ msgstr "Nem lehet elmenteni az új arhívumot!"
 
 msgid "The original files have not been removed."
 msgstr "Az eredeti fájlok megmaradtak."
+
+msgid "Undo all"
+msgstr "Az összes visszavonása"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "Az összes visszavonása a szerkesztő megnyitása előtt a főablakban végzett %d módosítást is visszavonja."
+
+msgid "_Keep them"
+msgstr "Meg_tartás"
 
 msgid "Save as a ZIP archive"
 msgstr "Mentés Zip archívumként"
@@ -921,9 +933,6 @@ msgstr "Szerkesztés"
 msgid "Redo"
 msgstr "Újra"
 
-msgid "Undo all"
-msgstr "Az összes visszavonása"
-
 msgid "Copy"
 msgstr "Másolás"
 
@@ -1026,9 +1035,6 @@ msgstr ""
 "Kikerülnek a lemezen lévő archívumból, amely azonnal újraíródik. Ha "
 "eltávolításuk nélkül hagyja el a könyvet, feledésbe merül, mely oldalak "
 "voltak azok."
-
-msgid "_Keep them"
-msgstr "Meg_tartás"
 
 #, python-format
 msgid "Animation speed: %s"

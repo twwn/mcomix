@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -255,6 +255,18 @@ msgstr "O novo arquivo não pôde ser gravado!"
 
 msgid "The original files have not been removed."
 msgstr "Os arquivos originais não foram removidos."
+
+msgid "Undo all"
+msgstr "Desfazer tudo"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "Desfazer tudo também desfaz %d das alterações feitas na janela principal antes de o editor ser aberto."
+
+msgid "_Keep them"
+msgstr "_Manter"
 
 msgid "Save as a ZIP archive"
 msgstr "Salvar como arquivo ZIP"
@@ -924,9 +936,6 @@ msgstr "Editar"
 msgid "Redo"
 msgstr "Refazer"
 
-msgid "Undo all"
-msgstr "Desfazer tudo"
-
 msgid "Copy"
 msgstr "Copiar"
 
@@ -1026,9 +1035,6 @@ msgid ""
 msgstr ""
 "Elas são retiradas do arquivo no disco, que é gravado novamente de imediato. "
 "Sair do livro sem removê-las esquece quais páginas eram."
-
-msgid "_Keep them"
-msgstr "_Manter"
 
 #, python-format
 msgid "Animation speed: %s"

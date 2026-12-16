@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -310,6 +310,18 @@ msgstr "Nowe archiwum nie może być zapisane!"
 # File: src/edit.py, line: 101
 msgid "The original files have not been removed."
 msgstr "Oryginalne pliki nie zostały usunięte."
+
+msgid "Undo all"
+msgstr "Cofnij wszystko"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "Cofnij wszystko cofnie także %d zmian wykonanych w oknie głównym przed otwarciem edytora."
+
+msgid "_Keep them"
+msgstr "Za_chowaj"
 
 #
 # File: src/archive.py, line: 301
@@ -1102,9 +1114,6 @@ msgstr "Edycja"
 msgid "Redo"
 msgstr "Ponów"
 
-msgid "Undo all"
-msgstr "Cofnij wszystko"
-
 msgid "Copy"
 msgstr "Skopiuj"
 
@@ -1231,9 +1240,6 @@ msgstr ""
 "Zostaną wyjęte z archiwum na dysku, które od razu zostanie zapisane "
 "ponownie. Opuszczenie książki bez ich usunięcia sprawia, że nie wiadomo już, "
 "które to były strony."
-
-msgid "_Keep them"
-msgstr "Za_chowaj"
 
 #, python-format
 msgid "Animation speed: %s"

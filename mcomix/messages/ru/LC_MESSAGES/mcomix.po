@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -316,6 +316,18 @@ msgstr "Новый архив не может быть сохранён!"
 # File: src/edit.py, line: 101
 msgid "The original files have not been removed."
 msgstr "Оригинальные файлы не были удалены."
+
+msgid "Undo all"
+msgstr "Отменить всё"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "«Отменить всё» отменит также %d изменений, сделанных в главном окне до открытия редактора."
+
+msgid "_Keep them"
+msgstr "Оста_вить"
 
 #
 # File: src/archive.py, line: 301
@@ -1118,9 +1130,6 @@ msgstr "Правка"
 msgid "Redo"
 msgstr "Вернуть"
 
-msgid "Undo all"
-msgstr "Отменить всё"
-
 msgid "Copy"
 msgstr "Копировать"
 
@@ -1249,9 +1258,6 @@ msgid ""
 msgstr ""
 "Они убираются из архива на диске, который тут же записывается заново. Если "
 "покинуть книгу, не убрав их, будет забыто, какие это были страницы."
-
-msgid "_Keep them"
-msgstr "Оста_вить"
 
 #, python-format
 msgid "Animation speed: %s"

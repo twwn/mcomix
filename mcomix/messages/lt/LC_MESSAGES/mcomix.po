@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -259,6 +259,18 @@ msgstr "Naujo archyvo išsaugoti nepavyko!"
 
 msgid "The original files have not been removed."
 msgstr "Pradiniai failai nepašalinti."
+
+msgid "Undo all"
+msgstr "Atšaukti viską"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "Atšaukti viską atšaukia ir %d pakeitimus, kuriuos pagrindiniame lange atlikote prieš atidarant redaktorių."
+
+msgid "_Keep them"
+msgstr "_Palikti"
 
 msgid "Save as a ZIP archive"
 msgstr "Įrašyti kaip ZIP archyvą"
@@ -927,9 +939,6 @@ msgstr "Taisa"
 msgid "Redo"
 msgstr "Atstatyti"
 
-msgid "Undo all"
-msgstr "Atšaukti viską"
-
 msgid "Copy"
 msgstr "Kopijuoti"
 
@@ -1030,9 +1039,6 @@ msgid ""
 msgstr ""
 "Jie pašalinami iš archyvo diske, kuris iškart įrašomas iš naujo. Palikus "
 "knygą jų nepašalinus, pamirštama, kurie puslapiai tai buvo."
-
-msgid "_Keep them"
-msgstr "_Palikti"
 
 #, python-format
 msgid "Animation speed: %s"

@@ -1490,6 +1490,10 @@ class FileActions:
     def can_undo(self) -> bool:
         return bool(self._undone)
 
+    def undo_count(self) -> int:
+        """How many changes to the book can be taken back."""
+        return len(self._undone)
+
     def can_redo(self) -> bool:
         return bool(self._redone)
 

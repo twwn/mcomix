@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -307,6 +307,18 @@ msgstr "No s'ha pogut desar l'arxiu nou!"
 # File: src/edit.py, line: 101
 msgid "The original files have not been removed."
 msgstr "No s'han eliminat els fitxers originals."
+
+msgid "Undo all"
+msgstr "Desfés-ho tot"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "Desfer-ho tot també desfà %d dels canvis que la finestra principal va fer abans d'obrir l'editor."
+
+msgid "_Keep them"
+msgstr "Man_té-les"
 
 #
 # File: src/archive.py, line: 301
@@ -1090,9 +1102,6 @@ msgstr "Edició"
 msgid "Redo"
 msgstr "Refés"
 
-msgid "Undo all"
-msgstr "Desfés-ho tot"
-
 msgid "Copy"
 msgstr "Copia"
 
@@ -1217,9 +1226,6 @@ msgid ""
 msgstr ""
 "Es treuen de l'arxiu del disc, que s'escriu de nou de seguida. Si deixeu el "
 "llibre sense treure-les, s'oblidarà quines pàgines eren."
-
-msgid "_Keep them"
-msgstr "Man_té-les"
 
 #, python-format
 msgid "Animation speed: %s"

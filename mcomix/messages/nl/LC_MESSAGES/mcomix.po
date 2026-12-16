@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -291,6 +291,18 @@ msgstr "Het nieuwe archief kon niet worden opgeslagen!"
 # File: src/edit.py, line: 101
 msgid "The original files have not been removed."
 msgstr "De oorspronkelijke bestanden zijn niet verwijderd."
+
+msgid "Undo all"
+msgstr "Alles ongedaan maken"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "Alles ongedaan maken maakt ook %d wijzigingen ongedaan die in het hoofdvenster zijn gemaakt voordat de editor openging."
+
+msgid "_Keep them"
+msgstr "_Behouden"
 
 #
 # File: src/archive.py, line: 301
@@ -1074,9 +1086,6 @@ msgstr "Bewerken"
 msgid "Redo"
 msgstr "Opnieuw"
 
-msgid "Undo all"
-msgstr "Alles ongedaan maken"
-
 msgid "Copy"
 msgstr "Kopiëren"
 
@@ -1199,9 +1208,6 @@ msgstr ""
 "Ze worden uit het archief op schijf gehaald, dat meteen opnieuw wordt "
 "geschreven. Het boek verlaten zonder ze te verwijderen doet vergeten welke "
 "pagina's het waren."
-
-msgid "_Keep them"
-msgstr "_Behouden"
 
 #, python-format
 msgid "Animation speed: %s"

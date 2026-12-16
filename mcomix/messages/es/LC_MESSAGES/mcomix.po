@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -316,6 +316,18 @@ msgstr "¡El archivador nuevo no se ha podido guardar!"
 # File: src/edit.py, line: 101
 msgid "The original files have not been removed."
 msgstr "Los archivos originales no se han eliminado."
+
+msgid "Undo all"
+msgstr "Deshacer todo"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "Deshacer todo también deshace %d de los cambios que la ventana principal hizo antes de abrir el editor."
+
+msgid "_Keep them"
+msgstr "_Conservarlas"
 
 #
 # File: src/archive.py, line: 301
@@ -1091,9 +1103,6 @@ msgstr "Editar"
 msgid "Redo"
 msgstr "Rehacer"
 
-msgid "Undo all"
-msgstr "Deshacer todo"
-
 msgid "Copy"
 msgstr "Copiar"
 
@@ -1216,9 +1225,6 @@ msgid ""
 msgstr ""
 "Se quitan del archivo del disco, que se escribe de nuevo enseguida. Si deja "
 "el libro sin quitarlas, se olvidará qué páginas eran."
-
-msgid "_Keep them"
-msgstr "_Conservarlas"
 
 #, python-format
 msgid "Animation speed: %s"

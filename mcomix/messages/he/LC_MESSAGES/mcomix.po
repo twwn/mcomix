@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -262,6 +262,18 @@ msgstr "לא ניתן היה לשמור את הארכיון החדש!"
 
 msgid "The original files have not been removed."
 msgstr "הקבצים הנוכחיים לא הוסרו."
+
+msgid "Undo all"
+msgstr "בטל הכול"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "בטל הכול מבטל גם %d מהשינויים שנעשו בחלון הראשי לפני פתיחת העורך."
+
+msgid "_Keep them"
+msgstr "_להשאיר"
 
 msgid "Save as a ZIP archive"
 msgstr "שמירה כארכיון ZIP"
@@ -926,9 +938,6 @@ msgstr "עריכה"
 msgid "Redo"
 msgstr "ביצוע חוזר"
 
-msgid "Undo all"
-msgstr "בטל הכול"
-
 msgid "Copy"
 msgstr "העתקה"
 
@@ -1028,9 +1037,6 @@ msgid ""
 msgstr ""
 "הם מוסרים מהארכיון בדיסק, שנכתב מחדש מיד. יציאה מהספר בלי להסיר אותם משכיחה "
 "אילו עמודים היו."
-
-msgid "_Keep them"
-msgstr "_להשאיר"
 
 #, python-format
 msgid "Animation speed: %s"

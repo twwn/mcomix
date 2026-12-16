@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -257,6 +257,18 @@ msgstr "無法儲存新壓縮檔！"
 
 msgid "The original files have not been removed."
 msgstr "原始檔案沒有被移除。"
+
+msgid "Undo all"
+msgstr "全部復原"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "全部復原也會復原編輯器開啟前在主視窗所做的 %d 項變更。"
+
+msgid "_Keep them"
+msgstr "保留(_K)"
 
 msgid "Save as a ZIP archive"
 msgstr "另存為 ZIP 壓縮檔"
@@ -904,9 +916,6 @@ msgstr "編輯"
 msgid "Redo"
 msgstr "重做"
 
-msgid "Undo all"
-msgstr "全部復原"
-
 msgid "Copy"
 msgstr "複製"
 
@@ -1005,9 +1014,6 @@ msgid ""
 msgstr ""
 "它們會從磁碟上的壓縮檔中取出，壓縮檔隨即重新寫入。不移除就離開這本書，將忘記"
 "那是哪些頁面。"
-
-msgid "_Keep them"
-msgstr "保留(_K)"
 
 #, python-format
 msgid "Animation speed: %s"

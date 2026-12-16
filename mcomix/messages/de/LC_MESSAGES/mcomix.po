@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -266,6 +266,18 @@ msgstr "Das neue Archiv konnte nicht gespeichert werden!"
 
 msgid "The original files have not been removed."
 msgstr "Die Originaldateien wurden nicht entfernt."
+
+msgid "Undo all"
+msgstr "Alles rückgängig"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "„Alles rückgängig“ macht auch %d der Änderungen rückgängig, die das Hauptfenster vor dem Öffnen des Editors vorgenommen hat."
+
+msgid "_Keep them"
+msgstr "_Behalten"
 
 msgid "Save as a ZIP archive"
 msgstr "Als ZIP-Archiv speichern"
@@ -944,9 +956,6 @@ msgstr "Bearbeiten"
 msgid "Redo"
 msgstr "Wiederholen"
 
-msgid "Undo all"
-msgstr "Alles rückgängig"
-
 msgid "Copy"
 msgstr "Kopieren"
 
@@ -1047,9 +1056,6 @@ msgstr ""
 "Sie werden aus dem Archiv auf der Festplatte entfernt, das sofort neu "
 "geschrieben wird. Wer das Buch verlässt, ohne sie zu entfernen, verliert, "
 "welche Seiten es waren."
-
-msgid "_Keep them"
-msgstr "_Behalten"
 
 #, python-format
 msgid "Animation speed: %s"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -254,6 +254,18 @@ msgstr "새 압축파일을 저장할 수 없습니다!"
 
 msgid "The original files have not been removed."
 msgstr "원본 파일이 제거되지 않았습니다."
+
+msgid "Undo all"
+msgstr "모두 실행 취소"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "모두 실행 취소는 편집기를 열기 전에 기본 창에서 한 변경 중 %d개도 실행 취소합니다."
+
+msgid "_Keep them"
+msgstr "유지(_K)"
 
 msgid "Save as a ZIP archive"
 msgstr "ZIP 압축파일로 저장"
@@ -908,9 +920,6 @@ msgstr "편집"
 msgid "Redo"
 msgstr "다시 실행"
 
-msgid "Undo all"
-msgstr "모두 실행 취소"
-
 msgid "Copy"
 msgstr "복사"
 
@@ -1009,9 +1018,6 @@ msgid ""
 msgstr ""
 "디스크의 압축 파일에서 빠지고 압축 파일은 즉시 다시 쓰입니다. 제거하지 않고 "
 "책을 떠나면 어느 쪽이었는지 잊힙니다."
-
-msgid "_Keep them"
-msgstr "유지(_K)"
 
 #, python-format
 msgid "Animation speed: %s"

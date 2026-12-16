@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -290,6 +290,18 @@ msgstr "ذخیرهٔ بایگانی جدید ممکن نشد!"
 # File: src/edit.py, line: 101
 msgid "The original files have not been removed."
 msgstr "پرونده‌های اصلی برداشته نشده‌اند."
+
+msgid "Undo all"
+msgstr "بازگردانی همه"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "بازگردانی همه %d تغییری را هم که پنجرهٔ اصلی پیش از باز شدن ویرایشگر انجام داده بود بازمی‌گرداند."
+
+msgid "_Keep them"
+msgstr "_نگه‌داشتن"
 
 #
 # File: src/archive.py, line: 301
@@ -1067,9 +1079,6 @@ msgstr "ویرایش"
 msgid "Redo"
 msgstr "ازنو"
 
-msgid "Undo all"
-msgstr "بازگردانی همه"
-
 msgid "Copy"
 msgstr "رونوشت"
 
@@ -1190,9 +1199,6 @@ msgid ""
 msgstr ""
 "آن‌ها از بایگانی روی دیسک برداشته می‌شوند و بایگانی بی‌درنگ دوباره نوشته می‌شود. "
 "اگر کتاب را بدون حذف آن‌ها ترک کنید، فراموش می‌شود که کدام صفحه‌ها بودند."
-
-msgid "_Keep them"
-msgstr "_نگه‌داشتن"
 
 #, python-format
 msgid "Animation speed: %s"

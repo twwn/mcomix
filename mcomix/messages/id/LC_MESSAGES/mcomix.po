@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -306,6 +306,18 @@ msgstr "Berkas baru tak dapat disimpan!"
 # File: src/edit.py, line: 101
 msgid "The original files have not been removed."
 msgstr "Berkas asli belum dihapus."
+
+msgid "Undo all"
+msgstr "Batalkan semua"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "Batalkan semua juga membatalkan %d perubahan yang dibuat di jendela utama sebelum editor dibuka."
+
+msgid "_Keep them"
+msgstr "_Pertahankan"
 
 #
 # File: src/archive.py, line: 301
@@ -1089,9 +1101,6 @@ msgstr "Sunting"
 msgid "Redo"
 msgstr "Jadi lagi"
 
-msgid "Undo all"
-msgstr "Batalkan semua"
-
 msgid "Copy"
 msgstr "Salin"
 
@@ -1215,9 +1224,6 @@ msgid ""
 msgstr ""
 "Halaman itu dikeluarkan dari arsip di diska, yang langsung ditulis ulang. "
 "Meninggalkan buku tanpa menghapusnya akan melupakan halaman mana saja itu."
-
-msgid "_Keep them"
-msgstr "_Pertahankan"
 
 #, python-format
 msgid "Animation speed: %s"

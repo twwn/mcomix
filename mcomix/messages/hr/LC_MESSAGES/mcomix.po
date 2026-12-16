@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -306,6 +306,18 @@ msgstr "Neuspješna pohrana nove arhive!"
 # File: src/edit.py, line: 101
 msgid "The original files have not been removed."
 msgstr "Izvorne datoteke nisu obrisane."
+
+msgid "Undo all"
+msgstr "Poništi sve"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "Poništi sve poništava i %d promjena koje je glavni prozor napravio prije otvaranja uređivača."
+
+msgid "_Keep them"
+msgstr "Za_drži"
 
 #
 # File: src/archive.py, line: 301
@@ -1094,9 +1106,6 @@ msgstr "Uređivanje"
 msgid "Redo"
 msgstr "Ponovi"
 
-msgid "Undo all"
-msgstr "Poništi sve"
-
 msgid "Copy"
 msgstr "Kopiraj"
 
@@ -1222,9 +1231,6 @@ msgid ""
 msgstr ""
 "Uklanjaju se iz arhiva na disku, koji se odmah ponovno zapisuje. Napustite "
 "li knjigu bez njihova uklanjanja, zaboravit će se koje su stranice bile."
-
-msgid "_Keep them"
-msgstr "Za_drži"
 
 #, python-format
 msgid "Animation speed: %s"

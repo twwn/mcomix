@@ -42,6 +42,9 @@ class EditPanel(Gtk.Box):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         self.file_handler = window.filehandler
         self._window = window
+        # The changes the book had before the editor opened: Undo all takes
+        # those back too, and asks first when there are any (undo_all()).
+        self._changes_before = window.file_actions.undo_count()
 
         self._image_area = edit_image_area._ImageArea(self, window)
         self._comment_area = edit_comment_area._CommentArea(self, window)
@@ -312,8 +315,31 @@ class EditPanel(Gtk.Box):
         return self._window.file_actions.undo()
 
     def undo_all(self) -> bool:
-        """Take back every change made to the book since it was opened."""
-        return self._window.file_actions.undo_all()
+        """Take back every change made to the book since it was opened.
+
+        Those include the changes the main window made before the editor
+        opened, so when there are any the reader is asked first, and the
+        changes are taken back only if they say so.  False when nothing was
+        taken back here and now: nothing to undo, or the question is still
+        open."""
+        before = min(self._changes_before, self._window.file_actions.undo_count())
+        if before == 0:
+            return self._window.file_actions.undo_all()
+        dialog = message_dialog.MessageDialog(
+            self.editor_window(), modal=True, buttons=Gtk.ButtonsType.NONE)
+        dialog.set_text(
+            _('Undo all'),
+            _('Undo all also takes back %d of the changes the main window made '
+              'before the editor opened.') % before)
+        dialog.add_confirmation_buttons(_('_Keep them'), Response.NO,
+                                        _('Undo a_ll'), Response.YES)
+        dialog.run_async(self._undo_all_answered)
+        return False
+
+    def _undo_all_answered(self, response: int) -> None:
+        """Take back every change to the book, as the reader asked."""
+        if response == Response.YES:
+            self._window.file_actions.undo_all()
 
     def redo(self) -> bool:
         """Make the last change taken back again."""

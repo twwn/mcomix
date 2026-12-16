@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -259,6 +259,18 @@ msgstr "Impossible d'enregistrer la nouvelle archive !"
 
 msgid "The original files have not been removed."
 msgstr "Les fichiers originaux n'ont pas été supprimés."
+
+msgid "Undo all"
+msgstr "Tout annuler"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "Tout annuler annule aussi %d des modifications faites dans la fenêtre principale avant l'ouverture de l'éditeur."
+
+msgid "_Keep them"
+msgstr "Les _garder"
 
 msgid "Save as a ZIP archive"
 msgstr "Enregistrer comme archive ZIP"
@@ -934,9 +946,6 @@ msgstr "Édition"
 msgid "Redo"
 msgstr "Rétablir"
 
-msgid "Undo all"
-msgstr "Tout annuler"
-
 msgid "Copy"
 msgstr "Copier"
 
@@ -1039,9 +1048,6 @@ msgstr ""
 "Elles sont retirées de l'archive sur le disque, qui est réécrite aussitôt. "
 "Quitter le livre sans les retirer fait oublier de quelles pages il "
 "s'agissait."
-
-msgid "_Keep them"
-msgstr "Les _garder"
 
 #, python-format
 msgid "Animation speed: %s"

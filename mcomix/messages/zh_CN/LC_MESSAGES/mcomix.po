@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -268,6 +268,18 @@ msgstr "无法保存新的文件包！"
 
 msgid "The original files have not been removed."
 msgstr "原始文件没有被删除。"
+
+msgid "Undo all"
+msgstr "全部撤销"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "全部撤销还会撤销编辑器打开前在主窗口中所做的 %d 项更改。"
+
+msgid "_Keep them"
+msgstr "保留(_K)"
 
 msgid "Save as a ZIP archive"
 msgstr "另存为 ZIP 文件包"
@@ -915,9 +927,6 @@ msgstr "编辑"
 msgid "Redo"
 msgstr "重做"
 
-msgid "Undo all"
-msgstr "全部撤销"
-
 msgid "Copy"
 msgstr "复制"
 
@@ -1018,9 +1027,6 @@ msgid ""
 msgstr ""
 "它们会从磁盘上的压缩包中取出，压缩包随即重新写入。不移除就离开这本书，将忘记"
 "那是哪些页面。"
-
-msgid "_Keep them"
-msgstr "保留(_K)"
 
 #, python-format
 msgid "Animation speed: %s"

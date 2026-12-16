@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -263,6 +263,18 @@ msgstr "Il nuovo archivio non può essere salvato!"
 
 msgid "The original files have not been removed."
 msgstr "I file originali non sono stati rimossi."
+
+msgid "Undo all"
+msgstr "Annulla tutto"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "Annulla tutto annulla anche %d delle modifiche fatte nella finestra principale prima dell'apertura dell'editor."
+
+msgid "_Keep them"
+msgstr "_Mantieni"
 
 msgid "Save as a ZIP archive"
 msgstr "Salva come archivio ZIP"
@@ -931,9 +943,6 @@ msgstr "Modifica"
 msgid "Redo"
 msgstr "Ripeti"
 
-msgid "Undo all"
-msgstr "Annulla tutto"
-
 msgid "Copy"
 msgstr "Copia"
 
@@ -1035,9 +1044,6 @@ msgid ""
 msgstr ""
 "Vengono tolte dall'archivio su disco, che viene riscritto subito. Lasciare "
 "il libro senza rimuoverle fa dimenticare quali pagine erano."
-
-msgid "_Keep them"
-msgstr "_Mantieni"
 
 #, python-format
 msgid "Animation speed: %s"

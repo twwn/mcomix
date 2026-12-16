@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -296,6 +296,18 @@ msgstr "Δεν ήταν δυνατή η αποθήκευση του νέου α�
 # File: src/edit.py, line: 101
 msgid "The original files have not been removed."
 msgstr "Τα αρχικά αρχεία δεν αφαιρέθηκαν."
+
+msgid "Undo all"
+msgstr "Αναίρεση όλων"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "Η «Αναίρεση όλων» αναιρεί επίσης %d από τις αλλαγές που έγιναν στο κύριο παράθυρο πριν ανοίξει ο επεξεργαστής."
+
+msgid "_Keep them"
+msgstr "_Διατήρηση"
 
 #
 # File: src/archive.py, line: 301
@@ -1079,9 +1091,6 @@ msgstr "Επεξεργασία"
 msgid "Redo"
 msgstr "Επανάληψη"
 
-msgid "Undo all"
-msgstr "Αναίρεση όλων"
-
 msgid "Copy"
 msgstr "Αντιγραφή"
 
@@ -1203,9 +1212,6 @@ msgid ""
 msgstr ""
 "Αφαιρούνται από το αρχείο στον δίσκο, το οποίο γράφεται ξανά αμέσως. Αν "
 "φύγετε από το βιβλίο χωρίς να τις αφαιρέσετε, ξεχνιέται ποιες σελίδες ήταν."
-
-msgid "_Keep them"
-msgstr "_Διατήρηση"
 
 #, python-format
 msgid "Animation speed: %s"

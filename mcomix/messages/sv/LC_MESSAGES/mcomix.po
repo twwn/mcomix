@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -314,6 +314,18 @@ msgstr "Det nya arkivet kunde inte sparas!"
 # File: src/edit.py, line: 101
 msgid "The original files have not been removed."
 msgstr "Originalfilerna har inte tagits bort."
+
+msgid "Undo all"
+msgstr "Ångra allt"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "Ångra allt ångrar också %d av de ändringar som gjordes i huvudfönstret innan redigeraren öppnades."
+
+msgid "_Keep them"
+msgstr "_Behåll"
 
 #
 # File: src/archive.py, line: 301
@@ -1111,9 +1123,6 @@ msgstr "Redigera"
 msgid "Redo"
 msgstr "Gör om"
 
-msgid "Undo all"
-msgstr "Ångra allt"
-
 msgid "Copy"
 msgstr "Kopiera"
 
@@ -1242,9 +1251,6 @@ msgid ""
 msgstr ""
 "De tas ur arkivet på disken, som skrivs igen med detsamma. Att lämna boken "
 "utan att ta bort dem gör att det glöms vilka sidor det var."
-
-msgid "_Keep them"
-msgstr "_Behåll"
 
 #, python-format
 msgid "Animation speed: %s"

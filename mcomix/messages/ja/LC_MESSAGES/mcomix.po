@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -260,6 +260,18 @@ msgstr "新しいアーカイブファイルが保存できませんでした!"
 
 msgid "The original files have not been removed."
 msgstr "元のファイルは削除されません。"
+
+msgid "Undo all"
+msgstr "すべて元に戻す"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "すべて元に戻すは、エディターを開く前にメインウィンドウで行った変更のうち %d 件も元に戻します。"
+
+msgid "_Keep them"
+msgstr "残す(_K)"
 
 msgid "Save as a ZIP archive"
 msgstr "ZIP アーカイブファイルとして保存"
@@ -913,9 +925,6 @@ msgstr "編集"
 msgid "Redo"
 msgstr "やり直す"
 
-msgid "Undo all"
-msgstr "すべて元に戻す"
-
 msgid "Copy"
 msgstr "コピー"
 
@@ -1016,9 +1025,6 @@ msgid ""
 msgstr ""
 "ディスク上の書庫から取り除かれ、書庫はすぐに書き直されます。取り除かずに本を"
 "離れると、どのページだったかは忘れられます。"
-
-msgid "_Keep them"
-msgstr "残す(_K)"
 
 #, python-format
 msgid "Animation speed: %s"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 19:20+0100\n"
+"POT-Creation-Date: 2026-12-16 22:05+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -256,6 +256,18 @@ msgstr "Не можу зберегти новий архів!"
 
 msgid "The original files have not been removed."
 msgstr "Оригінальні файли не були видалені."
+
+msgid "Undo all"
+msgstr "Скасувати все"
+
+#, python-format
+msgid ""
+"Undo all also takes back %d of the changes the main window made before the "
+"editor opened."
+msgstr "Скасувати все також скасує %d змін, зроблених у головному вікні до відкриття редактора."
+
+msgid "_Keep them"
+msgstr "Зали_шити"
 
 msgid "Save as a ZIP archive"
 msgstr "Зберегти як архів ZIP"
@@ -926,9 +938,6 @@ msgstr "Зміни"
 msgid "Redo"
 msgstr "Повторити"
 
-msgid "Undo all"
-msgstr "Скасувати все"
-
 msgid "Copy"
 msgstr "Копіювати"
 
@@ -1029,9 +1038,6 @@ msgid ""
 msgstr ""
 "Їх вилучають з архіву на диску, який одразу записується заново. Якщо "
 "покинути книгу, не вилучивши їх, буде забуто, які це були сторінки."
-
-msgid "_Keep them"
-msgstr "Зали_шити"
 
 #, python-format
 msgid "Animation speed: %s"

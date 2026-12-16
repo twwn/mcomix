@@ -18,7 +18,7 @@ import zipfile
 from gi.repository import Gdk, Gio, GObject, Gtk
 
 from . import (MComixTest, MainWindowLaterTest, children, closing_offers,
-               descendants, get_testfile_path, hold_open, prompts_over, pump,
+               descendants, label_texts, get_testfile_path, hold_open, prompts_over, pump,
                file_dialog_standing, take_activation_from, wait_for,
                windows_refusal)
 
@@ -1518,6 +1518,47 @@ class EditArchiveTest(MComixTest):
         self.assertFalse(self.panel.undo_all())
         self.assertTrue(self.panel.redo())
         self.assertEqual(self._pages(), before[1:])
+
+    def test_undo_all_asks_before_taking_back_the_windows_changes(self):
+        """Undo all takes back the main window's changes made before the
+        editor opened too: it asks first, saying how many, and takes them
+        back only if the reader says so."""
+        self.window.hide_editor()
+        pump()
+        self.window.select_page(1)
+        self.window.file_actions.delete_page()
+        pump()
+        pages = len(self.window.imagehandler.get_image_files())
+        edit_panel.open_editor(None, self.window)
+        pump()
+        self.panel = self.window._editor_panel
+        self.assertFalse(self.panel.undo_all())
+        pump()
+        self.assertEqual(pages, len(self.window.imagehandler.get_image_files()),
+                         'Undo all took the window\'s change back unasked')
+        asked = self._undo_questions()
+        self.assertEqual(1, len(asked), 'Undo all did not ask once')
+        asked[0].emit('response', Response.NO)
+        pump()
+        self.assertTrue(self.window.file_actions.can_undo(),
+                        'refusing the question took the change back')
+        self.assertFalse(self.panel.undo_all())
+        asked = self._undo_questions()
+        self.assertEqual(1, len(asked))
+        asked[0].emit('response', Response.YES)
+        pump()
+        self.assertEqual(pages + 1,
+                         len(self.window.imagehandler.get_image_files()))
+        self.assertFalse(self.window.file_actions.can_undo())
+        for dialog in prompts_over(self.window):
+            dialog.destroy()
+        pump()
+
+    def _undo_questions(self):
+        """The questions Undo all asks, shown or not yet."""
+        return [dialog for dialog in prompts_over(self.window)
+                if any(text.startswith('Undo all also takes back')
+                       for text in label_texts(dialog))]
 
     def test_undoing_what_was_never_changed_is_not_an_error(self):
         self._load()
