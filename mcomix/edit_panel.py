@@ -449,8 +449,10 @@ class EditPanel(Gtk.Box):
 def open_editor(action: Gio.SimpleAction, window: "main.MainWindow") -> None:
     """Edit archive: the open book's pages and comment files take the pages'
     place in the window until the editor is closed, saved, or the book
-    closes.  Asked for while it is shown already, it does nothing."""
+    closes.  Asked for while it is shown already, it closes the editor as
+    Close does, so that Edit archive, CTRL+E, toggles it."""
     if window.editor_shown():
+        window.hide_editor()
         return
     panel = EditPanel(window)
     window.show_editor(panel)

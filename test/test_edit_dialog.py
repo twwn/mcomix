@@ -101,6 +101,21 @@ class EditArchiveTest(MComixTest):
         self.assertIsNone(self.window._editor_panel,
                           'the editor stood over a book that had gone')
 
+    def test_edit_archive_asked_for_again_toggles_the_editor(self):
+        """Edit archive, CTRL+E, toggles the editor: asked for while it is
+        shown, it closes as Close does, keeping the book's changes, and asked
+        for again it opens once more."""
+        self._edited()
+        edit_panel.open_editor(None, self.window)
+        pump()
+        self.assertIsNone(self.window._editor_panel)
+        self.assertTrue(self.window.file_actions.has_unsaved_changes(),
+                        'toggling lost the change')
+        edit_panel.open_editor(None, self.window)
+        pump()
+        self.assertIsNotNone(self.window._editor_panel)
+        self.assertTrue(self.window.editor_has_focus())
+
     def test_the_keyboard_is_on_the_editor_as_it_opens(self):
         """The editor's keys, Escape among them, reach its panel only
         while the focus is inside it: it has the focus as it opens, so
