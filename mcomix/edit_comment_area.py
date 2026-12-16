@@ -35,8 +35,9 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         widgets.pack(self, info, False, False, 10)
 
         # A row carries the basename, the size as it is written out,
-        # and the full path the archive is built from.
-        self._list = column_list.ColumnListView()
+        # and the full path the archive is built from.  Several files can
+        # be picked out at once, and Remove takes all of them.
+        self._list = column_list.ColumnListView(multiple=True)
         self._list.add_text_column(_('Name'), 'name', expand=True)
         self._list.add_text_column(_('Size'), 'size')
         clicks = Gtk.GestureClick()
@@ -191,11 +192,13 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         The same dialog the pages are renamed through, and the same
         rules: the name replaces the whole of the old one, an extension
         left off is kept, and a name that something else in the archive
-        holds is warned about rather than taken.
+        holds is warned about rather than taken.  Only one file can be
+        named at a time, so with several picked out nothing is asked.
         """
-        row = self._list.get_selected_row()
-        if row is None:
+        rows = self._list.get_selected_rows()
+        if len(rows) != 1:
             return
+        row = rows[0]
 
         def clash(typed: str) -> "rename_dialog.Clash | None":
             """What holds the name that has been typed, if anything.
@@ -273,10 +276,12 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         self._list.set_rows(rows)
 
     def _remove_file(self, *args: object) -> None:
-        """Remove the currently selected file from the list."""
-        row = self._list.get_selected_row()
-        if row is not None:
+        """Remove every selected file from the list, as one change: one
+        undo puts them all back."""
+        rows = self._list.get_selected_rows()
+        if rows:
             self._edit_dialog.record_change()
+        for row in rows:
             self._list.remove_row(row)
 
     def _button_press(self, gesture: Gtk.GestureClick, n_press: int,
@@ -287,20 +292,22 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
             return
 
         if row not in self._list.get_selected_rows():
-            # Rename and Remove act on the selected row, so the one the
-            # menu is opened over is selected first, with the focus, as
-            # in the list of pages beside this one.
+            # Rename and Remove act on the selected rows, so a row the
+            # menu is opened over is selected first, alone and with the
+            # focus, as in the list of pages beside this one.  One that
+            # is already picked out keeps the others picked out with it.
             self._list.select_row(row, focus=True)
 
         self._popup(x, y)
 
     def _popup(self, x: float = 0, y: float = 0) -> None:
-        """Open the menu at (<x>, <y>) in the list, offering Rename and
-        Remove only where a file is selected: the keys open it with none,
-        and both then did nothing."""
-        selected = self._list.get_selected_row() is not None
-        for name in ('rename', 'remove'):
-            widgets.simple_action(self._actions, name).set_enabled(selected)
+        """Open the menu at (<x>, <y>) in the list. Remove is offered where
+        a file is selected; Rename only where exactly one is, since one
+        name cannot go to several files. The keys open it with none, and
+        both then did nothing."""
+        picked = len(self._list.get_selected_rows())
+        widgets.simple_action(self._actions, 'rename').set_enabled(picked == 1)
+        widgets.simple_action(self._actions, 'remove').set_enabled(picked > 0)
         widgets.popup_at(self._popup_menu, self._list, x, y)
 
     def _key_press(self, controller: Gtk.EventControllerKey, keyval: int,

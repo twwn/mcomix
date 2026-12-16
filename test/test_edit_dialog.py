@@ -1444,6 +1444,61 @@ class EditArchiveDialogTest(MComixTest):
         self._press('<Control>z')
         self.assertEqual(area.get_file_listing(), before)
 
+    def test_several_comment_files_go_at_once_and_one_undo_brings_them_back(self):
+        area = self.dialog._comment_area
+        before = self._two_comment_files_added()
+
+        area._list.select_only(0)
+        area._list.selection.select_item(1, False)
+        area._remove_file()
+        self.assertEqual(area.get_file_listing(), before[2:])
+
+        self._press('<Control>z')
+        self.assertEqual(area.get_file_listing(), before)
+
+    def test_a_comment_file_is_not_renamed_while_several_are_picked_out(self):
+        area = self.dialog._comment_area
+        before = self._two_comment_files_added()
+
+        area._list.select_only(0)
+        area._list.selection.select_item(1, False)
+        try:
+            area._rename_file()
+            pump()
+            self.assertEqual([], prompts_over(self.dialog),
+                             'a name was asked for several files at once')
+        finally:
+            for prompt in prompts_over(self.dialog):
+                prompt.destroy()
+            pump()
+        self.assertEqual(area.get_file_listing(), before)
+
+    def test_the_comment_menu_offers_remove_not_rename_over_several(self):
+        self._load()
+        area = self.dialog._comment_area
+        self._two_comment_files_added()
+        hold_open(area._popup_menu)
+        area._list.select_only(0)
+        area._list.selection.select_item(1, False)
+        area._key_press(None, Gdk.KEY_Menu, 0, Gdk.ModifierType(0))
+        pump()
+        area._popup_menu.popdown()
+        pump()
+        self.assertEqual(
+            [False, True],
+            [area._actions.lookup_action(name).get_enabled()
+             for name in ('rename', 'remove')])
+
+    def _two_comment_files_added(self) -> list[str]:
+        """Two more comment files in the editor; the listing they make."""
+        area = self.dialog._comment_area
+        for name in ('first.txt', 'second.txt'):
+            path = os.path.join(self.tmp_dir, name)
+            with open(path, 'w', encoding='utf-8') as handle:
+                handle.write('a note')
+            area.add_extra_file(path)
+        return area.get_file_listing()
+
     # -- The pages picked out in the window --------------------------------
 
     def test_the_editor_opens_with_the_windows_pages_picked_out(self):
