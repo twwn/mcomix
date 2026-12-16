@@ -171,14 +171,14 @@ class MainWindowDialogsFreedTest(MComixTest):
 
     def test_edit_archive(self):
         """The editor is no window of its own: it is a panel in the main
-        window, and what it holds is freed when Cancel takes it away."""
+        window, and what it holds is freed when Close takes it away."""
         self._ui_action('edit_archive')()
         pump()
         panel = self.window._editor_panel
         self.assertIsNotNone(panel, 'Edit archive opened no editor')
         ref = weakref.ref(panel)
         del panel
-        self.window._editor_panel.cancel()
+        self.window._editor_panel.close()
         pump()
         collect_garbage()
         if ref() is not None:

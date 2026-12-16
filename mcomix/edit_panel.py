@@ -46,24 +46,22 @@ class EditPanel(Gtk.Box):
         self._image_area = edit_image_area._ImageArea(self, window)
         self._comment_area = edit_comment_area._CommentArea(self, window)
 
-        # Import adds to the book and closes nothing, so it stands apart at
-        # the start; then Cancel, which only leaves the editor, and Save As.
+        # The buttons share the tab row: Import, which adds to the book and
+        # closes nothing, at its start; Close, which only leaves the editor,
+        # and Save As at its end.
         self._import_button = Gtk.Button.new_with_mnemonic(_('_Import'))
-        self._import_button.set_margin_end(12)
-        self._cancel_button = Gtk.Button.new_with_mnemonic(_('_Cancel'))
+        self._import_button.set_margin_start(6)
+        self._close_button = Gtk.Button.new_with_mnemonic(_('_Close'))
         self._save_button = Gtk.Button.new_with_mnemonic(_('Save _As'))
-        buttons = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-        widgets.set_border(buttons, 6)
-        widgets.pack(buttons, self._import_button, False, False, 0)
-        widgets.pack(buttons, Gtk.Box(), True, True, 0)
-        for button in (self._cancel_button, self._save_button):
-            widgets.pack(buttons, button, False, False, 0)
-        widgets.pack(self, buttons, False, True, 0)
+        ends = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        ends.set_margin_end(6)
+        widgets.pack(ends, self._close_button, False, False, 0)
+        widgets.pack(ends, self._save_button, False, False, 0)
         # The handlers are kept so that cleanup() can take them off: a
         # hidden panel would otherwise be kept alive by the buttons it holds.
         self._clicks: list[tuple[Gtk.Button, int]] = []
         for button, action in ((self._import_button, self.ask_import),
-                               (self._cancel_button, self.cancel),
+                               (self._close_button, self.close),
                                (self._save_button, self.save_as)):
             self._clicks.append((button, button.connect(
                 'clicked', lambda _button, action=action: action())))
@@ -72,6 +70,9 @@ class EditPanel(Gtk.Box):
         widgets.set_border(notebook, 6)
         notebook.append_page(self._image_area, Gtk.Label(label=_('Images')))
         notebook.append_page(self._comment_area, Gtk.Label(label=_('Comment files')))
+        notebook.set_action_widget(self._import_button, Gtk.PackType.START)
+        notebook.set_action_widget(ends, Gtk.PackType.END)
+        self._notebook = notebook
         widgets.pack(self, notebook, True, True, 0)
 
         # The keys of the editor work whichever of its two lists has the
@@ -83,7 +84,7 @@ class EditPanel(Gtk.Box):
         for accelerator, step in (('<Control>z', EditPanel.undo),
                                   ('<Control>y', EditPanel.redo),
                                   ('<Control><Shift>z', EditPanel.redo),
-                                  ('Escape', _cancelled_by_key)):
+                                  ('Escape', _closed_by_key)):
             shortcuts.add_shortcut(Gtk.Shortcut.new(
                 Gtk.ShortcutTrigger.parse_string(accelerator),
                 Gtk.CallbackAction.new(_shortcut(step))))
@@ -425,8 +426,8 @@ class EditPanel(Gtk.Box):
         if self.pack_archive(archive_path):
             self._leave()
 
-    def cancel(self) -> None:
-        """Cancel and Escape: the editor goes.  Its changes are the book's
+    def close(self) -> None:
+        """Close and Escape: the editor goes.  Its changes are the book's
         already, so nothing is lost: the book keeps them until it is
         written or closed."""
         self._leave()
@@ -440,7 +441,7 @@ class EditPanel(Gtk.Box):
 
 def open_editor(action: Gio.SimpleAction, window: "main.MainWindow") -> None:
     """Edit archive: the open book's pages and comment files take the pages'
-    place in the window until the editor is cancelled, saved, or the book
+    place in the window until the editor is closed, saved, or the book
     closes.  Asked for while it is shown already, it does nothing."""
     if window.editor_shown():
         return
@@ -486,9 +487,9 @@ def _shortcut(step: "Callable[[EditPanel], bool]"
     return run
 
 
-def _cancelled_by_key(panel: EditPanel) -> bool:
-    """Escape: Cancel, as its button is."""
-    panel.cancel()
+def _closed_by_key(panel: EditPanel) -> bool:
+    """Escape: Close, as its button is."""
+    panel.close()
     return True
 
 # vim: expandtab:sw=4:ts=4

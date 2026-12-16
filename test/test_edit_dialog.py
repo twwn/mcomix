@@ -52,14 +52,19 @@ class EditArchiveTest(MComixTest):
         self.close_main_window()
         super().tearDown()
 
-    def test_the_buttons_end_with_save_as(self):
-        """Import, which closes nothing, stands apart at the start, and
-        Save As ends the row: there is no Apply, the book takes the
-        editor's changes as they are made."""
-        row = self.panel._import_button.get_parent()
-        labels = [child.get_label() for child in children(row)
+    def test_the_buttons_share_the_tab_row(self):
+        """The buttons sit in the tab row, not in a row of their own: Import,
+        which closes nothing, at its start, and Close and Save As at its end.
+        There is no Apply: the book takes the editor's changes as they are
+        made."""
+        notebook = self.panel._notebook
+        self.assertIs(notebook, self.panel.get_first_child())
+        self.assertIs(self.panel._import_button,
+                      notebook.get_action_widget(Gtk.PackType.START))
+        ends = notebook.get_action_widget(Gtk.PackType.END)
+        labels = [child.get_label() for child in children(ends)
                   if isinstance(child, Gtk.Button)]
-        self.assertEqual(['_Import', '_Cancel', 'Save _As'], labels)
+        self.assertEqual(['_Close', 'Save _As'], labels)
         self.assertFalse(hasattr(self.panel, '_apply_button'))
 
     def test_a_popup_menu_is_let_go_of_when_the_editor_closes(self):
@@ -162,21 +167,21 @@ class EditArchiveTest(MComixTest):
                 offer.destroy()
             pump()
 
-    def test_cancelling_keeps_the_changes_in_the_book(self):
-        """Cancel, Escape and the window's close all leave the editor
+    def test_closing_keeps_the_changes_in_the_book(self):
+        """Close, Escape and the window's close all leave the editor
         without a question: its changes are the book's, and the book
         keeps them until it is written or closed."""
         self._edited()
-        self.panel.cancel()
+        self.panel.close()
         pump()
         self.assertIsNone(self.window._editor_panel)
         self.assertTrue(self.window.file_actions.has_unsaved_changes(),
-                        'cancelling lost the change')
+                        'closing lost the change')
 
-    def test_cancelling_an_editor_holding_nothing_unapplied_asks_nothing(self):
+    def test_closing_an_editor_holding_nothing_unapplied_asks_nothing(self):
         self._load()
         try:
-            self.panel.cancel()
+            self.panel.close()
             pump()
             self.assertEqual([], prompts_over(self.window))
             self.assertIsNone(self.window._editor_panel)

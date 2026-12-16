@@ -52,7 +52,7 @@ The archive on disk is untouched until the changes are written.
 - CTRL+Z undoes, CTRL+Y or CTRL+SHIFT+Z redoes. "Undo all", in either list's right-click menu, takes back every change to the book that can be undone; Redo makes them again.
 - A change made in the editor is a change to the book, as one made in the main window is: nothing is written until it is saved, Undo in the main window takes it back ("Edit → Undo all" takes back every change to the pages at once), and leaving the book offers to write it. A reordering shows the book's first page in the main window, and the pages picked out there stay picked out.
 - "Save As" writes pages and comment files as a new archive. The book it was made from stays, except under "Always a ZIP" (below). Saved over the book itself, it is what the main window shows from then on, with no page picked out, and a change the window had not written is not offered again.
-- "Cancel" and Escape leave the editor without a question: nothing is written, and the book keeps the changes made in it.
+- "Close" and Escape leave the editor without a question: nothing is written, and the book keeps the changes made in it.
 - The editor closes with its book. A book holding changes that no archive holds is asked about first: a ZIP's write offer, under "Writing the changes", or for a folder, "Close the book with changes that are not saved?", where "Go on editing" keeps the book open and "Close the book" lets it go with its changes.
 
 ## Writing the changes
