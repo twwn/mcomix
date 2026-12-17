@@ -1857,6 +1857,19 @@ class EditArchiveTest(MComixTest):
         self.assertEqual(target, self.window.filehandler.get_path_to_base())
         self.assertEqual(1, self.window.imagehandler.get_number_of_pages())
 
+    def test_a_saved_archive_leaves_the_window_taking_input(self):
+        """The window is held insensitive while the archive is written.
+        Once it is saved the editor closes, and a window still insensitive
+        takes no input and greys its menus, which the reader sees as a
+        freeze."""
+        self._load()
+        target = os.path.join(self.tmp_dir, 'Saved.cbz')
+        self.assertTrue(self.panel.pack_archive(target))
+        pump()
+        self.assertTrue(os.path.exists(target))
+        self.assertTrue(self.window.get_sensitive(),
+                        'the window stayed insensitive after the save')
+
     def test_a_zip_saved_under_another_name_is_a_copy(self):
         """Any name but the one the book takes as a ZIP is a new file,
         as Save as always writes, and so is one of another format."""

@@ -291,6 +291,10 @@ class EditPanel(Gtk.Box):
             self._window.cursor_handler.set_busy(False)
 
         if saved:
+            # The window was made insensitive for the write, and is the
+            # reader's again: the editor is about to close, and a window
+            # left insensitive takes no input and greys its menus.
+            window.set_sensitive(True)
             # Written over the open book, nothing the window had picked
             # out is one of its pages any longer.
             if replaces or over_book:
