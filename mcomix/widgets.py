@@ -688,9 +688,15 @@ class DragReorderable:
     def _reorder_accept(target: Gtk.DropTarget, drop: Gdk.Drop) -> bool:
         """Take only a drag this process started, and what any target
         takes.  Another program's drag is left to whatever is under the
-        cell, which may want the files it carries."""
-        return drop.get_drag() is not None \
-            and bool(drop.get_actions() & target.get_actions()) \
+        cell, which may want the files it carries.
+
+        What the drag offers decides, not the drop's action: on Wayland
+        the drop's actions can narrow to the copy the compositor chose
+        while the drag offers copy and move, and a target that takes
+        only move then refused a reordering the drag could have made."""
+        drag = drop.get_drag()
+        return drag is not None \
+            and bool(drag.get_actions() & target.get_actions()) \
             and formats_match(target, drop)
 
     def _reorder_prepare(self, source: "Gtk.DragSource | None", x: float,

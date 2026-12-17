@@ -247,9 +247,28 @@ class DragReorderableTest(MComixTest):
         drop = unittest.mock.Mock()
         drop.get_actions.return_value = Gdk.DragAction.COPY
         drop.get_formats.return_value = Gdk.ContentFormats.new_for_gtype(str)
-        drop.get_drag.return_value = unittest.mock.Mock()
+        drop.get_drag.return_value = unittest.mock.Mock(
+            **{'get_actions.return_value': Gdk.DragAction.MOVE})
         self.assertTrue(widgets.DragReorderable._reorder_accept(target, drop))
         drop.get_drag.return_value = None
+        self.assertFalse(widgets.DragReorderable._reorder_accept(target, drop))
+
+    def test_a_cell_takes_a_move_whatever_action_the_drop_says_now(self):
+        """On Wayland the drop's action can be the copy the compositor
+        chose, while the drag still offers copy and move: a cell that
+        took only move then refused its own reordering, and the drop
+        had no data to read (seen in the Wayland trace of 2026-12-17).
+        What the drag offers decides, so the cell takes it."""
+        target = Gtk.DropTarget.new(str, Gdk.DragAction.MOVE)
+        drag = unittest.mock.Mock()
+        drag.get_actions.return_value = \
+            Gdk.DragAction.MOVE | Gdk.DragAction.COPY
+        drop = unittest.mock.Mock()
+        drop.get_actions.return_value = Gdk.DragAction.COPY
+        drop.get_formats.return_value = Gdk.ContentFormats.new_for_gtype(str)
+        drop.get_drag.return_value = drag
+        self.assertTrue(widgets.DragReorderable._reorder_accept(target, drop))
+        drag.get_actions.return_value = Gdk.DragAction.COPY
         self.assertFalse(widgets.DragReorderable._reorder_accept(target, drop))
 
     def test_a_drag_from_another_program_moves_nothing(self):
