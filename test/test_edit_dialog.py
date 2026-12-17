@@ -832,6 +832,47 @@ class EditArchiveTest(MComixTest):
                         'the double click lost the change')
         self.assertEqual([], prompts_over(self.window))
 
+    def _enter_on(self, position):
+        """Focus the page at <position> and press Enter on it, as the
+        grid's key controller answers it; returns what it answered."""
+        area = self.panel._image_area
+        area._grid.select_and_focus(position)
+        pump()
+        self.assertEqual(position, area._grid.focused_position())
+        return area._enter_key(None, Gdk.KEY_Return, 0,
+                               Gdk.ModifierType(0))
+
+    def test_enter_on_the_focused_page_shows_it_as_a_double_click_does(self):
+        """Enter on the focused page leaves the editor without a question,
+        and the window shows that page: the one a double click on it
+        would show."""
+        self._load()
+        self.assertEqual(Gdk.EVENT_STOP, self._enter_on(2))
+        pump()
+        self.assertIsNone(self.window._editor_panel)
+        self.assertEqual(3, self.window.imagehandler.get_current_page())
+
+    def test_enter_with_changes_keeps_them_and_asks_nothing(self):
+        self._edited()
+        self.assertEqual(Gdk.EVENT_STOP, self._enter_on(0))
+        pump()
+        self.assertIsNone(self.window._editor_panel)
+        self.assertTrue(self.window.file_actions.has_unsaved_changes(),
+                        'Enter lost the change')
+        self.assertEqual([], prompts_over(self.window))
+
+    def test_enter_with_control_held_leaves_the_editor_open(self):
+        """With CTRL, SHIFT or ALT held Enter is not the editor's: it passes
+        on, and the editor stays where it is."""
+        self._load()
+        area = self.panel._image_area
+        area._grid.select_and_focus(1)
+        pump()
+        self.assertEqual(Gdk.EVENT_PROPAGATE, area._enter_key(
+            None, Gdk.KEY_Return, 0, Gdk.ModifierType.CONTROL_MASK))
+        pump()
+        self.assertIsNotNone(self.window._editor_panel)
+
     def test_a_double_click_with_control_held_leaves_the_editor_open(self):
         """CTRL, SHIFT and ALT keep their meaning among the pages: a click
         with one of them is a pick, a swap or a range, not a way out."""

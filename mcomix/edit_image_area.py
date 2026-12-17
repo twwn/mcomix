@@ -105,6 +105,12 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         moves.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
         moves.connect('key-pressed', self._move_key)
         self._grid.add_controller(moves)
+        # Enter, also in the capture phase: the grid would otherwise
+        # activate the focused page, which a double click does as well.
+        enter = Gtk.EventControllerKey()
+        enter.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        enter.connect('key-pressed', self._enter_key)
+        self._grid.add_controller(enter)
         self.set_child(self._grid)
 
         self._thumbnailer = thumbnail_tools.Thumbnailer(store_on_disk=False,
@@ -532,7 +538,28 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         if self._grid.drag_check_threshold(int(start_x), int(start_y),
                                            int(x), int(y)):
             return
-        position = self._grid.position_at(*double)
+        self._show_page_leaving(self._grid.position_at(*double))
+
+    def _enter_key(self, controller: Gtk.EventControllerKey, keyval: int,
+                   keycode: int, state: Gdk.ModifierType) -> bool:
+        """Enter on the page with the keyboard focus shows it in the window,
+        as a double click on it does.  CTRL, SHIFT and ALT keep their
+        meaning among the pages, so with one of them held Enter is left
+        alone."""
+        if keyval not in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) or state & (
+                Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK
+                | Gdk.ModifierType.ALT_MASK):
+            return Gdk.EVENT_PROPAGATE
+        position = self._grid.focused_position()
+        if position < 0:
+            return Gdk.EVENT_PROPAGATE
+        self._show_page_leaving(position)
+        return Gdk.EVENT_STOP
+
+    def _show_page_leaving(self, position: int) -> None:
+        """Show the page at <position> in the window, and leave the editor
+        as Close does, without a question: nothing is written, and the
+        changes stay with the book.  A position of -1 is no page."""
         editor = self._editor()
         if position < 0 or editor is None:
             return

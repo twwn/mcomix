@@ -681,6 +681,17 @@ class _ThumbnailViewBase(widgets.Releasable):
         cell = _cell_of(picked)
         return -1 if cell is None else cell.position
 
+    def focused_position(self) -> int:
+        """The position of the entry the keyboard focus is on, or -1 if it
+        is on none.  The focus rests on the list item that holds a cell,
+        as _focus_entry() gives it, so that item is what is looked for."""
+        root = cast(Gtk.Widget, self).get_root()
+        focus = None if root is None else root.get_focus()
+        for cell in self._each_cell():
+            if focus is not None and focus is cell.get_parent():
+                return cell.position
+        return -1
+
     def refresh(self) -> None:
         """Ask again for the thumbnails the cells on screen are missing.
 
