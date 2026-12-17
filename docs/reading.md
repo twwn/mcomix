@@ -247,6 +247,7 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 - The cover and pages wider than tall are shown alone, unless the preferences say otherwise.
 - "View → Title page alone" turns the cover's half of that on or off, for a book that pairs wrongly with it. Its key can be set under Shortcuts.
 - Pages turn two at a time; turning back, End and going back from the next book show the same pairs as forward.
+  - So End shows the last page alone where paging forward reaches it alone: an odd number of pages leaves one with no partner, and so does a last page that is wider than tall. Two pages are shown at End only where they pair.
 - CTRL with PageDown or PageUp turns one page, which shifts the pairing by one.
   - The page that comes in is paired with the page on screen beside it, or, where one of the two stands alone, with the page beyond it.
 - "Show this page alone", under "Page" in the right-click menu, shifts it for good: that page stands alone in this book, and the pages after it pair up anew.
