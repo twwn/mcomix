@@ -568,6 +568,28 @@ class EditArchiveTest(MComixTest):
         self._press('<Control>z')
         self.assertEqual(self._pages(), before)
 
+    def test_the_editor_shows_an_undo_menu_that_takes_back_and_makes_again(self):
+        """Undo all was named only in the page list's and the comment
+        list's menus, which the editor's tab row did not show: the row has
+        an Undo menu with Undo, Undo all and Redo, which do what Ctrl+Z,
+        Ctrl+Y and the page menu's entries do."""
+        self._load()
+        before = self._pages()
+        self.assertEqual(['history.undo', 'history.undo-all', 'history.redo'],
+                         self._popup_actions(
+                             self.panel._history_button.get_menu_model()))
+        grid = self.panel._image_area._grid
+        for _ in range(2):
+            grid.select_only(0)
+            self.panel._image_area._remove_pages()
+        self.assertEqual(self._pages(), before[2:])
+
+        self.panel.activate_action('history.undo-all', None)
+        self.assertEqual(self._pages(), before)
+
+        self.panel.activate_action('history.redo', None)
+        self.assertEqual(self._pages(), before[1:])
+
     def test_control_y_makes_an_undone_removal_again(self):
         before = self._first_page_removed()
         self._press('<Control>z')

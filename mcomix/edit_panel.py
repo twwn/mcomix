@@ -58,6 +58,28 @@ class EditPanel(Gtk.Box):
         self._save_button = Gtk.Button.new_with_mnemonic(_('Save _As'))
         ends = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         ends.set_margin_end(6)
+        # Undo, Undo all and Redo: the page list and the comment list name
+        # them in their menus, but the editor showed no control that did.
+        # Their keys, Ctrl+Z and Ctrl+Y, are the same actions.
+        # Held by the widget alone, which cleanup() lets go of: an attribute
+        # here would keep the group, and with it this panel, alive.
+        history_actions = Gio.SimpleActionGroup()
+        for name, history_step in (('undo', self.undo),
+                                   ('undo-all', self.undo_all),
+                                   ('redo', self.redo)):
+            history_action = Gio.SimpleAction.new(name, None)
+            history_action.connect(
+                'activate', lambda _action, _param, step=history_step: step())
+            history_actions.add_action(history_action)
+        self.insert_action_group('history', history_actions)
+        history = Gio.Menu()
+        history.append(_('_Undo'), 'history.undo')
+        history.append(_('Undo a_ll'), 'history.undo-all')
+        history.append(_('_Redo'), 'history.redo')
+        self._history_button = Gtk.MenuButton(label=_('_Undo'),
+                                              use_underline=True)
+        self._history_button.set_menu_model(history)
+        widgets.pack(ends, self._history_button, False, False, 0)
         widgets.pack(ends, self._close_button, False, False, 0)
         widgets.pack(ends, self._save_button, False, False, 0)
         # The handlers are kept so that cleanup() can take them off: a
@@ -113,6 +135,9 @@ class EditPanel(Gtk.Box):
         for button, click in self._clicks:
             button.disconnect(click)
         self._clicks.clear()
+        # The actions hold this panel's methods, as the page list's do:
+        # the group goes, or the panel is kept alive through them.
+        self.insert_action_group('history', None)
         widgets.unparent_popups(self)
         self._image_area.cleanup()
 
