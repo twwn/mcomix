@@ -1118,6 +1118,24 @@ class _LibraryBackend:
         return len(followed)
 
     @callback.Callback
+    def books_removed(self) -> None:
+        """Called when books have left the library, by remove_book() or
+        clean_collection(), so that each library view on show draws the
+        books it shows again.  The body does nothing: the listeners the
+        Callback decorator runs afterwards do the work."""
+        pass
+
+    @callback.Callback
+    def book_files_changed(self) -> None:
+        """Called when a library view found that the file of a book it
+        shows came back or went, so that the other views on show look at
+        their files again: a cover greyed or coloured in one of them is
+        greyed or coloured in all.  Only the views that look again do not
+        tell others in turn, so a change is told once.  The body does
+        nothing: the listeners do the work."""
+        pass
+
+    @callback.Callback
     def book_added(self, book: backend_types._Book) -> None:
         """Called when add_book() has put a book in the library that was
         not there before.
@@ -1338,11 +1356,13 @@ class _LibraryBackend:
                         reached[folder] = _holds_anything(folder)
                     gone = reached[folder]
                 if gone:
-                    self.remove_book(id)
+                    self._remove_book_rows(id)
                     deleted += 1
                 else:
                     kept += 1
 
+        if deleted:
+            self.books_removed()
         return deleted, kept
 
     def same_file_books(
@@ -1465,7 +1485,14 @@ class _LibraryBackend:
         return judged
 
     def remove_book(self, book: int) -> None:
-        """Remove the <book> from the library."""
+        """Remove the <book> from the library, and tell the views on show
+        (books_removed())."""
+        self._remove_book_rows(book)
+        self.books_removed()
+
+    def _remove_book_rows(self, book: int) -> None:
+        """Remove the <book> from the tables, without telling the views:
+        clean_collection() removes many books, and tells them once."""
         path = self.get_book_path(book)
         # The row goes before the cover, which get_book_thumbnail() relies
         # on: a read in flight that stores after this checks for the row.

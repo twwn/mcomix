@@ -1232,7 +1232,7 @@ class CleanCollectionTransactionTest(OpenLibraryTest):
 
     def test_the_whole_sweep_is_one_transaction(self):
         inside = []
-        original = self.library.remove_book
+        original = self.library._remove_book_rows
 
         def watched(book):
             # After the deletes, not before: sqlite3 holds the BEGIN back
@@ -1241,7 +1241,7 @@ class CleanCollectionTransactionTest(OpenLibraryTest):
             original(book)
             inside.append(self.library._con.in_transaction)
 
-        self.library.remove_book = watched
+        self.library._remove_book_rows = watched
         removed, kept = self.library.clean_collection(1)
         self.assertEqual((8, 0), (removed, kept),
                          'the sweep removed the wrong books')
@@ -1250,6 +1250,23 @@ class CleanCollectionTransactionTest(OpenLibraryTest):
                         'removals committed one at a time: %r' % inside)
         self.assertFalse(self.library._con.in_transaction,
                          'the sweep left a transaction open')
+
+    def test_a_sweep_tells_the_views_once_for_all_its_books(self):
+        """Each library view on show draws its covers again on the
+        books_removed() it is told: once for the sweep, not once for
+        each of the books it removes."""
+        told = []
+        self.library.books_removed += lambda: told.append(True)
+        self.assertEqual((8, 0), self.library.clean_collection(1))
+        self.assertEqual(1, len(told))
+
+    def test_removing_a_book_tells_the_views(self):
+        told = []
+        self.library.books_removed += lambda: told.append(True)
+        book = self.library.get_books_in_collection(1)[0]
+        self.library.remove_book(book)
+        self.assertEqual(1, len(told))
+        self.assertNotIn(book, self.library.get_books_in_collection(1))
 
     def test_a_caller_may_hold_the_transaction_itself(self):
         # collection_area does not, but the helpers do not nest, so the

@@ -285,8 +285,8 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
                 kept) % kept
         self._library.set_status_message(msg)
 
-        if removed > 0:
-            self._redraw_covers()
+        # The covers drawn again by the backend's books_removed(), which
+        # every library view on show listens to.
         join_dialog.offer_to_join(self._library, self._library.backend,
                                   collection, self._books_joined)
 

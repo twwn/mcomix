@@ -145,6 +145,7 @@ Untick it there to go back.
 - The covers are shown on the ground of the colour scheme (Preferences, Theme).
 - A book whose file is not there, as on a drive not connected, has its cover drawn in grey and faded.
 - Showing the covers looks again. A book that has come back is drawn as before.
+- The library window and the shelf in the main window show the same books. A book taken out in one, by Clean up or Remove, is gone from the other at once; a book whose file came back or went is drawn so in both.
 
 ### Mark books read or unread
 

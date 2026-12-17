@@ -67,6 +67,9 @@ class _Event:
     def __isub__(self, handler):
         return self
 
+    def __call__(self, *args):
+        pass
+
 
 class _Backend:
 
@@ -74,6 +77,8 @@ class _Backend:
     book_added_to_collection = _Event()
     book_cover_changed = _Event()
     book_moved = _Event()
+    books_removed = _Event()
+    book_files_changed = _Event()
 
     def __init__(self):
         #: The book ids remove_book() was given.
@@ -2709,5 +2714,137 @@ class MoveFromLibraryTest(MComixTest):
                         j, Gio.MENU_ATTRIBUTE_LABEL,
                         GLib.VariantType('s')).get_string())
         self.assertEqual(['Move _to'], labels)
+
+
+class _Signal:
+
+    """Stands in for a backend event whose listeners the test fires, as
+    the Callback decorator runs them."""
+
+    def __init__(self):
+        self.listeners = []
+        self.fired = 0
+
+    def __iadd__(self, listener):
+        self.listeners.append(listener)
+        return self
+
+    def __isub__(self, listener):
+        if listener in self.listeners:
+            self.listeners.remove(listener)
+        return self
+
+    def __call__(self):
+        self.fired += 1
+        for listener in list(self.listeners):
+            listener()
+
+
+class _SignalBackend(_Backend):
+
+    """A backend whose two library-wide events the test fires itself."""
+
+    def __init__(self):
+        super().__init__()
+        self.books_removed = _Signal()
+        self.book_files_changed = _Signal()
+
+
+class LibraryViewsTellEachOtherTest(MComixTest):
+
+    """Two library views over one backend, as the library window and the
+    main window's shelf are: a book that leaves the library, or whose
+    file came or went, is drawn again in each view on show, and a view
+    that was asked to look again does not tell the others in turn."""
+
+    def setUp(self):
+        super().setUp()
+        self.backend = _SignalBackend()
+        # Held here: an area holds its library window only weakly.
+        self.libraries = []
+        self.areas = []
+        for _ in range(2):
+            library = _Library()
+            library.backend = self.backend
+            library.collection_area = types.SimpleNamespace(
+                get_current_collection=lambda: None)
+            self.libraries.append(library)
+            self.areas.append(book_area._BookArea(library))
+        self.shown, self.other = self.areas
+
+    def tearDown(self):
+        for area in self.areas:
+            area.close()
+        super().tearDown()
+
+    def _on_show(self, *areas):
+        for area in areas:
+            patch = unittest.mock.patch.object(area, 'get_mapped',
+                                               return_value=True)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def test_a_removal_draws_the_books_on_show_again_in_each_view(self):
+        self._on_show(*self.areas)
+        with unittest.mock.patch.object(self.shown, 'display_covers') as \
+                shown, \
+                unittest.mock.patch.object(self.other, 'display_covers') \
+                as other:
+            self.backend.books_removed()
+        self.assertEqual(1, shown.call_count)
+        self.assertEqual(1, other.call_count)
+
+    def test_a_view_not_on_show_is_not_drawn_again(self):
+        self._on_show(self.shown)
+        with unittest.mock.patch.object(self.shown, 'display_covers') as \
+                shown, \
+                unittest.mock.patch.object(self.other, 'display_covers') \
+                as other:
+            self.backend.books_removed()
+        self.assertEqual(1, shown.call_count)
+        self.assertFalse(other.called)
+
+    def test_a_removal_keeps_the_place_scrolled_to(self):
+        self._on_show(*self.areas)
+        adjustment = self.shown.get_vadjustment()
+        adjustment.set_upper(1000)
+        adjustment.set_page_size(100)
+        adjustment.set_value(300)
+        # display_covers() goes to the top, as it does when a collection
+        # is shown.
+        with unittest.mock.patch.object(
+                self.shown, 'display_covers',
+                side_effect=lambda collection: adjustment.set_value(0)), \
+                unittest.mock.patch.object(self.other, 'display_covers'):
+            self.backend.books_removed()
+        self.assertEqual(300, adjustment.get_value())
+
+    def test_a_change_of_files_is_told_once_and_looked_at_in_each_view(self):
+        self._on_show(*self.areas)
+        with unittest.mock.patch.object(self.shown, '_look_for_files') \
+                as shown, \
+                unittest.mock.patch.object(self.other, '_look_for_files') \
+                as other:
+            self.shown._presence_changed([])
+        self.assertEqual(1, self.backend.book_files_changed.fired)
+        for look in (shown, other):
+            self.assertEqual(1, look.call_count)
+            self.assertIs(False, look.call_args.kwargs['announce'])
+
+    def test_a_view_asked_to_look_again_does_not_tell_the_others(self):
+        self._on_show(*self.areas)
+        self.shown._presence_changed([], announce=False)
+        self.assertEqual(0, self.backend.book_files_changed.fired)
+
+    def test_a_closed_view_is_left_out_of_the_events(self):
+        self._on_show(*self.areas)
+        self.other.close()
+        with unittest.mock.patch.object(self.shown, 'display_covers') as \
+                shown, \
+                unittest.mock.patch.object(self.other, 'display_covers') \
+                as other:
+            self.backend.books_removed()
+        self.assertEqual(1, shown.call_count)
+        self.assertFalse(other.called)
 
 # vim: expandtab:sw=4:ts=4

@@ -248,12 +248,12 @@ class _BookItem(thumbnail_list.ThumbnailItem):
 
 
 def _presence_changed(area: "weakref.ref[_BookArea]",
-                      items: list[_BookItem]) -> bool:
+                      items: list[_BookItem], announce: bool) -> bool:
     """Hand <area> the <items> whose files came or went, if it is still
     there."""
     shown = area()
     if shown is not None:
-        shown._presence_changed(items)
+        shown._presence_changed(items, announce)
     return GLib.SOURCE_REMOVE
 
 
@@ -300,6 +300,11 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         #: Set while the selection is changed here rather than by the
         #: reader, which leaves _open_book as it is.
         self._selecting = False
+        #: Set while this area removes books from the library itself,
+        #: which then drops them from its own covers: the notice of the
+        #: removal, sent to the other views, must not draw these again
+        #: before that.
+        self._removing = False
 
         self._library.backend.book_added += self._new_book_in_library
         self._library.backend.book_added_to_collection += self._new_book_added
@@ -309,6 +314,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         bookmarks.clear_bookmarks += self._bookmarks_changed
         self._library.backend.book_cover_changed += self._cover_changed
         self._library.backend.book_moved += self._book_path_changed
+        self._library.backend.books_removed += self._books_removed
+        self._library.backend.book_files_changed += self._book_files_changed
 
         # A cover's uid is the book id, which is what _get_pixbuf()
         # takes; the rest of what the sorters compare rides along on the
@@ -676,6 +683,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         bookmarks.clear_bookmarks -= self._bookmarks_changed
         self._library.backend.book_moved -= self._book_path_changed
         self._library.backend.book_cover_changed -= self._cover_changed
+        self._library.backend.books_removed -= self._books_removed
+        self._library.backend.book_files_changed -= self._book_files_changed
 
         # Unselect first, or closing with several books selected sends a
         # selection-changed for each one that goes.
@@ -766,10 +775,14 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         self._covers.grab_focus()
         self._covers.focus_on(selected[0] if selected else 0)
 
-    def _look_for_files(self, items: Sequence[_BookItem]) -> None:
+    def _look_for_files(self, items: Sequence[_BookItem],
+                        announce: bool = True) -> None:
         """Look, on a thread of its own, whether the files of <items>
         are there, and draw again the covers of those that came or went
-        since a worker last looked.
+        since a worker last looked.  Where some did, the other library
+        views are told (book_files_changed()), unless <announce> is
+        False: a view asked by another to look again does not tell it
+        back.
 
         A cover in memory is drawn as its cell is bound, on the main
         thread, by what was last found: a drive taken away while its
@@ -786,18 +799,44 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             changed = [item for item, path in paths
                        if os.path.isfile(path) == (path in absent)]
             if changed:
-                GLib.idle_add(_presence_changed, area, changed)
+                GLib.idle_add(_presence_changed, area, changed, announce)
 
         thread = threading.Thread(target=look, daemon=True)
         thread.name += '-look_for_books'
         thread.start()
 
-    def _presence_changed(self, items: list[_BookItem]) -> None:
+    def _presence_changed(self, items: list[_BookItem],
+                          announce: bool = True) -> None:
         """Draw the covers of <items> again, whose files came or went: a
-        worker looks again as it draws each."""
+        worker looks again as it draws each.  Then the other views are
+        told, where <announce> says so."""
         if not self._closed:
             for item in items:
                 self._covers.redraw_item(item)
+            if announce:
+                self._library.backend.book_files_changed()
+
+    def _books_removed(self) -> None:
+        """Draw the books on show again, where some left the library in
+        another view (the library window's Clean up, say), and keep the
+        place they were scrolled to."""
+        if self._closed or not self.get_mapped() \
+                or self._library_ref() is None or self._removing:
+            return
+        adjustment = self.get_vadjustment()
+        place = adjustment.get_value() if adjustment else 0.0
+        self.display_covers(
+            self._library.collection_area.get_current_collection())
+        if adjustment:
+            adjustment.set_value(place)
+
+    def _book_files_changed(self) -> None:
+        """Look at the files of the books on show again, where another
+        view found that one came or went: its cover is drawn as the
+        file is now, in this view too."""
+        if self._closed or not self.get_mapped():
+            return
+        self._look_for_files(list(self._each_item()), announce=False)
 
     def _place(self, items: Iterable[_BookItem],
                collection: int | None) -> None:
@@ -1451,8 +1490,12 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # library stops committing anything for the rest of the session.
         try:
             with self._library.backend.transaction():
-                for book in book_ids:
-                    self._library.backend.remove_book(book)
+                self._removing = True
+                try:
+                    for book in book_ids:
+                        self._library.backend.remove_book(book)
+                finally:
+                    self._removing = False
                 self.drop_books(wanted)
         except sqlite3.Error as error:
             self._write_failed(error)
