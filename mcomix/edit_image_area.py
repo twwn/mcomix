@@ -589,20 +589,39 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
 
     def _move_key(self, controller: Gtk.EventControllerKey, keyval: int,
                   keycode: int, state: Gdk.ModifierType) -> bool:
-        """Move the selected pages with Ctrl and the keys that go with a
-        place in the book: Home to the first, End to the last, Up and Down
-        one place.  The same moves as a drag, and the book takes them."""
+        """Move the selected pages with Ctrl: Left and Right one place
+        along the book, Up and Down one row of the grid, Home to the first
+        place and End to the last.  The same moves as a drag, and the book
+        takes them."""
         if not state & Gdk.ModifierType.CONTROL_MASK or state & (
                 Gdk.ModifierType.SHIFT_MASK | Gdk.ModifierType.ALT_MASK):
             return Gdk.EVENT_PROPAGATE
-        move = {Gdk.KEY_Home: self._move_to_first,
-                Gdk.KEY_End: self._move_to_last,
-                Gdk.KEY_Up: self._move_up,
-                Gdk.KEY_Down: self._move_down}.get(keyval)
-        if move is None:
+        if keyval == Gdk.KEY_Home:
+            self._move_to_first()
+        elif keyval == Gdk.KEY_End:
+            self._move_to_last()
+        elif keyval in (Gdk.KEY_Left, Gdk.KEY_Right):
+            self._move_by(-1 if keyval == Gdk.KEY_Left else 1)
+        elif keyval in (Gdk.KEY_Up, Gdk.KEY_Down):
+            row = self._row_length()
+            self._move_by(-row if keyval == Gdk.KEY_Up else row)
+        else:
             return Gdk.EVENT_PROPAGATE
-        move()
         return Gdk.EVENT_STOP
+
+    def _row_length(self) -> int:
+        """How many pages a row of the grid holds at the grid's width: as
+        many cells as its width has room for, at least one, at most the
+        grid's own maximum and the pages there are."""
+        first = self._grid.get_first_child()
+        if first is None:
+            return 1
+        cell = first.get_width()
+        if cell <= 0:
+            return 1
+        columns = max(1, self._grid.get_width() // cell)
+        return max(1, min(columns, self._grid.get_max_columns(),
+                          self._grid.store.get_n_items()))
 
     def _move_to_first(self) -> None:
         selected = self._grid.get_selected_positions()
@@ -615,15 +634,21 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         if selected and selected[-1] != last:
             self._grid.move_items(selected, last, True, selected[0])
 
-    def _move_up(self) -> None:
+    def _move_by(self, step: int) -> None:
+        """Move the selected pages <step> places along the book, back when
+        it is negative.  They stop at the first place or the last, and
+        do not move at all when they are there already."""
         selected = self._grid.get_selected_positions()
-        if selected and selected[0] > 0:
-            self._grid.move_items(selected, selected[0] - 1, False, selected[0])
-
-    def _move_down(self) -> None:
-        selected = self._grid.get_selected_positions()
-        if selected and selected[-1] < self._grid.store.get_n_items() - 1:
-            self._grid.move_items(selected, selected[-1] + 1, True, selected[0])
+        last = self._grid.store.get_n_items() - 1
+        if not selected or last < 0:
+            return
+        if step < 0:
+            if selected[0] > 0:
+                self._grid.move_items(selected, max(0, selected[0] + step),
+                                      False, selected[0])
+        elif selected[-1] < last:
+            self._grid.move_items(selected, min(last, selected[-1] + step),
+                                  True, selected[0])
 
     # The pages are reordered by dragging. Gtk.IconView did that for
     # itself; a Gtk.GridView does not, so every cell carries a drag

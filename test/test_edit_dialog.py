@@ -614,22 +614,61 @@ class EditArchiveTest(MComixTest):
         pump()
         return [item.uid for item in area._grid.each_item()]
 
-    def test_ctrl_down_and_up_move_the_selected_page_one_place(self):
+    def test_ctrl_left_and_right_move_the_selected_page_one_place(self):
         self._load()
         grid = self.panel._image_area._grid
         before = [item.uid for item in grid.each_item()]
         self.assertGreater(len(before), 2, 'the fixture has too few pages')
         grid.select_only(1)
         self.assertEqual(
-            self._move_by_key(Gdk.KEY_Down),
+            self._move_by_key(Gdk.KEY_Right),
             [before[0], before[2], before[1]] + before[3:])
         self.assertEqual(
-            self._move_by_key(Gdk.KEY_Up),
+            self._move_by_key(Gdk.KEY_Left),
             before,
-            'Ctrl+Up does not put the page back where it was')
+            'Ctrl+Left does not put the page back where it was')
         self.assertEqual(
             self.window.imagehandler.get_image_files(), before,
             'the book does not take the order the grid has')
+
+    def test_ctrl_down_and_up_move_the_selected_page_one_row(self):
+        """A row of the grid holds as many pages as its width has room
+        for: Down moves the page that many places along the book, Up back
+        that many, and neither goes past the first or the last place."""
+        self._load()
+        area = self.panel._image_area
+        grid = area._grid
+        before = [item.uid for item in grid.each_item()]
+        columns = 2
+        self.assertGreater(len(before), columns + 1,
+                           'the fixture has too few pages for two rows')
+        grid.select_only(0)
+        with unittest.mock.patch.object(area, '_row_length',
+                                        return_value=columns):
+            down = self._move_by_key(Gdk.KEY_Down)
+            self.assertEqual(down.index(before[0]), columns)
+            self.assertEqual(
+                self._move_by_key(Gdk.KEY_Up), before,
+                'Ctrl+Up does not put the page back where it was')
+            grid.select_only(len(before) - 1)
+            self.assertEqual(self._move_by_key(Gdk.KEY_Down), before,
+                             'a move past the last page changes nothing')
+            up = self._move_by_key(Gdk.KEY_Up)
+            self.assertEqual(
+                up.index(before[-1]), len(before) - 1 - columns,
+                'Up from the last place moves it one row back')
+            self.assertEqual(
+                self.window.imagehandler.get_image_files(), up,
+                'the book does not take the order the grid has')
+
+    def test_ctrl_up_from_the_first_row_changes_nothing(self):
+        self._load()
+        area = self.panel._image_area
+        before = [item.uid for item in area._grid.each_item()]
+        area._grid.select_only(0)
+        with unittest.mock.patch.object(area, '_row_length',
+                                        return_value=2):
+            self.assertEqual(self._move_by_key(Gdk.KEY_Up), before)
 
     def test_ctrl_home_and_end_move_the_selected_page_to_the_ends(self):
         self._load()

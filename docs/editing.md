@@ -38,7 +38,7 @@ The archive on disk is untouched until the changes are written.
 
 "Edit → Edit archive…" or CTRL+E opens it on the book: an archive or a folder of images. CTRL+E again closes it, as "Close" does, and keeps its changes.
 
-- "Images" shows the pages as thumbnails, each with its file name under it, cut to the thumbnail's width; the whole name is in the tooltip. Drag them into another order, or with the keyboard: Ctrl+Home and Ctrl+End move the selected pages to the first or last place, Ctrl+Up and Ctrl+Down one place up or down. With several pages selected, a drag from one of them moves them all, in their order. Hold a dragged page near the top or bottom edge to scroll.
+- "Images" shows the pages as thumbnails, each with its file name under it, cut to the thumbnail's width; the whole name is in the tooltip. Drag them into another order, or with the keyboard: Ctrl+Home and Ctrl+End move the selected pages to the first or last place, Ctrl+Left and Ctrl+Right one place earlier or later in the book, and Ctrl+Up and Ctrl+Down one row of thumbnails up or down, as many places as a row holds at the window's width. With several pages selected, a drag from one of them moves them all, in their order. Hold a dragged page near the top or bottom edge to scroll.
 - "Comment files" lists the text files that came with them.
 - "Remove from archive", in either list's right-click menu, or Delete, takes out what is selected.
 - "Rename page…" or F2 names the selected page, pasted or dropped in pages too; "Rename file…" or F2 names a comment file, when it is the only one picked out.
