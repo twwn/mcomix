@@ -131,6 +131,11 @@ class OrdersAtOnceTest(unittest.TestCase):
             pool.extend_orders(range(10))
             self.go_on.set()
             self._wait_done(10)
+            # The last order is counted done before its thread hands it
+            # back to the pool, which only then finds it has nothing to
+            # do: orders added before that found the pool still wide.
+            self.assertTrue(wait_until(lambda: not pool._in_hand),
+                            'the pool never put its last order down')
         self.go_on.clear()
         with unittest.mock.patch.object(worker_thread, 'SLOW_ORDER', 60):
             pool.extend_orders(range(10, 30))
