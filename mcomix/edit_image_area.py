@@ -6,6 +6,7 @@ from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk
 
 from mcomix import log
 from mcomix import widgets
+from mcomix.preferences import prefs
 from mcomix import image_tools
 from mcomix import preview
 from mcomix import i18n
@@ -29,6 +30,56 @@ _PASTED_NAME = 'pasted.png'
 #: a double click on one page.
 _CLICK_KEYS = (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK
                | Gdk.ModifierType.ALT_MASK)
+
+#: What a thumbnail was made from: the file's time of change and size,
+#: the size the thumbnail was made at, and whether pages were turned by
+#: their Exif orientation.
+_Stamp = tuple[int, int, int, bool]
+
+
+class KeptThumbnails:
+
+    """The editor's thumbnails of the open book's pages, which the window
+    keeps from one opening of the editor to the next, so that the editor
+    opened again shows them at once instead of reading every page again.
+
+    Each is kept with the stamp of what it was made from, and is given to
+    a new entry only while that still holds: a turn written into a
+    folder's picture changes the file under the same path.  The window
+    empties it when the book closes, so it holds one book's pages at most.
+    """
+
+    def __init__(self) -> None:
+        self._kept: dict[str, tuple[_Stamp, Gdk.Texture, float]] = {}
+
+    @staticmethod
+    def stamp(path: str, size: int) -> "_Stamp | None":
+        """The stamp of a thumbnail of <path> made at <size> now, or None
+        where there is no file to make one from."""
+        try:
+            info = os.stat(path)
+        except OSError:
+            return None
+        return (info.st_mtime_ns, info.st_size, size,
+                bool(prefs['auto rotate from exif']))
+
+    def give(self, item: thumbnail_list.ThumbnailItem, size: int) -> None:
+        """Give <item> the thumbnail kept for its file at <size>, if one
+        is kept and its file has not changed since."""
+        kept = self._kept.get(item.uid)
+        if kept is not None and kept[0] == self.stamp(item.uid, size):
+            # The scale before the thumbnail, whose notification draws it.
+            item.scale = kept[2]
+            item.thumbnail = kept[1]
+
+    def keep(self, item: thumbnail_list.ThumbnailItem,
+             stamp: "_Stamp | None") -> None:
+        """Keep <item>'s thumbnail, made from what <stamp> says."""
+        if item.thumbnail is not None and stamp is not None:
+            self._kept[item.uid] = (stamp, item.thumbnail, item.scale)
+
+    def clear(self) -> None:
+        self._kept.clear()
 
 
 class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
@@ -73,6 +124,10 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         #: The entry made for each page's file, by path: what a page
         #: brings back when an undo puts it in the book again.
         self._made: dict[str, thumbnail_list.ThumbnailItem] = {}
+        #: What each page's thumbnail was made from, by path: written by
+        #: the worker threads, and read when the editor closes to keep
+        #: the thumbnails for its next opening.
+        self._stamps: dict[str, _Stamp] = {}
         self._grid.accept_dropped_files(self._files_dropped)
         clicks = Gtk.GestureClick()
         clicks.set_button(3)
@@ -283,7 +338,11 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         self.select_paths(picked)
 
     def _item_for(self, path: str) -> thumbnail_list.ThumbnailItem:
-        return thumbnail_list.ThumbnailItem(path)
+        """A new entry for the page at <path>, with the thumbnail an
+        earlier opening of the editor made of it, where it still holds."""
+        item = thumbnail_list.ThumbnailItem(path)
+        self._window.editor_thumbnails.give(item, self._made_size)
+        return item
 
     def _name_entries(self, items: list[thumbnail_list.ThumbnailItem]) -> None:
         """Give each entry the name its page has in the book now: a page
@@ -316,9 +375,13 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         except KeyError:
             # Not a page from the current archive, ignore.
             pass
+        # Before the file is read: one changed meanwhile is made again.
+        stamp = KeptThumbnails.stamp(path, self._made_size)
         pixbuf = self._thumbnailer.thumbnail(path)
         if pixbuf is not None:
             pixbuf = image_tools.turned_as_shown(pixbuf, path)
+            if stamp is not None:
+                self._stamps[path] = stamp
         if pixbuf is None:
             pixbuf = image_tools.missing_image_icon(self._made_size,
                                                     self._made_size)
@@ -686,7 +749,8 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         self._grid.grab_focus()
 
     def cleanup(self) -> None:
-        """Stop making thumbnails, stop listening for pages, and drop
+        """Stop making thumbnails, stop listening for pages, leave the
+        thumbnails with the window for the editor's next opening, and drop
         the entries.
 
         A page extracted after the editor has closed would otherwise
@@ -704,8 +768,12 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         shown.
         """
         self._window.imagehandler.page_available -= self._on_page_available
+        kept = self._window.editor_thumbnails
+        for item in self._made.values():
+            kept.keep(item, self._stamps.get(item.uid))
         self._grid.clear()
         self._made.clear()
+        self._stamps.clear()
 
     def _on_page_available(self, page: int) -> None:
         """ Called whenever a new page is ready for display. """

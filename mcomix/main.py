@@ -16,6 +16,7 @@ from mcomix import cursor_handler
 from mcomix import i18n
 from mcomix import enhance_backend
 from mcomix import event
+from mcomix import edit_image_area
 from mcomix import edit_panel
 from mcomix import file_actions
 from mcomix import file_handler
@@ -149,6 +150,9 @@ class MainWindow(Gtk.Window):
         #: Saving, deleting and moving the files of the book, and the
         #: undo stack they are taken back through.
         self.file_actions = file_actions.FileActions(self)
+        #: The archive editor's thumbnails of this book's pages, for the
+        #: next time it opens; emptied when the book closes.
+        self.editor_thumbnails = edit_image_area.KeptThumbnails()
         # By a weak reference: the hook outlives the window, which must
         # not be kept alive by it once closed.
         window = weakref.ref(self)
@@ -1376,6 +1380,7 @@ class MainWindow(Gtk.Window):
         """Follow a book being closed: empty the window and the sidebar."""
         # The editor's panel lists the pages of the book that is going.
         self.hide_editor()
+        self.editor_thumbnails.clear()
         # All of them stand against the pages of the book that is
         # going, and none means anything against the next one.
         self._end_pending = None

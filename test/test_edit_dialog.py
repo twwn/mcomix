@@ -29,6 +29,7 @@ from mcomix import edit_comment_area
 from mcomix import edit_panel
 from mcomix import page_marks
 from mcomix import thumbnail_list
+from mcomix import thumbnail_tools
 from mcomix import widgets
 from mcomix import message_dialog
 from mcomix.dialog import Response
@@ -122,6 +123,66 @@ class EditArchiveTest(MComixTest):
         Escape closes it without a click on a page first."""
         self.assertTrue(self.window.editor_has_focus(),
                         'nothing in the editor had the keyboard')
+
+    def _thumbnails_shown(self):
+        """Wait until every page in the editor has its thumbnail, and
+        return the pages."""
+        self._load()
+        grid = self.panel._image_area._grid
+        wait_for(lambda: all(item.thumbnail is not None
+                             for item in grid.each_item()))
+        items = list(grid.each_item())
+        self.assertTrue(items and all(item.thumbnail is not None
+                                      for item in items),
+                        'the thumbnails were never made')
+        return items
+
+    def _made_on_opening_again(self):
+        """Close the editor, open it again, and return the pages whose
+        thumbnails it made, once each has its thumbnail.  Only the
+        editor's own: the window's sidebar comes back as the editor
+        closes, and makes thumbnails of its own."""
+        self.window.hide_editor()
+        made = []
+        real = thumbnail_tools.Thumbnailer.thumbnail
+
+        def thumbnail(thumbnailer, path, *args, **kwargs):
+            made.append((thumbnailer, path))
+            return real(thumbnailer, path, *args, **kwargs)
+        with unittest.mock.patch.object(thumbnail_tools.Thumbnailer,
+                                        'thumbnail', thumbnail):
+            edit_panel.open_editor(None, self.window)
+            pump()
+            self.panel = self.window._editor_panel
+            self._thumbnails_shown()
+        editors = self.panel._image_area._thumbnailer
+        return [path for thumbnailer, path in made if thumbnailer is editors]
+
+    def test_the_editor_opened_again_makes_no_thumbnail_again(self):
+        """The thumbnails made the first time the editor opened on a book
+        are shown again the next time, without reading a page again."""
+        self._thumbnails_shown()
+        self.assertEqual(self._made_on_opening_again(), [])
+
+    def test_a_page_written_since_has_its_thumbnail_made_again(self):
+        """A page whose file has changed since its thumbnail was made, as
+        a turn written into a folder's picture changes it, is made again
+        when the editor next opens; the others are not."""
+        first = self._thumbnails_shown()[0].uid
+        stat = os.stat(first)
+        os.utime(first, ns=(stat.st_atime_ns, stat.st_mtime_ns + 10**9))
+        self.assertEqual(self._made_on_opening_again(), [first])
+
+    def test_the_kept_thumbnails_go_with_the_book(self):
+        """The thumbnails kept for the editor's next opening are of one
+        book's pages, and nothing holds them once that book has closed."""
+        self._thumbnails_shown()
+        self.window.hide_editor()
+        kept = self.window.editor_thumbnails
+        self.assertTrue(kept._kept, 'nothing was kept, so this proves nothing')
+        self.window.filehandler.close_file()
+        pump()
+        self.assertEqual(kept._kept, {})
 
     def test_a_closed_editor_is_let_go_of(self):
         """Nothing keeps a hidden editor alive: not the window, not the
