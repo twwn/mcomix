@@ -42,8 +42,10 @@ class EditPanel(Gtk.Box):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         self.file_handler = window.filehandler
         self._window = window
-        # The changes the book had before the editor opened: Undo all takes
-        # those back too, and asks first when there are any (undo_all()).
+        # How many of the changes the book had before the editor opened are
+        # still on the undo stack: Undo all takes those back too, and asks
+        # first when there are any (undo_all()).  An undo that reaches below
+        # them takes them off for good, so book_changed() lowers it.
         self._changes_before = window.file_actions.undo_count()
 
         self._image_area = edit_image_area._ImageArea(self, window)
@@ -155,6 +157,8 @@ class EditPanel(Gtk.Box):
         """The book has changed in the window, or in this editor, which
         makes its changes in the window: both lists show what it holds
         now.  Each keeps what the reader had picked out, by file."""
+        self._changes_before = min(self._changes_before,
+                                   self._window.file_actions.undo_count())
         self._image_area.fetch_images()
         self._comment_area.fetch_comments()
 
@@ -351,7 +355,10 @@ class EditPanel(Gtk.Box):
         changes are taken back only if they say so.  False when nothing was
         taken back here and now: nothing to undo, or the question is still
         open."""
-        before = min(self._changes_before, self._window.file_actions.undo_count())
+        # Lowered here too, for a change that reached the stack without
+        # passing book_changed().
+        before = min(self._changes_before,
+                     self._window.file_actions.undo_count())
         if before == 0:
             return self._window.file_actions.undo_all()
         dialog = message_dialog.MessageDialog(

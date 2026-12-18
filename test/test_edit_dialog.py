@@ -1682,10 +1682,9 @@ class EditArchiveTest(MComixTest):
         self.assertTrue(self.panel.redo())
         self.assertEqual(self._pages(), before[1:])
 
-    def test_undo_all_asks_before_taking_back_the_windows_changes(self):
-        """Undo all takes back the main window's changes made before the
-        editor opened too: it asks first, saying how many, and takes them
-        back only if the reader says so."""
+    def _open_after_a_window_change(self):
+        """Close the editor, take a page out in the main window, and open
+        the editor again; return how many pages the book then has."""
         self.window.hide_editor()
         pump()
         self.window.select_page(1)
@@ -1695,6 +1694,13 @@ class EditArchiveTest(MComixTest):
         edit_panel.open_editor(None, self.window)
         pump()
         self.panel = self.window._editor_panel
+        return pages
+
+    def test_undo_all_asks_before_taking_back_the_windows_changes(self):
+        """Undo all takes back the main window's changes made before the
+        editor opened too: it asks first, saying how many, and takes them
+        back only if the reader says so."""
+        pages = self._open_after_a_window_change()
         self.assertFalse(self.panel.undo_all())
         pump()
         self.assertEqual(pages, len(self.window.imagehandler.get_image_files()),
@@ -1716,6 +1722,23 @@ class EditArchiveTest(MComixTest):
         for dialog in prompts_over(self.window):
             dialog.destroy()
         pump()
+
+    def test_undo_all_counts_only_the_window_changes_still_there(self):
+        """A change of the main window's that was undone in the editor is
+        gone: Undo all over the editor's own change after it asks nothing,
+        as none of the window's changes is left to take back."""
+        self._open_after_a_window_change()
+        self.assertTrue(self.panel.undo())
+        pump()
+        self._load()
+        self.panel._image_area._grid.select_only(0)
+        self.panel._image_area._remove_pages()
+        pump()
+        self.assertTrue(self.panel.undo_all())
+        pump()
+        self.assertEqual([], self._undo_questions(),
+                         'Undo all asked about a window change already undone')
+        self.assertFalse(self.window.file_actions.can_undo())
 
     def _undo_questions(self):
         """The questions Undo all asks, shown or not yet."""
