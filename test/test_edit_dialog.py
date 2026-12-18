@@ -1102,7 +1102,7 @@ class EditArchiveTest(MComixTest):
         grid = image_area._grid
         long_name = 'a-page-name-far-too-long-for-any-thumbnail-0001.png'
         self.window.file_actions.rename_page(1, long_name)
-        image_area._rename_done(grid.get_item(0), 1)
+        image_area._rename_done(grid.get_item(0))
         for _ in range(10):
             pump()
         renamed = grid.get_item(0)

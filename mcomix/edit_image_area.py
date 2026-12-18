@@ -103,7 +103,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
 
         # An entry's uid is the full path to its image, which is what
         # the thumbnailer takes; its label and tooltip are the name its
-        # page has in the book (_give_name).
+        # page has in the book (_name_entries).
         self._grid = thumbnail_list.ThumbnailGridView()
         self._grid.generate_thumbnail = self._generate_thumbnail
         self._grid.set_thumbnail_size(self._thumbnail_size)
@@ -280,12 +280,11 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             return
         page = pages.index(path) + 1
         self._window.file_actions.rename_page_dialog(
-            page, self._panel.editor_window(), lambda: self._rename_done(items[0], page))
+            page, self._panel.editor_window(), lambda: self._rename_done(items[0]))
 
-    def _rename_done(self, item: thumbnail_list.ThumbnailItem,
-                     page: int) -> None:
+    def _rename_done(self, item: thumbnail_list.ThumbnailItem) -> None:
         """Show the name the page has been given on its thumbnail."""
-        self._give_name(item, page)
+        self._name_entries([item], self._window.file_actions.page_names())
 
     def _select_all(self, *args: object) -> None:
         self._grid.select_all()
@@ -309,15 +308,15 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         out here stay picked out, by their files.
         """
         pages = self._window.imagehandler.get_image_files()
+        names = self._window.file_actions.page_names()
         shown = list(self._grid.each_item())
         if [item.uid for item in shown] == pages:
-            self._name_entries(shown)
+            self._name_entries(shown, names)
             return
         # Every entry made is remembered, so a page taken out and put back
         # by an undo gets the entry it had; cleanup() lets them go.
         spare: dict[str, list[thumbnail_list.ThumbnailItem]] = {}
         for item in shown:
-            self._made.setdefault(item.uid, item)
             spare.setdefault(item.uid, []).append(item)
         picked = self.selected_paths()
         items: list[thumbnail_list.ThumbnailItem] = []
@@ -333,8 +332,10 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
                 self._made.setdefault(path, item)
             used.add(id(item))
             items.append(item)
+        # Named before the grid has them: a cell takes the name as it is
+        # bound, so only the entries it already shows are drawn again.
+        self._name_entries(items, names, {id(item) for item in shown})
         self._grid.set_items(items)
-        self._name_entries(items)
         self.select_paths(picked)
 
     def _item_for(self, path: str) -> thumbnail_list.ThumbnailItem:
@@ -344,22 +345,23 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         self._window.editor_thumbnails.give(item, self._made_size)
         return item
 
-    def _name_entries(self, items: list[thumbnail_list.ThumbnailItem]) -> None:
-        """Give each entry the name its page has in the book now: a page
-        renamed, or renamed back by an undo, shows it.  The entries are
-        in the order of the pages, so the entry at a position is the page
-        at that number."""
-        for page, item in enumerate(items, 1):
-            self._give_name(item, page)
-
-    def _give_name(self, item: thumbnail_list.ThumbnailItem, page: int) -> None:
-        """Show <page>'s name, as the book has it, under <item>'s thumbnail;
-        the whole name is in its tooltip, since the label is cut short."""
-        name = i18n.to_unicode(self._window.file_actions.page_name(page))
-        if item.label != name or item.tooltip != name:
-            item.label = name
-            item.tooltip = name
-            self._grid.refresh_item(item)
+    def _name_entries(self, items: list[thumbnail_list.ThumbnailItem],
+                      names: dict[str, str],
+                      shown: "set[int] | None" = None) -> None:
+        """Give each entry the name its page has in the book now, from
+        <names>, the names given by path, or else its file's: a page
+        renamed, or renamed back by an undo, shows it.  The whole name is
+        in the tooltip, since the label is cut short.  Only the entries
+        whose ids are in <shown> (all, where it is None) are on the grid
+        to be drawn again."""
+        for item in items:
+            name = i18n.to_unicode(
+                names.get(item.uid, os.path.basename(item.uid)))
+            if item.label != name or item.tooltip != name:
+                item.label = name
+                item.tooltip = name
+                if shown is None or id(item) in shown:
+                    self._grid.refresh_item(item)
 
     def _reordered(self) -> None:
         """The grid was reordered: the book takes the order it has now."""
