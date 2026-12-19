@@ -5592,7 +5592,8 @@ class MainWindowTest(MComixTest):
         comments = self.window.file_actions.comment_paths()
         self.assertTrue(comments, 'the fixture holds no comment')
         with self._quietly():
-            self.assertTrue(self.window.file_actions.remove_comments([1]))
+            self.assertTrue(self.window.file_actions.remove_comments(
+                comments[:1]))
         self.assertEqual(self.window.file_actions.comment_paths(),
                          comments[1:])
         with unittest.mock.patch.object(
@@ -5606,7 +5607,8 @@ class MainWindowTest(MComixTest):
         self.assertTrue(comments, 'the fixture holds no comment')
         with self._quietly():
             self.assertEqual(
-                self.window.file_actions.rename_comment(1, 'Notes.txt'),
+                self.window.file_actions.rename_comment(comments[0],
+                                                       'Notes.txt'),
                 'Notes.txt')
         with unittest.mock.patch.object(
                 file_actions.archive_packer, 'write_archive') as write:
@@ -5618,7 +5620,7 @@ class MainWindowTest(MComixTest):
         self._ready()
         comments = self.window.file_actions.comment_paths()
         with self._quietly():
-            self.window.file_actions.remove_comments([1])
+            self.window.file_actions.remove_comments(comments[:1])
         self.assertTrue(self.window.file_actions.undo())
         self._pump()
         self.assertEqual(self.window.file_actions.comment_paths(), comments)
@@ -5628,10 +5630,11 @@ class MainWindowTest(MComixTest):
         """A rename that leaves the name as it was records no undo step,
         so Undo has nothing to take back and the book is not changed."""
         self._ready()
-        old = os.path.basename(self.window.file_actions.comment_paths()[0])
+        path = self.window.file_actions.comment_paths()[0]
+        old = os.path.basename(path)
         with self._quietly():
             self.assertEqual(
-                self.window.file_actions.rename_comment(1, old), old)
+                self.window.file_actions.rename_comment(path, old), old)
         self.assertFalse(self.window.file_actions.has_unsaved_changes())
         self.assertFalse(self.window.file_actions.undo())
 

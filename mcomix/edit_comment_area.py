@@ -143,13 +143,6 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         """The full paths of the files the list shows, in order."""
         return [row.path for row in self._list.each_row()]
 
-    def _numbers(self, rows: Sequence[column_list.Row]) -> list[int]:
-        """The numbers of <rows> in the list, counted from 1 as the book
-        counts its comment files."""
-        picked = {id(row) for row in rows}
-        return [number for number, row
-                in enumerate(self._list.each_row(), 1) if id(row) in picked]
-
     def _rename_file(self, *args: object) -> None:
         """Ask what to call the file that is selected.
 
@@ -215,7 +208,7 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         files = self._window.file_actions
         other = self._row_called(name, row)
         if response == Response.OK and other is None:
-            files.rename_comment(self._numbers([row])[0], typed)
+            files.rename_comment(row.path, typed)
         elif response == rename_dialog.SWAP and other is not None:
             names = dict(files.comment_pairs())
             names[row.path], names[other.path] = \
@@ -232,7 +225,8 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         undo puts them all back."""
         rows = self._list.get_selected_rows()
         if rows:
-            self._window.file_actions.remove_comments(self._numbers(rows))
+            self._window.file_actions.remove_comments(
+                row.path for row in rows)
 
     def _button_press(self, gesture: Gtk.GestureClick, n_press: int,
                       x: float, y: float) -> None:

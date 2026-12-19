@@ -45,17 +45,16 @@ class _StubBook:
             # As FileActions._changed() has the editor list the book anew.
             self.changed()
 
-    def rename_comment(self, number, name):
-        path, old = self.pairs[number - 1]
+    def rename_comment(self, path, name):
+        old = dict(self.pairs)[path]
         typed = rename_dialog.name_of(old, name)
         if typed is not None:
             self.change_comments((p, typed if p == path else n)
                                  for p, n in self.pairs)
         return typed
 
-    def remove_comments(self, numbers):
-        gone = {self.pairs[number - 1][0] for number in numbers
-                if 1 <= number <= len(self.pairs)}
+    def remove_comments(self, paths):
+        gone = set(paths) & {path for path, _name in self.pairs}
         if not gone:
             return False
         self.change_comments(pair for pair in self.pairs

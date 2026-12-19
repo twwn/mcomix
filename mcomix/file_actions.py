@@ -319,32 +319,31 @@ class FileActions:
         self._show_pages(listing, page)
         return True
 
-    def remove_comments(self, numbers: "Iterable[int]") -> bool:
-        """Take the comment files at <numbers>, counted from 1, out of
-        the book, and say whether any was there to take out.
+    def remove_comments(self, paths: "Iterable[str]") -> bool:
+        """Take the comment files at <paths> out of the book, and say
+        whether any was there to take out.
 
         The archive on disk keeps them until the book is written again.
         """
         comments = self.comment_pairs()
-        gone = {comments[number - 1][0] for number in numbers
-                if 1 <= number <= len(comments)}
+        gone = set(paths) & {path for path, _name in comments}
         if not gone:
             return False
         self.change_comments(pair for pair in comments if pair[0] not in gone)
         return True
 
-    def rename_comment(self, number: int, name: str) -> "str | None":
-        """Call the comment file at <number>, counted from 1, <name>,
-        and answer with the name it took, or None if it took none.
+    def rename_comment(self, path: str, name: str) -> "str | None":
+        """Call the comment file at <path> <name>, and answer with the
+        name it took, or None if it took none.
 
         The rule is the one a page is renamed by (rename_dialog.name_of()).
         A name the file has already is no change at all: change_comments()
         records nothing for it.
         """
         comments = self.comment_pairs()
-        if not 1 <= number <= len(comments):
+        old = dict(comments).get(path)
+        if old is None:
             return None
-        path, old = comments[number - 1]
         typed = rename_dialog.name_of(old, name)
         if typed is None:
             return None
