@@ -30,15 +30,22 @@ def _gamma_position(gamma: float) -> float:
 class EnhancePanel(page_panel.PagePanel):
 
     """The controls of the window's ImageEnhancer, in a card over the top
-    start corner of the pages.
+    end corner of the pages, which its title row drags elsewhere.
 
     A window of its own stood, on Wayland, in the middle of the main
     window: over the page whose colours it changed.  The card covers a
     corner, which for an upright page in a wide window is the ground
-    beside it, the leave-fullscreen button and the page details' box
-    having the end corners.  It is drawn on the window's own ground, not
-    as a translucent OSD, which would darken the page beside it that it
-    is there to judge.
+    beside it.  The end one is where adjustments stand in the viewers
+    and editors of pictures, and leaves the start to the thumbnails; in
+    fullscreen the card keeps out of the Leave fullscreen button's
+    corner, where its own close button would lie under that one.
+
+    It is opaque, on the window's own ground: a translucent card would
+    blend into the part of the page it covers, changing the colours it
+    is there to judge, and its labels would be read against the
+    drawing.  A card in the way is dragged aside.  Where it was dragged
+    to is kept while MComix runs, not from one start to the next: what
+    it was moved off was the page under it.
     """
 
     covers_pages = False
@@ -52,11 +59,19 @@ class EnhancePanel(page_panel.PagePanel):
 
     def __init__(self, window: "main.MainWindow") -> None:
         super().__init__(window)
-        self.set_halign(Gtk.Align.START)
+        # Placed by its margins from the end and the top of the pages
+        # (_place_card()); at the bottom it keeps its distance, and its
+        # controls scroll where the pages are shorter than it.
+        self.set_halign(Gtk.Align.END)
         self.set_valign(Gtk.Align.START)
-        self.set_margin_top(self._MARGIN)
-        self.set_margin_start(self._MARGIN)
         self.set_margin_bottom(self._MARGIN)
+        #: Where the card was dragged to, as its distances from the end
+        #: and the top of the pages, kept as asked for while the pages
+        #: are too small for it; None leaves it in its corner.
+        self._place: tuple[float, float] | None = None
+        #: The distances the card stood at as a drag began.
+        self._dragged_from = (0, 0)
+        self._resized = 0
 
         self._enhancer = window.enhancer
         self._block = False
@@ -64,6 +79,7 @@ class EnhancePanel(page_panel.PagePanel):
         card = Gtk.Box.new(Gtk.Orientation.VERTICAL, 10)
         widgets.set_border(card, 6)
         frame = Gtk.Frame(child=card)
+        self._frame = frame
         self.append(frame)
         # Escape closes the card while the keyboard is in it, before the
         # panel hands what is left to the window, whose Escape leaves
@@ -82,6 +98,12 @@ class EnhancePanel(page_panel.PagePanel):
         close.connect('clicked', self._close)
         title_row.append(close)
         card.append(title_row)
+        drag = Gtk.GestureDrag()
+        drag.connect('drag-begin', self._drag_begun)
+        drag.connect('drag-update', self._dragged)
+        title_row.add_controller(drag)
+        title_row.set_cursor_from_name('move')
+        self._title_row = title_row
         # The controls are as tall as they need, unless the pages are
         # shorter: then they scroll under the title rather than running
         # over the statusbar and out of the window.
@@ -188,6 +210,9 @@ class EnhancePanel(page_panel.PagePanel):
         self._window.filehandler.file_closed += self._on_book_close
         self._window.page_changed += self._on_page_change
         self._enhancer.signal_update += self._follow_enhancer
+        self._resized = self._window.page_area.connect(
+            'resized', self._place_card)
+        self._place_card()
         self._on_page_change()
 
     def closed(self) -> None:
@@ -198,6 +223,7 @@ class EnhancePanel(page_panel.PagePanel):
         self._window.filehandler.file_closed -= self._on_book_close
         self._window.page_changed -= self._on_page_change
         self._enhancer.signal_update -= self._follow_enhancer
+        self._window.page_area.disconnect(self._resized)
 
     def take_keyboard(self) -> None:
         """Put the keyboard on the first slider, which its arrow keys
@@ -215,6 +241,40 @@ class EnhancePanel(page_panel.PagePanel):
 
     def _close(self, *args: object) -> None:
         self._window.hide_panel(EnhancePanel)
+
+    def _drag_begun(self, gesture: Gtk.GestureDrag, x: float,
+                    y: float) -> None:
+        self._dragged_from = (self.get_margin_end(), self.get_margin_top())
+
+    def _dragged(self, gesture: Gtk.GestureDrag, dx: float,
+                 dy: float) -> None:
+        """Follow the pointer, the title row under it."""
+        if self.get_direction() != Gtk.TextDirection.RTL:
+            # The distance is from the end, which is on the right.
+            dx = -dx
+        self._place = (self._dragged_from[0] + dx, self._dragged_from[1] + dy)
+        self._place_card()
+
+    def _place_card(self, *args: object) -> None:
+        """Put the card where it was dragged to, or in its corner, and
+        inside the pages as large as they are now: as tall as its
+        controls where they leave it room, below the Leave fullscreen
+        button where it would lie under it."""
+        pages = self._window.page_area
+        card = self._frame.get_preferred_size()[1]
+        end, top = self._place or (self._MARGIN, self._MARGIN)
+        end = max(self._MARGIN, min(end, pages.get_width() - card.width
+                                    - self._MARGIN))
+        highest = self._MARGIN
+        if self._window.is_fullscreen():
+            button_width, button_height = \
+                self._window.leave_fullscreen_button.corner()
+            if end < button_width:
+                highest += button_height
+        top = max(highest, min(top, pages.get_height() - card.height
+                               - self._MARGIN))
+        self.set_margin_end(round(end))
+        self.set_margin_top(round(top))
 
     def _follow_enhancer(self) -> None:
         """Show what the enhancer holds, whoever changed it.

@@ -305,6 +305,9 @@ class LeaveFullscreenButton:
         # not take them from it.
         button.set_focusable(False)
         button.set_focus_on_click(False)
+        #: Its size, taken while it can be measured: hidden, a widget
+        #: measures nothing.
+        self._size = button.get_preferred_size()[1]
         button.set_visible(False)
         button.connect('clicked', self._clicked)
         motion = Gtk.EventControllerMotion()
@@ -333,6 +336,15 @@ class LeaveFullscreenButton:
         screen."""
         if not self._window.is_fullscreen():
             self._hide()
+
+    def corner(self) -> tuple[int, int]:
+        """The width and the height the button takes from the top end
+        corner of the view, its margins in, shown or not: a card over
+        the pages keeps out of it in fullscreen."""
+        if self.widget.get_visible():
+            self._size = self.widget.get_preferred_size()[1]
+        return (self._size.width + self._MARGIN,
+                self._size.height + self._MARGIN)
 
     def release(self) -> None:
         """Stop the timer, for a window that is going."""

@@ -4,7 +4,7 @@ page shown."""
 from unittest import mock
 
 from PIL import Image
-from gi.repository import Gdk, Gtk
+from gi.repository import Gdk, Graphene, Gtk
 
 from . import MComixTest, descendants, pump, wait_for
 
@@ -103,6 +103,94 @@ class EnhancePanelTest(MComixTest):
         self.window.hide_panel(enhance_panel.EnhancePanel)
         self.assertEqual([False, False],
                          [bar.get_visible() for bar in scrollbars])
+
+    def _bounds(self, panel):
+        """Where the card lies over the pages: its x, y, width and
+        height, once laid out where its margins put it."""
+        pages = panel.get_parent()
+
+        def placed():
+            found, point = panel.compute_point(pages, Graphene.Point())
+            return (found and panel.get_width() > 0
+                    and round(point.x) + panel.get_width()
+                    + panel.get_margin_end() == pages.get_width()
+                    and round(point.y) == panel.get_margin_top())
+
+        self.assertTrue(wait_for(placed))
+        found, bounds = panel.compute_bounds(pages)
+        return (round(bounds.get_x()), round(bounds.get_y()),
+                round(bounds.get_width()), round(bounds.get_height()))
+
+    def _drag(self, panel, dx, dy):
+        """Drag the card by its title row, as far as <dx> and <dy>."""
+        drag, = (controller for controller
+                 in panel._title_row.observe_controllers()
+                 if isinstance(controller, Gtk.GestureDrag))
+        drag.emit('drag-begin', 10.0, 10.0)
+        drag.emit('drag-update', float(dx), float(dy))
+
+    def test_the_card_opens_in_the_top_end_corner(self):
+        """The corner where adjustments stand, the start one being the
+        thumbnails' side."""
+        panel = self._opened()
+        x, y, width, height = self._bounds(panel)
+        margin = enhance_panel.EnhancePanel._MARGIN
+        self.assertEqual(panel.get_parent().get_width() - margin, x + width)
+        self.assertEqual(margin, y)
+
+    def test_the_title_row_drags_the_card_and_keeps_it_on_the_pages(self):
+        panel = self._opened()
+        x, y, width, height = self._bounds(panel)
+        self._drag(panel, -100, 0)
+        self.assertEqual((x - 100, y), self._bounds(panel)[:2])
+        # Down as far as the card keeps the height of its controls: in
+        # pages that leave it the step, the whole step.
+        tall = panel._frame.get_preferred_size()[1].height
+        with mock.patch.object(self.window.page_area, 'get_height',
+                               return_value=tall + 2 * y + 50):
+            self._drag(panel, 0, 50)
+            self.assertEqual(y + 50, panel.get_margin_top())
+        self._drag(panel, -100000, 100000)
+        margin = enhance_panel.EnhancePanel._MARGIN
+        moved = self._bounds(panel)
+        self.assertEqual(margin, moved[0])
+        self.assertLessEqual(moved[1] + moved[3],
+                             panel.get_parent().get_height() - margin)
+
+    def test_the_card_opens_again_where_it_was_left(self):
+        panel = self._opened()
+        self._drag(panel, -100, 50)
+        left = self._bounds(panel)
+        self._closed()
+        self.assertEqual(left, self._bounds(self._opened()))
+
+    def test_the_card_stays_on_pages_made_smaller(self):
+        panel = self._opened()
+        self._drag(panel, -100000, 0)
+        width = self.window.page_area.get_width() - 200
+        with mock.patch.object(self.window.page_area, 'get_width',
+                               return_value=width):
+            self.window.page_area.emit('resized')
+            self.assertEqual(width - enhance_panel.EnhancePanel._MARGIN,
+                             panel.get_margin_end()
+                             + panel.get_preferred_size()[1].width
+                             - panel.get_margin_end())
+
+    def test_in_fullscreen_the_card_keeps_out_of_the_leave_button(self):
+        """Its own close button would lie under the button that leaves
+        fullscreen."""
+        panel = self._opened()
+        button_width, button_height = \
+            self.window.leave_fullscreen_button.corner()
+        self.assertGreater(button_height, 0)
+        with mock.patch.object(self.window, 'is_fullscreen',
+                               return_value=True):
+            self.window.page_area.emit('resized')
+            margin = enhance_panel.EnhancePanel._MARGIN
+            self.assertEqual(button_height + margin, panel.get_margin_top())
+            # Away from the button, it may go up to the top.
+            self._drag(panel, -button_width, -1000)
+            self.assertEqual(margin, panel.get_margin_top())
 
     def test_an_open_card_draws_the_page_turned_to(self):
         self._opened()
