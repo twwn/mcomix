@@ -221,18 +221,12 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         page selects it, so the one under the pointer is the one meant.
         The window's own rename is what does it, since the name it
         gives is the name this editor writes the page under as well.
+        The grid's positions are the book's pages, counted from 0.
         """
-        items = self._grid.get_selected_items()
-        if len(items) != 1:
-            return
-        path = items[0].uid
-        assert isinstance(path, str)
-        pages = self._window.imagehandler.get_image_files()
-        if path not in pages:
-            return
-        page = pages.index(path) + 1
-        self._window.file_actions.rename_page_dialog(
-            page, self._window)
+        positions = self._grid.get_selected_positions()
+        if len(positions) == 1:
+            self._window.file_actions.rename_page_dialog(positions[0] + 1,
+                                                         self._window)
 
     def _select_all(self, *args: object) -> None:
         self._grid.select_all()
@@ -569,16 +563,13 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         """Open the menu at (<x>, <y>) in the grid, offering what can be
         done with the pages selected.
 
-        Rename and Save page as take one page; Rename needs the page to
-        be one of the book's, which a page pasted or dropped in is too,
-        once it is in.  Copy and Remove take at least one.  Each did
-        nothing where that was not so.
+        Rename and Save page as take one page, Copy and Remove at least
+        one.  Each did nothing where that was not so.
         """
         items = self._grid.get_selected_items()
         one = len(items) == 1
         for name, enabled in (
-                ('rename', one and items[0].uid
-                 in self._window.imagehandler.get_image_files()),
+                ('rename', one),
                 ('save', one),
                 ('copy', bool(items)),
                 ('remove', bool(items))):
@@ -620,10 +611,9 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         if not state & Gdk.ModifierType.CONTROL_MASK or state & (
                 Gdk.ModifierType.SHIFT_MASK | Gdk.ModifierType.ALT_MASK):
             return Gdk.EVENT_PROPAGATE
-        if keyval == Gdk.KEY_Home:
-            self._move_to_first()
-        elif keyval == Gdk.KEY_End:
-            self._move_to_last()
+        if keyval in (Gdk.KEY_Home, Gdk.KEY_End):
+            pages = self._grid.store.get_n_items()
+            self._move_by(-pages if keyval == Gdk.KEY_Home else pages)
         elif keyval in (Gdk.KEY_Left, Gdk.KEY_Right):
             self._move_by(-1 if keyval == Gdk.KEY_Left else 1)
         elif keyval in (Gdk.KEY_Up, Gdk.KEY_Down):
@@ -647,24 +637,13 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         return max(1, min(columns, self._grid.get_max_columns(),
                           self._grid.store.get_n_items()))
 
-    def _move_to_first(self) -> None:
-        selected = self._grid.get_selected_positions()
-        if selected and selected[0] != 0:
-            self._grid.move_items(selected, 0, False, selected[0])
-
-    def _move_to_last(self) -> None:
-        selected = self._grid.get_selected_positions()
-        last = self._grid.store.get_n_items() - 1
-        if selected and selected[-1] != last:
-            self._grid.move_items(selected, last, True, selected[0])
-
     def _move_by(self, step: int) -> None:
         """Move the selected pages <step> places along the book, back when
         it is negative.  They stop at the first place or the last, and
         do not move at all when they are there already."""
         selected = self._grid.get_selected_positions()
         last = self._grid.store.get_n_items() - 1
-        if not selected or last < 0:
+        if not selected:
             return
         if step < 0:
             if selected[0] > 0:
