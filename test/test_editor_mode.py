@@ -117,8 +117,7 @@ class EditorModeTest(_EditorBookTest):
                          'the sidebar does not follow its preference again')
 
     def test_the_pages_wait_while_the_panel_has_their_place(self):
-        waiting = ('next_page', 'previous_page', 'rotate_90', 'flip_horiz',
-                   'undo', 'redo')
+        waiting = ('next_page', 'previous_page', 'rotate_90', 'flip_horiz')
         self.assertEqual([True] * len(waiting),
                          [self._sensitive(name) for name in waiting],
                          'the book is open, so nothing waits yet')
@@ -128,6 +127,9 @@ class EditorModeTest(_EditorBookTest):
                          [self._sensitive(name) for name in waiting])
         self.assertTrue(self._sensitive('close'),
                         'the book must still be closable from the editor')
+        # The editor's changes are the book's, on the one undo stack.
+        self.assertEqual([True] * 3, [self._sensitive(name) for name in
+                                      ('undo', 'undo_all', 'redo')])
 
         self.window.hide_editor()
         self.assertEqual([True] * len(waiting),

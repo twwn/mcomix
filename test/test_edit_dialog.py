@@ -1813,18 +1813,41 @@ class EditArchiveTest(MComixTest):
         self.panel = self.window._editor_panel
         return pages
 
-    def test_undo_all_asks_before_taking_back_the_windows_changes(self):
-        """Undo all takes back the main window's changes made before the
-        editor opened too: it asks first, saying how many, and takes them
-        back only if the reader says so."""
+    def test_the_window_s_undo_takes_back_the_editor_s_change(self):
+        """Edit → Undo and Redo, and their keys, are not greyed under the
+        editor: the editor's changes are the book's, on the one stack."""
+        before = self._first_page_removed()
+        self.window.uimanager.actions.get_action('undo').activate()
+        self.assertEqual(before, self._pages())
+        self.window.uimanager.actions.get_action('redo').activate()
+        self.assertEqual(before[1:], self._pages())
+
+    def _asked_by(self, undo_all):
+        """Run <undo_all> over a change the window made before the editor
+        opened, check that it asks once and takes nothing back meanwhile,
+        and answer Keep them."""
         pages = self._open_after_a_window_change()
-        self.assertFalse(self.panel.undo_all())
+        undo_all()
         pump()
         self.assertEqual(pages, len(self.window.imagehandler.get_image_files()),
                          'Undo all took the window\'s change back unasked')
         asked = self._undo_questions()
         self.assertEqual(1, len(asked), 'Undo all did not ask once')
         asked[0].emit('response', Response.NO)
+        return pages
+
+    def test_the_window_s_undo_all_asks_as_the_editor_s_does(self):
+        """Edit → Undo all under the editor is the editor's Undo all,
+        which asks before taking back the window's own changes."""
+        self._asked_by(
+            self.window.uimanager.actions.get_action('undo_all').activate)
+        pump()
+
+    def test_undo_all_asks_before_taking_back_the_windows_changes(self):
+        """Undo all takes back the main window's changes made before the
+        editor opened too: it asks first, saying how many, and takes them
+        back only if the reader says so."""
+        pages = self._asked_by(lambda: self.assertFalse(self.panel.undo_all()))
         pump()
         self.assertTrue(self.window.file_actions.can_undo(),
                         'refusing the question took the change back')

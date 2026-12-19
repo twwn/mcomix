@@ -491,7 +491,7 @@ class MainUI:
                    window.file_actions.undo),
             _Entry('undo_all', 'edit-undo', _('Undo a_ll'),
                    _('Takes back every change to the pages that can be undone.'),
-                   window.file_actions.undo_all),
+                   window.undo_all),
             _Entry('redo', 'edit-redo', _('_Redo'),
                    _('Removes again the page the last undo brought back.'),
                    window.file_actions.redo),
@@ -776,15 +776,14 @@ class MainUI:
                      'menu_open_with_popup')
 
     #: What waits while the archive editor's panel has the pages' place:
-    #: turning and transforming the pages, and the window's undo, which
-    #: the editor's own stack stands in for.  Their keys wait too
+    #: turning and transforming the pages.  Their keys wait too
     #: (event._EDITOR_WAITS), and so do Back and Forward
-    #: (set_history_sensitivities()).
+    #: (set_history_sensitivities()).  The window's undo does not: the
+    #: editor's changes are the book's, on the one stack.
     _EDITOR_GREYED = frozenset((
         'next_page', 'previous_page', 'first_page', 'last_page', 'go_to',
         'slideshow', 'rotate_90', 'rotate_180', 'rotate_270', 'flip_horiz',
-        'flip_vert', 'keep_transformation', 'enhance_image',
-        'undo', 'redo', 'undo_all'))
+        'flip_vert', 'keep_transformation', 'enhance_image'))
 
     #: The submenus of the right-click menu that leave out what is
     #: disabled, as its top level does: what can be done to the page it

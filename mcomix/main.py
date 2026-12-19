@@ -1227,6 +1227,16 @@ class MainWindow(Gtk.Window):
         return (panel is not None and panel.get_visible()
                 and focus is not None and focus.is_ancestor(panel))
 
+    def undo_all(self, *args: object) -> None:
+        """Undo all, from the menu or its key: the archive editor's while
+        it is shown, which asks first when it would take back changes
+        made here before it opened (EditPanel.undo_all())."""
+        panel = self._editor_panel
+        if panel is not None and panel.get_visible():
+            panel.undo_all()
+        else:
+            self.file_actions.undo_all()
+
     def editor_shown(self) -> bool:
         """Whether the archive editor's panel has the pages' place."""
         return (self._editor_panel is not None

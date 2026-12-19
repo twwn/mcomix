@@ -34,7 +34,8 @@ _SHELF_KEYS = frozenset((
 #: would act on is under the panel: they turn, scroll and transform the
 #: page on screen, open its menu or lay the page's details over it.
 #: Delete, F2 and CTRL+C are the editor's own keys for its pages, so the
-#: window's actions on the page on screen wait as well.
+#: window's actions on the page on screen wait as well.  The window's undo
+#: keys do not: they take back the editor's changes, which are the book's.
 _EDITOR_WAITS = frozenset((
     *('%s_page%s' % (way, kind)
       for way in ('next', 'previous')
@@ -51,7 +52,6 @@ _EDITOR_WAITS = frozenset((
     'rotate_90', 'rotate_180', 'rotate_270', 'flip_horiz', 'flip_vert',
     'keep_transformation', 'enhance_image',
     'skip_page', 'page_alone', 'library_cover', 'write_turn',
-    'undo', 'redo', 'undo_all',
     'delete', 'delete_permanently', 'rename_page', 'copy_page',
     'osd_panel', 'popup_menu'))
 
@@ -457,7 +457,7 @@ class EventHandler:
 
         manager.register('undo_all',
                          [],
-                         self._window.file_actions.undo_all)
+                         self._window.undo_all)
 
         manager.register('redo',
                          ['<Control>y', '<Control><Shift>z'],
