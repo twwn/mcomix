@@ -76,6 +76,14 @@ class MainWindowFreedTest(MComixTest):
             pump()
         self.assertFreedOnClose(NORMAL_ZIP, edited)
 
+    def test_a_window_whose_enhance_card_was_shown(self):
+        """Enhance image is a panel the window keeps once made, as the
+        editor is, following the pages while it is shown."""
+        def enhanced(window):
+            window.actiongroup.get_action('enhance_image').activate()
+            pump()
+        self.assertFreedOnClose(NORMAL_ZIP, enhanced)
+
     def test_the_title_bar_is_left_to_the_window(self):
         # On Windows GTK draws the title bar itself, in a header bar it
         # makes a child of the window and takes off again only when it

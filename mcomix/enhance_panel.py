@@ -1,23 +1,23 @@
-"""enhance_dialog.py - Image enhancement dialog."""
+"""enhance_panel.py - Enhance image: the brightness, contrast,
+saturation, sharpness and gamma the pages are drawn with, beside a
+histogram of the page as enhanced, in a card the main window lays over a
+corner of its pages, which go on turning under it."""
 
 import math
 
-from gi.repository import GdkPixbuf, Gio, Gtk
+from gi.repository import Gdk, GdkPixbuf, Gio, Gtk
 from . import histogram
 
-from mcomix.dialog import Dialog
 from mcomix import widgets
 from mcomix.preferences import prefs
 from mcomix import image_tools
+from mcomix import page_panel
 from mcomix.i18n import _
-from mcomix.dialog import Response
 
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from mcomix import main
-
-_dialog: "_EnhanceImageDialog | None" = None
 
 
 def _gamma_position(gamma: float) -> float:
@@ -27,48 +27,73 @@ def _gamma_position(gamma: float) -> float:
     return min(1.0, max(-1.0, math.log2(gamma))) if gamma > 0 else -1.0
 
 
-class _EnhanceImageDialog(Dialog):
+class EnhancePanel(page_panel.PagePanel):
 
-    """A Gtk.Dialog which allows modification of the values belonging to
-    an ImageEnhancer.
+    """The controls of the window's ImageEnhancer, in a card over the top
+    start corner of the pages.
+
+    A window of its own stood, on Wayland, in the middle of the main
+    window: over the page whose colours it changed.  The card covers a
+    corner, which for an upright page in a wide window is the ground
+    beside it, the leave-fullscreen button and the page details' box
+    having the end corners.  It is drawn on the window's own ground, not
+    as a translucent OSD, which would darken the page beside it that it
+    is there to judge.
     """
+
+    covers_pages = False
+
+    #: Pixels between the card and the edges of the pages, as the OSD's
+    #: box and the leave-fullscreen button keep.
+    _MARGIN = 12
 
     #: The longest side of the page the histogram is counted on.
     _HISTOGRAM_SOURCE_SIZE = 512
 
     def __init__(self, window: "main.MainWindow") -> None:
-        super().__init__(title=_('Enhance image'), transient_for=window)
-
-        self._window = window
-
-        neutral = Gtk.Button.new_with_mnemonic(_('R_eset'))
-        neutral.set_tooltip_text(_('Show the pages as they are, without enhancement.'))
-        neutral.connect('clicked', self._reset)
-        self._button_row.append(neutral)
-        revert = Gtk.Button.new_with_mnemonic(_('_Revert'))
-        revert.set_tooltip_text(_('Go back to the saved values.'))
-        self.add_action_widget(revert, Response.REJECT)
-        save = Gtk.Button.new_with_mnemonic(_('_Save'))
-        save.set_tooltip_text(_('Save the selected values as default for future files.'))
-        self.add_action_widget(save, Response.APPLY)
-        self.add_button(_('_OK'), Response.OK)
-
-        self.set_resizable(False)
-        self.connect('response', self._response)
-        self.set_default_response(Response.OK)
+        super().__init__(window)
+        self.set_halign(Gtk.Align.START)
+        self.set_valign(Gtk.Align.START)
+        self.set_margin_top(self._MARGIN)
+        self.set_margin_start(self._MARGIN)
+        self.set_margin_bottom(self._MARGIN)
 
         self._enhancer = window.enhancer
         self._block = False
 
+        card = Gtk.Box.new(Gtk.Orientation.VERTICAL, 10)
+        widgets.set_border(card, 6)
+        frame = Gtk.Frame(child=card)
+        self.append(frame)
+        # Escape closes the card while the keyboard is in it, before the
+        # panel hands what is left to the window, whose Escape leaves
+        # fullscreen.
+        escape = Gtk.EventControllerKey()
+        escape.connect('key-pressed', self._key_pressed)
+        frame.add_controller(escape)
+
+        title_row = Gtk.Box.new(Gtk.Orientation.HORIZONTAL, 6)
+        title = Gtk.Label(label=_('Enhance image'), xalign=0, hexpand=True)
+        title.add_css_class('heading')
+        title_row.append(title)
+        close = Gtk.Button.new_from_icon_name('window-close-symbolic')
+        close.add_css_class('flat')
+        close.set_tooltip_text(_('Close'))
+        close.connect('clicked', self._close)
+        title_row.append(close)
+        card.append(title_row)
+        # The controls are as tall as they need, unless the pages are
+        # shorter: then they scroll under the title rather than running
+        # over the statusbar and out of the window.
         vbox = Gtk.Box.new(Gtk.Orientation.VERTICAL, 10)
-        widgets.set_border(self, 4)
-        widgets.set_border(vbox, 6)
-        self.get_content_area().append(vbox)
+        card.append(Gtk.ScrolledWindow(
+            child=vbox, hscrollbar_policy=Gtk.PolicyType.NEVER,
+            propagate_natural_height=True, propagate_natural_width=True))
 
         # A Gtk.Image draws whatever it is given at an icon size; a
         # picture draws it at its own.
         self._hist_image = Gtk.Picture()
-        # Drawn at its own size, however far the dialog is widened.
+        # Drawn at its own size, however wide the card is.
         self._hist_image.set_content_fit(Gtk.ContentFit.SCALE_DOWN)
         self._hist_image.set_size_request(262, 170)
         widgets.pack(vbox, self._hist_image, True, True, 0)
@@ -126,6 +151,27 @@ class _EnhanceImageDialog(Dialog):
         widgets.pack(vbox, self._invert_color_button, False, False, 2)
         self._invert_color_button.connect('toggled', self._change_values)
 
+        buttons = Gtk.Box.new(Gtk.Orientation.HORIZONTAL, 6)
+        buttons.set_halign(Gtk.Align.END)
+        for label, tooltip, clicked in (
+                (_('R_eset'),
+                 _('Show the pages as they are, without enhancement.'),
+                 self._reset),
+                (_('_Revert'), _('Go back to the saved values.'),
+                 self._revert),
+                (_('_Save'),
+                 _('Save the selected values as default for future files.'),
+                 self._save)):
+            button = Gtk.Button.new_with_mnemonic(label)
+            button.set_tooltip_text(tooltip)
+            button.connect('clicked', clicked)
+            buttons.append(button)
+        vbox.append(buttons)
+
+    def opened(self) -> None:
+        """The window is about to show the card: its controls stand at
+        the enhancements in force, whoever set them meanwhile, and it
+        follows the pages and the enhancer until it is hidden."""
         self._block = True
         self._brightness_scale.set_value(self._enhancer.brightness - 1)
         self._contrast_scale.set_value(self._enhancer.contrast - 1)
@@ -142,31 +188,38 @@ class _EnhanceImageDialog(Dialog):
         self._window.filehandler.file_closed += self._on_book_close
         self._window.page_changed += self._on_page_change
         self._enhancer.signal_update += self._follow_enhancer
-        # 'unrealize' rather than 'destroy', which GTK4 emits only when
-        # the last reference to the window goes - whenever Python's
-        # collector gets round to it, not when the window is closed.
-        self.connect('unrealize', self._stop_following)
         self._on_page_change()
 
-        self.set_visible(True)
-
-    def _stop_following(self, *args: object) -> None:
-        """Stop hearing about the book, which a closed dialog shows nothing of.
-
-        The callbacks hold the dialog only weakly, but a destroyed dialog
-        is not collected, and one left listening would go on drawing a
-        histogram for every page turned, once for each time it had been
-        opened.
-        """
+    def closed(self) -> None:
+        """Stop hearing about the book, which a hidden card shows nothing
+        of: one left listening would go on drawing a histogram for every
+        page turned."""
         self._window.imagehandler.page_available -= self._on_page_available
         self._window.filehandler.file_closed -= self._on_book_close
         self._window.page_changed -= self._on_page_change
         self._enhancer.signal_update -= self._follow_enhancer
 
+    def take_keyboard(self) -> None:
+        """Put the keyboard on the first slider, which its arrow keys
+        then move."""
+        self._brightness_scale.grab_focus()
+
+    def _key_pressed(self, controller: Gtk.EventControllerKey, keyval: int,
+                     keycode: int, state: Gdk.ModifierType) -> bool:
+        if keyval == Gdk.KEY_Escape and not state & (
+                Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK
+                | Gdk.ModifierType.ALT_MASK):
+            self._close()
+            return Gdk.EVENT_STOP
+        return Gdk.EVENT_PROPAGATE
+
+    def _close(self, *args: object) -> None:
+        self._window.hide_panel(EnhancePanel)
+
     def _follow_enhancer(self) -> None:
         """Show what the enhancer holds, whoever changed it.
 
-        Ctrl+I inverts the colours without the dialog; its checkbox
+        Ctrl+I inverts the colours without the card; its checkbox
         would otherwise go on saying they were not, and the next move of
         any control would set them back from it.
         """
@@ -207,14 +260,14 @@ class _EnhanceImageDialog(Dialog):
             self._on_page_change()
 
     def draw_histogram(self, pixbuf: GdkPixbuf.Pixbuf) -> None:
-        """Draw a histogram representing <pixbuf> in the dialog."""
+        """Draw a histogram representing <pixbuf> in the card."""
         histogram_pixbuf = histogram.draw_histogram(
             pixbuf, logarithmic=prefs['histogram logarithmic'])
         self._hist_image.set_paintable(
             image_tools.pixbuf_to_texture(histogram_pixbuf))
 
     def clear_histogram(self) -> None:
-        """Clear the histogram in the dialog."""
+        """Clear the histogram in the card."""
         self._hist_image.set_paintable(None)
 
     def _change_values(self, *args: object) -> None:
@@ -239,26 +292,24 @@ class _EnhanceImageDialog(Dialog):
             self._enhancer.invert_color)
         self._enhancer.signal_update()
 
-    def _response(self, dialog: Dialog, response: int) -> None:
+    def _save(self, *args: object) -> None:
+        """Keep the values for the books opened from now on, and for the
+        next start."""
+        self._change_values()
+        prefs['brightness'] = self._enhancer.brightness
+        prefs['contrast'] = self._enhancer.contrast
+        prefs['saturation'] = self._enhancer.saturation
+        prefs['sharpness'] = self._enhancer.sharpness
+        prefs['gamma'] = self._enhancer.gamma
+        prefs['auto contrast'] = self._enhancer.autocontrast
+        prefs['invert color'] = self._enhancer.invert_color
 
-        if response in [Response.OK, Response.DELETE_EVENT]:
-            _close_dialog()
-
-        elif response == Response.APPLY:
-            self._change_values(self)
-            prefs['brightness'] = self._enhancer.brightness
-            prefs['contrast'] = self._enhancer.contrast
-            prefs['saturation'] = self._enhancer.saturation
-            prefs['sharpness'] = self._enhancer.sharpness
-            prefs['gamma'] = self._enhancer.gamma
-            prefs['auto contrast'] = self._enhancer.autocontrast
-            prefs['invert color'] = self._enhancer.invert_color
-
-        elif response == Response.REJECT:
-            self._show_values(prefs['brightness'], prefs['contrast'],
-                              prefs['saturation'], prefs['sharpness'],
-                              prefs['auto contrast'], prefs['invert color'],
-                              prefs['gamma'])
+    def _revert(self, *args: object) -> None:
+        """Go back to the values last saved."""
+        self._show_values(prefs['brightness'], prefs['contrast'],
+                          prefs['saturation'], prefs['sharpness'],
+                          prefs['auto contrast'], prefs['invert color'],
+                          prefs['gamma'])
 
     def _reset(self, *args: object) -> None:
         """Take every enhancement off, without saving: "Revert" goes
@@ -279,26 +330,16 @@ class _EnhanceImageDialog(Dialog):
         self._autocontrast_button.set_active(autocontrast)
         self._invert_color_button.set_active(invert_color)
         self._block = False
-        self._change_values(self)
+        self._change_values()
 
 
-def open_dialog(action: Gio.SimpleAction, window: "main.MainWindow") -> None:
-    """Create and display the (singleton) image enhancement dialog."""
-    global _dialog
-
-    if _dialog is None:
-        _dialog = _EnhanceImageDialog(window)
+def toggle(action: Gio.SimpleAction, window: "main.MainWindow") -> None:
+    """Enhance image…, E: show the card over the pages, or hide it if it
+    is shown, so that the key toggles it."""
+    if window.panel_shown(EnhancePanel) is not None:
+        window.hide_panel(EnhancePanel)
     else:
-        _dialog.present()
-
-
-def _close_dialog(*args: object) -> None:
-    """Destroy the image enhancement dialog."""
-    global _dialog
-
-    if _dialog is not None:
-        _dialog.destroy()
-        _dialog = None
+        window.show_panel(EnhancePanel)
 
 
 # vim: expandtab:sw=4:ts=4

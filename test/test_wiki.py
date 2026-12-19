@@ -21,7 +21,7 @@ from mcomix import constants
 from mcomix import edit_comment_area
 from mcomix import edit_image_area
 from mcomix import edit_panel
-from mcomix import enhance_dialog
+from mcomix import enhance_panel
 from mcomix import file_actions
 from mcomix import preferences
 from mcomix import preferences_dialog
@@ -226,7 +226,7 @@ class ManualTest(unittest.TestCase):
         file_actions: ('Go on editing', 'Close the book'),
         edit_image_area: ('Remove from archive',),
         edit_comment_area: ('Remove from archive',),
-        enhance_dialog: ('Automatically adjust contrast',
+        enhance_panel: ('Automatically adjust contrast',
                          'Invert image colors', 'Revert'),
     }
 

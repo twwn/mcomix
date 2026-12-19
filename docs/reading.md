@@ -289,7 +289,7 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 
 ## Enhancing the image
 
-"Image → Enhance image…", the E key, sets brightness, contrast, saturation, sharpness and gamma, beside a histogram of the page as enhanced.
+"Image → Enhance image…", the E key, sets brightness, contrast, saturation, sharpness and gamma, beside a histogram of the page as enhanced. They are in a card over the top left corner of the pages, which still turn under it. E again, Escape or its close button hides it. Its arrow keys move the slider that has the keyboard; the window's other keys still work.
 
 - Gamma runs from 0.5 to 2. Above 1 it lightens the middle tones, below 1 it darkens them. Black and white stay as they are.
 - "Automatically adjust contrast" stretches each colour band to the page.
@@ -297,7 +297,7 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 - Changes show at once on the pages, thumbnails, magnifying lens and library covers, for every book, until MComix closes.
 - "Reset" takes every enhancement off, without saving.
 - "Logarithmic scale" draws the histogram so that colours few pixels have still show.
-- "Save" keeps the values for the next start; "Revert" goes back to the saved ones; "OK" closes the dialog.
+- "Save" keeps the values for the next start; "Revert" goes back to the saved ones.
 - CTRL+I is kept for the next start straight away.
 
 ## Rotating and flipping

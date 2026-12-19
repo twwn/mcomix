@@ -1,25 +1,25 @@
-"""The Enhance image dialog, which draws a histogram of the page shown."""
+"""Enhance image, a card over the pages, which draws a histogram of the
+page shown."""
 
 from unittest import mock
 
 from PIL import Image
-from gi.repository import Gtk
+from gi.repository import Gdk, Gtk
 
-from . import MComixTest, children, pump, wait_for
+from . import MComixTest, descendants, pump, wait_for
 
-from mcomix import enhance_dialog
+from mcomix import enhance_panel
 from mcomix import histogram
 from mcomix import image_tools
-from mcomix.dialog import Response
 from mcomix.preferences import prefs
 
 
-class EnhanceDialogTest(MComixTest):
+class EnhancePanelTest(MComixTest):
 
     def setUp(self):
         super().setUp()
         self.open_main_window_on_a_book()
-        # The page itself, not only the list of pages: the dialog draws
+        # The page itself, not only the list of pages: the card draws
         # no histogram for a page still being extracted, and a slow
         # runner reaches the tests before the extraction has finished.
         self.assertTrue(wait_for(
@@ -27,15 +27,57 @@ class EnhanceDialogTest(MComixTest):
         pump()
 
     def tearDown(self):
-        enhance_dialog._close_dialog()
+        self._closed()
         self.close_main_window()
         super().tearDown()
 
     def _opened(self):
-        """Open the dialog over the window, and return it once shown."""
-        enhance_dialog.open_dialog(None, self.window)
+        """Show the card over the pages, and return it once shown."""
+        panel = self.window.show_panel(enhance_panel.EnhancePanel)
         pump()
-        return enhance_dialog._dialog
+        return panel
+
+    def _closed(self):
+        self.window.hide_panel(enhance_panel.EnhancePanel)
+        pump()
+
+    def _toggled(self):
+        self.window.actiongroup.get_action('enhance_image').activate()
+        pump()
+        return self.window.panel_shown(enhance_panel.EnhancePanel)
+
+    def test_e_shows_the_card_over_the_pages_and_hides_it(self):
+        panel = self._toggled()
+        self.assertIsInstance(panel, enhance_panel.EnhancePanel)
+        self.assertIsNone(self.window.covering_panel(),
+                          'the card took the pages\' place')
+        self.assertIs(panel._brightness_scale, self.window.get_focus())
+        self.assertIsNone(self._toggled())
+
+    def test_a_click_on_the_pages_gives_them_the_keyboard_back(self):
+        panel = self._opened()
+        self.assertTrue(self.window.panel_has_keyboard())
+        click = mock.Mock()
+        click.get_current_button.return_value = 1
+        click.get_current_event_state.return_value = Gdk.ModifierType(0)
+        self.window.event_handler.mouse_press_event(click, 1, 10.0, 10.0)
+        self.assertFalse(self.window.panel_has_keyboard())
+        self.assertTrue(panel.get_visible())
+
+    def test_escape_in_the_card_closes_it(self):
+        panel = self._opened()
+        self.assertEqual(Gdk.EVENT_STOP, panel._key_pressed(
+            None, Gdk.KEY_Escape, 0, Gdk.ModifierType(0)))
+        self.assertIsNone(self.window.panel_shown(enhance_panel.EnhancePanel))
+
+    def test_the_card_goes_under_the_archive_editor(self):
+        panel = self._opened()
+        self.window.show_editor()
+        pump()
+        self.assertFalse(panel.get_visible())
+        self.assertFalse(self.window.actiongroup.get_action(
+            'enhance_image').get_sensitive())
+        self.window.hide_editor()
 
     def _histograms_drawn_turning_a_page(self):
         with mock.patch.object(histogram, 'draw_histogram',
@@ -43,32 +85,30 @@ class EnhanceDialogTest(MComixTest):
             self.turn_page()
         return drawn.call_count
 
-    def test_an_open_dialog_draws_the_page_turned_to(self):
+    def test_an_open_card_draws_the_page_turned_to(self):
         self._opened()
         self.assertEqual(1, self._histograms_drawn_turning_a_page())
 
-    def test_the_histogram_is_not_enlarged_with_the_dialog(self):
-        self._opened()
+    def test_the_histogram_is_not_enlarged_with_the_card(self):
         self.assertEqual(Gtk.ContentFit.SCALE_DOWN,
-                         enhance_dialog._dialog._hist_image.get_content_fit())
+                         self._opened()._hist_image.get_content_fit())
 
-    def test_a_closed_dialog_draws_nothing_for_a_page_turned_to(self):
-        """A dialog closed with OK was destroyed but stayed listening, and
-        drew a histogram for every page turned for the rest of the
-        session: one more for each time it had been opened."""
+    def test_a_closed_card_draws_nothing_for_a_page_turned_to(self):
+        """The dialog it was, closed with OK, was destroyed but stayed
+        listening, and drew a histogram for every page turned for the rest
+        of the session: one more for each time it had been opened."""
         for _time in range(2):
             self._opened()
-            enhance_dialog._dialog.response(Response.OK)
-            pump()
+            self._closed()
         self.assertEqual(0, self._histograms_drawn_turning_a_page())
 
         self._opened()
         self.assertEqual(1, self._histograms_drawn_turning_a_page())
 
-    def test_ctrl_i_with_the_dialog_open_is_not_undone_by_a_slider(self):
+    def test_ctrl_i_with_the_card_open_is_not_undone_by_a_slider(self):
         """Ctrl+I inverts the colours through an action of its own; the
-        dialog's checkbox did not follow it, and the next move of any
-        slider set the colours back from the checkbox."""
+        checkbox did not follow it, and the next move of any slider set
+        the colours back from the checkbox."""
         dialog = self._opened()
         self.window.actiongroup.get_action('invert_color').activate()
         pump()
@@ -78,21 +118,22 @@ class EnhanceDialogTest(MComixTest):
         pump()
         self.assertTrue(self.window.enhancer.invert_color)
 
-    def test_the_dialog_follows_the_enhancer_only_while_it_is_open(self):
+    def test_the_card_follows_the_enhancer_only_while_it_is_shown(self):
+        """And shows what was set meanwhile once it is shown again."""
         dialog = self._opened()
-        dialog.response(Response.OK)
-        pump()
+        self._closed()
         self.window.actiongroup.get_action('invert_color').activate()
         pump()
         self.assertFalse(dialog._invert_color_button.get_active())
+        self._opened()
+        self.assertTrue(dialog._invert_color_button.get_active())
 
 
-    def test_ticking_invert_in_the_dialog_lets_ctrl_i_take_it_off(self):
+    def test_ticking_invert_in_the_card_lets_ctrl_i_take_it_off(self):
         """The checkbox inverted the colours and left Ctrl+I's action
         off, so the next Ctrl+I turned it on over colours that were
         inverted already, and nothing changed on screen."""
-        self._opened()
-        enhance_dialog._dialog._invert_color_button.set_active(True)
+        self._opened()._invert_color_button.set_active(True)
         pump()
         self.assertTrue(self.window.enhancer.invert_color)
         self.window.actiongroup.get_action('invert_color').activate()
@@ -105,7 +146,7 @@ class EnhanceDialogTest(MComixTest):
         dialog._invert_color_button.set_active(True)
         pump()
         self.assertEqual(1.0, prefs['brightness'])
-        dialog.response(Response.APPLY)
+        dialog._save()
         pump()
         self.assertEqual(1.5, prefs['brightness'])
         self.assertTrue(prefs['invert color'])
@@ -127,7 +168,7 @@ class EnhanceDialogTest(MComixTest):
         pump()
         self.assertEqual((1.25, 0.5, 1.75), (
             enhancer.contrast, enhancer.saturation, enhancer.sharpness))
-        dialog.response(Response.APPLY)
+        dialog._save()
         pump()
         self.assertEqual((1.25, 0.5, 1.75, True), (
             prefs['contrast'], prefs['saturation'], prefs['sharpness'],
@@ -136,7 +177,7 @@ class EnhanceDialogTest(MComixTest):
         pump()
         self.assertTrue(dialog._contrast_scale.get_sensitive())
 
-    def test_the_dialog_opens_at_the_enhancements_in_force(self):
+    def test_the_card_opens_at_the_enhancements_in_force(self):
         """The sliders show what the page is drawn with, and moving one
         leaves the others' enhancements as they were."""
         enhancer = self.window.enhancer
@@ -168,19 +209,19 @@ class EnhanceDialogTest(MComixTest):
             pump()
             self.assertEqual(gamma, self.window.enhancer.gamma)
         dialog._gamma_scale.set_value(1.0)
-        dialog.response(Response.APPLY)
+        dialog._save()
         pump()
         self.assertEqual(2.0, prefs['gamma'])
 
     def test_revert_goes_back_to_the_values_last_saved(self):
         dialog = self._opened()
         dialog._brightness_scale.set_value(0.5)
-        dialog.response(Response.APPLY)
+        dialog._save()
         dialog._brightness_scale.set_value(-0.5)
         dialog._invert_color_button.set_active(True)
         pump()
         self.assertEqual(0.5, self.window.enhancer.brightness)
-        dialog.response(Response.REJECT)
+        dialog._revert()
         pump()
         self.assertEqual(1.5, self.window.enhancer.brightness)
         self.assertEqual(0.5, dialog._brightness_scale.get_value())
@@ -196,11 +237,12 @@ class EnhanceDialogTest(MComixTest):
         dialog._brightness_scale.set_value(0.5)
         dialog._autocontrast_button.set_active(True)
         dialog._gamma_scale.set_value(-1.0)
-        dialog.response(Response.APPLY)
+        dialog._save()
         dialog._invert_color_button.set_active(True)
         pump()
-        reset, = [button for button in children(dialog._button_row)
-                  if button.get_label() == 'R_eset']
+        reset, = [button for button in descendants(dialog)
+                  if isinstance(button, Gtk.Button)
+                  and button.get_label() == 'R_eset']
         reset.emit('clicked')
         pump()
         enhancer = self.window.enhancer
@@ -219,10 +261,10 @@ class EnhanceDialogTest(MComixTest):
 
 
     def _drawn(self, change):
-        self._opened()
+        panel = self._opened()
         with mock.patch.object(histogram, 'draw_histogram',
                                wraps=histogram.draw_histogram) as drawn:
-            change(enhance_dialog._dialog)
+            change(panel)
             pump()
         return drawn
 

@@ -11,7 +11,7 @@ from mcomix import bookmark_menu
 from mcomix import move_menu
 from mcomix import openwith_menu
 from mcomix import edit_panel
-from mcomix import enhance_dialog
+from mcomix import enhance_panel
 from mcomix import preferences_dialog
 from mcomix import recent
 from mcomix import dialog_handler
@@ -642,7 +642,7 @@ class MainUI:
             _Entry('edit_archive', 'document-edit-symbolic', _('_Edit archive…'), _('Opens the archive editor.'),
                    edit_panel.open_editor),
             _Entry('open', 'document-open', _('_Open…'), None, file_chooser_main_dialog.open_main_filechooser_dialog),
-            _Entry('enhance_image', 'mcomix-enhance-image', _('Enha_nce image…'), None, enhance_dialog.open_dialog)], window)
+            _Entry('enhance_image', 'mcomix-enhance-image', _('Enha_nce image…'), None, enhance_panel.toggle)], window)
 
         self._actions.add_with_data([
             _Entry('library', 'mcomix-library', _('_Library…'), None, library_main_dialog.open_dialog)], window)

@@ -753,6 +753,11 @@ class EventHandler:
             # click on the page area turns nothing, and starts no drag of
             # the book.
             return
+        if self._window.panel_has_keyboard():
+            # A click on the pages beside a card such as Enhance image's
+            # gives the keyboard back to them: the arrow keys scroll and
+            # turn again rather than moving the card's slider.
+            self._window.set_focus(None)
         button = gesture.get_current_button()
         state = gesture.get_current_event_state()
 

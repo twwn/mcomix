@@ -177,9 +177,6 @@ class MainWindowDialogsFreedTest(MComixTest):
             lambda dialog: (dialog.browser, dialog.browser.grid,
                             dialog.browser.listing))
 
-    def test_enhance_image(self):
-        self.assertFreedOnClose(self._ui_action('enhance_image'))
-
     def test_library(self):
         self.assertFreedOnClose(self._ui_action('library'))
 
