@@ -557,9 +557,12 @@ class MainWindow(Gtk.Window):
         for preference, action, widget_list in self._toggle_list:
             self.actiongroup.get_action(action).set_sensitive(sensitive)
 
-    def _update_toggles_visibility(self) -> None:
-        """Update each "toggle" widget visibility."""
+    def _update_toggles_visibility(self, *only: str) -> None:
+        """Update each "toggle" widget visibility, or only that of the
+        widgets of the preferences named."""
         for preference, action, widget_list in self._toggle_list:
+            if only and preference not in only:
+                continue
             should_be_visible = self._should_toggle_be_visible(preference)
             for widget in widget_list:
                 # No change in visibility?
@@ -1287,7 +1290,7 @@ class MainWindow(Gtk.Window):
         panel.opened()
         panel.set_visible(True)
         panel.take_keyboard()
-        self._update_toggles_visibility()
+        self._update_thumbnails_visibility()
         self.uimanager.set_sensitivities()
         return panel
 
@@ -1297,8 +1300,15 @@ class MainWindow(Gtk.Window):
         if panel is None:
             return
         self._hide(panel)
-        self._update_toggles_visibility()
+        self._update_thumbnails_visibility()
         self.uimanager.set_sensitivities()
+
+    def _update_thumbnails_visibility(self) -> None:
+        """Show the thumbnails, or hide them, as a panel shown or hidden
+        over the pages leaves them room.  The other toggled widgets stay
+        as they are: the scrollbars, set to their preference here, came
+        up for a page that fits until the pages were drawn again."""
+        self._update_toggles_visibility('show thumbnails')
 
     def _hide(self, panel: page_panel.PagePanel) -> None:
         if panel.holds_keyboard():

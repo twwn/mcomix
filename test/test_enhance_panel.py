@@ -85,6 +85,25 @@ class EnhancePanelTest(MComixTest):
             self.turn_page()
         return drawn.call_count
 
+    def test_the_card_shown_or_hidden_shows_no_scrollbars(self):
+        """Showing or hiding the card put up both scrollbars, for a page
+        that fits, until the pages were drawn again for the room they
+        had lost: bars flashed along the bottom and the end of the
+        pages."""
+        prefs['show scrollbar'] = True
+        self.window.draw_image()
+        pump()
+        scrollbars = self.window._scroll
+        self.assertEqual([False, False],
+                         [bar.get_visible() for bar in scrollbars])
+        self.window.show_panel(enhance_panel.EnhancePanel)
+        self.assertEqual([False, False],
+                         [bar.get_visible() for bar in scrollbars])
+        pump()
+        self.window.hide_panel(enhance_panel.EnhancePanel)
+        self.assertEqual([False, False],
+                         [bar.get_visible() for bar in scrollbars])
+
     def test_an_open_card_draws_the_page_turned_to(self):
         self._opened()
         self.assertEqual(1, self._histograms_drawn_turning_a_page())
