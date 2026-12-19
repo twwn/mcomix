@@ -28,33 +28,6 @@ _SHELF_KEYS = frozenset((
     Gdk.KEY_KP_Page_Down, Gdk.KEY_Return, Gdk.KEY_KP_Enter,
     Gdk.KEY_ISO_Enter, Gdk.KEY_space, Gdk.KEY_KP_Space))
 
-#: The key actions that do nothing while the archive editor's panel has
-#: the pages' place, by the names keybindings.py knows them by.  Their
-#: menu entries are greyed then (ui.MainUI._EDITOR_GREYED), and what they
-#: would act on is under the panel: they turn, scroll and transform the
-#: page on screen, open its menu or lay the page's details over it.
-#: Delete, F2 and CTRL+C are the editor's own keys for its pages, so the
-#: window's actions on the page on screen wait as well.  The window's undo
-#: keys do not: they take back the editor's changes, which are the book's.
-_EDITOR_WAITS = frozenset((
-    *('%s_page%s' % (way, kind)
-      for way in ('next', 'previous')
-      for kind in ('', '_singlestep', '_dynamic', '_singlestep_dynamic',
-                   '_ff', '_ff_dynamic')),
-    'first_page', 'last_page', 'go_to', 'go_back', 'go_forward',
-    'random_page', 'slideshow',
-    *('scroll_%s' % where
-      for where in ('down', 'up', 'left', 'right', 'middle',
-                    'left_bottom', 'middle_bottom', 'right_bottom',
-                    'left_middle', 'right_middle',
-                    'left_top', 'middle_top', 'right_top')),
-    'smart_scroll_down', 'smart_scroll_up',
-    'rotate_90', 'rotate_180', 'rotate_270', 'flip_horiz', 'flip_vert',
-    'keep_transformation', 'enhance_image',
-    'skip_page', 'page_alone', 'library_cover', 'write_turn',
-    'delete', 'delete_permanently', 'rename_page', 'copy_page',
-    'osd_panel', 'popup_menu'))
-
 
 def is_swap_gesture(state: Gdk.ModifierType) -> bool:
     """Whether <state> is the modifiers a swap is asked for with."""
@@ -622,10 +595,11 @@ class EventHandler:
         # up to the Shelf, which hands it to shortcut_key_press().
         if self._window.shelf_search_has_focus():
             return Gdk.EVENT_PROPAGATE
-        # So is a key pressed in the archive editor's panel the panel's
-        # first: what its lists and buttons leave comes back up to the
-        # panel, which hands it to shortcut_key_press(), as CTRL+Q.
-        if self._window.editor_has_focus():
+        # So is a key pressed in a panel over the pages, such as the
+        # archive editor's, the panel's first: what its lists and buttons
+        # leave comes back up to the panel, which hands it to
+        # shortcut_key_press(), as CTRL+Q (page_panel.PagePanel).
+        if self._window.panel_has_keyboard():
             return Gdk.EVENT_PROPAGATE
         return self.shortcut_key_press(controller, keyval, keycode, state)
 
@@ -687,9 +661,8 @@ class EventHandler:
                 # what it is bound to, as it lets go of a selection
                 # anywhere else: leaving fullscreen, or quitting.
                 self._window.clear_selection()
-            elif not (self._window.editor_shown()
-                      and manager.action_for((accel_keyval, modifiers))
-                      in _EDITOR_WAITS):
+            elif (manager.action_for((accel_keyval, modifiers))
+                  not in self._window.panels_wait()):
                 manager.execute((accel_keyval, modifiers))
 
         # ----------------------------------------------------------------
@@ -737,9 +710,9 @@ class EventHandler:
         The middle button is the magnifying lens, and the wheel belongs to
         whatever is under it while the lens is up.
         """
-        if self._window.editor_shown():
-            # The archive editor has the pages' place: the wheel turns
-            # nothing under it.
+        if self._window.covering_panel() is not None:
+            # A panel such as the archive editor's has the pages' place:
+            # the wheel turns nothing under it.
             return Gdk.EVENT_PROPAGATE
         state = controller.get_current_event_state()
         if state & Gdk.ModifierType.BUTTON2_MASK:
@@ -800,9 +773,10 @@ class EventHandler:
         # root window to give them in.  Both the press and the release are
         # measured against it, and the page area does not move under the
         # pointer while it scrolls, so the comparisons still hold.
-        if self._window.editor_shown():
-            # The archive editor has the pages' place: a click on the page
-            # area turns nothing, and starts no drag of the book.
+        if self._window.covering_panel() is not None:
+            # A panel such as the archive editor's has the pages' place: a
+            # click on the page area turns nothing, and starts no drag of
+            # the book.
             return
         button = gesture.get_current_button()
         state = gesture.get_current_event_state()
@@ -862,8 +836,8 @@ class EventHandler:
                             x: float, y: float) -> None:
         """Handle mouse button release events on the main layout area."""
 
-        if self._window.editor_shown():
-            # Nothing was pressed on the book while the editor had it.
+        if self._window.covering_panel() is not None:
+            # Nothing was pressed on the book while a panel had its place.
             return
         button = gesture.get_current_button()
         state = gesture.get_current_event_state()

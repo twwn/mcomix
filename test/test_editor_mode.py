@@ -211,10 +211,10 @@ class EditorModeTest(_EditorBookTest):
         pump()
         self.panel._image_area._grid.grab_focus()
         pump()
-        self.assertTrue(self.window.editor_has_focus())
+        self.assertTrue(self.window.panel_has_keyboard())
 
         self.window.hide_editor()
-        self.assertFalse(self.window.editor_has_focus())
+        self.assertFalse(self.window.panel_has_keyboard())
 
 
 class EditorFolderBookTest(_EditorBookTest):

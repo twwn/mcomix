@@ -303,7 +303,7 @@ class LongSaveTest(MComixTest):
     def test_save_as_from_the_editor_can_be_cancelled_as_well(self):
         self.window.file_actions.forget_changes()
         edit_panel.open_editor(None, self.window)
-        editor = self.window._editor_panel
+        editor = self.window.built_panel(edit_panel.EditPanel)
         self.assertIsNotNone(editor)
         self.addCleanup(self.window.hide_editor)
         target = os.path.join(self.shelf, 'copy.cbz')

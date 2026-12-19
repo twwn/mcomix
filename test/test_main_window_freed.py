@@ -70,7 +70,7 @@ class MainWindowFreedTest(MComixTest):
         def edited(window):
             edit_panel.open_editor(None, window)
             pump()
-            window._editor_panel.load_original_files()
+            window.built_panel(edit_panel.EditPanel).load_original_files()
             window.hide_editor()
             edit_panel.open_editor(None, window)
             pump()

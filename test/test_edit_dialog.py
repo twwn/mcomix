@@ -28,13 +28,11 @@ from mcomix import constants
 from mcomix import edit_comment_area
 from mcomix import edit_image_area
 from mcomix import edit_panel
-from mcomix import event
 from mcomix import keybindings
 from mcomix import page_marks
 from mcomix import rename_dialog
 from mcomix import thumbnail_list
 from mcomix import thumbnail_tools
-from mcomix import ui
 from mcomix import widgets
 from mcomix import message_dialog
 from mcomix.dialog import Response
@@ -66,7 +64,7 @@ class EditArchiveTest(MComixTest):
         # place in the window and lists the book's pages once they are read.
         edit_panel.open_editor(None, self.window)
         pump()
-        self.panel = self.window._editor_panel
+        self.panel = self.window.built_panel(edit_panel.EditPanel)
 
     def tearDown(self):
         self.window.hide_editor()
@@ -132,13 +130,13 @@ class EditArchiveTest(MComixTest):
         edit_panel.open_editor(None, self.window)
         pump()
         self.assertTrue(self.window.editor_shown())
-        self.assertTrue(self.window.editor_has_focus())
+        self.assertTrue(self.window.panel_has_keyboard())
 
     def test_the_keyboard_is_on_the_editor_as_it_opens(self):
         """The editor's keys, Escape among them, reach its panel only
         while the focus is inside it: it has the focus as it opens, so
         Escape closes it without a click on a page first."""
-        self.assertTrue(self.window.editor_has_focus(),
+        self.assertTrue(self.window.panel_has_keyboard(),
                         'nothing in the editor had the keyboard')
 
     def _key(self, keyval, state=Gdk.ModifierType(0)):
@@ -150,7 +148,7 @@ class EditArchiveTest(MComixTest):
         controller = _PanelKeys(self.panel)
         answer = self.window.event_handler.key_press_event(
             controller, typed, keycode, state)
-        if answer == Gdk.EVENT_PROPAGATE and self.window.editor_has_focus():
+        if answer == Gdk.EVENT_PROPAGATE and self.window.panel_has_keyboard():
             self.panel._key_left(controller, typed, keycode, state)
         pump()
         return answer
@@ -165,8 +163,8 @@ class EditArchiveTest(MComixTest):
                         .get_sensitive(), 'Back had no page to go to')
         edit_panel.open_editor(None, self.window)
         pump()
-        self.panel = self.window._editor_panel
-        self.assertTrue(self.window.editor_has_focus())
+        self.panel = self.window.built_panel(edit_panel.EditPanel)
+        self.assertTrue(self.window.panel_has_keyboard())
 
     def test_the_window_s_page_keys_wait_under_the_editor(self):
         """A key whose menu entry the editor greys does nothing while it has
@@ -206,9 +204,9 @@ class EditArchiveTest(MComixTest):
         knows: a name of either list that the other lacks is one that
         drifted."""
         bindings = set(keybindings.BINDING_INFO)
-        self.assertLessEqual(event._EDITOR_WAITS, bindings)
-        self.assertLessEqual(ui.MainUI._EDITOR_GREYED & bindings,
-                             event._EDITOR_WAITS)
+        self.assertLessEqual(edit_panel.EditPanel.waits, bindings)
+        self.assertLessEqual(edit_panel.EditPanel.greys & bindings,
+                             edit_panel.EditPanel.waits)
 
     def _thumbnails_shown(self):
         """Wait until every page in the editor has its thumbnail, and
@@ -239,7 +237,7 @@ class EditArchiveTest(MComixTest):
                                         'thumbnail', thumbnail):
             edit_panel.open_editor(None, self.window)
             pump()
-            self.panel = self.window._editor_panel
+            self.panel = self.window.built_panel(edit_panel.EditPanel)
             self._thumbnails_shown()
         editors = self.panel._image_area._thumbnailer
         return [path for thumbnailer, path in made if thumbnailer is editors]
@@ -286,7 +284,7 @@ class EditArchiveTest(MComixTest):
             edit_panel.open_editor(None, self.window)
             pump()
         self.assertEqual(before, lists())
-        self.assertIs(self.panel, self.window._editor_panel)
+        self.assertIs(self.panel, self.window.built_panel(edit_panel.EditPanel))
 
     def test_a_paste_that_comes_after_close_adds_nothing(self):
         """The clipboard answers when it can: a paste that comes once the
@@ -1797,7 +1795,7 @@ class EditArchiveTest(MComixTest):
         pages = len(self.window.imagehandler.get_image_files())
         edit_panel.open_editor(None, self.window)
         pump()
-        self.panel = self.window._editor_panel
+        self.panel = self.window.built_panel(edit_panel.EditPanel)
         return pages
 
     def test_the_window_s_undo_takes_back_the_editor_s_change(self):
@@ -2129,7 +2127,7 @@ class EditArchiveTest(MComixTest):
         self.wait_for_pages()
         edit_panel.open_editor(None, self.window)
         pump()
-        self.panel = self.window._editor_panel
+        self.panel = self.window.built_panel(edit_panel.EditPanel)
         return book
 
     def test_saving_every_archive_as_a_zip_replaces_the_book(self):
@@ -2334,7 +2332,7 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
         self.wait_for_pages()
         edit_panel.open_editor(None, self.window)
         pump()
-        self.panel = self.window._editor_panel
+        self.panel = self.window.built_panel(edit_panel.EditPanel)
 
     def test_a_save_ends_with_a_picture_imported_from_another_drive(self):
         """On Windows os.path.relpath() raises ValueError for two paths

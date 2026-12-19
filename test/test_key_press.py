@@ -549,7 +549,7 @@ class EditorKeysTest(_BindingsRecordedTest):
 
     def _editor_focused(self):
         patcher = unittest.mock.patch.object(
-            self.window, 'editor_has_focus', return_value=True)
+            self.window, 'panel_has_keyboard', return_value=True)
         patcher.start()
         self.addCleanup(patcher.stop)
 
@@ -589,6 +589,6 @@ class EditorKeysTest(_BindingsRecordedTest):
                 self.assertEqual([(keyval, state)], self.executed)
 
     def test_without_the_editor_its_keys_are_the_windows(self):
-        self.assertFalse(self.window.editor_has_focus())
+        self.assertFalse(self.window.panel_has_keyboard())
         self._press(Gdk.KEY_Delete)
         self.assertEqual([(Gdk.KEY_Delete, 0)], self.executed)

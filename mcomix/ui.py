@@ -775,16 +775,6 @@ class MainUI:
     _NEEDS_A_BOOK = ('menu_page_popup', 'menu_move_to_popup',
                      'menu_open_with_popup')
 
-    #: What waits while the archive editor's panel has the pages' place:
-    #: turning and transforming the pages.  Their keys wait too
-    #: (event._EDITOR_WAITS), and so do Back and Forward
-    #: (set_history_sensitivities()).  The window's undo does not: the
-    #: editor's changes are the book's, on the one stack.
-    _EDITOR_GREYED = frozenset((
-        'next_page', 'previous_page', 'first_page', 'last_page', 'go_to',
-        'slideshow', 'rotate_90', 'rotate_180', 'rotate_270', 'flip_horiz',
-        'flip_vert', 'keep_transformation', 'enhance_image'))
-
     #: The submenus of the right-click menu that leave out what is
     #: disabled, as its top level does: what can be done to the page it
     #: was opened over, which changes with the page.
@@ -965,11 +955,12 @@ class MainUI:
                    'enhance_image') + self._NEEDS_A_BOOK
 
         general_sensitive = self._window.filehandler.file_loaded
-        editing = self._window.editor_shown()
+        # What waits while a panel over the pages is shown, such as the
+        # archive editor's (page_panel.PagePanel.greys).
+        greyed = self._window.panels_grey()
 
         for name in general:
-            sensitive = general_sensitive and not (
-                editing and name in self._EDITOR_GREYED)
+            sensitive = general_sensitive and name not in greyed
             self._actions.get_action(name).set_sensitive(sensitive)
 
         self._actions.get_action('comments').set_sensitive(
@@ -1025,11 +1016,12 @@ class MainUI:
 
     def set_history_sensitivities(self) -> None:
         """Offer Back and Forward only where there is a page to go to,
-        and not while the archive editor has the pages' place."""
-        editing = self._window.editor_shown()
+        and not while a panel over the pages greys them, as the archive
+        editor's does."""
+        greyed = self._window.panels_grey()
         self._actions.get_action('go_back').set_sensitive(
-            not editing and self._window.can_go_back())
+            'go_back' not in greyed and self._window.can_go_back())
         self._actions.get_action('go_forward').set_sensitive(
-            not editing and self._window.can_go_forward())
+            'go_forward' not in greyed and self._window.can_go_forward())
 
 # vim: expandtab:sw=4:ts=4

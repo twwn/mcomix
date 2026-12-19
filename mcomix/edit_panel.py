@@ -2,10 +2,11 @@
 lists, the changes made to them and their undo, the import of files, the
 save, and the buttons that do those.  The main window shows it in place of
 the pages while it is open (MainWindow.show_editor()), which builds it
-once and shows and hides it from then on."""
+once and shows and hides it from then on, as it does each of its
+page_panel.PagePanel."""
 
 import os
-from gi.repository import Gdk, Gio, GLib, Gtk
+from gi.repository import Gio, GLib, Gtk
 import re
 
 from mcomix.preferences import prefs
@@ -15,6 +16,7 @@ from mcomix import image_tools
 from mcomix import log
 from mcomix import edit_image_area
 from mcomix import edit_comment_area
+from mcomix import page_panel
 from mcomix import tools
 from mcomix import widgets
 from mcomix import constants
@@ -29,7 +31,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from mcomix import main
 
-class EditPanel(Gtk.Box, widgets.Releasable):
+class EditPanel(page_panel.PagePanel):
 
     """The archive editor's lists and the work done on them: reordering
     images, removing and adding images or comment files, and saving the
@@ -40,12 +42,45 @@ class EditPanel(Gtk.Box, widgets.Releasable):
     of what it holds of a book that has closed.
     """
 
+    #: What waits while the editor has the pages' place: turning and
+    #: transforming the pages, and Back and Forward.  Their keys wait too
+    #: (waits below).  The window's undo does not: the editor's changes
+    #: are the book's, on the one stack.
+    greys = frozenset((
+        'next_page', 'previous_page', 'first_page', 'last_page', 'go_to',
+        'go_back', 'go_forward', 'slideshow', 'rotate_90', 'rotate_180',
+        'rotate_270', 'flip_horiz', 'flip_vert', 'keep_transformation',
+        'enhance_image'))
+
+    #: The key actions that do nothing while the editor has the pages'
+    #: place.  What they would act on is under the panel: they turn,
+    #: scroll and transform the page on screen, open its menu or lay the
+    #: page's details over it.  Delete, F2 and CTRL+C are the editor's own
+    #: keys for its pages, so the window's actions on the page on screen
+    #: wait as well.  The window's undo keys do not: they take back the
+    #: editor's changes, which are the book's.
+    waits = frozenset((
+        *('%s_page%s' % (way, kind)
+          for way in ('next', 'previous')
+          for kind in ('', '_singlestep', '_dynamic', '_singlestep_dynamic',
+                       '_ff', '_ff_dynamic')),
+        'first_page', 'last_page', 'go_to', 'go_back', 'go_forward',
+        'random_page', 'slideshow',
+        *('scroll_%s' % where
+          for where in ('down', 'up', 'left', 'right', 'middle',
+                        'left_bottom', 'middle_bottom', 'right_bottom',
+                        'left_middle', 'right_middle',
+                        'left_top', 'middle_top', 'right_top')),
+        'smart_scroll_down', 'smart_scroll_up',
+        'rotate_90', 'rotate_180', 'rotate_270', 'flip_horiz', 'flip_vert',
+        'keep_transformation', 'enhance_image',
+        'skip_page', 'page_alone', 'library_cover', 'write_turn',
+        'delete', 'delete_permanently', 'rename_page', 'copy_page',
+        'osd_panel', 'popup_menu'))
+
     def __init__(self, window: "main.MainWindow") -> None:
-        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-        # Over the pages, which would show through otherwise.
-        self.add_css_class('background')
+        super().__init__(window)
         self.file_handler = window.filehandler
-        self._window = window
         # How many of the changes the book had before the editor opened are
         # still on the undo stack: Undo all takes those back too, and asks
         # first when there are any (undo_all()).  An undo that reaches below
@@ -120,12 +155,6 @@ class EditPanel(Gtk.Box, widgets.Releasable):
                 Gtk.ShortcutTrigger.parse_string(accelerator),
                 Gtk.NamedAction.new('editor.' + name)))
         notebook.add_controller(shortcuts)
-        # The window lets a key pressed in here go by its shortcuts; what
-        # the editor's lists, buttons and keys above leave comes up to the
-        # panel, and is the window's after all.
-        leftover = Gtk.EventControllerKey()
-        leftover.connect('key-pressed', self._key_left)
-        self.add_controller(leftover)
 
     def release(self) -> None:
         """Take the editor's actions out, once the window is closed: each
@@ -138,12 +167,6 @@ class EditPanel(Gtk.Box, widgets.Releasable):
         # are a cycle the collector can see.
         while self._notebook.get_n_pages():
             self._notebook.remove_page(-1)
-
-    def _key_left(self, controller: Gtk.EventControllerKey, keyval: int,
-                  keycode: int, state: Gdk.ModifierType) -> bool:
-        """A key nothing in the panel took is the window's."""
-        return self._window.event_handler.shortcut_key_press(
-            controller, keyval, keycode, state)
 
     def take_keyboard(self) -> None:
         """Put the keyboard on the page list as the editor opens.  The
