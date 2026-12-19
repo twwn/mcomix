@@ -10,7 +10,6 @@ picked from the covers' right-click menu.
 """
 
 import functools
-import weakref
 from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING, cast
 
@@ -18,6 +17,7 @@ from gi.repository import Gdk, Gio, GLib, Gtk
 
 from mcomix import constants
 from mcomix import message_dialog
+from mcomix import page_panel
 from mcomix import theme
 from mcomix.i18n import _
 from mcomix.preferences import prefs
@@ -61,9 +61,11 @@ def _paint_ground(display: Gdk.Display) -> None:
         display, provider, theme.VIEW_COLOUR_PRIORITY)
 
 
-class Shelf(Gtk.Box):
+class Shelf(page_panel.PagePanel):
 
-    """The covers, with nothing above them.
+    """The covers, with nothing above them: a panel over the pages
+    (page_panel.PagePanel), which the window shows while no book is open
+    (MainWindow.update_shelf()).
 
     The cover area asks the library window it is part of for what is
     around it; here it asks the Shelf, which answers for the window,
@@ -80,8 +82,7 @@ class Shelf(Gtk.Box):
     search_entry = None
 
     def __init__(self, window: 'main.MainWindow') -> None:
-        super().__init__(orientation=Gtk.Orientation.VERTICAL)
-        self._window = weakref.ref(window)
+        super().__init__(window)
         self.backend = library_backend.LibraryBackend()
         self._collection: int = constants.COLLECTION_ALL
         self._closed = False
@@ -118,12 +119,6 @@ class Shelf(Gtk.Box):
         self._search_bar.connect_entry(self._search)
         self._search_bar.connect('notify::search-mode-enabled',
                                  self._search_mode_changed)
-        # The window lets a key typed into the field go by its
-        # shortcuts; what the field leaves, such as CTRL+O, comes back
-        # up through here and is the window's after all.
-        leftover = Gtk.EventControllerKey()
-        leftover.connect('key-pressed', self._key_left_by_search)
-        self._search_bar.add_controller(leftover)
         overlay.add_overlay(self._search_bar)
 
         # The cover area takes the library window; what it asks of one
@@ -156,13 +151,10 @@ class Shelf(Gtk.Box):
 
     @property
     def main_window(self) -> 'main.MainWindow':
-        """The window the covers are shown in.
-
-        Held weakly: GTK holds the Shelf for as long as the window's
-        widgets stand, and a plain reference would keep the window
-        alive with it once it is closed.
-        """
-        window = self._window()
+        """The window the covers are shown in, as the cover area asks
+        the library window for its own (held weakly, see
+        PagePanel._window)."""
+        window = self._window_ref()
         assert window is not None
         return window
 
@@ -270,9 +262,15 @@ class Shelf(Gtk.Box):
         self._search_bar.set_search_mode(True)
         self._search.grab_focus()
 
+    def opened(self) -> None:
+        """The window is about to show the covers: those of the
+        collection picked, as the library holds them now."""
+        self.show_books()
+
     def take_keyboard(self) -> None:
-        """Give the keyboard to the covers once they are laid out, if
-        the shelf still shows them then and no text field has it.
+        """Select the book just closed, not the first, and give the
+        keyboard to the covers once they are laid out, if the shelf
+        still shows them then and no text field has it.
 
         Shown at start or once a book closes, the covers had no focus,
         and the keys that move among them were the window's, which
@@ -280,6 +278,7 @@ class Shelf(Gtk.Box):
         out, they are made three times as slowly: see
         ThumbnailGridView.when_laid_out().
         """
+        self.book_area.select_open_book()
         self.book_area.when_laid_out(self._take_keyboard)
 
     def _take_keyboard(self) -> None:
@@ -288,25 +287,10 @@ class Shelf(Gtk.Box):
             self.book_area.take_keyboard()
 
     def search_has_focus(self) -> bool:
-        """Whether the keyboard is on the search field.
-
-        The window takes every key before anything in it, for its
-        shortcuts, and a letter typed into the field would toggle
-        fullscreen or turn a page as well, and Escape, which closes the
-        field, leave fullscreen; while this holds, it lets them go by.
-        """
+        """Whether the keyboard is on the search field."""
         focus = self.main_window.get_focus()
         return focus is not None and (focus is self._search
                                       or focus.is_ancestor(self._search))
-
-    def _key_left_by_search(self, controller: Gtk.EventControllerKey,
-                            keyval: int, keycode: int,
-                            state: Gdk.ModifierType) -> bool:
-        """A key the search field did not take is the window's."""
-        if not self.search_has_focus():
-            return Gdk.EVENT_PROPAGATE
-        return self.main_window.event_handler.shortcut_key_press(
-            controller, keyval, keycode, state)
 
     def _search_changed(self, entry: Gtk.SearchEntry) -> None:
         """Show the books whose name or path holds what <entry> does,

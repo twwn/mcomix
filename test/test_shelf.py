@@ -42,7 +42,7 @@ class _ShelfWindowTest(MainWindowLaterTest):
 
     def _shown(self):
         """The Shelf, if the window shows one."""
-        found = self.window._shelf
+        found = self.window.built_panel(shelf.Shelf)
         return found if found is not None and found.get_visible() else None
 
     def _has_pages(self):
@@ -58,6 +58,21 @@ class _ShelfWindowTest(MainWindowLaterTest):
         keycode, typed = self._key(keyval, state)
         return self.window.event_handler.key_press_event(
             _Controller(), typed, keycode, state)
+
+    def _press_over_covers(self, keyval, state=Gdk.ModifierType(0)):
+        """Press the key that types <keyval> as GTK hands it over with the
+        keyboard on the covers: to the window first; where the window
+        lets it go by, to the covers; and what they leave, to the Shelf,
+        which hands it to the window's shortcuts after all."""
+        keycode, typed = self._key(keyval, state)
+        found = self._shown()
+        answer = self._press(keyval, state)
+        if (answer == Gdk.EVENT_PROPAGATE
+                and self.window.panel_has_keyboard()
+                and found.book_area._key_press(_Controller(), typed, keycode,
+                                               state) == Gdk.EVENT_PROPAGATE):
+            found._key_left(_Controller(), typed, keycode, state)
+        return answer
 
 
 class ShelfTest(_ShelfWindowTest):
@@ -229,7 +244,7 @@ class ShelfTest(_ShelfWindowTest):
     def test_the_preference_turned_off_shows_nothing(self):
         prefs['show library without book'] = False
         self._window()
-        self.assertIsNone(self.window._shelf)
+        self.assertIsNone(self.window.built_panel(shelf.Shelf))
 
     def test_the_preference_is_followed_at_once(self):
         self._window()
@@ -278,14 +293,14 @@ class ShelfTest(_ShelfWindowTest):
         prefs['library cover size'] = constants.SIZE_HUGE
         prefs['shelf collection'] = constants.COLLECTION_ALL
         self._window()
-        self.assertTrue(wait_for(self.window.shelf_has_focus))
+        self.assertTrue(wait_for(self.window.panel_has_keyboard))
         area = self._shown().book_area
         read = area.shown_paths()[-1]
         area._book_activated(area._covers, len(area.shown_paths()) - 1)
         self.assertTrue(wait_for(self._has_pages, seconds=20))
         pump()
         self.window.filehandler.close_file()
-        self.assertTrue(wait_for(self.window.shelf_has_focus, seconds=10))
+        self.assertTrue(wait_for(self.window.panel_has_keyboard, seconds=10))
         selected = area._covers.get_selected_positions()
         self.assertEqual([read], [area.shown_paths()[position]
                                   for position in selected])
@@ -491,17 +506,32 @@ class ShelfKeysTest(_ShelfWindowTest):
     def test_the_covers_have_the_keyboard_from_the_start(self):
         """Page Down did nothing on the covers shown at start: nothing
         had the keyboard, so the window took the key for a page."""
-        self.assertTrue(wait_for(self.window.shelf_has_focus))
+        self.assertTrue(wait_for(self.window.panel_has_keyboard))
         selection = self.covers.selection
         self.assertEqual([0], [i for i in range(selection.get_n_items())
                                if selection.is_selected(i)])
         self.assertEqual(Gdk.EVENT_PROPAGATE, self._press(Gdk.KEY_Page_Down))
         self.assertEqual([], self.executed)
 
+    def test_the_covers_own_keys_are_theirs_alone(self):
+        """Delete, F2, CTRL+C, ALT+Enter and the menu key act on the
+        covers selected.  The window binds them to the page there is not,
+        and ran those first."""
+        self.covers.grab_focus()
+        self.assertTrue(wait_for(self.window.panel_has_keyboard))
+        for keyval, state in ((Gdk.KEY_Delete, 0), (Gdk.KEY_F2, 0),
+                              (Gdk.KEY_c, Gdk.ModifierType.CONTROL_MASK),
+                              (Gdk.KEY_Return, Gdk.ModifierType.ALT_MASK),
+                              (Gdk.KEY_Menu, 0)):
+            with self.subTest(key=Gdk.keyval_name(keyval)):
+                self.assertEqual(Gdk.EVENT_PROPAGATE,
+                                 self._press(keyval, Gdk.ModifierType(state)))
+        self.assertEqual([], self.executed)
+
     def test_the_window_s_shortcuts_still_work_there(self):
         self.covers.grab_focus()
-        self._press(Gdk.KEY_o, Gdk.ModifierType.CONTROL_MASK)
-        self._press(Gdk.KEY_Left, Gdk.ModifierType.ALT_MASK)
+        self._press_over_covers(Gdk.KEY_o, Gdk.ModifierType.CONTROL_MASK)
+        self._press_over_covers(Gdk.KEY_Left, Gdk.ModifierType.ALT_MASK)
         self.assertEqual(2, len(self.executed))
 
     def test_away_from_the_covers_the_keys_are_the_window_s(self):
@@ -528,7 +558,7 @@ class ShelfStartTest(_ShelfWindowTest):
         with unittest.mock.patch.object(book_area._BookArea,
                                         'take_keyboard', take_keyboard):
             self._window()
-            self.assertTrue(wait_for(self.window.shelf_has_focus))
+            self.assertTrue(wait_for(self.window.panel_has_keyboard))
         self.assertEqual(1, len(columns))
         self.assertGreater(columns[0], 1)
 
@@ -698,7 +728,7 @@ class ShelfSearchTest(_ShelfWindowTest):
 
     def test_ctrl_f_opens_the_search_field_with_the_keyboard(self):
         self.assertFalse(self.shelf._search_bar.get_search_mode())
-        self._press(Gdk.KEY_f, Gdk.ModifierType.CONTROL_MASK)
+        self._press_over_covers(Gdk.KEY_f, Gdk.ModifierType.CONTROL_MASK)
         self.assertTrue(self.shelf._search_bar.get_search_mode())
         self.assertTrue(self._field_has_focus())
 
@@ -787,7 +817,7 @@ class ShelfSearchTest(_ShelfWindowTest):
         self.assertFalse(self.shelf._search_bar.get_search_mode())
         self.assertEqual('', self.shelf._search.get_text())
         self.assertEqual([self.books[0]], self.shelf.book_area.shown_paths())
-        self.assertTrue(wait_for(self.window.shelf_has_focus))
+        self.assertTrue(wait_for(self.window.panel_has_keyboard))
         self.assertFalse(self.shelf.search_has_focus())
 
     def test_letters_typed_into_it_are_not_shortcuts(self):
@@ -806,7 +836,7 @@ class ShelfSearchTest(_ShelfWindowTest):
             self.shelf.book_area.focus_covers()
             self.assertTrue(wait_for(
                 lambda: not self.shelf.search_has_focus()))
-            self._press(Gdk.KEY_f)
+            self._press_over_covers(Gdk.KEY_f)
             self.assertEqual(1, len(executed))
 
     def test_what_the_field_leaves_is_the_window_s(self):
@@ -818,7 +848,7 @@ class ShelfSearchTest(_ShelfWindowTest):
                                         side_effect=executed.append):
             self.shelf.search()
             self.assertTrue(self._field_has_focus())
-            self.shelf._key_left_by_search(
+            self.shelf._key_left(
                 _Controller(), Gdk.KEY_F11,
                 self.window.get_display().map_keyval(Gdk.KEY_F11)[1][0].keycode,
                 Gdk.ModifierType(0))

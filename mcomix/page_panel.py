@@ -6,6 +6,8 @@ wait meanwhile, where the keyboard goes as it shows, and the keys it
 leaves to the window.  The window builds one panel of each kind the first
 time it is shown, and keeps it (MainWindow.show_panel())."""
 
+import weakref
+
 from gi.repository import Gdk, Gtk
 
 from mcomix import widgets
@@ -40,7 +42,7 @@ class PagePanel(Gtk.Box, widgets.Releasable):
                  orientation: Gtk.Orientation = Gtk.Orientation.VERTICAL
                  ) -> None:
         super().__init__(orientation=orientation, spacing=0)
-        self._window = window
+        self._window_ref = weakref.ref(window)
         # Over the pages, which would show through otherwise.
         self.add_css_class('background')
         # The window lets a key pressed in here go by its shortcuts
@@ -49,6 +51,18 @@ class PagePanel(Gtk.Box, widgets.Releasable):
         leftover = Gtk.EventControllerKey()
         leftover.connect('key-pressed', self._key_left)
         self.add_controller(leftover)
+
+    @property
+    def _window(self) -> 'main.MainWindow':
+        """The window the panel is shown in.
+
+        Held weakly: GTK holds the panel for as long as the window's
+        widgets stand, and a plain reference would keep the window alive
+        with it once it is closed.
+        """
+        window = self._window_ref()
+        assert window is not None, 'the main window is gone'
+        return window
 
     def _key_left(self, controller: Gtk.EventControllerKey, keyval: int,
                   keycode: int, state: Gdk.ModifierType) -> bool:

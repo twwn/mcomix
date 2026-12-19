@@ -243,9 +243,6 @@ class MainWindow(Gtk.Window):
         page_overlay.set_child(self.page_area)
         page_overlay.add_overlay(self.leave_fullscreen_button.widget)
         self._page_overlay = page_overlay
-        #: The library's covers, shown over the page area while no book
-        #: is open; made when they are first wanted.
-        self._shelf: shelf.Shelf | None = None
         #: The panels over the pages, one of each kind, each made the
         #: first time it is shown and kept from then on (show_panel()).
         self._panels: dict[type[page_panel.PagePanel],
@@ -1204,8 +1201,9 @@ class MainWindow(Gtk.Window):
         library = main_dialog.get_dialog()
         if library is not None:
             library.book_area.load_covers()
-        if self._shelf is not None:
-            self._shelf.book_area.load_covers()
+        covers = self.built_panel(shelf.Shelf)
+        if covers is not None:
+            covers.book_area.load_covers()
 
     def library_books_gone(self, book_ids: list[int]) -> None:
         """Take the covers of the books with <book_ids>, which MComix
@@ -1215,15 +1213,9 @@ class MainWindow(Gtk.Window):
         library = main_dialog.get_dialog()
         if library is not None:
             library.book_area.drop_books(book_ids)
-        if self._shelf is not None:
-            self._shelf.book_area.drop_books(book_ids)
-
-    def shelf_has_focus(self) -> bool:
-        """Whether the keyboard is on the library's covers, shown where
-        the pages would be."""
-        focus = self.get_focus()
-        return (self._shelf is not None and self._shelf.get_visible()
-                and focus is not None and focus.is_ancestor(self._shelf))
+        covers = self.built_panel(shelf.Shelf)
+        if covers is not None:
+            covers.book_area.drop_books(book_ids)
 
     def book_edited(self) -> None:
         """A change to the book has been made, here or in the archive
@@ -1332,19 +1324,15 @@ class MainWindow(Gtk.Window):
 
     def shelf_drag(self) -> 'Gdk.Drag | None':
         """The drag of the covers over the page area in the air, or None."""
-        return self._shelf.book_area.drag if self._shelf is not None else None
+        covers = self.built_panel(shelf.Shelf)
+        return covers.book_area.drag if covers is not None else None
 
     def search_shelf(self) -> None:
         """Open the search field over the library's covers, where the
         window shows them."""
-        if self._shelf is not None and self._shelf.get_visible():
-            self._shelf.search()
-
-    def shelf_search_has_focus(self) -> bool:
-        """Whether the keyboard is on the search field over the
-        library's covers."""
-        return (self._shelf is not None and self._shelf.get_visible()
-                and self._shelf.search_has_focus())
+        covers = self.panel_shown(shelf.Shelf)
+        if covers is not None:
+            covers.search()
 
     def update_shelf(self) -> bool:
         """Show the library's covers where the pages would be, while
@@ -1356,20 +1344,11 @@ class MainWindow(Gtk.Window):
                   and not self.filehandler.file_loading
                   and not self.filehandler.file_opening)
         if wanted:
-            if self._shelf is None:
-                self._shelf = shelf.Shelf(self)
-                self._shelf.set_visible(False)
-                self._page_overlay.add_overlay(self._shelf)
             # Covers already on show are left as they are: reading the
             # collection again would draw every cover anew.
-            if not self._shelf.get_visible():
-                self._shelf.show_books()
-                self._shelf.set_visible(True)
-                # Back at the book just closed, not at the first.
-                self._shelf.book_area.select_open_book()
-                self._shelf.take_keyboard()
-        elif self._shelf is not None:
-            self._shelf.set_visible(False)
+            self.show_panel(shelf.Shelf)
+        else:
+            self.hide_panel(shelf.Shelf)
         return False
 
     def _on_file_opened(self) -> None:
@@ -3284,10 +3263,10 @@ class MainWindow(Gtk.Window):
         library = main_dialog.get_dialog()
         if library is not None:
             library.close()
-        if self._shelf is not None:
-            self._shelf.close()
-            self._page_overlay.remove_overlay(self._shelf)
-            self._shelf = None
+        covers = self._panels.pop(shelf.Shelf, None)
+        if isinstance(covers, shelf.Shelf):
+            covers.close()
+            self._page_overlay.remove_overlay(covers)
 
         # Wait for the threads that are still doing work which has to
         # finish - extracting, packing, deleting - before the process

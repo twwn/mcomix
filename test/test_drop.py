@@ -5,6 +5,7 @@ import unittest.mock
 from gi.repository import Gdk, Gio, GLib, Gtk
 
 from mcomix import constants
+from mcomix.library import shelf
 
 from . import MainWindowOpenTest, NORMAL_ZIP, get_testfile_path, wait_for
 
@@ -133,10 +134,11 @@ class BooksDropTest(_DropTest):
     def test_books_of_other_windows_are_taken_and_its_own_are_not(self):
         self.assertTrue(self._accepts(_BooksDrop()))
         own = object()
-        shelf = unittest.mock.Mock()
-        with unittest.mock.patch.object(self.window, '_shelf', shelf):
-            shelf.book_area.drag = None
+        covers = unittest.mock.Mock()
+        with unittest.mock.patch.dict(self.window._panels,
+                                      {shelf.Shelf: covers}):
+            covers.book_area.drag = None
             self.assertTrue(self._accepts(_BooksDrop(drag=own)))
-            shelf.book_area.drag = own
+            covers.book_area.drag = own
             self.assertTrue(self._accepts(_BooksDrop(drag=object())))
             self.assertFalse(self._accepts(_BooksDrop(drag=own)))
