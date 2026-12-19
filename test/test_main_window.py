@@ -6009,18 +6009,14 @@ class MainWindowTest(MComixTest):
                                    1, 'Held.png')
         replaced.assert_called_once_with(1, 'Held.png')
 
-    def test_a_rename_cancelled_does_nothing_and_says_it_is_not_done(self):
+    def test_a_rename_cancelled_does_nothing(self):
         self._ready()
         names = self.window.file_actions
-        done = unittest.mock.Mock()
         with unittest.mock.patch.object(names, 'rename_page') as renamed:
-            names._rename_answered(Response.CANCEL, 1, 'Typed.png', done)
-        renamed.assert_not_called()
-        done.assert_not_called()
-        with unittest.mock.patch.object(names, 'rename_page',
-                                        return_value='Typed.png'):
-            names._rename_answered(Response.OK, 1, 'Typed.png', done)
-        done.assert_called_once_with()
+            names._rename_answered(Response.CANCEL, 1, 'Typed.png')
+            renamed.assert_not_called()
+            names._rename_answered(Response.OK, 1, 'Typed.png')
+        renamed.assert_called_once_with(1, 'Typed.png')
 
     def test_swapping_the_names_of_a_loose_book_renames_both_files(self):
         """A book read as a folder of images has no archive to write,

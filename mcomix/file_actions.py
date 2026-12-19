@@ -232,6 +232,16 @@ class FileActions:
         self._undone.append(self._state(listing))
         self._redone.clear()
 
+    def _changed(self) -> None:
+        """What every change to the book ends with, once it is made.
+
+        A change made after the book was let off being written is one
+        the reader has not been asked about yet, and the archive editor,
+        while it is shown, lists the book as it is now.
+        """
+        self._close_offer_answered = False
+        self._window.book_edited()
+
     def pages_untouched(self) -> bool:
         """Whether nothing has been done to the pages of the open book:
         none taken out, moved or renamed, and none of it taken back."""
@@ -275,6 +285,7 @@ class FileActions:
             return
         self._record(self._window.imagehandler.get_image_files())
         self._comments = new
+        self._changed()
 
     def add_files(self, images: "Iterable[str]", position: int | None,
                   comments: "Iterable[str]") -> bool:
@@ -292,6 +303,7 @@ class FileActions:
             self._comments = self.comment_pairs() + tuple(
                 (path, os.path.basename(path)) for path in added_comments)
         if not new:
+            self._changed()
             return True
         at = (len(listing) if position is None
               else max(0, min(position, len(listing))))
@@ -390,7 +402,7 @@ class FileActions:
             return self._rename_on_disk(path, name)
         self._record(listing)
         self._give_name(path, name)
-        self._close_offer_answered = False
+        self._changed()
         self.offer_to_save()
         return name
 
@@ -426,7 +438,7 @@ class FileActions:
         self._record(listing)
         self._give_name(listing[page - 1], typed)
         self._give_name(listing[holder - 1], held)
-        self._close_offer_answered = False
+        self._changed()
         self.offer_to_save()
         return True
 
@@ -450,7 +462,7 @@ class FileActions:
         if not self.remove_pages({holder}):
             return False
         self._give_name(path, typed)
-        self._close_offer_answered = False
+        self._changed()
         self.offer_to_save()
         return True
 
@@ -622,15 +634,12 @@ class FileActions:
             self.rename_page_dialog(page)
 
     def rename_page_dialog(self, page: int,
-                           parent: "Gtk.Window | None" = None,
-                           when_done: "Callable[[], None] | None" = None
-                           ) -> None:
+                           parent: "Gtk.Window | None" = None) -> None:
         """Ask what to call <page>, and give it the answer.
 
         <parent> is the window the dialog belongs to, which is the
-        archive editor when the rename was asked for there, and
-        <when_done> is called once a name has been given, so that
-        whatever shows the name can show the new one.
+        archive editor when the rename was asked for there.  The editor
+        shows the new name as it shows every change (_changed()).
         """
         if not self._window.filehandler.file_loaded:
             return
@@ -651,22 +660,16 @@ class FileActions:
             prompt=_('Please enter a new name for this page.'),
             name=self.page_name(page), clash=clash,
             answered=lambda response, typed: self._rename_answered(
-                response, page, typed, when_done))
+                response, page, typed))
 
-    def _rename_answered(self, response: int, page: int, name: str,
-                         when_done: "Callable[[], None] | None" = None
-                         ) -> None:
+    def _rename_answered(self, response: int, page: int, name: str) -> None:
         """Do what was answered with the name that was typed."""
         if response == Response.OK:
-            done = self.rename_page(page, name) is not None
+            self.rename_page(page, name)
         elif response == rename_dialog.SWAP:
-            done = self.swap_page_names(page, name)
+            self.swap_page_names(page, name)
         elif response == rename_dialog.REPLACE:
-            done = self.replace_page_named(page, name)
-        else:
-            done = False
-        if done and when_done is not None:
-            when_done()
+            self.replace_page_named(page, name)
 
     def page_name(self, page: int) -> str:
         """What the page at <page> is called: the name it was given, or
@@ -865,11 +868,8 @@ class FileActions:
             if path in picked}
 
     def _show_pages(self, listing: list[str], page: int) -> None:
-        """Draw the book as <listing>, standing on <page>."""
-        # Every change to the pages comes through here, and a change
-        # made after the book was let off being written is a change the
-        # reader has not been asked about yet.
-        self._close_offer_answered = False
+        """Draw the book as <listing>, standing on <page>.  Every change
+        to the pages comes through here."""
         for copy, (identity, degrees) in self._turns_written.items():
             page_rotations.remember(*identity,
                                     0 if copy in listing else degrees)
@@ -877,6 +877,7 @@ class FileActions:
                                if number <= len(listing)}
         self._window.swap_page = self._marked_after(listing)
         self._window.pages_replaced(listing, page)
+        self._changed()
 
     def _marked_after(self, listing: list[str]) -> "int | None":
         """The number the page marked to be swapped has in <listing>.

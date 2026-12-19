@@ -120,11 +120,6 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
             self._row_for(path, name)
             for path, name in self._window.file_actions.comment_pairs()])
 
-    def _changed(self) -> None:
-        """A change to the comment files was made here: the book has
-        changed, and so does what the editor shows of it."""
-        self._panel.book_changed()
-
     @staticmethod
     def _size_of(path: str) -> str:
         """How large the file at <path> is, or nothing while it is not
@@ -234,17 +229,13 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
                 [(path, name if path == row.path else called)
                  for path, called in files.comment_pairs()
                  if path != other.path])
-        else:
-            return
-        self._changed()
 
     def _remove_file(self, *args: object) -> None:
         """Take every selected file out of the book, as one change: one
         undo puts them all back."""
         rows = self._list.get_selected_rows()
-        if rows and self._window.file_actions.remove_comments(
-                self._numbers(rows)):
-            self._changed()
+        if rows:
+            self._window.file_actions.remove_comments(self._numbers(rows))
 
     def _button_press(self, gesture: Gtk.GestureClick, n_press: int,
                       x: float, y: float) -> None:

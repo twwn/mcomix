@@ -38,6 +38,7 @@ class _StubBook:
     def __init__(self, paths):
         self.pairs = [(path, os.path.basename(path)) for path in paths]
         self.changes = 0
+        self.changed = lambda: None
         #: The number of the page a name the list is asked to take is
         #: held by, or None: a page is in the other tab.
         self.page_holding = None
@@ -53,6 +54,8 @@ class _StubBook:
         if pairs != self.pairs:
             self.pairs = pairs
             self.changes += 1
+            # As FileActions._changed() has the editor list the book anew.
+            self.changed()
 
     def rename_comment(self, number, name):
         path, old = self.pairs[number - 1]
@@ -74,12 +77,10 @@ class _StubBook:
 
 class _StubDialog:
 
-    """The editor the list is part of: it shows the book's comment files
-    again whenever they change."""
+    """The editor the list is part of."""
 
     def __init__(self, paths):
         self.file_handler = _StubHandler(paths)
-        self.book_changed = lambda: None
 
     def editor_window(self):
         return self
@@ -129,7 +130,7 @@ class CommentAreaTest(MComixTest):
                                                    self.main_window)
         # As the editor shows it.
         self.area.opened()
-        self.dialog.book_changed = self.area.fetch_comments
+        self.book.changed = self.area.fetch_comments
         self.window = self.window_holding(self.area, (400, 300))
 
     def test_fetching_the_comments_lists_every_one_of_them(self):

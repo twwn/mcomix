@@ -447,10 +447,7 @@ class EditPanel(Gtk.Box, widgets.Releasable):
         single undo takes the whole import back.
         """
         images, comments = self._importable(paths)
-        if not self._window.file_actions.add_files(images, position, comments):
-            return False
-        self.book_changed()
-        return True
+        return self._window.file_actions.add_files(images, position, comments)
 
     def import_dropped(self, paths: list[str], position: int) -> bool:
         """Add copies of the files dropped from another program, the

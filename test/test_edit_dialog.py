@@ -31,6 +31,7 @@ from mcomix import edit_panel
 from mcomix import event
 from mcomix import keybindings
 from mcomix import page_marks
+from mcomix import rename_dialog
 from mcomix import thumbnail_list
 from mcomix import thumbnail_tools
 from mcomix import ui
@@ -1160,9 +1161,9 @@ class EditArchiveTest(MComixTest):
             self._popup_actions(
                 self.panel._image_area._popup_menu.get_menu_model()))
 
-    def test_renaming_from_the_editor_names_the_page_the_window_holds(self):
-        """The editor and the window are the same book: a name given
-        here is the name the page is written under either way."""
+    def _renamed_in_the_editor(self, name, response=Response.OK):
+        """Load the pages, ask the editor to rename the first, and answer
+        its dialog with <name> and <response>; return the grid."""
         self._load()
         grid = self.panel._image_area._grid
         self.assertTrue(grid.model.get_n_items() > 1,
@@ -1182,12 +1183,40 @@ class EditArchiveTest(MComixTest):
         entries = [child for child in children(dialogs[0].get_content_area())
                    if isinstance(child, Gtk.Entry)]
         self.assertEqual(len(entries), 1)
-        entries[0].set_text('Cover.png')
+        entries[0].set_text(name)
         with unittest.mock.patch.object(self.window.file_actions,
                                         'offer_to_save'):
-            dialogs[0].emit('response', Response.OK)
+            dialogs[0].emit('response', response)
             pump()
+        return grid
 
+    def test_a_swap_in_the_editor_shows_both_names(self):
+        """Swapping a name with the page that held it renames two pages,
+        and both thumbnails show the name their page has now."""
+        files = self.window.file_actions
+        first, second = files.page_name(1), files.page_name(2)
+        grid = self._renamed_in_the_editor(second, rename_dialog.SWAP)
+        self.assertEqual((second, first),
+                         (files.page_name(1), files.page_name(2)))
+        self.assertEqual((second, first),
+                         (grid.get_item(0).tooltip, grid.get_item(1).tooltip),
+                         'a thumbnail shows the name its page had')
+
+    def test_a_replace_in_the_editor_shows_the_name_taken(self):
+        """Taking the name of a page that goes: the thumbnail left shows
+        the name, and the page that held it is gone from the grid."""
+        files = self.window.file_actions
+        pages = len(self.window.imagehandler.get_image_files())
+        second = files.page_name(2)
+        grid = self._renamed_in_the_editor(second, rename_dialog.REPLACE)
+        self.assertEqual(pages - 1, grid.model.get_n_items())
+        self.assertEqual(second, grid.get_item(0).tooltip,
+                         'the thumbnail shows the name its page had')
+
+    def test_renaming_from_the_editor_names_the_page_the_window_holds(self):
+        """The editor and the window are the same book: a name given
+        here is the name the page is written under either way."""
+        grid = self._renamed_in_the_editor('Cover.png')
         self.assertEqual(self.window.file_actions.page_name(1), 'Cover.png')
         self.assertEqual(grid.get_item(0).tooltip, 'Cover.png',
                          'the thumbnail still shows the old name')
@@ -1218,7 +1247,6 @@ class EditArchiveTest(MComixTest):
         grid = image_area._grid
         long_name = 'a-page-name-far-too-long-for-any-thumbnail-0001.png'
         self.window.file_actions.rename_page(1, long_name)
-        image_area._rename_done(grid.get_item(0))
         for _ in range(10):
             pump()
         renamed = grid.get_item(0)

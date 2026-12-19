@@ -232,11 +232,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             return
         page = pages.index(path) + 1
         self._window.file_actions.rename_page_dialog(
-            page, self._panel.editor_window(), lambda: self._rename_done(items[0]))
-
-    def _rename_done(self, item: thumbnail_list.ThumbnailItem) -> None:
-        """Show the name the page has been given on its thumbnail."""
-        self._name_entries([item], self._window.file_actions.page_names())
+            page, self._panel.editor_window())
 
     def _select_all(self, *args: object) -> None:
         self._grid.select_all()

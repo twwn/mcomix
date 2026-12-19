@@ -1227,6 +1227,14 @@ class MainWindow(Gtk.Window):
         return (panel is not None and panel.get_visible()
                 and focus is not None and focus.is_ancestor(panel))
 
+    def book_edited(self) -> None:
+        """A change to the book has been made, here or in the archive
+        editor (FileActions._changed()): the editor, while it is shown,
+        lists the book as it is now."""
+        panel = self._editor_panel
+        if panel is not None and panel.get_visible():
+            panel.book_changed()
+
     def undo_all(self, *args: object) -> None:
         """Undo all, from the menu or its key: the archive editor's while
         it is shown, which asks first when it would take back changes
@@ -1538,8 +1546,6 @@ class MainWindow(Gtk.Window):
         applying an edit was asked to do.
         """
         self.imagehandler.replace_pages(image_files)
-        if self._editor_panel is not None and self._editor_panel.get_visible():
-            self._editor_panel.book_changed()
         self._skip_origin = None
         self._forget_jumps()
         self.thumbnailsidebar.clear()
