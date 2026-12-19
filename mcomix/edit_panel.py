@@ -19,10 +19,8 @@ from mcomix import tools
 from mcomix import widgets
 from mcomix import constants
 from mcomix import message_dialog
-from mcomix import save_progress
 from mcomix import webp_books
 from mcomix.i18n import _
-from mcomix.library import backend
 
 from mcomix.dialog import Response
 
@@ -248,135 +246,26 @@ class EditPanel(Gtk.Box, widgets.Releasable):
         return chosen == constants.SAVE_ALL_AS_ZIP \
             and opened in (constants.ZIP, constants.ZIP_EXTERNAL)
 
-    def _replaces_book(self, archive_path: str) -> bool:
-        """Whether a save at <archive_path> takes the book's place.
-
-        Where every archive is saved as a ZIP, "replacing other formats",
-        a RAR, 7z or tar saved under the name it takes as a ZIP - the one
-        Save as offers - replaces it, as saving from the window does
-        (FileActions.save_archive()): it used to be written beside it,
-        and the book was there twice.  Under any other name, or over a
-        file there already, it is a new file, as Save as always writes.
-        """
-        book = self.file_handler.get_path_to_base()
-        if book is None or prefs['save archive format'] \
-                != constants.SAVE_ALL_AS_ZIP \
-                or self.file_handler.archive_type in (
-                    constants.ZIP, constants.ZIP_EXTERNAL) \
-                or self._window.file_actions.writeable_archive_type() \
-                != constants.ZIP:
-            return False
-        own = os.path.normcase(os.path.abspath(webp_books.zip_name(book)))
-        return os.path.normcase(os.path.abspath(archive_path)) == own \
-            and not os.path.lexists(archive_path)
-
     def pack_archive(self, archive_path: str) -> bool:
-        """Write the chosen files out as an archive at <archive_path>;
-        whether it was saved, which is what lets the editor go."""
-        window = self.editor_window()
-        window.set_sensitive(False)
-        self._window.cursor_handler.set_busy(True)
-
+        """Write the book out as an archive at <archive_path>, in the
+        format save_format() says (FileActions.write_book()); whether it
+        was saved, which is what lets the editor go."""
+        files = self._window.file_actions
+        # Written over the open book, nothing the window had picked out
+        # is one of its pages any longer.
+        unpicks = files.takes_book_place(archive_path)
+        # The window takes no input while the book is written.
+        self._window.set_sensitive(False)
         context = GLib.MainContext.default()
         while context.pending():
             context.iteration(False)
-
-        # The book holds the pages and comments the archive is written
-        # with, as the editor shows them: the window is where they are
-        # changed.  A new archive written without what the archive had
-        # besides them is not the archive that was opened: it has lost
-        # its metadata.
-        images = self._window.imagehandler.get_image_files()
-        comments = self._window.file_actions.comment_paths()
-        # The packer reads each file's size before it writes it, so a
-        # page or a comment still inside the archive it came from would
-        # raise FileNotFoundError and lose the save.
-        self.file_handler.wait_for_files(images + comments)
-        carried_files = self.file_handler.get_other_files()
-        replaces = self._replaces_book(archive_path)
-        # The archive may be the one being written over.
-        self.file_handler.release_archive()
-
-        saved = over_book = False
         try:
-            written = archive_packer.write_archive(
-                archive_path,
-                images,
-                comments,
-                carried_files=carried_files,
-                archive_type=self.save_format()[0],
-                permissions_from=self.file_handler.get_path_to_base()
-                if self.file_handler.archive_type is not None else None,
-                # A page or a comment file renamed in the book is renamed in
-                # whatever the editor writes as well: the two are the same.
-                page_names=self._window.file_actions.page_names(),
-                comment_names=self._window.file_actions.comment_names(),
-                waiting=save_progress.waiting(self.editor_window(), archive_path,
-                                              also=(self._window,)),
-                webp_pages=prefs['png pages as webp when saving'])
-            book = self.file_handler.get_path_to_base()
-            replaces = replaces and book is not None
-            over_book = (not replaces
-                         and self.file_handler.archive_type is not None
-                         and book is not None and os.path.exists(book)
-                         and os.path.samefile(book, archive_path))
-            if replaces:
-                # The book goes for good once the ZIP takes its place,
-                # so the ZIP is read back first.
-                try:
-                    archive_packer.check_zip(archive_path, written.values())
-                except OSError:
-                    tools.remove_file(archive_path)
-                    raise
-            saved = True
-            if replaces:
-                assert book is not None
-                self._window.file_actions.replaced_by_zip(
-                    book, archive_path, written)
-            elif over_book and book is not None:
-                # Written over the book that is open: its pages are
-                # called something else now, and what is kept by their
-                # names follows them, as it does when the window writes
-                # the book back.  Written anywhere else it is another
-                # book, which starts with nothing kept for it.  What
-                # the window still had to write is superseded by this.
-                self._window.file_actions.book_written(book, written,
-                                                       images)
-            else:
-                # Another book, perhaps one of the library's, which holds
-                # the changes from now on.
-                backend.LibraryBackend().book_rewritten(archive_path)
-                self._window.file_actions.saved_as(images)
-        except archive_packer.Cancelled:
-            # Stopped by the reader, who goes on editing: nothing went
-            # wrong to tell them about.
-            window.set_sensitive(True)
-            return False
-        except OSError as error:
-            log.error(_('! Could not save the archive %(archivefile)s: '
-                        '%(error)s'),
-                      {'archivefile': archive_path, 'error': error})
+            saved = files.write_book(archive_path, self.save_format()[0])
         finally:
-            self._window.cursor_handler.set_busy(False)
-
-        if saved:
-            # The window was made insensitive for the write, and is the
-            # reader's again: the editor is about to close, and a window
-            # left insensitive takes no input and greys its menus.
-            window.set_sensitive(True)
-            # Written over the open book, nothing the window had picked
-            # out is one of its pages any longer.
-            if replaces or over_book:
-                self._window.select_page_paths(())
-            return True
-
-        dialog = message_dialog.MessageDialog(
-            self._window, buttons=Gtk.ButtonsType.CLOSE)
-        dialog.set_text(
-            _("The new archive could not be saved!"),
-            _("The original files have not been removed."))
-        dialog.run_async(lambda response: window.set_sensitive(True))
-        return False
+            self._window.set_sensitive(True)
+        if saved and unpicks:
+            self._window.select_page_paths(())
+        return saved
 
     # -- Taking a change back ---------------------------------------------
 

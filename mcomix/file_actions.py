@@ -189,10 +189,10 @@ class FileActions:
         #: which is what the archive on disk holds since; None before
         #: the book has been saved.
         self._written_as: "_PagesState | None" = None
-        #: The pages and their given names as the archive editor's Save
-        #: As last wrote them to another file: a book that cannot be
-        #: written back holds its changes in that archive since.  None
-        #: before such a save.
+        #: The pages and their given names as a save last wrote them to
+        #: another file (write_book()): a book that cannot be written
+        #: back holds its changes in that archive since.  None before
+        #: such a save.
         self._saved_as: "_PagesState | None" = None
         #: The offer to write the book again now, while it is up.
         self._save_offer: message_dialog.MessageDialog | None = None
@@ -987,10 +987,6 @@ class FileActions:
         listing = self._window.imagehandler.get_image_files()
         return self._state(listing) != held
 
-    def saved_as(self, listing: "Iterable[str]") -> None:
-        """The archive editor has saved the book, as <listing> has its
-        pages, to an archive other than its own."""
-        self._saved_as = self._state(listing)
 
     def before_closing(self, then: "Callable[[], None]") -> None:
         """Offer to write the book out if it has changes, then run <then>.
@@ -1209,80 +1205,131 @@ class FileActions:
         """Write the open book over the archive it came from, and
         answer whether it was written.
 
-        Every page is waited for first: one that is not out of the
-        archive yet cannot be written into the new one, and once the old
-        archive has been replaced the name it would have been read under
-        is no longer in it.  A save that takes longer than a moment can
-        be stopped from the dialog it puts up (mcomix.save_progress),
-        which _save_stopped then says.
+        A RAR, 7z or tar saved where every archive is saved as a ZIP is
+        written as one under the name zip_name() gives it, which takes
+        its place (write_book()); a file there already of that name is
+        not written over.
         """
         self._save_stopped = False
         archive_type = self.writeable_archive_type()
         path = self._window.filehandler.get_path_to_base()
         if archive_type is None or path is None:
             return False
+        # A RAR, say, written as a ZIP, under a name that says so.
+        target = webp_books.zip_name(path) \
+            if archive_type == constants.ZIP \
+            and self._window.filehandler.archive_type not in (
+                constants.ZIP, constants.ZIP_EXTERNAL) else path
+        if tools.same_path(target, path):
+            # Book.CBZ, a RAR, is written as a ZIP in its own place
+            # where the disk takes Book.cbz for the same file.
+            target = path
+        if target != path and os.path.lexists(target):
+            self._book_not_written(target, FileExistsError(
+                errno.EEXIST, os.strerror(errno.EEXIST), target))
+            return False
+        return self.write_book(target, archive_type)
+
+    def _replaced_by(self, target: str) -> bool:
+        """Whether a save at <target> takes the open book's place.
+
+        Where every archive is saved as a ZIP, "replacing other formats",
+        a RAR, 7z or tar written under the name it takes as a ZIP - the
+        one Save As offers too - replaces it: it used to be written
+        beside it, and the book was there twice.  Under any other name,
+        or over a file there already, it is a new file.
+        """
+        path = self._window.filehandler.get_path_to_base()
+        if path is None or self.writeable_archive_type() != constants.ZIP \
+                or self._window.filehandler.archive_type in (
+                    constants.ZIP, constants.ZIP_EXTERNAL):
+            return False
+        return tools.same_path(target, webp_books.zip_name(path)) \
+            and not os.path.lexists(target)
+
+    def _writes_over_book(self, target: str) -> bool:
+        """Whether <target> is the open book's own archive."""
+        path = self._window.filehandler.get_path_to_base()
+        return self._window.filehandler.archive_type is not None \
+            and path is not None and os.path.exists(path) \
+            and os.path.lexists(target) and os.path.samefile(path, target)
+
+    def takes_book_place(self, target: str) -> bool:
+        """Whether a save at <target> is what the main window shows from
+        then on: written over the book, or in its place."""
+        return self._replaced_by(target) or self._writes_over_book(target)
+
+    def write_book(self, target: str, archive_type: int) -> bool:
+        """Write the book as it stands to <target> as <archive_type>, and
+        answer whether it was written: the window's save and the archive
+        editor's Save As alike.
+
+        The pages and comment files go under the names given them, with
+        everything else the archive holds: an archive written without
+        its metadata is not the one that was opened.  Every member is
+        out of the archive first (FileHandler.release_archive()): the
+        packer reads each file's size before it writes it, so one not
+        out yet raised FileNotFoundError and lost the save, and once the
+        old archive has been replaced the name it would have been read
+        under is no longer in it.
+
+        Written over the book, or in its place, the book is held as
+        written (book_written(), replaced_by_zip()).  Written anywhere
+        else it is another book, perhaps one of the library's, that holds
+        the book's changes from then on (edits_pending()).  A save that
+        takes longer than a moment can be stopped from the dialog it
+        puts up (mcomix.save_progress), which _save_stopped then says;
+        one that fails says so.
+        """
+        self._save_stopped = False
+        handler = self._window.filehandler
+        path = handler.get_path_to_base()
+        replaces = self._replaced_by(target)
+        over_book = not replaces and self._writes_over_book(target)
         # Through the cursor handler rather than set_layout_cursor(): the
         # pointer hides itself after a couple of seconds of not moving,
         # and a cursor set straight on the window is replaced by the
         # hidden one part way through a save that takes longer than that.
         self._window.cursor_handler.set_busy(True)
         try:
-            # A RAR, say, written as a ZIP, under a name that says so.
-            target = webp_books.zip_name(path) \
-                if archive_type == constants.ZIP \
-                and self._window.filehandler.archive_type not in (
-                    constants.ZIP, constants.ZIP_EXTERNAL) else path
-            if tools.same_path(target, path):
-                # Book.CBZ, a RAR, is written as a ZIP in its own place
-                # where the disk takes Book.cbz for the same file.
-                target = path
-            if target != path and os.path.lexists(target):
-                raise FileExistsError(errno.EEXIST, os.strerror(errno.EEXIST),
-                                      target)
-            image_files = self._window.imagehandler.get_image_files()
-            comment_files = self.comment_paths()
-            comment_names = self.comment_names()
-            # Both lists, not just the pages: a comment is extracted
-            # like anything else in the archive, and the packer reads
-            # its size before it writes it, so saving before it was out
-            # raised FileNotFoundError and refused the save.
-            self._window.filehandler.wait_for_files(image_files + comment_files)
-            carried_files = self._window.filehandler.get_other_files()
-            self._window.filehandler.release_archive()
+            images = self._window.imagehandler.get_image_files()
+            comments = self.comment_paths()
+            carried_files = handler.get_other_files()
+            # The archive may be the one being written over.
+            handler.release_archive()
             written = archive_packer.write_archive(
-                target, image_files, comment_files,
+                target, images, comments,
                 carried_files=carried_files,
-                archive_type=archive_type, permissions_from=path,
+                archive_type=archive_type,
+                permissions_from=path if handler.archive_type is not None
+                else None,
                 page_names=self._page_names,
-                comment_names=comment_names,
-                waiting=save_progress.waiting(self._window, path),
+                comment_names=self.comment_names(),
+                waiting=save_progress.waiting(self._window, target),
                 webp_pages=prefs['png pages as webp when saving'])
-            if target != path:
+            if replaces:
+                assert path is not None  # _replaced_by() answered for it
                 # The book at <path> is removed for good once the ZIP
-                # takes its place.
+                # takes its place, so the ZIP is read back first.
                 try:
                     archive_packer.check_zip(target, written.values())
                 except OSError:
                     tools.remove_file(target)
                     raise
-            if target != path:
                 self.replaced_by_zip(path, target, written)
-                return True
-            self.book_written(path, written, image_files)
+            elif over_book:
+                assert path is not None  # _writes_over_book() answered
+                self.book_written(path, written, images)
+            else:
+                backend.LibraryBackend().book_rewritten(target)
+                self._saved_as = self._state(images)
         except archive_packer.Cancelled:
             # The archive on disk is the one that was there: nothing
             # went wrong to tell the reader about.
             self._save_stopped = True
             return False
         except OSError as error:
-            log.error(_('! Could not save the archive %(archivefile)s: '
-                        '%(error)s'),
-                      {'archivefile': path, 'error': error})
-            dialog = message_dialog.MessageDialog(
-                self._window, buttons=Gtk.ButtonsType.CLOSE)
-            dialog.set_text(_("The new archive could not be saved!"),
-                            _("The original files have not been removed."))
-            dialog.run_async(lambda response: None)
+            self._book_not_written(target, error)
             return False
         finally:
             # Anything that gets out of the block above, and not only the
@@ -1290,6 +1337,17 @@ class FileActions:
             # pointing at a wait cursor.
             self._window.cursor_handler.set_busy(False)
         return True
+
+    def _book_not_written(self, target: str, error: OSError) -> None:
+        """Say that the book could not be written to <target>."""
+        log.error(_('! Could not save the archive %(archivefile)s: '
+                    '%(error)s'),
+                  {'archivefile': target, 'error': error})
+        dialog = message_dialog.MessageDialog(
+            self._window, buttons=Gtk.ButtonsType.CLOSE)
+        dialog.set_text(_("The new archive could not be saved!"),
+                        _("The original files have not been removed."))
+        dialog.run_async(lambda response: None)
 
     def book_written(self, path: str, written: "Mapping[str, str]",
                      listing: list[str]) -> None:

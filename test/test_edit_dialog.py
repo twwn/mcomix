@@ -2191,6 +2191,21 @@ class EditArchiveTest(MComixTest):
                              saved.namelist())
         self.assertEqual(target, self.window.filehandler.get_path_to_base())
 
+    def test_a_zip_saved_over_a_file_there_already_leaves_the_book(self):
+        """Saved as the ZIP's name where a file of that name is there
+        already, Save As writes over that file, as it does anywhere: the
+        tar is not replaced by it."""
+        prefs['save archive format'] = constants.SAVE_ALL_AS_ZIP
+        book = self._tar_book()
+        target = os.path.join(self.tmp_dir, 'Book.cbz')
+        with open(target, 'wb') as there:
+            there.write(b'another file')
+        self.panel._pack_archive(target)
+        pump()
+        self.assertTrue(os.path.exists(book), 'the tar was replaced')
+        self.assertEqual(book, self.window.filehandler.get_path_to_base())
+        self.assertTrue(zipfile.is_zipfile(target))
+
     def test_a_zip_that_replaces_the_book_holds_the_book_as_it_stands(self):
         """The close on the way to the ZIP offered to write the window's
         own change, and writing it made a second ZIP of the tar that
