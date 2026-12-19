@@ -16,7 +16,6 @@ from mcomix import cursor_handler
 from mcomix import i18n
 from mcomix import enhance_backend
 from mcomix import event
-from mcomix import edit_image_area
 from mcomix import edit_panel
 from mcomix import file_actions
 from mcomix import file_handler
@@ -150,9 +149,6 @@ class MainWindow(Gtk.Window):
         #: Saving, deleting and moving the files of the book, and the
         #: undo stack they are taken back through.
         self.file_actions = file_actions.FileActions(self)
-        #: The archive editor's thumbnails of this book's pages, for the
-        #: next time it opens; emptied when the book closes.
-        self.editor_thumbnails = edit_image_area.KeptThumbnails()
         # By a weak reference: the hook outlives the window, which must
         # not be kept alive by it once closed.
         window = weakref.ref(self)
@@ -246,8 +242,8 @@ class MainWindow(Gtk.Window):
         #: The library's covers, shown over the page area while no book
         #: is open; made when they are first wanted.
         self._shelf: shelf.Shelf | None = None
-        #: The archive editor's panel, while it has the pages' place in
-        #: the window (see show_editor()).
+        #: The archive editor's panel, made the first time it is shown
+        #: and kept over the pages from then on (see show_editor()).
         self._editor_panel: edit_panel.EditPanel | None = None
         self.zoom = zoom.ZoomModel()
         self.uimanager = ui.MainUI(self)
@@ -1227,43 +1223,46 @@ class MainWindow(Gtk.Window):
         """Whether the keyboard is on the archive editor's panel, while the
         panel has the pages' place in the window."""
         focus = self.get_focus()
-        return (self._editor_panel is not None and focus is not None
-                and focus.is_ancestor(self._editor_panel))
+        panel = self._editor_panel
+        return (panel is not None and panel.get_visible()
+                and focus is not None and focus.is_ancestor(panel))
 
     def editor_shown(self) -> bool:
         """Whether the archive editor's panel has the pages' place."""
         return (self._editor_panel is not None
                 and self._editor_panel.get_visible())
 
-    def show_editor(self, panel: edit_panel.EditPanel) -> None:
+    def show_editor(self) -> edit_panel.EditPanel:
         """Give the pages' place in the window to the archive editor's
-        <panel>, which edits the open book: the sidebar of thumbnails is
-        hidden, and the page turns, the transformations and the window's
-        undo wait until hide_editor().  The panel is the window's from
-        here on, and is let go of when it is hidden."""
-        if self._editor_panel is not None:
-            self.hide_editor()
-        self._editor_panel = panel
-        panel.add_css_class('background')
-        self._page_overlay.add_overlay(panel)
+        panel, which edits the open book, and answer it: the sidebar of
+        thumbnails is hidden, and the page turns, the transformations and
+        the window's undo wait until hide_editor().  The panel is made
+        the first time, and kept, hidden, between showings."""
+        panel = self._editor_panel
+        if panel is None:
+            panel = self._editor_panel = edit_panel.EditPanel(self)
+            self._page_overlay.add_overlay(panel)
+        elif panel.get_visible():
+            return panel
+        panel.opened()
         panel.set_visible(True)
         panel.take_keyboard()
         self._update_toggles_visibility()
         self.uimanager.set_sensitivities()
+        return panel
 
     def hide_editor(self) -> None:
-        """Take the archive editor's panel away, and give the pages' place
+        """Hide the archive editor's panel, and give the pages' place
         back to the pages."""
         panel = self._editor_panel
-        if panel is None:
+        if panel is None or not panel.get_visible():
             return
         if self.editor_has_focus():
-            # Let the focus go first: a focus left in the panel's list
-            # keeps the panel's widgets alive after the panel is gone.
+            # The keyboard goes back to the window, not to whatever GTK
+            # finds next to a hidden list.
             self.set_focus(None)
-        self._editor_panel = None
-        self._page_overlay.remove_overlay(panel)
-        panel.cleanup()
+        panel.set_visible(False)
+        panel.closed()
         self._update_toggles_visibility()
         self.uimanager.set_sensitivities()
 
@@ -1380,7 +1379,8 @@ class MainWindow(Gtk.Window):
         """Follow a book being closed: empty the window and the sidebar."""
         # The editor's panel lists the pages of the book that is going.
         self.hide_editor()
-        self.editor_thumbnails.clear()
+        if self._editor_panel is not None:
+            self._editor_panel.forget_book()
         # All of them stand against the pages of the book that is
         # going, and none means anything against the next one.
         self._end_pending = None
@@ -1528,7 +1528,7 @@ class MainWindow(Gtk.Window):
         applying an edit was asked to do.
         """
         self.imagehandler.replace_pages(image_files)
-        if self._editor_panel is not None:
+        if self._editor_panel is not None and self._editor_panel.get_visible():
             self._editor_panel.book_changed()
         self._skip_origin = None
         self._forget_jumps()
@@ -3165,6 +3165,11 @@ class MainWindow(Gtk.Window):
             GLib.source_remove(self._geometry_source)
             self._geometry_source = None
         widgets.release(self)
+        # The archive editor's panel stays over the pages once made, and
+        # the overlay, which this window holds, would keep it, and through
+        # it the window, as set_child() below explains.
+        if self._editor_panel is not None:
+            self._page_overlay.remove_overlay(self._editor_panel)
         self.page_area.clear()
         self.uimanager.release()
         self.cursor_handler.release()

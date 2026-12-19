@@ -12,7 +12,6 @@ import shutil
 import tarfile
 import threading
 import unittest.mock
-import weakref
 import zipfile
 
 from gi.repository import Gdk, Gio, GObject, Gtk
@@ -27,6 +26,7 @@ from mcomix import archive_packer
 from mcomix import archive_tools
 from mcomix import constants
 from mcomix import edit_comment_area
+from mcomix import edit_image_area
 from mcomix import edit_panel
 from mcomix import event
 from mcomix import keybindings
@@ -87,11 +87,9 @@ class EditArchiveTest(MComixTest):
         self.assertEqual(['_Close', 'Save _As'], labels)
         self.assertFalse(hasattr(self.panel, '_apply_button'))
 
-    def test_a_popup_menu_is_let_go_of_when_the_editor_closes(self):
-        """A Gtk.PopoverMenu is parented to the widget it opens over,
-        and GTK finalizes that widget with the menu still on it:
-        "Finalizing MComixColumnListView, but it still has children
-        left: GtkPopoverMenu"."""
+    def test_a_popup_menu_closes_with_the_editor(self):
+        """A menu open over a list goes with the editor, rather than
+        standing over the pages that come back."""
         self._load()
         menus = [self.panel._image_area._popup_menu,
                  self.panel._comment_area._popup_menu]
@@ -104,9 +102,8 @@ class EditArchiveTest(MComixTest):
         self.window.hide_editor()
         pump()
 
-        self.assertEqual([menu for menu in menus
-                          if menu.get_parent() is not None], [],
-                         'the editor was finalized with a menu still on it')
+        self.assertEqual([menu for menu in menus if menu.get_visible()], [],
+                         'a menu stood open over the hidden editor')
 
     # -- The editor and the book it belongs to ----------------------------
 
@@ -115,11 +112,11 @@ class EditArchiveTest(MComixTest):
         temporary directory that goes when the book does: a save then
         fails on files that have been cleaned up, and Apply would hand
         the window a listing of them."""
-        self.assertIsNotNone(self.window._editor_panel, 'no editor was open')
+        self.assertTrue(self.window.editor_shown(), 'no editor was open')
         self.window.filehandler.close_file()
         pump()
-        self.assertIsNone(self.window._editor_panel,
-                          'the editor stood over a book that had gone')
+        self.assertFalse(self.window.editor_shown(),
+                         'the editor stood over a book that had gone')
 
     def test_edit_archive_asked_for_again_toggles_the_editor(self):
         """Edit archive, CTRL+E, toggles the editor: asked for while it is
@@ -128,12 +125,12 @@ class EditArchiveTest(MComixTest):
         self._edited()
         edit_panel.open_editor(None, self.window)
         pump()
-        self.assertIsNone(self.window._editor_panel)
+        self.assertFalse(self.window.editor_shown())
         self.assertTrue(self.window.file_actions.has_unsaved_changes(),
                         'toggling lost the change')
         edit_panel.open_editor(None, self.window)
         pump()
-        self.assertIsNotNone(self.window._editor_panel)
+        self.assertTrue(self.window.editor_shown())
         self.assertTrue(self.window.editor_has_focus())
 
     def test_the_keyboard_is_on_the_editor_as_it_opens(self):
@@ -153,7 +150,7 @@ class EditArchiveTest(MComixTest):
         answer = self.window.event_handler.key_press_event(
             controller, typed, keycode, state)
         if answer == Gdk.EVENT_PROPAGATE and self.window.editor_has_focus():
-            edit_panel._key_left(controller, typed, keycode, state)
+            self.panel._key_left(controller, typed, keycode, state)
         pump()
         return answer
 
@@ -266,21 +263,43 @@ class EditArchiveTest(MComixTest):
         book's pages, and nothing holds them once that book has closed."""
         self._thumbnails_shown()
         self.window.hide_editor()
-        kept = self.window.editor_thumbnails
-        self.assertTrue(kept._kept, 'nothing was kept, so this proves nothing')
+        kept = self.panel._image_area._made
+        self.assertTrue(kept, 'nothing was kept, so this proves nothing')
         self.window.filehandler.close_file()
         pump()
-        self.assertEqual(kept._kept, {})
+        self.assertEqual(kept, {})
 
-    def test_a_closed_editor_is_let_go_of(self):
-        """Nothing keeps a hidden editor alive: not the window, not the
-        book's listeners, and not its own buttons' handlers."""
-        reference = weakref.ref(self.panel)
+    def test_the_editor_opened_again_is_the_one_there_was(self):
+        """The window keeps one editor and shows it again: each opening
+        built a new one, and left the lists of the last one alive, held
+        by their actions."""
+        def lists():
+            gc.collect()
+            return sum(isinstance(held, (edit_image_area._ImageArea,
+                                         edit_comment_area._CommentArea))
+                       for held in gc.get_objects())
+        before = lists()
+        for _ in range(3):
+            self.window.hide_editor()
+            pump()
+            edit_panel.open_editor(None, self.window)
+            pump()
+        self.assertEqual(before, lists())
+        self.assertIs(self.panel, self.window._editor_panel)
+
+    def test_a_paste_that_comes_after_close_adds_nothing(self):
+        """The clipboard answers when it can: a paste that comes once the
+        editor has closed is not added to the book behind it."""
+        self._load()
+        pages = self._pages()
+        clipboard = unittest.mock.Mock()
+        clipboard.read_value_finish.return_value = Gdk.FileList.new_from_list(
+            [Gio.File.new_for_path(pages[0])])
         self.window.hide_editor()
-        self.panel = None
+        self.panel._image_area._files_pasted(clipboard, None, 0)
         pump()
-        gc.collect()
-        self.assertIsNone(reference(), 'a closed editor was kept alive')
+        self.assertEqual(len(pages),
+                         self.window.imagehandler.get_number_of_pages())
 
     def _apply(self, listing=None):
         """Reorder the editor's pages into <listing>, as a drag does, and
@@ -345,7 +364,7 @@ class EditArchiveTest(MComixTest):
         self._edited()
         self.panel.close()
         pump()
-        self.assertIsNone(self.window._editor_panel)
+        self.assertFalse(self.window.editor_shown())
         self.assertTrue(self.window.file_actions.has_unsaved_changes(),
                         'closing lost the change')
 
@@ -355,7 +374,7 @@ class EditArchiveTest(MComixTest):
             self.panel.close()
             pump()
             self.assertEqual([], prompts_over(self.window))
-            self.assertIsNone(self.window._editor_panel)
+            self.assertFalse(self.window.editor_shown())
         finally:
             pump()
 
@@ -417,7 +436,7 @@ class EditArchiveTest(MComixTest):
             pump()
             self.assertEqual(closing_offers(), [],
                              'the quit itself asked a second time')
-            self.assertIsNone(self.window._editor_panel,
+            self.assertFalse(self.window.editor_shown(),
                               'the editor outlived the program')
         finally:
             for offer in closing_offers():
@@ -425,15 +444,14 @@ class EditArchiveTest(MComixTest):
             pump()
 
     def test_a_page_arriving_after_the_editor_closed_leaves_it_closed(self):
-        """cleanup() stops the thumbnailing thread, and the
-        page_available listener's refresh() starts it again: a page
-        extracted afterwards put a destroyed editor back to work, for as
-        long as Python had not collected it."""
+        """Closing stops the thumbnailing thread, and the page_available
+        listener's refresh() starts it again: a page extracted afterwards
+        put the hidden editor back to work."""
         area = self.panel._image_area
         self.window.hide_editor()
         pump()
         self.assertTrue(area._grid._updates_stopped,
-                        'cleanup() left the thumbnailer running')
+                        'closing left the thumbnailer running')
 
         handler = self.window.imagehandler
         # page_available() refuses a page it has already announced.
@@ -441,8 +459,28 @@ class EditArchiveTest(MComixTest):
         handler.page_available(1)
         pump()
 
+        # A refresh waits REFRESH_DELAY before it starts the thread.
+        self.assertFalse(area._grid._refresh_source.running,
+                         'a refresh was queued for the closed editor')
         self.assertTrue(area._grid._updates_stopped,
                         'a closed editor was put back to work')
+
+    def test_a_closed_editor_follows_nothing(self):
+        """Neither list follows the book while the editor is hidden: the
+        comment list stopped at 'unrealize', which its tab gets only once
+        it has been shown, and went on hearing about every file after."""
+        def listeners():
+            return [ref() for signal in (
+                        self.window.imagehandler.page_available,
+                        self.window.filehandler.file_available)
+                    for ref, _function in signal._CallbackList__callbacks
+                    if ref is not None]
+        areas = [self.panel._image_area, self.panel._comment_area]
+        self.assertEqual(areas, [area for area in areas
+                                 if area in listeners()])
+        self.window.hide_editor()
+        self.assertEqual([], [area for area in areas
+                              if area in listeners()])
 
     def test_pages_let_out_together_ask_the_editor_once(self):
         """The sidebar's cost again: one refresh of every empty cell per
@@ -724,7 +762,7 @@ class EditArchiveTest(MComixTest):
         Ctrl+Y and the page menu's entries do."""
         self._load()
         before = self._pages()
-        self.assertEqual(['history.undo', 'history.undo-all', 'history.redo'],
+        self.assertEqual(['editor.undo', 'editor.undo-all', 'editor.redo'],
                          self._popup_actions(
                              self.panel._history_button.get_menu_model()))
         grid = self.panel._image_area._grid
@@ -733,10 +771,10 @@ class EditArchiveTest(MComixTest):
             self.panel._image_area._remove_pages()
         self.assertEqual(self._pages(), before[2:])
 
-        self.panel.activate_action('history.undo-all', None)
+        self.panel.activate_action('editor.undo-all', None)
         self.assertEqual(self._pages(), before)
 
-        self.panel.activate_action('history.redo', None)
+        self.panel.activate_action('editor.redo', None)
         self.assertEqual(self._pages(), before[1:])
 
     def test_control_y_makes_an_undone_removal_again(self):
@@ -773,9 +811,9 @@ class EditArchiveTest(MComixTest):
             self._popup_actions(
                 self.panel._image_area._popup_menu.get_menu_model()),
             ['imagearea.rename', 'imagearea.save', 'imagearea.copy',
-             'imagearea.paste', 'imagearea.import', 'imagearea.remove',
-             'imagearea.select-all', 'imagearea.undo', 'imagearea.undo-all',
-             'imagearea.redo'])
+             'imagearea.paste', 'editor.import', 'imagearea.remove',
+             'imagearea.select-all', 'editor.undo', 'editor.undo-all',
+             'editor.redo'])
 
     def _move_by_key(self, keyval, state=Gdk.ModifierType.CONTROL_MASK):
         """Press <keyval> with <state> on the page grid, as its keyboard
@@ -864,19 +902,22 @@ class EditArchiveTest(MComixTest):
 
     def test_the_page_menu_imports_as_the_button_does(self):
         """Import is on the page grid's menu as well as on its button:
-        the menu's entry asks for the same files, in the same dialog."""
-        area = self.panel._image_area
-        with unittest.mock.patch.object(self.panel, 'ask_import') as ask:
-            area._actions.lookup_action('import').activate(None)
-        ask.assert_called_once_with()
+        both are the editor's one action, which asks for the files over
+        the window."""
+        self.assertEqual('editor.import',
+                         self.panel._import_button.get_action_name())
+        with unittest.mock.patch.object(edit_panel.file_dialogs,
+                                        'ask') as ask:
+            self.panel._image_area.activate_action('editor.import', None)
+        ask.assert_called_once()
+        self.assertIs(self.window, ask.call_args.args[0])
 
     def test_the_comment_menu_names_undo_and_redo_too(self):
         self.assertEqual(
             self._popup_actions(
                 self.panel._comment_area._popup_menu.get_menu_model()),
             ['commentarea.rename', 'commentarea.remove',
-             'commentarea.undo', 'commentarea.undo-all',
-             'commentarea.redo'])
+             'editor.undo', 'editor.undo-all', 'editor.redo'])
 
     def test_the_keyboard_opens_the_page_menu(self):
         """The editor has no menu bar, and its popup was reachable with
@@ -955,7 +996,7 @@ class EditArchiveTest(MComixTest):
         x, y = self._page_point(2)
         self._double_click_from((x, y), (x, y))
         pump()
-        self.assertIsNone(self.window._editor_panel)
+        self.assertFalse(self.window.editor_shown())
         self.assertEqual(3, self.window.imagehandler.get_current_page())
 
     def test_a_double_click_with_changes_keeps_them_and_asks_nothing(self):
@@ -963,7 +1004,7 @@ class EditArchiveTest(MComixTest):
         x, y = self._page_point(0)
         self._double_click_from((x, y), (x, y))
         pump()
-        self.assertIsNone(self.window._editor_panel)
+        self.assertFalse(self.window.editor_shown())
         self.assertTrue(self.window.file_actions.has_unsaved_changes(),
                         'the double click lost the change')
         self.assertEqual([], prompts_over(self.window))
@@ -985,14 +1026,14 @@ class EditArchiveTest(MComixTest):
         self._load()
         self.assertEqual(Gdk.EVENT_STOP, self._enter_on(2))
         pump()
-        self.assertIsNone(self.window._editor_panel)
+        self.assertFalse(self.window.editor_shown())
         self.assertEqual(3, self.window.imagehandler.get_current_page())
 
     def test_enter_with_changes_keeps_them_and_asks_nothing(self):
         self._edited()
         self.assertEqual(Gdk.EVENT_STOP, self._enter_on(0))
         pump()
-        self.assertIsNone(self.window._editor_panel)
+        self.assertFalse(self.window.editor_shown())
         self.assertTrue(self.window.file_actions.has_unsaved_changes(),
                         'Enter lost the change')
         self.assertEqual([], prompts_over(self.window))
@@ -1007,7 +1048,7 @@ class EditArchiveTest(MComixTest):
         self.assertEqual(Gdk.EVENT_PROPAGATE, area._enter_key(
             None, Gdk.KEY_Return, 0, Gdk.ModifierType.CONTROL_MASK))
         pump()
-        self.assertIsNotNone(self.window._editor_panel)
+        self.assertTrue(self.window.editor_shown())
 
     def test_a_double_click_with_control_held_leaves_the_editor_open(self):
         """CTRL, SHIFT and ALT keep their meaning among the pages: a click
@@ -1017,7 +1058,7 @@ class EditArchiveTest(MComixTest):
         self._double_click_from((x, y), (x, y),
                                 held=Gdk.ModifierType.CONTROL_MASK)
         pump()
-        self.assertIsNotNone(self.window._editor_panel)
+        self.assertTrue(self.window.editor_shown())
 
     def test_a_drag_from_a_page_does_not_leave_the_editor(self):
         """A double click whose pointer moved beyond the drag threshold
@@ -1027,7 +1068,7 @@ class EditArchiveTest(MComixTest):
         x, y = self._page_point(1)
         self._double_click_from((x, y), (x + 60, y + 60))
         pump()
-        self.assertIsNotNone(self.window._editor_panel)
+        self.assertTrue(self.window.editor_shown())
 
     def test_the_second_press_alone_leaves_the_editor_open(self):
         """The editor leaves at the second release, not at the press, so a
@@ -1036,7 +1077,7 @@ class EditArchiveTest(MComixTest):
         self._load()
         gesture = self._press_on_page(2, self._page_point(1))
         pump()
-        self.assertIsNotNone(self.window._editor_panel)
+        self.assertTrue(self.window.editor_shown())
         gesture.set_state.assert_called_once_with(
             Gtk.EventSequenceState.DENIED)
 
@@ -1046,7 +1087,7 @@ class EditArchiveTest(MComixTest):
         self._press_on_page(1, point)
         self.panel._image_area._double_click(*point)
         pump()
-        self.assertIsNotNone(self.window._editor_panel)
+        self.assertTrue(self.window.editor_shown())
 
     def _offered(self, *positions):
         """The page actions the menu offers, opened from the keyboard
@@ -1697,13 +1738,13 @@ class EditArchiveTest(MComixTest):
         # before it is still there to be had.
         area._grid.select_only(0)
         area._remove_pages()
-        area._undo()
+        area.activate_action('editor.undo', None)
         area._grid.unselect_all()
         area._remove_pages()
         self.assertEqual(before, self._pages())
-        area._redo()
+        area.activate_action('editor.redo', None)
         self.assertEqual(before[1:], self._pages())
-        area._undo()
+        area.activate_action('editor.undo', None)
         area._grid.select_all()
         with unittest.mock.patch.object(
                 self.window.file_actions, 'rename_page_dialog') as asked:
@@ -1727,15 +1768,15 @@ class EditArchiveTest(MComixTest):
         before = self._first_page_removed()
         self.assertEqual(self._pages(), before[1:])
 
-        self.panel._image_area._undo()
+        self.panel._image_area.activate_action('editor.undo', None)
 
         self.assertEqual(self._pages(), before)
 
     def test_the_page_menu_makes_an_undone_removal_again(self):
         before = self._first_page_removed()
-        self.panel._image_area._undo()
+        self.panel._image_area.activate_action('editor.undo', None)
 
-        self.panel._image_area._redo()
+        self.panel._image_area.activate_action('editor.redo', None)
 
         self.assertEqual(self._pages(), before[1:])
 
@@ -1750,7 +1791,8 @@ class EditArchiveTest(MComixTest):
             self.panel._image_area._remove_pages()
         self.assertEqual(self._pages(), before[2:])
 
-        self.panel._image_area._undo_all()
+        self.panel._image_area.activate_action('editor.undo-all',
+                                                  None)
 
         self.assertEqual(self._pages(), before)
         self.assertFalse(self.panel.undo_all())
@@ -1842,20 +1884,20 @@ class EditArchiveTest(MComixTest):
         area._remove_pages()
         self.assertFalse(self.panel.redo())
 
-    def test_a_closed_editor_lets_go_of_its_thumbnails(self):
-        """A closed editor is never collected - GTK 4 no longer disposes
-        the widgets of a destroyed window, and the handlers they hold
-        keep the dialog alive - so it has to drop its pages' entries,
-        each with a thumbnail, and the entries it remembers for undo."""
+    def test_a_closed_editor_shows_nothing_and_keeps_its_entries(self):
+        """The hidden editor's grid holds no page, so nothing is drawn
+        or made for it; the entries stay, the one an undo brought back
+        among them, for the next opening to show at once."""
         self._load()
         grid = self.panel._image_area._grid
         self.assertGreater(grid.store.get_n_items(), 0)
         grid.select_only(0)
         self.panel._image_area._remove_pages()
         self.panel.undo()
+        pages = self._pages()
         self.window.hide_editor()
         self.assertEqual(grid.store.get_n_items(), 0)
-        self.assertEqual(self.panel._image_area._made, {})
+        self.assertEqual(set(pages), set(self.panel._image_area._made))
 
     def test_an_undone_page_keeps_the_thumbnail_that_was_made_for_it(self):
         """A snapshot is the entries themselves, not their paths."""

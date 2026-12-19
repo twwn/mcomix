@@ -584,7 +584,8 @@ class EditorKeysTest(_BindingsRecordedTest):
             with self.subTest(key=Gdk.keyval_name(keyval), state=int(state)):
                 del self.executed[:]
                 keycode, typed = key_typed(self.window, keyval, state)
-                edit_panel._key_left(controller, typed, keycode, state)
+                edit_panel.EditPanel._key_left(panel, controller, typed,
+                                               keycode, state)
                 self.assertEqual([(keyval, state)], self.executed)
 
     def test_without_the_editor_its_keys_are_the_windows(self):

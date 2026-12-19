@@ -142,7 +142,7 @@ class EditorScaleTest(MainWindowOpenTest):
     pixels where there are more of them than the window's."""
 
     def tearDown(self):
-        self.area.cleanup()
+        self.area.forget_book()
         self.area.release()
         super().tearDown()
 

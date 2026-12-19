@@ -1,7 +1,6 @@
-"""edit_comment_area.py - The area in the editing window that displays comments."""
+"""edit_comment_area.py - The archive editor's list of comment files."""
 
 import os
-import weakref
 from collections.abc import Sequence
 from gi.repository import GLib, Gdk, Gio, Gtk
 from mcomix import column_list
@@ -24,7 +23,7 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
     def __init__(self, panel: "edit_panel_module.EditPanel",
                  window: "main.MainWindow") -> None:
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-        self._editor = weakref.ref(panel)
+        self._panel = panel
         self._window = window
 
         scrolled = Gtk.ScrolledWindow()
@@ -52,16 +51,16 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
 
         self._popup_menu = self._create_popup_menu()
 
-        # A comment file listed before it is out of the archive has its
-        # size filled in when the extractor announces it.  'unrealize'
-        # rather than 'destroy', which GTK4 emits only when the last
-        # reference goes.
+    def opened(self) -> None:
+        """The editor is shown: a comment file listed before it is out of
+        the archive has its size filled in when the extractor announces
+        it."""
         self._window.filehandler.file_available += self._on_file_available
-        self.connect('unrealize', self._stop_following)
 
-    def _stop_following(self, *args: object) -> None:
-        """Stop hearing about extracted files once the editor is gone."""
+    def closed(self) -> None:
+        """The editor is hidden: stop hearing about extracted files."""
         self._window.filehandler.file_available -= self._on_file_available
+        self._popup_menu.popdown()
 
     def _on_file_available(self, paths: Sequence[str]) -> None:
         """Give the rows of the files in <paths> their sizes."""
@@ -80,32 +79,17 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         list - alive after the window had gone.
         """
         self.insert_action_group('commentarea', None)
-
-    @property
-    def _panel(self) -> "edit_panel_module.EditPanel":
-        """The editor this area is part of.
-
-        Held weakly: GTK holds the area for as long as the editor's
-        widgets stand, which is for good once the editor is closed, and
-        a plain reference would then keep the editor, and every page it
-        shows, alive with it.
-        """
-        editor = self._editor()
-        assert editor is not None, 'the editor is gone'
-        return editor
+        widgets.empty_action_group(self._actions)
 
     def _create_popup_menu(self) -> Gtk.PopoverMenu:
         """Build the right-click menu for the comment list.
 
-        Undo and redo are the dialog's own Ctrl+Z and Ctrl+Y, and this
-        menu is one of the two places the editor has to name them.
+        Undo and redo are the editor's own Ctrl+Z and Ctrl+Y, and its
+        actions (EditPanel); this menu is one of the places it names them.
         """
         actions = Gio.SimpleActionGroup()
         for name, activated in (('rename', self._rename_file),
-                                ('remove', self._remove_file),
-                                ('undo', self._undo),
-                                ('undo-all', self._undo_all),
-                                ('redo', self._redo)):
+                                ('remove', self._remove_file)):
             action = Gio.SimpleAction.new(name, None)
             action.connect('activate', activated)
             actions.add_action(action)
@@ -118,20 +102,11 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         removal.append(_('Remove from archive'), 'commentarea.remove')
         model.append_section(None, removal)
         history = Gio.Menu()
-        history.append(_('_Undo'), 'commentarea.undo')
-        history.append(_('Undo a_ll'), 'commentarea.undo-all')
-        history.append(_('_Redo'), 'commentarea.redo')
+        history.append(_('_Undo'), 'editor.undo')
+        history.append(_('Undo a_ll'), 'editor.undo-all')
+        history.append(_('_Redo'), 'editor.redo')
         model.append_section(None, history)
         return widgets.context_menu(model)
-
-    def _undo(self, *args: object) -> None:
-        self._panel.undo()
-
-    def _undo_all(self, *args: object) -> None:
-        self._panel.undo_all()
-
-    def _redo(self, *args: object) -> None:
-        self._panel.redo()
 
     def fetch_comments(self) -> None:
         """Show the comment files the book holds, in its order, each under

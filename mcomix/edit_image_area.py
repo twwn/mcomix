@@ -1,7 +1,6 @@
-"""edit_image_area.py - The area of the editing archive window that displays images."""
+"""edit_image_area.py - The archive editor's page list."""
 
 import os
-import weakref
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk
 
 from mcomix import log
@@ -37,49 +36,15 @@ _CLICK_KEYS = (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK
 _Stamp = tuple[int, int, int, bool]
 
 
-class KeptThumbnails:
-
-    """The editor's thumbnails of the open book's pages, which the window
-    keeps from one opening of the editor to the next, so that the editor
-    opened again shows them at once instead of reading every page again.
-
-    Each is kept with the stamp of what it was made from, and is given to
-    a new entry only while that still holds: a turn written into a
-    folder's picture changes the file under the same path.  The window
-    empties it when the book closes, so it holds one book's pages at most.
-    """
-
-    def __init__(self) -> None:
-        self._kept: dict[str, tuple[_Stamp, Gdk.Texture, float]] = {}
-
-    @staticmethod
-    def stamp(path: str, size: int) -> "_Stamp | None":
-        """The stamp of a thumbnail of <path> made at <size> now, or None
-        where there is no file to make one from."""
-        try:
-            info = os.stat(path)
-        except OSError:
-            return None
-        return (info.st_mtime_ns, info.st_size, size,
-                bool(prefs['auto rotate from exif']))
-
-    def give(self, item: thumbnail_list.ThumbnailItem, size: int) -> None:
-        """Give <item> the thumbnail kept for its file at <size>, if one
-        is kept and its file has not changed since."""
-        kept = self._kept.get(item.uid)
-        if kept is not None and kept[0] == self.stamp(item.uid, size):
-            # The scale before the thumbnail, whose notification draws it.
-            item.scale = kept[2]
-            item.thumbnail = kept[1]
-
-    def keep(self, item: thumbnail_list.ThumbnailItem,
-             stamp: "_Stamp | None") -> None:
-        """Keep <item>'s thumbnail, made from what <stamp> says."""
-        if item.thumbnail is not None and stamp is not None:
-            self._kept[item.uid] = (stamp, item.thumbnail, item.scale)
-
-    def clear(self) -> None:
-        self._kept.clear()
+def _stamp(path: str, size: int) -> "_Stamp | None":
+    """The stamp of a thumbnail of <path> made at <size> now, or None
+    where there is no file to make one from."""
+    try:
+        info = os.stat(path)
+    except OSError:
+        return None
+    return (info.st_mtime_ns, info.st_size, size,
+            bool(prefs['auto rotate from exif']))
 
 
 class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
@@ -91,25 +56,15 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         super().__init__()
 
         self._window = window
-        self._editor = weakref.ref(panel)
-
-        # As every other preview in MComix, as large as this screen
-        # wants it.
-        self._thumbnail_size = preview.scaled(128, self)
-        # Made with the screen's pixels and drawn at the window's, on the
-        # main window's screen: the editor opens over it, and is put
-        # away before a move to another screen would matter.
-        self._made_size = round(self._thumbnail_size * window.device_scale())
+        self._panel = panel
 
         # An entry's uid is the full path to its image, which is what
         # the thumbnailer takes; its label and tooltip are the name its
         # page has in the book (_name_entries).
         self._grid = thumbnail_list.ThumbnailGridView()
         self._grid.generate_thumbnail = self._generate_thumbnail
-        self._grid.set_thumbnail_size(self._thumbnail_size)
         # The name under each thumbnail, cut to the thumbnail's width.
         self._grid.set_labels_visible(True, fit=True)
-        self._grid.device_scale = window.device_scale()
         self._grid.set_reorderable(True)
         self._grid.reordered = self._reordered
         # Pages dragged to another MComix's editor, or a file manager,
@@ -122,11 +77,14 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         self._dragged: list[thumbnail_list.ThumbnailItem] = []
         self._drag_copies: list[str] = []
         #: The entry made for each page's file, by path: what a page
-        #: brings back when an undo puts it in the book again.
+        #: brings back when an undo puts it in the book again, and what
+        #: the editor opened again shows at once instead of reading every
+        #: page again.  Kept until the book closes (forget_book()).
         self._made: dict[str, thumbnail_list.ThumbnailItem] = {}
         #: What each page's thumbnail was made from, by path: written by
-        #: the worker threads, and read when the editor closes to keep
-        #: the thumbnails for its next opening.
+        #: the worker threads, and read as the editor opens again, since
+        #: a turn written into a folder's picture changes the file under
+        #: the same path.
         self._stamps: dict[str, _Stamp] = {}
         self._grid.accept_dropped_files(self._files_dropped)
         clicks = Gtk.GestureClick()
@@ -168,13 +126,26 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         self._grid.add_controller(enter)
         self.set_child(self._grid)
 
-        self._thumbnailer = thumbnail_tools.Thumbnailer(store_on_disk=False,
-                                                        size=(self._made_size,
-                                                              self._made_size))
-
-        self._window.imagehandler.page_available += self._on_page_available
+        self._thumbnail_size = self._made_size = 0
+        self._fit_screen()
 
         self._popup_menu = self._create_popup_menu()
+
+    def _fit_screen(self) -> None:
+        """Make the thumbnails as large as this screen wants them, as
+        every other preview in MComix, with the screen's pixels, and draw
+        them at the window's size.  Again at each opening: the window may
+        have moved to another screen since the last."""
+        size = preview.scaled(128, self)
+        scale = self._window.device_scale()
+        made = round(size * scale)
+        if (size, made) == (self._thumbnail_size, self._made_size):
+            return
+        self._thumbnail_size, self._made_size = size, made
+        self._grid.set_thumbnail_size(size)
+        self._grid.device_scale = scale
+        self._thumbnailer = thumbnail_tools.Thumbnailer(
+            store_on_disk=False, size=(made, made))
 
     def release(self) -> None:
         """Take the image area actions out, once the window is closed.
@@ -185,42 +156,27 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         thumbnails it shows - alive after the window had gone.
         """
         self.insert_action_group('imagearea', None)
+        widgets.empty_action_group(self._actions)
         # And the grid: it holds a method of this area in turn, which
         # makes another such cycle for as long as the area is its parent.
         self.set_child(None)
-
-    @property
-    def _panel(self) -> "edit_panel_module.EditPanel":
-        """The editor this area is part of.
-
-        Held weakly: GTK holds the area for as long as the editor's
-        widgets stand, which is for good once the editor is closed, and
-        a plain reference would then keep the editor, and every page it
-        shows, alive with it.
-        """
-        editor = self._editor()
-        assert editor is not None, 'the editor is gone'
-        return editor
 
     def _create_popup_menu(self) -> Gtk.PopoverMenu:
         """Build the right-click menu for the page list.
 
         Selecting every page, undoing and redoing were the keyboard's
         alone - Ctrl+A is Gtk.GridView's own binding and Ctrl+Z and
-        Ctrl+Y the dialog's - and this menu is the only place the editor
-        has to name them, so nothing said they were there.
+        Ctrl+Y the editor's - and this menu is the only place the editor
+        has to name them, so nothing said they were there.  Import and
+        the history are the editor's own actions (EditPanel).
         """
         actions = Gio.SimpleActionGroup()
         for name, activated in (('rename', self._rename_page),
                                 ('save', self._save_page),
                                 ('copy', self._copy_pages),
                                 ('paste', self._paste),
-                                ('import', self._import_pages),
                                 ('remove', self._remove_pages),
-                                ('select-all', self._select_all),
-                                ('undo', self._undo),
-                                ('undo-all', self._undo_all),
-                                ('redo', self._redo)):
+                                ('select-all', self._select_all)):
             action = Gio.SimpleAction.new(name, None)
             action.connect('activate', activated)
             actions.add_action(action)
@@ -235,20 +191,16 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         pages.append(_('_Paste'), 'imagearea.paste')
         # What the Import button does, as a dialog's entry: its mnemonic would
         # have to be free beside Paste's in every language, and none is.
-        pages.append(_('Import…'), 'imagearea.import')
+        pages.append(_('Import…'), 'editor.import')
         pages.append(_('Remove from archive'), 'imagearea.remove')
         pages.append(_('Select _All'), 'imagearea.select-all')
         model.append_section(None, pages)
         history = Gio.Menu()
-        history.append(_('_Undo'), 'imagearea.undo')
-        history.append(_('Undo a_ll'), 'imagearea.undo-all')
-        history.append(_('_Redo'), 'imagearea.redo')
+        history.append(_('_Undo'), 'editor.undo')
+        history.append(_('Undo a_ll'), 'editor.undo-all')
+        history.append(_('_Redo'), 'editor.redo')
         model.append_section(None, history)
         return widgets.context_menu(model)
-
-    def _import_pages(self, *args: object) -> None:
-        """Ask for files to add to the book, as the Import button does."""
-        self._panel.ask_import()
 
     def _save_page(self, *args: object) -> None:
         """Ask where to save a copy of the page that is selected, as
@@ -289,15 +241,6 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
     def _select_all(self, *args: object) -> None:
         self._grid.select_all()
 
-    def _undo(self, *args: object) -> None:
-        self._panel.undo()
-
-    def _undo_all(self, *args: object) -> None:
-        self._panel.undo_all()
-
-    def _redo(self, *args: object) -> None:
-        self._panel.redo()
-
     def fetch_images(self) -> None:
         """Show the book's pages in the order the window holds them.
 
@@ -314,7 +257,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             self._name_entries(shown, names)
             return
         # Every entry made is remembered, so a page taken out and put back
-        # by an undo gets the entry it had; cleanup() lets them go.
+        # by an undo gets the entry it had; forget_book() lets them go.
         spare: dict[str, list[thumbnail_list.ThumbnailItem]] = {}
         for item in shown:
             spare.setdefault(item.uid, []).append(item)
@@ -328,7 +271,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             elif path in self._made and id(self._made[path]) not in used:
                 item = self._made[path]
             else:
-                item = self._item_for(path)
+                item = thumbnail_list.ThumbnailItem(path)
                 self._made.setdefault(path, item)
             used.add(id(item))
             items.append(item)
@@ -337,13 +280,6 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         self._name_entries(items, names, {id(item) for item in shown})
         self._grid.set_items(items)
         self.select_paths(picked)
-
-    def _item_for(self, path: str) -> thumbnail_list.ThumbnailItem:
-        """A new entry for the page at <path>, with the thumbnail an
-        earlier opening of the editor made of it, where it still holds."""
-        item = thumbnail_list.ThumbnailItem(path)
-        self._window.editor_thumbnails.give(item, self._made_size)
-        return item
 
     def _name_entries(self, items: list[thumbnail_list.ThumbnailItem],
                       names: dict[str, str],
@@ -378,7 +314,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             # Not a page from the current archive, ignore.
             pass
         # Before the file is read: one changed meanwhile is made again.
-        stamp = KeptThumbnails.stamp(path, self._made_size)
+        stamp = _stamp(path, self._made_size)
         pixbuf = self._thumbnailer.thumbnail(path)
         if pixbuf is not None:
             pixbuf = image_tools.turned_as_shown(pixbuf, path)
@@ -466,7 +402,8 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         except GLib.Error as error:
             log.debug('Nothing pasted: %s', error.message)
             return
-        if self._editor() is None or not isinstance(files, Gdk.FileList):
+        if not self._window.editor_shown() \
+                or not isinstance(files, Gdk.FileList):
             return
         paths = widgets.local_paths(files)
         if paths:
@@ -481,7 +418,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         except GLib.Error as error:
             log.debug('Nothing pasted: %s', error.message)
             return
-        if self._editor() is None or texture is None:
+        if not self._window.editor_shown() or texture is None:
             return
         try:
             path = self._window.filehandler.kept_path(_PASTED_NAME)
@@ -625,10 +562,9 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         """Show the page at <position> in the window, and leave the editor
         as Close does, without a question: nothing is written, and the
         changes stay with the book.  A position of -1 is no page."""
-        editor = self._editor()
-        if position < 0 or editor is None:
+        if position < 0:
             return
-        editor.close()
+        self._panel.close()
         # The grid's positions are the book's pages, counted from 0, as
         # remove_pages() counts them.
         self._window.set_page(position + 1)
@@ -750,29 +686,39 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         """Give the focus to the grid of pages."""
         self._grid.grab_focus()
 
-    def cleanup(self) -> None:
-        """Stop making thumbnails, stop listening for pages, leave the
-        thumbnails with the window for the editor's next opening, and drop
-        the entries.
+    def opened(self) -> None:
+        """The editor is shown: follow the pages let out of the archive,
+        and drop the entries whose thumbnails no longer hold, for
+        fetch_images() to make again: a page whose file has changed
+        since, or every page where the screen wants another size."""
+        self._fit_screen()
+        size = self._made_size
+        self._made = {path: item for path, item in self._made.items()
+                      if self._stamps.get(path) == _stamp(path, size)}
+        self._stamps = {path: stamp for path, stamp in self._stamps.items()
+                        if path in self._made}
+        self.get_vadjustment().set_value(0)
+        self._window.imagehandler.page_available += self._on_page_available
+
+    def closed(self) -> None:
+        """The editor is hidden: stop making thumbnails and stop listening
+        for pages, and empty the grid, which fetch_images() fills again
+        from the entries kept.
 
         A page extracted after the editor has closed would otherwise
         reach _on_page_available(), whose refresh clears the flag
-        stop_update() sets and puts the worker thread back to work for a
-        dialog that is gone; a refresh still to come is dropped by the
+        stop_update() sets and puts the worker thread back to work for
+        a grid nobody sees; a refresh still to come is dropped by the
         grid's stop_update() itself.
-
-        Nothing here goes by itself, because a closed editor is never
-        collected: GTK 4 no longer disposes the widgets of a destroyed
-        window, and the Python handlers they hold keep the dialog alive.
-        callback.CallbackList's weak reference to this area never dies,
-        and the entries, each with its thumbnail, would stay with it:
-        every editor opened would keep a thumbnail of every page it had
-        shown.
         """
         self._window.imagehandler.page_available -= self._on_page_available
-        kept = self._window.editor_thumbnails
-        for item in self._made.values():
-            kept.keep(item, self._stamps.get(item.uid))
+        self._popup_menu.popdown()
+        self._double = None
+        self._grid.clear()
+
+    def forget_book(self) -> None:
+        """The book has closed: its pages' entries, and their thumbnails,
+        mean nothing to the next one."""
         self._grid.clear()
         self._made.clear()
         self._stamps.clear()

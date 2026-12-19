@@ -11,7 +11,7 @@ import unittest.mock
 
 from gi.repository import Gdk, GLib
 
-from . import MComixTest, pump, wait_for
+from . import MComixTest, wait_for
 
 from mcomix import edit_comment_area
 from mcomix import rename_dialog
@@ -127,6 +127,8 @@ class CommentAreaTest(MComixTest):
         self.main_window.filehandler.file_available = self.file_available
         self.area = edit_comment_area._CommentArea(self.dialog,
                                                    self.main_window)
+        # As the editor shows it.
+        self.area.opened()
         self.dialog.book_changed = self.area.fetch_comments
         self.window = self.window_holding(self.area, (400, 300))
 
@@ -162,9 +164,11 @@ class CommentAreaTest(MComixTest):
     def test_the_area_listens_for_files_only_while_it_is_shown(self):
         self.assertEqual([self.area._on_file_available],
                          self.file_available.listeners)
-        self.window.destroy()
-        pump()
+        self.area.closed()
         self.assertEqual([], self.file_available.listeners)
+        self.area.opened()
+        self.assertEqual([self.area._on_file_available],
+                         self.file_available.listeners)
 
     def test_a_comment_shows_its_name_and_its_size(self):
         self.area.fetch_comments()

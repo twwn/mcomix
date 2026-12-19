@@ -13,7 +13,6 @@ import unittest.mock
 from . import (MComixTest, closing_offers, closing_prompts, get_testfile_path,
                pump, wait_for)
 
-from mcomix import edit_panel
 from mcomix.dialog import Response
 from mcomix.preferences import prefs
 
@@ -65,14 +64,12 @@ class EditorModeTest(_EditorBookTest):
     def setUp(self):
         super().setUp()
         self.open_main_window_on_a_book()
-        self.panel = edit_panel.EditPanel(self.window)
-        pump()
 
     def test_closing_the_book_asks_about_its_changes_and_waits(self):
         """The panel's changes are the book's, so the window's question
         about changes the archive does not hold is the one asked: the
         close waits for the answer, and Close without saving closes."""
-        self.window.show_editor(self.panel)
+        self.panel = self.window.show_editor()
         self.panel.fetch()
         pump()
         self._take_out_a_page()
@@ -92,7 +89,7 @@ class EditorModeTest(_EditorBookTest):
         self.assertFalse(self.window.editor_shown())
 
     def test_closing_the_book_with_no_change_asks_nothing(self):
-        self.window.show_editor(self.panel)
+        self.panel = self.window.show_editor()
         self.panel.fetch()
         pump()
         self.window.filehandler.close_file()
@@ -104,7 +101,7 @@ class EditorModeTest(_EditorBookTest):
         return self.window.uimanager.actions.get_action(name).get_sensitive()
 
     def test_the_panel_takes_the_pages_place_and_the_sidebar_goes(self):
-        self.window.show_editor(self.panel)
+        self.panel = self.window.show_editor()
         pump()
         self.assertTrue(self.window.editor_shown())
         self.assertTrue(self.panel.get_visible())
@@ -113,8 +110,8 @@ class EditorModeTest(_EditorBookTest):
         self.window.hide_editor()
         pump()
         self.assertFalse(self.window.editor_shown())
-        self.assertIsNone(self.panel.get_parent(),
-                          'a hidden panel is still in the window')
+        self.assertFalse(self.panel.get_visible(),
+                         'a hidden panel is still shown')
         self.assertEqual(self.window._should_toggle_be_visible('show thumbnails'),
                          self.window.thumbnailsidebar.get_visible(),
                          'the sidebar does not follow its preference again')
@@ -126,7 +123,7 @@ class EditorModeTest(_EditorBookTest):
                          [self._sensitive(name) for name in waiting],
                          'the book is open, so nothing waits yet')
 
-        self.window.show_editor(self.panel)
+        self.panel = self.window.show_editor()
         self.assertEqual([False] * len(waiting),
                          [self._sensitive(name) for name in waiting])
         self.assertTrue(self._sensitive('close'),
@@ -145,7 +142,7 @@ class EditorModeTest(_EditorBookTest):
         imagehandler = self.window.imagehandler
         self.assertGreater(imagehandler.get_number_of_pages(), 1,
                            'the fixture has too few pages to turn')
-        self.window.show_editor(self.panel)
+        self.panel = self.window.show_editor()
         pump()
         start = imagehandler.get_current_page()
         for _ in range(8):
@@ -172,7 +169,7 @@ class EditorModeTest(_EditorBookTest):
         handler = self.window.event_handler
         imagehandler = self.window.imagehandler
         with unittest.mock.patch.dict(prefs, {'flip with click': True}):
-            self.window.show_editor(self.panel)
+            self.panel = self.window.show_editor()
             pump()
             start = imagehandler.get_current_page()
             # The right half of the page area turns forward, whatever its width.
@@ -201,14 +198,14 @@ class EditorModeTest(_EditorBookTest):
                                 'a click does not turn the book at all')
 
     def test_closing_the_book_takes_the_panel_away(self):
-        self.window.show_editor(self.panel)
+        self.panel = self.window.show_editor()
         self.window.filehandler.close_file()
         pump()
         self.assertFalse(self.window.editor_shown())
-        self.assertIsNone(self.panel.get_parent())
+        self.assertFalse(self.panel.get_visible())
 
     def test_the_keyboard_on_the_panel_is_the_editors(self):
-        self.window.show_editor(self.panel)
+        self.panel = self.window.show_editor()
         pump()
         self.panel._image_area._grid.grab_focus()
         pump()
@@ -235,11 +232,9 @@ class EditorFolderBookTest(_EditorBookTest):
         handler = self.window.imagehandler
         self.assertTrue(wait_for(
             lambda: handler.get_number_of_pages() == len(sources), seconds=20))
-        self.panel = edit_panel.EditPanel(self.window)
-        pump()
 
     def test_closing_a_folder_book_with_changes_waits_for_the_answer(self):
-        self.window.show_editor(self.panel)
+        self.panel = self.window.show_editor()
         self.panel.fetch()
         pump()
         self._take_out_a_page()
@@ -270,7 +265,7 @@ class EditorFolderBookTest(_EditorBookTest):
         self.assertFalse(self.window.editor_shown())
 
     def test_closing_a_folder_book_with_no_change_asks_nothing(self):
-        self.window.show_editor(self.panel)
+        self.panel = self.window.show_editor()
         self.panel.fetch()
         pump()
         self.assertFalse(self.window.file_actions.edits_pending())

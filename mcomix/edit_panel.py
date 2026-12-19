@@ -1,7 +1,8 @@
 """edit_panel.py - The archive editor: the pages and the comment files it
 lists, the changes made to them and their undo, the import of files, the
 save, and the buttons that do those.  The main window shows it in place of
-the pages while it is open (MainWindow.show_editor())."""
+the pages while it is open (MainWindow.show_editor()), which builds it
+once and shows and hides it from then on."""
 
 import os
 from gi.repository import Gdk, Gio, GLib, Gtk
@@ -26,27 +27,33 @@ from mcomix.library import backend
 from mcomix.dialog import Response
 
 from collections.abc import Callable
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from mcomix import main
 
-class EditPanel(Gtk.Box):
+class EditPanel(Gtk.Box, widgets.Releasable):
 
     """The archive editor's lists and the work done on them: reordering
     images, removing and adding images or comment files, and saving the
     result as a ZIP archive.
+
+    The window builds one, the first time the editor opens, and keeps it:
+    opened() and closed() follow each showing, and forget_book() lets go
+    of what it holds of a book that has closed.
     """
 
     def __init__(self, window: "main.MainWindow") -> None:
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        # Over the pages, which would show through otherwise.
+        self.add_css_class('background')
         self.file_handler = window.filehandler
         self._window = window
         # How many of the changes the book had before the editor opened are
         # still on the undo stack: Undo all takes those back too, and asks
         # first when there are any (undo_all()).  An undo that reaches below
         # them takes them off for good, so book_changed() lowers it.
-        self._changes_before = window.file_actions.undo_count()
+        self._changes_before = 0
 
         self._image_area = edit_image_area._ImageArea(self, window)
         self._comment_area = edit_comment_area._CommentArea(self, window)
@@ -60,38 +67,37 @@ class EditPanel(Gtk.Box):
         self._save_button = Gtk.Button.new_with_mnemonic(_('Save _As'))
         ends = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         ends.set_margin_end(6)
+        # What the editor does as a whole, for its buttons, its keys and
+        # both lists' menus alike: those are inside the panel, so
+        # "editor.undo" names the same action wherever it is.
+        self._actions = Gio.SimpleActionGroup()
+        for name, done in (('import', self.ask_import),
+                           ('close', self.close),
+                           ('save-as', self.save_as),
+                           ('undo', self.undo),
+                           ('undo-all', self.undo_all),
+                           ('redo', self.redo)):
+            action = Gio.SimpleAction.new(name, None)
+            action.connect('activate',
+                           lambda _action, _param, done=done: done())
+            self._actions.add_action(action)
+        self.insert_action_group('editor', self._actions)
+        self._import_button.set_action_name('editor.import')
+        self._close_button.set_action_name('editor.close')
+        self._save_button.set_action_name('editor.save-as')
         # Undo, Undo all and Redo: the page list and the comment list name
         # them in their menus, but the editor showed no control that did.
         # Their keys, Ctrl+Z and Ctrl+Y, are the same actions.
-        # Held by the widget alone, which cleanup() lets go of: an attribute
-        # here would keep the group, and with it this panel, alive.
-        history_actions = Gio.SimpleActionGroup()
-        for name, history_step in (('undo', self.undo),
-                                   ('undo-all', self.undo_all),
-                                   ('redo', self.redo)):
-            history_action = Gio.SimpleAction.new(name, None)
-            history_action.connect(
-                'activate', lambda _action, _param, step=history_step: step())
-            history_actions.add_action(history_action)
-        self.insert_action_group('history', history_actions)
         history = Gio.Menu()
-        history.append(_('_Undo'), 'history.undo')
-        history.append(_('Undo a_ll'), 'history.undo-all')
-        history.append(_('_Redo'), 'history.redo')
+        history.append(_('_Undo'), 'editor.undo')
+        history.append(_('Undo a_ll'), 'editor.undo-all')
+        history.append(_('_Redo'), 'editor.redo')
         self._history_button = Gtk.MenuButton(label=_('_Undo'),
                                               use_underline=True)
         self._history_button.set_menu_model(history)
         widgets.pack(ends, self._history_button, False, False, 0)
         widgets.pack(ends, self._close_button, False, False, 0)
         widgets.pack(ends, self._save_button, False, False, 0)
-        # The handlers are kept so that cleanup() can take them off: a
-        # hidden panel would otherwise be kept alive by the buttons it holds.
-        self._clicks: list[tuple[Gtk.Button, int]] = []
-        for button, action in ((self._import_button, self.ask_import),
-                               (self._close_button, self.close),
-                               (self._save_button, self.save_as)):
-            self._clicks.append((button, button.connect(
-                'clicked', lambda _button, action=action: action())))
 
         notebook = Gtk.Notebook()
         widgets.set_border(notebook, 6)
@@ -104,28 +110,43 @@ class EditPanel(Gtk.Box):
 
         # The keys of the editor work whichever of its two lists has the
         # focus; both lists name them in their right-click menus, which is
-        # all the menu there is.  The unbound functions are handed the
-        # notebook, whose parent is the panel: GTK holds them where Python's
-        # collector cannot see, and a bound method would keep the panel
-        # alive once it is hidden.  They are the notebook's rather than the
+        # all the menu there is.  They are the notebook's rather than the
         # panel's so that a key goes to them before the panel hands what is
         # left to the window: GTK runs a widget's own controllers in an
         # order of its own, and Escape left fullscreen as well.
         shortcuts = Gtk.ShortcutController()
-        for accelerator, step in (('<Control>z', EditPanel.undo),
-                                  ('<Control>y', EditPanel.redo),
-                                  ('<Control><Shift>z', EditPanel.redo),
-                                  ('Escape', _closed_by_key)):
+        for accelerator, name in (('<Control>z', 'undo'),
+                                  ('<Control>y', 'redo'),
+                                  ('<Control><Shift>z', 'redo'),
+                                  ('Escape', 'close')):
             shortcuts.add_shortcut(Gtk.Shortcut.new(
                 Gtk.ShortcutTrigger.parse_string(accelerator),
-                Gtk.CallbackAction.new(_shortcut(step))))
+                Gtk.NamedAction.new('editor.' + name)))
         notebook.add_controller(shortcuts)
         # The window lets a key pressed in here go by its shortcuts; what
         # the editor's lists, buttons and keys above leave comes up to the
         # panel, and is the window's after all.
         leftover = Gtk.EventControllerKey()
-        leftover.connect('key-pressed', _key_left)
+        leftover.connect('key-pressed', self._key_left)
         self.add_controller(leftover)
+
+    def release(self) -> None:
+        """Take the editor's actions out, once the window is closed: each
+        holds a method of this panel, in C, where Python's collector
+        cannot see the cycle (widgets.empty_action_group())."""
+        self.insert_action_group('editor', None)
+        widgets.empty_action_group(self._actions)
+        # The lists refer to the panel, and the notebook holds them where
+        # the collector cannot see it: out of it, the panel and its lists
+        # are a cycle the collector can see.
+        while self._notebook.get_n_pages():
+            self._notebook.remove_page(-1)
+
+    def _key_left(self, controller: Gtk.EventControllerKey, keyval: int,
+                  keycode: int, state: Gdk.ModifierType) -> bool:
+        """A key nothing in the panel took is the window's."""
+        return self._window.event_handler.shortcut_key_press(
+            controller, keyval, keycode, state)
 
     def editor_window(self) -> Gtk.Window:
         """The window the panel is in: the parent of what the editor asks,
@@ -141,17 +162,25 @@ class EditPanel(Gtk.Box):
         them."""
         self._image_area.take_keyboard()
 
-    def cleanup(self) -> None:
-        """Let go of the buttons' handlers, the thumbnails and the snapshots:
-        a closed editor is never collected (see _ImageArea.cleanup())."""
-        for button, click in self._clicks:
-            button.disconnect(click)
-        self._clicks.clear()
-        # The actions hold this panel's methods, as the page list's do:
-        # the group goes, or the panel is kept alive through them.
-        self.insert_action_group('history', None)
-        widgets.unparent_popups(self)
-        self._image_area.cleanup()
+    def opened(self) -> None:
+        """The window shows the editor again: it starts from the page
+        list, and Undo all counts the changes the book has now as the
+        window's."""
+        self._changes_before = self._window.file_actions.undo_count()
+        self._notebook.set_current_page(0)
+        self._image_area.opened()
+        self._comment_area.opened()
+
+    def closed(self) -> None:
+        """The window has hidden the editor: nothing here follows the
+        book, or makes thumbnails, until it opens again."""
+        self._history_button.popdown()
+        self._image_area.closed()
+        self._comment_area.closed()
+
+    def forget_book(self) -> None:
+        """The book has closed: let go of its pages' thumbnails."""
+        self._image_area.forget_book()
 
     def fetch(self) -> None:
         """Fill both lists from the book the editor is about."""
@@ -463,10 +492,10 @@ class EditPanel(Gtk.Box):
         held insensitive until it is done.  Runs from the idle queue, where
         the panel may have been hidden already: then there is nothing to
         fill."""
-        if self.get_parent() is None:
+        if not self.get_visible():
             return False
-        self._save_button.set_sensitive(False)
-        self._import_button.set_sensitive(False)
+        widgets.simple_action(self._actions, 'save-as').set_enabled(False)
+        widgets.simple_action(self._actions, 'import').set_enabled(False)
         self._window.cursor_handler.set_busy(True)
         try:
             self.fetch()
@@ -475,8 +504,8 @@ class EditPanel(Gtk.Box):
             # call above, the program must not be left pointing at a wait
             # cursor over an editor that can neither save nor import.
             self._window.cursor_handler.set_busy(False)
-            self._save_button.set_sensitive(True)
-            self._import_button.set_sensitive(True)
+            widgets.simple_action(self._actions, 'save-as').set_enabled(True)
+            widgets.simple_action(self._actions, 'import').set_enabled(True)
         return False
 
     def save_as(self) -> None:
@@ -503,19 +532,14 @@ class EditPanel(Gtk.Box):
         """Write the chosen files out as an archive at <archive_path>, and
         hide the editor if that saved them."""
         if self.pack_archive(archive_path):
-            self._leave()
+            self.close()
 
     def close(self) -> None:
         """Close and Escape: the editor goes.  Its changes are the book's
         already, so nothing is lost: the book keeps them until it is
-        written or closed."""
-        self._leave()
-
-    def _leave(self) -> None:
-        """Hide the editor from the window, unless it is hidden already: a
-        question left open when the book went is answered for nothing."""
-        if self.get_parent() is not None:
-            self._window.hide_editor()
+        written or closed.  A question left open when the book went is
+        answered for nothing: the editor is hidden already."""
+        self._window.hide_editor()
 
 
 def open_editor(action: Gio.SimpleAction, window: "main.MainWindow") -> None:
@@ -526,8 +550,7 @@ def open_editor(action: Gio.SimpleAction, window: "main.MainWindow") -> None:
     if window.editor_shown():
         window.hide_editor()
         return
-    panel = EditPanel(window)
-    window.show_editor(panel)
+    panel = window.show_editor()
     # From the idle queue, so that the window shows the editor before the
     # pages are read into it.
     GLib.idle_add(panel.load_original_files)
@@ -558,28 +581,5 @@ def ask_before_closing(parent: "main.MainWindow", *,
     dialog.run_async(
         lambda response: closing() if response == Response.YES else keeping())
 
-
-def _shortcut(step: "Callable[[EditPanel], bool]"
-              ) -> "Callable[[Gtk.Widget, GLib.Variant | None], bool]":
-    """What a key of the editor runs: <step> on the panel the notebook GTK
-    hands over is in, which says whether it took the key."""
-    def run(widget: Gtk.Widget, _args: "GLib.Variant | None") -> bool:
-        return step(cast(EditPanel, widget.get_parent()))
-    return run
-
-
-def _key_left(controller: Gtk.EventControllerKey, keyval: int,
-              keycode: int, state: Gdk.ModifierType) -> bool:
-    """A key nothing in the panel took is the window's.  A function, as
-    the shortcuts' are, for the same reason."""
-    panel = cast(EditPanel, controller.get_widget())
-    return panel._window.event_handler.shortcut_key_press(
-        controller, keyval, keycode, state)
-
-
-def _closed_by_key(panel: EditPanel) -> bool:
-    """Escape: Close, as its button is."""
-    panel.close()
-    return True
 
 # vim: expandtab:sw=4:ts=4

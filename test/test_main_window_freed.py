@@ -18,6 +18,7 @@ from . import (MComixTest, NORMAL_ZIP, close_a_main_window, collect_garbage,
                pump, wait_for)
 from .test_dialog_freed import _holders
 
+from mcomix import edit_panel
 from mcomix import main
 
 
@@ -27,9 +28,10 @@ class MainWindowFreedTest(MComixTest):
         super().setUp()
         self.prepare_main_window()
 
-    def assertFreedOnClose(self, open_path=None):
-        """Build a main window on <open_path>, close it as the tests and
-        a quit do, and check that nothing holds it afterwards.
+    def assertFreedOnClose(self, open_path=None, then=None):
+        """Build a main window on <open_path>, do <then> with it, close it
+        as the tests and a quit do, and check that nothing holds it
+        afterwards.
 
         The window is only ever held here, so that the test itself is
         not what keeps it alive.
@@ -41,6 +43,8 @@ class MainWindowFreedTest(MComixTest):
             self.assertTrue(wait_for(
                 lambda: pages.get_number_of_pages() > 0, seconds=20))
             del pages
+        if then is not None:
+            then(window)
         pump()
         ref = weakref.ref(window)
         window.terminate_program()
@@ -58,6 +62,19 @@ class MainWindowFreedTest(MComixTest):
 
     def test_a_window_with_a_book(self):
         self.assertFreedOnClose(NORMAL_ZIP)
+
+    def test_a_window_whose_archive_editor_was_opened(self):
+        """The editor is no window of its own: it is a panel the window
+        keeps once made, and goes with the window, whether it was closed
+        or still open, its actions and lists with it."""
+        def edited(window):
+            edit_panel.open_editor(None, window)
+            pump()
+            window._editor_panel.load_original_files()
+            window.hide_editor()
+            edit_panel.open_editor(None, window)
+            pump()
+        self.assertFreedOnClose(NORMAL_ZIP, edited)
 
     def test_the_title_bar_is_left_to_the_window(self):
         # On Windows GTK draws the title bar itself, in a header bar it

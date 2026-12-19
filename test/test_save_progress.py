@@ -321,8 +321,8 @@ class LongSaveTest(MComixTest):
         self.assertEqual([(False, False, True)], seen)
         self.assertFalse(os.path.exists(target))
         self.assertEqual(['book.zip'], os.listdir(self.shelf))
-        self.assertIs(self.window._editor_panel, editor,
-                      'the editor closed after Cancel')
+        self.assertTrue(self.window.editor_shown(),
+                        'the editor closed after Cancel')
         self.assertTrue(editor.is_sensitive())
         self.assertTrue(self.window.get_sensitive())
         self.assertEqual([], visible_prompts())
