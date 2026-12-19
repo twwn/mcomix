@@ -113,6 +113,42 @@ class ShelfTest(_ShelfWindowTest):
                 area._popup_actions.lookup_action(action).get_enabled(),
                 action)
 
+    def test_books_with_errors_are_collected_and_shown_on_the_shelf(self):
+        """The space-saving commands and the check of the books offer to
+        collect the books they could not read, as in the library window.
+        The shelf has no list of collections to draw that in, and the
+        collecting stopped on it with an AttributeError."""
+        for path in self.books:
+            backend.LibraryBackend().add_book(path)
+        self._window()
+        found = self._shown()
+        found.book_area._collect_faulty(self.books[:1])
+        pump()
+        collection = backend.LibraryBackend().get_collection_by_name(
+            'Books with errors')
+        self.assertIsNotNone(collection)
+        self.assertEqual(collection.id, found.get_current_collection())
+        self.assertEqual(collection.id, prefs['shelf collection'])
+        self.assertEqual(self.books[:1], found.book_area.shown_paths())
+        self.assertEqual(self.books[:1], [
+            item.path for item in found.book_area._selected_items()])
+
+    def test_duplicates_collected_from_the_shelf_are_no_stop(self):
+        """The duplicate search's window tells the library it filed the
+        books it found, for the library window's list of collections;
+        on the shelf that ended in an AttributeError."""
+        for path in self.books:
+            backend.LibraryBackend().add_book(path)
+        self._window()
+        found = self._shown()
+        with unittest.mock.patch.object(
+                book_area.duplicates_dialog, 'DuplicatesDialog') as made:
+            found.book_area.find_duplicates()
+        collection = backend.LibraryBackend().add_collection('Duplicates')
+        made.call_args.kwargs['collected'](collection)
+        pump()
+        self.assertCountEqual(self.books, found.book_area.shown_paths())
+
     def _menu_collections(self, found):
         """The labels and targets the covers' Collection submenu offers,
         as it is listed when the menu opens."""

@@ -228,6 +228,18 @@ class Shelf(Gtk.Box):
         """Nothing to draw: the "Collection" submenu lists them anew
         each time it opens."""
 
+    def display_collections(self, reload_books: bool = True) -> None:
+        """The collections have changed: nothing to draw, as for
+        display_collections_kept(), but the covers on show, with
+        <reload_books>."""
+        if reload_books:
+            self.show_books()
+
+    def show_collection(self, collection: int) -> None:
+        """Show <collection>, as if picked from the covers' menu."""
+        prefs['shelf collection'] = collection
+        self.show_books()
+
     def _list_collections(self) -> None:
         """Offer every book and each collection the library has now:
         the library window adds, renames and removes them."""

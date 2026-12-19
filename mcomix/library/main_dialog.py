@@ -347,6 +347,14 @@ class _LibraryDialog(Gtk.Window):
         return ([path for path in filelist if path not in followed],
                 len(removing))
 
+    def show_collection(self, collection: int) -> None:
+        """Select <collection> in the sidebar and show its covers."""
+        # Chosen first, so that the collection's row, selected as the
+        # list is drawn again, asks for no second drawing of the covers.
+        prefs['last library collection'] = collection
+        self.collection_area.display_collections(reload_books=False)
+        self.book_area.display_covers(collection)
+
     def set_status_message(self, message: str) -> None:
         """Set a specific message on the statusbar, replacing whatever was
         there earlier.

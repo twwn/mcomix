@@ -2284,11 +2284,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         except sqlite3.Error as error:
             self._write_failed(error)
             return
-        # Chosen first, so that the collection's row, selected as the
-        # list is drawn again, asks for no second drawing of the covers.
-        prefs['last library collection'] = collection
-        self._library.collection_area.display_collections(reload_books=False)
-        self.display_covers(collection)
+        self._library.show_collection(collection)
         self._select_paths(paths)
 
     def _select_absent(self, *args: object) -> None:
