@@ -1291,6 +1291,10 @@ class MainWindow(Gtk.Window):
         panel.set_visible(True)
         panel.take_keyboard()
         self._update_thumbnails_visibility()
+        if panel.covers_pages:
+            # The pages' scrollbars, beside it, would scroll what it
+            # hides.
+            self._show_scrollbars([False] * len(self._scroll))
         self.uimanager.set_sensitivities()
         return panel
 
@@ -1301,6 +1305,9 @@ class MainWindow(Gtk.Window):
             return
         self._hide(panel)
         self._update_thumbnails_visibility()
+        if panel.covers_pages:
+            # The layout says again which scrollbars the pages need.
+            self.draw_image()
         self.uimanager.set_sensitivities()
 
     def _update_thumbnails_visibility(self) -> None:
@@ -2398,7 +2405,8 @@ class MainWindow(Gtk.Window):
     def _show_scrollbars(self, request: Sequence[bool]) -> None:
         """ Enables scroll bars depending on requests and preferences. """
 
-        limit = self._should_toggle_be_visible('show scrollbar')
+        limit = (self._should_toggle_be_visible('show scrollbar')
+                 and self.covering_panel() is None)
         for scrollbar, wanted in zip(self._scroll, request):
             scrollbar.set_visible(bool(limit and wanted))
 

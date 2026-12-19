@@ -1447,6 +1447,18 @@ class MComixTest(unittest.TestCase):
         self.open_main_window(open_path=NORMAL_ZIP)
         self.wait_for_pages()
 
+    def open_zoomed_in(self):
+        """Open test/files' portrait-no-exif.png in self.window at eight
+        steps of manual zoom, larger than the window both ways."""
+        prefs['zoom mode'] = constants.ZoomMode.MANUAL
+        self.window.filehandler.open_file(
+            get_testfile_path('images', 'portrait-no-exif.png'))
+        self.assertTrue(wait_for(
+            lambda: self.window.imagehandler.get_number_of_pages() > 1))
+        self.window.change_zoom_mode()
+        for _ in range(8):
+            self.window.manual_zoom_in()
+
     def close_main_window(self, rounds=4000):
         """Close self.window, the main window the test built, as MComix
         does when it quits, and let what that queued run, for up to

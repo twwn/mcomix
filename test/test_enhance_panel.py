@@ -192,6 +192,25 @@ class EnhancePanelTest(MComixTest):
             self._drag(panel, -button_width, -1000)
             self.assertEqual(margin, panel.get_margin_top())
 
+    def test_a_panel_in_the_pages_place_takes_their_scrollbars(self):
+        """The book's scrollbars stood beside the library or the archive
+        editor in the pages' place, scrolling pages not shown; they
+        come back with the pages."""
+        prefs['show scrollbar'] = True
+        self.open_zoomed_in()
+        scrollbars = self.window._scroll
+        self.assertTrue(wait_for(lambda: all(
+            bar.get_visible() for bar in scrollbars)))
+        self.window.show_editor()
+        self.assertTrue(wait_for(lambda: not any(
+            bar.get_visible() for bar in scrollbars)))
+        pump()
+        self.assertEqual([False, False],
+                         [bar.get_visible() for bar in scrollbars])
+        self.window.hide_editor()
+        self.assertTrue(wait_for(lambda: all(
+            bar.get_visible() for bar in scrollbars)))
+
     def test_an_open_card_draws_the_page_turned_to(self):
         self._opened()
         self.assertEqual(1, self._histograms_drawn_turning_a_page())

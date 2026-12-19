@@ -10,8 +10,7 @@ import unittest.mock
 
 from gi.repository import Gdk, Gtk
 
-from . import (MainWindowLaterTest, get_testfile_path, key_typed, pump,
-               wait_for)
+from . import MainWindowLaterTest, key_typed, pump, wait_for
 
 from mcomix import clipboard
 from mcomix import constants
@@ -250,14 +249,7 @@ class _ScrollablePageTest(_KeyPressWindowTest):
         prefs['flip with wheel'] = True
         prefs['number of key presses before page turn'] = self.PRESSES
         prefs['number of pixels to scroll per key event'] = 50
-        prefs['zoom mode'] = constants.ZoomMode.MANUAL
-        self.window.filehandler.open_file(
-            get_testfile_path('images', 'portrait-no-exif.png'))
-        self.assertTrue(wait_for(
-            lambda: self.window.imagehandler.get_number_of_pages() > 1))
-        self.window.change_zoom_mode()
-        for _ in range(8):
-            self.window.manual_zoom_in()
+        self.open_zoomed_in()
         # Until the scroll bars have been told the zoomed page's size,
         # a frame after it is laid out, _right() and _bottom() read the
         # size of the window instead: a test that took its expected end
