@@ -53,7 +53,7 @@ class EditPanel(Gtk.Box, widgets.Releasable):
         self._changes_before = 0
 
         self._image_area = edit_image_area._ImageArea(self, window)
-        self._comment_area = edit_comment_area._CommentArea(self, window)
+        self._comment_area = edit_comment_area._CommentArea(window)
 
         # The buttons share the tab row: Import, which adds to the book and
         # closes nothing, at its start; Close, which only leaves the editor,
@@ -144,13 +144,6 @@ class EditPanel(Gtk.Box, widgets.Releasable):
         """A key nothing in the panel took is the window's."""
         return self._window.event_handler.shortcut_key_press(
             controller, keyval, keycode, state)
-
-    def editor_window(self) -> Gtk.Window:
-        """The window the panel is in: the parent of what the editor asks,
-        and the one a save holds insensitive while it writes."""
-        root = self.get_root()
-        assert isinstance(root, Gtk.Window), 'the editor is not in a window'
-        return root
 
     def take_keyboard(self) -> None:
         """Put the keyboard on the page list as the editor opens.  The
@@ -291,7 +284,7 @@ class EditPanel(Gtk.Box, widgets.Releasable):
         if before == 0:
             return self._window.file_actions.undo_all()
         dialog = message_dialog.MessageDialog(
-            self.editor_window(), modal=True, buttons=Gtk.ButtonsType.NONE)
+            self._window, modal=True, buttons=Gtk.ButtonsType.NONE)
         dialog.set_text(
             _('Undo all'),
             _('Undo all also takes back %d of the changes the main window made '
@@ -355,12 +348,6 @@ class EditPanel(Gtk.Box, widgets.Releasable):
                 log.warning(_('! Could not read %s'), path)
         return self.import_files(copies, position)
 
-    def import_kept(self, paths: list[str], position: int) -> bool:
-        """Add files the book keeps already (FileHandler.kept_path()),
-        the images before the page at <position>; whether any was
-        added."""
-        return self.import_files(paths, position)
-
     def ask_import(self) -> None:
         """Ask for files to add to the archive, over the editor."""
         # The comment files have a filter of their own: the dialog
@@ -370,29 +357,17 @@ class EditPanel(Gtk.Box, widgets.Releasable):
         file_dialogs.add_extensions(comments,
                                     prefs['comment extensions'])
         filters = file_dialogs.format_filters(images=True)
-        file_dialogs.ask(self.editor_window(), file_dialogs.OPEN,
+        file_dialogs.ask(self._window, file_dialogs.OPEN,
                          self.import_files,
                          filters=filters[:1] + [comments] + filters[1:])
 
     def load_original_files(self) -> bool:
-        """Fill the lists from the book, with the buttons that act on them
-        held insensitive until it is done.  Runs from the idle queue, where
+        """Fill the lists from the book.  Runs from the idle queue, where
         the panel may have been hidden already: then there is nothing to
-        fill."""
-        if not self.get_visible():
-            return False
-        widgets.simple_action(self._actions, 'save-as').set_enabled(False)
-        widgets.simple_action(self._actions, 'import').set_enabled(False)
-        self._window.cursor_handler.set_busy(True)
-        try:
+        fill.  Save As and Import write and add to the book, not the
+        lists, so nothing waits for them."""
+        if self.get_visible():
             self.fetch()
-        finally:
-            # The cursor belongs to the main window: whatever gets out of the
-            # call above, the program must not be left pointing at a wait
-            # cursor over an editor that can neither save nor import.
-            self._window.cursor_handler.set_busy(False)
-            widgets.simple_action(self._actions, 'save-as').set_enabled(True)
-            widgets.simple_action(self._actions, 'import').set_enabled(True)
         return False
 
     def save_as(self) -> None:
@@ -407,7 +382,7 @@ class EditPanel(Gtk.Box, widgets.Releasable):
         # in it already: there it says nothing that the name does not.  The
         # desktop's dialog has no room for a note of MComix' own.
         file_dialogs.ask(
-            self.editor_window(), file_dialogs.SAVE,
+            self._window, file_dialogs.SAVE,
             lambda paths: self._pack_archive(paths[0]),
             title=(None if self.keeps_format(archive_type)
                    else _('Save as a ZIP archive')),

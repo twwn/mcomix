@@ -12,7 +12,6 @@ from mcomix.i18n import _
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from mcomix import edit_panel as edit_panel_module
     from mcomix import main
 
 
@@ -20,10 +19,8 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
 
     """The area used for displaying and handling non-image files."""
 
-    def __init__(self, panel: "edit_panel_module.EditPanel",
-                 window: "main.MainWindow") -> None:
+    def __init__(self, window: "main.MainWindow") -> None:
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-        self._panel = panel
         self._window = window
 
         scrolled = Gtk.ScrolledWindow()
@@ -190,7 +187,7 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
             return None
 
         rename_dialog.ask(
-            self._panel.editor_window(), title=_('Rename file?'),
+            self._window, title=_('Rename file?'),
             prompt=_('Please enter a new name for this file.'),
             name=row.name, clash=clash,
             answered=lambda response, typed: self._rename_answered(

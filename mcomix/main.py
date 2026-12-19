@@ -1253,8 +1253,8 @@ class MainWindow(Gtk.Window):
     def show_editor(self) -> edit_panel.EditPanel:
         """Give the pages' place in the window to the archive editor's
         panel, which edits the open book, and answer it: the sidebar of
-        thumbnails is hidden, and the page turns, the transformations and
-        the window's undo wait until hide_editor().  The panel is made
+        thumbnails is hidden, and the page turns and the transformations
+        wait until hide_editor().  The panel is made
         the first time, and kept, hidden, between showings."""
         panel = self._editor_panel
         if panel is None:
@@ -3229,11 +3229,9 @@ class MainWindow(Gtk.Window):
         # Whatever was to be done about a book with unwritten changes
         # has been done by now: close_program() asks before it quits,
         # and the close below is not to stop for a question with the
-        # main loop already gone.  The archive editor is taken down for
-        # the same reason - it is asked about before the quit, and a
-        # question raised from here would never be answered.
+        # main loop already gone.  The archive editor goes with the book
+        # (_on_file_closed()).
         self.file_actions.forget_changes()
-        self.hide_editor()
         self.filehandler.discard_kept_pages()
         self.filehandler.close_file()
         library = main_dialog.get_dialog()

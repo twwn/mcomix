@@ -212,7 +212,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             return
         path = items[0].uid
         assert isinstance(path, str)
-        self._window.file_actions.save_page_as(path, self._panel.editor_window())
+        self._window.file_actions.save_page_as(path, self._window)
 
     def _rename_page(self, *args: object) -> None:
         """Ask what to call the page that is selected.
@@ -232,7 +232,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             return
         page = pages.index(path) + 1
         self._window.file_actions.rename_page_dialog(
-            page, self._panel.editor_window())
+            page, self._window)
 
     def _select_all(self, *args: object) -> None:
         self._grid.select_all()
@@ -422,7 +422,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             log.warning('%s', error)
             return
         if texture.save_to_png(path):
-            self._panel.import_kept([path], position)
+            self._panel.import_files([path], position)
 
     def _files_drag_ended(self, moved: bool, reordered: bool) -> None:
         """Take the pages out that another program moved away, with an

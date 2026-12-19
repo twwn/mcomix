@@ -18,18 +18,6 @@ from mcomix import rename_dialog
 from mcomix.dialog import Response
 
 
-class _StubHandler:
-
-    def __init__(self, paths):
-        self._paths = paths
-
-    def get_number_of_comments(self):
-        return len(self._paths)
-
-    def get_comment_name(self, number):
-        return self._paths[number - 1]
-
-
 class _StubBook:
 
     """The book's comment files, as FileActions keeps them: the calls the
@@ -75,17 +63,6 @@ class _StubBook:
         return True
 
 
-class _StubDialog:
-
-    """The editor the list is part of."""
-
-    def __init__(self, paths):
-        self.file_handler = _StubHandler(paths)
-
-    def editor_window(self):
-        return self
-
-
 class _Event:
 
     """What a callback.Callback of the file handler is to its listeners:
@@ -117,17 +94,13 @@ class CommentAreaTest(MComixTest):
             with open(path, 'w') as comment:
                 comment.write(name)
             self.paths.append(path)
-        # Held here: the area holds its editor only weakly, as the
-        # editor holds the area.
-        self.dialog = _StubDialog(self.paths)
         # The book the list is a view of, and the window that holds it.
         self.book = _StubBook(self.paths)
         self.main_window = unittest.mock.MagicMock()
         self.main_window.file_actions = self.book
         self.file_available = _Event()
         self.main_window.filehandler.file_available = self.file_available
-        self.area = edit_comment_area._CommentArea(self.dialog,
-                                                   self.main_window)
+        self.area = edit_comment_area._CommentArea(self.main_window)
         # As the editor shows it.
         self.area.opened()
         self.book.changed = self.area.fetch_comments

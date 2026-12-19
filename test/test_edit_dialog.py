@@ -509,47 +509,6 @@ class EditArchiveTest(MComixTest):
         self.assertFalse(timer.running)
         self.assertTrue(area._grid._updates_stopped)
 
-    def test_a_failed_load_gives_the_window_its_cursor_back(self):
-        """The wait cursor is set on the main window rather than on the
-        editor, so anything getting out of the loading left the whole
-        program pointing at it, with an editor that could neither save
-        nor import."""
-        def refuse():
-            raise OSError(5, 'Input/output error')
-
-        with unittest.mock.patch.object(self.panel._image_area,
-                                        'fetch_images', refuse):
-            with self.assertRaises(OSError):
-                self.panel.load_original_files()
-        pump()
-        self.assertIsNone(self.window.page_area.get_cursor(),
-                          'the window was left pointing at a wait cursor')
-        self.assertTrue(self.panel._save_button.get_sensitive())
-        self.assertTrue(self.panel._import_button.get_sensitive())
-
-    def test_a_load_that_finishes_leaves_no_cursor_behind_either(self):
-        self._load()
-        self.assertIsNone(self.window.page_area.get_cursor())
-        self.assertTrue(self.panel._save_button.get_sensitive())
-
-    def test_loading_holds_save_as_and_import_until_the_pages_are_in(self):
-        """The grid is empty or partial until the pages are in, so Save
-        As and Import are held back until they are, rather than left to
-        a click that comes too early."""
-        save_button = self.panel._save_button
-        seen = []
-        fetch = self.panel._image_area.fetch_images
-
-        def record():
-            seen.append(save_button.get_sensitive())
-            fetch()
-
-        with unittest.mock.patch.object(self.panel._image_area,
-                                        'fetch_images', record):
-            self._load()
-        self.assertEqual([False], seen)
-        self.assertTrue(save_button.get_sensitive())
-
     def test_a_save_that_will_not_fit_is_refused_before_it_starts(self):
         """The packer unwinds from a disk that fills up under it, but
         only after writing until it does.  All of the new archive has to
