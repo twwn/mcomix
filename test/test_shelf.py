@@ -9,7 +9,7 @@ import weakref
 from gi.repository import Gdk, Gio, GLib, Graphene, Gtk
 
 from . import (MainWindowLaterTest, collect_garbage, descendants,
-               get_testfile_path, pump, visible_prompts, wait_for,
+               get_testfile_path, key_typed, pump, visible_prompts, wait_for,
                wait_frames)
 from .test_key_press import _Controller, bindings_recorded
 
@@ -51,13 +51,7 @@ class _ShelfWindowTest(MainWindowLaterTest):
     def _key(self, keyval, state=Gdk.ModifierType(0)):
         """The keycode of the key that types <keyval> unshifted, and what
         it types with <state> held."""
-        display = self.window.get_display()
-        found, keys = display.map_keyval(keyval)
-        self.assertTrue(found, 'the keymap has no key for %r' % keyval)
-        key = min(keys, key=lambda key: (key.group, key.level))
-        _ok, typed, _group, _level, _consumed = \
-            display.translate_key(key.keycode, state, 0)
-        return key.keycode, typed
+        return key_typed(self.window, keyval, state)
 
     def _press(self, keyval, state=Gdk.ModifierType(0)):
         """Press the key that types <keyval> unshifted, with <state> held."""

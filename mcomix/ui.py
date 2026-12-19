@@ -777,7 +777,9 @@ class MainUI:
 
     #: What waits while the archive editor's panel has the pages' place:
     #: turning and transforming the pages, and the window's undo, which
-    #: the editor's own stack stands in for.
+    #: the editor's own stack stands in for.  Their keys wait too
+    #: (event._EDITOR_WAITS), and so do Back and Forward
+    #: (set_history_sensitivities()).
     _EDITOR_GREYED = frozenset((
         'next_page', 'previous_page', 'first_page', 'last_page', 'go_to',
         'slideshow', 'rotate_90', 'rotate_180', 'rotate_270', 'flip_horiz',
@@ -1023,10 +1025,12 @@ class MainUI:
         self.bookmarks.set_sensitive(general_sensitive)
 
     def set_history_sensitivities(self) -> None:
-        """Offer Back and Forward only where there is a page to go to."""
+        """Offer Back and Forward only where there is a page to go to,
+        and not while the archive editor has the pages' place."""
+        editing = self._window.editor_shown()
         self._actions.get_action('go_back').set_sensitive(
-            self._window.can_go_back())
+            not editing and self._window.can_go_back())
         self._actions.get_action('go_forward').set_sensitive(
-            self._window.can_go_forward())
+            not editing and self._window.can_go_forward())
 
 # vim: expandtab:sw=4:ts=4

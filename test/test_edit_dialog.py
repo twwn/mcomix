@@ -19,22 +19,41 @@ from gi.repository import Gdk, Gio, GObject, Gtk
 
 from . import (MComixTest, MainWindowLaterTest, children, closing_offers,
                descendants, label_texts, get_testfile_path, hold_open, prompts_over, pump,
-               file_dialog_standing, take_activation_from, wait_for,
-               windows_refusal)
+               file_dialog_standing, key_typed, take_activation_from,
+               wait_for, windows_refusal)
+from .test_key_press import bindings_recorded
 
 from mcomix import archive_packer
 from mcomix import archive_tools
 from mcomix import constants
 from mcomix import edit_comment_area
 from mcomix import edit_panel
+from mcomix import event
+from mcomix import keybindings
 from mcomix import page_marks
 from mcomix import thumbnail_list
 from mcomix import thumbnail_tools
+from mcomix import ui
 from mcomix import widgets
 from mcomix import message_dialog
 from mcomix.dialog import Response
 from mcomix.library import backend
 from mcomix.preferences import prefs
+
+
+class _PanelKeys:
+
+    """What a key handler asks of its controller: the keyboard group, and
+    the widget it is on, the archive editor's panel."""
+
+    def __init__(self, panel):
+        self._panel = panel
+
+    def get_group(self):
+        return 0
+
+    def get_widget(self):
+        return self._panel
 
 
 class EditArchiveTest(MComixTest):
@@ -123,6 +142,75 @@ class EditArchiveTest(MComixTest):
         Escape closes it without a click on a page first."""
         self.assertTrue(self.window.editor_has_focus(),
                         'nothing in the editor had the keyboard')
+
+    def _key(self, keyval, state=Gdk.ModifierType(0)):
+        """Press the key that types <keyval> with the keyboard where it is,
+        as GTK hands it over: to the window first, and, where the window
+        lets it go by into the editor and nothing there takes it, to the
+        panel.  Returns what the window answered first."""
+        keycode, typed = key_typed(self.window, keyval, state)
+        controller = _PanelKeys(self.panel)
+        answer = self.window.event_handler.key_press_event(
+            controller, typed, keycode, state)
+        if answer == Gdk.EVENT_PROPAGATE and self.window.editor_has_focus():
+            edit_panel._key_left(controller, typed, keycode, state)
+        pump()
+        return answer
+
+    def _editing_from_page_3(self):
+        """Reopen the editor over page 3, reached by a jump, so that Back
+        has a page to go to."""
+        self.window.hide_editor()
+        self.window.jump_to_page(3)
+        pump()
+        self.assertTrue(self.window.actiongroup.get_action('go_back')
+                        .get_sensitive(), 'Back had no page to go to')
+        edit_panel.open_editor(None, self.window)
+        pump()
+        self.panel = self.window._editor_panel
+        self.assertTrue(self.window.editor_has_focus())
+
+    def test_the_window_s_page_keys_wait_under_the_editor(self):
+        """A key whose menu entry the editor greys does nothing while it has
+        the pages' place: BackSpace turned the page under the panel, and on
+        page 1 opened the previous book; R rotated the page; Tab laid the
+        page's details over it, and Menu opened its menu.  The rest of the
+        window's keys are its still, from inside the panel too."""
+        self._editing_from_page_3()
+        executed = bindings_recorded(self, self.window)
+        for keyval in (Gdk.KEY_BackSpace, Gdk.KEY_Page_Down, Gdk.KEY_r,
+                       Gdk.KEY_Tab, Gdk.KEY_Menu):
+            self.assertEqual(Gdk.EVENT_PROPAGATE, self._key(keyval),
+                             'the window took a key from the editor')
+        self.assertEqual([], executed)
+        self._key(Gdk.KEY_f)
+        self.assertEqual([(Gdk.KEY_f, 0)], executed,
+                         'the window lost its own keys to the editor')
+        # Nor with the keyboard elsewhere, while the panel is there.
+        self.window.set_focus(None)
+        self._key(Gdk.KEY_BackSpace)
+        self.assertEqual([(Gdk.KEY_f, 0)], executed)
+
+    def test_a_page_key_under_the_editor_turns_nothing(self):
+        """What the test above lists, carried out: the page stays, and Back
+        waits with the page turns."""
+        self._editing_from_page_3()
+        for keyval in (Gdk.KEY_BackSpace, Gdk.KEY_Page_Down, Gdk.KEY_Home):
+            self._key(keyval)
+        self.window.set_focus(None)
+        self._key(Gdk.KEY_BackSpace)
+        self.assertEqual(3, self.window.imagehandler.get_current_page())
+        self.assertFalse(self.window.actiongroup.get_action('go_back')
+                         .get_sensitive(), 'Back is offered under the editor')
+
+    def test_every_greyed_entry_s_key_waits_under_the_editor(self):
+        """The keys that wait are the greyed entries' and keys the window
+        knows: a name of either list that the other lacks is one that
+        drifted."""
+        bindings = set(keybindings.BINDING_INFO)
+        self.assertLessEqual(event._EDITOR_WAITS, bindings)
+        self.assertLessEqual(ui.MainUI._EDITOR_GREYED & bindings,
+                             event._EDITOR_WAITS)
 
     def _thumbnails_shown(self):
         """Wait until every page in the editor has its thumbnail, and
@@ -568,9 +656,9 @@ class EditArchiveTest(MComixTest):
     # -- Taking a change back ---------------------------------------------
 
     def _shortcut(self, accelerator):
-        """The dialog's Gtk.Shortcut for <accelerator>, if it has one."""
+        """The editor's Gtk.Shortcut for <accelerator>, if it has one."""
         wanted = Gtk.ShortcutTrigger.parse_string(accelerator).to_string()
-        for controller in self.panel.observe_controllers():
+        for controller in self.panel._notebook.observe_controllers():
             if not isinstance(controller, Gtk.ShortcutController):
                 continue
             for index in range(controller.get_n_items()):
@@ -580,11 +668,11 @@ class EditArchiveTest(MComixTest):
         return None
 
     def _press(self, accelerator):
-        """Do what pressing <accelerator> over the dialog does."""
+        """Do what pressing <accelerator> in the editor does."""
         shortcut = self._shortcut(accelerator)
         self.assertIsNotNone(shortcut, '%s is not bound' % accelerator)
         return shortcut.get_action().activate(
-            Gtk.ShortcutActionFlags(0), self.panel, None)
+            Gtk.ShortcutActionFlags(0), self.panel._notebook, None)
 
     def _save_as_chooser(self):
         """Answer the editor with Save as; the chooser that opens."""
@@ -773,19 +861,6 @@ class EditArchiveTest(MComixTest):
         grid.select_only(len(before) - 1)
         self.assertEqual(self._move_by_key(Gdk.KEY_Down), before)
         self.assertEqual(self._move_by_key(Gdk.KEY_End), before)
-
-    def test_the_move_keys_reach_the_editor_when_it_has_the_keyboard(self):
-        """The window passes the move keys on to the editor when the keyboard
-        is on it, Ctrl or not, as it does the arrows among the pages; Alt
-        stays the window's."""
-        from mcomix import event
-        ctrl = Gdk.ModifierType.CONTROL_MASK
-        self.assertEqual(
-            [event._editor_takes(key, ctrl) for key in (
-                Gdk.KEY_Home, Gdk.KEY_End, Gdk.KEY_Up, Gdk.KEY_Down)],
-            [True] * 4)
-        self.assertFalse(event._editor_takes(Gdk.KEY_Up,
-                                             Gdk.ModifierType.ALT_MASK))
 
     def test_the_page_menu_imports_as_the_button_does(self):
         """Import is on the page grid's menu as well as on its button:

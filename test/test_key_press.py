@@ -10,10 +10,12 @@ import unittest.mock
 
 from gi.repository import Gdk, Gtk
 
-from . import MainWindowLaterTest, get_testfile_path, pump, wait_for
+from . import (MainWindowLaterTest, get_testfile_path, key_typed, pump,
+               wait_for)
 
 from mcomix import clipboard
 from mcomix import constants
+from mcomix import edit_panel
 from mcomix import keybindings
 from mcomix.preferences import prefs
 
@@ -41,14 +43,9 @@ class _KeyPressWindowTest(MainWindowLaterTest):
 
     def _press(self, keyval, state=Gdk.ModifierType(0)):
         """Press the key that types <keyval> unshifted, with <state> held."""
-        found, keys = self.window.get_display().map_keyval(keyval)
-        self.assertTrue(found, 'the keymap has no key for %r' % keyval)
-        key = min(keys, key=lambda key: (key.group, key.level))
-        # The keyval GTK hands over is the one the modifiers make of it.
-        _ok, typed, _group, _level, _consumed = \
-            self.window.get_display().translate_key(key.keycode, state, 0)
+        keycode, typed = key_typed(self.window, keyval, state)
         return self.window.event_handler.key_press_event(
-            _Controller(), typed, key.keycode, state)
+            _Controller(), typed, keycode, state)
 
 
 def bindings_recorded(test, window):
@@ -547,8 +544,8 @@ class SidewaysWheelTest(_ScrollablePageTest):
 
 class EditorKeysTest(_BindingsRecordedTest):
 
-    """With the keyboard on the archive editor's panel, the keys it takes
-    go on to the panel, and the rest stay the window's."""
+    """With the keyboard on the archive editor's panel, every key goes on
+    to the panel first, and what nothing in it takes is the window's."""
 
     def _editor_focused(self):
         patcher = unittest.mock.patch.object(
@@ -556,32 +553,38 @@ class EditorKeysTest(_BindingsRecordedTest):
         patcher.start()
         self.addCleanup(patcher.stop)
 
-    def test_the_keys_the_editor_takes_go_on_to_it(self):
+    def test_every_key_goes_on_to_the_editor_first(self):
         self._editor_focused()
         ctrl = Gdk.ModifierType.CONTROL_MASK
         shift = Gdk.ModifierType.SHIFT_MASK
+        alt = Gdk.ModifierType.ALT_MASK
         for keyval, state in (
                 (Gdk.KEY_Delete, 0), (Gdk.KEY_F2, 0), (Gdk.KEY_Escape, 0),
-                (Gdk.KEY_Left, 0), (Gdk.KEY_Right, ctrl),
-                (Gdk.KEY_space, 0), (Gdk.KEY_Page_Down, 0),
-                (Gdk.KEY_Home, 0), (Gdk.KEY_Return, 0),
-                (Gdk.KEY_c, ctrl), (Gdk.KEY_v, ctrl), (Gdk.KEY_y, ctrl),
-                (Gdk.KEY_z, ctrl), (Gdk.KEY_Z, ctrl | shift)):
+                (Gdk.KEY_Left, 0), (Gdk.KEY_Right, ctrl), (Gdk.KEY_Home, ctrl),
+                (Gdk.KEY_Up, ctrl), (Gdk.KEY_space, 0), (Gdk.KEY_Return, 0),
+                (Gdk.KEY_c, ctrl), (Gdk.KEY_z, ctrl), (Gdk.KEY_Z, ctrl | shift),
+                (Gdk.KEY_Tab, 0), (Gdk.KEY_Menu, 0), (Gdk.KEY_q, ctrl),
+                (Gdk.KEY_Left, alt)):
             with self.subTest(key=Gdk.keyval_name(keyval), state=int(state)):
-                del self.executed[:]
                 self.assertEqual(Gdk.EVENT_PROPAGATE,
                                  self._press(keyval, state))
                 self.assertEqual([], self.executed)
 
-    def test_the_windows_own_keys_stay_with_the_window(self):
+    def test_the_windows_own_keys_come_back_from_the_editor(self):
+        """What the panel's lists and buttons leave, the panel hands to the
+        window's shortcuts."""
         self._editor_focused()
+        panel = unittest.mock.Mock(_window=self.window)
+        controller = unittest.mock.Mock(get_widget=lambda: panel,
+                                        get_group=lambda: 0)
         ctrl = Gdk.ModifierType.CONTROL_MASK
         alt = Gdk.ModifierType.ALT_MASK
         for keyval, state in ((Gdk.KEY_q, ctrl), (Gdk.KEY_o, ctrl),
                               (Gdk.KEY_Left, alt), (Gdk.KEY_F11, 0)):
             with self.subTest(key=Gdk.keyval_name(keyval), state=int(state)):
                 del self.executed[:]
-                self._press(keyval, state)
+                keycode, typed = key_typed(self.window, keyval, state)
+                edit_panel._key_left(controller, typed, keycode, state)
                 self.assertEqual([(keyval, state)], self.executed)
 
     def test_without_the_editor_its_keys_are_the_windows(self):

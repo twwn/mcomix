@@ -4,7 +4,7 @@ save, and the buttons that do those.  The main window shows it in place of
 the pages while it is open (MainWindow.show_editor())."""
 
 import os
-from gi.repository import Gio, GLib, Gtk
+from gi.repository import Gdk, Gio, GLib, Gtk
 import re
 
 from mcomix.preferences import prefs
@@ -104,9 +104,13 @@ class EditPanel(Gtk.Box):
 
         # The keys of the editor work whichever of its two lists has the
         # focus; both lists name them in their right-click menus, which is
-        # all the menu there is.  The unbound functions are handed the panel
-        # GTK hands over: GTK holds them where Python's collector cannot see,
-        # and a bound method would keep the panel alive once it is hidden.
+        # all the menu there is.  The unbound functions are handed the
+        # notebook, whose parent is the panel: GTK holds them where Python's
+        # collector cannot see, and a bound method would keep the panel
+        # alive once it is hidden.  They are the notebook's rather than the
+        # panel's so that a key goes to them before the panel hands what is
+        # left to the window: GTK runs a widget's own controllers in an
+        # order of its own, and Escape left fullscreen as well.
         shortcuts = Gtk.ShortcutController()
         for accelerator, step in (('<Control>z', EditPanel.undo),
                                   ('<Control>y', EditPanel.redo),
@@ -115,7 +119,13 @@ class EditPanel(Gtk.Box):
             shortcuts.add_shortcut(Gtk.Shortcut.new(
                 Gtk.ShortcutTrigger.parse_string(accelerator),
                 Gtk.CallbackAction.new(_shortcut(step))))
-        self.add_controller(shortcuts)
+        notebook.add_controller(shortcuts)
+        # The window lets a key pressed in here go by its shortcuts; what
+        # the editor's lists, buttons and keys above leave comes up to the
+        # panel, and is the window's after all.
+        leftover = Gtk.EventControllerKey()
+        leftover.connect('key-pressed', _key_left)
+        self.add_controller(leftover)
 
     def editor_window(self) -> Gtk.Window:
         """The window the panel is in: the parent of what the editor asks,
@@ -551,11 +561,20 @@ def ask_before_closing(parent: "main.MainWindow", *,
 
 def _shortcut(step: "Callable[[EditPanel], bool]"
               ) -> "Callable[[Gtk.Widget, GLib.Variant | None], bool]":
-    """What a key of the editor runs: <step> on the panel GTK hands over,
-    which says whether it took the key."""
+    """What a key of the editor runs: <step> on the panel the notebook GTK
+    hands over is in, which says whether it took the key."""
     def run(widget: Gtk.Widget, _args: "GLib.Variant | None") -> bool:
-        return step(cast(EditPanel, widget))
+        return step(cast(EditPanel, widget.get_parent()))
     return run
+
+
+def _key_left(controller: Gtk.EventControllerKey, keyval: int,
+              keycode: int, state: Gdk.ModifierType) -> bool:
+    """A key nothing in the panel took is the window's.  A function, as
+    the shortcuts' are, for the same reason."""
+    panel = cast(EditPanel, controller.get_widget())
+    return panel._window.event_handler.shortcut_key_press(
+        controller, keyval, keycode, state)
 
 
 def _closed_by_key(panel: EditPanel) -> bool:

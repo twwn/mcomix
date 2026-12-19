@@ -412,6 +412,10 @@ class _KeybindingManager:
         self._action_to_bindings = defaultdict(list)
         self._binding_to_action = {}
 
+    def action_for(self, keybinding: Binding) -> str | None:
+        """The name of the action <keybinding> is bound to, or None."""
+        return self._binding_to_action.get(keybinding)
+
     def execute(self, keybinding: Binding) -> None:
         """Run the action <keybinding> is bound to; a no-op if it is
         bound to none.

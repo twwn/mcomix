@@ -28,26 +28,32 @@ _SHELF_KEYS = frozenset((
     Gdk.KEY_KP_Page_Down, Gdk.KEY_Return, Gdk.KEY_KP_Enter,
     Gdk.KEY_ISO_Enter, Gdk.KEY_space, Gdk.KEY_KP_Space))
 
-#: The keys the archive editor's panel takes while the keyboard is on
-#: it: the ones that move among its pages and pick them out, as they do
-#: among the covers, and its own Delete, Rename and Escape.
-_EDITOR_KEYS = _SHELF_KEYS | frozenset((
-    Gdk.KEY_Delete, Gdk.KEY_KP_Delete, Gdk.KEY_F2, Gdk.KEY_Escape))
-
-#: The Ctrl shortcuts the editor takes: copy, paste, undo and redo.
-_EDITOR_CONTROL_KEYS = frozenset((Gdk.KEY_c, Gdk.KEY_v, Gdk.KEY_z, Gdk.KEY_y))
-
-
-def _editor_takes(keyval: int, state: Gdk.ModifierType) -> bool:
-    """Whether the archive editor's panel takes the key when the keyboard
-    is on it.  Alt and the Super key are the window's still, so Alt+Left
-    goes back, as it does among the covers."""
-    if state & (Gdk.ModifierType.ALT_MASK | Gdk.ModifierType.SUPER_MASK):
-        return False
-    if keyval in _EDITOR_KEYS:
-        return True
-    return bool(state & Gdk.ModifierType.CONTROL_MASK
-                and Gdk.keyval_to_lower(keyval) in _EDITOR_CONTROL_KEYS)
+#: The key actions that do nothing while the archive editor's panel has
+#: the pages' place, by the names keybindings.py knows them by.  Their
+#: menu entries are greyed then (ui.MainUI._EDITOR_GREYED), and what they
+#: would act on is under the panel: they turn, scroll and transform the
+#: page on screen, open its menu or lay the page's details over it.
+#: Delete, F2 and CTRL+C are the editor's own keys for its pages, so the
+#: window's actions on the page on screen wait as well.
+_EDITOR_WAITS = frozenset((
+    *('%s_page%s' % (way, kind)
+      for way in ('next', 'previous')
+      for kind in ('', '_singlestep', '_dynamic', '_singlestep_dynamic',
+                   '_ff', '_ff_dynamic')),
+    'first_page', 'last_page', 'go_to', 'go_back', 'go_forward',
+    'random_page', 'slideshow',
+    *('scroll_%s' % where
+      for where in ('down', 'up', 'left', 'right', 'middle',
+                    'left_bottom', 'middle_bottom', 'right_bottom',
+                    'left_middle', 'right_middle',
+                    'left_top', 'middle_top', 'right_top')),
+    'smart_scroll_down', 'smart_scroll_up',
+    'rotate_90', 'rotate_180', 'rotate_270', 'flip_horiz', 'flip_vert',
+    'keep_transformation', 'enhance_image',
+    'skip_page', 'page_alone', 'library_cover', 'write_turn',
+    'undo', 'redo', 'undo_all',
+    'delete', 'delete_permanently', 'rename_page', 'copy_page',
+    'osd_panel', 'popup_menu'))
 
 
 def is_swap_gesture(state: Gdk.ModifierType) -> bool:
@@ -616,10 +622,10 @@ class EventHandler:
         # up to the Shelf, which hands it to shortcut_key_press().
         if self._window.shelf_search_has_focus():
             return Gdk.EVENT_PROPAGATE
-        # With the keyboard on the archive editor's panel, the keys it
-        # takes go on to the panel, which has them as its own window
-        # would; the window keeps the rest, such as Ctrl+Q.
-        if self._window.editor_has_focus() and _editor_takes(keyval, state):
+        # So is a key pressed in the archive editor's panel the panel's
+        # first: what its lists and buttons leave comes back up to the
+        # panel, which hands it to shortcut_key_press(), as CTRL+Q.
+        if self._window.editor_has_focus():
             return Gdk.EVENT_PROPAGATE
         return self.shortcut_key_press(controller, keyval, keycode, state)
 
@@ -681,7 +687,9 @@ class EventHandler:
                 # what it is bound to, as it lets go of a selection
                 # anywhere else: leaving fullscreen, or quitting.
                 self._window.clear_selection()
-            else:
+            elif not (self._window.editor_shown()
+                      and manager.action_for((accel_keyval, modifiers))
+                      in _EDITOR_WAITS):
                 manager.execute((accel_keyval, modifiers))
 
         # ----------------------------------------------------------------

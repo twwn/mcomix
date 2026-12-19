@@ -67,6 +67,7 @@ Class or helper | For
 `refuse_passwords(test)` | Cancel every password prompt; the archives asked about are listed.
 `FolderDialogStub(folder)` | Stands in for a folder chooser's answer.
 `StubFileHandler` | A window's file handler with no book and the `file_opened` and `file_closed` signals, for a menu's tests.
+`key_typed(window, keyval, state)` | The keycode of the key that types a keyval, and what it types with those modifiers held, for a test that hands a key controller's handler what a real key press would.
 `menu_keys(model)` | The key each item of a menu model shows, by its action, through its sections and submenus.
 `process_name(test)` | This process's name as the kernel keeps it, on Linux, given back after the test; returns a function that reads it.
 `mounted_at(*folders)` | Drives mounted at those folders, for `os.path.ismount()`; take one out of the set it yields to unmount it.

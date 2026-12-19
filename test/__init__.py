@@ -655,6 +655,20 @@ def refuse_passwords(test):
     return asked
 
 
+def key_typed(window, keyval, state=Gdk.ModifierType(0)):
+    """The keycode of the key that types <keyval> unshifted on <window>'s
+    display, and the keyval it types with <state> held: what a real key
+    press hands a key controller, out of the X server's own keymap."""
+    display = window.get_display()
+    found, keys = display.map_keyval(keyval)
+    if not found:
+        raise AssertionError('the keymap has no key for %r' % keyval)
+    key = min(keys, key=lambda key: (key.group, key.level))
+    _ok, typed, _group, _level, _consumed = \
+        display.translate_key(key.keycode, state, 0)
+    return key.keycode, typed
+
+
 def children(widget):
     """Every direct child of <widget>, in order: GTK 4 has no
     Gtk.Container to list them, and each widget walks its own."""
