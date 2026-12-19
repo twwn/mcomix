@@ -26,7 +26,6 @@ from mcomix.library import backend
 
 from mcomix.dialog import Response
 
-from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -344,8 +343,10 @@ class EditPanel(Gtk.Box, widgets.Releasable):
                 self._window.file_actions.book_written(book, written,
                                                        images)
             else:
-                # Perhaps written over a book of the library.
+                # Another book, perhaps one of the library's, which holds
+                # the changes from now on.
                 backend.LibraryBackend().book_rewritten(archive_path)
+                self._window.file_actions.saved_as(images)
         except archive_packer.Cancelled:
             # Stopped by the reader, who goes on editing: nothing went
             # wrong to tell them about.
@@ -554,32 +555,6 @@ def open_editor(action: Gio.SimpleAction, window: "main.MainWindow") -> None:
     # From the idle queue, so that the window shows the editor before the
     # pages are read into it.
     GLib.idle_add(panel.load_original_files)
-
-
-def ask_before_closing(parent: "main.MainWindow", *,
-                       closing: "Callable[[], None]",
-                       keeping: "Callable[[], None]") -> None:
-    """Ask whether to close a book the archive editor is holding work in.
-
-    The caller has found that the book holds changes no archive holds
-    (FileActions.edits_pending()).  <closing> runs
-    when the reader lets the book go, <keeping> when they would rather go
-    on editing, and the close is then off: this is the one question on the
-    way out that can stop it, because what the editor holds cannot be
-    written from anywhere else once the book has gone.
-    """
-    dialog = message_dialog.MessageDialog(
-        parent, modal=True, buttons=Gtk.ButtonsType.NONE)
-    dialog.set_text(
-        _('Close the book with changes that are not saved?'),
-        _('The book has changes that no archive holds. They go with the '
-          'book.'))
-    # A confirmation defaults to the answer that changes nothing, and the
-    # one that throws the editor's work away is drawn as what it is.
-    dialog.add_confirmation_buttons(_('_Go on editing'), Response.NO,
-                                    _('_Close the book'), Response.YES)
-    dialog.run_async(
-        lambda response: closing() if response == Response.YES else keeping())
 
 
 # vim: expandtab:sw=4:ts=4

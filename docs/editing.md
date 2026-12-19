@@ -55,7 +55,7 @@ The archive on disk is untouched until the changes are written.
 - "Close" and Escape leave the editor without a question: nothing is written, and the book keeps the changes made in it.
 - While the editor is open, the keys that turn, scroll, rotate or flip the page under it do nothing, nor do Back, Forward and the page's right-click menu. The main window's other keys work as usual, such as F11 or CTRL+Q. "Edit → Undo", "Undo all" and "Redo" are the editor's own, and "Undo all" asks first as the editor's does.
 - A double-click on a page, with the left button and no CTRL, SHIFT or ALT held, shows that page in the main window and leaves the editor as "Close" does. Enter does the same to the page with the keyboard focus, with no CTRL, SHIFT or ALT held. A drag from a page leaves the editor where it is.
-- The editor closes with its book. A book holding changes that no archive holds is asked about first: a ZIP's write offer, under "Writing the changes", or for a folder, "Close the book with changes that are not saved?", where "Go on editing" keeps the book open and "Close the book" lets it go with its changes.
+- The editor closes with its book. A book holding changes that no archive holds is asked about first: a ZIP's write offer, under "Writing the changes", or for a folder, "Close the book with changes that are not saved?", where "Go on editing" keeps the book open and "Close the book" lets it go with its changes. A folder is not asked about once its pages are as they were opened, or as "Save As" last wrote them.
 
 ## Writing the changes
 

@@ -23,7 +23,6 @@ from mcomix import archive_packer
 from mcomix import archive_tools
 from mcomix import bookmark_backend
 from mcomix import constants
-from mcomix import edit_panel
 from mcomix import file_dialogs
 from mcomix import file_mover
 from mcomix import i18n
@@ -190,6 +189,11 @@ class FileActions:
         #: which is what the archive on disk holds since; None before
         #: the book has been saved.
         self._written_as: "_PagesState | None" = None
+        #: The pages and their given names as the archive editor's Save
+        #: As last wrote them to another file: a book that cannot be
+        #: written back holds its changes in that archive since.  None
+        #: before such a save.
+        self._saved_as: "_PagesState | None" = None
         #: The offer to write the book again now, while it is up.
         self._save_offer: message_dialog.MessageDialog | None = None
         #: The turned copy of each page whose turn was written into its
@@ -208,6 +212,7 @@ class FileActions:
         self._close_offer_answered = False
         self._waiting_close = None
         self._written_as = None
+        self._saved_as = None
         # Another book can be opened with the offer up, handed over by
         # a second MComix, and its Save would write that book.
         if self._save_offer is not None:
@@ -966,13 +971,25 @@ class FileActions:
         return bool(self._undone) and self._state(listing) != self._undone[0]
 
     def edits_pending(self) -> bool:
-        """Whether the book has changes made since it was opened that no
-        archive on disk can take them back to: a book read from a folder
-        has no archive to be written over.  The archive editor's work is
-        such a change, and closing the book throws it away, so the close
-        asks first.  A writeable book's changes are asked about as the
+        """Whether the book has changes that no archive on disk holds,
+        and cannot be written back to take them: a book read from a
+        folder has no archive to be written over.  Closing the book
+        throws them away, so the close asks first.  Nothing is pending
+        where the book is as it was opened, its changes put back by
+        hand, or as the archive editor last saved it as another
+        archive.  A writeable book's changes are asked about as the
         book's own, by has_unsaved_changes()."""
-        return self.writeable_archive_type() is None and bool(self._undone)
+        if self.writeable_archive_type() is not None or not self._undone:
+            return False
+        held = self._saved_as if self._saved_as is not None \
+            else self._undone[0]
+        listing = self._window.imagehandler.get_image_files()
+        return self._state(listing) != held
+
+    def saved_as(self, listing: "Iterable[str]") -> None:
+        """The archive editor has saved the book, as <listing> has its
+        pages, to an archive other than its own."""
+        self._saved_as = self._state(listing)
 
     def before_closing(self, then: "Callable[[], None]") -> None:
         """Offer to write the book out if it has changes, then run <then>.
@@ -1027,8 +1044,29 @@ class FileActions:
         if not self.edits_pending():
             close()
             return
-        edit_panel.ask_before_closing(
-            self._window, closing=close, keeping=go_on_editing)
+        self._ask_before_closing(closing=close, keeping=go_on_editing)
+
+    def _ask_before_closing(self, *, closing: "Callable[[], None]",
+                            keeping: "Callable[[], None]") -> None:
+        """Ask whether to close a book that holds changes no archive
+        holds (edits_pending()).  <closing> runs when the reader lets the
+        book go, <keeping> when they would rather go on editing, and the
+        close is then off: this is the one question on the way out that
+        can stop it, because the changes cannot be written from anywhere
+        else once the book has gone.
+        """
+        dialog = message_dialog.MessageDialog(
+            self._window, modal=True, buttons=Gtk.ButtonsType.NONE)
+        dialog.set_text(
+            _('Close the book with changes that are not saved?'),
+            _('The book has changes that no archive holds. They go with '
+              'the book.'))
+        # A confirmation defaults to the answer that changes nothing, and
+        # the one that throws the changes away is drawn as what it is.
+        dialog.add_confirmation_buttons(_('_Go on editing'), Response.NO,
+                                        _('_Close the book'), Response.YES)
+        dialog.run_async(lambda response: closing()
+                         if response == Response.YES else keeping())
 
     def _close_now(self) -> None:
         """Run the close that waited for the offer to be answered."""

@@ -22,6 +22,7 @@ from mcomix import edit_comment_area
 from mcomix import edit_image_area
 from mcomix import edit_panel
 from mcomix import enhance_dialog
+from mcomix import file_actions
 from mcomix import preferences
 from mcomix import preferences_dialog
 from mcomix import ui
@@ -221,7 +222,8 @@ class ManualTest(unittest.TestCase):
     #: could not be looked for on the page, so it is not listed.
     QUOTED_DIALOG_LABELS = {
         edit_panel: ('Save As', 'Close', 'Import', 'Images',
-                     'Comment files', 'Go on editing', 'Close the book'),
+                     'Comment files'),
+        file_actions: ('Go on editing', 'Close the book'),
         edit_image_area: ('Remove from archive',),
         edit_comment_area: ('Remove from archive',),
         enhance_dialog: ('Automatically adjust contrast',

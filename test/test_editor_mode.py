@@ -235,13 +235,38 @@ class EditorFolderBookTest(_EditorBookTest):
         self.assertTrue(wait_for(
             lambda: handler.get_number_of_pages() == len(sources), seconds=20))
 
-    def test_closing_a_folder_book_with_changes_waits_for_the_answer(self):
+    def _editing_a_folder(self, change=True):
+        """Show the editor over the folder book, and take a page out of
+        it unless told not to."""
         self.panel = self.window.show_editor()
         self.panel.fetch()
         pump()
-        self._take_out_a_page()
+        if change:
+            self._take_out_a_page()
+            self.assertTrue(self.window.file_actions.edits_pending(),
+                            'a folder book holds the change: nothing to prove')
+
+    def _moved_and_back(self):
+        """Move the first page last and back, checking that the move is
+        a pending change, then close the book (_closes_unasked())."""
+        pages = self.window.imagehandler.get_image_files()
+        self.window.file_actions.apply_listing(pages[1:] + pages[:1])
         self.assertTrue(self.window.file_actions.edits_pending(),
-                        'a folder book holds the change: nothing to prove')
+                        'the move was no pending change')
+        self.window.file_actions.apply_listing(pages)
+        pump()
+        self._closes_unasked()
+
+    def _closes_unasked(self):
+        """Nothing is pending, and the book closes without a question."""
+        self.assertFalse(self.window.file_actions.edits_pending())
+        self.window.filehandler.close_file()
+        pump()
+        self.assertEqual([], closing_prompts())
+        self.assertFalse(self.window.filehandler.file_loaded)
+
+    def test_closing_a_folder_book_with_changes_waits_for_the_answer(self):
+        self._editing_a_folder()
 
         self.window.filehandler.close_file()
         pump()
@@ -266,12 +291,23 @@ class EditorFolderBookTest(_EditorBookTest):
                          'Close the book kept the book open')
         self.assertFalse(self.window.editor_shown())
 
-    def test_closing_a_folder_book_with_no_change_asks_nothing(self):
-        self.panel = self.window.show_editor()
-        self.panel.fetch()
+    def test_a_folder_book_put_back_by_hand_asks_nothing(self):
+        """Pages moved and moved back are the book as it was opened: no
+        change is lost when it closes."""
+        self._editing_a_folder(change=False)
+        self._moved_and_back()
+
+    def test_a_folder_book_saved_as_an_archive_holds_no_change(self):
+        """The editor's Save As puts the changes in an archive: closing
+        the folder loses none of them, until the next change."""
+        self._editing_a_folder()
+        self.panel._pack_archive(os.path.join(self.tmp_dir, 'Saved.cbz'))
         pump()
+        self.assertTrue(os.path.isfile(os.path.join(self.tmp_dir,
+                                                    'Saved.cbz')))
         self.assertFalse(self.window.file_actions.edits_pending())
-        self.window.filehandler.close_file()
-        pump()
-        self.assertEqual([], closing_prompts())
-        self.assertFalse(self.window.filehandler.file_loaded)
+        self._moved_and_back()
+
+    def test_closing_a_folder_book_with_no_change_asks_nothing(self):
+        self._editing_a_folder(change=False)
+        self._closes_unasked()
