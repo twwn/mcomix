@@ -1,4 +1,4 @@
-"""book_area.py - The grid of book covers in the library window.
+"""book_area.py - The grid of book covers in the library view.
 
 A Gtk.GridView of thumbnails, one per book in the collection that is
 selected, filled by display_covers() and sorted by whichever of the
@@ -49,6 +49,7 @@ from mcomix.library import backend_types
 from mcomix.library import book_properties
 from mcomix.library import book_check_dialog
 from mcomix.library import duplicates_dialog
+from mcomix.library import watchlist
 from mcomix.library.pixbuf_cache import get_pixbuf_cache
 from mcomix.i18n import _
 from mcomix.dialog import Response
@@ -57,7 +58,7 @@ from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from typing import TYPE_CHECKING, Literal, cast
 
 if TYPE_CHECKING:
-    from mcomix.library import main_dialog
+    from mcomix.library import view
 
 
 def _faded(pixbuf: GdkPixbuf.Pixbuf) -> GdkPixbuf.Pixbuf:
@@ -82,8 +83,8 @@ def _paint_ground(display: Gdk.Display, css_class: str) -> None:
     the colours of a view in the colour scheme in force, once.
 
     The provider stays with the display for as long as the display
-    lasts, and every library window opened after the first finds it
-    there; one per window would pile up, closed windows' and all.
+    lasts, and every main window's library made after the first finds
+    it there; one per library would pile up, closed windows' and all.
 
     The covers' frame and the mark of a selected one are drawn by the
     covers themselves (thumbnail_list._CoverPicture), in the colour of
@@ -160,7 +161,7 @@ def _cover_sorter(key: int, descending: bool) -> Gtk.Sorter:
     """
     # Over neither the area nor the window: GTK keeps the expression
     # where Python's collector cannot see it, and a closure over the
-    # area would keep it alive once the library window is closed.
+    # area would keep it alive once the library is closed.
     def text(item: _BookItem) -> str:
         unknown = (key == constants.SORT_LAST_READ and item.read is None
                    or key == constants.SORT_FILE_MODIFIED
@@ -266,7 +267,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
     #: The class the covers' ground is written against.
     _COVERS_CSS_CLASS = 'mcomix-library-covers'
 
-    def __init__(self, library: 'main_dialog._LibraryDialog') -> None:
+    def __init__(self, library: 'view.LibraryView') -> None:
         super().__init__()
 
         self._library_ref = weakref.ref(library)
@@ -367,8 +368,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         self._covers.add_css_class(self._COVERS_CSS_CLASS)
         _paint_ground(self._covers.get_display(), self._COVERS_CSS_CLASS)
         self._let_books_be_dragged()
-        if library.manages:
-            self._take_drops()
+        self._take_drops()
         self.set_child(self._covers)
 
         self._popup_actions = Gio.SimpleActionGroup()
@@ -378,14 +378,13 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         self._book_menu = self._create_popup_menu()
 
     def _let_books_be_dragged(self) -> None:
-        """Let books be dragged out: to a main window, which opens them,
-        and in the library window to the collection area."""
+        """Let books be dragged out: to another main window, which opens
+        them, to a collection, and beside another cover."""
         drag = Gtk.DragSource()
         # CTRL while dragging copies the books into a collection rather
         # than moving them there; GTK narrows the actions to COPY then.
         # Opening a book is a copy always.
-        drag.set_actions(Gdk.DragAction.MOVE | Gdk.DragAction.COPY
-                         if self._library.manages else Gdk.DragAction.COPY)
+        drag.set_actions(Gdk.DragAction.MOVE | Gdk.DragAction.COPY)
         drag.connect('prepare', self._drag_prepare)
         drag.connect('drag-begin', self._drag_begin)
         drag.connect('drag-end', self._drag_end)
@@ -394,16 +393,11 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         self.drag: Gdk.Drag | None = None
 
     def _take_drops(self) -> None:
-        """Let files and books be dropped in: for the library window,
-        which adds what is dropped and keeps orders by hand."""
-        # GTK4 has no model drag destination; controllers do it, and a
-        # drop target answers for one type - so the files come to one of
-        # their own.
-        drop = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
-        drop.connect('drop', self._drag_data_received)
-        self._covers.add_controller(drop)
-        # The books dragged out come back as well: dropped on another
-        # cover, they are placed beside it in the order kept by hand.
+        """Let the books dragged out come back: dropped on another
+        cover, they are placed beside it in the order kept by hand.
+        Files from a file manager are not taken here: over the covers
+        they open, as anywhere over the main window, and dropped on a
+        collection in the list beside the covers they are added."""
         place = Gtk.DropTarget.new(str, Gdk.DragAction.MOVE)
         place.connect('accept', self._accepts_books)
         place.connect('drop', self._books_dropped)
@@ -442,8 +436,6 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             ('open', _('_Open'), self.open_selected_book),
             ('open-by-hand', _("Open among its fol_der's books"),
              self.open_selected_book_by_hand),
-            ('open-keep-library', _('Open _without closing library'),
-             self.open_selected_book_noclose),
             ('open-new-window', _('Open in a new w_indow'),
              self.open_selected_book_in_new_window),
         ), (
@@ -453,6 +445,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             ('add', _('_Add…'),
              lambda *args: file_chooser_library_dialog.open_library_filechooser_dialog(
                  self._library)),
+            ('watch-list', _('Watch list…'), self._open_watch_list),
         ), (
             ('copy-to-clipboard', _('_Copy'), self._copy_selected),
             ('open-containing-folder', _('Open containing folder'),
@@ -645,12 +638,13 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
 
         return widgets.context_menu(model)
 
-    def add_view_submenu(self, label: str, menu: Gio.MenuModel,
-                         before_popup: Callable[[], None]) -> None:
-        """Offer <menu> under <label> before Select books, Sort and Cover size in the
+    def add_view_items(self, items: Sequence[Gio.MenuItem],
+                       before_popup: Callable[[], None]) -> None:
+        """Offer <items> before Select books, Sort and Cover size in the
         right-click menu, and run <before_popup> each time the menu
-        opens, to bring <menu> up to date."""
-        self._view_menu.prepend_submenu(label, menu)
+        opens, to bring them up to date."""
+        for item in reversed(items):
+            self._view_menu.prepend_item(item)
         self._before_popup = before_popup
 
     @staticmethod
@@ -671,7 +665,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # needs only the backend and the cover cache, which outlive the
         # window, and keeps what it made there for the next one.
         self._covers.retire()
-        # The backend outlives the library window, and holds the area
+        # The backend outlives the library view, and holds the area
         # only weakly - but a closed area is not collected, and one left
         # listening would put a cover in its grid for every book filed
         # from then on.
@@ -761,7 +755,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         self._look_for_files(items)
         # Nothing is selected in a collection just shown, and the info
         # box speaks for the books on show.
-        self._library.control_area.update_info(
+        self._library.update_info(
             self._covers.get_selected_positions())
 
     def _focus_again(self) -> None:
@@ -818,8 +812,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
 
     def _books_removed(self) -> None:
         """Draw the books on show again, where some left the library in
-        another view (the library window's Clean up, say), and keep the
-        place they were scrolled to."""
+        another view (the duplicates window, say), and keep the place
+        they were scrolled to."""
         if self._closed or not self.get_mapped() \
                 or self._library_ref() is None or self._removing:
             return
@@ -1024,26 +1018,24 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         for item in items:
             self._cache.invalidate(item.path)
 
-    def _open_books(self, keep_library_open: bool,
-                    among_shown: bool = True) -> None:
+    def _open_books(self, among_shown: bool = True) -> None:
         books = [item.uid for item in self._selected_items()]
         if not books:
             return
-        self._library.open_book(books, keep_library_open=keep_library_open,
-                                among_shown=among_shown)
+        self._library.open_book(books, among_shown=among_shown)
+
+    def _open_watch_list(self, *args: object) -> None:
+        """Open the dialog of the folders the library watches."""
+        watchlist.WatchListDialog(self._library)
 
     def open_selected_book(self, *args: object) -> None:
         """Open the currently selected book."""
-        self._open_books(False)
+        self._open_books()
 
     def open_selected_book_by_hand(self, *args: object) -> None:
         """Open the selected book as one opened by hand is opened:
         Next and Previous book walk its folder, not the covers shown."""
-        self._open_books(False, among_shown=False)
-
-    def open_selected_book_noclose(self, *args: object) -> None:
-        """Open the currently selected book, keeping the library open."""
-        self._open_books(True)
+        self._open_books(among_shown=False)
 
     def open_selected_book_in_new_window(self, *args: object) -> None:
         """Open the one book selected in an MComix of its own, as a
@@ -1112,9 +1104,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
 
     def _device_scale(self) -> float:
         """How many of the screen's pixels there are to each of the
-        library window's, 1 until it has a surface to ask: the library
-        is a window of its own, and may be on another screen than the
-        main window."""
+        main window's, 1 until it has a surface to ask."""
         native = self.get_native()
         surface = native.get_surface() if native is not None else None
         return 1.0 if surface is None else max(1.0, surface.get_scale())
@@ -1137,11 +1127,16 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             self.load_covers()
 
     def load_covers(self) -> None:
+        """Draw every cover anew."""
+        self.forget_covers()
+        collection = self._library.collection_area.get_current_collection()
+        GLib.idle_add(self.display_covers, collection)
+
+    def forget_covers(self) -> None:
+        """Draw every cover anew the next time the covers are shown."""
         self._cache.invalidate_all()
         self._entries_reusable = False
         self.set_thumbnail_size()
-        collection = self._library.collection_area.get_current_collection()
-        GLib.idle_add(self.display_covers, collection)
 
     def _book_size_changed(self, action: Gio.SimpleAction,
                            value: GLib.Variant) -> None:
@@ -1422,7 +1417,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         book = self.get_book_at_path(position)
         if book is None:
             return
-        self._library.open_book([book], keep_library_open=False)
+        self._library.open_book([book])
 
     def _selection_changed(self, selection: Gtk.MultiSelection,
                            position: int, count: int) -> None:
@@ -1431,7 +1426,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         """
         if not self._selecting:
             self._open_book = None
-        self._library.control_area.update_info(
+        self._library.update_info(
             self._covers.get_selected_positions())
 
     def _remove_books_from_collection(self, *args: object) -> None:
@@ -1540,7 +1535,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                     removed: Callable[[], None] | None = None) -> None:
         """Remove <books> (id to path) from the library and move their
         files to the trash, once the reader has said yes over <parent>,
-        the library window unless one is given; <removed> is called once
+        the main window unless one is given; <removed> is called once
         they have left the library.  The covers' menu asks it for the
         books selected, the duplicates window for those ticked.
 
@@ -1605,7 +1600,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                      removed: Callable[[], None] | None = None) -> None:
         """Remove <books> (id to path) from the library and delete their
         files for good, once the reader has said yes over <parent>, the
-        library window unless one is given; <removed> is called once
+        main window unless one is given; <removed> is called once
         they have left the library.
 
         The question is the main window's: Cancel is the default, and the
@@ -1647,7 +1642,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         <permanently> says the reader was asked to delete for good the
         books the trash will not take, and those are not offered to the
         trash first; with <everything>, every book is deleted for good.
-        What else is asked is asked over <parent>, the library window
+        What else is asked is asked over <parent>, the main window
         unless one is given, and <removed> is called once the books have
         left the library.
         """
@@ -1893,7 +1888,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         self._sort_due = None
         if not self._closed:
             self.set_sort_order()
-            self._library.control_area.update_info(
+            self._library.update_info(
                 self._covers.get_selected_positions())
         return GLib.SOURCE_REMOVE
 
@@ -1935,7 +1930,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         if book is None:
             return
         gesture.set_state(Gtk.EventSequenceState.CLAIMED)
-        self._library.open_book([book], keep_library_open=False,
+        self._library.open_book([book],
                                 among_shown=False)
 
     def _button_press(self, gesture: Gtk.GestureClick, n_press: int,
@@ -1962,8 +1957,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         collection = self._library.collection_area.get_current_collection()
         is_listed = collection in constants.COLLECTIONS_LISTED
 
-        for action in ('open', 'open-by-hand', 'open-keep-library',
-                       'mark-read',
+        for action in ('open', 'open-by-hand', 'mark-read',
                        'mark-unread', 'remove-from-library',
                        'completely-remove', 'delete-permanently',
                        'properties'):
@@ -1983,9 +1977,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             webp_books.can_repack(archive_type)
             for archive_type in {item.format for item in selected}))
 
-        manages = self._library.manages
-        self._set_sensitive('open-keep-library', books_selected and manages)
-        self._set_sensitive('add', collection is not None and manages)
+        self._set_sensitive('add', collection is not None)
         self._set_sensitive('cleanup', collection is not None)
         self._set_sensitive('remove-from-collection',
                             books_selected and not is_listed)
@@ -2176,8 +2168,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             return
         duplicates_dialog.DuplicatesDialog(
             self._library.window, self._library.backend, books,
-            open_book=lambda book: self._library.open_book(
-                [book], keep_library_open=True),
+            open_book=lambda book: self._library.open_book([book]),
             select=self._select_paths, remove=self.remove_from_library,
             trash=self.trash_books, delete=self.delete_books,
             collected=lambda collection:
@@ -2333,7 +2324,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                                  | Gdk.ModifierType.SHIFT_MASK) \
                 and keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter,
                                Gdk.KEY_ISO_Enter):
-            self._open_books(False, among_shown=False)
+            self._open_books(among_shown=False)
             return Gdk.EVENT_STOP
         # As the main window's Properties are reached.
         if state & Gdk.ModifierType.ALT_MASK \
@@ -2359,38 +2350,13 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                 else Gdk.KEY_Left
             if self._move_selected(-1 if arrow == earlier else 1):
                 return Gdk.EVENT_STOP
-        if self._type_into_search(keyval, state):
-            return Gdk.EVENT_STOP
         return Gdk.EVENT_PROPAGATE
 
-    def _type_into_search(self, keyval: int,
-                          state: Gdk.ModifierType) -> bool:
-        """Begin a search with a letter typed over the covers, as a file
-        manager does: the search field takes the focus and the letter.
-        Says whether it did."""
-        if state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK
-                    | Gdk.ModifierType.SUPER_MASK):
-            return False
-        character = chr(Gdk.keyval_to_unicode(keyval) or 0)
-        if not character.isprintable() or character.isspace():
-            return False
-        if not self._library.manages:
-            return False
-        entry = self._library.control_area.search_entry
-        entry.set_text(entry.get_text() + character)
-        # A search field's focus selects nothing.
-        entry.grab_focus()
-        entry.set_position(-1)
-        return True
 
     def _move_selected(self, step: int) -> bool:
         """Move the selected books one place earlier (<step> -1) or
         later (1) in the order kept by hand: past the cover shown before
-        the first of them, or after the last.  Says whether they moved:
-        never where the covers are not the library's own to change, as
-        on the main window's shelf, which takes no drop either."""
-        if not self._library.manages:
-            return False
+        the first of them, or after the last.  Says whether they moved."""
         selected = [item.uid for item in self._selected_items()]
         if not selected:
             return False
@@ -2508,8 +2474,6 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                          for path in self._selected_paths())
         files = Gdk.ContentProvider.new_for_bytes(
             constants.BOOKS_MIME_TYPE, GLib.Bytes.new(uris.encode('ascii')))
-        if not self._library.manages:
-            return files
         return Gdk.ContentProvider.new_union([
             Gdk.ContentProvider.new_for_value(
                 '%s:%s' % (constants.LIBRARY_DRAG_BOOKS,
@@ -2581,22 +2545,6 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                   delete_data: bool) -> None:
         self.drag = None
 
-    def _drag_data_received(self, target: Gtk.DropTarget, value: Gdk.FileList,
-                            x: float, y: float) -> bool:
-        """Handle files dropped on the book area (i.e. from external
-        apps like the file manager).
-        """
-        # A Gdk.FileList carries the files themselves.  What stood here
-        # unquoted URIs by hand and then called .decode('utf-8') on the
-        # str that came back, which has raised AttributeError ever since
-        # the move to Python 3.
-        paths = widgets.local_paths(value)
-        if not paths:
-            return False
-
-        self._library.add_books(
-            paths, self._library.collection_area.get_current_collection())
-        return True
 
 
 # vim: expandtab:sw=4:ts=4

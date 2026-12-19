@@ -37,6 +37,9 @@ class _KeyPressWindowTest(MainWindowLaterTest):
 
     def setUp(self):
         super().setUp()
+        # The window's own keys, with no library shown: one shown has
+        # the keyboard, and its covers or buttons hear a key first.
+        prefs['show library without book'] = False
         prefs.update(self.WINDOW_PREFS)
         self.open_main_window()
         pump()

@@ -23,7 +23,7 @@ __all__ = ["get_pixbuf_cache"]
 
 class _PixbufCache:
 
-    """ Pixbuf cache for the library window. Instead of loading book covers
+    """ Pixbuf cache for the library's covers. Instead of loading book covers
     from disk again after switching collection or using filtering, this class
     stores a pre-defined amount of pixbufs in memory, evicting the least
     recently used pixbufs as necessary.

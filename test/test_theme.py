@@ -24,7 +24,7 @@ from mcomix import image_tools
 from mcomix import thumbnail_list
 from mcomix.preferences import prefs
 from mcomix.library import book_area
-from mcomix.library import shelf
+from mcomix.library import view as library_view
 
 
 def _painted(window, kind, done):
@@ -576,8 +576,8 @@ class ViewColourTest(MComixTest):
         """The covers the main window shows while no book is open, which
         were on black in every scheme too."""
         view = Gtk.Box()
-        view.add_css_class(shelf._CSS_CLASS)
-        shelf._paint_ground(view.get_display())
+        view.add_css_class(library_view._CSS_CLASS)
+        library_view._paint_ground(view.get_display())
         self._follows_the_scheme(self._painted(view))
 
     def _follows_the_scheme(self, painted):

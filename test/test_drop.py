@@ -5,7 +5,7 @@ import unittest.mock
 from gi.repository import Gdk, Gio, GLib, Gtk
 
 from mcomix import constants
-from mcomix.library import shelf
+from mcomix.library import view as library_view
 
 from . import MainWindowOpenTest, NORMAL_ZIP, get_testfile_path, wait_for
 
@@ -136,7 +136,7 @@ class BooksDropTest(_DropTest):
         own = object()
         covers = unittest.mock.Mock()
         with unittest.mock.patch.dict(self.window._panels,
-                                      {shelf.Shelf: covers}):
+                                      {library_view.LibraryView: covers}):
             covers.book_area.drag = None
             self.assertTrue(self._accepts(_BooksDrop(drag=own)))
             covers.book_area.drag = own

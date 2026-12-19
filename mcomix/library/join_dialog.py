@@ -24,9 +24,8 @@ def offer_to_join(parent: Gtk.Window,
     <parent> to join each into the one stored first
     (backend.join_books()), and hand <joined> how many left.  Nothing is
     asked where there is none, and nothing done where the dialog is
-    cancelled.  Clean up offers it, in the library window and over the
-    main window's covers alike: such pairs are what the library kept
-    before it took a link to a book for that book.
+    cancelled.  Clean up offers it: such pairs are what the library
+    kept before it took a link to a book for that book.
 
     A module of its own: the collections' module builds the sidebar's
     menu, and test_messages takes every label there for that menu's.

@@ -1,7 +1,7 @@
 """add_progress_dialog.py - What the library shows while it adds books.
 
 A modal dialog with a progress bar and running counts, opened by
-_LibraryDialog.add_books() for the whole of a batch.  The work is done
+LibraryView.add_books() for the whole of a batch.  The work is done
 between iterations of the main loop rather than in a thread, so the Stop
 button is what interrupts it.
 """
@@ -23,7 +23,7 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from mcomix.library import main_dialog
+    from mcomix.library import view
 
 #: How many of the books not added the status bar names.
 _NAMES_SHOWN = 3
@@ -47,13 +47,13 @@ class _AddLibraryProgressDialog(Dialog):
 
     """Dialog with a ProgressBar that adds books to the library."""
 
-    def __init__(self, library: "main_dialog._LibraryDialog",
+    def __init__(self, library: "view.LibraryView",
                  paths: Sequence[str], collection: int | None) -> None:
         """Adds the books at <paths> to the library, and also to the
         <collection>, unless it is None.
         """
         super().__init__(
-            title=_('Adding books'), transient_for=library, modal=True)
+            title=_('Adding books'), transient_for=library.window, modal=True)
         self.add_buttons(_('_Stop'), Response.CLOSE)
 
         self._destroy = False

@@ -14,7 +14,7 @@ from PIL import Image
 
 from . import (MComixTest, children, drawn_page, encoded, pump,
                visible_prompts, wait_for)
-from .test_library_dialog import _LibraryWindowTest
+from .test_library import _LibraryWindowTest
 from mcomix import constants
 from mcomix import shrink_dialog
 from mcomix import tools

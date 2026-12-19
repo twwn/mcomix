@@ -43,7 +43,7 @@ from mcomix import zoom
 from mcomix import bookmark_backend
 from mcomix import message_dialog
 from mcomix import callback
-from mcomix.library import backend, backend_types, main_dialog, shelf
+from mcomix.library import backend, backend_types, view as library_view
 from mcomix import page_marks
 from mcomix import page_rotations
 from mcomix import reading_directions
@@ -127,6 +127,9 @@ class MainWindow(Gtk.Window):
         self.was_out_of_focus = False
         #: Set once the window is being taken down for good.
         self._terminated = False
+        #: Whether Library… asked for the library over the book being
+        #: read (toggle_library()).
+        self._library_asked = False
         #: The page the right-click menu was opened over, which is what
         #: the menu's own Save As saves; None where it was opened on the
         #: background around the pages.
@@ -403,9 +406,12 @@ class MainWindow(Gtk.Window):
             if resumed and isinstance(open_path, str) else None
 
         if open_path is not None:
+            # Opened under the library asked for too, the book is not
+            # one picked from it: the library stays over it.
             self.filehandler.open_file(open_path, open_page,
                                        start_member=open_member,
-                                       listed=open_listed)
+                                       listed=open_listed,
+                                       picked=not show_library)
 
         if is_slideshow and open_path is not None:
             self._start_slideshow_once_open()
@@ -414,7 +420,7 @@ class MainWindow(Gtk.Window):
             self.actiongroup.get_action('library').activate()
 
         # Once the window stands, and only if no book is on its way in.
-        GLib.idle_add(self.update_shelf)
+        GLib.idle_add(self.update_library)
 
         self.cursor_handler.auto_hide_on()
 
@@ -1195,25 +1201,21 @@ class MainWindow(Gtk.Window):
         else:
             self.filehandler.file_opened += opened
 
-    def load_library_covers(self) -> None:
-        """Draw the library's covers anew, in the library window and on
-        the shelf, after a preference they are drawn by has changed."""
-        library = main_dialog.get_dialog()
-        if library is not None:
-            library.book_area.load_covers()
-        covers = self.built_panel(shelf.Shelf)
-        if covers is not None:
-            covers.book_area.load_covers()
+    def load_library_covers(self) -> bool:
+        """Draw the library's covers anew, after a preference or an
+        enhancement they are drawn with has changed.  Answers whether
+        the window has built its library to draw them in."""
+        covers = self.built_panel(library_view.LibraryView)
+        if covers is None:
+            return False
+        covers.covers_changed()
+        return True
 
     def library_books_gone(self, book_ids: list[int]) -> None:
         """Take the covers of the books with <book_ids>, which MComix
-        took out of the library from here, out of the library window and
-        the shelf, which went on showing them until they were filled
-        again."""
-        library = main_dialog.get_dialog()
-        if library is not None:
-            library.book_area.drop_books(book_ids)
-        covers = self.built_panel(shelf.Shelf)
+        took out of the library from here, out of the library, which
+        went on showing them until they were filled again."""
+        covers = self.built_panel(library_view.LibraryView)
         if covers is not None:
             covers.book_area.drop_books(book_ids)
 
@@ -1305,6 +1307,10 @@ class MainWindow(Gtk.Window):
             self.set_focus(None)
         panel.set_visible(False)
         panel.closed()
+        if isinstance(panel, library_view.LibraryView):
+            # Hidden by whatever took its place, the library is no
+            # longer asked for.
+            self._library_asked = False
 
     def editor_shown(self) -> bool:
         """Whether the archive editor's panel has the pages' place."""
@@ -1322,38 +1328,78 @@ class MainWindow(Gtk.Window):
         back to the pages."""
         self.hide_panel(edit_panel.EditPanel)
 
-    def shelf_drag(self) -> 'Gdk.Drag | None':
-        """The drag of the covers over the page area in the air, or None."""
-        covers = self.built_panel(shelf.Shelf)
+    def library_drag(self) -> 'Gdk.Drag | None':
+        """The drag of the library's covers in the air, or None."""
+        covers = self.built_panel(library_view.LibraryView)
         return covers.book_area.drag if covers is not None else None
 
-    def search_shelf(self) -> None:
+    def search_library(self) -> None:
         """Open the search field over the library's covers, where the
         window shows them."""
-        covers = self.panel_shown(shelf.Shelf)
+        covers = self.panel_shown(library_view.LibraryView)
         if covers is not None:
             covers.search()
 
-    def update_shelf(self) -> bool:
-        """Show the library's covers where the pages would be, while
-        no book is open and the preference asks for them, and take them
-        away otherwise.  Answers False, for the idle queue."""
-        wanted = (prefs['show library without book']
-                  and not self._terminated
-                  and not self.filehandler.file_loaded
-                  and not self.filehandler.file_loading
-                  and not self.filehandler.file_opening)
-        if wanted:
-            # Covers already on show are left as they are: reading the
-            # collection again would draw every cover anew.
-            self.show_panel(shelf.Shelf)
+    def panels_take(self, action: str | None) -> bool:
+        """Whether a panel shown answered for the key action <action>
+        itself (PagePanel.take_action())."""
+        return any(panel.take_action(action)
+                   for panel in self._shown_panels())
+
+    def library_shown(self) -> bool:
+        """Whether the library has the place of the pages."""
+        return self.panel_shown(library_view.LibraryView) is not None
+
+    def toggle_library(self) -> None:
+        """Library…, CTRL+L: show the library in the place of the pages,
+        over the book being read too, or give the pages their place
+        back.  Without a book, where the preference shows the library
+        anyway, the covers take the keyboard instead."""
+        covers = self.panel_shown(library_view.LibraryView)
+        if covers is None:
+            self._library_asked = True
+            self.update_library()
+        elif (self.filehandler.file_loaded
+              or not prefs['show library without book']):
+            self.leave_library()
         else:
-            self.hide_panel(shelf.Shelf)
+            covers.take_keyboard()
+
+    def leave_library(self) -> None:
+        """Give the pages their place back, from a library Library…
+        showed over them."""
+        self._library_asked = False
+        self.update_library()
+
+    def update_library(self) -> bool:
+        """Show the library where the pages would be, while no book is
+        open or on its way and the preference asks for it, or while
+        Library… asked for it, and take it away otherwise.  Answers
+        False, for the idle queue."""
+        handler = self.filehandler
+        wanted = not self._terminated and (
+            self._library_asked
+            or (prefs['show library without book']
+                and not (handler.file_loaded or handler.file_loading
+                         or handler.file_opening)))
+        covers = self.panel_shown(library_view.LibraryView)
+        if not wanted:
+            self.hide_panel(library_view.LibraryView)
+        elif covers is None:
+            self.show_panel(library_view.LibraryView)
+        else:
+            # Covers already on show are left as they are: reading the
+            # collection again would draw every cover anew.  A book
+            # closed under them leaves Back and Forward to them.
+            covers.follow_book()
+            self.uimanager.set_sensitivities()
         return False
 
     def _on_file_opened(self) -> None:
         """Follow a book being opened: menus, lens and statusbar."""
-        self.update_shelf()
+        if self.filehandler.picked:
+            self._library_asked = False
+        self.update_library()
         self.lens.file_changed()
         self.uimanager.set_sensitivities()
         number, count = self.filehandler.get_file_number()
@@ -1441,7 +1487,7 @@ class MainWindow(Gtk.Window):
         self.uimanager.set_sensitivities()
         # Later, not now: a book closed to make room for the next one
         # is not followed by the covers.
-        GLib.idle_add(self.update_shelf)
+        GLib.idle_add(self.update_library)
 
     def _forget_strip(self) -> None:
         """The book that was looked at for long strips is going: the
@@ -3260,11 +3306,8 @@ class MainWindow(Gtk.Window):
         self.file_actions.forget_changes()
         self.filehandler.discard_kept_pages()
         self.filehandler.close_file()
-        library = main_dialog.get_dialog()
-        if library is not None:
-            library.close()
-        covers = self._panels.pop(shelf.Shelf, None)
-        if isinstance(covers, shelf.Shelf):
+        covers = self._panels.pop(library_view.LibraryView, None)
+        if isinstance(covers, library_view.LibraryView):
             covers.close()
             self._page_overlay.remove_overlay(covers)
 
@@ -3287,8 +3330,8 @@ class MainWindow(Gtk.Window):
                 continue
             log.debug('Waiting for thread %s to finish before exit', thread)
             thread.join()
-        # After the threads, not before: the library window's cover
-        # workers are not waited for when it closes, and one still
+        # After the threads, not before: the library's cover workers
+        # are not waited for when it closes, and one still
         # reading a cover asks the library for the book's last page -
         # of a backend that, closed, LibraryBackend() would open again.
         backend.LibraryBackend().close()

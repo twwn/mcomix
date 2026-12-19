@@ -12,8 +12,8 @@
 Function | Binding
 ---------|--------
 Open file | CTRL+O
-Open library | CTRL+L
-Search the library's covers, shown while no book is open | CTRL+F
+Show the library, or give the pages back | CTRL+L
+Search the library's covers, while the library is shown | CTRL+F
 Close file | CTRL+W
 Next page | PageDown, KeyPadPageDown, LeftMouse
 Previous page | PageUp, KeyPadPageUp, Backspace, BackMouse, ALT+RightMouse
@@ -92,6 +92,8 @@ Invert image colours | CTRL+I
 Show/hide menubar | CTRL+M
 Show/hide thumbnails | F9
 Hide/show all UI elements | I
+
+Over the library, F9 shows and hides the list of collections instead of the thumbnails, and Escape gives the pages back.
 
 To quit with Escape, give it to Quit in the editor below. While pages are picked out, Escape first puts them all back, whatever it is bound to.
 

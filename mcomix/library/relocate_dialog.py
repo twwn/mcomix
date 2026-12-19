@@ -3,7 +3,7 @@
 The library holds a book by its path, so a folder of them that was
 moved or renamed outside MComix leaves every one pointing at a file
 that is not there.  This asks which folder the books were in and which
-they are in now; _LibraryDialog.relocate_books() is what follows them.
+they are in now; LibraryView.relocate_books() is what follows them.
 """
 
 import os
@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from mcomix.library import backend as library_backend
-    from mcomix.library import main_dialog
+    from mcomix.library import view
 
 
 def folder_gone(backend: "library_backend._LibraryBackend") -> str:
@@ -53,8 +53,8 @@ class RelocateDialog(message_dialog.MessageDialog):
     """Asks for the folder a shelf of books was in and the one it is in
     now, and has the library follow the books when it is answered OK."""
 
-    def __init__(self, library: "main_dialog._LibraryDialog") -> None:
-        super().__init__(library, buttons=Gtk.ButtonsType.OK_CANCEL,
+    def __init__(self, library: "view.LibraryView") -> None:
+        super().__init__(library.window, buttons=Gtk.ButtonsType.OK_CANCEL,
                          modal=True, destroy_with_parent=True)
         self._library = library
         self.set_default_response(Response.OK)

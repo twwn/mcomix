@@ -165,6 +165,10 @@ class FileHandler:
         #: the book going is closed first, and for that moment nothing
         #: is open, but the window is to show nothing of that.
         self.file_opening = False
+        #: Whether the book opened last is one the reader picked, rather
+        #: than the book being read reopened: a picked one gives the
+        #: pages their place back from a library shown over them.
+        self.picked = True
         #: What was asked for meanwhile, by wait_for_opening(), to be
         #: done once the new book is open.
         self._after_opening: list[Callable[[], object]] = []
@@ -291,7 +295,8 @@ class FileHandler:
             if not os.path.exists(current_file):
                 nearest = self.nearest_in_folder(current_file)
                 if nearest is not None:
-                    self.open_file(nearest, keep_fileprovider=True)
+                    self.open_file(nearest, keep_fileprovider=True,
+                                   picked=False)
                     return
             if self.archive_type is not None:
                 start_page = self._window.imagehandler.get_current_page()
@@ -308,7 +313,7 @@ class FileHandler:
                     self._opened_provider.list_files(
                         file_provider.FileProvider.IMAGES))
             self.open_file(current_file, start_page, keep_fileprovider=keep,
-                           start_member=start_member)
+                           start_member=start_member, picked=False)
 
     def book_moved(self, old: str, new: str) -> bool:
         """Put the open book, moved or renamed from <old> to <new>, in
@@ -525,7 +530,8 @@ class FileHandler:
     def open_file(self, path: str | list[str], start_page: int = 0,
                   keep_fileprovider: bool = False,
                   start_member: str | None = None,
-                  listed: Sequence[str] | None = None) -> bool:
+                  listed: Sequence[str] | None = None,
+                  picked: bool = True) -> bool:
         """Open the file pointed to by <path>.
 
         If <start_page> is 0 we show the first page, or the last read page
@@ -538,6 +544,11 @@ class FileHandler:
         the library shows, in the order shown: Next and Previous archive
         walk those instead of the book's folder.
 
+        <picked> False is the book being read opened again - moved,
+        renamed, written or read anew - or a book opened at start under
+        the library asked for then: it leaves a library shown over the
+        pages where it is.
+
         Return True if the file is successfully loaded.  A book with
         changes that have not been written is asked about first, and
         the file is then opened once that question has been answered:
@@ -545,6 +556,7 @@ class FileHandler:
         being opened rather than that it failed to open.
         """
         def open_it() -> None:
+            self.picked = picked
             self._open_file(path, start_page, keep_fileprovider,
                             start_member, listed)
 
@@ -554,6 +566,7 @@ class FileHandler:
                 or save_progress.saving()):
             self._window.file_actions.before_closing(open_it)
             return True
+        self.picked = picked
         return self._open_file(path, start_page, keep_fileprovider,
                                start_member, listed)
 
@@ -573,7 +586,7 @@ class FileHandler:
             self.file_opening = False
             if not (self.file_loaded or self.file_loading) \
                     and self._window is not None:
-                GLib.idle_add(self._window.update_shelf)
+                GLib.idle_add(self._window.update_library)
             waiting, self._after_opening = self._after_opening, []
             for step in waiting:
                 tools.call_soon(step)

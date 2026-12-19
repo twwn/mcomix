@@ -9,7 +9,7 @@ from mcomix.dialog import Response
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from mcomix.library import main_dialog
+    from mcomix.library import view
 
 _library_filechooser_dialog: "_LibraryFileChooserDialog | None" = None
 
@@ -21,8 +21,8 @@ class _LibraryFileChooserDialog(file_chooser_base_dialog._BaseFileChooserDialog)
     # The library files archives, and nothing but.
     _offers_all_files = False
 
-    def __init__(self, library: "main_dialog._LibraryDialog") -> None:
-        super().__init__(parent=library)
+    def __init__(self, library: "view.LibraryView") -> None:
+        super().__init__(parent=library.window)
         self.set_title(_('Add books'))
 
         self._library = library
@@ -65,7 +65,7 @@ class _LibraryFileChooserDialog(file_chooser_base_dialog._BaseFileChooserDialog)
 
 
 def open_library_filechooser_dialog(
-        library: "main_dialog._LibraryDialog") -> None:
+        library: "view.LibraryView") -> None:
     """Open the library filechooser dialog."""
     global _library_filechooser_dialog
 

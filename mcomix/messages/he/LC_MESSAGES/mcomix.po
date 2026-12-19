@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -252,17 +252,6 @@ msgstr "תמונות"
 msgid "Comment files"
 msgstr "קבצי הערות"
 
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! לא ניתן היה לשמור את הארכיון %(archivefile)s: %(error)s"
-
-# מאחר ונרשם שמירה (saved) בנטיה לעבר, יש הכרח לציין את המילה "היה" (לשמור) בהתאמה
-msgid "The new archive could not be saved!"
-msgstr "לא ניתן היה לשמור את הארכיון החדש!"
-
-msgid "The original files have not been removed."
-msgstr "הקבצים הנוכחיים לא הוסרו."
-
 msgid "Undo all"
 msgstr "בטל הכול"
 
@@ -278,41 +267,11 @@ msgstr "_להשאיר"
 msgid "Save as a ZIP archive"
 msgstr "שמירה כארכיון ZIP"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "לסגור את הספר עם שינויים שלא נשמרו?"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr "לספר יש שינויים שאין בארכיון שום גרסה שלהם. הם יאבדו יחד עם הספר."
-
-msgid "_Go on editing"
-msgstr "_המשך עריכה"
-
-msgid "_Close the book"
-msgstr "_סגירת הספר"
-
 msgid "Enhance image"
 msgstr "שיפור תמונה"
 
-msgid "R_eset"
-msgstr "אי_פוס"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "הצגת הדפים כפי שהם, ללא שיפור."
-
-msgid "_Revert"
-msgstr "ה_חזרה"
-
-msgid "Go back to the saved values."
-msgstr "חזרה לערכים השמורים."
-
-msgid "_Save"
-msgstr "_שמירה"
-
-msgid "Save the selected values as default for future files."
-msgstr "שמור את הערך הנבחר כערך משתמט (ברירת מחדל) עבור קבצים עתידיים."
-
-msgid "_OK"
-msgstr "_אישור"
+msgid "Close"
+msgstr "סגירה"
 
 msgid "_Logarithmic scale"
 msgstr "סולם _לוגריתמי"
@@ -353,6 +312,24 @@ msgstr "היפוך _צבעי התמונה"
 msgid "Invert (negate) image colors."
 msgstr "הופך (מנגיד) את צבעי התמונה."
 
+msgid "R_eset"
+msgstr "אי_פוס"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "הצגת הדפים כפי שהם, ללא שיפור."
+
+msgid "_Revert"
+msgstr "ה_חזרה"
+
+msgid "Go back to the saved values."
+msgstr "חזרה לערכים השמורים."
+
+msgid "_Save"
+msgstr "_שמירה"
+
+msgid "Save the selected values as default for future files."
+msgstr "שמור את הערך הנבחר כערך משתמט (ברירת מחדל) עבור קבצים עתידיים."
+
 msgid "A file of that name is there already."
 msgstr "קובץ בשם הזה כבר נמצא שם."
 
@@ -385,6 +362,18 @@ msgstr "סובב אוטומטי של תמונות בהתאם לנתונים המ
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "לא ניתן היה לסובב את \"%s\""
+
+msgid "Close the book with changes that are not saved?"
+msgstr "לסגור את הספר עם שינויים שלא נשמרו?"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr "לספר יש שינויים שאין בארכיון שום גרסה שלהם. הם יאבדו יחד עם הספר."
+
+msgid "_Go on editing"
+msgstr "_המשך עריכה"
+
+msgid "_Close the book"
+msgstr "_סגירת הספר"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -422,6 +411,17 @@ msgid ""
 msgstr ""
 "תוכנה אחרת כתבה אותו. שמירה תחליף אותו בספר כפי ש־MComix מציג אותו, ומה "
 "שאותה תוכנה שינתה יאבד."
+
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! לא ניתן היה לשמור את הארכיון %(archivefile)s: %(error)s"
+
+# מאחר ונרשם שמירה (saved) בנטיה לעבר, יש הכרח לציין את המילה "היה" (לשמור) בהתאמה
+msgid "The new archive could not be saved!"
+msgstr "לא ניתן היה לשמור את הארכיון החדש!"
+
+msgid "The original files have not been removed."
+msgstr "הקבצים הנוכחיים לא הוסרו."
 
 #, python-format
 msgid "Saved as %s"
@@ -944,9 +944,6 @@ msgstr "העתקה"
 msgid "Refresh"
 msgstr "רענון"
 
-msgid "Close"
-msgstr "סגירה"
-
 msgid "Quit"
 msgstr "יציאה"
 
@@ -1044,6 +1041,9 @@ msgstr "מהירות ההנפשה: %s"
 
 msgid "SLIDESHOW"
 msgstr "מצגת"
+
+msgid "_OK"
+msgstr "_אישור"
 
 msgid "Opening a book that was left part-read:"
 msgstr "בעת פתיחת חוברת שנקראה למחצה:"
@@ -3165,9 +3165,6 @@ msgstr "! לא ניתן לסרוק חוברות חדשות: %s"
 msgid "Open among its fol_der's books"
 msgstr "פתיחה בין הספרים במ_דור שלו"
 
-msgid "Open _without closing library"
-msgstr "פתיחה _ללא סגירת הספרייה"
-
 msgid "Open in a new w_indow"
 msgstr "פתיחה ב_חלון חדש"
 
@@ -3179,6 +3176,9 @@ msgstr "ס_ימון כלא נקרא"
 
 msgid "_Add…"
 msgstr "ה_וספה…"
+
+msgid "Watch list…"
+msgstr "רשימת צפיה…"
 
 msgid "R_ename"
 msgstr "_שינוי שם"
@@ -3460,42 +3460,6 @@ msgstr "נא להזין שם עבור האוסף החדש."
 msgid "A collection by that name already exists."
 msgstr "אוסף הקרוי בשם זה כבר קיים."
 
-msgid "_Search:"
-msgstr "_חיפוש:"
-
-# התאמת אותיות גדולות/קטנות
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"הצגה של חוברות שלהן מחרוזת התמליל שמצוינת בנתיב המלא שלהן, בלבד. החיפוש אינו "
-"תלוי רישיות."
-
-msgid "Unread"
-msgstr "לא נקראו"
-
-msgid "Started"
-msgstr "נפתחו"
-
-msgid "Finished"
-msgstr "הושלמו"
-
-msgid "_Watch list"
-msgstr "רשימת _צפיה"
-
-msgid "Open the watchlist management dialog."
-msgstr "ניהול רשימת צפיה."
-
-msgid "_Open list"
-msgstr "_פתח נבחרות"
-
-msgid "Open the selected book."
-msgstr "פתח את החוברת הנבחרת."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "הקריאה הסתיימה ב־%(date)s, %(time)s"
-
 msgid "The same file"
 msgstr "אותו קובץ"
 
@@ -3592,27 +3556,6 @@ msgstr[1] ""
 "%d ספרים הם נתיבים נוספים, דרך קישורים, לקבצים של ספרים בספרייה. האיחוד שומר "
 "את הנתיבים שנוספו ראשונים, עם האוספים של שניהם והעמוד שנקרא מאוחר יותר."
 
-msgid "Scanning for new books…"
-msgstr "סורק כעת עבור חוברות חדשות…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "התווספה חוברת חדשה '%(bookname)s' מן המדור '%(directory)s'."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "התווספו %(count)d חוברות חדשות מן המדור '%(directory)s'."
-msgstr[1] "התווספו %(count)d חוברות חדשות מן המדור '%(directory)s'."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "לא נמצאו חוברות חדשות במדור '%s'."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "חוברות שמיקומן שונה: %d"
-
 msgid "Relocate books?"
 msgstr "לשנות את מיקום החוברות?"
 
@@ -3632,8 +3575,56 @@ msgstr "כעת הן במדור:"
 msgid "Select a Folder"
 msgstr "בחירת מדור"
 
-msgid "The library holds no books yet. Add some in the library window."
-msgstr "הספרייה עדיין ריקה מספרים. אפשר להוסיף ספרים בחלון הספרייה."
+msgid "Show sidebar"
+msgstr "הצגת סרגל הצד"
+
+msgid "The library holds no books yet."
+msgstr "הספרייה עדיין ריקה מספרים."
+
+msgid "_Watch list…"
+msgstr "רשימת _צפיה…"
+
+# התאמת אותיות גדולות/קטנות
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
+msgstr ""
+"הצגה של חוברות שלהן מחרוזת התמליל שמצוינת בנתיב המלא שלהן, בלבד. החיפוש אינו "
+"תלוי רישיות."
+
+msgid "Unread"
+msgstr "לא נקראו"
+
+msgid "Started"
+msgstr "נפתחו"
+
+msgid "Finished"
+msgstr "הושלמו"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "הקריאה הסתיימה ב־%(date)s, %(time)s"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "חוברות שמיקומן שונה: %d"
+
+msgid "Scanning for new books…"
+msgstr "סורק כעת עבור חוברות חדשות…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr "התווספה חוברת חדשה '%(bookname)s' מן המדור '%(directory)s'."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "התווספו %(count)d חוברות חדשות מן המדור '%(directory)s'."
+msgstr[1] "התווספו %(count)d חוברות חדשות מן המדור '%(directory)s'."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "לא נמצאו חוברות חדשות במדור '%s'."
 
 msgid "Library watch list"
 msgstr "רשימת צפיה"
@@ -3646,6 +3637,30 @@ msgstr "עם מדורי משנה"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "Show side_bar"
+#~ msgstr "הצגת _סרגל הצד"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "פתיחה _ללא סגירת הספרייה"
+
+#~ msgid "_Search:"
+#~ msgstr "_חיפוש:"
+
+#~ msgid "_Watch list"
+#~ msgstr "רשימת _צפיה"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "ניהול רשימת צפיה."
+
+#~ msgid "_Open list"
+#~ msgstr "_פתח נבחרות"
+
+#~ msgid "Open the selected book."
+#~ msgstr "פתח את החוברת הנבחרת."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr "הספרייה עדיין ריקה מספרים. אפשר להוסיף ספרים בחלון הספרייה."
 
 #~ msgid "A_pply"
 #~ msgstr "ה_חלה"

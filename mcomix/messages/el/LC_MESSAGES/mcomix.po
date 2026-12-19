@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -282,21 +282,6 @@ msgstr "Εικόνες"
 msgid "Comment files"
 msgstr "Αρχεία σχολίων"
 
-#
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! Δεν ήταν δυνατή η αποθήκευση του αρχείου %(archivefile)s: %(error)s"
-
-#
-# File: src/edit.py, line: 99
-msgid "The new archive could not be saved!"
-msgstr "Δεν ήταν δυνατή η αποθήκευση του νέου αρχείου!"
-
-#
-# File: src/edit.py, line: 101
-msgid "The original files have not been removed."
-msgstr "Τα αρχικά αρχεία δεν αφαιρέθηκαν."
-
 msgid "Undo all"
 msgstr "Αναίρεση όλων"
 
@@ -304,7 +289,9 @@ msgstr "Αναίρεση όλων"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "Η «Αναίρεση όλων» αναιρεί επίσης %d από τις αλλαγές που έγιναν στο κύριο παράθυρο πριν ανοίξει ο επεξεργαστής."
+msgstr ""
+"Η «Αναίρεση όλων» αναιρεί επίσης %d από τις αλλαγές που έγιναν στο κύριο "
+"παράθυρο πριν ανοίξει ο επεξεργαστής."
 
 msgid "_Keep them"
 msgstr "_Διατήρηση"
@@ -314,45 +301,15 @@ msgstr "_Διατήρηση"
 msgid "Save as a ZIP archive"
 msgstr "Αποθήκευση ως αρχείο ZIP"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "Να κλείσει το βιβλίο με μη αποθηκευμένες αλλαγές;"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr ""
-"Το βιβλίο έχει αλλαγές που δεν περιέχει κανένα αρχείο. Χάνονται μαζί με το "
-"βιβλίο."
-
-msgid "_Go on editing"
-msgstr "_Συνέχεια επεξεργασίας"
-
-msgid "_Close the book"
-msgstr "_Κλείσιμο του βιβλίου"
-
 #
 # File: src/enhance.py, line: 51
 msgid "Enhance image"
 msgstr "Βελτίωση εικόνας"
 
-msgid "R_eset"
-msgstr "Μη_δενισμός"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "Εμφάνιση των σελίδων όπως είναι, χωρίς βελτίωση."
-
-msgid "_Revert"
-msgstr "_Επαναφορά"
-
-msgid "Go back to the saved values."
-msgstr "Επιστροφή στις αποθηκευμένες τιμές."
-
-msgid "_Save"
-msgstr "Απ_οθήκευση"
-
-msgid "Save the selected values as default for future files."
-msgstr "Αποθήκευση των επιλεγμένων τιμών ως προεπιλογή για τα επόμενα αρχεία."
-
-msgid "_OK"
-msgstr "Εντά_ξει"
+#
+# File: src/ui.py, line: 48
+msgid "Close"
+msgstr "Κλείσιμο"
 
 msgid "_Logarithmic scale"
 msgstr "_Λογαριθμική κλίμακα"
@@ -406,6 +363,24 @@ msgstr "Αντιστροφή _χρωμάτων εικόνας"
 msgid "Invert (negate) image colors."
 msgstr "Αντιστρέφει τα χρώματα της εικόνας."
 
+msgid "R_eset"
+msgstr "Μη_δενισμός"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "Εμφάνιση των σελίδων όπως είναι, χωρίς βελτίωση."
+
+msgid "_Revert"
+msgstr "_Επαναφορά"
+
+msgid "Go back to the saved values."
+msgstr "Επιστροφή στις αποθηκευμένες τιμές."
+
+msgid "_Save"
+msgstr "Απ_οθήκευση"
+
+msgid "Save the selected values as default for future files."
+msgstr "Αποθήκευση των επιλεγμένων τιμών ως προεπιλογή για τα επόμενα αρχεία."
+
 msgid "A file of that name is there already."
 msgstr "Υπάρχει ήδη αρχείο με αυτό το όνομα."
 
@@ -439,6 +414,20 @@ msgstr "Αυτόματη περιστροφή των εικόνων σύμφων
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "Δεν ήταν δυνατή η περιστροφή του «%s»"
+
+msgid "Close the book with changes that are not saved?"
+msgstr "Να κλείσει το βιβλίο με μη αποθηκευμένες αλλαγές;"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr ""
+"Το βιβλίο έχει αλλαγές που δεν περιέχει κανένα αρχείο. Χάνονται μαζί με το "
+"βιβλίο."
+
+msgid "_Go on editing"
+msgstr "_Συνέχεια επεξεργασίας"
+
+msgid "_Close the book"
+msgstr "_Κλείσιμο του βιβλίου"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -478,6 +467,21 @@ msgid ""
 msgstr ""
 "Ένα άλλο πρόγραμμα το έγραψε. Η αποθήκευση το αντικαθιστά με το βιβλίο όπως "
 "το δείχνει το MComix, και ό,τι άλλαξε εκείνο το πρόγραμμα χάνεται."
+
+#
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! Δεν ήταν δυνατή η αποθήκευση του αρχείου %(archivefile)s: %(error)s"
+
+#
+# File: src/edit.py, line: 99
+msgid "The new archive could not be saved!"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του νέου αρχείου!"
+
+#
+# File: src/edit.py, line: 101
+msgid "The original files have not been removed."
+msgstr "Τα αρχικά αρχεία δεν αφαιρέθηκαν."
 
 #, python-format
 msgid "Saved as %s"
@@ -1099,11 +1103,6 @@ msgid "Refresh"
 msgstr "Ανανέωση"
 
 #
-# File: src/ui.py, line: 48
-msgid "Close"
-msgstr "Κλείσιμο"
-
-#
 # File: src/ui.py, line: 50
 msgid "Quit"
 msgstr "Έξοδος"
@@ -1221,6 +1220,9 @@ msgstr "Ταχύτητα κινούμενης εικόνας: %s"
 # File: src/main.py, line: 666
 msgid "SLIDESHOW"
 msgstr "ΠΡΟΒΟΛΗ ΕΝΑΛΛΑΓΗΣ"
+
+msgid "_OK"
+msgstr "Εντά_ξει"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Κατά το άνοιγμα μισοδιαβασμένου βιβλίου:"
@@ -3642,9 +3644,6 @@ msgstr "! Δεν ήταν δυνατή η αναζήτηση νέων βιβλί
 msgid "Open among its fol_der's books"
 msgstr "Άνοιγμα ανάμεσα στα βιβλία του κατα_λόγου του"
 
-msgid "Open _without closing library"
-msgstr "Άνοιγμα _χωρίς κλείσιμο της βιβλιοθήκης"
-
 msgid "Open in a new w_indow"
 msgstr "Άνοιγμα σε νέο παρά_θυρο"
 
@@ -3656,6 +3655,9 @@ msgstr "Σήμα_νση ως μη αναγνωσμένο"
 
 msgid "_Add…"
 msgstr "_Προσθήκη…"
+
+msgid "Watch list…"
+msgstr "Λίστα παρακολούθησης…"
 
 msgid "R_ename"
 msgstr "Μ_ετονομασία"
@@ -3971,45 +3973,6 @@ msgstr "Δώστε ένα όνομα για τη νέα συλλογή."
 msgid "A collection by that name already exists."
 msgstr "Υπάρχει ήδη συλλογή με αυτό το όνομα."
 
-msgid "_Search:"
-msgstr "_Αναζήτηση:"
-
-#
-# File: src/library.py, line: 774
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Εμφανίζει μόνο τα βιβλία που έχουν το δοθέν κείμενο στην πλήρη διαδρομή "
-"τους. Η αναζήτηση δεν διακρίνει πεζά από κεφαλαία."
-
-msgid "Unread"
-msgstr "Μη αναγνωσμένα"
-
-msgid "Started"
-msgstr "Ξεκινημένα"
-
-msgid "Finished"
-msgstr "Ολοκληρωμένα"
-
-msgid "_Watch list"
-msgstr "Λίστα _παρακολούθησης"
-
-msgid "Open the watchlist management dialog."
-msgstr "Ανοίγει τον διάλογο διαχείρισης της λίστας παρακολούθησης."
-
-msgid "_Open list"
-msgstr "Άν_οιγμα επιλογής"
-
-#
-# File: src/library.py, line: 806
-msgid "Open the selected book."
-msgstr "Άνοιγμα του επιλεγμένου βιβλίου."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "Ολοκληρώθηκε η ανάγνωση στις %(date)s, %(time)s"
-
 msgid "The same file"
 msgstr "Το ίδιο αρχείο"
 
@@ -4110,28 +4073,6 @@ msgstr[1] ""
 "βιβλιοθήκης. Η συγχώνευση κρατά τις διαδρομές που προστέθηκαν πρώτες, με τις "
 "συλλογές και των δύο και τη σελίδα που διαβάστηκε αργότερα."
 
-msgid "Scanning for new books…"
-msgstr "Αναζήτηση νέων βιβλίων…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr ""
-"Προστέθηκε το νέο βιβλίο «%(bookname)s» από τον κατάλογο «%(directory)s»."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Προστέθηκαν %(count)d νέα βιβλία από τον κατάλογο «%(directory)s»."
-msgstr[1] "Προστέθηκαν %(count)d νέα βιβλία από τον κατάλογο «%(directory)s»."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Δεν βρέθηκαν νέα βιβλία στον κατάλογο «%s»."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "Βιβλία που μετεγκαταστάθηκαν: %d"
-
 msgid "Relocate books?"
 msgstr "Μετεγκατάσταση βιβλίων;"
 
@@ -4152,10 +4093,58 @@ msgstr "Τώρα είναι στο:"
 msgid "Select a Folder"
 msgstr "Επιλογή καταλόγου"
 
-msgid "The library holds no books yet. Add some in the library window."
+msgid "Show sidebar"
+msgstr "Εμφάνιση πλευρικής στήλης"
+
+msgid "The library holds no books yet."
+msgstr "Η βιβλιοθήκη δεν έχει ακόμη βιβλία."
+
+msgid "_Watch list…"
+msgstr "_Λίστα παρακολούθησης…"
+
+#
+# File: src/library.py, line: 774
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
 msgstr ""
-"Η βιβλιοθήκη δεν έχει ακόμη βιβλία. Προσθέστε μερικά στο παράθυρο της "
-"βιβλιοθήκης."
+"Εμφανίζει μόνο τα βιβλία που έχουν το δοθέν κείμενο στην πλήρη διαδρομή "
+"τους. Η αναζήτηση δεν διακρίνει πεζά από κεφαλαία."
+
+msgid "Unread"
+msgstr "Μη αναγνωσμένα"
+
+msgid "Started"
+msgstr "Ξεκινημένα"
+
+msgid "Finished"
+msgstr "Ολοκληρωμένα"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "Ολοκληρώθηκε η ανάγνωση στις %(date)s, %(time)s"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "Βιβλία που μετεγκαταστάθηκαν: %d"
+
+msgid "Scanning for new books…"
+msgstr "Αναζήτηση νέων βιβλίων…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr ""
+"Προστέθηκε το νέο βιβλίο «%(bookname)s» από τον κατάλογο «%(directory)s»."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "Προστέθηκαν %(count)d νέα βιβλία από τον κατάλογο «%(directory)s»."
+msgstr[1] "Προστέθηκαν %(count)d νέα βιβλία από τον κατάλογο «%(directory)s»."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Δεν βρέθηκαν νέα βιβλία στον κατάλογο «%s»."
 
 msgid "Library watch list"
 msgstr "Λίστα παρακολούθησης της βιβλιοθήκης"
@@ -4168,6 +4157,34 @@ msgstr "Με τους υποκαταλόγους"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid "Show side_bar"
+#~ msgstr "Ε_μφάνιση πλευρικής στήλης"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "Άνοιγμα _χωρίς κλείσιμο της βιβλιοθήκης"
+
+#~ msgid "_Search:"
+#~ msgstr "_Αναζήτηση:"
+
+#~ msgid "_Watch list"
+#~ msgstr "Λίστα _παρακολούθησης"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "Ανοίγει τον διάλογο διαχείρισης της λίστας παρακολούθησης."
+
+#~ msgid "_Open list"
+#~ msgstr "Άν_οιγμα επιλογής"
+
+#
+# File: src/library.py, line: 806
+#~ msgid "Open the selected book."
+#~ msgstr "Άνοιγμα του επιλεγμένου βιβλίου."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr ""
+#~ "Η βιβλιοθήκη δεν έχει ακόμη βιβλία. Προσθέστε μερικά στο παράθυρο της "
+#~ "βιβλιοθήκης."
 
 #~ msgid "A_pply"
 #~ msgstr "_Εφαρμογή"

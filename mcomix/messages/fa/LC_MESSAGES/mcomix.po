@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -276,21 +276,6 @@ msgstr "تصاویر"
 msgid "Comment files"
 msgstr "پرونده‌های توضیح"
 
-#
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! ذخیرهٔ بایگانی %(archivefile)s ممکن نشد: %(error)s"
-
-#
-# File: src/edit.py, line: 99
-msgid "The new archive could not be saved!"
-msgstr "ذخیرهٔ بایگانی جدید ممکن نشد!"
-
-#
-# File: src/edit.py, line: 101
-msgid "The original files have not been removed."
-msgstr "پرونده‌های اصلی برداشته نشده‌اند."
-
 msgid "Undo all"
 msgstr "بازگردانی همه"
 
@@ -298,7 +283,9 @@ msgstr "بازگردانی همه"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "بازگردانی همه %d تغییری را هم که پنجرهٔ اصلی پیش از باز شدن ویرایشگر انجام داده بود بازمی‌گرداند."
+msgstr ""
+"بازگردانی همه %d تغییری را هم که پنجرهٔ اصلی پیش از باز شدن ویرایشگر انجام "
+"داده بود بازمی‌گرداند."
 
 msgid "_Keep them"
 msgstr "_نگه‌داشتن"
@@ -308,45 +295,15 @@ msgstr "_نگه‌داشتن"
 msgid "Save as a ZIP archive"
 msgstr "ذخیره به‌صورت بایگانی ZIP"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "کتاب با تغییرات ذخیره‌نشده بسته شود؟"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr ""
-"کتاب تغییراتی دارد که هیچ بایگانی‌ای آن‌ها را ندارد. با بستن کتاب از بین "
-"می‌روند."
-
-msgid "_Go on editing"
-msgstr "_ادامهٔ ویرایش"
-
-msgid "_Close the book"
-msgstr "_بستن کتاب"
-
 #
 # File: src/enhance.py, line: 51
 msgid "Enhance image"
 msgstr "بهبود تصویر"
 
-msgid "R_eset"
-msgstr "_بازنشانی"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "نمایش صفحه‌ها همان‌طور که هستند، بدون بهبود."
-
-msgid "_Revert"
-msgstr "باز_گشت"
-
-msgid "Go back to the saved values."
-msgstr "بازگشت به مقادیر ذخیره‌شده."
-
-msgid "_Save"
-msgstr "_ذخیره"
-
-msgid "Save the selected values as default for future files."
-msgstr "ذخیرهٔ مقادیر انتخاب‌شده به عنوان پیش‌فرض برای پرونده‌های بعدی."
-
-msgid "_OK"
-msgstr "_تأیید"
+#
+# File: src/ui.py, line: 48
+msgid "Close"
+msgstr "بستن"
 
 msgid "_Logarithmic scale"
 msgstr "مقیاس _لگاریتمی"
@@ -399,6 +356,24 @@ msgstr "_وارونه کردن رنگ‌های تصویر"
 msgid "Invert (negate) image colors."
 msgstr "رنگ‌های تصویر را وارونه می‌کند."
 
+msgid "R_eset"
+msgstr "_بازنشانی"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "نمایش صفحه‌ها همان‌طور که هستند، بدون بهبود."
+
+msgid "_Revert"
+msgstr "باز_گشت"
+
+msgid "Go back to the saved values."
+msgstr "بازگشت به مقادیر ذخیره‌شده."
+
+msgid "_Save"
+msgstr "_ذخیره"
+
+msgid "Save the selected values as default for future files."
+msgstr "ذخیرهٔ مقادیر انتخاب‌شده به عنوان پیش‌فرض برای پرونده‌های بعدی."
+
 msgid "A file of that name is there already."
 msgstr "پرونده‌ای با این نام از پیش آنجاست."
 
@@ -431,6 +406,20 @@ msgstr "چرخاندن خودکار تصاویر بر پایهٔ فراداده�
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "چرخاندن «%s» ممکن نشد"
+
+msgid "Close the book with changes that are not saved?"
+msgstr "کتاب با تغییرات ذخیره‌نشده بسته شود؟"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr ""
+"کتاب تغییراتی دارد که هیچ بایگانی‌ای آن‌ها را ندارد. با بستن کتاب از بین "
+"می‌روند."
+
+msgid "_Go on editing"
+msgstr "_ادامهٔ ویرایش"
+
+msgid "_Close the book"
+msgstr "_بستن کتاب"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -469,6 +458,21 @@ msgid ""
 msgstr ""
 "برنامهٔ دیگری آن را نوشته است. ذخیره کردن آن را با کتاب همان‌طور که MComix "
 "نشان می‌دهد جایگزین می‌کند و آنچه آن برنامه تغییر داده از دست می‌رود."
+
+#
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! ذخیرهٔ بایگانی %(archivefile)s ممکن نشد: %(error)s"
+
+#
+# File: src/edit.py, line: 99
+msgid "The new archive could not be saved!"
+msgstr "ذخیرهٔ بایگانی جدید ممکن نشد!"
+
+#
+# File: src/edit.py, line: 101
+msgid "The original files have not been removed."
+msgstr "پرونده‌های اصلی برداشته نشده‌اند."
 
 #, python-format
 msgid "Saved as %s"
@@ -1087,11 +1091,6 @@ msgid "Refresh"
 msgstr "نوسازی"
 
 #
-# File: src/ui.py, line: 48
-msgid "Close"
-msgstr "بستن"
-
-#
 # File: src/ui.py, line: 50
 msgid "Quit"
 msgstr "خروج"
@@ -1208,6 +1207,9 @@ msgstr "سرعت پویانمایی: %s"
 # File: src/main.py, line: 666
 msgid "SLIDESHOW"
 msgstr "نمایش اسلایدی"
+
+msgid "_OK"
+msgstr "_تأیید"
 
 msgid "Opening a book that was left part-read:"
 msgstr "هنگام گشودن کتابی که نیمه‌خوانده رها شده:"
@@ -3557,9 +3559,6 @@ msgstr "! پویش کتاب‌های تازه ممکن نشد: %s"
 msgid "Open among its fol_der's books"
 msgstr "گشودن میان کتاب‌های _شاخهٔ آن"
 
-msgid "Open _without closing library"
-msgstr "گشودن _بدون بستن کتاب‌خانه"
-
 msgid "Open in a new w_indow"
 msgstr "گشودن _در پنجرهٔ جدید"
 
@@ -3571,6 +3570,9 @@ msgstr "علامت‌گذاری به‌عنوان _نخوانده"
 
 msgid "_Add…"
 msgstr "_افزودن…"
+
+msgid "Watch list…"
+msgstr "فهرست پایش…"
 
 msgid "R_ename"
 msgstr "_تغییر نام"
@@ -3878,45 +3880,6 @@ msgstr "برای مجموعهٔ تازه نامی وارد کنید."
 msgid "A collection by that name already exists."
 msgstr "مجموعه‌ای با این نام هم‌اکنون وجود دارد."
 
-msgid "_Search:"
-msgstr "_جست‌وجو:"
-
-#
-# File: src/library.py, line: 774
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"تنها کتاب‌هایی را نشان می‌دهد که متن داده‌شده در مسیر کاملشان باشد. جست‌وجو به "
-"بزرگی و کوچکی حروف حساس نیست."
-
-msgid "Unread"
-msgstr "نخوانده"
-
-msgid "Started"
-msgstr "آغازشده"
-
-msgid "Finished"
-msgstr "پایان‌یافته"
-
-msgid "_Watch list"
-msgstr "فهرست _پایش"
-
-msgid "Open the watchlist management dialog."
-msgstr "محاورهٔ مدیریت فهرست پایش را می‌گشاید."
-
-msgid "_Open list"
-msgstr "_گشودن انتخاب‌شده"
-
-#
-# File: src/library.py, line: 806
-msgid "Open the selected book."
-msgstr "گشودن کتاب برگزیده."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "خواندن در %(date)s، %(time)s به پایان رسید"
-
 msgid "The same file"
 msgstr "همان پرونده"
 
@@ -4017,27 +3980,6 @@ msgstr[1] ""
 "ادغام، مسیرهایی را که اول افزوده شده‌اند نگه می‌دارد، با مجموعه‌های هر دو و "
 "صفحه‌ای که دیرتر خوانده شده."
 
-msgid "Scanning for new books…"
-msgstr "پویش کتاب‌های تازه…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "کتاب تازهٔ «%(bookname)s» از شاخهٔ «%(directory)s» افزوده شد."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "%(count)d کتاب تازه از شاخهٔ «%(directory)s» افزوده شد."
-msgstr[1] "%(count)d کتاب تازه از شاخهٔ «%(directory)s» افزوده شد."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "هیچ کتاب تازه‌ای در شاخهٔ «%s» یافت نشد."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "کتاب‌های جابه‌جاشده: %d"
-
 msgid "Relocate books?"
 msgstr "کتاب‌ها جابه‌جا شوند؟"
 
@@ -4057,8 +3999,57 @@ msgstr "اکنون این‌جا هستند:"
 msgid "Select a Folder"
 msgstr "شاخه‌ای را برگزنید"
 
-msgid "The library holds no books yet. Add some in the library window."
-msgstr "کتاب‌خانه هنوز کتابی ندارد. در پنجرهٔ کتاب‌خانه چند کتاب بیفزایید."
+msgid "Show sidebar"
+msgstr "نمایش نوار کناری"
+
+msgid "The library holds no books yet."
+msgstr "کتاب‌خانه هنوز کتابی ندارد."
+
+msgid "_Watch list…"
+msgstr "فهرست _پایش…"
+
+#
+# File: src/library.py, line: 774
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
+msgstr ""
+"تنها کتاب‌هایی را نشان می‌دهد که متن داده‌شده در مسیر کاملشان باشد. جست‌وجو به "
+"بزرگی و کوچکی حروف حساس نیست."
+
+msgid "Unread"
+msgstr "نخوانده"
+
+msgid "Started"
+msgstr "آغازشده"
+
+msgid "Finished"
+msgstr "پایان‌یافته"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "خواندن در %(date)s، %(time)s به پایان رسید"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "کتاب‌های جابه‌جاشده: %d"
+
+msgid "Scanning for new books…"
+msgstr "پویش کتاب‌های تازه…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr "کتاب تازهٔ «%(bookname)s» از شاخهٔ «%(directory)s» افزوده شد."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "%(count)d کتاب تازه از شاخهٔ «%(directory)s» افزوده شد."
+msgstr[1] "%(count)d کتاب تازه از شاخهٔ «%(directory)s» افزوده شد."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "هیچ کتاب تازه‌ای در شاخهٔ «%s» یافت نشد."
 
 msgid "Library watch list"
 msgstr "فهرست پایش کتاب‌خانه"
@@ -4071,6 +4062,32 @@ msgstr "همراه با زیرشاخه‌ها"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "Show side_bar"
+#~ msgstr "نمایش نوار _کناری"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "گشودن _بدون بستن کتاب‌خانه"
+
+#~ msgid "_Search:"
+#~ msgstr "_جست‌وجو:"
+
+#~ msgid "_Watch list"
+#~ msgstr "فهرست _پایش"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "محاورهٔ مدیریت فهرست پایش را می‌گشاید."
+
+#~ msgid "_Open list"
+#~ msgstr "_گشودن انتخاب‌شده"
+
+#
+# File: src/library.py, line: 806
+#~ msgid "Open the selected book."
+#~ msgstr "گشودن کتاب برگزیده."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr "کتاب‌خانه هنوز کتابی ندارد. در پنجرهٔ کتاب‌خانه چند کتاب بیفزایید."
 
 #~ msgid "A_pply"
 #~ msgstr "ا_عمال"

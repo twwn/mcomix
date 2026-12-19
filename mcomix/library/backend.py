@@ -297,7 +297,7 @@ class _LibraryBackend:
         """Whether the library holds any book at all.
 
         One row looked at, rather than every id listed: at 20,000 books
-        that took 4.2 ms of the Shelf's show_books().
+        that took 4.2 ms of showing the covers.
         """
         return bool(self.fetchone('SELECT EXISTS (SELECT 1 FROM book)'))
 

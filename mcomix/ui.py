@@ -19,7 +19,7 @@ from mcomix import widgets
 from mcomix import constants
 from mcomix import file_chooser_main_dialog
 from mcomix.preferences import prefs
-from mcomix.library import main_dialog as library_main_dialog
+from mcomix.library import view as library_view
 from mcomix.i18n import _, pgettext
 
 if TYPE_CHECKING:
@@ -645,7 +645,7 @@ class MainUI:
             _Entry('enhance_image', 'mcomix-enhance-image', _('Enha_nce image…'), None, enhance_panel.toggle)], window)
 
         self._actions.add_with_data([
-            _Entry('library', 'mcomix-library', _('_Library…'), None, library_main_dialog.open_dialog)], window)
+            _Entry('library', 'mcomix-library', _('_Library…'), None, library_view.toggle)], window)
 
         self._window.insert_action_group(Actions.PREFIX, self._actions.group)
 

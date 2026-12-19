@@ -24,6 +24,9 @@ class _StubLibrary(Gtk.Window):
 
     def __init__(self, library_backend):
         super().__init__()
+        #: The window questions are asked over: the library view's
+        #: is the main window, this stub stands in for both.
+        self.window = self
         self.backend = library_backend
         self.scans = 0
         self.watches = 0

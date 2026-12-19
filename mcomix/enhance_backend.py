@@ -6,7 +6,6 @@ from gi.repository import GdkPixbuf, GLib
 from mcomix.preferences import prefs
 from mcomix import callback
 from mcomix import image_tools
-from mcomix.library import main_dialog
 
 from typing import TYPE_CHECKING
 
@@ -70,8 +69,6 @@ class ImageEnhancer:
         self._window.thumbnailsidebar.clear()
         GLib.idle_add(self._window.thumbnailsidebar.load_thumbnails)
 
-        library = main_dialog.get_dialog()
-        if library is not None:
-            library.book_area.load_covers()
+        self._window.load_library_covers()
 
 # vim: expandtab:sw=4:ts=4

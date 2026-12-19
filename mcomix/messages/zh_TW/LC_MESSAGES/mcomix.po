@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -248,16 +248,6 @@ msgstr "圖片"
 msgid "Comment files"
 msgstr "註解檔"
 
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "！ 無法儲存壓縮檔 %(archivefile)s：%(error)s"
-
-msgid "The new archive could not be saved!"
-msgstr "無法儲存新壓縮檔！"
-
-msgid "The original files have not been removed."
-msgstr "原始檔案沒有被移除。"
-
 msgid "Undo all"
 msgstr "全部復原"
 
@@ -273,41 +263,11 @@ msgstr "保留(_K)"
 msgid "Save as a ZIP archive"
 msgstr "另存為 ZIP 壓縮檔"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "關閉有未儲存變更的書？"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr "這本書有未被任何壓縮檔保存的變更，關閉時將一併遺失。"
-
-msgid "_Go on editing"
-msgstr "繼續編輯(_G)"
-
-msgid "_Close the book"
-msgstr "關閉這本書(_C)"
-
 msgid "Enhance image"
 msgstr "強化圖片"
 
-msgid "R_eset"
-msgstr "重設(_E)"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "依原樣顯示頁面，不做增強。"
-
-msgid "_Revert"
-msgstr "還原(_R)"
-
-msgid "Go back to the saved values."
-msgstr "回到已儲存的值。"
-
-msgid "_Save"
-msgstr "儲存(_S)"
-
-msgid "Save the selected values as default for future files."
-msgstr "儲存選取的數值當以後檔案的預設值。"
-
-msgid "_OK"
-msgstr "確定(_O)"
+msgid "Close"
+msgstr "關閉"
 
 msgid "_Logarithmic scale"
 msgstr "對數刻度(_L)"
@@ -346,6 +306,24 @@ msgstr "反轉圖片色彩(_I)"
 msgid "Invert (negate) image colors."
 msgstr "反轉（負片）圖片的色彩。"
 
+msgid "R_eset"
+msgstr "重設(_E)"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "依原樣顯示頁面，不做增強。"
+
+msgid "_Revert"
+msgstr "還原(_R)"
+
+msgid "Go back to the saved values."
+msgstr "回到已儲存的值。"
+
+msgid "_Save"
+msgstr "儲存(_S)"
+
+msgid "Save the selected values as default for future files."
+msgstr "儲存選取的數值當以後檔案的預設值。"
+
 msgid "A file of that name is there already."
 msgstr "那裡已經有同名的檔案。"
 
@@ -378,6 +356,18 @@ msgstr "根據內建資料自動旋轉圖片"
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "無法旋轉 \"%s\""
+
+msgid "Close the book with changes that are not saved?"
+msgstr "關閉有未儲存變更的書？"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr "這本書有未被任何壓縮檔保存的變更，關閉時將一併遺失。"
+
+msgid "_Go on editing"
+msgstr "繼續編輯(_G)"
+
+msgid "_Close the book"
+msgstr "關閉這本書(_C)"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -413,6 +403,16 @@ msgid ""
 msgstr ""
 "另一個程式寫入了它。儲存會以 MComix 中顯示的書取代它，那個程式所做的變更將會"
 "遺失。"
+
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "！ 無法儲存壓縮檔 %(archivefile)s：%(error)s"
+
+msgid "The new archive could not be saved!"
+msgstr "無法儲存新壓縮檔！"
+
+msgid "The original files have not been removed."
+msgstr "原始檔案沒有被移除。"
 
 #, python-format
 msgid "Saved as %s"
@@ -922,9 +922,6 @@ msgstr "複製"
 msgid "Refresh"
 msgstr "重新整理"
 
-msgid "Close"
-msgstr "關閉"
-
 msgid "Quit"
 msgstr "離開"
 
@@ -1021,6 +1018,9 @@ msgstr "動畫速度：%s"
 
 msgid "SLIDESHOW"
 msgstr "投影片放映"
+
+msgid "_OK"
+msgstr "確定(_O)"
 
 msgid "Opening a book that was left part-read:"
 msgstr "開啟一本讀到一半的書時："
@@ -3050,9 +3050,6 @@ msgstr "！ 無法掃描新書：%s"
 msgid "Open among its fol_der's books"
 msgstr "在所在目錄的書中開啟(_D)"
 
-msgid "Open _without closing library"
-msgstr "開啟但不關閉書庫(_W)"
-
 msgid "Open in a new w_indow"
 msgstr "在新視窗中開啟(_I)"
 
@@ -3064,6 +3061,9 @@ msgstr "標記為未讀(_N)"
 
 msgid "_Add…"
 msgstr "加入(_A)…"
+
+msgid "Watch list…"
+msgstr "觀看清單…"
 
 msgid "R_ename"
 msgstr "重新命名(_E)"
@@ -3321,39 +3321,6 @@ msgstr "請輸入新書集的名稱。"
 msgid "A collection by that name already exists."
 msgstr "已有相同名稱的書集。"
 
-msgid "_Search:"
-msgstr "搜尋(_S)："
-
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr "只顯示完整路徑中有指定關鍵字的書籍，搜尋時不區分大小寫。"
-
-msgid "Unread"
-msgstr "未讀"
-
-msgid "Started"
-msgstr "已開始"
-
-msgid "Finished"
-msgstr "已讀完"
-
-msgid "_Watch list"
-msgstr "觀看清單(_W)"
-
-msgid "Open the watchlist management dialog."
-msgstr "開啟觀看清單管理視窗。"
-
-msgid "_Open list"
-msgstr "開啟選取的書(_O)"
-
-msgid "Open the selected book."
-msgstr "開啟選取的書籍。"
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "在 %(date)s %(time)s 讀完"
-
 msgid "The same file"
 msgstr "同一個檔案"
 
@@ -3442,26 +3409,6 @@ msgstr[0] ""
 "%d 本書是透過連結指向書庫中某本書檔案的另一條路徑。合併後保留最先加入的路徑,"
 "並保留兩者的收藏集和較晚閱讀的頁面。"
 
-msgid "Scanning for new books…"
-msgstr "正在掃描新書…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "已經將新書「%(bookname)s」從 %(directory)s 目錄加到書庫了。"
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "已經從 %(directory)s 目錄新增 %(count)d 本新書了。"
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "在 %s 目錄裏沒有找到新書。"
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "已重新定位的書：%d"
-
 msgid "Relocate books?"
 msgstr "重新定位書籍？"
 
@@ -3481,8 +3428,52 @@ msgstr "現在位於："
 msgid "Select a Folder"
 msgstr "選取一個目錄"
 
-msgid "The library holds no books yet. Add some in the library window."
-msgstr "書庫中還沒有書。請在書庫視窗中加入。"
+msgid "Show sidebar"
+msgstr "顯示側邊欄"
+
+msgid "The library holds no books yet."
+msgstr "書庫中還沒有書。"
+
+msgid "_Watch list…"
+msgstr "觀看清單(_W)…"
+
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
+msgstr "只顯示完整路徑中有指定關鍵字的書籍，搜尋時不區分大小寫。"
+
+msgid "Unread"
+msgstr "未讀"
+
+msgid "Started"
+msgstr "已開始"
+
+msgid "Finished"
+msgstr "已讀完"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "在 %(date)s %(time)s 讀完"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "已重新定位的書：%d"
+
+msgid "Scanning for new books…"
+msgstr "正在掃描新書…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr "已經將新書「%(bookname)s」從 %(directory)s 目錄加到書庫了。"
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "已經從 %(directory)s 目錄新增 %(count)d 本新書了。"
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "在 %s 目錄裏沒有找到新書。"
 
 msgid "Library watch list"
 msgstr "書庫觀看清單"
@@ -3495,6 +3486,30 @@ msgstr "含子目錄"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#~ msgid "Show side_bar"
+#~ msgstr "顯示側邊欄(_B)"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "開啟但不關閉書庫(_W)"
+
+#~ msgid "_Search:"
+#~ msgstr "搜尋(_S)："
+
+#~ msgid "_Watch list"
+#~ msgstr "觀看清單(_W)"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "開啟觀看清單管理視窗。"
+
+#~ msgid "_Open list"
+#~ msgstr "開啟選取的書(_O)"
+
+#~ msgid "Open the selected book."
+#~ msgstr "開啟選取的書籍。"
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr "書庫中還沒有書。請在書庫視窗中加入。"
 
 #~ msgid "A_pply"
 #~ msgstr "套用(_P)"

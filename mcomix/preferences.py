@@ -37,7 +37,7 @@ from mcomix import tools
 #:      where the reader has not bound those keys elsewhere.
 #:  11: F5 refreshes, as in file managers and browsers, where the
 #:      reader has not bound it elsewhere.
-CONFIG_FORMAT_VERSION = 13
+CONFIG_FORMAT_VERSION = 14
 
 #: Keys a step of _migrate_preferences() has given to another action, as
 #: (action, accelerator, holder): the key bindings are read after the
@@ -176,9 +176,8 @@ Preferences = TypedDict('Preferences', {
     'pageselector width': int,
     'library cover size': int,
     'last library collection': "int | None",
-    'shelf collection': "int | None",
-    'lib window height': int,
-    'lib window width': int,
+    'show library sidebar': bool,
+    'library sidebar width': int,
     'lib sort key': int,
     'lib sort order': int,
     'language': str,
@@ -363,13 +362,13 @@ _DEFAULTS: Preferences = {
     'pageselector height': -1,
     'pageselector width': -1,
     'library cover size': 125,
+    # The collection the library shows, as last picked from the list
+    # of collections or the covers' menu; None shows "Recent", or every
+    # book where nothing has been read.
     'last library collection': None,
-    # The collection the main window shows while no book is open, as
-    # picked from its covers' menu; None shows "Recent", or every book
-    # where nothing has been read.
-    'shelf collection': None,
-    'lib window height': 600,
-    'lib window width': 500,
+    # The list of collections beside the covers, F9 while they show.
+    'show library sidebar': False,
+    'library sidebar width': 200,
     'lib sort key': constants.SORT_PATH,
     'lib sort order': constants.SORT_ASCENDING,
     'language': 'auto',
@@ -665,6 +664,14 @@ def _migrate_preferences(saved_prefs: dict[str, object]) -> None:
             saved_prefs['save archive format'] = constants.SAVE_ALL_AS_ZIP
         elif kept is True:
             saved_prefs['save archive format'] = constants.SAVE_KEEP_FORMAT
+
+    if version < 14:
+        # The covers shown while no book is open became the library, and
+        # the library's separate window went: the collection they showed,
+        # seen at every start, is the one the library shows.
+        if 'shelf collection' in saved_prefs:
+            saved_prefs['last library collection'] = saved_prefs.pop(
+                'shelf collection')
 
     saved_prefs[_FORMAT_VERSION_KEY] = CONFIG_FORMAT_VERSION
 

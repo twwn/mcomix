@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -299,22 +299,6 @@ msgstr "Bilder"
 msgid "Comment files"
 msgstr "Kommentarer"
 
-#
-# File: src/library.py, line: 271
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! Kunde inte spara arkivet %(archivefile)s: %(error)s"
-
-#
-# File: src/edit.py, line: 99
-msgid "The new archive could not be saved!"
-msgstr "Det nya arkivet kunde inte sparas!"
-
-#
-# File: src/edit.py, line: 101
-msgid "The original files have not been removed."
-msgstr "Originalfilerna har inte tagits bort."
-
 msgid "Undo all"
 msgstr "Ångra allt"
 
@@ -322,7 +306,9 @@ msgstr "Ångra allt"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "Ångra allt ångrar också %d av de ändringar som gjordes i huvudfönstret innan redigeraren öppnades."
+msgstr ""
+"Ångra allt ångrar också %d av de ändringar som gjordes i huvudfönstret innan "
+"redigeraren öppnades."
 
 msgid "_Keep them"
 msgstr "_Behåll"
@@ -332,47 +318,15 @@ msgstr "_Behåll"
 msgid "Save as a ZIP archive"
 msgstr "Spara som ZIP-arkiv"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "Stänga boken med osparade ändringar?"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr ""
-"Boken har ändringar som inget arkiv innehåller. De försvinner tillsammans "
-"med boken."
-
-msgid "_Go on editing"
-msgstr "_Fortsätt redigera"
-
-msgid "_Close the book"
-msgstr "_Stäng boken"
-
 #
 # File: src/enhance.py, line: 51
 msgid "Enhance image"
 msgstr "Förbättra bild"
 
-msgid "R_eset"
-msgstr "_Nollställ"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "Visa sidorna som de är, utan förbättring."
-
-msgid "_Revert"
-msgstr "_Återställ"
-
-msgid "Go back to the saved values."
-msgstr "Gå tillbaka till de sparade värdena."
-
 #
-# File: src/filechooser.py, line: 39
-msgid "_Save"
-msgstr "_Spara"
-
-msgid "Save the selected values as default for future files."
-msgstr "Spara de valda värdena som standard för framtida filer."
-
-msgid "_OK"
-msgstr "_OK"
+# File: src/ui.py, line: 48
+msgid "Close"
+msgstr "Stäng"
 
 msgid "_Logarithmic scale"
 msgstr "Loga_ritmisk skala"
@@ -427,6 +381,26 @@ msgstr "_Invertera bildfärger"
 msgid "Invert (negate) image colors."
 msgstr "Invertera (negera) bildfärgerna."
 
+msgid "R_eset"
+msgstr "_Nollställ"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "Visa sidorna som de är, utan förbättring."
+
+msgid "_Revert"
+msgstr "_Återställ"
+
+msgid "Go back to the saved values."
+msgstr "Gå tillbaka till de sparade värdena."
+
+#
+# File: src/filechooser.py, line: 39
+msgid "_Save"
+msgstr "_Spara"
+
+msgid "Save the selected values as default for future files."
+msgstr "Spara de valda värdena som standard för framtida filer."
+
 msgid "A file of that name is there already."
 msgstr "Det finns redan en fil med det namnet där."
 
@@ -460,6 +434,20 @@ msgstr "Rotera bilder automatiskt enligt deras metadata"
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "Kunde inte rotera \"%s\""
+
+msgid "Close the book with changes that are not saved?"
+msgstr "Stänga boken med osparade ändringar?"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr ""
+"Boken har ändringar som inget arkiv innehåller. De försvinner tillsammans "
+"med boken."
+
+msgid "_Go on editing"
+msgstr "_Fortsätt redigera"
+
+msgid "_Close the book"
+msgstr "_Stäng boken"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -499,6 +487,22 @@ msgid ""
 msgstr ""
 "Ett annat program har skrivit den. Att spara ersätter den med boken som "
 "MComix visar den, och det som det programmet ändrade går förlorat."
+
+#
+# File: src/library.py, line: 271
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! Kunde inte spara arkivet %(archivefile)s: %(error)s"
+
+#
+# File: src/edit.py, line: 99
+msgid "The new archive could not be saved!"
+msgstr "Det nya arkivet kunde inte sparas!"
+
+#
+# File: src/edit.py, line: 101
+msgid "The original files have not been removed."
+msgstr "Originalfilerna har inte tagits bort."
 
 #
 # File: src/library.py, line: 832
@@ -1132,11 +1136,6 @@ msgid "Refresh"
 msgstr "Uppdatera"
 
 #
-# File: src/ui.py, line: 48
-msgid "Close"
-msgstr "Stäng"
-
-#
 # File: src/ui.py, line: 50
 msgid "Quit"
 msgstr "Avsluta"
@@ -1260,6 +1259,9 @@ msgstr "Animeringshastighet: %s"
 # File: src/main.py, line: 666
 msgid "SLIDESHOW"
 msgstr "BILDSPEL"
+
+msgid "_OK"
+msgstr "_OK"
 
 msgid "Opening a book that was left part-read:"
 msgstr "När en delvis läst bok öppnas:"
@@ -3693,9 +3695,6 @@ msgstr "! Kunde inte leta efter nya böcker: %s"
 msgid "Open among its fol_der's books"
 msgstr "Öppna bland böckerna i dess katal_og"
 
-msgid "Open _without closing library"
-msgstr "_Öppna utan att stänga bibliotek"
-
 msgid "Open in a new w_indow"
 msgstr "Öppna i nytt _fönster"
 
@@ -3707,6 +3706,9 @@ msgstr "M_arkera som oläst"
 
 msgid "_Add…"
 msgstr "_Lägg till…"
+
+msgid "Watch list…"
+msgstr "Bevakningslista…"
 
 msgid "R_ename"
 msgstr "_Döpa om"
@@ -4022,50 +4024,6 @@ msgstr "Ange ett namn åt den nya samlingen."
 msgid "A collection by that name already exists."
 msgstr "En samling med det namnet finns redan."
 
-#
-# File: src/library.py, line: 769
-msgid "_Search:"
-msgstr "_Sök:"
-
-#
-# File: src/library.py, line: 774
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Visa endast de böcker där den angivna textsträngen förekommer i deras "
-"sökväg. Sökningen är oberoende av gemener och versaler."
-
-msgid "Unread"
-msgstr "Olästa"
-
-msgid "Started"
-msgstr "Påbörjade"
-
-msgid "Finished"
-msgstr "Utlästa"
-
-msgid "_Watch list"
-msgstr "_Bevakningslista"
-
-msgid "Open the watchlist management dialog."
-msgstr "Öppna hanteringsdialogruta för bevakningslistans."
-
-#
-# File: src/filechooser.py, line: 35
-# File: src/library.py, line: 489
-msgid "_Open list"
-msgstr "Öppna _vald bok"
-
-#
-# File: src/library.py, line: 806
-msgid "Open the selected book."
-msgstr "Öppna den markerade boken."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "Avslutade läsning den %(date)s, %(time)s"
-
 msgid "The same file"
 msgstr "Samma fil"
 
@@ -4166,27 +4124,6 @@ msgstr[1] ""
 "biblioteket. Sammanslagningen behåller sökvägarna som lades till först, med "
 "samlingarna från båda och sidan som lästes senare."
 
-msgid "Scanning for new books…"
-msgstr "Letar efter nya böcker…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Lade till ny bok '%(bookname)s' från katalogen '%(directory)s'."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Lade till %(count)d nya böcker från katalogen '%(directory)s'."
-msgstr[1] "Lade till %(count)d nya böcker från katalogen '%(directory)s'."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Inga nya böcker hittades i katalogen '%s'."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "Böcker med ny plats: %d"
-
 msgid "Relocate books?"
 msgstr "Ange ny plats för böckerna?"
 
@@ -4206,9 +4143,57 @@ msgstr "De ligger nu i:"
 msgid "Select a Folder"
 msgstr "Välj en katalog"
 
-msgid "The library holds no books yet. Add some in the library window."
+msgid "Show sidebar"
+msgstr "Visa sidopanel"
+
+msgid "The library holds no books yet."
+msgstr "Biblioteket innehåller inga böcker än."
+
+msgid "_Watch list…"
+msgstr "_Bevakningslista…"
+
+#
+# File: src/library.py, line: 774
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
 msgstr ""
-"Biblioteket innehåller inga böcker än. Lägg till några i biblioteksfönstret."
+"Visa endast de böcker där den angivna textsträngen förekommer i deras "
+"sökväg. Sökningen är oberoende av gemener och versaler."
+
+msgid "Unread"
+msgstr "Olästa"
+
+msgid "Started"
+msgstr "Påbörjade"
+
+msgid "Finished"
+msgstr "Utlästa"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "Avslutade läsning den %(date)s, %(time)s"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "Böcker med ny plats: %d"
+
+msgid "Scanning for new books…"
+msgstr "Letar efter nya böcker…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr "Lade till ny bok '%(bookname)s' från katalogen '%(directory)s'."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "Lade till %(count)d nya böcker från katalogen '%(directory)s'."
+msgstr[1] "Lade till %(count)d nya böcker från katalogen '%(directory)s'."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Inga nya böcker hittades i katalogen '%s'."
 
 msgid "Library watch list"
 msgstr "Bevakningslista för bibliotek"
@@ -4223,6 +4208,39 @@ msgstr "Med underkataloger"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "Show side_bar"
+#~ msgstr "_Visa sidopanel"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "_Öppna utan att stänga bibliotek"
+
+#
+# File: src/library.py, line: 769
+#~ msgid "_Search:"
+#~ msgstr "_Sök:"
+
+#~ msgid "_Watch list"
+#~ msgstr "_Bevakningslista"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "Öppna hanteringsdialogruta för bevakningslistans."
+
+#
+# File: src/filechooser.py, line: 35
+# File: src/library.py, line: 489
+#~ msgid "_Open list"
+#~ msgstr "Öppna _vald bok"
+
+#
+# File: src/library.py, line: 806
+#~ msgid "Open the selected book."
+#~ msgstr "Öppna den markerade boken."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr ""
+#~ "Biblioteket innehåller inga böcker än. Lägg till några i "
+#~ "biblioteksfönstret."
 
 #~ msgid "A_pply"
 #~ msgstr "_Verkställ"

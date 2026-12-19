@@ -1,0 +1,866 @@
+"""The library, as a view of the main window.
+
+The library's covers take the place of the pages: while no book is
+open, where the preference 'show library without book' asks for them,
+and over a book being read when Library… (CTRL+L) asks for them, until
+Escape, CTRL+L again or a book opened gives the pages their place back
+(MainWindow.update_library()).  Beside the covers the list of
+collections shows while F9 or the covers' menu asks for it; over them
+CTRL+F opens the search field, with the reading state to narrow them to
+beside it.  What the library tells of the books selected, and of what it
+is doing, is said in the main window's status bar.
+"""
+
+import functools
+import os
+import sqlite3
+from collections.abc import Iterable, Sequence
+from typing import TYPE_CHECKING
+
+from gi.repository import Gdk, Gio, GLib, Gtk
+
+from mcomix import bookmark_backend
+from mcomix import constants
+from mcomix import file_actions
+from mcomix import file_chooser_library_dialog
+from mcomix import i18n
+from mcomix import log
+from mcomix import page_marks
+from mcomix import page_panel
+from mcomix import page_rotations
+from mcomix import reading_directions
+from mcomix import theme
+from mcomix import widgets
+from mcomix.i18n import _
+from mcomix.preferences import prefs
+from mcomix.library import add_progress_dialog as library_add_progress_dialog
+from mcomix.library import backend as library_backend
+from mcomix.library import backend_types
+from mcomix.library import book_area as library_book_area
+from mcomix.library import collection_area as library_collection_area
+from mcomix.library import folder_watcher
+from mcomix.library import watchlist
+
+if TYPE_CHECKING:
+    from mcomix import main
+
+_CSS_CLASS = 'mcomix-library'
+
+#: How long typing has to pause before the books shown follow it: a
+#: query per keystroke would run on every letter of a word, over a
+#: library of tens of thousands of books.  Enter still searches at once.
+SEARCH_DELAY_MS = 300
+#: How long a message holds the status bar before the line on the books
+#: comes back, in seconds.
+MESSAGE_SECONDS = 5
+
+#: The key actions that do nothing while the library has the place of a
+#: book's pages, and the actions greyed then: those of the archive
+#: editor, which takes that place the same way.
+_MID_READ_WAITS = frozenset((
+    *('%s_page%s' % (way, kind)
+      for way in ('next', 'previous')
+      for kind in ('', '_singlestep', '_dynamic', '_singlestep_dynamic',
+                   '_ff', '_ff_dynamic')),
+    'first_page', 'last_page', 'go_to', 'go_back', 'go_forward',
+    'random_page', 'slideshow',
+    *('scroll_%s' % where
+      for where in ('down', 'up', 'left', 'right', 'middle',
+                    'left_bottom', 'middle_bottom', 'right_bottom',
+                    'left_middle', 'right_middle',
+                    'left_top', 'middle_top', 'right_top')),
+    'smart_scroll_down', 'smart_scroll_up',
+    'rotate_90', 'rotate_180', 'rotate_270', 'flip_horiz', 'flip_vert',
+    'keep_transformation', 'enhance_image',
+    'skip_page', 'page_alone', 'library_cover', 'write_turn',
+    'delete', 'delete_permanently', 'rename_page', 'copy_page',
+    'osd_panel', 'popup_menu'))
+_MID_READ_GREYS = frozenset((
+    'next_page', 'previous_page', 'first_page', 'last_page', 'go_to',
+    'go_back', 'go_forward', 'slideshow', 'rotate_90', 'rotate_180',
+    'rotate_270', 'flip_horiz', 'flip_vert', 'keep_transformation',
+    'enhance_image'))
+
+
+@functools.cache
+def _paint_ground(display: Gdk.Display) -> None:
+    """Give <display> the rule that paints the view as the covers'
+    ground, in the colour scheme's colours of a view, once: the provider
+    stays with the display.
+
+    The search field floats over the top of the covers: the bar a
+    search field is put in otherwise would lay a strip of the theme's
+    colour across them.  The field itself is drawn solid, in the colours
+    of a list or a text view (libadwaita names them as plain GTK does):
+    libadwaita draws an entry as a tenth of the writing's colour laid
+    over whatever is behind it, which over the covers was white writing
+    on black and on the covers' tops."""
+    provider = Gtk.CssProvider()
+    provider.load_from_string(
+        '.%s { background-color: @view_bg_color; color: @view_fg_color; }'
+        '.%s searchbar > revealer > box { background: none;'
+        ' border-style: none; box-shadow: none; }'
+        '.%s searchbar .close { color: inherit; }'
+        '.%s searchbar entry { background-color: @theme_base_color;'
+        ' color: @theme_text_color; }'
+        % (_CSS_CLASS, _CSS_CLASS, _CSS_CLASS, _CSS_CLASS))
+    Gtk.StyleContext.add_provider_for_display(
+        display, provider, theme.VIEW_COLOUR_PRIORITY)
+
+
+class LibraryView(page_panel.PagePanel):
+
+    """The library in the place of the pages: a panel over them
+    (page_panel.PagePanel), which the window shows while no book is open
+    and over a book on demand (MainWindow.update_library()).
+
+    It owns the backend the areas in it read through: LibraryBackend()
+    hands out the one connection there is.
+    """
+
+    def __init__(self, window: 'main.MainWindow') -> None:
+        super().__init__(window)
+        self.backend = library_backend.LibraryBackend()
+        #: What the books shown hold in their name or path, as the
+        #: search field says; None shows them all.
+        self.filter_string: str | None = None
+        #: The reading state the covers are narrowed to, beside the search.
+        self.read_state = backend_types.ReadState.ANY
+        #: The window's actions greyed and the key actions that wait
+        #: while the view is shown: those of a book's pages while one is
+        #: open under it, none otherwise (follow_book()).
+        self.greys: frozenset[str] = frozenset()
+        self.waits: frozenset[str] = frozenset()
+        self._closed = False
+        #: The line on the books selected or on show; the message said
+        #: in its place, kept until the library is shown if it is not;
+        #: and the timer that holds that message once it is shown.
+        self._info = ''
+        self._message: str | None = None
+        self._message_held: int | None = None
+        #: Whether the window shows the library, from opened() to
+        #: closed(): it is still hidden as opened() runs.
+        self._showing = False
+        #: Whether the watched folders have been scanned and are
+        #: watched: from the first showing of the library on.
+        self._started = False
+        #: Set while a search looks among every book because it was
+        #: typed over "Recent", which it goes back to once it is over.
+        self._searched_recent = False
+        # Whatever colour the pages' ground has, and whatever the theme
+        # writes in.
+        self.add_css_class(_CSS_CLASS)
+        _paint_ground(self.get_display())
+
+        self.book_area = library_book_area._BookArea(self)
+        self.book_area.set_vexpand(True)
+        self.book_area.set_hexpand(True)
+        self.collection_area = library_collection_area._CollectionArea(self)
+
+        # The search field lies over the covers, so that opening it
+        # moves nothing under it.  No line above them says which
+        # collection they are: the list beside them does, where it is
+        # shown, and so does the covers' menu.
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        content.append(self.book_area)
+        self._empty = self._empty_library()
+        content.append(self._empty)
+        overlay = Gtk.Overlay(child=content, vexpand=True, hexpand=True)
+        overlay.add_overlay(self._search_bar())
+
+        self._paned = Gtk.Paned(start_child=self.collection_area,
+                                end_child=overlay,
+                                resize_start_child=False,
+                                shrink_start_child=False)
+        self._paned.set_position(prefs['library sidebar width'])
+        self._paned.connect('notify::position', self._sidebar_resized)
+        self.collection_area.set_visible(prefs['show library sidebar'])
+        self.append(self._paned)
+
+        # Which collection is on show, picked from the covers' menu, as
+        # from the list beside them.
+        self._pick = Gio.SimpleAction.new_stateful(
+            'collection', GLib.VariantType.new('i'),
+            GLib.Variant('i', constants.COLLECTION_ALL))
+        self._pick.connect('change-state', self._collection_picked)
+        self._sidebar = Gio.SimpleAction.new_stateful(
+            'sidebar', None,
+            GLib.Variant('b', prefs['show library sidebar']))
+        self._sidebar.connect('change-state', self._sidebar_toggled)
+        actions = Gio.SimpleActionGroup()
+        actions.add_action(self._pick)
+        actions.add_action(self._sidebar)
+        self.insert_action_group('library', actions)
+        self._collections = Gio.Menu()
+        self.book_area.add_view_items(
+            [Gio.MenuItem.new(_('Show sidebar'), 'library.sidebar'),
+             Gio.MenuItem.new_submenu(_('Collection'), self._collections)],
+            self._list_collections)
+
+        self.backend.watchlist.files_found += self._follow_moved
+        self.backend.watchlist.new_files_found += self._new_files_found
+        self.backend.watchlist.scan_finished += self._scan_finished
+        self.backend.book_added += self._book_came
+        self.backend.books_removed += self._show_empty_or_covers
+        #: The files of the scan reporting that _follow_moved() took for
+        #: books moved there, which are not new.
+        self._followed: set[str] = set()
+        #: How many scans are walking the watch list right now.  The
+        #: watch list dialog can start one while the one the library
+        #: started with is still running, and the pointer goes back to
+        #: normal when the last of them is over, not the first.
+        self._scans_running = 0
+        #: Watches the watched folders, once the library has been shown.
+        self._watcher = folder_watcher.FolderWatcher(self.scan_for_new_files)
+
+    @property
+    def main_window(self) -> 'main.MainWindow':
+        """The window the library is shown in (held weakly, see
+        PagePanel._window)."""
+        return self._window
+
+    @property
+    def window(self) -> Gtk.Window:
+        """The window the library's questions are asked over."""
+        return self._window
+
+    def _empty_library(self) -> Gtk.Widget:
+        """What stands in the covers' place while the library holds no
+        book: a line saying so, and the two ways books come in."""
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12,
+                      valign=Gtk.Align.CENTER, halign=Gtk.Align.CENTER,
+                      vexpand=True)
+        box.append(Gtk.Label(label=_('The library holds no books yet.'),
+                             wrap=True, justify=Gtk.Justification.CENTER))
+        buttons = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER)
+        add = Gtk.Button.new_with_mnemonic(_('_Add…'))
+        add.connect('clicked', lambda *args: file_chooser_library_dialog
+                    .open_library_filechooser_dialog(self))
+        buttons.append(add)
+        watch = Gtk.Button.new_with_mnemonic(_('_Watch list…'))
+        watch.connect('clicked',
+                      lambda *args: watchlist.WatchListDialog(self))
+        buttons.append(watch)
+        box.append(buttons)
+        return box
+
+    def _search_bar(self) -> Gtk.SearchBar:
+        """The search field and the reading state beside it, centred over
+        the top of the covers: shown by CTRL+F, and gone with Escape.  A
+        letter typed over the covers stays the window's shortcut."""
+        self._search = Gtk.SearchEntry(search_delay=SEARCH_DELAY_MS)
+        self._search.set_tooltip_text(
+            _('Display only those books that have the specified text string '
+              'in their full path. The search is not case sensitive.'))
+        self._search.connect('search-changed', self._search_changed)
+        self._search.connect('activate', self._search_changed)
+        #: Which books the covers show by how far they were read; it
+        #: holds together with the search and across collections.
+        self._read_state_chooser = widgets.Chooser([
+            (_('All books'), backend_types.ReadState.ANY),
+            (_('Unread'), backend_types.ReadState.UNREAD),
+            (_('Started'), backend_types.ReadState.STARTED),
+            (_('Finished'), backend_types.ReadState.FINISHED),
+        ], backend_types.ReadState.ANY)
+        self._read_state_chooser.connect_changed(self._read_state_chosen)
+        box = Gtk.Box(spacing=6)
+        box.append(self._search)
+        box.append(self._read_state_chooser)
+        self._search_box = Gtk.SearchBar(child=box, show_close_button=True,
+                                         halign=Gtk.Align.CENTER,
+                                         valign=Gtk.Align.START)
+        self._search_box.connect_entry(self._search)
+        self._search_box.connect('notify::search-mode-enabled',
+                                 self._search_mode_changed)
+        return self._search_box
+
+    # The view as a panel of the window.
+
+    def opened(self) -> None:
+        """The window is about to show the library: the collection
+        picked, as the library holds it now.  The first showing scans
+        the watched folders, where the preference asks for it, and
+        watches them from then on."""
+        self._showing = True
+        self.follow_book()
+        self._show_empty_or_covers()
+        self.collection_area.display_collections()
+        if self._message is not None:
+            self._hold_message()
+        else:
+            self._say(self._info)
+        if not self._started:
+            self._started = True
+            self.watch_folders()
+            if prefs['scan for new books on library startup']:
+                self.scan_for_new_files()
+
+    def covers_changed(self) -> None:
+        """A preference or an enhancement the covers are drawn with has
+        changed: draw them anew, at once if the library is shown, or
+        else when it next is - the Enhance card's sliders, moved over
+        the pages, would draw every cover anew at each step."""
+        if self._showing:
+            self.book_area.load_covers()
+        else:
+            self.book_area.forget_covers()
+
+    def closed(self) -> None:
+        """The pages have their place back, and the status bar tells of
+        them again.  A message on show has been seen, and goes."""
+        self._showing = False
+        if self._message_held is not None:
+            GLib.source_remove(self._message_held)
+            self._message_held = None
+            self._message = None
+        self.main_window.statusbar.let_go_message()
+
+    def take_keyboard(self) -> None:
+        """Select the book just closed, not the first, and give the
+        keyboard to the covers once they are laid out, if the library
+        still shows them then and no text field has it.
+
+        Shown at start or once a book closes, the covers had no focus,
+        and the keys that move among them were the window's, which
+        turned pages there were not.  Given it before they are laid
+        out, they are made three times as slowly: see
+        ThumbnailGridView.when_laid_out().
+        """
+        if not self.book_area.get_visible():
+            # No covers to lay out: the buttons of the empty library.
+            self._empty.child_focus(Gtk.DirectionType.TAB_FORWARD)
+            return
+        self.book_area.select_open_book()
+        self.book_area.when_laid_out(self._take_keyboard)
+
+    def _take_keyboard(self) -> None:
+        if (self.get_visible() and self.book_area.get_visible()
+                and not isinstance(self.main_window.get_focus(), Gtk.Text)):
+            self.book_area.take_keyboard()
+
+    def follow_book(self) -> None:
+        """Grey the window's actions on the pages and let their keys
+        wait while a book lies under the library, and neither while none
+        does: Back and Forward then open the books gone through."""
+        loaded = self.main_window.filehandler.file_loaded
+        self.greys = _MID_READ_GREYS if loaded else frozenset()
+        self.waits = _MID_READ_WAITS if loaded else frozenset()
+
+    def take_action(self, action: str | None) -> bool:
+        """F9, the window's key for the sidebar of thumbnails, which the
+        library hides, shows and hides the list of collections instead."""
+        if action != 'thumbnails':
+            return False
+        self._sidebar.change_state(
+            GLib.Variant('b', not self.collection_area.get_visible()))
+        return True
+
+    def _key_left(self, controller: Gtk.EventControllerKey, keyval: int,
+                  keycode: int, state: Gdk.ModifierType) -> bool:
+        """Escape, over a book, gives the pages their place back."""
+        if (keyval == Gdk.KEY_Escape
+                and not state & Gtk.accelerator_get_default_mod_mask()
+                and self.main_window.filehandler.file_loaded):
+            self.main_window.leave_library()
+            return Gdk.EVENT_STOP
+        return super()._key_left(controller, keyval, keycode, state)
+
+    # Collections.
+
+    def _sidebar_toggled(self, action: Gio.SimpleAction,
+                         value: GLib.Variant) -> None:
+        shown = value.get_boolean()
+        action.set_state(value)
+        prefs['show library sidebar'] = shown
+        self.collection_area.set_visible(shown)
+
+    def _sidebar_resized(self, paned: Gtk.Paned, _param: object) -> None:
+        if self.collection_area.get_visible() and paned.get_position() > 0:
+            prefs['library sidebar width'] = paned.get_position()
+
+    def _list_collections(self) -> None:
+        """Offer every collection the library has now, the one shown
+        ticked."""
+        self._collections.remove_all()
+        entries = list(library_collection_area.built_in_collections())
+        for collection in self.backend.get_all_collections():
+            if collection in constants.COLLECTIONS_BUILT_IN:
+                # "Recent" is a collection of the database's too.
+                continue
+            name = self.backend.get_collection_name(collection)
+            if name is not None:
+                entries.append((name, collection))
+        for label, collection in entries:
+            # A menu reads an underscore as the mark of an access key;
+            # one in a collection's name is doubled to stay itself.
+            item = Gio.MenuItem.new(label.replace('_', '__'), None)
+            item.set_action_and_target_value(
+                'library.collection', GLib.Variant('i', collection))
+            self._collections.append_item(item)
+        current = self.collection_area.get_current_collection()
+        if current is not None:
+            self._pick.set_state(GLib.Variant('i', current))
+
+    def _collection_picked(self, action: Gio.SimpleAction,
+                           value: GLib.Variant) -> None:
+        action.set_state(value)
+        # Picked by the reader, it is no longer the search's to leave.
+        self._searched_recent = False
+        self.show_collection(value.get_int32())
+
+    def show_collection(self, collection: int) -> None:
+        """Select <collection> in the list and show its covers."""
+        prefs['last library collection'] = collection
+        self.collection_area.display_collections()
+
+    # Searching.
+
+    def search(self) -> None:
+        """Open the search field, or go back to it, with the keyboard."""
+        self._search_box.set_search_mode(True)
+        self._search.grab_focus()
+
+    def search_has_focus(self) -> bool:
+        """Whether the keyboard is on the search field."""
+        focus = self.main_window.get_focus()
+        return focus is not None and (focus is self._search
+                                      or focus.is_ancestor(self._search))
+
+    def _search_changed(self, entry: Gtk.SearchEntry) -> None:
+        if self._closed:
+            # Typed as the window closed, the search came after it.
+            return
+        text = entry.get_text() or None
+        if text != self.filter_string:
+            self.filter_string = text
+            self._filter_books()
+
+    def _read_state_chosen(
+            self, chooser: 'widgets.Chooser[backend_types.ReadState]') -> None:
+        """Show only the books in the reading state picked, among those
+        the search lets through."""
+        if chooser.get_value() == self.read_state:
+            return
+        self.read_state = chooser.get_value()
+        self._filter_books()
+
+    def _filter_books(self) -> None:
+        """Show the books of the collection whose name or path holds the
+        search's text, in the reading state picked.  Typed over "Recent",
+        the search looks among every book, which it shows until it is
+        over: those last read are a few."""
+        current = self.collection_area.get_current_collection()
+        searching = (self.filter_string is not None
+                     or self.read_state != backend_types.ReadState.ANY)
+        if searching and current == constants.COLLECTION_RECENT:
+            self._searched_recent = True
+            self.show_collection(constants.COLLECTION_ALL)
+            return
+        if not searching and self._searched_recent:
+            self._searched_recent = False
+            if current == constants.COLLECTION_ALL:
+                self.show_collection(constants.COLLECTION_RECENT)
+                return
+        GLib.idle_add(self.book_area.display_covers, current)
+
+    def _search_mode_changed(self, bar: Gtk.SearchBar,
+                             _param: object) -> None:
+        """Closed - by Escape or its button - the search lets go of its
+        text and its reading state, and the covers have the keyboard
+        again."""
+        if bar.get_search_mode():
+            return
+        # The field's text, or its close button, held the keyboard.
+        focus = self.main_window.get_focus()
+        refocus = focus is None or focus.is_ancestor(bar)
+        # Let go of first, so that the field and the chooser emptied
+        # find nothing changed: the covers are drawn once, and only if
+        # the search held anything back - drawn anew, they are scrolled
+        # to the top and none stays selected.
+        searching = (self.filter_string is not None
+                     or self.read_state != backend_types.ReadState.ANY)
+        self.filter_string = None
+        self.read_state = backend_types.ReadState.ANY
+        self._search.set_text('')
+        self._read_state_chooser.set_value(backend_types.ReadState.ANY)
+        if searching:
+            self._filter_books()
+        if refocus and self.book_area.get_visible():
+            self.book_area.focus_covers()
+        elif refocus:
+            self._empty.child_focus(Gtk.DirectionType.TAB_FORWARD)
+
+    # What the status bar says.
+
+    def update_info(self, selected: Sequence[int]) -> None:
+        """Say what the books <selected> in the covers are, or, with none
+        selected, what has been read of the books on show: once a
+        message said last has been there MESSAGE_SECONDS."""
+        self._info = ' · '.join(
+            part for part in self._describe(selected) if part)
+        if self._message is None:
+            self._say(self._info)
+
+    def _describe(self, selected: Sequence[int]) -> list[str]:
+        ngettext = i18n.get_translation().ngettext
+        if not selected:
+            # Upstream feature request 46.
+            stats = self.backend.reading_statistics(
+                self.book_area.shown_ids())
+            return [ngettext('%d book', '%d books', stats.books) % stats.books,
+                    stats.started_and_finished(),
+                    stats.pages_and_last_read()]
+        ids = [book_id for book_id in map(self.book_area.get_book_at_path,
+                                          selected) if book_id is not None]
+        books = [book for book in map(self.backend.get_book_by_id, ids)
+                 if book is not None]
+        if len(selected) > 1:
+            return [ngettext('%d book', '%d books', len(books)) % len(books),
+                    ', '.join(backend_types.pages_and_size(books)),
+                    self.backend.reading_statistics(ids)
+                    .started_and_finished()]
+        if not books:
+            return []
+        book, = books
+        pages, last_page = book.pages, book.get_last_read_page()
+        last_date = book.get_last_read_date()
+        details = []
+        if last_page is not None and pages is not None and last_page != pages:
+            details.append('%s %d/%d' % (_('Page'), last_page, pages))
+        elif pages is not None:
+            details.append(ngettext('%d page', '%d pages', pages) % pages)
+        if book.size is not None:
+            details.append(GLib.format_size(book.size))
+        if (pages is not None and last_page == pages
+                and last_date is not None):
+            details.append(_('Finished reading on %(date)s, %(time)s') % {
+                'date': last_date.strftime('%x'),
+                'time': last_date.strftime('%X')})
+        return [i18n.to_unicode(book.name), ', '.join(details),
+                i18n.to_unicode(os.path.dirname(book.path))]
+
+    def set_status_message(self, message: str) -> None:
+        """Say <message> in the window's status bar while the library is
+        shown, in place of what it said before, for MESSAGE_SECONDS at
+        least: the covers drawn again once books came in would replace
+        it with the line on them before it could be read.  Said while
+        the pages have their place, by a watched folder's scan, say, it
+        waits for the library to be shown."""
+        self._message = i18n.to_unicode(message)
+        self._hold_message()
+
+    def _hold_message(self) -> None:
+        if not self._showing or self._message is None:
+            return
+        self._say(self._message)
+        if self._message_held is not None:
+            GLib.source_remove(self._message_held)
+        self._message_held = GLib.timeout_add_seconds(MESSAGE_SECONDS,
+                                                      self._message_over)
+
+    def _message_over(self) -> bool:
+        self._message_held = None
+        self._message = None
+        self._say(self._info)
+        return GLib.SOURCE_REMOVE
+
+    def _say(self, text: str) -> None:
+        if self._showing:
+            self.main_window.statusbar.hold_message(text)
+
+    def set_busy(self, busy: bool) -> None:
+        """Show the wait pointer over the library, or stop."""
+        self.set_cursor(Gdk.Cursor.new_from_name('wait', None)
+                        if busy else None)
+
+    # Books in and out.
+
+    def _book_came(self, book: backend_types._Book) -> None:
+        """Bound to the backend's book_added: the first book in, from
+        wherever it came, has the covers take the place of the line
+        saying the library holds none."""
+        if not self.book_area.get_visible():
+            self._show_empty_or_covers()
+
+    def _show_empty_or_covers(self) -> None:
+        """Show the covers while the library holds books, and the line
+        saying it holds none otherwise; bound to the backend's
+        books_removed too, for the last book gone."""
+        books = self.backend.has_books()
+        self.book_area.set_visible(books)
+        self._empty.set_visible(not books)
+
+    def open_book(self, books: Sequence[int],
+                  among_shown: bool = True) -> None:
+        """Open the books whose ids are in <books>: one among the books
+        shown, which Next and Previous book then walk, or among its
+        folder's unless <among_shown>; several as one book of their
+        pages, in the order given."""
+        # get_book_path() answers None for a book that is no longer in
+        # the library, which is nothing to hand the file handler.
+        paths = [path for path in map(self.backend.get_book_path, books)
+                 if path is not None]
+        handler = self.main_window.filehandler
+        if len(paths) > 1:
+            handler.open_file(paths)
+        elif paths:
+            handler.open_file(
+                paths[0],
+                listed=self.book_area.shown_paths() if among_shown else None)
+
+    def add_books(self, paths: Sequence[str],
+                  collection: int | None = None) -> tuple[int, list[str]]:
+        """Add the books at <paths> to the library, and file them in
+        <collection>.  Say how many were added, and which of <paths>
+        could not be.
+
+        None files them in no collection, and so do the collections a
+        book is not filed in by hand: "All books", which holds every
+        book anyway, "Recent", which holds the books that have been
+        read, and "Bookmarks", which holds those a bookmark is in.
+        """
+        if collection in constants.COLLECTIONS_BUILT_IN:
+            collection = None
+        adding = library_add_progress_dialog._AddLibraryProgressDialog(
+            self, paths, collection)
+        if adding.added:
+            self._show_empty_or_covers()
+        return adding.added, adding.not_added
+
+    def clean_collection(self, collection: int | None) -> None:
+        """Take the books of <collection> whose files have gone out of
+        the library, every such book where it is None."""
+        self.collection_area.clean_collection(collection)
+
+    def relocate_books(self, old_folder: str, new_folder: str) -> int:
+        """Follow the books of <old_folder>, which was moved or renamed
+        outside MComix, to <new_folder>, and say how many of the
+        library's that was, here and in the status bar.
+
+        Everything that names a book by its path follows: the library,
+        with the folders it watches and the covers it keeps, the
+        bookmarks, the marks and turns given to pages, and the
+        direction a book was set to read in.  The last four need not be
+        of a book the library holds.
+        """
+        moved = self.backend.relocate(old_folder, new_folder)
+        bookmark_backend.BookmarksStore.relocate(old_folder, new_folder)
+        page_marks.relocate(old_folder, new_folder)
+        page_rotations.relocate(old_folder, new_folder)
+        reading_directions.relocate(old_folder, new_folder)
+        self.set_status_message(_('Books relocated: %d') % moved)
+        if moved:
+            GLib.idle_add(self.book_area.display_covers,
+                          self.collection_area.get_current_collection())
+        return moved
+
+    # The watched folders.
+
+    def scan_for_new_files(self) -> None:
+        """Start scanning for new files from the watch list."""
+        if self.backend.watchlist.get_watchlist():
+            self.set_status_message(_("Scanning for new books…"))
+            self._scans_running += 1
+            self.set_busy(True)
+            self.backend.watchlist.scan_for_new_files()
+
+    def watch_folders(self) -> None:
+        """Watch the folders of the watch list for books arriving, as
+        it now stands, where the scan at the library's start is on;
+        watch nothing where it is off.  A book copied in while the
+        library is watching is then added as the scan at its start
+        would have added it."""
+        if prefs['scan for new books on library startup']:
+            self._watcher.start([(entry.directory, entry.recursive) for entry
+                                 in self.backend.watchlist.get_watchlist()])
+        else:
+            self._watcher.stop()
+
+    def _scan_finished(self) -> None:
+        """Bound to the watch list's scan_finished: a walk is over.
+
+        Whether it found anything is _new_files_found()'s business; this
+        is only about the pointer, which has been saying the library is
+        working since the scan started and may not stop while a second
+        scan is still going.
+        """
+        self._scans_running = max(0, self._scans_running - 1)
+        if not self._scans_running:
+            self.set_busy(False)
+
+    def _new_files_found(self, filelist: Sequence[str],
+                         watchentry: "backend_types._WatchListEntry") -> None:
+        """Called when the scan has walked <watchentry>'s folder, with
+        the books found there that the library lacks.  Brings the
+        library up to the folder as it stands: what moved within it is
+        followed, what was deleted from it removed, what is new added.
+        """
+        try:
+            filelist, removed = self._follow_and_remove(filelist,
+                                                        watchentry)
+        except sqlite3.Error as error:
+            # A library SQLite may only read (a read-only file or share):
+            # what a scan would add could not be added either.
+            log.error('Could not change the library: %s', error)
+            self.set_status_message(
+                _('Could not change the library: %s') % error)
+            return
+        parts = []
+        if filelist:
+            # A watch list entry that has been removed keeps its
+            # directory but no longer names a collection, and one that
+            # files its books in none names the default collection,
+            # whose id is None.
+            collection = watchentry.collection
+            added, not_added = self.add_books(
+                filelist, None if collection is None else collection.id)
+            self.backend.watchlist.refused(not_added)
+            # A book that could not be added is new again at the next
+            # scan, and was reported as added at every one of them.
+            refused = frozenset(not_added)
+            filelist = [path for path in filelist if path not in refused]
+        else:
+            added, not_added = 0, []
+        if added:
+            if added == 1:
+                message = _("Added new book '%(bookname)s' "
+                            "from folder '%(directory)s'.")
+            else:
+                # Only ever two or more, but that is not one form in
+                # every language: Polish says "2 nowe książki" and
+                # "5 nowych książek".
+                message = i18n.get_translation().ngettext(
+                    "Added %(count)d new book from folder '%(directory)s'.",
+                    "Added %(count)d new books from folder '%(directory)s'.",
+                    added)
+            parts.append(message % {
+                'directory': watchentry.directory, 'count': added,
+                'bookname': os.path.basename(filelist[0])})
+        if not_added:
+            parts.append(library_add_progress_dialog.not_added_message(
+                not_added))
+        if not parts:
+            parts.append(_("No new books found in folder '%s'.")
+                         % watchentry.directory)
+        if removed:
+            parts.append(i18n.get_translation().ngettext(
+                'Removed %d book from the library.',
+                'Removed %d books from the library.',
+                removed) % removed)
+        self.set_status_message(' '.join(parts))
+
+    def _follow_moved(self, filelist: Sequence[str]) -> None:
+        """Follow the books moved to <filelist>, the files a scan found
+        new in every watched folder, from wherever the library had them.
+
+        A book whose file is missing, and whose name and size one file
+        found has and no other missing book or found file has, was
+        moved: from one watched folder to another, or from a drive to
+        another.  Taken out of its folder and added again where it went,
+        it lost its collections, bookmarks and the page it was left at;
+        and while its old folder was empty, the library kept it as on a
+        drive not connected, beside the book added anew.
+        """
+        self._followed = set()
+        found = _by_name_and_size(filelist)
+        # One transaction for the lot, as in _follow_and_remove().
+        with self.backend.transaction():
+            for (name, size), targets in found.items():
+                if len(targets) != 1 \
+                        or self.backend.get_book_by_path(targets[0]):
+                    continue
+                books = self.backend.books_missing_named(name, size)
+                if len(books) == 1:
+                    file_actions.follow_book(books[0][1], targets[0])
+                    self._followed.add(targets[0])
+
+    def _follow_and_remove(
+            self, filelist: Sequence[str],
+            watchentry: "backend_types._WatchListEntry"
+    ) -> tuple[list[str], int]:
+        """Take out of the library the books gone from <watchentry>'s
+        folder, and say which of <filelist>, the books found there that
+        the library lacks, are still new, and how many were removed.
+
+        A book missing whose name and size one found has, and no other
+        missing or found book has, was moved or renamed within the
+        folder: it follows, and keeps its collections, cover, bookmarks
+        and the page it was left at.  Of the others, those that may be
+        on a drive not connected are kept (books_missing_from()).
+        """
+        # Taken already for a book moved there from elsewhere.
+        filelist = [path for path in filelist if path not in self._followed]
+        missing = self.backend.books_missing_from(watchentry.directory,
+                                                  watchentry.recursive)
+        if not missing:
+            return list(filelist), 0
+        found = _by_name_and_size(filelist)
+        alike: dict[tuple[str, int], list[tuple[int, str, bool]]] = {}
+        for book, path, size, gone in missing:
+            alike.setdefault((os.path.basename(path), size), []).append(
+                (book, path, gone))
+        followed: set[str] = set()
+        removing: list[int] = []
+        # One transaction for the lot.  The connection commits every
+        # statement by itself otherwise, and a folder of books moved
+        # within the watched one follows a book at a time: 2,000 books
+        # took 16.9 s, nearly all of it in fsync, against 52 ms this way.
+        with self.backend.transaction():
+            for key, books in alike.items():
+                targets = found.get(key, [])
+                if len(books) == 1 and len(targets) == 1:
+                    file_actions.follow_book(books[0][1], targets[0])
+                    followed.add(targets[0])
+                else:
+                    removing.extend(book for book, path, gone in books
+                                    if gone)
+            for book in removing:
+                self.backend.remove_book(book)
+        if removing:
+            GLib.idle_add(self.book_area.display_covers,
+                          self.collection_area.get_current_collection())
+        return ([path for path in filelist if path not in followed],
+                len(removing))
+
+    def close(self) -> None:
+        """Stop the library's work, before the window goes."""
+        if self._closed:
+            return
+        self._closed = True
+        if self._message_held is not None:
+            GLib.source_remove(self._message_held)
+            self._message_held = None
+        self._watcher.stop()
+        self.backend.watchlist.files_found -= self._follow_moved
+        self.backend.watchlist.new_files_found -= self._new_files_found
+        self.backend.watchlist.scan_finished -= self._scan_finished
+        self.backend.book_added -= self._book_came
+        self.backend.books_removed -= self._show_empty_or_covers
+        self.insert_action_group('library', None)
+        self.book_area.close()
+        self.book_area.release()
+        self.collection_area.release()
+        file_chooser_library_dialog.close_library_filechooser_dialog()
+
+
+def toggle(action: Gio.SimpleAction, window: 'main.MainWindow') -> None:
+    """Library…, CTRL+L: show the library in the place of the pages, or
+    give the pages their place back."""
+    window.toggle_library()
+
+
+def _by_name_and_size(paths: Iterable[str]
+                      ) -> dict[tuple[str, int], list[str]]:
+    """<paths> by the name and size of the file each names, which is how
+    a book that moved is told from the others; a file that cannot be
+    read is left out."""
+    found: dict[tuple[str, int], list[str]] = {}
+    for path in paths:
+        try:
+            size = os.path.getsize(path)
+        except OSError:
+            continue
+        found.setdefault((os.path.basename(path), size), []).append(path)
+    return found
+
+# vim: expandtab:sw=4:ts=4

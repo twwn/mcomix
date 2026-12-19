@@ -593,7 +593,7 @@ class DocumentedKeyBindingsTest(MComixTest):
     #: rows naming a whole-page turn beside a ten-page one are absent.
     ROWS = {
         'Open file': 'open',
-        'Open library': 'library',
+        'Show the library, or give the pages back': 'library',
         'Close file': 'close',
         'Previous page': 'previous_page',
         'Page to the right': 'next_page_dynamic',

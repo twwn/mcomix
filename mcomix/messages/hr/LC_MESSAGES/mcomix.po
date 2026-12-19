@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -291,22 +291,6 @@ msgstr "Slike"
 msgid "Comment files"
 msgstr "Datoteke s komentarima"
 
-#
-# File: src/library.py, line: 271
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! Nije moguće spremiti arhivu %(archivefile)s: %(error)s"
-
-#
-# File: src/edit.py, line: 99
-msgid "The new archive could not be saved!"
-msgstr "Neuspješna pohrana nove arhive!"
-
-#
-# File: src/edit.py, line: 101
-msgid "The original files have not been removed."
-msgstr "Izvorne datoteke nisu obrisane."
-
 msgid "Undo all"
 msgstr "Poništi sve"
 
@@ -314,7 +298,9 @@ msgstr "Poništi sve"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "Poništi sve poništava i %d promjena koje je glavni prozor napravio prije otvaranja uređivača."
+msgstr ""
+"Poništi sve poništava i %d promjena koje je glavni prozor napravio prije "
+"otvaranja uređivača."
 
 msgid "_Keep them"
 msgstr "Za_drži"
@@ -324,45 +310,15 @@ msgstr "Za_drži"
 msgid "Save as a ZIP archive"
 msgstr "Spremi kao ZIP arhivu"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "Zatvoriti knjigu s nespremljenim promjenama?"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr "Knjiga ima promjene koje arhiv ne sadrži. Nestaju zajedno s knjigom."
-
-msgid "_Go on editing"
-msgstr "_Nastavi uređivanje"
-
-msgid "_Close the book"
-msgstr "_Zatvori knjigu"
-
 #
 # File: src/enhance.py, line: 51
 msgid "Enhance image"
 msgstr "Poboljšaj sliku"
 
-msgid "R_eset"
-msgstr "_Neutralno"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "Prikaži stranice kakve jesu, bez poboljšanja."
-
-msgid "_Revert"
-msgstr "_Vrati"
-
-msgid "Go back to the saved values."
-msgstr "Vrati na spremljene vrijednosti."
-
 #
-# File: src/filechooser.py, line: 39
-msgid "_Save"
-msgstr "_Spremi"
-
-msgid "Save the selected values as default for future files."
-msgstr "Spremi odabrane vrijednosti kao zadane za sljedeće datoteke."
-
-msgid "_OK"
-msgstr "_U redu"
+# File: src/ui.py, line: 48
+msgid "Close"
+msgstr "Zatvori"
 
 msgid "_Logarithmic scale"
 msgstr "_Logaritamska ljestvica"
@@ -417,6 +373,26 @@ msgstr "_Invertiraj boje slike"
 msgid "Invert (negate) image colors."
 msgstr "Invertira (negira) boje slike."
 
+msgid "R_eset"
+msgstr "_Neutralno"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "Prikaži stranice kakve jesu, bez poboljšanja."
+
+msgid "_Revert"
+msgstr "_Vrati"
+
+msgid "Go back to the saved values."
+msgstr "Vrati na spremljene vrijednosti."
+
+#
+# File: src/filechooser.py, line: 39
+msgid "_Save"
+msgstr "_Spremi"
+
+msgid "Save the selected values as default for future files."
+msgstr "Spremi odabrane vrijednosti kao zadane za sljedeće datoteke."
+
 msgid "A file of that name is there already."
 msgstr "Datoteka tog imena već je ondje."
 
@@ -450,6 +426,18 @@ msgstr "Automatski rotiraj slike prema njihovim metapodacima"
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "Nije moguće okrenuti „%s”"
+
+msgid "Close the book with changes that are not saved?"
+msgstr "Zatvoriti knjigu s nespremljenim promjenama?"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr "Knjiga ima promjene koje arhiv ne sadrži. Nestaju zajedno s knjigom."
+
+msgid "_Go on editing"
+msgstr "_Nastavi uređivanje"
+
+msgid "_Close the book"
+msgstr "_Zatvori knjigu"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -489,6 +477,22 @@ msgid ""
 msgstr ""
 "Zapisao ga je drugi program. Spremanje ga zamjenjuje knjigom kakvu prikazuje "
 "MComix, a ono što je taj program promijenio gubi se."
+
+#
+# File: src/library.py, line: 271
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! Nije moguće spremiti arhivu %(archivefile)s: %(error)s"
+
+#
+# File: src/edit.py, line: 99
+msgid "The new archive could not be saved!"
+msgstr "Neuspješna pohrana nove arhive!"
+
+#
+# File: src/edit.py, line: 101
+msgid "The original files have not been removed."
+msgstr "Izvorne datoteke nisu obrisane."
 
 #, python-format
 msgid "Saved as %s"
@@ -1115,11 +1119,6 @@ msgid "Refresh"
 msgstr "Osvježi"
 
 #
-# File: src/ui.py, line: 48
-msgid "Close"
-msgstr "Zatvori"
-
-#
 # File: src/ui.py, line: 50
 msgid "Quit"
 msgstr "Izađi"
@@ -1240,6 +1239,9 @@ msgstr "Brzina animacije: %s"
 # File: src/main.py, line: 666
 msgid "SLIDESHOW"
 msgstr "PREZENTACIJA"
+
+msgid "_OK"
+msgstr "_U redu"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Pri otvaranju napola pročitane knjige:"
@@ -3685,9 +3687,6 @@ msgstr "! Nije moguće tražiti nove knjige: %s"
 msgid "Open among its fol_der's books"
 msgstr "Otvori među knjigama njegovog dir_ektorija"
 
-msgid "Open _without closing library"
-msgstr "Otvori _bez zatvaranja biblioteke"
-
 msgid "Open in a new w_indow"
 msgstr "Ot_vori u novom prozoru"
 
@@ -3699,6 +3698,9 @@ msgstr "Ozna_či kao nepročitano"
 
 msgid "_Add…"
 msgstr "_Dodaj…"
+
+msgid "Watch list…"
+msgstr "Popis praćenja…"
 
 msgid "R_ename"
 msgstr "Pre_imenuj"
@@ -4023,49 +4025,6 @@ msgstr "Unesite ime za novu kolekciju."
 msgid "A collection by that name already exists."
 msgstr "Kolekcija s tim imenom već postoji."
 
-#
-# File: src/library.py, line: 769
-msgid "_Search:"
-msgstr "_Traži:"
-
-#
-# File: src/library.py, line: 774
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Prikaži samo one knjige koje imaju naznačeni tekst u njihovoj punoj putanji. "
-"Pretraga nije osjetljiva na velika i mala slova."
-
-msgid "Unread"
-msgstr "Nepročitano"
-
-msgid "Started"
-msgstr "Započeto"
-
-msgid "Finished"
-msgstr "Pročitano"
-
-msgid "_Watch list"
-msgstr "Popis _praćenja"
-
-msgid "Open the watchlist management dialog."
-msgstr "Otvara dijalog za upravljanje popisom praćenja."
-
-#
-# File: src/ui.py, line: 63
-msgid "_Open list"
-msgstr "Otvori _odabrano"
-
-#
-# File: src/library.py, line: 806
-msgid "Open the selected book."
-msgstr "Otvori označenu knjigu."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "Pročitano %(date)s u %(time)s"
-
 msgid "The same file"
 msgstr "Ista datoteka"
 
@@ -4173,28 +4132,6 @@ msgstr[2] ""
 "Spajanje zadržava prve dodane putanje, sa zbirkama obje i kasnije pročitanom "
 "stranicom."
 
-msgid "Scanning for new books…"
-msgstr "Traženje novih knjiga…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Dodana nova knjiga „%(bookname)s” iz direktorija „%(directory)s”."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
-msgstr[1] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
-msgstr[2] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "U direktoriju „%s” nije pronađena nijedna nova knjiga."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "Knjiga s novim mjestom: %d"
-
 msgid "Relocate books?"
 msgstr "Navesti novo mjesto knjiga?"
 
@@ -4214,8 +4151,58 @@ msgstr "Sada su u:"
 msgid "Select a Folder"
 msgstr "Odaberi direktorij"
 
-msgid "The library holds no books yet. Add some in the library window."
-msgstr "Biblioteka još nema knjiga. Dodajte ih u prozoru biblioteke."
+msgid "Show sidebar"
+msgstr "Prikaži bočnu traku"
+
+msgid "The library holds no books yet."
+msgstr "Biblioteka još nema knjiga."
+
+msgid "_Watch list…"
+msgstr "Popis _praćenja…"
+
+#
+# File: src/library.py, line: 774
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
+msgstr ""
+"Prikaži samo one knjige koje imaju naznačeni tekst u njihovoj punoj putanji. "
+"Pretraga nije osjetljiva na velika i mala slova."
+
+msgid "Unread"
+msgstr "Nepročitano"
+
+msgid "Started"
+msgstr "Započeto"
+
+msgid "Finished"
+msgstr "Pročitano"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "Pročitano %(date)s u %(time)s"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "Knjiga s novim mjestom: %d"
+
+msgid "Scanning for new books…"
+msgstr "Traženje novih knjiga…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr "Dodana nova knjiga „%(bookname)s” iz direktorija „%(directory)s”."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
+msgstr[1] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
+msgstr[2] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "U direktoriju „%s” nije pronađena nijedna nova knjiga."
 
 msgid "Library watch list"
 msgstr "Popis praćenja biblioteke"
@@ -4230,6 +4217,36 @@ msgstr "S poddirektorijima"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#~ msgid "Show side_bar"
+#~ msgstr "Prikaži _bočnu traku"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "Otvori _bez zatvaranja biblioteke"
+
+#
+# File: src/library.py, line: 769
+#~ msgid "_Search:"
+#~ msgstr "_Traži:"
+
+#~ msgid "_Watch list"
+#~ msgstr "Popis _praćenja"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "Otvara dijalog za upravljanje popisom praćenja."
+
+#
+# File: src/ui.py, line: 63
+#~ msgid "_Open list"
+#~ msgstr "Otvori _odabrano"
+
+#
+# File: src/library.py, line: 806
+#~ msgid "Open the selected book."
+#~ msgstr "Otvori označenu knjigu."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr "Biblioteka još nema knjiga. Dodajte ih u prozoru biblioteke."
 
 #~ msgid "A_pply"
 #~ msgstr "_Primijeni"

@@ -131,9 +131,6 @@ class _ControlArea:
 class _Library:
 
     backend = _Backend()
-    #: A library window's cover area: books are dragged, dropped and
-    #: searched for.
-    manages = True
     window = None
 
 
@@ -178,7 +175,6 @@ class _LibraryWindow(Gtk.Window):
 
     def __init__(self):
         super().__init__()
-        self.manages = True
         self.window = self
         self.backend = _Backend()
         self.recent = _Recent()
@@ -186,7 +182,7 @@ class _LibraryWindow(Gtk.Window):
         self.main_window = types.SimpleNamespace(
             uimanager=types.SimpleNamespace(recent=self.recent),
             filehandler=self.open_book, file_actions=self.open_book)
-        self.control_area = _ControlArea()
+        self.update_info = _ControlArea().update_info
         #: What set_status_message() was told, in order.
         self.messages = []
 
@@ -836,7 +832,7 @@ class CoverOrderTest(MComixTest):
         # Held here: an area holds its library window only weakly.
         self.library = _Library()
         if control_area is not None:
-            self.library.control_area = control_area
+            self.library.update_info = control_area.update_info
         area = book_area._BookArea(self.library)
         self.addCleanup(area.close)
         area._covers.set_items(
@@ -1173,12 +1169,11 @@ class _RecordingBackend(_Backend):
 
 class _RecordingLibrary:
 
-    manages = True
     window = None
 
     def __init__(self, refuse=False):
         self.backend = _RecordingBackend(refuse)
-        self.control_area = _ControlArea()
+        self.update_info = _ControlArea().update_info
         self.messages = []
         self.collection_area = self
 
@@ -1642,12 +1637,11 @@ class _CoverlessBackend(_Backend):
 
 class _CoverlessLibrary:
 
-    manages = True
     window = None
 
     def __init__(self):
         self.backend = _CoverlessBackend()
-        self.control_area = _ControlArea()
+        self.update_info = _ControlArea().update_info
 
 
 class DragIconTest(MComixTest):
@@ -1746,15 +1740,6 @@ class DragIconTest(MComixTest):
         area._drag_end(None, drag, False)
         self.assertIsNone(area.drag)
 
-    def test_covers_without_collections_offer_the_books_alone(self):
-        area = self._area(1)
-        area._covers.select_only(0)
-        area._library.manages = False
-        formats = area._drag_prepare(None, 0.0, 0.0).ref_formats()
-        self.assertEqual([constants.BOOKS_MIME_TYPE],
-                         formats.get_mime_types())
-        self.assertFalse(formats.contain_gtype(str))
-
     def _dragged_from(self, area, position):
         """What a drag beginning over the cover at <position> offers,
         or None if it offers nothing."""
@@ -1839,12 +1824,11 @@ class _PathBackend(_Backend):
 
 class _PathLibrary:
 
-    manages = True
     window = None
 
     def __init__(self):
         self.backend = _PathBackend()
-        self.control_area = _ControlArea()
+        self.update_info = _ControlArea().update_info
 
 
 class _AreaOnScreenTest(MComixTest):
@@ -2145,7 +2129,6 @@ class _FilteredLibrary:
 
     """A library showing all books through <filter_string>."""
 
-    manages = True
     window = None
     backend = _Backend()
 
@@ -2247,7 +2230,6 @@ def _main_window(**more):
 
 class _MenuLibrary:
 
-    manages = True
     window = None
     backend = _Backend()
     collection_area = _CollectionArea()
@@ -2292,15 +2274,14 @@ class MenuKeyTest(_AreaOnScreenTest):
     def test_control_c_copies_the_selected_book(self):
         """The menu's "Copy" had no key; CTRL+C is the one every
         file manager gives it."""
-        with unittest.mock.patch.object(self.area, '_copy_selected') \
-                as copied, unittest.mock.patch.object(
-                    self.area, '_type_into_search') as typed:
+        with unittest.mock.patch.object(self.area,
+                                        '_copy_selected') as copied:
             self.assertEqual(Gdk.EVENT_STOP, self._press(
                 Gdk.KEY_c, Gdk.ModifierType.CONTROL_MASK))
-            # A plain c begins a search instead.
-            self._press(Gdk.KEY_c, Gdk.ModifierType(0))
+            # A plain c is the window's shortcut.
+            self.assertEqual(Gdk.EVENT_PROPAGATE, self._press(
+                Gdk.KEY_c, Gdk.ModifierType(0)))
         copied.assert_called_once_with()
-        typed.assert_called_once_with(Gdk.KEY_c, Gdk.ModifierType(0))
 
     def test_the_menu_shows_the_keys_the_area_answers(self):
         accels = menu_keys(self.area._book_menu.get_menu_model())
@@ -2326,13 +2307,13 @@ class OpenAndClickTest(_AreaOnScreenTest):
         super().setUp()
         # Held here: an area holds its library window only weakly.
         self.library = _MenuLibrary()
-        self.library.control_area = _ControlArea()
+        self.library.update_info = _ControlArea().update_info
         self.opened = []
         #: Each open's among_shown, beside self.opened.
         self.among_shown = []
         self.library.open_book = (
-            lambda books, keep_library_open, among_shown=True: (
-                self.opened.append((books, keep_library_open)),
+            lambda books, among_shown=True: (
+                self.opened.append(books),
                 self.among_shown.append(among_shown)))
         self.area = book_area._BookArea(self.library)
         self.area._covers.set_items(
@@ -2340,25 +2321,25 @@ class OpenAndClickTest(_AreaOnScreenTest):
             for index in range(3))
         self._present()
 
-    def test_the_books_picked_out_open_with_the_library_closing(self):
+    def test_the_books_picked_out_open(self):
         self.area._covers.select_only(1)
         self.area.open_selected_book()
-        self.assertEqual([([1], False)], self.opened)
+        self.assertEqual([[1]], self.opened)
 
     def test_enter_on_one_of_several_picked_out_opens_them_all(self):
         self.area._covers.selection.select_all()
         self.area._covers.emit('activate', 1)
-        self.assertEqual([([0, 1, 2], False)], self.opened)
+        self.assertEqual([[0, 1, 2]], self.opened)
 
     def test_enter_on_a_cover_not_picked_out_opens_that_one(self):
         self.area._covers.select_only(2)
         self.area._covers.emit('activate', 0)
-        self.assertEqual([([0], False)], self.opened)
+        self.assertEqual([[0]], self.opened)
 
     def test_or_among_its_folder_s_books_as_ctrl_enter_does(self):
         self.area._covers.select_only(1)
         self.area.open_selected_book_by_hand()
-        self.assertEqual([([1], False)], self.opened)
+        self.assertEqual([[1]], self.opened)
         self.assertEqual([False], self.among_shown)
 
     class _DoubleClick:
@@ -2386,7 +2367,7 @@ class OpenAndClickTest(_AreaOnScreenTest):
     def test_ctrl_and_a_double_click_open_the_cover_as_ctrl_enter_does(self):
         self.area._covers.select_only(0)
         gesture = self._double_click(Gdk.ModifierType.CONTROL_MASK)
-        self.assertEqual([([2], False)], self.opened)
+        self.assertEqual([[2]], self.opened)
         self.assertEqual([False], self.among_shown)
         # Claimed, so the covers do not open it once more among those
         # shown.
@@ -2402,11 +2383,6 @@ class OpenAndClickTest(_AreaOnScreenTest):
             gesture = self._double_click(state, n_press, position)
             self.assertFalse(gesture.claimed)
         self.assertEqual([], self.opened)
-
-    def test_or_with_it_left_open(self):
-        self.area._covers.select_only(2)
-        self.area.open_selected_book_noclose()
-        self.assertEqual([([2], True)], self.opened)
 
     def test_nothing_picked_out_opens_nothing(self):
         self.area._covers.selection.unselect_all()
@@ -2448,13 +2424,12 @@ class _MarkingLibrary:
     """A library window over the real backend, for what the menu
     writes into it."""
 
-    manages = True
     window = None
     main_window = _main_window()
 
     def __init__(self):
         self.backend = backend.LibraryBackend()
-        self.control_area = _ControlArea()
+        self.update_info = _ControlArea().update_info
         self.collection_area = _CollectionArea()
 
 

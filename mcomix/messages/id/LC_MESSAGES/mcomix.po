@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -291,22 +291,6 @@ msgstr "Citra"
 msgid "Comment files"
 msgstr "Berkas komentar"
 
-#
-# File: src/library.py, line: 271
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! Tidak dapat menyimpan arsip %(archivefile)s: %(error)s"
-
-#
-# File: src/edit.py, line: 99
-msgid "The new archive could not be saved!"
-msgstr "Berkas baru tak dapat disimpan!"
-
-#
-# File: src/edit.py, line: 101
-msgid "The original files have not been removed."
-msgstr "Berkas asli belum dihapus."
-
 msgid "Undo all"
 msgstr "Batalkan semua"
 
@@ -314,7 +298,9 @@ msgstr "Batalkan semua"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "Batalkan semua juga membatalkan %d perubahan yang dibuat di jendela utama sebelum editor dibuka."
+msgstr ""
+"Batalkan semua juga membatalkan %d perubahan yang dibuat di jendela utama "
+"sebelum editor dibuka."
 
 msgid "_Keep them"
 msgstr "_Pertahankan"
@@ -324,47 +310,15 @@ msgstr "_Pertahankan"
 msgid "Save as a ZIP archive"
 msgstr "Simpan sebagai arsip ZIP"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "Tutup buku dengan perubahan yang belum disimpan?"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr ""
-"Buku memiliki perubahan yang tidak ada di arsip mana pun. Perubahan itu "
-"hilang bersama buku."
-
-msgid "_Go on editing"
-msgstr "_Lanjutkan menyunting"
-
-msgid "_Close the book"
-msgstr "_Tutup buku"
-
 #
 # File: src/enhance.py, line: 51
 msgid "Enhance image"
 msgstr "Tingkatkan citra"
 
-msgid "R_eset"
-msgstr "Set_el ulang"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "Tampilkan halaman apa adanya, tanpa peningkatan."
-
-msgid "_Revert"
-msgstr "_Kembalikan"
-
-msgid "Go back to the saved values."
-msgstr "Kembali ke nilai yang tersimpan."
-
 #
-# File: src/filechooser.py, line: 39
-msgid "_Save"
-msgstr "_Simpan"
-
-msgid "Save the selected values as default for future files."
-msgstr "Simpan nilai yang dipilih sebagai bawaan untuk berkas berikutnya."
-
-msgid "_OK"
-msgstr "_Ok"
+# File: src/ui.py, line: 48
+msgid "Close"
+msgstr "Tutup"
 
 msgid "_Logarithmic scale"
 msgstr "Skala _logaritmik"
@@ -419,6 +373,26 @@ msgstr "Balik _warna gambar"
 msgid "Invert (negate) image colors."
 msgstr "Membalik (menegasikan) warna gambar."
 
+msgid "R_eset"
+msgstr "Set_el ulang"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "Tampilkan halaman apa adanya, tanpa peningkatan."
+
+msgid "_Revert"
+msgstr "_Kembalikan"
+
+msgid "Go back to the saved values."
+msgstr "Kembali ke nilai yang tersimpan."
+
+#
+# File: src/filechooser.py, line: 39
+msgid "_Save"
+msgstr "_Simpan"
+
+msgid "Save the selected values as default for future files."
+msgstr "Simpan nilai yang dipilih sebagai bawaan untuk berkas berikutnya."
+
 msgid "A file of that name is there already."
 msgstr "Berkas dengan nama itu sudah ada di sana."
 
@@ -452,6 +426,20 @@ msgstr "Putar gambar secara otomatis menurut metadatanya"
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "Tidak dapat memutar \"%s\""
+
+msgid "Close the book with changes that are not saved?"
+msgstr "Tutup buku dengan perubahan yang belum disimpan?"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr ""
+"Buku memiliki perubahan yang tidak ada di arsip mana pun. Perubahan itu "
+"hilang bersama buku."
+
+msgid "_Go on editing"
+msgstr "_Lanjutkan menyunting"
+
+msgid "_Close the book"
+msgstr "_Tutup buku"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -491,6 +479,22 @@ msgid ""
 msgstr ""
 "Program lain telah menulisnya. Menyimpan akan menggantinya dengan buku "
 "seperti yang ditampilkan MComix, dan apa yang diubah program itu akan hilang."
+
+#
+# File: src/library.py, line: 271
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! Tidak dapat menyimpan arsip %(archivefile)s: %(error)s"
+
+#
+# File: src/edit.py, line: 99
+msgid "The new archive could not be saved!"
+msgstr "Berkas baru tak dapat disimpan!"
+
+#
+# File: src/edit.py, line: 101
+msgid "The original files have not been removed."
+msgstr "Berkas asli belum dihapus."
 
 #, python-format
 msgid "Saved as %s"
@@ -1110,11 +1114,6 @@ msgid "Refresh"
 msgstr "Segarkan"
 
 #
-# File: src/ui.py, line: 48
-msgid "Close"
-msgstr "Tutup"
-
-#
 # File: src/ui.py, line: 50
 msgid "Quit"
 msgstr "Keluar"
@@ -1233,6 +1232,9 @@ msgstr "Kecepatan animasi: %s"
 # File: src/main.py, line: 666
 msgid "SLIDESHOW"
 msgstr "SALINDIA"
+
+msgid "_OK"
+msgstr "_Ok"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Saat membuka buku yang belum selesai dibaca:"
@@ -3652,9 +3654,6 @@ msgstr "! Tidak dapat mencari buku baru: %s"
 msgid "Open among its fol_der's books"
 msgstr "B_uka di antara buku dalam direktorinya"
 
-msgid "Open _without closing library"
-msgstr "Buka tanpa menutup _perpustakaan"
-
 msgid "Open in a new w_indow"
 msgstr "Buka dalam _Jendela Baru"
 
@@ -3666,6 +3665,9 @@ msgstr "_Tandai belum dibaca"
 
 msgid "_Add…"
 msgstr "Tam_bah…"
+
+msgid "Watch list…"
+msgstr "Daftar pantauan…"
 
 msgid "R_ename"
 msgstr "_Ganti nama"
@@ -3967,49 +3969,6 @@ msgstr "Silakan masukkan nama untuk koleksi baru."
 msgid "A collection by that name already exists."
 msgstr "Koleksi dengan nama tersebut telah ada."
 
-#
-# File: src/library.py, line: 769
-msgid "_Search:"
-msgstr "_Cari:"
-
-#
-# File: src/library.py, line: 774
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Hanya tampilkan buku yang mempunyai benang teks di alamat penuh mereka. "
-"Pencarian tidak sensitif huruf."
-
-msgid "Unread"
-msgstr "Belum dibaca"
-
-msgid "Started"
-msgstr "Dimulai"
-
-msgid "Finished"
-msgstr "Selesai"
-
-msgid "_Watch list"
-msgstr "Daftar _pantauan"
-
-msgid "Open the watchlist management dialog."
-msgstr "Membuka dialog pengelolaan daftar pantauan."
-
-#
-# File: src/ui.py, line: 63
-msgid "_Open list"
-msgstr "B_uka pilihan"
-
-#
-# File: src/library.py, line: 806
-msgid "Open the selected book."
-msgstr "Buka buku terpilih."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "Selesai dibaca pada %(date)s, %(time)s"
-
 msgid "The same file"
 msgstr "Berkas yang sama"
 
@@ -4104,27 +4063,6 @@ msgstr[0] ""
 "Penggabungan mempertahankan jalur yang ditambahkan pertama, dengan koleksi "
 "keduanya dan halaman yang dibaca belakangan."
 
-msgid "Scanning for new books…"
-msgstr "Mencari buku baru…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr ""
-"Buku baru \"%(bookname)s\" ditambahkan dari direktori \"%(directory)s\"."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "%(count)d buku baru ditambahkan dari direktori \"%(directory)s\"."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Tidak ditemukan buku baru di direktori \"%s\"."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "Buku yang dipindahkan lokasinya: %d"
-
 msgid "Relocate books?"
 msgstr "Pindahkan lokasi buku?"
 
@@ -4144,8 +4082,57 @@ msgstr "Sekarang berada di:"
 msgid "Select a Folder"
 msgstr "Pilih direktori"
 
-msgid "The library holds no books yet. Add some in the library window."
-msgstr "Perpustakaan belum berisi buku. Tambahkan di jendela perpustakaan."
+msgid "Show sidebar"
+msgstr "Tampilkan bilah sisi"
+
+msgid "The library holds no books yet."
+msgstr "Perpustakaan belum berisi buku."
+
+msgid "_Watch list…"
+msgstr "Daftar _pantauan…"
+
+#
+# File: src/library.py, line: 774
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
+msgstr ""
+"Hanya tampilkan buku yang mempunyai benang teks di alamat penuh mereka. "
+"Pencarian tidak sensitif huruf."
+
+msgid "Unread"
+msgstr "Belum dibaca"
+
+msgid "Started"
+msgstr "Dimulai"
+
+msgid "Finished"
+msgstr "Selesai"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "Selesai dibaca pada %(date)s, %(time)s"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "Buku yang dipindahkan lokasinya: %d"
+
+msgid "Scanning for new books…"
+msgstr "Mencari buku baru…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr ""
+"Buku baru \"%(bookname)s\" ditambahkan dari direktori \"%(directory)s\"."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "%(count)d buku baru ditambahkan dari direktori \"%(directory)s\"."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Tidak ditemukan buku baru di direktori \"%s\"."
 
 msgid "Library watch list"
 msgstr "Daftar pantauan perpustakaan"
@@ -4160,6 +4147,36 @@ msgstr "Dengan subdirektori"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "Show side_bar"
+#~ msgstr "Ta_mpilkan bilah sisi"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "Buka tanpa menutup _perpustakaan"
+
+#
+# File: src/library.py, line: 769
+#~ msgid "_Search:"
+#~ msgstr "_Cari:"
+
+#~ msgid "_Watch list"
+#~ msgstr "Daftar _pantauan"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "Membuka dialog pengelolaan daftar pantauan."
+
+#
+# File: src/ui.py, line: 63
+#~ msgid "_Open list"
+#~ msgstr "B_uka pilihan"
+
+#
+# File: src/library.py, line: 806
+#~ msgid "Open the selected book."
+#~ msgstr "Buka buku terpilih."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr "Perpustakaan belum berisi buku. Tambahkan di jendela perpustakaan."
 
 #~ msgid "A_pply"
 #~ msgstr "Tera_pkan"

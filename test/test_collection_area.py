@@ -59,6 +59,9 @@ class _Library(Gtk.Window):
 
     def __init__(self, library_backend):
         super().__init__()
+        #: The window questions are asked over: the library view's
+        #: is the main window, this stub stands in for both.
+        self.window = self
         self.backend = library_backend
         self.book_area = _BookArea(self)
         self.messages = []
@@ -205,7 +208,10 @@ class CollectionAreaTest(MComixTest):
     def test_the_tree_is_drawn_from_one_statement(self):
         # It used to ask for the collections under every row it found
         # and then for the name of each of those, so redrawing the
-        # sidebar cost two statements per collection.
+        # sidebar cost two statements per collection.  A collection
+        # picked: with none, the first look also asks whether "Recent"
+        # has books, to show it rather than every book.
+        prefs['last library collection'] = constants.COLLECTION_ALL
         statements = []
         self.backend._con.set_trace_callback(statements.append)
         try:

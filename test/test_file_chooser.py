@@ -721,13 +721,16 @@ class FileChooserTest(MainWindowOpenTest):
 
 class _Library(Gtk.Window):
 
-    """The library window, as far as its file chooser asks."""
+    """The library, as far as its file chooser asks."""
 
     #: The collection the library is showing.
     SHOWN = 7
 
     def __init__(self):
         super().__init__()
+        #: The window questions are asked over: the library view's
+        #: is the main window, this stub stands in for both.
+        self.window = self
         self.added = []
         self.collection_area = types.SimpleNamespace(
             get_current_collection=lambda: self.SHOWN)

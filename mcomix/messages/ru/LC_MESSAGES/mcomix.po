@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -301,22 +301,6 @@ msgstr "Изображения"
 msgid "Comment files"
 msgstr "Комментировать файлы"
 
-#
-# File: src/library.py, line: 271
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! Не удалось сохранить архив %(archivefile)s: %(error)s"
-
-#
-# File: src/edit.py, line: 99
-msgid "The new archive could not be saved!"
-msgstr "Новый архив не может быть сохранён!"
-
-#
-# File: src/edit.py, line: 101
-msgid "The original files have not been removed."
-msgstr "Оригинальные файлы не были удалены."
-
 msgid "Undo all"
 msgstr "Отменить всё"
 
@@ -324,7 +308,9 @@ msgstr "Отменить всё"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "«Отменить всё» отменит также %d изменений, сделанных в главном окне до открытия редактора."
+msgstr ""
+"«Отменить всё» отменит также %d изменений, сделанных в главном окне до "
+"открытия редактора."
 
 msgid "_Keep them"
 msgstr "Оста_вить"
@@ -334,48 +320,15 @@ msgstr "Оста_вить"
 msgid "Save as a ZIP archive"
 msgstr "Сохранить как архив ZIP"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "Закрыть книгу с несохранёнными изменениями?"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr ""
-"В книге есть изменения, которых нет ни в одном архиве. Они будут потеряны "
-"вместе с книгой."
-
-msgid "_Go on editing"
-msgstr "_Продолжить правку"
-
-msgid "_Close the book"
-msgstr "_Закрыть книгу"
-
 #
 # File: src/enhance.py, line: 51
 msgid "Enhance image"
 msgstr "Улучшение изображения"
 
-msgid "R_eset"
-msgstr "С_бросить"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "Показать страницы как есть, без улучшений."
-
-msgid "_Revert"
-msgstr "_Восстановить"
-
-msgid "Go back to the saved values."
-msgstr "Вернуться к сохранённым значениям."
-
 #
-# File: src/filechooser.py, line: 39
-msgid "_Save"
-msgstr "_Сохранить"
-
-msgid "Save the selected values as default for future files."
-msgstr ""
-"Сохранить выбранные значения как значения по умолчанию для следующих файлов."
-
-msgid "_OK"
-msgstr "_ОК"
+# File: src/ui.py, line: 48
+msgid "Close"
+msgstr "Закрыть"
 
 msgid "_Logarithmic scale"
 msgstr "_Логарифмическая шкала"
@@ -430,6 +383,27 @@ msgstr "_Инвертировать цвета изображения"
 msgid "Invert (negate) image colors."
 msgstr "Инвертирует (обращает) цвета изображения."
 
+msgid "R_eset"
+msgstr "С_бросить"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "Показать страницы как есть, без улучшений."
+
+msgid "_Revert"
+msgstr "_Восстановить"
+
+msgid "Go back to the saved values."
+msgstr "Вернуться к сохранённым значениям."
+
+#
+# File: src/filechooser.py, line: 39
+msgid "_Save"
+msgstr "_Сохранить"
+
+msgid "Save the selected values as default for future files."
+msgstr ""
+"Сохранить выбранные значения как значения по умолчанию для следующих файлов."
+
 msgid "A file of that name is there already."
 msgstr "Файл с таким именем там уже есть."
 
@@ -464,6 +438,20 @@ msgstr ""
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "Не удалось повернуть «%s»"
+
+msgid "Close the book with changes that are not saved?"
+msgstr "Закрыть книгу с несохранёнными изменениями?"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr ""
+"В книге есть изменения, которых нет ни в одном архиве. Они будут потеряны "
+"вместе с книгой."
+
+msgid "_Go on editing"
+msgstr "_Продолжить правку"
+
+msgid "_Close the book"
+msgstr "_Закрыть книгу"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -503,6 +491,22 @@ msgid ""
 msgstr ""
 "Его записала другая программа. Сохранение заменит его книгой в том виде, в "
 "каком её показывает MComix, и то, что изменила та программа, будет потеряно."
+
+#
+# File: src/library.py, line: 271
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! Не удалось сохранить архив %(archivefile)s: %(error)s"
+
+#
+# File: src/edit.py, line: 99
+msgid "The new archive could not be saved!"
+msgstr "Новый архив не может быть сохранён!"
+
+#
+# File: src/edit.py, line: 101
+msgid "The original files have not been removed."
+msgstr "Оригинальные файлы не были удалены."
 
 #
 # File: src/library.py, line: 832
@@ -1139,11 +1143,6 @@ msgid "Refresh"
 msgstr "Обновить"
 
 #
-# File: src/ui.py, line: 48
-msgid "Close"
-msgstr "Закрыть"
-
-#
 # File: src/ui.py, line: 50
 msgid "Quit"
 msgstr "Выйти"
@@ -1267,6 +1266,9 @@ msgstr "Скорость анимации: %s"
 # File: src/main.py, line: 666
 msgid "SLIDESHOW"
 msgstr "СЛАЙДШОУ"
+
+msgid "_OK"
+msgstr "_ОК"
 
 msgid "Opening a book that was left part-read:"
 msgstr "При открытии недочитанной книги:"
@@ -3736,9 +3738,6 @@ msgstr "! Невозможно выполнить поиск новых книг
 msgid "Open among its fol_der's books"
 msgstr "Открыть среди книг его ката_лога"
 
-msgid "Open _without closing library"
-msgstr "Открыть, _не закрывая библиотеку"
-
 msgid "Open in a new w_indow"
 msgstr "Открыть _в новом окне"
 
@@ -3750,6 +3749,9 @@ msgstr "От_метить как непрочитанное"
 
 msgid "_Add…"
 msgstr "_Добавить…"
+
+msgid "Watch list…"
+msgstr "Список наблюдения…"
 
 msgid "R_ename"
 msgstr "Пере_именовать"
@@ -4076,50 +4078,6 @@ msgstr "Пожалуйста, введите имя для новой колле
 msgid "A collection by that name already exists."
 msgstr "Коллекция с таким именем уже существует."
 
-#
-# File: src/library.py, line: 769
-msgid "_Search:"
-msgstr "_Поиск:"
-
-#
-# File: src/library.py, line: 774
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Показывать только те книги, в полном пути которых есть указанная строка. "
-"Поиск нечувствителен к регистру."
-
-msgid "Unread"
-msgstr "Непрочитано"
-
-msgid "Started"
-msgstr "Начато"
-
-msgid "Finished"
-msgstr "Дочитано"
-
-msgid "_Watch list"
-msgstr "_Список наблюдения"
-
-msgid "Open the watchlist management dialog."
-msgstr "Открыть диалог управления списком наблюдения."
-
-#
-# File: src/filechooser.py, line: 35
-# File: src/library.py, line: 489
-msgid "_Open list"
-msgstr "Открыть в_ыбранное"
-
-#
-# File: src/library.py, line: 806
-msgid "Open the selected book."
-msgstr "Открыть выбранную книгу."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "Дочитано %(date)s в %(time)s"
-
 msgid "The same file"
 msgstr "Тот же файл"
 
@@ -4227,28 +4185,6 @@ msgstr[2] ""
 "объединении остаются пути, добавленные первыми, с коллекциями обеих и "
 "страницей, прочитанной позже."
 
-msgid "Scanning for new books…"
-msgstr "Поиск новых книг…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Добавлена новая книга «%(bookname)s» из каталога «%(directory)s»."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Добавлено новых книг: %(count)d из каталога «%(directory)s»."
-msgstr[1] "Добавлено новых книг: %(count)d из каталога «%(directory)s»."
-msgstr[2] "Добавлено новых книг: %(count)d из каталога «%(directory)s»."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "В каталоге «%s» новых книг не найдено."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "Книг с новым расположением: %d"
-
 msgid "Relocate books?"
 msgstr "Указать новое расположение книг?"
 
@@ -4268,8 +4204,58 @@ msgstr "Теперь они в:"
 msgid "Select a Folder"
 msgstr "Выбрать каталог"
 
-msgid "The library holds no books yet. Add some in the library window."
-msgstr "В библиотеке пока нет книг. Добавьте их в окне библиотеки."
+msgid "Show sidebar"
+msgstr "Показать боковую панель"
+
+msgid "The library holds no books yet."
+msgstr "В библиотеке пока нет книг."
+
+msgid "_Watch list…"
+msgstr "_Список наблюдения…"
+
+#
+# File: src/library.py, line: 774
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
+msgstr ""
+"Показывать только те книги, в полном пути которых есть указанная строка. "
+"Поиск нечувствителен к регистру."
+
+msgid "Unread"
+msgstr "Непрочитано"
+
+msgid "Started"
+msgstr "Начато"
+
+msgid "Finished"
+msgstr "Дочитано"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "Дочитано %(date)s в %(time)s"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "Книг с новым расположением: %d"
+
+msgid "Scanning for new books…"
+msgstr "Поиск новых книг…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr "Добавлена новая книга «%(bookname)s» из каталога «%(directory)s»."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "Добавлено новых книг: %(count)d из каталога «%(directory)s»."
+msgstr[1] "Добавлено новых книг: %(count)d из каталога «%(directory)s»."
+msgstr[2] "Добавлено новых книг: %(count)d из каталога «%(directory)s»."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "В каталоге «%s» новых книг не найдено."
 
 msgid "Library watch list"
 msgstr "Список наблюдения библиотеки"
@@ -4284,6 +4270,37 @@ msgstr "С подкаталогами"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#~ msgid "Show side_bar"
+#~ msgstr "Пока_зать боковую панель"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "Открыть, _не закрывая библиотеку"
+
+#
+# File: src/library.py, line: 769
+#~ msgid "_Search:"
+#~ msgstr "_Поиск:"
+
+#~ msgid "_Watch list"
+#~ msgstr "_Список наблюдения"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "Открыть диалог управления списком наблюдения."
+
+#
+# File: src/filechooser.py, line: 35
+# File: src/library.py, line: 489
+#~ msgid "_Open list"
+#~ msgstr "Открыть в_ыбранное"
+
+#
+# File: src/library.py, line: 806
+#~ msgid "Open the selected book."
+#~ msgstr "Открыть выбранную книгу."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr "В библиотеке пока нет книг. Добавьте их в окне библиотеки."
 
 #~ msgid "A_pply"
 #~ msgstr "_Применить"

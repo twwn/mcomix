@@ -478,10 +478,10 @@ class EventHandler:
         manager.register('enhance_image', ['e'])
         manager.register('library', ['<Control>L'])
 
-        # The covers the window shows while no book is open.
+        # The library's covers, while the window shows them.
         manager.register('search_library',
                          ['<Control>f'],
-                         self._window.search_shelf)
+                         self._window.search_library)
 
         # The bookmarks menu keeps actions of its own rather than in
         # actiongroup, since its items are rebuilt with every bookmark.
@@ -636,9 +636,11 @@ class EventHandler:
                 # what it is bound to, as it lets go of a selection
                 # anywhere else: leaving fullscreen, or quitting.
                 self._window.clear_selection()
-            elif (manager.action_for((accel_keyval, modifiers))
-                  not in self._window.panels_wait()):
-                manager.execute((accel_keyval, modifiers))
+            else:
+                action = manager.action_for((accel_keyval, modifiers))
+                if (action not in self._window.panels_wait()
+                        and not self._window.panels_take(action)):
+                    manager.execute((accel_keyval, modifiers))
 
         # ----------------------------------------------------------------
         # We kill the signals here for the Up, Down, Space and Enter keys,
@@ -982,11 +984,11 @@ class EventHandler:
     def _accepts_books(self, target: Gtk.DropTargetAsync,
                        drop: Gdk.Drop) -> bool:
         """Whether <drop> is books from another window's covers: a
-        library window's or another MComix's, not those of this window,
+        another MComix's, not those of this window,
         where a click that slid a little would open a book."""
         # A drag's surface does not tell: X11 names one of its own.
         drag = drop.get_drag()
-        if drag is not None and drag == self._window.shelf_drag():
+        if drag is not None and drag == self._window.library_drag():
             return False
         return widgets.formats_match(target, drop)
 

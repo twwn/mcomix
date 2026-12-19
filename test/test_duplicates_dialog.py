@@ -11,7 +11,7 @@ from gi.repository import GLib, Gtk
 
 from . import (children, descendants, drawn_page, encoded, pump,
                stop_on_the_second, visible_prompts, wait_for)
-from .test_library_dialog import _LibraryWindowTest
+from .test_library import _LibraryWindowTest
 from mcomix import tools
 from mcomix.dialog import Response
 from mcomix.library import duplicates_dialog
@@ -401,5 +401,4 @@ class FindDuplicatesTest(_LibraryWindowTest):
         row = found._ticks[self._id(self.same)].get_ancestor(Gtk.ListBoxRow)
         row.activate()
         pump()
-        opened.assert_called_once_with([self._id(self.same)],
-                                       keep_library_open=True)
+        opened.assert_called_once_with([self._id(self.same)])

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -277,21 +277,6 @@ msgstr "Afbeeldingen"
 msgid "Comment files"
 msgstr "Commentaarbestanden"
 
-#
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! Kon archief %(archivefile)s niet opslaan: %(error)s"
-
-#
-# File: src/edit.py, line: 99
-msgid "The new archive could not be saved!"
-msgstr "Het nieuwe archief kon niet worden opgeslagen!"
-
-#
-# File: src/edit.py, line: 101
-msgid "The original files have not been removed."
-msgstr "De oorspronkelijke bestanden zijn niet verwijderd."
-
 msgid "Undo all"
 msgstr "Alles ongedaan maken"
 
@@ -299,7 +284,9 @@ msgstr "Alles ongedaan maken"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "Alles ongedaan maken maakt ook %d wijzigingen ongedaan die in het hoofdvenster zijn gemaakt voordat de editor openging."
+msgstr ""
+"Alles ongedaan maken maakt ook %d wijzigingen ongedaan die in het "
+"hoofdvenster zijn gemaakt voordat de editor openging."
 
 msgid "_Keep them"
 msgstr "_Behouden"
@@ -309,45 +296,15 @@ msgstr "_Behouden"
 msgid "Save as a ZIP archive"
 msgstr "Opslaan als ZIP-archief"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "Boek sluiten met wijzigingen die niet zijn opgeslagen?"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr ""
-"Het boek heeft wijzigingen die geen archief bevat. Ze gaan verloren samen "
-"met het boek."
-
-msgid "_Go on editing"
-msgstr "_Verder bewerken"
-
-msgid "_Close the book"
-msgstr "Boek _sluiten"
-
 #
 # File: src/enhance.py, line: 51
 msgid "Enhance image"
 msgstr "Afbeelding verbeteren"
 
-msgid "R_eset"
-msgstr "_Neutraal"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "De pagina's tonen zoals ze zijn, zonder verbetering."
-
-msgid "_Revert"
-msgstr "_Terugdraaien"
-
-msgid "Go back to the saved values."
-msgstr "Terug naar de opgeslagen waarden."
-
-msgid "_Save"
-msgstr "Op_slaan"
-
-msgid "Save the selected values as default for future files."
-msgstr "Sla de gekozen waarden op als standaard voor volgende bestanden."
-
-msgid "_OK"
-msgstr "_Ok"
+#
+# File: src/ui.py, line: 48
+msgid "Close"
+msgstr "Sluiten"
 
 msgid "_Logarithmic scale"
 msgstr "_Logaritmische schaal"
@@ -401,6 +358,24 @@ msgstr "Afbeeldings_kleuren omkeren"
 msgid "Invert (negate) image colors."
 msgstr "Keert de kleuren van de afbeelding om."
 
+msgid "R_eset"
+msgstr "_Neutraal"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "De pagina's tonen zoals ze zijn, zonder verbetering."
+
+msgid "_Revert"
+msgstr "_Terugdraaien"
+
+msgid "Go back to the saved values."
+msgstr "Terug naar de opgeslagen waarden."
+
+msgid "_Save"
+msgstr "Op_slaan"
+
+msgid "Save the selected values as default for future files."
+msgstr "Sla de gekozen waarden op als standaard voor volgende bestanden."
+
 msgid "A file of that name is there already."
 msgstr "Er staat daar al een bestand met die naam."
 
@@ -434,6 +409,20 @@ msgstr "Afbeeldingen automatisch draaien volgens hun metagegevens"
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "Kon \"%s\" niet draaien"
+
+msgid "Close the book with changes that are not saved?"
+msgstr "Boek sluiten met wijzigingen die niet zijn opgeslagen?"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr ""
+"Het boek heeft wijzigingen die geen archief bevat. Ze gaan verloren samen "
+"met het boek."
+
+msgid "_Go on editing"
+msgstr "_Verder bewerken"
+
+msgid "_Close the book"
+msgstr "Boek _sluiten"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -473,6 +462,21 @@ msgid ""
 msgstr ""
 "Een ander programma heeft het geschreven. Opslaan vervangt het door het boek "
 "zoals MComix het toont, en wat dat programma heeft gewijzigd gaat verloren."
+
+#
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! Kon archief %(archivefile)s niet opslaan: %(error)s"
+
+#
+# File: src/edit.py, line: 99
+msgid "The new archive could not be saved!"
+msgstr "Het nieuwe archief kon niet worden opgeslagen!"
+
+#
+# File: src/edit.py, line: 101
+msgid "The original files have not been removed."
+msgstr "De oorspronkelijke bestanden zijn niet verwijderd."
 
 #, python-format
 msgid "Saved as %s"
@@ -1094,11 +1098,6 @@ msgid "Refresh"
 msgstr "Vernieuwen"
 
 #
-# File: src/ui.py, line: 48
-msgid "Close"
-msgstr "Sluiten"
-
-#
 # File: src/ui.py, line: 50
 msgid "Quit"
 msgstr "Afsluiten"
@@ -1217,6 +1216,9 @@ msgstr "Animatiesnelheid: %s"
 # File: src/main.py, line: 666
 msgid "SLIDESHOW"
 msgstr "SLIDESHOW"
+
+msgid "_OK"
+msgstr "_Ok"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Bij het openen van een half gelezen boek:"
@@ -3626,9 +3628,6 @@ msgstr "! Kon niet naar nieuwe boeken zoeken: %s"
 msgid "Open among its fol_der's books"
 msgstr "Openen tussen de boeken in zijn _map"
 
-msgid "Open _without closing library"
-msgstr "Openen _zonder de bibliotheek te sluiten"
-
 msgid "Open in a new w_indow"
 msgstr "Openen _in nieuw venster"
 
@@ -3640,6 +3639,9 @@ msgstr "Als o_ngelezen markeren"
 
 msgid "_Add…"
 msgstr "_Toevoegen…"
+
+msgid "Watch list…"
+msgstr "Volglijst…"
 
 msgid "R_ename"
 msgstr "_Hernoemen"
@@ -3955,45 +3957,6 @@ msgstr "Voer een naam in voor de nieuwe collectie."
 msgid "A collection by that name already exists."
 msgstr "Er bestaat al een collectie met die naam."
 
-msgid "_Search:"
-msgstr "_Zoeken:"
-
-#
-# File: src/library.py, line: 774
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Toont alleen de boeken met de opgegeven tekst in hun volledige pad. Bij het "
-"zoeken wordt geen onderscheid gemaakt tussen hoofd- en kleine letters."
-
-msgid "Unread"
-msgstr "Ongelezen"
-
-msgid "Started"
-msgstr "Begonnen"
-
-msgid "Finished"
-msgstr "Uitgelezen"
-
-msgid "_Watch list"
-msgstr "_Volglijst"
-
-msgid "Open the watchlist management dialog."
-msgstr "Opent het venster om de volglijst te beheren."
-
-msgid "_Open list"
-msgstr "Selectie _openen"
-
-#
-# File: src/library.py, line: 806
-msgid "Open the selected book."
-msgstr "Het gekozen boek openen."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "Uitgelezen op %(date)s, %(time)s"
-
 msgid "The same file"
 msgstr "Hetzelfde bestand"
 
@@ -4094,27 +4057,6 @@ msgstr[1] ""
 "in de bibliotheek. Samenvoegen behoudt de eerst toegevoegde paden, met de "
 "collecties van beide en de later gelezen pagina."
 
-msgid "Scanning for new books…"
-msgstr "Zoeken naar nieuwe boeken…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Nieuw boek \"%(bookname)s\" toegevoegd uit map \"%(directory)s\"."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "%(count)d nieuwe boeken toegevoegd uit map \"%(directory)s\"."
-msgstr[1] "%(count)d nieuwe boeken toegevoegd uit map \"%(directory)s\"."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Geen nieuwe boeken gevonden in map \"%s\"."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "Boeken met nieuwe locatie: %d"
-
 msgid "Relocate books?"
 msgstr "Nieuwe locatie van de boeken opgeven?"
 
@@ -4135,10 +4077,57 @@ msgstr "Ze staan nu in:"
 msgid "Select a Folder"
 msgstr "Map selecteren"
 
-msgid "The library holds no books yet. Add some in the library window."
+msgid "Show sidebar"
+msgstr "Zijbalk tonen"
+
+msgid "The library holds no books yet."
+msgstr "De bibliotheek bevat nog geen boeken."
+
+msgid "_Watch list…"
+msgstr "_Volglijst…"
+
+#
+# File: src/library.py, line: 774
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
 msgstr ""
-"De bibliotheek bevat nog geen boeken. Voeg er enkele toe in het "
-"bibliotheekvenster."
+"Toont alleen de boeken met de opgegeven tekst in hun volledige pad. Bij het "
+"zoeken wordt geen onderscheid gemaakt tussen hoofd- en kleine letters."
+
+msgid "Unread"
+msgstr "Ongelezen"
+
+msgid "Started"
+msgstr "Begonnen"
+
+msgid "Finished"
+msgstr "Uitgelezen"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "Uitgelezen op %(date)s, %(time)s"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "Boeken met nieuwe locatie: %d"
+
+msgid "Scanning for new books…"
+msgstr "Zoeken naar nieuwe boeken…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr "Nieuw boek \"%(bookname)s\" toegevoegd uit map \"%(directory)s\"."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "%(count)d nieuwe boeken toegevoegd uit map \"%(directory)s\"."
+msgstr[1] "%(count)d nieuwe boeken toegevoegd uit map \"%(directory)s\"."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Geen nieuwe boeken gevonden in map \"%s\"."
 
 msgid "Library watch list"
 msgstr "Volglijst van de bibliotheek"
@@ -4152,6 +4141,34 @@ msgstr "Met submappen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "Show side_bar"
+#~ msgstr "_Zijbalk tonen"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "Openen _zonder de bibliotheek te sluiten"
+
+#~ msgid "_Search:"
+#~ msgstr "_Zoeken:"
+
+#~ msgid "_Watch list"
+#~ msgstr "_Volglijst"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "Opent het venster om de volglijst te beheren."
+
+#~ msgid "_Open list"
+#~ msgstr "Selectie _openen"
+
+#
+# File: src/library.py, line: 806
+#~ msgid "Open the selected book."
+#~ msgstr "Het gekozen boek openen."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr ""
+#~ "De bibliotheek bevat nog geen boeken. Voeg er enkele toe in het "
+#~ "bibliotheekvenster."
 
 #~ msgid "A_pply"
 #~ msgstr "Toe_passen"

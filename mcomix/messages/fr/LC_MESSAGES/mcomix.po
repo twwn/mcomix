@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -250,16 +250,6 @@ msgstr "Images"
 msgid "Comment files"
 msgstr "Fichiers de commentaires"
 
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! Impossible d'enregistrer l'archive %(archivefile)s : %(error)s"
-
-msgid "The new archive could not be saved!"
-msgstr "Impossible d'enregistrer la nouvelle archive !"
-
-msgid "The original files have not been removed."
-msgstr "Les fichiers originaux n'ont pas été supprimés."
-
 msgid "Undo all"
 msgstr "Tout annuler"
 
@@ -267,7 +257,9 @@ msgstr "Tout annuler"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "Tout annuler annule aussi %d des modifications faites dans la fenêtre principale avant l'ouverture de l'éditeur."
+msgstr ""
+"Tout annuler annule aussi %d des modifications faites dans la fenêtre "
+"principale avant l'ouverture de l'éditeur."
 
 msgid "_Keep them"
 msgstr "Les _garder"
@@ -275,43 +267,11 @@ msgstr "Les _garder"
 msgid "Save as a ZIP archive"
 msgstr "Enregistrer comme archive ZIP"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "Fermer le livre avec des modifications non enregistrées ?"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr ""
-"Le livre contient des modifications qu'aucune archive ne contient. Elles "
-"sont perdues avec le livre."
-
-msgid "_Go on editing"
-msgstr "_Continuer l’édition"
-
-msgid "_Close the book"
-msgstr "_Fermer le livre"
-
 msgid "Enhance image"
 msgstr "Amélioration de l'image"
 
-msgid "R_eset"
-msgstr "Réini_tialiser"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "Afficher les pages telles qu'elles sont, sans amélioration."
-
-msgid "_Revert"
-msgstr "_Rétablir"
-
-msgid "Go back to the saved values."
-msgstr "Revenir aux valeurs enregistrées."
-
-msgid "_Save"
-msgstr "_Enregistrer"
-
-msgid "Save the selected values as default for future files."
-msgstr "Enregistrer les valeurs sélectionnées pour les futurs fichiers."
-
-msgid "_OK"
-msgstr "_Valider"
+msgid "Close"
+msgstr "Fermer"
 
 msgid "_Logarithmic scale"
 msgstr "Échelle l_ogarithmique"
@@ -354,6 +314,24 @@ msgstr "_Inverser les couleurs de l'image"
 msgid "Invert (negate) image colors."
 msgstr "Inverse (négatif) les couleurs de l'image."
 
+msgid "R_eset"
+msgstr "Réini_tialiser"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "Afficher les pages telles qu'elles sont, sans amélioration."
+
+msgid "_Revert"
+msgstr "_Rétablir"
+
+msgid "Go back to the saved values."
+msgstr "Revenir aux valeurs enregistrées."
+
+msgid "_Save"
+msgstr "_Enregistrer"
+
+msgid "Save the selected values as default for future files."
+msgstr "Enregistrer les valeurs sélectionnées pour les futurs fichiers."
+
 msgid "A file of that name is there already."
 msgstr "Un fichier de ce nom s'y trouve déjà."
 
@@ -387,6 +365,20 @@ msgstr "Rotation automatique des images suivant leurs métadonnées"
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "Impossible de faire pivoter « %s »"
+
+msgid "Close the book with changes that are not saved?"
+msgstr "Fermer le livre avec des modifications non enregistrées ?"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr ""
+"Le livre contient des modifications qu'aucune archive ne contient. Elles "
+"sont perdues avec le livre."
+
+msgid "_Go on editing"
+msgstr "_Continuer l’édition"
+
+msgid "_Close the book"
+msgstr "_Fermer le livre"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -426,6 +418,16 @@ msgid ""
 msgstr ""
 "Un autre programme l'a écrit. L'enregistrer le remplace par le livre tel que "
 "MComix l'affiche, et ce que ce programme a modifié est perdu."
+
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! Impossible d'enregistrer l'archive %(archivefile)s : %(error)s"
+
+msgid "The new archive could not be saved!"
+msgstr "Impossible d'enregistrer la nouvelle archive !"
+
+msgid "The original files have not been removed."
+msgstr "Les fichiers originaux n'ont pas été supprimés."
 
 #, python-format
 msgid "Saved as %s"
@@ -952,9 +954,6 @@ msgstr "Copier"
 msgid "Refresh"
 msgstr "Actualiser"
 
-msgid "Close"
-msgstr "Fermer"
-
 msgid "Quit"
 msgstr "Quitter"
 
@@ -1055,6 +1054,9 @@ msgstr "Vitesse de l'animation : %s"
 
 msgid "SLIDESHOW"
 msgstr "DIAPORAMA"
+
+msgid "_OK"
+msgstr "_Valider"
 
 msgid "Opening a book that was left part-read:"
 msgstr "À l'ouverture d'un livre lu en partie :"
@@ -3244,9 +3246,6 @@ msgstr "! Impossible de rechercher les nouveaux livres : %s"
 msgid "Open among its fol_der's books"
 msgstr "Ouvrir parmi les livres de son réperto_ire"
 
-msgid "Open _without closing library"
-msgstr "Ouvrir _sans fermer la bibliothèque"
-
 msgid "Open in a new w_indow"
 msgstr "Ouvrir dans une nouvelle _fenêtre"
 
@@ -3258,6 +3257,9 @@ msgstr "Marquer comme non l_u"
 
 msgid "_Add…"
 msgstr "_Ajouter…"
+
+msgid "Watch list…"
+msgstr "Liste de suivi…"
 
 msgid "R_ename"
 msgstr "Chan_ger le nom"
@@ -3541,41 +3543,6 @@ msgstr "Veuillez saisir un nom pour la nouvelle collection."
 msgid "A collection by that name already exists."
 msgstr "Une collection de ce nom existe déjà."
 
-msgid "_Search:"
-msgstr "_Rechercher :"
-
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Affiche uniquement les livres avec la chaîne de caractère spécifiée dans le "
-"chemin complet. La recherche n'est pas sensible à la casse."
-
-msgid "Unread"
-msgstr "Non lus"
-
-msgid "Started"
-msgstr "Commencés"
-
-msgid "Finished"
-msgstr "Terminés"
-
-msgid "_Watch list"
-msgstr "_Liste de suivi"
-
-msgid "Open the watchlist management dialog."
-msgstr "Ouvre l'éditeur de la liste de suivi."
-
-msgid "_Open list"
-msgstr "Ouvrir la _sélection"
-
-msgid "Open the selected book."
-msgstr "Ouvrir le livre sélectionné."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "Achevé de lire le %(date)s, %(time)s"
-
 msgid "The same file"
 msgstr "Le même fichier"
 
@@ -3674,30 +3641,6 @@ msgstr[1] ""
 "de la bibliothèque. La fusion garde les chemins ajoutés en premier, avec les "
 "collections des deux et la page lue le plus tard."
 
-msgid "Scanning for new books…"
-msgstr "Recherche de nouvelles archives…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr ""
-"Nouveau livre '%(bookname)s' ajouté depuis le répertoire '%(directory)s'."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] ""
-"%(count)d nouveaux livres ajoutés depuis le répertoire '%(directory)s'."
-msgstr[1] ""
-"%(count)d nouveaux livres ajoutés depuis le répertoire '%(directory)s'."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Pas de nouveau livre trouvé dans le répertoire '%s'."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "Livres relocalisés : %d"
-
 msgid "Relocate books?"
 msgstr "Relocaliser les livres ?"
 
@@ -3718,10 +3661,58 @@ msgstr "Ils sont maintenant dans :"
 msgid "Select a Folder"
 msgstr "Choisir un répertoire"
 
-msgid "The library holds no books yet. Add some in the library window."
+msgid "Show sidebar"
+msgstr "Afficher le panneau latéral"
+
+msgid "The library holds no books yet."
+msgstr "La bibliothèque ne contient encore aucun livre."
+
+msgid "_Watch list…"
+msgstr "_Liste de suivi…"
+
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
 msgstr ""
-"La bibliothèque ne contient encore aucun livre. Ajoutez-en dans la fenêtre "
-"de la bibliothèque."
+"Affiche uniquement les livres avec la chaîne de caractère spécifiée dans le "
+"chemin complet. La recherche n'est pas sensible à la casse."
+
+msgid "Unread"
+msgstr "Non lus"
+
+msgid "Started"
+msgstr "Commencés"
+
+msgid "Finished"
+msgstr "Terminés"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "Achevé de lire le %(date)s, %(time)s"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "Livres relocalisés : %d"
+
+msgid "Scanning for new books…"
+msgstr "Recherche de nouvelles archives…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr ""
+"Nouveau livre '%(bookname)s' ajouté depuis le répertoire '%(directory)s'."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] ""
+"%(count)d nouveaux livres ajoutés depuis le répertoire '%(directory)s'."
+msgstr[1] ""
+"%(count)d nouveaux livres ajoutés depuis le répertoire '%(directory)s'."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Pas de nouveau livre trouvé dans le répertoire '%s'."
 
 msgid "Library watch list"
 msgstr "Liste de suivi de la bibliothèque"
@@ -3736,6 +3727,32 @@ msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Rechercher automatiquement les nouveaux livres à l'_ouverture de la "
 "bibliothèque"
+
+#~ msgid "Show side_bar"
+#~ msgstr "Afficher le pa_nneau latéral"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "Ouvrir _sans fermer la bibliothèque"
+
+#~ msgid "_Search:"
+#~ msgstr "_Rechercher :"
+
+#~ msgid "_Watch list"
+#~ msgstr "_Liste de suivi"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "Ouvre l'éditeur de la liste de suivi."
+
+#~ msgid "_Open list"
+#~ msgstr "Ouvrir la _sélection"
+
+#~ msgid "Open the selected book."
+#~ msgstr "Ouvrir le livre sélectionné."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr ""
+#~ "La bibliothèque ne contient encore aucun livre. Ajoutez-en dans la "
+#~ "fenêtre de la bibliothèque."
 
 #~ msgid "A_pply"
 #~ msgstr "A_ppliquer"

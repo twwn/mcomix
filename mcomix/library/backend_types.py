@@ -540,7 +540,7 @@ class _WatchList:
 
     The backend holds one of these as its watchlist attribute.  It only
     reports what it finds, through new_files_found(); adding the books
-    is the library window's part.
+    is the library view's part.
     """
 
     def __init__(self, backend: '_LibraryBackend') -> None:

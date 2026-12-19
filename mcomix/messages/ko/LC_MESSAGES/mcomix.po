@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -245,16 +245,6 @@ msgstr "이미지"
 msgid "Comment files"
 msgstr "주석 파일"
 
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! 압축 파일 %(archivefile)s을(를) 저장할 수 없습니다: %(error)s"
-
-msgid "The new archive could not be saved!"
-msgstr "새 압축파일을 저장할 수 없습니다!"
-
-msgid "The original files have not been removed."
-msgstr "원본 파일이 제거되지 않았습니다."
-
 msgid "Undo all"
 msgstr "모두 실행 취소"
 
@@ -262,7 +252,9 @@ msgstr "모두 실행 취소"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "모두 실행 취소는 편집기를 열기 전에 기본 창에서 한 변경 중 %d개도 실행 취소합니다."
+msgstr ""
+"모두 실행 취소는 편집기를 열기 전에 기본 창에서 한 변경 중 %d개도 실행 취소합"
+"니다."
 
 msgid "_Keep them"
 msgstr "유지(_K)"
@@ -270,42 +262,11 @@ msgstr "유지(_K)"
 msgid "Save as a ZIP archive"
 msgstr "ZIP 압축파일로 저장"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "저장하지 않은 변경 사항이 있는 책을 닫을까요?"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr ""
-"이 책에는 어떤 압축 파일에도 없는 변경 사항이 있습니다. 책과 함께 사라집니다."
-
-msgid "_Go on editing"
-msgstr "계속 편집(_G)"
-
-msgid "_Close the book"
-msgstr "책 닫기(_C)"
-
 msgid "Enhance image"
 msgstr "이미지 보정"
 
-msgid "R_eset"
-msgstr "초기화(_T)"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "보정 없이 페이지를 그대로 표시합니다."
-
-msgid "_Revert"
-msgstr "되돌리기(_R)"
-
-msgid "Go back to the saved values."
-msgstr "저장된 값으로 되돌립니다."
-
-msgid "_Save"
-msgstr "저장(_S)"
-
-msgid "Save the selected values as default for future files."
-msgstr "앞으로를 위해 선택한 값을 기본값으로 저장."
-
-msgid "_OK"
-msgstr "확인(_O)"
+msgid "Close"
+msgstr "닫기"
 
 msgid "_Logarithmic scale"
 msgstr "로그 눈금(_L)"
@@ -344,6 +305,24 @@ msgstr "이미지 색 반전(_I)"
 msgid "Invert (negate) image colors."
 msgstr "이미지 색을 반전(음화)합니다."
 
+msgid "R_eset"
+msgstr "초기화(_T)"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "보정 없이 페이지를 그대로 표시합니다."
+
+msgid "_Revert"
+msgstr "되돌리기(_R)"
+
+msgid "Go back to the saved values."
+msgstr "저장된 값으로 되돌립니다."
+
+msgid "_Save"
+msgstr "저장(_S)"
+
+msgid "Save the selected values as default for future files."
+msgstr "앞으로를 위해 선택한 값을 기본값으로 저장."
+
 msgid "A file of that name is there already."
 msgstr "같은 이름의 파일이 이미 있습니다."
 
@@ -376,6 +355,19 @@ msgstr "이미지를 메타데이터에 따라 자동으로 회전"
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "\"%s\"을(를) 회전할 수 없습니다"
+
+msgid "Close the book with changes that are not saved?"
+msgstr "저장하지 않은 변경 사항이 있는 책을 닫을까요?"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr ""
+"이 책에는 어떤 압축 파일에도 없는 변경 사항이 있습니다. 책과 함께 사라집니다."
+
+msgid "_Go on editing"
+msgstr "계속 편집(_G)"
+
+msgid "_Close the book"
+msgstr "책 닫기(_C)"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -414,6 +406,16 @@ msgid ""
 msgstr ""
 "다른 프로그램이 이 파일을 썼습니다. 저장하면 MComix에 보이는 책으로 바뀌고, "
 "그 프로그램이 바꾼 내용은 사라집니다."
+
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! 압축 파일 %(archivefile)s을(를) 저장할 수 없습니다: %(error)s"
+
+msgid "The new archive could not be saved!"
+msgstr "새 압축파일을 저장할 수 없습니다!"
+
+msgid "The original files have not been removed."
+msgstr "원본 파일이 제거되지 않았습니다."
 
 #, python-format
 msgid "Saved as %s"
@@ -926,9 +928,6 @@ msgstr "복사"
 msgid "Refresh"
 msgstr "새로 고침"
 
-msgid "Close"
-msgstr "닫기"
-
 msgid "Quit"
 msgstr "종료"
 
@@ -1025,6 +1024,9 @@ msgstr "애니메이션 속도: %s"
 
 msgid "SLIDESHOW"
 msgstr "슬라이드쇼"
+
+msgid "_OK"
+msgstr "확인(_O)"
 
 msgid "Opening a book that was left part-read:"
 msgstr "읽다 만 책을 열 때:"
@@ -3115,9 +3117,6 @@ msgstr "! 새 책을 검색할 수 없습니다: %s"
 msgid "Open among its fol_der's books"
 msgstr "디렉토리의 책 사이에서 열기(_D)"
 
-msgid "Open _without closing library"
-msgstr "라이브러리를 닫지 않고 엽니다(_W)"
-
 msgid "Open in a new w_indow"
 msgstr "새 창에서 열기(_I)"
 
@@ -3129,6 +3128,9 @@ msgstr "읽지 않음으로 표시(_N)"
 
 msgid "_Add…"
 msgstr "추가(_A)"
+
+msgid "Watch list…"
+msgstr "와치 리스트…"
 
 msgid "R_ename"
 msgstr "이름 변경(_E)"
@@ -3390,41 +3392,6 @@ msgstr "새 모음집의 이름을 입력해주세요."
 msgid "A collection by that name already exists."
 msgstr "같은 이름의 모음집이 존재합니다."
 
-msgid "_Search:"
-msgstr "검색:(_S)"
-
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"전체 경로에 지정된 문자열이 책을 표시합니다. 검색은 대소문자를 구분하지 않습"
-"니다."
-
-msgid "Unread"
-msgstr "읽지 않음"
-
-msgid "Started"
-msgstr "시작함"
-
-msgid "Finished"
-msgstr "다 읽음"
-
-msgid "_Watch list"
-msgstr "와치 리스트(_W)"
-
-msgid "Open the watchlist management dialog."
-msgstr "와치 리스트 관리 창을 엽니다."
-
-msgid "_Open list"
-msgstr "선택한 책 열기(_O)"
-
-msgid "Open the selected book."
-msgstr "선택한 책 열기."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "%(date)s, %(time)s 에 읽기를 마쳤습니다"
-
 msgid "The same file"
 msgstr "같은 파일"
 
@@ -3515,26 +3482,6 @@ msgstr[0] ""
 "책 %d권이 링크를 통해 라이브러리에 있는 책의 파일로 가는 다른 경로입니다. 합"
 "치면 먼저 추가한 경로가 남고, 두 책의 모음과 나중에 읽은 쪽이 유지됩니다."
 
-msgid "Scanning for new books…"
-msgstr "새 책 검색…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "새 책 '%(bookname)s'을 디렉토리 '%(directory)s'에서 추가했습니다."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "새 책 %(count)d 권을 디렉토리 '%(directory)s'에서 추가했습니다."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "디렉토리 '%s'에서 새 책을 찾지 못했습니다."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "위치가 변경된 책: %d"
-
 msgid "Relocate books?"
 msgstr "책 위치를 변경하시겠습니까?"
 
@@ -3554,8 +3501,54 @@ msgstr "지금 있는 곳:"
 msgid "Select a Folder"
 msgstr "디렉토리 선택"
 
-msgid "The library holds no books yet. Add some in the library window."
-msgstr "라이브러리에 아직 책이 없습니다. 라이브러리 창에서 추가하세요."
+msgid "Show sidebar"
+msgstr "가장자리 창 표시"
+
+msgid "The library holds no books yet."
+msgstr "라이브러리에 아직 책이 없습니다."
+
+msgid "_Watch list…"
+msgstr "와치 리스트(_W)…"
+
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
+msgstr ""
+"전체 경로에 지정된 문자열이 책을 표시합니다. 검색은 대소문자를 구분하지 않습"
+"니다."
+
+msgid "Unread"
+msgstr "읽지 않음"
+
+msgid "Started"
+msgstr "시작함"
+
+msgid "Finished"
+msgstr "다 읽음"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "%(date)s, %(time)s 에 읽기를 마쳤습니다"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "위치가 변경된 책: %d"
+
+msgid "Scanning for new books…"
+msgstr "새 책 검색…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr "새 책 '%(bookname)s'을 디렉토리 '%(directory)s'에서 추가했습니다."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "새 책 %(count)d 권을 디렉토리 '%(directory)s'에서 추가했습니다."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "디렉토리 '%s'에서 새 책을 찾지 못했습니다."
 
 msgid "Library watch list"
 msgstr "라이브러리 와치 리스트"
@@ -3568,6 +3561,30 @@ msgstr "하위 디렉토리 포함"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#~ msgid "Show side_bar"
+#~ msgstr "가장자리 창 표시(_B)"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "라이브러리를 닫지 않고 엽니다(_W)"
+
+#~ msgid "_Search:"
+#~ msgstr "검색:(_S)"
+
+#~ msgid "_Watch list"
+#~ msgstr "와치 리스트(_W)"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "와치 리스트 관리 창을 엽니다."
+
+#~ msgid "_Open list"
+#~ msgstr "선택한 책 열기(_O)"
+
+#~ msgid "Open the selected book."
+#~ msgstr "선택한 책 열기."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr "라이브러리에 아직 책이 없습니다. 라이브러리 창에서 추가하세요."
 
 #~ msgid "A_pply"
 #~ msgstr "적용(_P)"

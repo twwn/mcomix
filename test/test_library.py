@@ -1,11 +1,6 @@
-"""The library window itself, which nothing else covered.
-
-open_dialog() keeps one window: opening the library again brings the
-one that is up forward rather than building a second, and closing it
-lets the next call build a new one. It used to answer False for a tree
-with no sqlite, which the plain "from sqlite3 import dbapi2" in the
-backend made unreachable.
-"""
+"""The library as the main window shows it over a book, Library…:
+what it does with the books, the collections, the watch list and the
+folders it watches."""
 
 import dataclasses
 import datetime
@@ -25,6 +20,7 @@ import PIL.Image
 
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
+from .test_library_view import press_over_library
 from . import (FolderDialogStub, MComixTest, NORMAL_ZIP, children,
                descendants, file_dialog_standing,
                get_testfile_path, line_art_png, mounted_at, pixel,
@@ -49,14 +45,15 @@ from mcomix import thumbnail_list
 from mcomix import webp_books
 from mcomix import widgets
 from mcomix.dialog import Response
+from mcomix.library import backend
 from mcomix.library import backend_types
 from mcomix.library import book_area
 from mcomix.library import collection_area
 from mcomix.library import duplicates_dialog
 from mcomix.library import folder_watcher
-from mcomix.library import main_dialog
 from mcomix.library import pixbuf_cache
 from mcomix.library import relocate_dialog
+from mcomix.library import view as library_view
 from mcomix.library import watchlist
 from mcomix import webp_dialog
 from mcomix.preferences import prefs
@@ -64,7 +61,7 @@ from mcomix.preferences import prefs
 
 class _LibraryWindowTest(MComixTest):
 
-    """A main window with a book open in it, and a library over that.
+    """A main window with a book open in it, and the library over that.
 
     The fixture rather than the tests: opening the library opens the
     database, so every class here needs the same window to open it from.
@@ -86,23 +83,41 @@ class _LibraryWindowTest(MComixTest):
         return progress
 
     def tearDown(self):
-        main_dialog._close_dialog()
-        for window in Gtk.Window.list_toplevels():
-            if isinstance(window, main_dialog._LibraryDialog):
-                window.destroy()
         self.close_main_window()
         super().tearDown()
 
+    def _shown(self):
+        """The library, if the window shows it."""
+        return self.window.panel_shown(library_view.LibraryView)
+
+    def _status(self):
+        """What the window's status bar says in place of its fields."""
+        return self.window.statusbar.message.get_text()
+
+    def _status_tip(self):
+        """The status bar's message whole, as its tooltip has it."""
+        return self.window.statusbar.message.get_tooltip_text() or ''
+
     def _open(self):
-        main_dialog.open_dialog(None, self.window)
+        """Show the library over the book, as Library… does, and answer
+        it."""
+        if self._shown() is None:
+            self.window.toggle_library()
         pump()
-        return main_dialog._dialog
+        library = self._shown()
+        self.assertIsNotNone(library)
+        return library
 
     def _open_all(self):
-        """Open the library on "All books", whatever collection it
-        showed when it last closed."""
+        """Show the library on "All books", whatever collection it
+        showed last."""
         prefs['last library collection'] = constants.COLLECTION_ALL
-        return self._open()
+        library = self._open()
+        if (library.collection_area.get_current_collection()
+                != constants.COLLECTION_ALL):
+            library.show_collection(constants.COLLECTION_ALL)
+            pump()
+        return library
 
     def _covers_drawn(self, dialog):
         """Wait until <dialog> shows covers and has drawn every one of
@@ -151,7 +166,7 @@ class _LibraryWindowTest(MComixTest):
 
 class LibraryDialogTest(_LibraryWindowTest):
 
-    def test_opening_the_library_builds_a_window_on_the_database(self):
+    def test_showing_the_library_opens_the_database(self):
         dialog = self._open()
         self.assertIsNotNone(dialog)
         self.assertIsNotNone(dialog.backend.watchlist)
@@ -162,14 +177,13 @@ class LibraryDialogTest(_LibraryWindowTest):
 
     def test_quitting_closes_the_library(self):
         """Its covers are drawn by a worker thread, which only close()
-        stops, and close() is also what keeps the window's size for the
-        next time."""
+        stops."""
         dialog = self._open()
         with unittest.mock.patch.object(
                 dialog, 'close', wraps=dialog.close) as closed:
             self.window.terminate_program()
         closed.assert_called_once_with()
-        self.assertIsNone(main_dialog.get_dialog())
+        self.assertIsNone(self.window.built_panel(library_view.LibraryView))
 
     def test_quitting_stops_a_scan_rather_than_waiting_for_it(self):
         """The scan thread is one quitting waits for, and a watched
@@ -198,25 +212,21 @@ class LibraryDialogTest(_LibraryWindowTest):
         self.assertLess(len(walked), 100, 'the walk went on to its end')
 
     def test_it_opens_on_all_books_where_none_was_chosen_before(self):
-        """The collection last on show is opened on again; with none
-        recorded - the library opened the first time, or its collection
-        gone - nothing was selected and no cover shown, until one was
-        clicked."""
+        """The collection last on show is drawn again; with none
+        recorded - the library shown the first time, or its collection
+        gone - and no book read yet, every book.  Once nothing was
+        selected and no cover shown, until one was clicked."""
         dialog = self._open()
         dialog.backend.add_book(NORMAL_ZIP)
-        dialog.close()
-        pump()
         for chosen in (None, 12345):
             with self.subTest(chosen=chosen):
                 prefs['last library collection'] = chosen
-                dialog = self._open()
+                dialog.collection_area.display_collections()
                 self.assertEqual(
                     constants.COLLECTION_ALL,
                     dialog.collection_area.get_current_collection())
                 self.assertTrue(wait_for(
                     lambda: any(dialog.book_area._each_item())))
-                dialog.close()
-                pump()
 
     def test_covers_asked_for_just_before_closing_are_not_drawn(self):
         """A search, a collection picked or books removed ask for the
@@ -234,58 +244,110 @@ class LibraryDialogTest(_LibraryWindowTest):
 
     def test_a_long_status_message_does_not_widen_the_window(self):
         """A watched folder named in the status line made the library
-        1495 pixels wide for a 150-character path."""
+        window 1495 pixels wide for a 150-character path.  The main
+        window's status bar cuts it short and has it whole in its
+        tooltip."""
         dialog = self._open()
-        dialog.present()
-        self.assertTrue(wait_for(lambda: dialog.get_width() > 0))
-        width = dialog.get_width()
+        self.assertTrue(wait_for(lambda: self.window.get_width() > 0))
+        width = self.window.get_width()
         message = '/a/watched/folder/' + 'n' * 150
         dialog.set_status_message(message)
         pump()
-        wait_for(lambda: dialog.get_width() != width, seconds=0.3)
-        self.assertEqual(width, dialog.get_width())
-        self.assertEqual(message, dialog._statusbar.get_tooltip_text())
+        wait_for(lambda: self.window.get_width() != width, seconds=0.3)
+        self.assertEqual(width, self.window.get_width())
+        self.assertEqual(message, self._status_tip())
 
-    def test_the_window_lets_go_of_the_focus_before_its_surface(self):
-        # See DialogTest's test of the same name.
+    def test_a_message_stays_until_it_can_have_been_read(self):
+        """The covers drawn again once books came in said what they hold
+        at once, in place of the message saying how the adding went."""
+        dialog = self._open_all()
+        dialog.set_status_message('Added 3 books.')
+        dialog.update_info([])
+        self.assertEqual('Added 3 books.', self._status())
+        dialog._message_over()
+        self.assertNotEqual('Added 3 books.', self._status())
+        dialog.update_info([])
+        self.assertNotEqual('Added 3 books.', self._status())
+
+    def _said(self):
+        """What the status bar shows in place of its fields, or None
+        while it shows the fields."""
+        message = self.window.statusbar.message
+        return message.get_text() if message.get_visible() else None
+
+    def test_the_pages_drawn_again_under_it_leave_its_line(self):
+        """Whatever drew the pages again under the library - the
+        thumbnails it hid, a window resized, a zoom key - put the book's
+        page fields in the place of the library's line."""
+        library = self._open()
+        self.assertTrue(library._info)
+        self.window.draw_image()
+        pump()
+        self.assertEqual(library._info, self._said())
+
+    def test_the_book_closed_under_it_leaves_its_line(self):
+        """CTRL+W under the library emptied the status bar."""
+        library = self._open()
+        self.window.filehandler.close_file()
+        pump()
+        self.assertIsNotNone(self._shown())
+        self.assertTrue(library._info)
+        self.assertEqual(library._info, self._said())
+
+    def test_the_first_showing_says_that_it_scans(self):
+        """The first showing's scan said so before the library was on
+        show, which dropped the message and held the line for it all
+        the same."""
+        prefs['scan for new books on library startup'] = True
+        backend.LibraryBackend().watchlist.add_directory(self.tmp_dir)
+        with unittest.mock.patch.object(backend_types._WatchList,
+                                        'scan_for_new_files'):
+            self._open()
+        self.assertEqual('Scanning for new books…', self._said())
+
+    def test_a_message_said_while_it_is_hidden_waits_for_its_showing(self):
+        """A watched folder's scan that ended while the pages had their
+        place: its message was dropped, and how many books it added
+        never said."""
+        library = self._open()
+        self.window.toggle_library()
+        library.set_status_message('Added 3 books.')
+        self.assertNotEqual('Added 3 books.', self._said())
+        self._open()
+        self.assertEqual('Added 3 books.', self._said())
+
+    def test_a_message_seen_does_not_outlast_the_library_hidden(self):
+        """Hidden and shown again, the library showed its line, and kept
+        it while the message it no longer showed was held."""
+        library = self._open()
+        library.set_status_message('Added 3 books.')
+        self.window.toggle_library()
+        self._open()
+        with unittest.mock.patch.object(library, '_describe',
+                                        return_value=['one book']):
+            library.update_info([])
+        self.assertEqual('one book', self._said())
+
+    def test_the_pages_given_back_take_the_keyboard_from_the_search(self):
+        """Left behind the pages, the search field would take the keys
+        that turn them."""
         dialog = self._open()
-        entry = next(widget for widget in widgets.descendants(dialog)
-                     if isinstance(widget, Gtk.SearchEntry))
-        entry.grab_focus()
-        self.assertIs(dialog.get_focus().get_parent(), entry)
-        focus_when_unrealized = []
-        entry.connect('unrealize', lambda _entry: focus_when_unrealized.append(
-            dialog.get_focus()))
-        main_dialog._close_dialog()
-        self.assertEqual(focus_when_unrealized, [None])
-
-    def _press(self, dialog, keyval, state=Gdk.ModifierType.CONTROL_MASK):
-        return dialog._key_press_event(None, keyval, 0, state)
-
-    def test_control_w_closes_the_library_as_its_close_button_does(self):
-        dialog = self._open()
-        with unittest.mock.patch.object(
-                dialog, 'close', wraps=dialog.close) as closed:
-            self.assertEqual(Gdk.EVENT_STOP, self._press(dialog, Gdk.KEY_w))
-        closed.assert_called_once_with()
-        self.assertIsNone(main_dialog.get_dialog())
+        dialog.search()
+        self.assertTrue(dialog.search_has_focus())
+        self.window.leave_library()
+        self.assertIsNone(self._shown())
+        self.assertFalse(dialog.search_has_focus())
+        self.assertFalse(self.window.panel_has_keyboard())
 
     def test_control_f_goes_to_the_search_field(self):
         dialog = self._open()
-        dialog.present()
+        self._held(dialog, NORMAL_ZIP)
         dialog.book_area.grab_focus()
         pump()
-        self.assertEqual(Gdk.EVENT_STOP, self._press(dialog, Gdk.KEY_f))
-        self.assertTrue(dialog.control_area.search_entry.has_focus()
-                        or dialog.get_focus().get_parent()
-                        is dialog.control_area.search_entry)
-
-    def test_a_plain_w_or_f_is_left_to_the_focused_widget(self):
-        dialog = self._open()
-        for keyval in (Gdk.KEY_w, Gdk.KEY_f):
-            self.assertEqual(Gdk.EVENT_PROPAGATE, self._press(
-                dialog, keyval, Gdk.ModifierType(0)))
-        self.assertIs(dialog, main_dialog.get_dialog())
+        press_over_library(self.window, Gdk.KEY_f,
+                           Gdk.ModifierType.CONTROL_MASK)
+        self.assertTrue(dialog._search_box.get_search_mode())
+        self.assertTrue(dialog.search_has_focus())
 
     #: The pause the search waits for, in the tests that wait it out:
     #: a later search a keystroke put off would come within it of the
@@ -294,7 +356,7 @@ class LibraryDialogTest(_LibraryWindowTest):
 
     def _search_entry(self, dialog):
         """The library's search field, waiting PAUSE_MS for a pause."""
-        entry = dialog.control_area.search_entry
+        entry = dialog._search
         entry.set_search_delay(self.PAUSE_MS)
         return entry
 
@@ -338,12 +400,11 @@ class LibraryDialogTest(_LibraryWindowTest):
         the books again, with the search as it stands, and "All books"
         puts every one back."""
         dialog = self._open()
-        control = dialog.control_area
-        chooser = control.read_state_chooser
+        chooser = dialog._read_state_chooser
         states = backend_types.ReadState
         self.assertIs(states.ANY, chooser.get_value())
-        control.search_entry.set_text('night')
-        control.search_entry.emit('activate')
+        dialog._search.set_text('night')
+        dialog._search.emit('activate')
         with unittest.mock.patch.object(
                 dialog.book_area, 'display_covers',
                 return_value=False) as shown:
@@ -361,9 +422,8 @@ class LibraryDialogTest(_LibraryWindowTest):
         dialog = self._open()
         entry = self._search_entry(dialog)
         entry.set_text('night')
-        control = dialog.control_area
         with unittest.mock.patch.object(
-                control, '_filter_books') as filtered:
+                dialog, '_filter_books') as filtered:
             dialog.close()
             pump()
             wait_for(lambda: False, seconds=3 * self.PAUSE_MS / 1000)
@@ -371,90 +431,98 @@ class LibraryDialogTest(_LibraryWindowTest):
 
     def test_escape_in_a_search_empties_it_before_it_hides_the_library(self):
         dialog = self._open()
-        dialog.present()
-        entry = dialog.control_area.search_entry
+        dialog.search()
+        entry = dialog._search
         entry.set_text('night')
         entry.emit('activate')
-        entry.grab_focus()
         pump()
         self.assertEqual('night', dialog.filter_string)
-        none = Gdk.ModifierType(0)
-        self.assertEqual(Gdk.EVENT_STOP,
-                         self._press(dialog, Gdk.KEY_Escape, none))
+        # Escape in the field, as the field hands it on.
+        entry.emit('stop-search')
+        pump()
         self.assertEqual('', entry.get_text())
         self.assertIsNone(dialog.filter_string)
-        self.assertTrue(dialog.get_visible(), 'the library was hidden')
-        self._press(dialog, Gdk.KEY_Escape, none)
-        self.assertFalse(dialog.get_visible())
+        self.assertIsNotNone(self._shown(), 'the library was hidden')
+        self.assertTrue(self.window.panel_has_keyboard())
+        press_over_library(self.window, Gdk.KEY_Escape)
+        self.assertIsNone(self._shown())
 
     def test_escape_with_the_covers_focused_hides_the_library(self):
         """A search left in the field is kept: the focus is elsewhere."""
         dialog = self._open()
-        dialog.present()
-        dialog.control_area.search_entry.set_text('night')
+        self._held(dialog, NORMAL_ZIP)
+        dialog.search()
+        dialog._search.set_text('night')
         dialog.book_area.grab_focus()
         pump()
-        self._press(dialog, Gdk.KEY_Escape, Gdk.ModifierType(0))
-        self.assertFalse(dialog.get_visible())
-        self.assertEqual('night', dialog.control_area.search_entry.get_text())
+        press_over_library(self.window, Gdk.KEY_Escape)
+        self.assertIsNone(self._shown())
+        self.assertEqual('night', dialog._search.get_text())
 
-    def _type_over_the_covers(self, dialog, keyval, state=0):
-        return dialog.book_area._key_press(
-            None, keyval, 0, Gdk.ModifierType(state))
+    def test_library_again_over_a_book_gives_the_pages_back(self):
+        library = self._open()
+        self.assertTrue(self.window.panel_has_keyboard())
+        self.window.toggle_library()
+        self.assertIsNone(self._shown())
+        self.assertIs(library, self._open())
 
-    def test_a_letter_typed_over_the_covers_begins_a_search(self):
-        """As a file manager does: the search field takes the focus and
-        the letter, and the next letters follow it there."""
-        dialog = self._open()
-        dialog.present()
-        dialog.book_area.grab_focus()
+    def test_the_book_read_moved_from_here_leaves_the_library_shown(self):
+        """Moving or renaming the book being read reopens it where it
+        went, and the book opened gave the pages back as one picked
+        from the covers does, in the middle of the reader's work on the
+        library."""
+        book = os.path.join(self.tmp_dir, 'read.zip')
+        shutil.copy(NORMAL_ZIP, book)
+        self.window.filehandler.open_file(book)
+        self.wait_for_pages()
+        self._open()
+        folder = os.path.join(self.tmp_dir, 'moved')
+        os.mkdir(folder)
+        moved = os.path.join(folder, 'read.zip')
+        self.window.file_actions.move_books([book], folder, self.window)
+        self.assertTrue(wait_for(
+            lambda: self.window.filehandler.file_loaded
+            and self.window.imagehandler.get_real_path() is not None
+            and self.window.imagehandler.get_real_path().startswith(folder)))
         pump()
-        entry = dialog.control_area.search_entry
-        self.assertEqual(Gdk.EVENT_STOP,
-                         self._type_over_the_covers(dialog, Gdk.KEY_n))
-        self.assertEqual('n', entry.get_text())
-        self.assertTrue(entry.has_focus()
-                        or dialog.get_focus().get_parent() is entry)
-        self.assertEqual(1, entry.get_position())
-        self.assertFalse(entry.get_selection_bounds())
-        # The books follow once the typing pauses.
-        self.assertIsNone(dialog.filter_string)
-        self.assertTrue(wait_for(lambda: dialog.filter_string == 'n',
-                                 seconds=3))
+        self.assertTrue(os.path.isfile(moved))
+        self.assertIsNotNone(self._shown())
 
-    def test_keys_that_are_not_letters_stay_with_the_covers(self):
-        dialog = self._open()
-        entry = dialog.control_area.search_entry
-        for keyval, state in ((Gdk.KEY_space, 0), (Gdk.KEY_Return, 0),
-                              (Gdk.KEY_Down, 0),
-                              (Gdk.KEY_a, Gdk.ModifierType.CONTROL_MASK),
-                              (Gdk.KEY_n, Gdk.ModifierType.ALT_MASK)):
-            with self.subTest(key=Gdk.keyval_name(keyval), state=state):
-                self.assertEqual(Gdk.EVENT_PROPAGATE,
-                                 self._type_over_the_covers(
-                                     dialog, keyval, state))
-        self.assertEqual('', entry.get_text())
-
-    def test_the_window_carries_the_three_areas(self):
-        dialog = self._open()
-        self.assertIsNotNone(dialog.book_area)
-        self.assertIsNotNone(dialog.collection_area)
-        self.assertIsNotNone(dialog.control_area)
-
-    def test_opening_it_again_brings_the_same_window_forward(self):
-        first = self._open()
-        second = self._open()
-        self.assertIs(first, second)
-        libraries = [window for window in Gtk.Window.list_toplevels()
-                     if isinstance(window, main_dialog._LibraryDialog)]
-        self.assertEqual(len(libraries), 1)
-
-    def test_closing_it_lets_the_next_call_build_another(self):
-        first = self._open()
-        main_dialog._close_dialog()
+    def test_a_panel_put_in_the_library_s_place_ends_the_asking(self):
+        """The archive editor shown over the library hides it, and the
+        library asked for before came back unasked over the book at the
+        next look at whether to show it - a preference changed, say."""
+        self._open()
+        self.window.show_editor()
         pump()
-        self.assertIsNone(main_dialog._dialog)
-        self.assertIsNot(self._open(), first)
+        self.assertIsNone(self._shown())
+        self.window.hide_editor()
+        pump()
+        self.window.update_library()
+        self.assertIsNone(self._shown())
+
+    def test_covers_behind_the_pages_are_drawn_anew_once_shown(self):
+        """Each step of a slider of Enhance image drew every cover anew
+        behind the pages, once the library had been shown: the view is
+        kept between showings."""
+        library = self._open()
+        self.window.toggle_library()
+        pump()
+        drawn = []
+        display = library.book_area.display_covers
+
+        def record(collection):
+            drawn.append(collection)
+            return display(collection)
+
+        with unittest.mock.patch.object(library.book_area,
+                                        'display_covers', record):
+            self.window.load_library_covers()
+            pump()
+            self.assertEqual([], drawn)
+            self.assertFalse(library.book_area._entries_reusable)
+            self._open()
+            self.assertTrue(drawn)
 
     def test_a_book_that_cannot_be_read_is_named_in_the_status_bar(self):
         dialog = self._open()
@@ -464,7 +532,7 @@ class LibraryDialogTest(_LibraryWindowTest):
         dialog.add_books([damaged])
         pump()
         self.assertIn('Could not add 1 book to the library: bad.cbz',
-                      dialog._statusbar.get_text())
+                      self._status())
 
     def test_a_closed_library_is_not_told_about_books_filed_later(self):
         """The cover view stayed subscribed to the backend, which outlives
@@ -489,7 +557,9 @@ class LibraryDialogTest(_LibraryWindowTest):
         added.assert_not_called()
 
     def _sidebar_width(self, dialog):
-        """What the collection sidebar asks for, at least and at most."""
+        """What the collection sidebar asks for, at least and at most,
+        shown."""
+        dialog._sidebar.change_state(GLib.Variant('b', True))
         return dialog.collection_area.measure(Gtk.Orientation.HORIZONTAL, -1)
 
     def test_the_sidebar_asks_for_room_to_draw_a_collection_name(self):
@@ -820,11 +890,11 @@ class FolderWatchTest(_LibraryWindowTest):
         self.assertEqual(
             "Added new book 'good.cbz' from folder '%s'. Could not add 1 "
             "book to the library: bad.cbz" % folder,
-            dialog._statusbar.get_text().strip())
+            self._status().strip())
         dialog._new_files_found([damaged], entry)
         pump()
         self.assertEqual('Could not add 1 book to the library: bad.cbz',
-                         dialog._statusbar.get_text().strip())
+                         self._status().strip())
 
     def test_a_book_that_cannot_be_added_is_passed_over_until_it_changes(self):
         folder = self._watched()
@@ -839,8 +909,8 @@ class FolderWatchTest(_LibraryWindowTest):
             dialog.set_status_message('')
             watchlist.scan_for_new_files()
             self.assertTrue(wait_for(
-                lambda: dialog._statusbar.get_text().strip(), seconds=10))
-            return dialog._statusbar.get_text().strip()
+                lambda: self._status().strip(), seconds=10))
+            return self._status().strip()
 
         refused = 'Could not add 1 book to the library: bad.cbz'
         self.assertEqual(refused, scanned())
@@ -897,21 +967,30 @@ class FolderWatchTest(_LibraryWindowTest):
         with unittest.mock.patch.object(watcher, '_scan') as scan:
             self._no_scan_after(folder, scan, lambda: self._arrive(folder))
 
-    def test_a_library_destroyed_without_close_stops_watching(self):
-        """_close_dialog() destroys the window without close().  A scan
-        still pending then ran on the closed database, during whatever
-        test came next on the CI's floors and Windows jobs (Tests
-        41211974279, Windows tests 41211974270), whose GLib reported a
-        copied book once more after the test that copied it."""
+    def test_a_scan_due_when_the_window_closes_does_not_run(self):
+        """Closing the window ends the library's work.  A scan still due
+        once ran on the closed database, during whatever test came next
+        on the CI's floors and Windows jobs, which then heard of a copied
+        book once more after the test that copied it: the library's own
+        window, gone since, could be destroyed without being closed."""
         folder = self._watched()
         dialog = self._open_watching((folder, False))
         watcher = dialog._watcher
-        with unittest.mock.patch.object(watcher, '_scan') as scan, \
-                unittest.mock.patch.object(folder_watcher, 'DELAY', 0.001):
-            # Due a millisecond on: a wait of 0 is no wait at all.
+        close_file = self.window.filehandler.close_file
+
+        def close_then_due():
+            # Closing the book turns the main loop, which runs whatever
+            # is due by then; due after it, the scan is the library's
+            # close to stop.
+            close_file()
             watcher._later()
-            main_dialog._close_dialog()
-            pump()
+
+        with unittest.mock.patch.object(watcher, '_scan') as scan, \
+                unittest.mock.patch.object(folder_watcher, 'DELAY', 0.001), \
+                unittest.mock.patch.object(self.window.filehandler,
+                                           'close_file', close_then_due):
+            # Due a millisecond on: a wait of 0 is no wait at all.
+            self.close_main_window()
             self.assertEqual([], watcher.folders)
             self.assertFalse(wait_for(lambda: scan.called, seconds=0.1))
 
@@ -1098,13 +1177,12 @@ class RemovedBookFocusTest(_LibraryWindowTest):
             paths.append(path)
         self._held(dialog, *paths)
         covers = dialog.book_area._covers
-        dialog.present()
         covers.grab_focus()
         pump()
         return dialog, covers
 
     def _assert_focus_in(self, dialog, covers):
-        focus = dialog.get_focus()
+        focus = self.window.get_focus()
         self.assertTrue(focus is not None and focus.is_ancestor(covers),
                         'the focus left the covers')
 
@@ -1235,7 +1313,7 @@ class ReadOnlyLibraryTest(_OneBookTest):
                 'attempt to write a readonly database'))
 
     def _status(self):
-        return self.dialog._statusbar.get_tooltip_text() or ''
+        return self._status_tip()
 
     def test_a_book_not_removed_says_so_and_stays(self):
         book = self._item().uid
@@ -1650,11 +1728,11 @@ class ReadingListTest(_LibraryWindowTest):
         setting the library's filter left the field empty, and a late
         search-changed, as a slow runner delivers, then read the field
         and took the filter away again."""
-        entry = self.dialog.control_area.search_entry
+        entry = self.dialog._search
         entry.set_text(text)
         entry.emit('activate')
 
-    def _shown(self):
+    def _order_shown(self):
         return ''.join(os.path.basename(path)[0]
                        for path in self.area.shown_paths())
 
@@ -1681,30 +1759,30 @@ class ReadingListTest(_LibraryWindowTest):
         return self.area._key_press(None, key, 0, Gdk.ModifierType.ALT_MASK)
 
     def test_books_nobody_placed_are_shown_by_their_paths(self):
-        self.assertEqual('1234', self._shown())
+        self.assertEqual('1234', self._order_shown())
         self.assertEqual({}, self.backend.get_book_positions(self.list))
 
     def test_a_cover_dropped_on_a_later_one_goes_after_it(self):
         self.assertTrue(self._drop([0], 2))
-        self.assertEqual('2314', self._shown())
+        self.assertEqual('2314', self._order_shown())
         self.assertEqual('2314', self._kept())
 
     def test_a_cover_dropped_on_an_earlier_one_goes_before_it(self):
         self.assertTrue(self._drop([3], 1))
-        self.assertEqual('1423', self._shown())
+        self.assertEqual('1423', self._order_shown())
 
     def test_several_covers_keep_their_order_among_themselves(self):
         self.assertTrue(self._drop([0, 2], 3))
-        self.assertEqual('2413', self._shown())
+        self.assertEqual('2413', self._order_shown())
 
     def test_a_cover_dropped_on_no_cover_goes_last(self):
         self.assertTrue(self._drop([1], -1))
-        self.assertEqual('1342', self._shown())
+        self.assertEqual('1342', self._order_shown())
 
     def test_the_covers_moved_stay_selected(self):
         self.area._covers.select_positions([0, 1])
         self.assertTrue(self._drop([0, 1], 3))
-        self.assertEqual('3412', self._shown())
+        self.assertEqual('3412', self._order_shown())
         self.assertEqual('12', self._selected())
 
     def test_a_cover_dropped_on_itself_stays(self):
@@ -1716,16 +1794,16 @@ class ReadingListTest(_LibraryWindowTest):
         self._drop([0], 3)
         self._show(constants.COLLECTION_ALL)
         self._show(self.list)
-        self.assertEqual('2341', self._shown())
+        self.assertEqual('2341', self._order_shown())
 
     def test_descending_shows_and_moves_the_other_way_round(self):
         self._drop([0], 3)
         prefs['lib sort order'] = constants.SORT_DESCENDING
         self.area.set_sort_order()
-        self.assertEqual('1432', self._shown())
+        self.assertEqual('1432', self._order_shown())
         # The first cover shown onto the third: after it, as shown.
         self.assertTrue(self._drop([0], 2))
-        self.assertEqual('4312', self._shown())
+        self.assertEqual('4312', self._order_shown())
         self.assertEqual('2134', self._kept())
 
     def test_under_a_filter_the_books_hidden_keep_their_places(self):
@@ -1735,17 +1813,17 @@ class ReadingListTest(_LibraryWindowTest):
             self.paths['2.zip'], os.path.join(self.tmp_dir, '2 other.zip'))
         self._search('other')
         self._show(self.list)
-        self.assertEqual('2', self._shown())
+        self.assertEqual('2', self._order_shown())
         self._search('')
         self._show(self.list)
         self._drop([3], 0)
-        self.assertEqual('4123', self._shown())
+        self.assertEqual('4123', self._order_shown())
         self._search('.zip')
         self._show(self.list)
         hidden = self.backend.get_book_by_path(
             os.path.join(self.tmp_dir, '2 other.zip')).id
         self.area.remove_books([hidden])
-        self.assertEqual('413', self._shown())
+        self.assertEqual('413', self._order_shown())
         # Onto the last cover shown; the hidden book stays between.
         self.assertTrue(self._drop([0], 2))
         self.assertEqual('1234', self._kept())
@@ -1754,14 +1832,14 @@ class ReadingListTest(_LibraryWindowTest):
         prefs['lib sort key'] = constants.SORT_NAME
         self.area.set_sort_order()
         self.assertFalse(self._drop([0], 2))
-        self.assertEqual('1234', self._shown())
+        self.assertEqual('1234', self._order_shown())
         self.assertEqual({}, self.backend.get_book_positions(self.list))
 
     def test_all_books_keep_no_order(self):
         self._show(constants.COLLECTION_ALL)
-        self.assertEqual('1234', self._shown())
+        self.assertEqual('1234', self._order_shown())
         self.assertFalse(self._drop([0], 2))
-        self.assertEqual('1234', self._shown())
+        self.assertEqual('1234', self._order_shown())
         self.assertEqual(
             [], self.backend.fetchall(
                 'select book from Contain where position is not null'))
@@ -1772,7 +1850,7 @@ class ReadingListTest(_LibraryWindowTest):
                     self.area._covers, 'position_at', return_value=2):
                 self.assertFalse(
                     self.area._books_dropped(None, value, 5.0, 5.0))
-        self.assertEqual('1234', self._shown())
+        self.assertEqual('1234', self._order_shown())
 
     def test_only_a_drag_from_this_program_is_taken_for_books(self):
         """A file manager offers its files as text as well, and that
@@ -1790,22 +1868,22 @@ class ReadingListTest(_LibraryWindowTest):
         self.backend.add_book(path, inner)
         self._show(self.list)
         # Nothing has a place yet, so every book goes by its path.
-        self.assertEqual('01234', self._shown())
+        self.assertEqual('01234', self._order_shown())
         self.assertTrue(self._drop([2], 1))
-        self.assertEqual('21340', self._shown())
+        self.assertEqual('21340', self._order_shown())
         self.assertFalse(self._drop([4], 0))
         # Dropped on it, a book of the list goes last among the list's.
         self.assertTrue(self._drop([0], 4))
-        self.assertEqual('13420', self._shown())
+        self.assertEqual('13420', self._order_shown())
 
     def test_alt_and_an_arrow_move_the_selected_cover_one_place(self):
         self.area._covers.select_only(1)
         self.assertEqual(Gdk.EVENT_STOP, self._alt(Gdk.KEY_Right))
-        self.assertEqual('1324', self._shown())
+        self.assertEqual('1324', self._order_shown())
         self.assertEqual('2', self._selected())
         self.assertEqual(Gdk.EVENT_STOP, self._alt(Gdk.KEY_Left))
         self.assertEqual(Gdk.EVENT_STOP, self._alt(Gdk.KEY_Left))
-        self.assertEqual('2134', self._shown())
+        self.assertEqual('2134', self._order_shown())
         self.assertEqual('2', self._selected())
 
     def test_the_keypad_arrows_move_it_too(self):
@@ -1813,9 +1891,9 @@ class ReadingListTest(_LibraryWindowTest):
         reader as ALT+Left and ALT+Right do, and moved no cover."""
         self.area._covers.select_only(1)
         self.assertEqual(Gdk.EVENT_STOP, self._alt(Gdk.KEY_KP_Right))
-        self.assertEqual('1324', self._shown())
+        self.assertEqual('1324', self._order_shown())
         self.assertEqual(Gdk.EVENT_STOP, self._alt(Gdk.KEY_KP_Left))
-        self.assertEqual('1234', self._shown())
+        self.assertEqual('1234', self._order_shown())
 
     def test_at_either_end_the_arrow_is_left_to_the_view(self):
         self.area._covers.select_only(0)
@@ -1830,28 +1908,28 @@ class ReadingListTest(_LibraryWindowTest):
         self.area.set_direction(Gtk.TextDirection.RTL)
         self.area._covers.select_only(1)
         self.assertEqual(Gdk.EVENT_STOP, self._alt(Gdk.KEY_Left))
-        self.assertEqual('1324', self._shown())
+        self.assertEqual('1324', self._order_shown())
 
     def test_an_arrow_alone_moves_nothing(self):
         self.area._covers.select_only(1)
         self.assertEqual(Gdk.EVENT_PROPAGATE, self.area._key_press(
             None, Gdk.KEY_Right, 0, Gdk.ModifierType(0)))
-        self.assertEqual('1234', self._shown())
+        self.assertEqual('1234', self._order_shown())
 
     def test_the_sort_menu_offers_the_order_by_hand(self):
         self._drop([0], 3)
         actions = self.area._popup_actions
         actions.change_action_state(
             'sort-key', GLib.Variant('i', constants.SORT_PATH))
-        self.assertEqual('1234', self._shown())
+        self.assertEqual('1234', self._order_shown())
         actions.change_action_state(
             'sort-key', GLib.Variant('i', constants.SORT_HAND))
         self.assertEqual(constants.SORT_HAND, prefs['lib sort key'])
-        self.assertEqual('2341', self._shown())
+        self.assertEqual('2341', self._order_shown())
 
     def test_next_archive_reads_the_list_in_its_order(self):
         self._drop([0], 3)
-        self.assertEqual('2341', self._shown())
+        self.assertEqual('2341', self._order_shown())
         handler = self.window.filehandler
 
         def reading(name):
@@ -1911,7 +1989,7 @@ class ChosenCoverShownTest(_OneBookTest):
         self.dialog.close()
         pump()
         with unittest.mock.patch.object(area, '_each_item') as looked:
-            main_dialog.library_backend.LibraryBackend().set_chosen_cover(
+            library_view.library_backend.LibraryBackend().set_chosen_cover(
                 self.path, None)
         looked.assert_not_called()
 
@@ -2024,37 +2102,36 @@ class BookInfoTest(_OneBookTest):
         covers.unselect_all()
         covers.select_only(0)
         pump()
-        return self.dialog.control_area
+
+    def _parts(self):
+        """What the status bar says of the books, part by part."""
+        return self._status().split(' · ')
 
     def _size(self):
         """The book's size, as GLib writes it in the machine's language."""
         return GLib.format_size(os.path.getsize(self.path))
 
     def test_an_unread_book_shows_its_name_folder_and_page_count(self):
-        info = self._select()
-        self.assertEqual('01-ZIP-Normal.zip', info._namelabel.get_text())
-        self.assertEqual(os.path.dirname(self.path),
-                         info._dirlabel.get_text())
-        self.assertEqual('4 pages, %s' % self._size(), info._filelabel.get_text())
-        self.assertTrue(info._open_button.get_sensitive())
+        self._select()
+        self.assertEqual(['01-ZIP-Normal.zip', '4 pages, %s' % self._size(),
+                          os.path.dirname(self.path)], self._parts())
 
     def test_the_size_is_written_as_everywhere_else(self):
         # It was the only size MComix wrote in MiB whatever the file:
         # a book of 1,344 bytes read "0.0 MiB".
-        info = self._select()
-        self.assertTrue(info._filelabel.get_text().endswith(
+        self._select()
+        self.assertTrue(self._parts()[1].endswith(
             GLib.format_size(os.path.getsize(self.path))))
 
     def test_a_book_left_part_read_shows_the_page_it_was_left_on(self):
         self._left_on(2)
-        info = self._select()
-        self.assertEqual('Page 2/4, %s' % self._size(),
-                         info._filelabel.get_text())
+        self._select()
+        self.assertEqual('Page 2/4, %s' % self._size(), self._parts()[1])
 
     def test_a_book_read_to_the_end_says_when_it_was_finished(self):
         self._left_on(4)
-        info = self._select()
-        self.assertTrue(info._filelabel.get_text().startswith(
+        self._select()
+        self.assertTrue(self._parts()[1].startswith(
             '4 pages, %s, Finished reading on ' % self._size()))
 
     def test_several_books_selected_are_summed_up(self):
@@ -2068,32 +2145,27 @@ class BookInfoTest(_OneBookTest):
         covers = self.dialog.book_area._covers
         covers.selection.select_all()
         pump()
-        info = self.dialog.control_area
-        self.assertEqual('2 books', info._namelabel.get_text())
-        self.assertEqual('8 pages, %s' % GLib.format_size(
-            2 * os.path.getsize(self.path)), info._filelabel.get_text())
-        self.assertEqual('Started: 0, finished: 1', info._dirlabel.get_text())
-        self.assertTrue(info._open_button.get_sensitive())
+        self.assertEqual(['2 books', '8 pages, %s' % GLib.format_size(
+            2 * os.path.getsize(self.path)), 'Started: 0, finished: 1'],
+            self._parts())
 
     def test_selecting_nothing_tells_what_was_read_of_the_books_shown(self):
-        """Upstream feature request 46: with no book selected, the box
+        """Upstream feature request 46: with no book selected, the line
         speaks for the books on show rather than standing empty."""
-        info = self._select()
+        self._select()
         self.dialog.book_area._covers.unselect_all()
         pump()
-        self.assertEqual('1 book', info._namelabel.get_text())
-        self.assertEqual('Started: 0, finished: 0', info._filelabel.get_text())
-        self.assertEqual('Pages read: 0', info._dirlabel.get_text())
-        self.assertFalse(info._open_button.get_sensitive())
+        self.assertEqual(['1 book', 'Started: 0, finished: 0',
+                          'Pages read: 0'], self._parts())
 
     def test_a_book_left_part_read_counts_as_started_with_its_pages(self):
         self._left_on(3)
-        info = self.dialog.control_area
         self.dialog.book_area._covers.unselect_all()
-        info.update_info([])
-        self.assertEqual('Started: 1, finished: 0', info._filelabel.get_text())
-        self.assertTrue(info._dirlabel.get_text().startswith(
-            'Pages read: 3, last read on '), info._dirlabel.get_text())
+        self.dialog.update_info([])
+        parts = self._parts()
+        self.assertEqual('Started: 1, finished: 0', parts[1])
+        self.assertTrue(parts[2].startswith('Pages read: 3, last read on '),
+                        parts[2])
 
     def test_only_the_books_asked_about_are_counted(self):
         """The recent table holds every book read; the box speaks for
@@ -2107,14 +2179,14 @@ class BookInfoTest(_OneBookTest):
         books the choice beside the search field shows as Started and
         as Finished, where a finished book used to count in both."""
         self._left_on(4)
-        info = self.dialog.control_area
-        info.update_info([])
-        self.assertEqual('Started: 0, finished: 1', info._filelabel.get_text())
+        self.dialog.update_info([])
+        parts = self._parts()
+        self.assertEqual('Started: 0, finished: 1', parts[1])
         states = backend_types.ReadState
         for state, books in ((states.STARTED, 0), (states.FINISHED, 1)):
             self.assertEqual(books, len(
                 backend_types.DefaultCollection.get_books(None, state)))
-        self.assertTrue(info._dirlabel.get_text().startswith('Pages read: 4,'))
+        self.assertTrue(parts[2].startswith('Pages read: 4,'))
 
 
 class OpenFromLibraryTest(_LibraryWindowTest):
@@ -2149,9 +2221,9 @@ class OpenFromLibraryTest(_LibraryWindowTest):
         pump()
         open_it(dialog.book_area)
         opened.set()
-        self.assertFalse(dialog.get_visible())
+        self.assertTrue(wait_for(lambda: self._shown() is None, seconds=10))
 
-        main_dialog.open_dialog(None, self.window)
+        self.assertIs(dialog, self._open())
         self._covers_drawn(dialog)
 
     def test_a_cover_double_clicked_while_drawing(self):
@@ -2182,7 +2254,7 @@ class OpenBookSelectedTest(_LibraryWindowTest):
             others.append(path)
         for path in (others[0], NORMAL_ZIP, others[1]):
             self.assertTrue(dialog.backend.add_book(path))
-        main_dialog._close_dialog()
+        self.window.leave_library()
         return NORMAL_ZIP, others
 
     def _selected_paths(self, dialog):
@@ -2190,7 +2262,7 @@ class OpenBookSelectedTest(_LibraryWindowTest):
         return [covers.get_item(position).path
                 for position in covers.get_selected_positions()]
 
-    def _shown(self, dialog):
+    def _three_shown(self, dialog):
         covers = dialog.book_area._covers
         self.assertTrue(wait_for(
             lambda: covers.model.get_n_items() == 3))
@@ -2199,7 +2271,7 @@ class OpenBookSelectedTest(_LibraryWindowTest):
     def test_selected_as_the_library_opens(self):
         open_book, others = self._books()
         dialog = self._open_all()
-        self._shown(dialog)
+        self._three_shown(dialog)
         self.assertEqual([open_book], self._selected_paths(dialog))
         # The covers shown again, as a change of the screen's scale
         # shows them, keep it selected.
@@ -2216,7 +2288,7 @@ class OpenBookSelectedTest(_LibraryWindowTest):
         other = os.path.join(self.tmp_dir, 'other name.zip')
         os.link(held, other)
         self.assertTrue(dialog.backend.add_book(held))
-        main_dialog._close_dialog()
+        self.window.leave_library()
         with unittest.mock.patch.object(
                 self.window.filehandler, 'book_identity',
                 return_value=other):
@@ -2230,7 +2302,7 @@ class OpenBookSelectedTest(_LibraryWindowTest):
     def test_a_cover_the_reader_selects_ends_it(self):
         open_book, others = self._books()
         dialog = self._open_all()
-        self._shown(dialog)
+        self._three_shown(dialog)
         dialog.book_area._covers.select_only(
             dialog.book_area.shown_paths().index(others[0]))
         dialog.book_area.display_covers(constants.COLLECTION_ALL)
@@ -2239,13 +2311,11 @@ class OpenBookSelectedTest(_LibraryWindowTest):
     def test_selected_as_the_library_is_shown_again(self):
         open_book, others = self._books()
         dialog = self._open_all()
-        self._shown(dialog)
+        self._three_shown(dialog)
         dialog.book_area._covers.select_only(
             dialog.book_area.shown_paths().index(others[1]))
-        dialog.set_visible(False)
-        main_dialog.open_dialog(None, self.window)
-        pump()
-        self.assertIs(main_dialog._dialog, dialog)
+        self.window.leave_library()
+        self.assertIs(dialog, self._open())
         self.assertEqual([open_book], self._selected_paths(dialog))
 
     def test_with_no_book_open_the_book_closed_last_is_selected(self):
@@ -2253,7 +2323,7 @@ class OpenBookSelectedTest(_LibraryWindowTest):
         self.window.filehandler.close_file()
         pump()
         dialog = self._open_all()
-        self._shown(dialog)
+        self._three_shown(dialog)
         self.assertEqual([open_book], self._selected_paths(dialog))
 
 
@@ -2277,7 +2347,6 @@ class OpenAsByHandTest(_OneBookTest):
         # Without the covers shown, Next and Previous book walk the
         # book's folder in natural order.
         self.assertIsNone(self._open_with(Gdk.ModifierType.CONTROL_MASK))
-        self.assertFalse(self.dialog.get_visible())
 
     def test_enter_still_opens_it_among_the_covers_shown(self):
         area = self.dialog.book_area
@@ -2415,7 +2484,7 @@ class ShowInFolderTest(_OneBookTest):
         given = launcher.new.call_args.args[0]
         self.assertEqual(self.path, given.get_path())
         opened = launcher.new.return_value.open_containing_folder
-        self.assertIs(self.dialog, opened.call_args.args[0])
+        self.assertIs(self.window, opened.call_args.args[0])
 
     def test_it_is_offered_for_one_book_alone(self):
         area = self.dialog.book_area
@@ -2542,7 +2611,7 @@ class OpenWithTest(_OneBookTest):
         pump()
         self._popup()
         self.area._popup_actions.activate_action('open-with-0', None)
-        self.assertIn('no such program', self.dialog._statusbar.get_text())
+        self.assertIn('no such program', self._status())
 
 
 class AddBooksTest(_LibraryWindowTest):
@@ -2572,10 +2641,17 @@ class AddBooksTest(_LibraryWindowTest):
         return dialog
 
     def _drop(self, dialog):
+        """Drop the book's file on the row of the collection shown."""
         files = types.SimpleNamespace(
             get_files=lambda: [Gio.File.new_for_path(self.path)])
-        self.assertTrue(dialog.book_area._drag_data_received(
-            None, files, 0, 0))
+        area = dialog.collection_area
+        shown = area.get_current_collection()
+        row = next(row for row in area._list.each_stored_row()
+                   if row.collection == shown)
+        with unittest.mock.patch.object(
+                area._list, 'drop_at',
+                return_value=(row, area._list.DROP_INTO)):
+            self.assertTrue(area._files_dropped(None, files, 0, 0))
         self._wait_for_book(dialog)
 
     def _wait_for_book(self, dialog):
@@ -2670,7 +2746,7 @@ class NewBooksMessageTest(MComixTest):
 
         library = _Library()
         entry = types.SimpleNamespace(collection=None, directory='/comics')
-        main_dialog._LibraryDialog._new_files_found(
+        library_view.LibraryView._new_files_found(
             library, ['/comics/%d.cbz' % n for n in range(count)], entry)
         return library.message
 
@@ -2736,7 +2812,7 @@ class AddCollectionTest(_LibraryWindowTest):
         dialog.backend.add_collection('Shelf')
         self._add('Shelf')
         self.assertEqual(['Shelf'], self._names(dialog))
-        self.assertIn('already exists', dialog._statusbar.get_text())
+        self.assertIn('already exists', self._status())
 
 
 class CollectionMenuTest(_LibraryWindowTest):
@@ -2766,17 +2842,17 @@ class CollectionMenuTest(_LibraryWindowTest):
             ' select name, ?, pages, format, size from book where path = ?',
             (other, path))
         dialog.collection_area._clean_collection()
-        asked, = prompts_over(dialog)
+        asked, = prompts_over(dialog.window)
         self.assertIsNotNone(dialog.backend.get_book_by_path(other))
         asked.response(Response.OK)
         pump()
         self.assertIsNone(dialog.backend.get_book_by_path(other))
         self.assertIsNotNone(dialog.backend.get_book_by_path(path))
         self.assertEqual('Joined 1 book with the book of its file.',
-                         dialog._statusbar.get_tooltip_text())
+                         self._status_tip())
         # Once joined, nothing is left to ask about.
         dialog.collection_area._clean_collection()
-        self.assertEqual([], prompts_over(dialog))
+        self.assertEqual([], prompts_over(dialog.window))
 
     def test_clean_up_keeps_the_books_of_a_drive_not_connected_and_says_so(
             self):
@@ -2795,7 +2871,7 @@ class CollectionMenuTest(_LibraryWindowTest):
         self.assertEqual(
             'Removed 0 books from the library. Kept 1 book whose folder'
             ' is not there, as on a drive not connected.',
-            dialog._statusbar.get_tooltip_text())
+            self._status_tip())
 
     def test_renaming_takes_the_name_without_its_spaces(self):
         dialog = self._open()
@@ -2811,7 +2887,7 @@ class CollectionMenuTest(_LibraryWindowTest):
         box = self._id(dialog, 'Box')
         dialog.collection_area._rename_answered(Response.OK, box, 'Shelf')
         self.assertEqual('Box', dialog.backend.get_collection_name(box))
-        self.assertIn('already exists', dialog._statusbar.get_text())
+        self.assertIn('already exists', self._status())
 
     def test_a_collection_name_is_shown_as_typed_whatever_it_holds(self):
         # The tree's names are Pango markup: one that holds markup's own
@@ -2835,7 +2911,7 @@ class CollectionMenuTest(_LibraryWindowTest):
                                         return_value=False):
             dialog.collection_area._duplicate_collection()
         self.assertIn('Could not duplicate collection.',
-                      dialog._statusbar.get_text())
+                      self._status())
 
 
 class RelocateBooksTest(_LibraryWindowTest):
@@ -2945,7 +3021,7 @@ class RelocateBooksTest(_LibraryWindowTest):
         self.assertEqual(book.id, backend.get_book_by_path(new_a).id)
         self.assertIsNotNone(backend.get_book_by_path(new_b))
         self.assertEqual([book.id], backend.get_books_in_collection(shelf))
-        self.assertIn('Books relocated: 2', self.dialog._statusbar.get_text())
+        self.assertIn('Books relocated: 2', self._status())
         self.assertEqual([new_b],
                          [bookmark._path for bookmark in store.get_bookmarks()])
         self.assertTrue(page_marks.marked(new_a, 'p02.jpg', page_marks.SKIP))

@@ -22,10 +22,13 @@ from mcomix.library import backend as backend_module
 
 class _StubLibrary(Gtk.Window):
 
-    """Enough of _LibraryDialog for the progress dialog to sit on."""
+    """Enough of the library view for the progress dialog to sit on."""
 
     def __init__(self, library_backend):
         super().__init__()
+        #: The window questions are asked over: the library view's
+        #: is the main window, this stub stands in for both.
+        self.window = self
         self.backend = library_backend
         self.messages = []
 

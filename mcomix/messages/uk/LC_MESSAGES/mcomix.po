@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -247,16 +247,6 @@ msgstr "Зображення"
 msgid "Comment files"
 msgstr "Файли коментарів"
 
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! Не вдалося зберегти архів %(archivefile)s: %(error)s"
-
-msgid "The new archive could not be saved!"
-msgstr "Не можу зберегти новий архів!"
-
-msgid "The original files have not been removed."
-msgstr "Оригінальні файли не були видалені."
-
 msgid "Undo all"
 msgstr "Скасувати все"
 
@@ -264,7 +254,9 @@ msgstr "Скасувати все"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "Скасувати все також скасує %d змін, зроблених у головному вікні до відкриття редактора."
+msgstr ""
+"Скасувати все також скасує %d змін, зроблених у головному вікні до відкриття "
+"редактора."
 
 msgid "_Keep them"
 msgstr "Зали_шити"
@@ -272,43 +264,11 @@ msgstr "Зали_шити"
 msgid "Save as a ZIP archive"
 msgstr "Зберегти як архів ZIP"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "Закрити книгу з незбереженими змінами?"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr ""
-"У книзі є зміни, яких немає в жодному архіві. Вони втратяться разом із "
-"книгою."
-
-msgid "_Go on editing"
-msgstr "_Продовжити редагування"
-
-msgid "_Close the book"
-msgstr "_Закрити книгу"
-
 msgid "Enhance image"
 msgstr "Покращення зображення"
 
-msgid "R_eset"
-msgstr "_Скинути"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "Показати сторінки такими, як вони є, без покращень."
-
-msgid "_Revert"
-msgstr "Від_новити"
-
-msgid "Go back to the saved values."
-msgstr "Повернутися до збережених значень."
-
-msgid "_Save"
-msgstr "З_берегти"
-
-msgid "Save the selected values as default for future files."
-msgstr "Зберегти вибрані значення як типові для наступних файлів."
-
-msgid "_OK"
-msgstr "_Гаразд"
+msgid "Close"
+msgstr "Закрити"
 
 msgid "_Logarithmic scale"
 msgstr "_Логарифмічна шкала"
@@ -351,6 +311,24 @@ msgstr "_Інвертувати кольори зображення"
 msgid "Invert (negate) image colors."
 msgstr "Інвертує (обертає) кольори зображення."
 
+msgid "R_eset"
+msgstr "_Скинути"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "Показати сторінки такими, як вони є, без покращень."
+
+msgid "_Revert"
+msgstr "Від_новити"
+
+msgid "Go back to the saved values."
+msgstr "Повернутися до збережених значень."
+
+msgid "_Save"
+msgstr "З_берегти"
+
+msgid "Save the selected values as default for future files."
+msgstr "Зберегти вибрані значення як типові для наступних файлів."
+
 msgid "A file of that name is there already."
 msgstr "Файл із такою назвою вже там є."
 
@@ -384,6 +362,20 @@ msgstr "Автоматично обертати зображення згідн�
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "Не вдалося обернути «%s»"
+
+msgid "Close the book with changes that are not saved?"
+msgstr "Закрити книгу з незбереженими змінами?"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr ""
+"У книзі є зміни, яких немає в жодному архіві. Вони втратяться разом із "
+"книгою."
+
+msgid "_Go on editing"
+msgstr "_Продовжити редагування"
+
+msgid "_Close the book"
+msgstr "_Закрити книгу"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -423,6 +415,16 @@ msgid ""
 msgstr ""
 "Його записала інша програма. Збереження замінить його книгою в тому вигляді, "
 "в якому її показує MComix, і те, що змінила та програма, буде втрачено."
+
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! Не вдалося зберегти архів %(archivefile)s: %(error)s"
+
+msgid "The new archive could not be saved!"
+msgstr "Не можу зберегти новий архів!"
+
+msgid "The original files have not been removed."
+msgstr "Оригінальні файли не були видалені."
 
 #, python-format
 msgid "Saved as %s"
@@ -944,9 +946,6 @@ msgstr "Копіювати"
 msgid "Refresh"
 msgstr "Оновити"
 
-msgid "Close"
-msgstr "Закрити"
-
 msgid "Quit"
 msgstr "Вийти"
 
@@ -1045,6 +1044,9 @@ msgstr "Швидкість анімації: %s"
 
 msgid "SLIDESHOW"
 msgstr "СЛАЙДШОУ"
+
+msgid "_OK"
+msgstr "_Гаразд"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Під час відкриття недочитаної книжки:"
@@ -3209,9 +3211,6 @@ msgstr "! Не вдалося виконати пошук нових книжо�
 msgid "Open among its fol_der's books"
 msgstr "Відкрити серед книг його ка_талогу"
 
-msgid "Open _without closing library"
-msgstr "Відкрити _без закриття бібліотеки"
-
 msgid "Open in a new w_indow"
 msgstr "Відкрити _у новому вікні"
 
@@ -3223,6 +3222,9 @@ msgstr "Позначити як _непрочитане"
 
 msgid "_Add…"
 msgstr "_Додати…"
+
+msgid "Watch list…"
+msgstr "Список спостереження…"
 
 msgid "R_ename"
 msgstr "Пере_йменувати"
@@ -3508,41 +3510,6 @@ msgstr "Будь ласка введіть ім’я для нової коле�
 msgid "A collection by that name already exists."
 msgstr "Колекція з таким ім’ям вже існує."
 
-msgid "_Search:"
-msgstr "_Пошук:"
-
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Показувати лише ті книжки, в повному шляху яких є вказаний текст. Пошук не "
-"враховує  регістр."
-
-msgid "Unread"
-msgstr "Непрочитано"
-
-msgid "Started"
-msgstr "Розпочато"
-
-msgid "Finished"
-msgstr "Дочитано"
-
-msgid "_Watch list"
-msgstr "_Список спостереження"
-
-msgid "Open the watchlist management dialog."
-msgstr "Відкриває вікно керування списком спостереження."
-
-msgid "_Open list"
-msgstr "Відкрити ви_брані"
-
-msgid "Open the selected book."
-msgstr "Відкрити обрану книгу."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "Дочитано %(date)s о %(time)s"
-
 msgid "The same file"
 msgstr "Той самий файл"
 
@@ -3648,28 +3615,6 @@ msgstr[2] ""
 "об'єднання лишаються шляхи, додані першими, з колекціями обох і сторінкою, "
 "прочитаною пізніше."
 
-msgid "Scanning for new books…"
-msgstr "Пошук нових книжок…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Додано нову книжку «%(bookname)s» з каталогу «%(directory)s»."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Додано нових книжок: %(count)d з каталогу «%(directory)s»."
-msgstr[1] "Додано нових книжок: %(count)d з каталогу «%(directory)s»."
-msgstr[2] "Додано нових книжок: %(count)d з каталогу «%(directory)s»."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "У каталозі «%s» нових книжок не знайдено."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "Книжок із новим розташуванням: %d"
-
 msgid "Relocate books?"
 msgstr "Вказати нове розташування книжок?"
 
@@ -3689,8 +3634,56 @@ msgstr "Тепер вони в:"
 msgid "Select a Folder"
 msgstr "Вибір каталогу"
 
-msgid "The library holds no books yet. Add some in the library window."
-msgstr "У бібліотеці ще немає книг. Додайте їх у вікні бібліотеки."
+msgid "Show sidebar"
+msgstr "Показати бічну панель"
+
+msgid "The library holds no books yet."
+msgstr "У бібліотеці ще немає книг."
+
+msgid "_Watch list…"
+msgstr "_Список спостереження…"
+
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
+msgstr ""
+"Показувати лише ті книжки, в повному шляху яких є вказаний текст. Пошук не "
+"враховує  регістр."
+
+msgid "Unread"
+msgstr "Непрочитано"
+
+msgid "Started"
+msgstr "Розпочато"
+
+msgid "Finished"
+msgstr "Дочитано"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "Дочитано %(date)s о %(time)s"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "Книжок із новим розташуванням: %d"
+
+msgid "Scanning for new books…"
+msgstr "Пошук нових книжок…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr "Додано нову книжку «%(bookname)s» з каталогу «%(directory)s»."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "Додано нових книжок: %(count)d з каталогу «%(directory)s»."
+msgstr[1] "Додано нових книжок: %(count)d з каталогу «%(directory)s»."
+msgstr[2] "Додано нових книжок: %(count)d з каталогу «%(directory)s»."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "У каталозі «%s» нових книжок не знайдено."
 
 msgid "Library watch list"
 msgstr "Список спостереження бібліотеки"
@@ -3703,6 +3696,30 @@ msgstr "З підкаталогами"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#~ msgid "Show side_bar"
+#~ msgstr "Показати _бічну панель"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "Відкрити _без закриття бібліотеки"
+
+#~ msgid "_Search:"
+#~ msgstr "_Пошук:"
+
+#~ msgid "_Watch list"
+#~ msgstr "_Список спостереження"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "Відкриває вікно керування списком спостереження."
+
+#~ msgid "_Open list"
+#~ msgstr "Відкрити ви_брані"
+
+#~ msgid "Open the selected book."
+#~ msgstr "Відкрити обрану книгу."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr "У бібліотеці ще немає книг. Додайте їх у вікні бібліотеки."
 
 #~ msgid "A_pply"
 #~ msgstr "Заст_осувати"

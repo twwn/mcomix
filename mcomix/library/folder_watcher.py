@@ -1,9 +1,9 @@
-"""The watched folders, watched while the library window is open.
+"""The watched folders, watched from the first showing of the library on.
 
 A scan of the watch list ran when the library was opened, and by hand;
 a book copied into a watched folder while the library was on screen
-appeared only at the next one.  While the library is open, and the scan
-at its opening is on, the folders are watched for files now: a book
+appeared only at the next one.  Once the library has been shown, with
+the scan at its first showing on, the folders are watched for files: a book
 that has arrived - written and closed, or moved in - or gone - deleted
 or moved out - starts the same scan, a moment after the last of a
 batch, which adds, follows and removes books as it does.

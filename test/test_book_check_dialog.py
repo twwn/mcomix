@@ -14,7 +14,7 @@ from gi.repository import Gtk
 from . import (children, damage_member, get_testfile_path, label_texts,
                line_art_png, pump, refuse_passwords, stop_on_the_second,
                wait_for)
-from .test_library_dialog import _LibraryWindowTest
+from .test_library import _LibraryWindowTest
 from mcomix.dialog import Response
 from mcomix.library import book_check
 from mcomix.library import book_check_dialog

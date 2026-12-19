@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -250,16 +250,6 @@ msgstr "Vaizdai"
 msgid "Comment files"
 msgstr "Komentuoti failus"
 
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! Nepavyko išsaugoti archyvo %(archivefile)s: %(error)s"
-
-msgid "The new archive could not be saved!"
-msgstr "Naujo archyvo išsaugoti nepavyko!"
-
-msgid "The original files have not been removed."
-msgstr "Pradiniai failai nepašalinti."
-
 msgid "Undo all"
 msgstr "Atšaukti viską"
 
@@ -267,7 +257,9 @@ msgstr "Atšaukti viską"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "Atšaukti viską atšaukia ir %d pakeitimus, kuriuos pagrindiniame lange atlikote prieš atidarant redaktorių."
+msgstr ""
+"Atšaukti viską atšaukia ir %d pakeitimus, kuriuos pagrindiniame lange "
+"atlikote prieš atidarant redaktorių."
 
 msgid "_Keep them"
 msgstr "_Palikti"
@@ -275,43 +267,11 @@ msgstr "_Palikti"
 msgid "Save as a ZIP archive"
 msgstr "Įrašyti kaip ZIP archyvą"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "Uždaryti knygą su neišsaugotais pakeitimais?"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr ""
-"Knyga turi pakeitimų, kurių joks archyvas neturi. Jie prarasis kartu su "
-"knyga."
-
-msgid "_Go on editing"
-msgstr "_Tęsti redagavimą"
-
-msgid "_Close the book"
-msgstr "_Užverti knygą"
-
 msgid "Enhance image"
 msgstr "Pagerinti vaizdą"
 
-msgid "R_eset"
-msgstr "_Nulinti"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "Rodyti puslapius tokius, kokie yra, be pagerinimų."
-
-msgid "_Revert"
-msgstr "Atsta_tyti"
-
-msgid "Go back to the saved values."
-msgstr "Grįžti prie įrašytų reikšmių."
-
-msgid "_Save"
-msgstr "Į_rašyti"
-
-msgid "Save the selected values as default for future files."
-msgstr "Išsaugoti pasirinktas reikšmes kaip numatytąsias kitiems failams."
-
-msgid "_OK"
-msgstr "_Gerai"
+msgid "Close"
+msgstr "Uždaryti"
 
 msgid "_Logarithmic scale"
 msgstr "_Logaritminė skalė"
@@ -354,6 +314,24 @@ msgstr "_Invertuoti paveikslėlio spalvas"
 msgid "Invert (negate) image colors."
 msgstr "Invertuoja (neigia) paveikslėlio spalvas."
 
+msgid "R_eset"
+msgstr "_Nulinti"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "Rodyti puslapius tokius, kokie yra, be pagerinimų."
+
+msgid "_Revert"
+msgstr "Atsta_tyti"
+
+msgid "Go back to the saved values."
+msgstr "Grįžti prie įrašytų reikšmių."
+
+msgid "_Save"
+msgstr "Į_rašyti"
+
+msgid "Save the selected values as default for future files."
+msgstr "Išsaugoti pasirinktas reikšmes kaip numatytąsias kitiems failams."
+
 msgid "A file of that name is there already."
 msgstr "Failas tokiu pavadinimu ten jau yra."
 
@@ -386,6 +364,20 @@ msgstr "Automatiškai sukti paveikslėlius pagal jų metaduomenis"
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "Nepavyko pasukti „%s“"
+
+msgid "Close the book with changes that are not saved?"
+msgstr "Uždaryti knygą su neišsaugotais pakeitimais?"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr ""
+"Knyga turi pakeitimų, kurių joks archyvas neturi. Jie prarasis kartu su "
+"knyga."
+
+msgid "_Go on editing"
+msgstr "_Tęsti redagavimą"
+
+msgid "_Close the book"
+msgstr "_Užverti knygą"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -424,6 +416,16 @@ msgid ""
 msgstr ""
 "Jį įrašė kita programa. Įrašant jis pakeičiamas knyga tokia, kokią rodo "
 "MComix, o tai, ką pakeitė ta programa, prarandama."
+
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! Nepavyko išsaugoti archyvo %(archivefile)s: %(error)s"
+
+msgid "The new archive could not be saved!"
+msgstr "Naujo archyvo išsaugoti nepavyko!"
+
+msgid "The original files have not been removed."
+msgstr "Pradiniai failai nepašalinti."
 
 #, python-format
 msgid "Saved as %s"
@@ -945,9 +947,6 @@ msgstr "Kopijuoti"
 msgid "Refresh"
 msgstr "Atnaujinti"
 
-msgid "Close"
-msgstr "Uždaryti"
-
 msgid "Quit"
 msgstr "Išeiti"
 
@@ -1046,6 +1045,9 @@ msgstr "Animacijos greitis: %s"
 
 msgid "SLIDESHOW"
 msgstr "SKAIDRIŲ RODYMAS"
+
+msgid "_OK"
+msgstr "_Gerai"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Atveriant neperskaitytą iki galo knygą:"
@@ -3199,9 +3201,6 @@ msgstr "! Nepavyko ieškoti naujų knygų: %s"
 msgid "Open among its fol_der's books"
 msgstr "Atverti _tarp jo aplanko knygų"
 
-msgid "Open _without closing library"
-msgstr "Atverti _neuždarant bibliotekos"
-
 msgid "Open in a new w_indow"
 msgstr "Atverti nau_jame lange"
 
@@ -3213,6 +3212,9 @@ msgstr "Ž_ymėti kaip neperskaitytą"
 
 msgid "_Add…"
 msgstr "_Pridėti…"
+
+msgid "Watch list…"
+msgstr "Stebimų sąrašas…"
 
 msgid "R_ename"
 msgstr "P_ervadinti"
@@ -3498,41 +3500,6 @@ msgstr "Įveskite naujos kolekcijos pavadinimą."
 msgid "A collection by that name already exists."
 msgstr "Kolekcija tokiu pavadinimu jau yra."
 
-msgid "_Search:"
-msgstr "_Ieškoti:"
-
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Rodyti tik tas knygas, kurių visame kelyje yra nurodyta teksto eilutė. "
-"Paieška neskiria didžiųjų ir mažųjų raidžių."
-
-msgid "Unread"
-msgstr "Neperskaityta"
-
-msgid "Started"
-msgstr "Pradėta"
-
-msgid "Finished"
-msgstr "Perskaityta"
-
-msgid "_Watch list"
-msgstr "_Stebimų sąrašas"
-
-msgid "Open the watchlist management dialog."
-msgstr "Atveria stebimų sąrašo tvarkymo langą."
-
-msgid "_Open list"
-msgstr "Atverti _pasirinktas"
-
-msgid "Open the selected book."
-msgstr "Atverti pasirinktą knygą."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "Perskaityta %(date)s %(time)s"
-
 msgid "The same file"
 msgstr "Tas pats failas"
 
@@ -3638,28 +3605,6 @@ msgstr[2] ""
 "lieka pirmiau pridėti keliai, su abiejų rinkiniais ir vėliau skaitytu "
 "puslapiu."
 
-msgid "Scanning for new books…"
-msgstr "Ieškoma naujų knygų…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Pridėta nauja knyga „%(bookname)s“ iš aplanko „%(directory)s“."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Pridėta naujų knygų: %(count)d iš aplanko „%(directory)s“."
-msgstr[1] "Pridėta naujų knygų: %(count)d iš aplanko „%(directory)s“."
-msgstr[2] "Pridėta naujų knygų: %(count)d iš aplanko „%(directory)s“."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Aplanke '%s' nebuvo rasta naujų knygų."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "Knygų su nauja vieta: %d"
-
 msgid "Relocate books?"
 msgstr "Nurodyti naują knygų vietą?"
 
@@ -3679,8 +3624,56 @@ msgstr "Dabar jos yra aplanke:"
 msgid "Select a Folder"
 msgstr "Pasirinkite aplanką"
 
-msgid "The library holds no books yet. Add some in the library window."
-msgstr "Bibliotekoje dar nėra knygų. Pridėkite jų bibliotekos lange."
+msgid "Show sidebar"
+msgstr "Rodyti šoninę juostą"
+
+msgid "The library holds no books yet."
+msgstr "Bibliotekoje dar nėra knygų."
+
+msgid "_Watch list…"
+msgstr "_Stebimų sąrašas…"
+
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
+msgstr ""
+"Rodyti tik tas knygas, kurių visame kelyje yra nurodyta teksto eilutė. "
+"Paieška neskiria didžiųjų ir mažųjų raidžių."
+
+msgid "Unread"
+msgstr "Neperskaityta"
+
+msgid "Started"
+msgstr "Pradėta"
+
+msgid "Finished"
+msgstr "Perskaityta"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "Perskaityta %(date)s %(time)s"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "Knygų su nauja vieta: %d"
+
+msgid "Scanning for new books…"
+msgstr "Ieškoma naujų knygų…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr "Pridėta nauja knyga „%(bookname)s“ iš aplanko „%(directory)s“."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "Pridėta naujų knygų: %(count)d iš aplanko „%(directory)s“."
+msgstr[1] "Pridėta naujų knygų: %(count)d iš aplanko „%(directory)s“."
+msgstr[2] "Pridėta naujų knygų: %(count)d iš aplanko „%(directory)s“."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Aplanke '%s' nebuvo rasta naujų knygų."
 
 msgid "Library watch list"
 msgstr "Bibliotekos stebimų sąrašas"
@@ -3693,6 +3686,30 @@ msgstr "Su poaplankiais"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "Show side_bar"
+#~ msgstr "R_odyti šoninę juostą"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "Atverti _neuždarant bibliotekos"
+
+#~ msgid "_Search:"
+#~ msgstr "_Ieškoti:"
+
+#~ msgid "_Watch list"
+#~ msgstr "_Stebimų sąrašas"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "Atveria stebimų sąrašo tvarkymo langą."
+
+#~ msgid "_Open list"
+#~ msgstr "Atverti _pasirinktas"
+
+#~ msgid "Open the selected book."
+#~ msgstr "Atverti pasirinktą knygą."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr "Bibliotekoje dar nėra knygų. Pridėkite jų bibliotekos lange."
 
 #~ msgid "A_pply"
 #~ msgstr "_Pritaikyti"

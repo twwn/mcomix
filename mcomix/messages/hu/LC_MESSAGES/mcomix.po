@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -245,16 +245,6 @@ msgstr "Képek"
 msgid "Comment files"
 msgstr "Megjegyzésfájlok"
 
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! Nem sikerült menteni a(z) %(archivefile)s archívumot: %(error)s"
-
-msgid "The new archive could not be saved!"
-msgstr "Nem lehet elmenteni az új arhívumot!"
-
-msgid "The original files have not been removed."
-msgstr "Az eredeti fájlok megmaradtak."
-
 msgid "Undo all"
 msgstr "Az összes visszavonása"
 
@@ -262,7 +252,9 @@ msgstr "Az összes visszavonása"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "Az összes visszavonása a szerkesztő megnyitása előtt a főablakban végzett %d módosítást is visszavonja."
+msgstr ""
+"Az összes visszavonása a szerkesztő megnyitása előtt a főablakban végzett %d "
+"módosítást is visszavonja."
 
 msgid "_Keep them"
 msgstr "Meg_tartás"
@@ -270,44 +262,11 @@ msgstr "Meg_tartás"
 msgid "Save as a ZIP archive"
 msgstr "Mentés Zip archívumként"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "Bezárja a könyvet a nem mentett módosításokkal?"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr ""
-"A könyvben olyan módosítások vannak, amelyeket egyetlen archívum sem "
-"tartalmaz. A könyvvel együtt vesznek el."
-
-msgid "_Go on editing"
-msgstr "_Szerkesztés folytatása"
-
-msgid "_Close the book"
-msgstr "Könyv _bezárása"
-
 msgid "Enhance image"
 msgstr "Kép kiemelése"
 
-msgid "R_eset"
-msgstr "_Nullázás"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "Az oldalak megjelenítése úgy, ahogy vannak, javítás nélkül."
-
-msgid "_Revert"
-msgstr "_Visszaállítás"
-
-msgid "Go back to the saved values."
-msgstr "Vissza a mentett értékekhez."
-
-msgid "_Save"
-msgstr "M_entés"
-
-msgid "Save the selected values as default for future files."
-msgstr ""
-"A kiválasztott értékek mentése alapértelmezettként a további fájlokhoz."
-
-msgid "_OK"
-msgstr "_OK"
+msgid "Close"
+msgstr "Bezárás"
 
 msgid "_Logarithmic scale"
 msgstr "_Logaritmikus skála"
@@ -349,6 +308,25 @@ msgstr "A kép színeinek _invertálása"
 msgid "Invert (negate) image colors."
 msgstr "Invertálja (negálja) a kép színeit."
 
+msgid "R_eset"
+msgstr "_Nullázás"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "Az oldalak megjelenítése úgy, ahogy vannak, javítás nélkül."
+
+msgid "_Revert"
+msgstr "_Visszaállítás"
+
+msgid "Go back to the saved values."
+msgstr "Vissza a mentett értékekhez."
+
+msgid "_Save"
+msgstr "M_entés"
+
+msgid "Save the selected values as default for future files."
+msgstr ""
+"A kiválasztott értékek mentése alapértelmezettként a további fájlokhoz."
+
 msgid "A file of that name is there already."
 msgstr "Már van ott ilyen nevű fájl."
 
@@ -382,6 +360,20 @@ msgstr "A képek automatikus forgatása a metaadataik szerint"
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "Nem sikerült elforgatni: „%s”"
+
+msgid "Close the book with changes that are not saved?"
+msgstr "Bezárja a könyvet a nem mentett módosításokkal?"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr ""
+"A könyvben olyan módosítások vannak, amelyeket egyetlen archívum sem "
+"tartalmaz. A könyvvel együtt vesznek el."
+
+msgid "_Go on editing"
+msgstr "_Szerkesztés folytatása"
+
+msgid "_Close the book"
+msgstr "Könyv _bezárása"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -421,6 +413,16 @@ msgid ""
 msgstr ""
 "Egy másik program írta. A mentés lecseréli a könyvre úgy, ahogy az MComix "
 "mutatja, és elvész, amit az a program módosított."
+
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! Nem sikerült menteni a(z) %(archivefile)s archívumot: %(error)s"
+
+msgid "The new archive could not be saved!"
+msgstr "Nem lehet elmenteni az új arhívumot!"
+
+msgid "The original files have not been removed."
+msgstr "Az eredeti fájlok megmaradtak."
 
 #, python-format
 msgid "Saved as %s"
@@ -939,9 +941,6 @@ msgstr "Másolás"
 msgid "Refresh"
 msgstr "Frissítés"
 
-msgid "Close"
-msgstr "Bezárás"
-
 msgid "Quit"
 msgstr "Kilépés"
 
@@ -1042,6 +1041,9 @@ msgstr "Animáció sebessége: %s"
 
 msgid "SLIDESHOW"
 msgstr "Diavetítés"
+
+msgid "_OK"
+msgstr "_OK"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Félbehagyott könyv megnyitásakor:"
@@ -3214,9 +3216,6 @@ msgstr "! Nem sikerült új könyveket keresni: %s"
 msgid "Open among its fol_der's books"
 msgstr "Megnyitás a mappá_ja könyvei között"
 
-msgid "Open _without closing library"
-msgstr "Megnyitás a könyvtár _bezárása nélkül"
-
 msgid "Open in a new w_indow"
 msgstr "Megnyitás _új ablakban"
 
@@ -3228,6 +3227,9 @@ msgstr "Megjelölés olvasatla_nként"
 
 msgid "_Add…"
 msgstr "Hozzá_adás…"
+
+msgid "Watch list…"
+msgstr "Figyelt mappák…"
 
 msgid "R_ename"
 msgstr "_Átnevezés"
@@ -3510,41 +3512,6 @@ msgstr "Adja meg az új gyűjtemény nevét."
 msgid "A collection by that name already exists."
 msgstr "A megadott nevű gyűjtemény már létezik."
 
-msgid "_Search:"
-msgstr "_Keresés:"
-
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Csak azokat a könyveket jeleníti meg, melyek a teljes elérési útvonalukban "
-"tartalmazzák a megadott szövegrészt. A keresés nem kisbetű/nagybetű érzékeny."
-
-msgid "Unread"
-msgstr "Olvasatlan"
-
-msgid "Started"
-msgstr "Elkezdve"
-
-msgid "Finished"
-msgstr "Befejezve"
-
-msgid "_Watch list"
-msgstr "_Figyelt mappák"
-
-msgid "Open the watchlist management dialog."
-msgstr "Megnyitja a figyelt mappák kezelőablakát."
-
-msgid "_Open list"
-msgstr "Kijelöltek _megnyitása"
-
-msgid "Open the selected book."
-msgstr "A kiválasztott könyv megnyitása."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "Elolvasva ekkor: %(date)s, %(time)s"
-
 msgid "The same file"
 msgstr "Ugyanaz a fájl"
 
@@ -3643,27 +3610,6 @@ msgstr[1] ""
 "egyesítés megtartja az elsőként hozzáadott útvonalakat, mindkettő "
 "gyűjteményeivel és a később olvasott oldallal."
 
-msgid "Scanning for new books…"
-msgstr "Új könyvek keresése…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Új könyv hozzáadva: „%(bookname)s” a(z) „%(directory)s” mappából."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "%(count)d új könyv hozzáadva a(z) „%(directory)s” mappából."
-msgstr[1] "%(count)d új könyv hozzáadva a(z) „%(directory)s” mappából."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Nem található új könyv a(z) „%s” mappában."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "Új helyre követett könyvek: %d"
-
 msgid "Relocate books?"
 msgstr "Megadja a könyvek új helyét?"
 
@@ -3684,8 +3630,55 @@ msgstr "Most itt vannak:"
 msgid "Select a Folder"
 msgstr "Egy mappa kiválasztása"
 
-msgid "The library holds no books yet. Add some in the library window."
-msgstr "A könyvtárban még nincsenek könyvek. A könyvtár ablakában adhat hozzá."
+msgid "Show sidebar"
+msgstr "Oldalsáv megjelenítése"
+
+msgid "The library holds no books yet."
+msgstr "A könyvtárban még nincsenek könyvek."
+
+msgid "_Watch list…"
+msgstr "_Figyelt mappák…"
+
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
+msgstr ""
+"Csak azokat a könyveket jeleníti meg, melyek a teljes elérési útvonalukban "
+"tartalmazzák a megadott szövegrészt. A keresés nem kisbetű/nagybetű érzékeny."
+
+msgid "Unread"
+msgstr "Olvasatlan"
+
+msgid "Started"
+msgstr "Elkezdve"
+
+msgid "Finished"
+msgstr "Befejezve"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "Elolvasva ekkor: %(date)s, %(time)s"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "Új helyre követett könyvek: %d"
+
+msgid "Scanning for new books…"
+msgstr "Új könyvek keresése…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr "Új könyv hozzáadva: „%(bookname)s” a(z) „%(directory)s” mappából."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "%(count)d új könyv hozzáadva a(z) „%(directory)s” mappából."
+msgstr[1] "%(count)d új könyv hozzáadva a(z) „%(directory)s” mappából."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Nem található új könyv a(z) „%s” mappában."
 
 msgid "Library watch list"
 msgstr "A könyvtár figyelt mappái"
@@ -3698,6 +3691,31 @@ msgstr "Almappákkal együtt"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "Show side_bar"
+#~ msgstr "Ol_dalsáv megjelenítése"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "Megnyitás a könyvtár _bezárása nélkül"
+
+#~ msgid "_Search:"
+#~ msgstr "_Keresés:"
+
+#~ msgid "_Watch list"
+#~ msgstr "_Figyelt mappák"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "Megnyitja a figyelt mappák kezelőablakát."
+
+#~ msgid "_Open list"
+#~ msgstr "Kijelöltek _megnyitása"
+
+#~ msgid "Open the selected book."
+#~ msgstr "A kiválasztott könyv megnyitása."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr ""
+#~ "A könyvtárban még nincsenek könyvek. A könyvtár ablakában adhat hozzá."
 
 #~ msgid "A_pply"
 #~ msgstr "_Alkalmaz"

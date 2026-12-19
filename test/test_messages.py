@@ -401,7 +401,7 @@ class DialogMnemonicTest(MComixTest):
         'file chooser, opening': ('_Cancel', '_Open'),
         'file chooser, saving': ('_Cancel', '_Save'),
         'library file chooser': ('_Cancel', '_Add'),
-        'library control area': ('_Search:', '_Watch list', '_Open list'),
+        'library, empty': ('_Add…', '_Watch list…'),
         'watch list': ('_Scan now', '_Close', '_Add', '_Remove',
                        'Automatically scan for new books when library is'
                        ' _opened'),

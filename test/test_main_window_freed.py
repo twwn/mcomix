@@ -18,8 +18,10 @@ from . import (MComixTest, NORMAL_ZIP, close_a_main_window, collect_garbage,
                pump, wait_for)
 from .test_dialog_freed import _holders
 
+from mcomix import constants
 from mcomix import edit_panel
 from mcomix import main
+from mcomix.library import view as library_view
 
 
 class MainWindowFreedTest(MComixTest):
@@ -83,6 +85,21 @@ class MainWindowFreedTest(MComixTest):
             window.actiongroup.get_action('enhance_image').activate()
             pump()
         self.assertFreedOnClose(NORMAL_ZIP, enhanced)
+
+    def test_a_window_whose_library_was_shown_over_a_book(self):
+        """The library is a panel the window keeps once made, with a
+        worker thread that draws its covers, which the window stops as
+        it closes."""
+        def shown(window):
+            window.actiongroup.get_action('library').activate()
+            pump()
+            library = window.panel_shown(library_view.LibraryView)
+            library.add_books([NORMAL_ZIP])
+            library.book_area.display_covers(constants.COLLECTION_ALL)
+            covers = library.book_area._covers
+            self.assertTrue(wait_for(lambda: any(covers.each_item())),
+                            'the book never showed')
+        self.assertFreedOnClose(NORMAL_ZIP, shown)
 
     def test_the_title_bar_is_left_to_the_window(self):
         # On Windows GTK draws the title bar itself, in a header bar it

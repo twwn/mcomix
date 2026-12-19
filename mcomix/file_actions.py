@@ -1540,7 +1540,7 @@ class FileActions:
             page, member = place[0]
             self._window.filehandler.open_file(
                 moved[0] if moved else path, page, keep_fileprovider=True,
-                start_member=stored.get(member or '', member))
+                start_member=stored.get(member or '', member), picked=False)
 
         begin(path, written,
               lambda run: self.before_closing(lambda: release(run)),
@@ -1904,7 +1904,8 @@ class FileActions:
         if nearest is None:
             self._window.filehandler.close_file()
         else:
-            self._window.filehandler.open_file(nearest, keep_fileprovider=True)
+            self._window.filehandler.open_file(nearest, keep_fileprovider=True,
+                                               picked=False)
         self._file_deleted(path)
 
     def _file_deleted(self, path: str) -> None:
@@ -2063,7 +2064,7 @@ class FileActions:
 
     def _forget_deleted_book(self, path: str) -> None:
         """Take the book at <path> out of the library, the file being gone,
-        and its cover out of an open library window and the shelf, which
+        and its cover out of the library shown or kept, which
         went on showing it.
 
         Without a word: what the library holds about a book is a record
@@ -2381,7 +2382,8 @@ class FileActions:
         # A loose image works out its own page from the file it is
         # opened on; only an archive has to be told which one to show.
         self._window.filehandler.open_file(target, page if in_archive else 0,
-                                           keep_fileprovider=listed)
+                                           keep_fileprovider=listed,
+                                           picked=False)
         # Opening the book closed it first, which wrote the page being
         # read back under the path the file no longer has.
         self._window.filehandler.last_read_page.clear_page(current_file)

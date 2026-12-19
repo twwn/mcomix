@@ -421,6 +421,24 @@ class MigratePreferencesTest(MComixTest):
                 self.assertNotIn('keep archive format when saving', prefs)
                 self.assertNotIn('zip when saving', prefs)
 
+    def test_the_collection_shown_without_a_book_is_the_library_s(self) -> None:
+        """The covers shown while no book is open became the library,
+        whose separate window kept a collection of its own: the one the
+        covers showed, seen at every start, is the one kept, "Recent"
+        where none was picked there."""
+        for shelf, read in ((constants.COLLECTION_BOOKMARKS,
+                             constants.COLLECTION_BOOKMARKS),
+                            (None, None)):
+            with self.subTest(shelf=shelf):
+                self._write({_FORMAT_VERSION_KEY: 13,
+                             'shelf collection': shelf,
+                             'last library collection':
+                                 constants.COLLECTION_ALL})
+                prefs['last library collection'] = constants.COLLECTION_ALL
+                preferences.read_preferences_file()
+                self.assertEqual(read, prefs['last library collection'])
+                self.assertNotIn('shelf collection', prefs)
+
     def test_a_version_that_is_not_a_number_is_taken_as_the_oldest(self) -> None:
         """The version comes out of the file like everything else in it,
         so it can be anything a hand edit or a half-written file left

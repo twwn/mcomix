@@ -25,7 +25,7 @@ from mcomix.dialog import Response
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from mcomix.library import main_dialog
+    from mcomix.library import view
 
 
 class WatchListDialog(Dialog):
@@ -33,9 +33,9 @@ class WatchListDialog(Dialog):
 
     RESPONSE_SCANNOW = 1000
 
-    def __init__(self, library: "main_dialog._LibraryDialog") -> None:
+    def __init__(self, library: "view.LibraryView") -> None:
         super().__init__(
-            title=_("Library watch list"), transient_for=library,
+            title=_("Library watch list"), transient_for=library.window,
             destroy_with_parent=True, modal=True)
         self.add_buttons(_('_Scan now'), WatchListDialog.RESPONSE_SCANNOW,
                          _('_Close'), Response.CLOSE)

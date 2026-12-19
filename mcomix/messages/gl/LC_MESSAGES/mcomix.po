@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -244,16 +244,6 @@ msgstr "Imaxes"
 msgid "Comment files"
 msgstr "Ficheiros de comentarios"
 
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! Non foi posible gardar o arquivo %(archivefile)s: %(error)s"
-
-msgid "The new archive could not be saved!"
-msgstr "O novo arquivo non puido ser gravado!"
-
-msgid "The original files have not been removed."
-msgstr "Os arquivos orixinais non foron eliminados."
-
 msgid "Undo all"
 msgstr "Desfacer todo"
 
@@ -261,7 +251,9 @@ msgstr "Desfacer todo"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "Desfacer todo tamén desfai %d dos cambios que a xanela principal fixo antes de abrir o editor."
+msgstr ""
+"Desfacer todo tamén desfai %d dos cambios que a xanela principal fixo antes "
+"de abrir o editor."
 
 msgid "_Keep them"
 msgstr "_Conservalas"
@@ -269,43 +261,11 @@ msgstr "_Conservalas"
 msgid "Save as a ZIP archive"
 msgstr "Gardar como arquivo ZIP"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "Pechar o libro con cambios sen gardar?"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr "O libro ten cambios que ningún arquivo contén. Perderanse co libro."
-
-msgid "_Go on editing"
-msgstr "_Seguir editando"
-
-msgid "_Close the book"
-msgstr "_Fechar o libro"
-
 msgid "Enhance image"
 msgstr "Mellorar imaxe"
 
-msgid "R_eset"
-msgstr "Res_tablecer"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "Amosar as páxinas tal como son, sen melloras."
-
-msgid "_Revert"
-msgstr "_Recuperar"
-
-msgid "Go back to the saved values."
-msgstr "Volver aos valores gardados."
-
-msgid "_Save"
-msgstr "_Gardar"
-
-msgid "Save the selected values as default for future files."
-msgstr ""
-"Gardar os valores escollidos como predeterminados para os vindeiros "
-"ficheiros."
-
-msgid "_OK"
-msgstr "_Aceptar"
+msgid "Close"
+msgstr "Pechar"
 
 msgid "_Logarithmic scale"
 msgstr "Escala _logarítmica"
@@ -348,6 +308,26 @@ msgstr "_Inverter as cores da imaxe"
 msgid "Invert (negate) image colors."
 msgstr "Inverte (nega) as cores da imaxe."
 
+msgid "R_eset"
+msgstr "Res_tablecer"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "Amosar as páxinas tal como son, sen melloras."
+
+msgid "_Revert"
+msgstr "_Recuperar"
+
+msgid "Go back to the saved values."
+msgstr "Volver aos valores gardados."
+
+msgid "_Save"
+msgstr "_Gardar"
+
+msgid "Save the selected values as default for future files."
+msgstr ""
+"Gardar os valores escollidos como predeterminados para os vindeiros "
+"ficheiros."
+
 msgid "A file of that name is there already."
 msgstr "Xa existe un ficheiro con ese nome."
 
@@ -381,6 +361,18 @@ msgstr "Xirar automaticamente as imaxes segundo os seus metadatos"
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "Non foi posible xirar «%s»"
+
+msgid "Close the book with changes that are not saved?"
+msgstr "Pechar o libro con cambios sen gardar?"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr "O libro ten cambios que ningún arquivo contén. Perderanse co libro."
+
+msgid "_Go on editing"
+msgstr "_Seguir editando"
+
+msgid "_Close the book"
+msgstr "_Fechar o libro"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -419,6 +411,16 @@ msgid ""
 msgstr ""
 "Outro programa escribiuno. Gardar substitúeo polo libro tal como o mostra "
 "MComix, e pérdese o que cambiou ese programa."
+
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! Non foi posible gardar o arquivo %(archivefile)s: %(error)s"
+
+msgid "The new archive could not be saved!"
+msgstr "O novo arquivo non puido ser gravado!"
+
+msgid "The original files have not been removed."
+msgstr "Os arquivos orixinais non foron eliminados."
 
 #, python-format
 msgid "Saved as %s"
@@ -935,9 +937,6 @@ msgstr "Copiar"
 msgid "Refresh"
 msgstr "Actualizar"
 
-msgid "Close"
-msgstr "Pechar"
-
 msgid "Quit"
 msgstr "Saír"
 
@@ -1035,6 +1034,9 @@ msgstr "Velocidade da animación: %s"
 
 msgid "SLIDESHOW"
 msgstr "Presentación de imaxes"
+
+msgid "_OK"
+msgstr "_Aceptar"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Ao abrir un libro lido a medias:"
@@ -3188,9 +3190,6 @@ msgstr "! Non foi posible buscar libros novos: %s"
 msgid "Open among its fol_der's books"
 msgstr "Abrir entre os libros do se_u directorio"
 
-msgid "Open _without closing library"
-msgstr "Abrir _sen pechar a biblioteca"
-
 msgid "Open in a new w_indow"
 msgstr "Abrir nunha nova _xanela"
 
@@ -3202,6 +3201,9 @@ msgstr "Marcar como non l_ido"
 
 msgid "_Add…"
 msgstr "Enga_dir…"
+
+msgid "Watch list…"
+msgstr "Lista de vixilancia…"
 
 msgid "R_ename"
 msgstr "R_enomear"
@@ -3479,41 +3481,6 @@ msgstr "Por favor, introduza o nome da nova colección."
 msgid "A collection by that name already exists."
 msgstr "Unha colección con ese nome xa existe."
 
-msgid "_Search:"
-msgstr "_Buscar:"
-
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Mostrar só os libros que teñan o texto especificado no seu roteiro completo. "
-"A busca non diferencia entre letras maiúsculas e minúsculas."
-
-msgid "Unread"
-msgstr "Non lidos"
-
-msgid "Started"
-msgstr "Comezados"
-
-msgid "Finished"
-msgstr "Rematados"
-
-msgid "_Watch list"
-msgstr "Lista de _vixilancia"
-
-msgid "Open the watchlist management dialog."
-msgstr "Abre o diálogo de xestión da lista de vixilancia."
-
-msgid "_Open list"
-msgstr "Abrir a _selección"
-
-msgid "Open the selected book."
-msgstr "Abrir o libro seleccionado."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "Rematouse de ler o %(date)s ás %(time)s"
-
 msgid "The same file"
 msgstr "O mesmo ficheiro"
 
@@ -3612,27 +3579,6 @@ msgstr[1] ""
 "biblioteca. Ao unilos consérvanse as rutas engadidas primeiro, coas "
 "coleccións de ambos e a páxina lida máis tarde."
 
-msgid "Scanning for new books…"
-msgstr "Buscando libros novos…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Engadiuse o libro novo «%(bookname)s» do directorio «%(directory)s»."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Engadíronse %(count)d libros novos do directorio «%(directory)s»."
-msgstr[1] "Engadíronse %(count)d libros novos do directorio «%(directory)s»."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Non se atopou ningún libro novo no directorio «%s»."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "Libros recolocados: %d"
-
 msgid "Relocate books?"
 msgstr "Recolocar os libros?"
 
@@ -3653,9 +3599,55 @@ msgstr "Agora están en:"
 msgid "Select a Folder"
 msgstr "Seleccione un directorio"
 
-msgid "The library holds no books yet. Add some in the library window."
+msgid "Show sidebar"
+msgstr "Mostrar barra lateral"
+
+msgid "The library holds no books yet."
+msgstr "A biblioteca aínda non ten libros."
+
+msgid "_Watch list…"
+msgstr "Lista de _vixilancia…"
+
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
 msgstr ""
-"A biblioteca aínda non ten libros. Engada algúns na xanela da biblioteca."
+"Mostrar só os libros que teñan o texto especificado no seu roteiro completo. "
+"A busca non diferencia entre letras maiúsculas e minúsculas."
+
+msgid "Unread"
+msgstr "Non lidos"
+
+msgid "Started"
+msgstr "Comezados"
+
+msgid "Finished"
+msgstr "Rematados"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "Rematouse de ler o %(date)s ás %(time)s"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "Libros recolocados: %d"
+
+msgid "Scanning for new books…"
+msgstr "Buscando libros novos…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr "Engadiuse o libro novo «%(bookname)s» do directorio «%(directory)s»."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "Engadíronse %(count)d libros novos do directorio «%(directory)s»."
+msgstr[1] "Engadíronse %(count)d libros novos do directorio «%(directory)s»."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Non se atopou ningún libro novo no directorio «%s»."
 
 msgid "Library watch list"
 msgstr "Lista de vixilancia da biblioteca"
@@ -3668,6 +3660,31 @@ msgstr "Con subdirectorios"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Buscar automaticamente libros novos ao _abrir a biblioteca"
+
+#~ msgid "Show side_bar"
+#~ msgstr "Mostrar _barra lateral"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "Abrir _sen pechar a biblioteca"
+
+#~ msgid "_Search:"
+#~ msgstr "_Buscar:"
+
+#~ msgid "_Watch list"
+#~ msgstr "Lista de _vixilancia"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "Abre o diálogo de xestión da lista de vixilancia."
+
+#~ msgid "_Open list"
+#~ msgstr "Abrir a _selección"
+
+#~ msgid "Open the selected book."
+#~ msgstr "Abrir o libro seleccionado."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr ""
+#~ "A biblioteca aínda non ten libros. Engada algúns na xanela da biblioteca."
 
 #~ msgid "A_pply"
 #~ msgstr "_Aplicar"

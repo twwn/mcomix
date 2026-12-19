@@ -62,7 +62,7 @@ from mcomix import theme
 from mcomix.archive import archive_base
 from mcomix.archive import password as archive_password
 from mcomix.dialog import Response
-from mcomix.library import backend, main_dialog
+from mcomix.library import backend, view as library_view
 from mcomix.preferences import prefs
 
 
@@ -7366,7 +7366,6 @@ class StartUpOptionsTest(MComixTest):
         return self.window
 
     def _close(self):
-        main_dialog._close_dialog()
         if self.window.slideshow.is_running():
             self.window.actiongroup.get_action('slideshow').activate()
         self.close_main_window()
@@ -7454,7 +7453,18 @@ class StartUpOptionsTest(MComixTest):
 
     def test_the_library_can_be_asked_for_at_start(self):
         self._start(show_library=True)
-        self.assertIsNotNone(main_dialog.get_dialog())
+        self.assertIsNotNone(
+            self.window.panel_shown(library_view.LibraryView))
+
+    def test_the_library_asked_for_at_start_stays_over_the_book(self):
+        """"mcomix -l book.cbz", or the library opened at start over the
+        book read last: the book, still being read as the library was
+        shown, gave the pages their place back once it was open."""
+        self._start(open_path=NORMAL_ZIP, show_library=True)
+        self.assertTrue(wait_for(lambda: self.window.filehandler.file_loaded))
+        pump()
+        self.assertIsNotNone(
+            self.window.panel_shown(library_view.LibraryView))
 
     def test_the_preferences_that_are_toggles_are_shown_on(self):
         for preference in ('stretch', 'invert smart scroll',

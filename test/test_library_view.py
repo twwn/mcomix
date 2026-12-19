@@ -1,4 +1,5 @@
-"""The library's covers in the main window, while no book is open."""
+"""The library as a view of the main window: shown while no book is
+open and over one, its covers, keys and search."""
 
 import datetime
 import os
@@ -18,11 +19,38 @@ from mcomix import constants
 from mcomix import keybindings
 from mcomix.library import backend
 from mcomix.library import book_area
-from mcomix.library import shelf
+from mcomix.library import view as library_view
 from mcomix.preferences import prefs
 
 
-class _ShelfWindowTest(MainWindowLaterTest):
+def press(window, keyval, state=Gdk.ModifierType(0)):
+    """Press the key that types <keyval> unshifted, with <state> held,
+    in <window>."""
+    keycode, typed = key_typed(window, keyval, state)
+    return window.event_handler.key_press_event(
+        _Controller(), typed, keycode, state)
+
+
+def press_over_library(window, keyval, state=Gdk.ModifierType(0)):
+    """Press the key that types <keyval> as GTK hands it over with the
+    keyboard in the library <window> shows: to the window first; where
+    the window lets it go by, to the covers, if they have it; and what
+    they leave, to the library, which hands it to the window's shortcuts
+    after all."""
+    keycode, typed = key_typed(window, keyval, state)
+    found = window.panel_shown(library_view.LibraryView)
+    answer = press(window, keyval, state)
+    if answer == Gdk.EVENT_PROPAGATE and window.panel_has_keyboard():
+        focus = window.get_focus()
+        on_covers = focus is not None and focus.is_ancestor(found.book_area)
+        if (not on_covers
+                or found.book_area._key_press(_Controller(), typed, keycode,
+                                              state) == Gdk.EVENT_PROPAGATE):
+            found._key_left(_Controller(), typed, keycode, state)
+    return answer
+
+
+class _ViewWindowTest(MainWindowLaterTest):
 
     """A main window of its own, with two books to show."""
 
@@ -41,8 +69,8 @@ class _ShelfWindowTest(MainWindowLaterTest):
         return self.window
 
     def _shown(self):
-        """The Shelf, if the window shows one."""
-        found = self.window.built_panel(shelf.Shelf)
+        """The library view, if the window shows one."""
+        found = self.window.built_panel(library_view.LibraryView)
         return found if found is not None and found.get_visible() else None
 
     def _has_pages(self):
@@ -55,35 +83,21 @@ class _ShelfWindowTest(MainWindowLaterTest):
 
     def _press(self, keyval, state=Gdk.ModifierType(0)):
         """Press the key that types <keyval> unshifted, with <state> held."""
-        keycode, typed = self._key(keyval, state)
-        return self.window.event_handler.key_press_event(
-            _Controller(), typed, keycode, state)
+        return press(self.window, keyval, state)
 
     def _press_over_covers(self, keyval, state=Gdk.ModifierType(0)):
-        """Press the key that types <keyval> as GTK hands it over with the
-        keyboard on the covers: to the window first; where the window
-        lets it go by, to the covers; and what they leave, to the Shelf,
-        which hands it to the window's shortcuts after all."""
-        keycode, typed = self._key(keyval, state)
-        found = self._shown()
-        answer = self._press(keyval, state)
-        if (answer == Gdk.EVENT_PROPAGATE
-                and self.window.panel_has_keyboard()
-                and found.book_area._key_press(_Controller(), typed, keycode,
-                                               state) == Gdk.EVENT_PROPAGATE):
-            found._key_left(_Controller(), typed, keycode, state)
-        return answer
+        return press_over_library(self.window, keyval, state)
 
 
-class ShelfTest(_ShelfWindowTest):
+class LibraryViewTest(_ViewWindowTest):
 
     def test_a_window_without_a_book_shows_every_book(self):
         for path in self.books:
             backend.LibraryBackend().add_book(path)
         self._window()
         found = self._shown()
-        self.assertIsInstance(found, shelf.Shelf)
-        self.assertEqual(constants.COLLECTION_ALL, found._collection)
+        self.assertIsInstance(found, library_view.LibraryView)
+        self.assertEqual(constants.COLLECTION_ALL, found.collection_area.get_current_collection())
         self.assertTrue(found.book_area.get_visible())
         self.assertFalse(found._empty.get_visible())
         self.assertCountEqual(self.books, found.book_area.shown_paths())
@@ -97,7 +111,7 @@ class ShelfTest(_ShelfWindowTest):
             constants.COLLECTION_RECENT)
         self._window()
         found = self._shown()
-        self.assertEqual(constants.COLLECTION_RECENT, found._collection)
+        self.assertEqual(constants.COLLECTION_RECENT, found.collection_area.get_current_collection())
         self.assertEqual([self.books[1]], found.book_area.shown_paths())
 
     def test_the_menu_offers_the_bookmarked_books(self):
@@ -108,7 +122,7 @@ class ShelfTest(_ShelfWindowTest):
         self.assertIn(('Bookmarks', constants.COLLECTION_BOOKMARKS),
                       self._menu_collections(found))
         found.activate_action(
-            'shelf.collection',
+            'library.collection',
             GLib.Variant('i', constants.COLLECTION_BOOKMARKS))
         self.assertEqual([], found.book_area.shown_paths())
         # A bookmark made meanwhile is seen at once.
@@ -128,11 +142,12 @@ class ShelfTest(_ShelfWindowTest):
                 area._popup_actions.lookup_action(action).get_enabled(),
                 action)
 
-    def test_books_with_errors_are_collected_and_shown_on_the_shelf(self):
+    def test_books_with_errors_are_collected_and_shown(self):
         """The space-saving commands and the check of the books offer to
-        collect the books they could not read, as in the library window.
-        The shelf has no list of collections to draw that in, and the
-        collecting stopped on it with an AttributeError."""
+        collect the books they could not read in a collection, which the
+        library then shows.  Over the main window's covers, which had no
+        list of collections then, the collecting stopped with an
+        AttributeError."""
         for path in self.books:
             backend.LibraryBackend().add_book(path)
         self._window()
@@ -142,16 +157,17 @@ class ShelfTest(_ShelfWindowTest):
         collection = backend.LibraryBackend().get_collection_by_name(
             'Books with errors')
         self.assertIsNotNone(collection)
-        self.assertEqual(collection.id, found.get_current_collection())
-        self.assertEqual(collection.id, prefs['shelf collection'])
+        self.assertEqual(collection.id, found.collection_area.get_current_collection())
+        self.assertEqual(collection.id, prefs['last library collection'])
         self.assertEqual(self.books[:1], found.book_area.shown_paths())
         self.assertEqual(self.books[:1], [
             item.path for item in found.book_area._selected_items()])
 
-    def test_duplicates_collected_from_the_shelf_are_no_stop(self):
+    def test_duplicates_collected_from_the_covers_are_no_stop(self):
         """The duplicate search's window tells the library it filed the
-        books it found, for the library window's list of collections;
-        on the shelf that ended in an AttributeError."""
+        books it found, for its list of collections.  Over the main
+        window's covers, which had no such list then, that ended in an
+        AttributeError."""
         for path in self.books:
             backend.LibraryBackend().add_book(path)
         self._window()
@@ -177,8 +193,8 @@ class ShelfTest(_ShelfWindowTest):
                 for index in range(model.get_n_items())]
 
     def test_the_menu_picks_the_collection_shown_and_it_is_kept(self):
-        """The shelf has no list of collections beside it, so its
-        covers' menu is where another is picked."""
+        """The list of collections beside the covers is hidden at
+        first; the covers' menu picks another too."""
         library = backend.LibraryBackend()
         for path in self.books:
             library.add_book(path)
@@ -191,48 +207,53 @@ class ShelfTest(_ShelfWindowTest):
             constants.COLLECTION_RECENT)
         self._window()
         found = self._shown()
-        self.assertEqual(constants.COLLECTION_RECENT, found._collection)
+        self.assertEqual(constants.COLLECTION_RECENT, found.collection_area.get_current_collection())
         offered = self._menu_collections(found)
-        self.assertEqual(('All books', constants.COLLECTION_ALL), offered[0])
-        self.assertIn(('Wes__tern', western), offered)
-        self.assertIn(('Recent', constants.COLLECTION_RECENT), offered)
-        found.activate_action('shelf.collection',
+        # Each once: the database holds a collection of its own for
+        # "Recent", which was offered again after the built-in ones.
+        self.assertEqual([('All books', constants.COLLECTION_ALL),
+                          ('Recent', constants.COLLECTION_RECENT),
+                          ('Bookmarks', constants.COLLECTION_BOOKMARKS),
+                          ('Wes__tern', western)], offered)
+        found.activate_action('library.collection',
                               GLib.Variant('i', western))
         self.assertEqual([self.books[0]], found.book_area.shown_paths())
-        self.assertEqual(western, prefs['shelf collection'])
+        self.assertEqual(western, prefs['last library collection'])
         self.assertEqual(western, found._pick.get_state().get_int32())
-        found.activate_action('shelf.collection',
+        found.activate_action('library.collection',
                               GLib.Variant('i', constants.COLLECTION_ALL))
         self.assertCountEqual(self.books, found.book_area.shown_paths())
         # Shown again when no book is open, as picked.
-        prefs['shelf collection'] = western
-        found.show_books()
+        prefs['last library collection'] = western
+        found.collection_area.display_collections()
         self.assertEqual([self.books[0]], found.book_area.shown_paths())
         # Gone from the library, it is the books last read again.
         library.remove_collection(western)
-        found.show_books()
-        self.assertEqual(constants.COLLECTION_RECENT, found._collection)
+        found.collection_area.display_collections()
+        self.assertEqual(constants.COLLECTION_RECENT, found.collection_area.get_current_collection())
+        self.assertIn(('Recent', constants.COLLECTION_RECENT),
+                      self._menu_collections(found))
         self.assertEqual(constants.COLLECTION_RECENT,
                          found._pick.get_state().get_int32())
 
-    def test_alt_and_an_arrow_move_no_book_here(self):
-        """The order kept by hand is the library's to change: the shelf
-        takes no drop, and ALT and an arrow move no book either."""
-        library = backend.LibraryBackend()
-        pile = library.add_collection('Pile')
-        for path in self.books:
-            library.add_book(path, pile)
-        prefs['lib sort key'] = constants.SORT_HAND
-        prefs['shelf collection'] = pile
-        self._window()
-        area = self._shown().book_area
-        shown = area.shown_paths()
-        self.assertCountEqual(self.books, shown)
-        area._covers.select_only(0)
-        self.assertEqual(Gdk.EVENT_PROPAGATE, area._key_press(
-            None, Gdk.KEY_Right, 0, Gdk.ModifierType.ALT_MASK))
-        self.assertEqual(shown, area.shown_paths())
-        self.assertEqual({}, library.get_book_positions(pile))
+    def test_the_first_showing_draws_the_covers_once(self):
+        """The list of collections drew the covers as it was built, and
+        the showing drew them again: two bindings of every cover and
+        two threads reading them for the first CTRL+L."""
+        backend.LibraryBackend().add_book(self.books[0])
+        drawn = []
+        display = book_area._BookArea.display_covers
+
+        def record(area, collection):
+            drawn.append(collection)
+            return display(area, collection)
+
+        with unittest.mock.patch.object(book_area._BookArea,
+                                        'display_covers', record):
+            self._window()
+            pump()
+        self.assertIsNotNone(self._shown())
+        self.assertEqual(1, len(drawn), drawn)
 
     def test_an_empty_library_says_where_books_come_from(self):
         self._window()
@@ -241,18 +262,61 @@ class ShelfTest(_ShelfWindowTest):
         self.assertTrue(found._empty.get_visible())
         self.assertFalse(found.book_area.get_visible())
 
+    def test_the_first_book_in_puts_the_covers_in_its_place(self):
+        """The line saying the library is empty gives way to the covers
+        as the first book comes in, from wherever it came, and comes
+        back with the last book gone."""
+        self._window()
+        found = self._shown()
+        found.backend.add_book(self.books[0])
+        self.assertTrue(found.book_area.get_visible())
+        self.assertFalse(found._empty.get_visible())
+        found.backend.remove_book(
+            found.backend.get_book_by_path(self.books[0]).id)
+        self.assertTrue(found._empty.get_visible())
+        self.assertFalse(found.book_area.get_visible())
+
+    def test_the_window_s_keys_work_from_the_empty_library_s_buttons(self):
+        """Its buttons have the keyboard: what they leave, as CTRL+O,
+        is the window's."""
+        self._window()
+        found = self._shown()
+        self.assertTrue(wait_for(self.window.panel_has_keyboard))
+        self.assertTrue(self.window.get_focus().is_ancestor(found._empty))
+        executed = bindings_recorded(self, self.window)
+        press_over_library(self.window, Gdk.KEY_o,
+                           Gdk.ModifierType.CONTROL_MASK)
+        self.assertEqual([(Gdk.KEY_o, Gdk.ModifierType.CONTROL_MASK)],
+                         executed)
+
+    def test_f9_shows_and_hides_the_collections_and_not_the_thumbnails(self):
+        """F9 is the window's key for its thumbnails, which the library
+        hides: over it, the key is the list of collections'."""
+        prefs['show library sidebar'] = False
+        backend.LibraryBackend().add_book(self.books[0])
+        self._window()
+        found = self._shown()
+        thumbnails = prefs['show thumbnails']
+        press_over_library(self.window, Gdk.KEY_F9)
+        self.assertTrue(found.collection_area.get_visible())
+        self.assertTrue(prefs['show library sidebar'])
+        press_over_library(self.window, Gdk.KEY_F9)
+        self.assertFalse(found.collection_area.get_visible())
+        self.assertFalse(prefs['show library sidebar'])
+        self.assertEqual(thumbnails, prefs['show thumbnails'])
+
     def test_the_preference_turned_off_shows_nothing(self):
         prefs['show library without book'] = False
         self._window()
-        self.assertIsNone(self.window.built_panel(shelf.Shelf))
+        self.assertIsNone(self.window.built_panel(library_view.LibraryView))
 
     def test_the_preference_is_followed_at_once(self):
         self._window()
         prefs['show library without book'] = False
-        self.window.update_shelf()
+        self.window.update_library()
         self.assertIsNone(self._shown())
         prefs['show library without book'] = True
-        self.window.update_shelf()
+        self.window.update_library()
         self.assertIsNotNone(self._shown())
 
     def test_a_window_opened_on_a_book_shows_the_book(self):
@@ -291,7 +355,7 @@ class ShelfTest(_ShelfWindowTest):
             shutil.copy(self.books[0], path)
             library.add_book(path)
         prefs['library cover size'] = constants.SIZE_HUGE
-        prefs['shelf collection'] = constants.COLLECTION_ALL
+        prefs['last library collection'] = constants.COLLECTION_ALL
         self._window()
         self.assertTrue(wait_for(self.window.panel_has_keyboard))
         area = self._shown().book_area
@@ -322,14 +386,8 @@ class ShelfTest(_ShelfWindowTest):
         backend.LibraryBackend().add_book(self.books[0])
         self._window(self.books[0])
         self.assertTrue(wait_for(self._has_pages, seconds=10))
-        shown = []
-        original = shelf.Shelf.show_books
-
-        def show_books(found):
-            shown.append(found)
-            original(found)
-        with unittest.mock.patch.object(shelf.Shelf, 'show_books',
-                                        show_books):
+        with unittest.mock.patch.object(library_view.LibraryView,
+                                        'opened') as shown:
             self.assertTrue(self.window.filehandler.open_next_archive())
             self.assertTrue(wait_for(
                 lambda: self.window.filehandler.file_loaded
@@ -337,7 +395,7 @@ class ShelfTest(_ShelfWindowTest):
             pump()
         self.assertEqual(self.books[1],
                          self.window.filehandler.get_path_to_base())
-        self.assertEqual([], shown)
+        shown.assert_not_called()
         self.assertIsNone(self._shown())
 
     def test_a_book_that_fails_to_open_over_another_shows_the_covers(self):
@@ -355,31 +413,40 @@ class ShelfTest(_ShelfWindowTest):
         self._window()
         found = self._shown()
         self.assertIsNotNone(found)
-        with unittest.mock.patch.object(shelf.Shelf, 'show_books') as again:
-            self.window.update_shelf()
+        with unittest.mock.patch.object(
+                found.book_area, 'display_covers',
+                return_value=False) as again:
+            self.window.update_library()
+            pump()
         again.assert_not_called()
 
-    def test_books_are_dragged_out_and_nothing_is_dropped_or_added_here(self):
+    def test_books_are_dragged_out_and_moved_among_the_covers(self):
+        """Dragged, they open where they are dropped, or move within a
+        collection kept in an order by hand; files dropped on them open
+        in the window, which has the target for that."""
         backend.LibraryBackend().add_book(self.books[0])
         self._window()
         area = self._shown().book_area
         controllers = list(area._covers.observe_controllers())
-        self.assertEqual([Gdk.DragAction.COPY], [
-            controller.get_actions() for controller in controllers
-            if isinstance(controller, (Gtk.DragSource, Gtk.DropTarget))])
+        self.assertCountEqual(
+            [Gdk.DragAction.COPY | Gdk.DragAction.MOVE,
+             Gdk.DragAction.MOVE],
+            [controller.get_actions() for controller in controllers
+             if isinstance(controller, (Gtk.DragSource,
+                                        Gtk.DropTargetAsync,
+                                        Gtk.DropTarget))])
         area._covers.get_model().select_item(0, True)
         area._popup_book_menu()
         pump()
         actions = area._popup_actions
-        self.assertFalse(actions.lookup_action('add').get_enabled())
-        self.assertFalse(
-            actions.lookup_action('open-keep-library').get_enabled())
+        self.assertTrue(actions.lookup_action('add').get_enabled())
         self.assertTrue(actions.lookup_action('open').get_enabled())
+        self.assertIsNone(actions.lookup_action('open-keep-library'))
 
     def test_books_are_filed_from_here_in_a_new_collection(self):
         """With no collection made yet, "New collection..." was all the
         two submenus held, and it was never enabled over these covers:
-        filing was left to the library window."""
+        filing was left to the library's own window, gone since."""
         library = backend.LibraryBackend()
         library.add_book(self.books[0])
         self._window()
@@ -402,7 +469,7 @@ class ShelfTest(_ShelfWindowTest):
         crate = library.get_collection_by_name('Crate')
         self.assertEqual([self.books[0]],
                          [book.path for book in crate.get_books()])
-        # Filed again under a name taken: said in a message of its own.
+        # Filed again under a name taken: said in the status bar.
         actions.activate_action('add-to-new-collection', None)
         pump()
         prompt, = visible_prompts()
@@ -411,11 +478,9 @@ class ShelfTest(_ShelfWindowTest):
         entry.set_text('Crate')
         prompt.response(Gtk.ResponseType.OK)
         pump()
-        refusal, = visible_prompts()
-        self.addCleanup(refusal.destroy)
-        self.assertIn('already exists', ' '.join(
-            widget.get_text() for widget in descendants(refusal)
-            if isinstance(widget, Gtk.Label)))
+        self.assertEqual([], visible_prompts())
+        self.assertIn('already exists',
+                      self.window.statusbar.message.get_text())
 
     def test_books_are_filed_from_here_in_a_collection_there_is(self):
         library = backend.LibraryBackend()
@@ -467,13 +532,13 @@ class ShelfTest(_ShelfWindowTest):
         self.assertIsNone(held())
 
 
-class ShelfKeysTest(_ShelfWindowTest):
+class CoverKeysTest(_ViewWindowTest):
 
     """Up and Down did nothing on the covers the window shows while no
     book is open, nor did Enter, Space, Home, End or the page keys:
     the window takes every key before anything in it, for its own
     shortcuts, and kept these from the thumbnail bar. The covers in
-    the library window had them."""
+    the library's own window, gone since, had them."""
 
     def setUp(self):
         super().setUp()
@@ -540,7 +605,7 @@ class ShelfKeysTest(_ShelfWindowTest):
         self.assertEqual(1, len(self.executed))
 
 
-class ShelfStartTest(_ShelfWindowTest):
+class ViewStartTest(_ViewWindowTest):
 
     def test_the_covers_take_the_keyboard_once_laid_out(self):
         """Given it before, while GTK made their cells for the columns
@@ -563,7 +628,7 @@ class ShelfStartTest(_ShelfWindowTest):
         self.assertGreater(columns[0], 1)
 
 
-class ShelfDrawnAgainTest(_ShelfWindowTest):
+class CoversDrawnAgainTest(_ViewWindowTest):
 
     """A collection drawn again showed every cover in an entry and a
     cell built anew, 44 ms for 400 covers against 3 once the entries
@@ -628,27 +693,34 @@ class ShelfDrawnAgainTest(_ShelfWindowTest):
             shutil.copy(self.books[0], path)
             library.add_book(path)
         prefs['library cover size'] = constants.SIZE_HUGE
-        shelf = self._shown()
+        view = self._shown()
         # Closing the search bar clears the filter and shows every book
-        # (the shelf's _search_mode_changed).  A failure of this test on
-        # CI showed ten covers, which is what that gives, so the closings
-        # are recorded and named in the message.
+        # (the view's _search_mode_changed), so the closings are recorded
+        # and named in the message.
         closings = []
-        shelf._search_bar.connect(
+        view._search_box.connect(
             'notify::search-mode-enabled',
             lambda bar, _param: closings.append(bar.get_search_mode()))
-        shelf.filter_string = 'b-0'
+        # The field is given the text as well: GTK's search entry says
+        # "search-changed" again of its own accord, its text unchanged,
+        # and the view then takes the filter from it.  With a filter set
+        # behind the field's back, that put the empty field's None back
+        # and showed all ten covers: on the CI once, under Wine in seven
+        # runs of eight.
+        view._search.set_text('b-0')
+        view.filter_string = 'b-0'
         self.area.load_covers()
         adjustment = self.area.get_vadjustment()
         # Two waits, so that a failure says which of them timed out
         # and what it saw (one in a full suite under eight workers).
         self.assertTrue(wait_for(lambda: len(self._entries()) == 8),
-                        (len(self._entries()), shelf.filter_string, closings))
+                        (len(self._entries()), view.filter_string, closings))
         self.assertTrue(wait_for(lambda: adjustment.get_upper()
                                  > 2 * adjustment.get_page_size()),
                         (adjustment.get_upper(), adjustment.get_page_size()))
         first = self._entries()[0]
-        shelf.filter_string = None
+        view.filter_string = None
+        view._search.set_text('')
         self._again()
         # GTK scrolls to the entry it keeps its place by at the layout.
         self.assertTrue(wait_frames(self.window))
@@ -661,8 +733,8 @@ class ShelfDrawnAgainTest(_ShelfWindowTest):
         """Drawn again, they were shown from the top: the clean-up
         answers how many books it removed and how many it kept, and
         the pair read as true even when both were 0."""
-        with unittest.mock.patch.object(self._shown(), 'show_books',
-                                        return_value=None) as shown:
+        with unittest.mock.patch.object(self.area, 'display_covers',
+                                        return_value=False) as shown:
             self.area._clean_up()
             pump()
         shown.assert_not_called()
@@ -692,11 +764,11 @@ class ShelfDrawnAgainTest(_ShelfWindowTest):
                               if item.uid == book.id))
 
 
-class ShelfSearchTest(_ShelfWindowTest):
+class ViewSearchTest(_ViewWindowTest):
 
     """There was no way to find a book on the covers the window shows
-    while no book is open by its name: the library window searches,
-    and every letter typed here is a shortcut.  CTRL+F opens a search
+    while no book is open by its name: the library's own window, gone
+    since, searched, and every letter typed here is a shortcut.  CTRL+F opens a search
     field over them, which looks among every book."""
 
     def setUp(self):
@@ -704,52 +776,52 @@ class ShelfSearchTest(_ShelfWindowTest):
         library = backend.LibraryBackend()
         for path in self.books:
             library.add_book(path)
-        # The zip was read: the shelf shows "Recent", which holds it
+        # The zip was read: the library shows "Recent", which holds it
         # alone.
         library.add_book_to_collection(
             library.get_book_by_path(self.books[0]).id,
             constants.COLLECTION_RECENT)
         self._window()
-        self.shelf = self._shown()
-        self.assertEqual([self.books[0]], self.shelf.book_area.shown_paths())
+        self.view = self._shown()
+        self.assertEqual([self.books[0]], self.view.book_area.shown_paths())
         # The field slides in over a quarter of a second, which the
         # tests that look at it laid out waited out; shown at once, it
         # is where it is when animations are off, as on the Windows
         # runner.
-        self.shelf._search_bar.get_first_child().set_transition_duration(0)
+        self.view._search_box.get_first_child().set_transition_duration(0)
 
     def _search_for(self, text):
-        self.shelf._search.set_text(text)
+        self.view._search.set_text(text)
         # At once, rather than once the typing pauses.
-        self.shelf._search.emit('activate')
+        self.view._search.emit('activate')
 
     def _field_has_focus(self):
-        return wait_for(self.shelf.search_has_focus)
+        return wait_for(self.view.search_has_focus)
 
     def test_ctrl_f_opens_the_search_field_with_the_keyboard(self):
-        self.assertFalse(self.shelf._search_bar.get_search_mode())
+        self.assertFalse(self.view._search_box.get_search_mode())
         self._press_over_covers(Gdk.KEY_f, Gdk.ModifierType.CONTROL_MASK)
-        self.assertTrue(self.shelf._search_bar.get_search_mode())
+        self.assertTrue(self.view._search_box.get_search_mode())
         self.assertTrue(self._field_has_focus())
 
     def _reveal_the_field(self):
         """Open the search field and wait until it is laid out.  Where
         animations are off, as on the Windows runner, the revealer says
         its child is revealed before the child has a size."""
-        self.shelf.search()
-        revealer = self.shelf._search_bar.get_first_child()
+        self.view.search()
+        revealer = self.view._search_box.get_first_child()
         self.assertTrue(wait_for(revealer.get_child_revealed))
-        self.assertTrue(wait_for(lambda: self.shelf._search.get_width() > 0))
+        self.assertTrue(wait_for(lambda: self.view._search.get_width() > 0))
 
     def test_the_field_moves_no_cover(self):
         """It lies over the top of the covers: in a bar of its own above
         them, it pushed every cover down by its height."""
         def top():
-            return self.shelf.book_area.compute_bounds(self.window)[1].get_y()
-        self.assertTrue(wait_for(lambda: self.shelf.book_area.get_height() > 0))
+            return self.view.book_area.compute_bounds(self.window)[1].get_y()
+        self.assertTrue(wait_for(lambda: self.view.book_area.get_height() > 0))
         before = top()
-        self.shelf.search()
-        revealer = self.shelf._search_bar.get_first_child()
+        self.view.search()
+        revealer = self.view._search_box.get_first_child()
         self.assertTrue(wait_for(revealer.get_child_revealed))
         # Laid out with the field shown.
         self.assertTrue(wait_frames(self.window))
@@ -759,22 +831,24 @@ class ShelfSearchTest(_ShelfWindowTest):
         """A heading line, "Recent" or "All books", was a bar across the
         top of the window whenever no book was open, and the field sat
         in the corner at its end."""
-        self.assertTrue(wait_for(lambda: self.shelf.book_area.get_height() > 0))
+        self.assertTrue(wait_for(lambda: self.view.book_area.get_height() > 0))
         self.assertEqual(
-            self.shelf.compute_bounds(self.window)[1].get_y(),
-            self.shelf.book_area.compute_bounds(self.window)[1].get_y())
+            self.view.compute_bounds(self.window)[1].get_y(),
+            self.view.book_area.compute_bounds(self.window)[1].get_y())
         self._reveal_the_field()
-        shelf = self.shelf.compute_bounds(self.window)[1]
-        field = self.shelf._search.compute_bounds(self.window)[1]
+        area = self.view.compute_bounds(self.window)[1]
+        # The field with the reading state beside it.
+        field = self.view._search.get_parent().compute_bounds(
+            self.window)[1]
         middle = field.get_x() + field.get_width() / 2
-        self.assertLess(abs(middle - (shelf.get_x() + shelf.get_width() / 2)),
+        self.assertLess(abs(middle - (area.get_x() + area.get_width() / 2)),
                         # The close button beside the field.
                         40)
-        self.assertLess(field.get_y() - shelf.get_y(), 20)
+        self.assertLess(field.get_y() - area.get_y(), 20)
 
     def test_the_field_is_drawn_solid_over_the_covers(self):
         """libadwaita draws an entry as a tenth of its writing's colour
-        over whatever lies behind it: over the shelf, white writing on
+        over whatever lies behind it: over the library, white writing on
         black and on the covers' tops, barely to be read."""
         translucent = Gtk.CssProvider()
         translucent.load_from_string(
@@ -785,7 +859,7 @@ class ShelfSearchTest(_ShelfWindowTest):
         self.addCleanup(Gtk.StyleContext.remove_provider_for_display,
                         display, translucent)
         self._reveal_the_field()
-        field = self.shelf._search
+        field = self.view._search
         width, height = field.get_width(), field.get_height()
         snapshot = Gtk.Snapshot()
         Gtk.WidgetPaintable(widget=field).snapshot(snapshot, width, height)
@@ -800,32 +874,91 @@ class ShelfSearchTest(_ShelfWindowTest):
         self.assertEqual(255, pixels.get_data()[middle + 3])
 
     def test_a_search_looks_among_every_book(self):
-        self.shelf.search()
+        self.view.search()
         self._search_for('tar')
-        self.assertEqual([self.books[1]], self.shelf.book_area.shown_paths())
-        self.assertEqual(constants.COLLECTION_ALL, self.shelf._collection)
+        self.assertEqual([self.books[1]], self.view.book_area.shown_paths())
+        self.assertEqual(constants.COLLECTION_ALL, self.view.collection_area.get_current_collection())
         self._search_for('')
-        self.assertEqual([self.books[0]], self.shelf.book_area.shown_paths())
-        self.assertEqual(constants.COLLECTION_RECENT, self.shelf._collection)
+        self.assertEqual([self.books[0]], self.view.book_area.shown_paths())
+        self.assertEqual(constants.COLLECTION_RECENT, self.view.collection_area.get_current_collection())
 
-    def test_escape_closes_it_and_shows_the_shelf_as_it_was(self):
-        self.shelf.search()
+    def test_escape_closes_it_and_shows_the_covers_as_they_were(self):
+        self.view.search()
         self.assertTrue(self._field_has_focus())
         self._search_for('tar')
         # What Escape does in a search field.
-        self.shelf._search.emit('stop-search')
-        self.assertFalse(self.shelf._search_bar.get_search_mode())
-        self.assertEqual('', self.shelf._search.get_text())
-        self.assertEqual([self.books[0]], self.shelf.book_area.shown_paths())
+        self.view._search.emit('stop-search')
+        self.assertFalse(self.view._search_box.get_search_mode())
+        self.assertEqual('', self.view._search.get_text())
+        self.assertEqual([self.books[0]], self.view.book_area.shown_paths())
         self.assertTrue(wait_for(self.window.panel_has_keyboard))
-        self.assertFalse(self.shelf.search_has_focus())
+        self.assertFalse(self.view.search_has_focus())
+
+    def _drawings(self):
+        """The list each drawing of the covers from now on adds its
+        collection to."""
+        drawn = []
+        display = self.view.book_area.display_covers
+
+        def record(collection):
+            drawn.append(collection)
+            return display(collection)
+
+        patcher = unittest.mock.patch.object(
+            self.view.book_area, 'display_covers', record)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        return drawn
+
+    def test_closed_without_a_search_it_leaves_the_covers_as_they_are(self):
+        """Closing the field drew every cover anew, which scrolled them
+        to the top and let go of the selection, with nothing searched
+        for; a search, closed, drew them twice."""
+        self.view.search()
+        drawn = self._drawings()
+        self.view._search.emit('stop-search')
+        pump()
+        self.assertEqual([], drawn)
+        self.view.search()
+        self._search_for('tar')
+        pump()
+        del drawn[:]
+        self.view._search.emit('stop-search')
+        pump()
+        self.assertEqual([constants.COLLECTION_RECENT], drawn)
+
+    def test_a_collection_picked_in_a_search_is_not_left_for_recent(self):
+        """A search over "Recent" looks among every book and goes back
+        to "Recent" once it is over.  Another collection picked in the
+        meantime kept that in mind, and the next search over every book
+        went to "Recent" at its end."""
+        self.view.search()
+        self._search_for('tar')
+        pump()
+        self.assertEqual(constants.COLLECTION_ALL,
+                         self.view.collection_area.get_current_collection())
+        self.view.activate_action(
+            'library.collection',
+            GLib.Variant('i', constants.COLLECTION_BOOKMARKS))
+        self.view._search.emit('stop-search')
+        pump()
+        self.view.activate_action(
+            'library.collection', GLib.Variant('i', constants.COLLECTION_ALL))
+        pump()
+        self.view.search()
+        self._search_for('tar')
+        pump()
+        self.view._search.emit('stop-search')
+        pump()
+        self.assertEqual(constants.COLLECTION_ALL,
+                         self.view.collection_area.get_current_collection())
 
     def test_letters_typed_into_it_are_not_shortcuts(self):
         executed = []
         manager = keybindings.keybinding_manager(self.window)
         with unittest.mock.patch.object(manager, 'execute',
                                         side_effect=executed.append):
-            self.shelf.search()
+            self.view.search()
             self.assertTrue(self._field_has_focus())
             for keyval in (Gdk.KEY_f, Gdk.KEY_space, Gdk.KEY_Escape):
                 with self.subTest(key=Gdk.keyval_name(keyval)):
@@ -833,9 +966,9 @@ class ShelfSearchTest(_ShelfWindowTest):
                                      self._press(keyval))
             self.assertEqual([], executed)
             # Over the covers, f is the window's again.
-            self.shelf.book_area.focus_covers()
+            self.view.book_area.focus_covers()
             self.assertTrue(wait_for(
-                lambda: not self.shelf.search_has_focus()))
+                lambda: not self.view.search_has_focus()))
             self._press_over_covers(Gdk.KEY_f)
             self.assertEqual(1, len(executed))
 
@@ -846,9 +979,9 @@ class ShelfSearchTest(_ShelfWindowTest):
         manager = keybindings.keybinding_manager(self.window)
         with unittest.mock.patch.object(manager, 'execute',
                                         side_effect=executed.append):
-            self.shelf.search()
+            self.view.search()
             self.assertTrue(self._field_has_focus())
-            self.shelf._key_left(
+            self.view._key_left(
                 _Controller(), Gdk.KEY_F11,
                 self.window.get_display().map_keyval(Gdk.KEY_F11)[1][0].keycode,
                 Gdk.ModifierType(0))

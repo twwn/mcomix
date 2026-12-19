@@ -20,7 +20,6 @@ from gi.repository import Gtk
 from . import (MComixTest, NORMAL_ZIP, collect_garbage, get_testfile_path,
                pump, wait_for)
 
-from mcomix import constants
 from mcomix import dialog
 from mcomix import file_chooser_library_dialog
 from mcomix import message_dialog
@@ -28,7 +27,7 @@ from mcomix import file_chooser_base_dialog
 from mcomix import file_provider
 from mcomix.library import add_progress_dialog
 from mcomix.library import book_properties
-from mcomix.library import main_dialog
+from mcomix.library import view as library_view
 from mcomix.library import relocate_dialog
 from mcomix.library import watchlist
 
@@ -177,9 +176,6 @@ class MainWindowDialogsFreedTest(MComixTest):
             lambda dialog: (dialog.browser, dialog.browser.grid,
                             dialog.browser.listing))
 
-    def test_library(self):
-        self.assertFreedOnClose(self._ui_action('library'))
-
     def test_page_select(self):
         self.assertFreedOnClose(self.window.page_select)
 
@@ -277,7 +273,13 @@ class MainWindowDialogsFreedTest(MComixTest):
         self.assertFreedOnClose(activate, lambda opened: (opened.browser,))
 
     def _open_library(self):
-        return self._opened_by(self._ui_action('library'))
+        """The library, shown over the book by Library…: a panel of the
+        window, which keeps it, as the dialogs it opens are not."""
+        self._ui_action('library')()
+        pump()
+        library = self.window.panel_shown(library_view.LibraryView)
+        self.assertIsNotNone(library)
+        return library
 
     def test_the_librarys_file_chooser(self):
         library = self._open_library()
@@ -287,14 +289,14 @@ class MainWindowDialogsFreedTest(MComixTest):
                 .open_library_filechooser_dialog(library),
                 lambda dialog: (dialog.browser,))
         finally:
-            library.close()
+            self.window.leave_library()
 
     def test_the_watch_list(self):
         library = self._open_library()
         try:
             self.assertFreedOnClose(lambda: watchlist.WatchListDialog(library))
         finally:
-            library.close()
+            self.window.leave_library()
 
     def test_the_question_of_where_a_folder_of_books_went(self):
         library = self._open_library()
@@ -302,7 +304,7 @@ class MainWindowDialogsFreedTest(MComixTest):
             self.assertFreedOnClose(
                 lambda: relocate_dialog.RelocateDialog(library))
         finally:
-            library.close()
+            self.window.leave_library()
 
     def test_the_progress_of_adding_books(self):
         """It closes itself once the books are in, so there is nothing
@@ -318,7 +320,7 @@ class MainWindowDialogsFreedTest(MComixTest):
             self.assertFalse(left, 'the progress dialog is still alive, '
                              'held by %s' % (left and _holders(left[0])))
         finally:
-            library.close()
+            self.window.leave_library()
 
     def test_the_properties_of_a_book_in_the_library(self):
         library = self._open_library()
@@ -327,18 +329,7 @@ class MainWindowDialogsFreedTest(MComixTest):
             book = library.backend.get_book_by_path(NORMAL_ZIP)
             self.assertFreedOnClose(
                 lambda: book_properties.BookPropertiesDialog(
-                    library, library.backend, [book]))
+                    library.window, library.backend, [book]))
         finally:
-            library.close()
+            self.window.leave_library()
 
-    def test_the_library_with_a_book_in_it(self):
-        def activate():
-            self._ui_action('library')()
-            pump()
-            main_dialog._dialog.add_books([NORMAL_ZIP])
-            main_dialog._dialog.book_area.display_covers(
-                constants.COLLECTION_ALL)
-            covers = main_dialog._dialog.book_area._covers
-            self.assertTrue(wait_for(lambda: any(covers.each_item())),
-                            'the book never showed')
-        self.assertFreedOnClose(activate)

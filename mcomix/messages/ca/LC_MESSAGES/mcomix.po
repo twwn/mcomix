@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -292,22 +292,6 @@ msgstr "Imatges"
 msgid "Comment files"
 msgstr "Fitxers de comentaris"
 
-#
-# File: src/library.py, line: 271
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! No s'ha pogut desar l'arxiu %(archivefile)s: %(error)s"
-
-#
-# File: src/edit.py, line: 99
-msgid "The new archive could not be saved!"
-msgstr "No s'ha pogut desar l'arxiu nou!"
-
-#
-# File: src/edit.py, line: 101
-msgid "The original files have not been removed."
-msgstr "No s'han eliminat els fitxers originals."
-
 msgid "Undo all"
 msgstr "Desfés-ho tot"
 
@@ -315,7 +299,9 @@ msgstr "Desfés-ho tot"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "Desfer-ho tot també desfà %d dels canvis que la finestra principal va fer abans d'obrir l'editor."
+msgstr ""
+"Desfer-ho tot també desfà %d dels canvis que la finestra principal va fer "
+"abans d'obrir l'editor."
 
 msgid "_Keep them"
 msgstr "Man_té-les"
@@ -325,45 +311,15 @@ msgstr "Man_té-les"
 msgid "Save as a ZIP archive"
 msgstr "Desa com a arxiu ZIP"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "Tancar el llibre amb canvis que no s'han desat?"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr "El llibre té canvis que cap arxiu no conté. Es perden amb el llibre."
-
-msgid "_Go on editing"
-msgstr "_Continua editant"
-
-msgid "_Close the book"
-msgstr "Tanca el _llibre"
-
 #
 # File: src/enhance.py, line: 51
 msgid "Enhance image"
 msgstr "Millora la imatge"
 
-msgid "R_eset"
-msgstr "Res_tableix"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "Mostra les pàgines tal com són, sense millores."
-
-msgid "_Revert"
-msgstr "_Restaura"
-
-msgid "Go back to the saved values."
-msgstr "Torna als valors desats."
-
 #
-# File: src/filechooser.py, line: 39
-msgid "_Save"
-msgstr "_Desa"
-
-msgid "Save the selected values as default for future files."
-msgstr "Desa els valors triats com a predeterminats per als fitxers següents."
-
-msgid "_OK"
-msgstr "D'ac_ord"
+# File: src/ui.py, line: 48
+msgid "Close"
+msgstr "Tanca"
 
 msgid "_Logarithmic scale"
 msgstr "Escala _logarítmica"
@@ -418,6 +374,26 @@ msgstr "_Inverteix els colors de la imatge"
 msgid "Invert (negate) image colors."
 msgstr "Inverteix (nega) els colors de la imatge."
 
+msgid "R_eset"
+msgstr "Res_tableix"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "Mostra les pàgines tal com són, sense millores."
+
+msgid "_Revert"
+msgstr "_Restaura"
+
+msgid "Go back to the saved values."
+msgstr "Torna als valors desats."
+
+#
+# File: src/filechooser.py, line: 39
+msgid "_Save"
+msgstr "_Desa"
+
+msgid "Save the selected values as default for future files."
+msgstr "Desa els valors triats com a predeterminats per als fitxers següents."
+
 msgid "A file of that name is there already."
 msgstr "Ja hi ha un fitxer amb aquest nom."
 
@@ -451,6 +427,18 @@ msgstr "Gira automàticament les imatges segons les seves metadades"
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "No s'ha pogut girar «%s»"
+
+msgid "Close the book with changes that are not saved?"
+msgstr "Tancar el llibre amb canvis que no s'han desat?"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr "El llibre té canvis que cap arxiu no conté. Es perden amb el llibre."
+
+msgid "_Go on editing"
+msgstr "_Continua editant"
+
+msgid "_Close the book"
+msgstr "Tanca el _llibre"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -489,6 +477,22 @@ msgid ""
 msgstr ""
 "Un altre programa l'ha escrit. En desar-lo se substitueix pel llibre tal com "
 "el mostra MComix, i es perd el que hi ha canviat aquell programa."
+
+#
+# File: src/library.py, line: 271
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! No s'ha pogut desar l'arxiu %(archivefile)s: %(error)s"
+
+#
+# File: src/edit.py, line: 99
+msgid "The new archive could not be saved!"
+msgstr "No s'ha pogut desar l'arxiu nou!"
+
+#
+# File: src/edit.py, line: 101
+msgid "The original files have not been removed."
+msgstr "No s'han eliminat els fitxers originals."
 
 #, python-format
 msgid "Saved as %s"
@@ -1111,11 +1115,6 @@ msgid "Refresh"
 msgstr "Actualitza"
 
 #
-# File: src/ui.py, line: 48
-msgid "Close"
-msgstr "Tanca"
-
-#
 # File: src/ui.py, line: 50
 msgid "Quit"
 msgstr "Surt"
@@ -1235,6 +1234,9 @@ msgstr "Velocitat de l'animació: %s"
 # File: src/main.py, line: 666
 msgid "SLIDESHOW"
 msgstr "PRESENTACIÓ"
+
+msgid "_OK"
+msgstr "D'ac_ord"
 
 msgid "Opening a book that was left part-read:"
 msgstr "En obrir un llibre llegit a mitges:"
@@ -3680,9 +3682,6 @@ msgstr "! No s'han pogut cercar llibres nous: %s"
 msgid "Open among its fol_der's books"
 msgstr "Obre entre els _llibres de la seva carpeta"
 
-msgid "Open _without closing library"
-msgstr "Obre _sense tancar la biblioteca"
-
 msgid "Open in a new w_indow"
 msgstr "Obre en una _finestra nova"
 
@@ -3694,6 +3693,9 @@ msgstr "Marca com a _no llegit"
 
 msgid "_Add…"
 msgstr "_Afegeix…"
+
+msgid "Watch list…"
+msgstr "Llista de vigilància…"
 
 msgid "R_ename"
 msgstr "Can_via el nom"
@@ -4010,49 +4012,6 @@ msgstr "Introduïu un nom per a la nova col·lecció."
 msgid "A collection by that name already exists."
 msgstr "Ja existeix una col·lecció amb aquest nom."
 
-#
-# File: src/library.py, line: 769
-msgid "_Search:"
-msgstr "_Cerca:"
-
-#
-# File: src/library.py, line: 774
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Mostra només els llibres que tenen la cadena de text especificada en el nom "
-"complet. Les majúscules i minúscules no es tindran en compte."
-
-msgid "Unread"
-msgstr "No llegits"
-
-msgid "Started"
-msgstr "Començats"
-
-msgid "Finished"
-msgstr "Acabats"
-
-msgid "_Watch list"
-msgstr "Llista de _vigilància"
-
-msgid "Open the watchlist management dialog."
-msgstr "Obre el diàleg de gestió de la llista de vigilància."
-
-#
-# File: src/ui.py, line: 63
-msgid "_Open list"
-msgstr "Obre la _selecció"
-
-#
-# File: src/library.py, line: 806
-msgid "Open the selected book."
-msgstr "Obre el llibre seleccionat."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "Llegit del tot el %(date)s a les %(time)s"
-
 msgid "The same file"
 msgstr "El mateix fitxer"
 
@@ -4153,28 +4112,6 @@ msgstr[1] ""
 "la biblioteca. En unir-los es mantenen els camins afegits primer, amb les "
 "col·leccions de tots dos i la pàgina llegida més tard."
 
-msgid "Scanning for new books…"
-msgstr "S'estan cercant llibres nous…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr ""
-"S'ha afegit el llibre nou «%(bookname)s» del directori «%(directory)s»."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "S'han afegit %(count)d llibres nous del directori «%(directory)s»."
-msgstr[1] "S'han afegit %(count)d llibres nous del directori «%(directory)s»."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "No s'ha trobat cap llibre nou al directori «%s»."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "Llibres reubicats: %d"
-
 msgid "Relocate books?"
 msgstr "Voleu reubicar els llibres?"
 
@@ -4195,10 +4132,58 @@ msgstr "Ara són a:"
 msgid "Select a Folder"
 msgstr "Selecciona una carpeta"
 
-msgid "The library holds no books yet. Add some in the library window."
+msgid "Show sidebar"
+msgstr "Mostra la barra lateral"
+
+msgid "The library holds no books yet."
+msgstr "La biblioteca encara no té cap llibre."
+
+msgid "_Watch list…"
+msgstr "Llista de _vigilància…"
+
+#
+# File: src/library.py, line: 774
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
 msgstr ""
-"La biblioteca encara no té cap llibre. Afegiu-ne a la finestra de la "
-"biblioteca."
+"Mostra només els llibres que tenen la cadena de text especificada en el nom "
+"complet. Les majúscules i minúscules no es tindran en compte."
+
+msgid "Unread"
+msgstr "No llegits"
+
+msgid "Started"
+msgstr "Començats"
+
+msgid "Finished"
+msgstr "Acabats"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "Llegit del tot el %(date)s a les %(time)s"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "Llibres reubicats: %d"
+
+msgid "Scanning for new books…"
+msgstr "S'estan cercant llibres nous…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr ""
+"S'ha afegit el llibre nou «%(bookname)s» del directori «%(directory)s»."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "S'han afegit %(count)d llibres nous del directori «%(directory)s»."
+msgstr[1] "S'han afegit %(count)d llibres nous del directori «%(directory)s»."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "No s'ha trobat cap llibre nou al directori «%s»."
 
 msgid "Library watch list"
 msgstr "Llista de vigilància de la biblioteca"
@@ -4213,6 +4198,38 @@ msgstr "Amb subdirectoris"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#~ msgid "Show side_bar"
+#~ msgstr "Mostra la _barra lateral"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "Obre _sense tancar la biblioteca"
+
+#
+# File: src/library.py, line: 769
+#~ msgid "_Search:"
+#~ msgstr "_Cerca:"
+
+#~ msgid "_Watch list"
+#~ msgstr "Llista de _vigilància"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "Obre el diàleg de gestió de la llista de vigilància."
+
+#
+# File: src/ui.py, line: 63
+#~ msgid "_Open list"
+#~ msgstr "Obre la _selecció"
+
+#
+# File: src/library.py, line: 806
+#~ msgid "Open the selected book."
+#~ msgstr "Obre el llibre seleccionat."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr ""
+#~ "La biblioteca encara no té cap llibre. Afegiu-ne a la finestra de la "
+#~ "biblioteca."
 
 #~ msgid "A_pply"
 #~ msgstr "A_plica"

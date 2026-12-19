@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-16 22:05+0100\n"
+"POT-Creation-Date: 2026-12-19 23:33+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -292,22 +292,6 @@ msgstr "Obrázky"
 msgid "Comment files"
 msgstr "Soubory s komentáři"
 
-#
-# File: src/library.py, line: 271
-#, python-format
-msgid "! Could not save the archive %(archivefile)s: %(error)s"
-msgstr "! Nepodařilo se uložit archiv %(archivefile)s: %(error)s"
-
-#
-# File: src/edit.py, line: 99
-msgid "The new archive could not be saved!"
-msgstr "Nelze uložit nový archiv!"
-
-#
-# File: src/edit.py, line: 101
-msgid "The original files have not been removed."
-msgstr "Původní soubory nebyly odstraněny."
-
 msgid "Undo all"
 msgstr "Vrátit vše"
 
@@ -315,7 +299,9 @@ msgstr "Vrátit vše"
 msgid ""
 "Undo all also takes back %d of the changes the main window made before the "
 "editor opened."
-msgstr "Vrátit vše vrátí zpět také %d změn, které hlavní okno provedlo před otevřením editoru."
+msgstr ""
+"Vrátit vše vrátí zpět také %d změn, které hlavní okno provedlo před "
+"otevřením editoru."
 
 msgid "_Keep them"
 msgstr "Po_nechat"
@@ -325,46 +311,15 @@ msgstr "Po_nechat"
 msgid "Save as a ZIP archive"
 msgstr "Uložit jako archiv ZIP"
 
-msgid "Close the book with changes that are not saved?"
-msgstr "Zavřít knihu se změnami, které nejsou uloženy?"
-
-msgid "The book has changes that no archive holds. They go with the book."
-msgstr ""
-"Kniha má změny, které žádný archiv neobsahuje. Zaniknou spolu s knihou."
-
-msgid "_Go on editing"
-msgstr "_Pokračovat v úpravách"
-
-msgid "_Close the book"
-msgstr "Zavří_t knihu"
-
 #
 # File: src/enhance.py, line: 51
 msgid "Enhance image"
 msgstr "Vylepšit obrázek"
 
-msgid "R_eset"
-msgstr "Vy_nulovat"
-
-msgid "Show the pages as they are, without enhancement."
-msgstr "Zobrazit stránky tak, jak jsou, bez úprav."
-
-msgid "_Revert"
-msgstr "_Vrátit"
-
-msgid "Go back to the saved values."
-msgstr "Vrátit se k uloženým hodnotám."
-
 #
-# File: src/filechooser.py, line: 39
-msgid "_Save"
-msgstr "_Uložit"
-
-msgid "Save the selected values as default for future files."
-msgstr "Uložit vybrané hodnoty jako výchozí pro další soubory."
-
-msgid "_OK"
-msgstr "_Budiž"
+# File: src/ui.py, line: 48
+msgid "Close"
+msgstr "Zavřít"
 
 msgid "_Logarithmic scale"
 msgstr "_Logaritmická stupnice"
@@ -419,6 +374,26 @@ msgstr "_Invertovat barvy obrázku"
 msgid "Invert (negate) image colors."
 msgstr "Invertuje (neguje) barvy obrázku."
 
+msgid "R_eset"
+msgstr "Vy_nulovat"
+
+msgid "Show the pages as they are, without enhancement."
+msgstr "Zobrazit stránky tak, jak jsou, bez úprav."
+
+msgid "_Revert"
+msgstr "_Vrátit"
+
+msgid "Go back to the saved values."
+msgstr "Vrátit se k uloženým hodnotám."
+
+#
+# File: src/filechooser.py, line: 39
+msgid "_Save"
+msgstr "_Uložit"
+
+msgid "Save the selected values as default for future files."
+msgstr "Uložit vybrané hodnoty jako výchozí pro další soubory."
+
 msgid "A file of that name is there already."
 msgstr "Soubor s tímto názvem už tam je."
 
@@ -451,6 +426,19 @@ msgstr "Automaticky otáčet obrázky podle jejich metadat"
 #, python-format
 msgid "Could not turn \"%s\""
 msgstr "Nepodařilo se otočit „%s“"
+
+msgid "Close the book with changes that are not saved?"
+msgstr "Zavřít knihu se změnami, které nejsou uloženy?"
+
+msgid "The book has changes that no archive holds. They go with the book."
+msgstr ""
+"Kniha má změny, které žádný archiv neobsahuje. Zaniknou spolu s knihou."
+
+msgid "_Go on editing"
+msgstr "_Pokračovat v úpravách"
+
+msgid "_Close the book"
+msgstr "Zavří_t knihu"
 
 #, python-format
 msgid "Write \"%s\" again before closing it?"
@@ -489,6 +477,22 @@ msgid ""
 msgstr ""
 "Zapsal jej jiný program. Uložení jej nahradí knihou tak, jak ji ukazuje "
 "MComix, a to, co onen program změnil, se ztratí."
+
+#
+# File: src/library.py, line: 271
+#, python-format
+msgid "! Could not save the archive %(archivefile)s: %(error)s"
+msgstr "! Nepodařilo se uložit archiv %(archivefile)s: %(error)s"
+
+#
+# File: src/edit.py, line: 99
+msgid "The new archive could not be saved!"
+msgstr "Nelze uložit nový archiv!"
+
+#
+# File: src/edit.py, line: 101
+msgid "The original files have not been removed."
+msgstr "Původní soubory nebyly odstraněny."
 
 #, python-format
 msgid "Saved as %s"
@@ -1115,11 +1119,6 @@ msgid "Refresh"
 msgstr "Obnovit"
 
 #
-# File: src/ui.py, line: 48
-msgid "Close"
-msgstr "Zavřít"
-
-#
 # File: src/ui.py, line: 50
 msgid "Quit"
 msgstr "Ukončit"
@@ -1240,6 +1239,9 @@ msgstr "Rychlost animace: %s"
 # File: src/main.py, line: 666
 msgid "SLIDESHOW"
 msgstr "PROMÍTÁNÍ OBRÁZKŮ"
+
+msgid "_OK"
+msgstr "_Budiž"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Při otevírání rozečtené knihy:"
@@ -3662,9 +3664,6 @@ msgstr "! Nepodařilo se vyhledat nové knihy: %s"
 msgid "Open among its fol_der's books"
 msgstr "Otevřít _mezi knihami jeho složky"
 
-msgid "Open _without closing library"
-msgstr "Otevřít _bez zavření knihovny"
-
 msgid "Open in a new w_indow"
 msgstr "O_tevřít v novém okně"
 
@@ -3676,6 +3675,9 @@ msgstr "Označit jako _nepřečtené"
 
 msgid "_Add…"
 msgstr "_Přidat…"
+
+msgid "Watch list…"
+msgstr "Sledované adresáře…"
 
 msgid "R_ename"
 msgstr "Pře_jmenovat"
@@ -4000,49 +4002,6 @@ msgstr "Prosím vložte jméno nové sbírky."
 msgid "A collection by that name already exists."
 msgstr "Sbírka tohoto jména již existuje."
 
-#
-# File: src/library.py, line: 769
-msgid "_Search:"
-msgstr "_Hledat:"
-
-#
-# File: src/library.py, line: 774
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Zobrazit pouze ty knihy, jejichž celá cesta obsahuje daný výraz. Vyhledávání "
-"nerozlišuje velká a malá písmena."
-
-msgid "Unread"
-msgstr "Nepřečtené"
-
-msgid "Started"
-msgstr "Rozečtené"
-
-msgid "Finished"
-msgstr "Dočtené"
-
-msgid "_Watch list"
-msgstr "Sledované _adresáře"
-
-msgid "Open the watchlist management dialog."
-msgstr "Otevře dialog pro správu sledovaných adresářů."
-
-#
-# File: src/ui.py, line: 63
-msgid "_Open list"
-msgstr "Otevřít _vybrané"
-
-#
-# File: src/library.py, line: 806
-msgid "Open the selected book."
-msgstr "Otevřít vybranou knihu."
-
-#, python-format
-msgid "Finished reading on %(date)s, %(time)s"
-msgstr "Dočteno %(date)s v %(time)s"
-
 msgid "The same file"
 msgstr "Stejný soubor"
 
@@ -4150,28 +4109,6 @@ msgstr[2] ""
 "Sloučení ponechá cesty přidané jako první, se sbírkami obou a později čtenou "
 "stránkou."
 
-msgid "Scanning for new books…"
-msgstr "Hledání nových knih…"
-
-#, python-format
-msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Přidána nová kniha „%(bookname)s“ z adresáře „%(directory)s“."
-
-#, python-format
-msgid "Added %(count)d new book from folder '%(directory)s'."
-msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Přidána %(count)d nová kniha z adresáře „%(directory)s“."
-msgstr[1] "Přidány %(count)d nové knihy z adresáře „%(directory)s“."
-msgstr[2] "Přidáno %(count)d nových knih z adresáře „%(directory)s“."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "V adresáři „%s“ nebyly nalezeny žádné nové knihy."
-
-#, python-format
-msgid "Books relocated: %d"
-msgstr "Přemístěných knih: %d"
-
 msgid "Relocate books?"
 msgstr "Přemístit knihy?"
 
@@ -4191,8 +4128,58 @@ msgstr "Nyní jsou ve složce:"
 msgid "Select a Folder"
 msgstr "Výběr složky"
 
-msgid "The library holds no books yet. Add some in the library window."
-msgstr "Knihovna zatím neobsahuje žádné knihy. Přidejte je v okně knihovny."
+msgid "Show sidebar"
+msgstr "Zobrazit postranní panel"
+
+msgid "The library holds no books yet."
+msgstr "Knihovna zatím neobsahuje žádné knihy."
+
+msgid "_Watch list…"
+msgstr "Sledované _adresáře…"
+
+#
+# File: src/library.py, line: 774
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
+msgstr ""
+"Zobrazit pouze ty knihy, jejichž celá cesta obsahuje daný výraz. Vyhledávání "
+"nerozlišuje velká a malá písmena."
+
+msgid "Unread"
+msgstr "Nepřečtené"
+
+msgid "Started"
+msgstr "Rozečtené"
+
+msgid "Finished"
+msgstr "Dočtené"
+
+#, python-format
+msgid "Finished reading on %(date)s, %(time)s"
+msgstr "Dočteno %(date)s v %(time)s"
+
+#, python-format
+msgid "Books relocated: %d"
+msgstr "Přemístěných knih: %d"
+
+msgid "Scanning for new books…"
+msgstr "Hledání nových knih…"
+
+#, python-format
+msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
+msgstr "Přidána nová kniha „%(bookname)s“ z adresáře „%(directory)s“."
+
+#, python-format
+msgid "Added %(count)d new book from folder '%(directory)s'."
+msgid_plural "Added %(count)d new books from folder '%(directory)s'."
+msgstr[0] "Přidána %(count)d nová kniha z adresáře „%(directory)s“."
+msgstr[1] "Přidány %(count)d nové knihy z adresáře „%(directory)s“."
+msgstr[2] "Přidáno %(count)d nových knih z adresáře „%(directory)s“."
+
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "V adresáři „%s“ nebyly nalezeny žádné nové knihy."
 
 msgid "Library watch list"
 msgstr "Sledované adresáře knihovny"
@@ -4207,6 +4194,36 @@ msgstr "S podadresáři"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "Show side_bar"
+#~ msgstr "Zo_brazit postranní panel"
+
+#~ msgid "Open _without closing library"
+#~ msgstr "Otevřít _bez zavření knihovny"
+
+#
+# File: src/library.py, line: 769
+#~ msgid "_Search:"
+#~ msgstr "_Hledat:"
+
+#~ msgid "_Watch list"
+#~ msgstr "Sledované _adresáře"
+
+#~ msgid "Open the watchlist management dialog."
+#~ msgstr "Otevře dialog pro správu sledovaných adresářů."
+
+#
+# File: src/ui.py, line: 63
+#~ msgid "_Open list"
+#~ msgstr "Otevřít _vybrané"
+
+#
+# File: src/library.py, line: 806
+#~ msgid "Open the selected book."
+#~ msgstr "Otevřít vybranou knihu."
+
+#~ msgid "The library holds no books yet. Add some in the library window."
+#~ msgstr "Knihovna zatím neobsahuje žádné knihy. Přidejte je v okně knihovny."
 
 #~ msgid "A_pply"
 #~ msgstr "_Použít"

@@ -1,11 +1,14 @@
-"""collection_area.py - The tree of collections in the library window.
+"""collection_area.py - The tree of collections beside the library's
+covers.
 
-The collections of the library as a tree under a bold "All books" row,
-with the popup menu that adds, renames, duplicates, cleans and removes
-one, and relocates a folder of books.  Selecting a row is what tells
-the book area which collection to show.  It is also a drop target twice
-over: for books dragged from the book area, and for another collection
-dragged onto the one it is to sit under.
+The collections of the library as a tree under bold "All books",
+"Recent" and "Bookmarks" rows, with the popup menu that adds, renames,
+duplicates, cleans and removes one, and relocates a folder of books.
+Selecting a row is what tells the book area which collection to show.
+It is also a drop target three times over: for books dragged from the
+book area, for another collection dragged onto the one it is to sit
+under, and for files dragged from a file manager, which are added to
+the library and filed in the collection they are dropped on.
 """
 
 import weakref
@@ -28,7 +31,7 @@ from mcomix.library import relocate_dialog
 from collections.abc import Callable, Iterator
 if TYPE_CHECKING:
     from mcomix.library import backend as library_backend
-    from mcomix.library.main_dialog import _LibraryDialog
+    from mcomix.library.view import LibraryView
 
 #: What a drop handler answers with when it will not take the drop.
 _NO_DRAG_ACTION = Gdk.DragAction(0)
@@ -36,8 +39,7 @@ _NO_DRAG_ACTION = Gdk.DragAction(0)
 #: How wide the sidebar asks to be, in characters of whatever font the
 #: desktop is drawn in.  The lower bound is about what "All books" and
 #: "Recent" need; the upper one keeps one long collection name from
-#: taking the room the books are drawn in, the library window being 500
-#: pixels wide by default and the control area under it wanting 350.
+#: taking the room the books are drawn in.
 _SIDEBAR_MIN_CHARS = 14
 _SIDEBAR_MAX_CHARS = 28
 
@@ -49,7 +51,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
     different collections are displayed in a tree.
     """
 
-    def __init__(self, library: "_LibraryDialog") -> None:
+    def __init__(self, library: "LibraryView") -> None:
         super().__init__()
         self._library_ref = weakref.ref(library)
         self.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
@@ -95,6 +97,15 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         drop_target.connect('motion', self._drag_motion)
         drop_target.connect('drop', self._drag_data_received)
         self._list.add_controller(drop_target)
+        # Files from a file manager are books to add, to the collection
+        # they are dropped on: over the covers, files open as they do
+        # anywhere over the main window.
+        files = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
+        files.connect('drop', self._files_dropped)
+        self._list.add_controller(files)
+        #: Set while display_collections() selects the row it shows,
+        #: which is not a collection picked.
+        self._selecting = False
 
         #: The row the drag in the air began on, which need not be the
         #: selected one.
@@ -110,7 +121,8 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         self._popup_actions = Gio.SimpleActionGroup()
         self._collection_menu = self._create_popup_menu()
 
-        self.display_collections()
+        # The covers are drawn as the library is shown, once.
+        self.display_collections(reload_books=False)
 
     def release(self) -> None:
         """Take the collection popup actions out, once the window is closed.
@@ -198,16 +210,17 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         def _rows_under(supercoll: int | None) -> list[column_list.Row]:
             return [column_list.Row(name=GLib.markup_escape_text(name), collection=coll,
                                     children=_rows_under(coll))
-                    for coll, name in tree.get(supercoll, ())]
+                    for coll, name in tree.get(supercoll, ())
+                    if coll not in constants.COLLECTIONS_BUILT_IN]
 
         expanded_collections = [row.collection
                                 for row in self._list.expanded_rows()]
+        # "Recent" is a row of the database's collections as well, kept
+        # out of theirs: it is listed in bold with the library's own.
         rows = [column_list.Row(
-            name='<b>%s</b>' % GLib.markup_escape_text(_('All books')),
-            collection=constants.COLLECTION_ALL, children=[]),
-            column_list.Row(
-                name='<b>%s</b>' % GLib.markup_escape_text(_('Bookmarks')),
-                collection=constants.COLLECTION_BOOKMARKS, children=[])]
+            name='<b>%s</b>' % GLib.markup_escape_text(label),
+            collection=collection, children=_rows_under(collection))
+            for label, collection in built_in_collections()]
         rows.extend(_rows_under(None))
         self._list.set_rows(rows)
 
@@ -216,26 +229,38 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
                 yield row
                 yield from _each_row(row.children)
 
-        # The collection on show when the library last closed, or else
-        # "All books": with none recorded - the library opened the first
-        # time - or the one recorded gone, nothing was selected and no
-        # cover shown until a collection was clicked.
+        chosen = self.chosen_collection()
+        self._selecting = True
+        try:
+            for row in list(_each_row(rows)):
+                if row.collection == chosen:
+                    self._list.expand_to(row)
+                    self._list.select_row(row)
+                # Not an elif: the selected collection may be expanded
+                # too.  expand_to() opens only the rows above, and the
+                # rows come parents first, so none has opened this one
+                # yet.
+                if row.collection in expanded_collections:
+                    self._list.expand_to(row)
+                    self._list.toggle_expanded(row)
+        finally:
+            self._selecting = False
+        if reload_books:
+            self._library.book_area.display_covers(chosen)
+
+    def chosen_collection(self) -> int:
+        """The collection to show: the one last picked, while the library
+        still has it, or else the books last read, or every book where
+        none has been read yet."""
         chosen = prefs['last library collection']
-        if not any(row.collection == chosen for row in _each_row(rows)):
-            chosen = constants.COLLECTION_ALL
-        for row in list(_each_row(rows)):
-            if row.collection == chosen:
-                # Reset to trigger update of book area.
-                if reload_books:
-                    prefs['last library collection'] = None
-                self._list.expand_to(row)
-                self._list.select_row(row)
-            # Not an elif: the selected collection may be expanded too.
-            # expand_to() opens only the rows above, and the rows come
-            # parents first, so none has opened this one yet.
-            if row.collection in expanded_collections:
-                self._list.expand_to(row)
-                self._list.toggle_expanded(row)
+        backend = self._library.backend
+        if chosen is not None and (chosen in constants.COLLECTIONS_BUILT_IN
+                                   or backend.get_collection_by_id(chosen)
+                                   is not None):
+            return int(chosen)
+        if backend.get_recent_collection().get_books():
+            return constants.COLLECTION_RECENT
+        return constants.COLLECTION_ALL
 
     def add_collection(self, *args: object) -> None:
         """Add a new collection to the library, through a dialog."""
@@ -249,7 +274,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         """Ask for the name of a new collection, add it, and hand <added>
         its id; nothing where the dialog is cancelled, and where the
         collection cannot be added, the status line says why."""
-        ask_new_collection(self._library, self._library.backend, added,
+        ask_new_collection(self._library.window, self._library.backend, added,
                            self._library.set_status_message)
 
     def _add_answered(self, response: int, name: str) -> None:
@@ -287,7 +312,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
 
         # The covers drawn again by the backend's books_removed(), which
         # every library view on show listens to.
-        join_dialog.offer_to_join(self._library, self._library.backend,
+        join_dialog.offer_to_join(self._library.window, self._library.backend,
                                   collection, self._books_joined)
 
     def _redraw_covers(self) -> None:
@@ -309,8 +334,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         currently selected one in the sidebar, if it has been changed.
         """
         collection = self.get_current_collection()
-        if (collection is None or
-                collection == prefs['last library collection']):
+        if self._selecting or collection is None:
             return
         prefs['last library collection'] = collection
         GLib.idle_add(self._library.book_area.display_covers, collection)
@@ -349,7 +373,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
             return
         old_name = self._collection_name(collection)
         rename_dialog = message_dialog.MessageDialog(
-            self._library, buttons=Gtk.ButtonsType.OK_CANCEL)
+            self._library.window, buttons=Gtk.ButtonsType.OK_CANCEL)
         rename_dialog.set_text(
             _('Rename collection?'),
             _('Please enter a new name for the selected collection.')
@@ -469,7 +493,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
     def _accepts(target: Gtk.DropTarget, drop: Gdk.Drop) -> bool:
         """Whether <drop> can be books or a collection of this library:
         only a drag that began in this MComix is.  Another one's books
-        are named by where their covers are in its own window."""
+        are named by where their covers are in its own main window."""
         return drop.get_drag() is not None \
             and widgets.formats_match(target, drop)
 
@@ -505,6 +529,20 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
                 dest_collection, move=not self._copying(target))
         else:
             return False
+        return True
+
+    def _files_dropped(self, target: Gtk.DropTarget, value: Gdk.FileList,
+                       x: float, y: float) -> bool:
+        """Add the files dropped to the library, filed in the collection
+        of the row they were dropped on: in none for a built-in row, and
+        in the collection shown where they missed every row."""
+        paths = widgets.local_paths(value)
+        if not paths:
+            return False
+        under = self._list.drop_at(x, y)
+        collection = (under[0].collection if under is not None
+                      else self.get_current_collection())
+        self._library.add_books(paths, collection)
         return True
 
     def _drop_row_at(self, x: float, y: float) -> "tuple[column_list.Row, int] | None":
@@ -654,6 +692,14 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
             source.set_icon(paintable, -5, -5)
 
 
+def built_in_collections() -> tuple[tuple[str, int], ...]:
+    """The collections the library makes itself, by the name each is
+    listed under, in the order they are listed before the others."""
+    return ((_('All books'), constants.COLLECTION_ALL),
+            (_('Recent'), constants.COLLECTION_RECENT),
+            (_('Bookmarks'), constants.COLLECTION_BOOKMARKS))
+
+
 def ask_new_collection(parent: Gtk.Window,
                        backend: "library_backend._LibraryBackend",
                        added: Callable[[int], None],
@@ -662,8 +708,7 @@ def ask_new_collection(parent: Gtk.Window,
     <backend>, and hand <added> its id; nothing where the dialog is
     cancelled, and where the collection cannot be added, <refused> the
     message that says why.  The sidebar's "New" asks, and so do the
-    covers' "New collection..." entries, in the library window and over
-    the main window's covers alike."""
+    covers' "New collection..." entries."""
     add_dialog = message_dialog.MessageDialog(
         parent, buttons=Gtk.ButtonsType.OK_CANCEL)
     add_dialog.set_default_response(Response.OK)

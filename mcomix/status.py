@@ -111,6 +111,8 @@ class Statusbar(Gtk.Box, widgets.Releasable):
         super().__init__()
 
         self._loading = True
+        #: The line hold_message() keeps in place of the fields, or None.
+        self._held: str | None = None
 
         # Gtk.Statusbar is deprecated as of GTK 4.10, and its message
         # stack was never used here.  A message, such as an error,
@@ -212,9 +214,15 @@ class Statusbar(Gtk.Box, widgets.Releasable):
 
     def set_message(self, message: str) -> None:
         """Show <message> (such as an error message) in place of the
-        fields, replacing whatever was there earlier.
+        fields, replacing whatever was there earlier.  No message is the
+        line held, while hold_message() holds one.
         """
+        if not message and self._held is not None:
+            message = self._held
         self.message.set_text(message)
+        # One line: a message naming a long folder is cut short, and is
+        # whole in the tooltip.
+        self.message.set_tooltip_text(message or None)
         self.message.set_visible(True)
         self._field_box.set_visible(False)
 
@@ -284,8 +292,25 @@ class Statusbar(Gtk.Box, widgets.Releasable):
             size = ""
         self._filesize = size
 
+    def hold_message(self, message: str) -> None:
+        """Show <message> in place of the fields until let_go_message(),
+        whatever is said of the pages meanwhile: the line of a view that
+        has the pages' place, such as the library's, which the pages
+        drawn again under it would replace with theirs."""
+        self._held = message
+        self.set_message(message)
+
+    def let_go_message(self) -> None:
+        """Show the fields again, in place of the line held."""
+        self._held = None
+        self.update()
+
     def update(self) -> None:
-        """Set the statusbar to display the current state."""
+        """Set the statusbar to display the current state, or the line
+        held in place of it."""
+        if self._held is not None:
+            self.set_message(self._held)
+            return
         self.message.set_visible(False)
         self._field_box.set_visible(True)
         widest = {constants.STATUS_PAGE: self._page_widest,

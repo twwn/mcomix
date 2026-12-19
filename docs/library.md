@@ -1,13 +1,14 @@
 # Library
 
-The library, CTRL+L, files books in collections and shows their covers.
+The library files books in collections and shows their covers in the main window, in the place of the pages.
 A book is an archive in any format MComix opens.
 Folders cannot be added.
 
-- Escape hides the window; CTRL+W closes it.
+- While no book is open, the main window shows the library: see [below](#while-no-book-is-open).
+- Over a book, CTRL+L shows the library. Escape, CTRL+L again or a book opened gives the pages back.
 - In the search field, Escape first empties the search.
 
-![Library window](images/mcomix-library.avif)
+![The library in the main window, with the list of collections](images/mcomix-library.avif)
 
 <sub>The covers are from "The Potion of Flight", episode 1 of [Pepper&Carrot](https://www.peppercarrot.com/) by David Revoy, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled down.</sub>
 
@@ -18,8 +19,9 @@ Other pages on books in the library:
 
 ## Collections
 
-Collections are on the left.
-The selected one's books are on the right, with those of the collections under it.
+The list of collections shows on the left with F9, or "Show sidebar" in the covers' right-click menu.
+"Collection" in the same menu picks one without it.
+The selected one's books are shown, with those of the collections under it.
 
 | Collection | Holds |
 |---|---|
@@ -27,13 +29,15 @@ The selected one's books are on the right, with those of the collections under i
 | "Recent" | The books that are read, not books dragged onto it |
 | "Bookmarks" | The books a bookmark is in. A book joins with its first bookmark and leaves with its last. |
 
-The library opens on the collection on show when it last closed, or on "All books".
-Opened, or shown again, while a book is open, it selects that book's cover where the collection on show holds it, and scrolls to it.
+The library shows the collection last picked; with none, "Recent", or "All books" where nothing has been read.
+Shown over a book, or once a book closes, it selects that book's cover where the collection on show holds it, and scrolls to it.
 
 ### Add books
 
-- "Add…" and books dropped from a file manager go into the collection on show.
+- "Add…", in the covers' right-click menu, adds books to the collection on show.
+- Files dropped from a file manager onto a collection in the list are added to it. Dropped on the covers, they open, as on a page.
 - Under "All books", "Recent" or "Bookmarks" they join no collection.
+- An empty library shows "Add…" and "Watch list…" in place of the covers.
 - A book is its file. A symbolic link to a book the library holds, or another name of its file (a hard link), adds no second book.
 - The path added first is kept. The book's last page read is found through either path.
 - A book that cannot be read, or one with no picture in it (an archive of videos, say), is not added. The status bar names it.
@@ -60,7 +64,7 @@ Without dragging, use the books' right-click menu:
 
 Each lists every collection but the one on show and "Recent", one under another as "Box / Inner".
 "New collection…" asks for a name and files the books in the collection made.
-The main window's covers offer both as well, where a name refused is said in a message of its own.
+A name refused is said in the status bar.
 
 ### Organise collections
 
@@ -101,29 +105,24 @@ A folder moved or renamed outside MComix leaves its books without their files.
 - Where the missing books share one folder and no book in it is left, that folder is filled in.
 - A book the library already holds at the new place stays where it was.
 
-## The covers in the main window
+## While no book is open
 
 ![The covers in the main window while no book is open](images/mcomix-covers.png)
 
 <sub>Covers drawn for this picture, one selected, in the pitch-black colour scheme.</sub>
 
-While no book is open, the main window shows the covers of "Recent", or of "All books" where nothing has been read.
-[Preferences](preferences.md) turns this off.
+While no book is open, the main window shows the library.
+[Preferences](preferences.md) turns this off; CTRL+L then shows it.
 
-- "Collection" in the covers' right-click menu shows another collection, or every book. The main window keeps showing it until another is picked.
 - The cover of the book last closed is picked out, else the first. The arrow and page keys move among them.
-- A double click or Enter opens a book. The right-click menu is the library's.
-- Files dropped on the covers open as on a page.
-- CTRL+F opens a search field over the covers. It looks among every book by name or path; Escape closes it.
-- Letters typed over the covers stay the window's shortcuts.
-- Books are added in the library window only. Filing them works here too, as [above](#file-books-in-collections).
-- Drag books onto a main window to open them there, from the library window or from the covers of another main window, also between two running MComix.
+- The list of collections stays hidden until F9 asks for it, as over a book.
 
 ## Find a book
 
 - The search field shows the books whose name or path contains every word typed, case aside.
 - It searches as soon as the typing pauses, or at once on Enter. Its clear button shows every book again.
-- CTRL+F goes to the field. Typing a letter or digit over the covers starts a search with it.
+- CTRL+F opens the field over the covers. Letters typed over the covers stay the window's shortcuts.
+- Over "Recent" it looks among every book, and "Recent" comes back once the search is emptied.
 - The choice beside the field shows all books, or only the unread, started or finished ones. It holds together with the search, in every collection.
 - A book left past its first page is started. One left on its last page is finished.
 
@@ -145,18 +144,20 @@ Untick it there to go back.
 - The covers are shown on the ground of the colour scheme (Preferences, Theme).
 - A book whose file is not there, as on a drive not connected, has its cover drawn in grey and faded.
 - Showing the covers looks again. A book that has come back is drawn as before.
-- The library window and the shelf in the main window show the same books. A book taken out in one, by Clean up or Remove, is gone from the other at once; a book whose file came back or went is drawn so in both.
 
 ### Mark books read or unread
 
 "Mark as read" in the books' right-click menu gives the selected books the tick.
 "Mark as unread" takes it away, with the page they were left at.
 
-### The line under the covers
+### The line in the status bar
+
+What the library says of its books is in the main window's status bar, while that is shown:
 
 - With one book selected: its folder, size, page count, and the page it was left on or when it was finished.
 - With several selected: how many, their pages and size together, and how many are started and finished.
 - With none selected, it counts the books on show: how many, how many started and finished, the pages read, and when the last was read.
+- A message, such as how many books were added, stays five seconds before the line comes back. One that comes while the pages are shown, from a watched folder say, waits for the library to be shown.
 
 ### Sort and size
 
@@ -172,6 +173,8 @@ Untick it there to go back.
 - A double click or Enter opens a book.
 - Enter on one of several books picked out opens them all as one book, as "Open" does.
 - A middle click on a cover starts a second MComix on that book, as "Open in a new window" in the right-click menu does for the one book selected.
+- A book opened gives the pages their place back.
+- Drag books onto a main window to open them there, from the covers of another main window, also between two running MComix.
 
 ### The next and previous book
 
@@ -196,9 +199,9 @@ Right-click the books for these entries:
 | Entry | Does |
 |---|---|
 | "Open" | Opens the selected books |
-| "Open without closing library" | Opens them and keeps the library window |
 | "Mark as read", "Mark as unread" | See above |
 | "Add…", "Add to collection", "Move to collection" | See above |
+| "Watch list…" | Names folders to look in for new books: see below |
 | "Copy" (CTRL+C) | Puts the books on the clipboard, for a file manager to paste, with their paths; one book's cover too |
 | "Open containing folder" | Shows a single book in the file manager |
 | "Rename" (F2 or SHIFT+F2) | Renames a single book's file: see below |
@@ -208,6 +211,8 @@ Right-click the books for these entries:
 | "Select books" | Selects books by what is wrong with them: see below |
 | "Properties" (ALT+Return) | Describes the selected books: see below |
 | "Open with" | Where [external commands](external-commands.md) are set up |
+| "Show sidebar" (F9), "Collection" | The list of collections, and the collection on show: see above |
+| "Sort", "Cover size" | See above |
 
 ### Rename a book
 
@@ -293,7 +298,7 @@ A collection is a reading list once its books are put in order by hand.
 
 ## Watched folders
 
-"Watch list", at the bottom of the library window, names folders to look in for new books.
+"Watch list…", in the covers' right-click menu or in place of the covers while the library is empty, names folders to look in for new books.
 Each has its collection and whether subfolders are searched.
 Trash folders among the subfolders are passed over.
 
@@ -312,13 +317,13 @@ Trash folders among the subfolders are passed over.
 
 ### Scan when the library opens
 
-With "Automatically scan for new books when library is opened", the search runs whenever the library opens.
+With "Automatically scan for new books when library is opened", the search runs the first time the library is shown after MComix starts.
 
-While the library is open, the folders are watched too.
+From then on, the folders are watched too.
 A book copied or moved into one is added a moment after it has arrived.
 This holds for a new subfolder of one searched with its subfolders.
 A book deleted or moved away is followed or removed as the search does.
-The first 1000 folders are watched; a deeper library is still searched whenever it opens.
+The first 1000 folders are watched; a deeper library is still searched when it is first shown.
 
 ## Recent books
 
