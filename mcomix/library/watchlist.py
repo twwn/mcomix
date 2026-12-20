@@ -22,7 +22,7 @@ from mcomix.preferences import prefs
 from mcomix.i18n import _
 from mcomix.dialog import Response
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 if TYPE_CHECKING:
     from mcomix.library import view
@@ -198,26 +198,31 @@ class WatchListDialog(Dialog):
     def _add_cb(self, button: Gtk.Button, *args: object) -> None:
         """ Called when a new watch list entry should be added. """
         # Gtk.FileChooserDialog is deprecated as of GTK 4.10; a
-        # Gtk.FileDialog answers in a callback with the folder that was
-        # picked, or raises when the user dismissed it.
+        # Gtk.FileDialog answers in a callback with the folders that were
+        # picked, or raises when the user dismissed it.  Several folders
+        # selected together are all added: one at a time, a tree of
+        # series took a round of the dialog each.
         chooser = Gtk.FileDialog(modal=True)
-        chooser.select_folder(self, None, self._directory_chosen)
+        chooser.select_multiple_folders(self, None, self._directories_chosen)
 
-    def _directory_chosen(self, chooser: Gtk.FileDialog,
-                          result: Gio.AsyncResult) -> None:
-        """ Add the directory the file chooser came back with. """
+    def _directories_chosen(self, chooser: Gtk.FileDialog,
+                            result: Gio.AsyncResult) -> None:
+        """ Add the directories the file chooser came back with. """
         try:
-            chosen = chooser.select_folder_finish(result)
+            chosen = chooser.select_multiple_folders_finish(result)
         except GLib.Error:
             # The only thing it fails with is the user closing it.
             return
-        directory = (chosen.get_path() if chosen is not None else None) or ""
+        directories = [] if chosen is None else [
+            cast(Gio.File, folder).get_path() or "" for folder in chosen]
+        added = False
+        for directory in directories:
+            if os.path.isdir(directory):
+                self.library.backend.watchlist.add_directory(directory)
+                added = True
 
-        if os.path.isdir(directory):
-
-            self.library.backend.watchlist.add_directory(directory)
+        if added:
             self._fill_model()
-
             self._changed = True
 
     def _remove_cb(self, button: Gtk.Button, *args: object) -> None:

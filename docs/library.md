@@ -310,6 +310,7 @@ A collection is a reading list once its books are put in order by hand.
 Each has its collection and whether subfolders are searched.
 Trash folders among the subfolders are passed over.
 
+- "Add…" puts folders on the list: several selected together in the folder dialog are all added.
 - "Remove", or Delete, takes the selected folder off the list. Its books stay in the library.
 - "Scan now" searches at once. Closing an edited list searches too.
 - A book that has been read, and so is in "Recent" alone, is filed in the folder's collection by the next search. A folder watched into no collection leaves it as it is.

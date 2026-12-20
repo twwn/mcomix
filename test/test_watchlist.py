@@ -8,6 +8,7 @@ edited.
 """
 
 import os
+import unittest.mock
 
 from gi.repository import Gdk, Gtk
 
@@ -162,16 +163,34 @@ class WatchListDialogTest(MComixTest):
     def test_a_folder_chosen_is_watched(self):
         folder = os.path.join(self.tmp_dir, 'three')
         os.makedirs(folder)
-        self.dialog._directory_chosen(FolderDialogStub(folder), None)
+        self.dialog._directories_chosen(FolderDialogStub(folder), None)
         self.assertIn(os.path.normpath(folder), self._directories())
         self.assertIsNotNone(
             self.backend.watchlist.get_watchlist_entry(folder))
         self.assertTrue(self.dialog._changed)
 
+    def test_folders_chosen_together_are_all_watched(self):
+        """Add took one folder a round of the dialog: several selected
+        together came back as one, or not at all."""
+        folders = [os.path.join(self.tmp_dir, name) for name in ('a', 'b')]
+        for folder in folders:
+            os.makedirs(folder)
+        with unittest.mock.patch.object(Gtk, 'FileDialog') as chooser:
+            self.dialog._add_cb(None)
+        chooser.return_value.select_multiple_folders.assert_called_once_with(
+            self.dialog, None, self.dialog._directories_chosen)
+        self.dialog._directories_chosen(FolderDialogStub(
+            folders + [os.path.join(self.tmp_dir, 'not-there')]), None)
+        for folder in folders:
+            self.assertIn(os.path.normpath(folder), self._directories())
+        self.assertNotIn(os.path.join(self.tmp_dir, 'not-there'),
+                         self._directories())
+        self.assertTrue(self.dialog._changed)
+
     def test_a_dismissed_chooser_or_a_path_that_is_no_folder_adds_nothing(self):
         before = self._directories()
-        self.dialog._directory_chosen(FolderDialogStub(None), None)
-        self.dialog._directory_chosen(
+        self.dialog._directories_chosen(FolderDialogStub(None), None)
+        self.dialog._directories_chosen(
             FolderDialogStub(os.path.join(self.tmp_dir, 'not-there')), None)
         self.assertEqual(before, self._directories())
         self.assertFalse(self.dialog._changed)

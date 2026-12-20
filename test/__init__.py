@@ -917,8 +917,8 @@ def notebook_tabs(notebook):
 class FolderDialogStub:
 
     """Stands in for the Gtk.FileDialog a folder is chosen in, answering
-    with <folder>, or raising as a dismissed one does when <folder> is
-    None."""
+    with <folder>, or with the folders of a list given, or raising as a
+    dismissed one does when <folder> is None."""
 
     def __init__(self, folder):
         self._folder = folder
@@ -928,6 +928,16 @@ class FolderDialogStub:
         if self._folder is None:
             raise dismissed()
         return Gio.File.new_for_path(self._folder)
+
+    def select_multiple_folders_finish(self, result):
+        from gi.repository import Gio
+        if self._folder is None:
+            raise dismissed()
+        chosen = Gio.ListStore(item_type=Gio.File)
+        for folder in ([self._folder] if isinstance(self._folder, str)
+                       else self._folder):
+            chosen.append(Gio.File.new_for_path(folder))
+        return chosen
 
 
 class StubFileHandler:
