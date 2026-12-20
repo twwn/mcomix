@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -934,8 +934,8 @@ msgstr "Предыдущая книга"
 msgid "Random page"
 msgstr "Случайная страница"
 
-msgid "Random archive in the folder"
-msgstr "Случайный архив в папке"
+msgid "Random book in the folder"
+msgstr "Случайная книга в папке"
 
 msgid "Shuffle books"
 msgstr "Перемешать книги"
@@ -3131,6 +3131,12 @@ msgstr "П_ервая страница"
 msgid "_Last page"
 msgstr "П_оследняя страница"
 
+msgid "R_andom page"
+msgstr "Сл_учайная страница"
+
+msgid "Random boo_k"
+msgstr "Случ_айная книга"
+
 msgid "_Go to page…"
 msgstr "Перейти на _страницу…"
 
@@ -4438,6 +4444,9 @@ msgstr "_Включить"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "Случайный архив в папке"
 
 #~ msgid "Watch list…"
 #~ msgstr "Список наблюдения…"

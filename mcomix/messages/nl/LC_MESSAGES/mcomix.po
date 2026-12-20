@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -886,8 +886,8 @@ msgstr "Vorig boek"
 msgid "Random page"
 msgstr "Willekeurige pagina"
 
-msgid "Random archive in the folder"
-msgstr "Willekeurig archief in de map"
+msgid "Random book in the folder"
+msgstr "Willekeurig boek in de map"
 
 msgid "Shuffle books"
 msgstr "Boeken in willekeurige volgorde"
@@ -3044,6 +3044,12 @@ msgstr "_Eerste pagina"
 msgid "_Last page"
 msgstr "Laatste _pagina"
 
+msgid "R_andom page"
+msgstr "W_illekeurige pagina"
+
+msgid "Random boo_k"
+msgstr "Willekeurig boe_k"
+
 #
 msgid "_Go to page…"
 msgstr "_Ga naar pagina…"
@@ -4312,6 +4318,9 @@ msgstr "Op_nemen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "Willekeurig archief in de map"
 
 #~ msgid "Watch list…"
 #~ msgstr "Volglijst…"

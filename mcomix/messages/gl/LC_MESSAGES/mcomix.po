@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -764,8 +764,8 @@ msgstr "Libro anterior"
 msgid "Random page"
 msgstr "Páxina ao chou"
 
-msgid "Random archive in the folder"
-msgstr "Arquivo comprimido ao chou do cartafol"
+msgid "Random book in the folder"
+msgstr "Libro ao chou do cartafol"
 
 msgid "Shuffle books"
 msgstr "Mesturar os libros"
@@ -2687,6 +2687,12 @@ msgstr "P_rimeira páxina"
 msgid "_Last page"
 msgstr "_Ultima páxina"
 
+msgid "R_andom page"
+msgstr "Páxina ao _chou"
+
+msgid "Random boo_k"
+msgstr "Libro ao c_hou"
+
 msgid "_Go to page…"
 msgstr "_Ir á páxina…"
 
@@ -3827,6 +3833,9 @@ msgstr "_Incluír"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Buscar automaticamente libros novos ao _abrir a biblioteca"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "Arquivo comprimido ao chou do cartafol"
 
 #~ msgid "Watch list…"
 #~ msgstr "Lista de vixilancia…"

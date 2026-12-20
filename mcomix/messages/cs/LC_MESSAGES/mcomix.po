@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -909,8 +909,8 @@ msgstr "Předchozí kniha"
 msgid "Random page"
 msgstr "Náhodná strana"
 
-msgid "Random archive in the folder"
-msgstr "Náhodný archiv ve složce"
+msgid "Random book in the folder"
+msgstr "Náhodná kniha ve složce"
 
 msgid "Shuffle books"
 msgstr "Zamíchat knihy"
@@ -3078,6 +3078,12 @@ msgstr "P_rvní strana"
 msgid "_Last page"
 msgstr "P_oslední strana"
 
+msgid "R_andom page"
+msgstr "Ná_hodná strana"
+
+msgid "Random boo_k"
+msgstr "Náhodná kn_iha"
+
 msgid "_Go to page…"
 msgstr "Přejít na _stranu…"
 
@@ -4359,6 +4365,9 @@ msgstr "_Zahrnout"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "Náhodný archiv ve složce"
 
 #~ msgid "Watch list…"
 #~ msgstr "Sledované adresáře…"

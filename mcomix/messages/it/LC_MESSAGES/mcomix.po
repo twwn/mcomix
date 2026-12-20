@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -779,8 +779,8 @@ msgstr "Libro precedente"
 msgid "Random page"
 msgstr "Pagina a caso"
 
-msgid "Random archive in the folder"
-msgstr "Archivio a caso nella cartella"
+msgid "Random book in the folder"
+msgstr "Libro a caso nella cartella"
 
 msgid "Shuffle books"
 msgstr "Libri in ordine casuale"
@@ -2731,6 +2731,12 @@ msgstr "P_rima pagina"
 msgid "_Last page"
 msgstr "_Ultima pagina"
 
+msgid "R_andom page"
+msgstr "Pagina a ca_so"
+
+msgid "Random boo_k"
+msgstr "Libro a cas_o"
+
 msgid "_Go to page…"
 msgstr "_Vai alla pagina…"
 
@@ -3882,6 +3888,9 @@ msgstr "_Includi"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "Archivio a caso nella cartella"
 
 #~ msgid "Watch list…"
 #~ msgstr "Watch list…"

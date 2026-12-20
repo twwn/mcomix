@@ -463,9 +463,8 @@ class EventHandler:
 
         # Upstream feature requests 96 and 121.  No key of their own:
         # the reader gives them one in the Shortcuts tab.
-        manager.register('random_page', [], self._window.random_page)
-        manager.register('random_archive', [],
-                         self._window.filehandler.open_random_archive)
+        manager.register('random_page', [])
+        manager.register('random_archive', [])
         manager.register('shuffle_books', [])
         manager.register('library_order', ['<control><shift>L'])
 

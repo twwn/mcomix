@@ -2026,6 +2026,39 @@ class MainWindowTest(MComixTest):
             sorted(offered[0]))
         self.assertNotEqual(source, self.window.filehandler.get_path_to_base())
 
+    def test_the_go_menu_offers_a_random_page_and_book(self):
+        """Random page and Random book had no key and no menu entry, so
+        nothing reached them until a key was given in the preferences.
+        The Go menu offers both; Random book is greyed with a folder of
+        pictures open, which has no archives to pick from."""
+        go = [model for model in self._submenus(
+            self.window.menubar.get_menu_model())
+            if 'win.go-to' in self._menu_actions(model)][0]
+        actions = self._menu_actions(go)
+        self.assertLess(actions.index('win.last-page'),
+                        actions.index('win.random-page'))
+        self.assertLess(actions.index('win.previous-archive'),
+                        actions.index('win.random-archive'))
+        random_book = self.window.actiongroup.get_action('random_archive')
+        pages = len(self._ready())
+        self.assertTrue(random_book.get_sensitive())
+        with unittest.mock.patch('mcomix.main.random.choice',
+                                 side_effect=lambda choices: choices[-1]):
+            self.window.activate_action('win.random-page', None)
+        self._pump()
+        self.assertEqual(pages, self._page())
+        pictures = os.path.join(self.tmp_dir, 'Pictures')
+        os.mkdir(pictures)
+        for name in ('02-JPG-RGB.jpg', '03-PNG-RGB.png'):
+            shutil.copy(get_testfile_path('images', name), pictures)
+        self.window.filehandler.open_file(os.path.join(pictures,
+                                                       '02-JPG-RGB.jpg'))
+        self.assertTrue(wait_for(
+            lambda: self.window.filehandler.file_loaded
+            and self.window.filehandler.archive_type is None))
+        self._pump()
+        self.assertFalse(random_book.get_sensitive())
+
     def test_no_other_archive_opens_nothing(self):
         self._movable_book()
         self.assertFalse(self.window.filehandler.open_random_archive())

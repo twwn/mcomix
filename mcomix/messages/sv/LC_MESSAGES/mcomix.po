@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -924,8 +924,8 @@ msgstr "Föregående bok"
 msgid "Random page"
 msgstr "Slumpmässig sida"
 
-msgid "Random archive in the folder"
-msgstr "Slumpmässigt arkiv i mappen"
+msgid "Random book in the folder"
+msgstr "Slumpmässig bok i mappen"
 
 msgid "Shuffle books"
 msgstr "Blanda böcker"
@@ -3099,6 +3099,12 @@ msgstr "_Första sidan"
 msgid "_Last page"
 msgstr "_Sista sidan"
 
+msgid "R_andom page"
+msgstr "S_lumpmässig sida"
+
+msgid "Random boo_k"
+msgstr "Slu_mpmässig bok"
+
 msgid "_Go to page…"
 msgstr "_Gå till sida…"
 
@@ -4369,6 +4375,9 @@ msgstr "_Inkludera"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "Slumpmässigt arkiv i mappen"
 
 #~ msgid "Watch list…"
 #~ msgstr "Bevakningslista…"

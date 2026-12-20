@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -879,8 +879,8 @@ msgstr "کتاب پیشین"
 msgid "Random page"
 msgstr "صفحهٔ تصادفی"
 
-msgid "Random archive in the folder"
-msgstr "بایگانی تصادفی در پوشه"
+msgid "Random book in the folder"
+msgstr "کتاب تصادفی در پوشه"
 
 msgid "Shuffle books"
 msgstr "ترتیب تصادفی کتاب‌ها"
@@ -2986,6 +2986,12 @@ msgstr "صفحهٔ _اول"
 msgid "_Last page"
 msgstr "صفحهٔ آ_خر"
 
+msgid "R_andom page"
+msgstr "صفحهٔ تصا_دفی"
+
+msgid "Random boo_k"
+msgstr "کتاب ت_صادفی"
+
 #
 msgid "_Go to page…"
 msgstr "_رفتن به صفحه…"
@@ -4224,6 +4230,9 @@ msgstr "شامل _کردن"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "بایگانی تصادفی در پوشه"
 
 #~ msgid "Watch list…"
 #~ msgstr "فهرست پایش…"

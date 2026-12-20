@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -774,8 +774,8 @@ msgstr "Попередня книжка"
 msgid "Random page"
 msgstr "Випадкова сторінка"
 
-msgid "Random archive in the folder"
-msgstr "Випадковий архів у теці"
+msgid "Random book in the folder"
+msgstr "Випадкова книжка в теці"
 
 msgid "Shuffle books"
 msgstr "Перемішати книжки"
@@ -2700,6 +2700,12 @@ msgstr "П_ерша сторінка"
 msgid "_Last page"
 msgstr "_Остання сторінка"
 
+msgid "R_andom page"
+msgstr "_Випадкова сторінка"
+
+msgid "Random boo_k"
+msgstr "Вип_адкова книжка"
+
 msgid "_Go to page…"
 msgstr "Перейти _до сторінки…"
 
@@ -3865,6 +3871,9 @@ msgstr "_Урахувати"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "Випадковий архів у теці"
 
 #~ msgid "Watch list…"
 #~ msgstr "Список спостереження…"

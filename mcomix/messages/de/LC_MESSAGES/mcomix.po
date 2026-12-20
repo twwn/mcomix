@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -791,8 +791,8 @@ msgstr "Vorheriges Buch"
 msgid "Random page"
 msgstr "Zufällige Seite"
 
-msgid "Random archive in the folder"
-msgstr "Zufälliges Archiv im Ordner"
+msgid "Random book in the folder"
+msgstr "Zufälliges Buch im Ordner"
 
 msgid "Shuffle books"
 msgstr "Bücher mischen"
@@ -2746,6 +2746,12 @@ msgstr "_Erste Seite"
 msgid "_Last page"
 msgstr "_Letzte Seite"
 
+msgid "R_andom page"
+msgstr "_Zufällige Seite"
+
+msgid "Random boo_k"
+msgstr "Zu_fälliges Buch"
+
 msgid "_Go to page…"
 msgstr "_Gehe zu Seite…"
 
@@ -3916,6 +3922,9 @@ msgstr "Ein_beziehen"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Aut_omatisch nach Büchern suchen, wenn Bibliothek geöffnet wird"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "Zufälliges Archiv im Ordner"
 
 #~ msgid "Watch list…"
 #~ msgstr "Verzeichnisse…"

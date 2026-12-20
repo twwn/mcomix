@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -769,8 +769,8 @@ msgstr "Előző könyv"
 msgid "Random page"
 msgstr "Véletlen oldal"
 
-msgid "Random archive in the folder"
-msgstr "Véletlen archívum a mappában"
+msgid "Random book in the folder"
+msgstr "Véletlen könyv a mappában"
 
 msgid "Shuffle books"
 msgstr "Könyvek véletlen sorrendben"
@@ -2707,6 +2707,12 @@ msgstr "_Első oldal"
 msgid "_Last page"
 msgstr "U_tolsó oldal"
 
+msgid "R_andom page"
+msgstr "Vé_letlen oldal"
+
+msgid "Random boo_k"
+msgstr "Véletlen kön_yv"
+
 msgid "_Go to page…"
 msgstr "_Ugrás oldalra…"
 
@@ -3860,6 +3866,9 @@ msgstr "_Visszavétel"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "Véletlen archívum a mappában"
 
 #~ msgid "Watch list…"
 #~ msgstr "Figyelt mappák…"

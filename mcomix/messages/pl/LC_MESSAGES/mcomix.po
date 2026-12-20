@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -918,8 +918,8 @@ msgstr "Poprzednia książka"
 msgid "Random page"
 msgstr "Losowa strona"
 
-msgid "Random archive in the folder"
-msgstr "Losowe archiwum w folderze"
+msgid "Random book in the folder"
+msgstr "Losowa książka w folderze"
 
 msgid "Shuffle books"
 msgstr "Losowa kolejność książek"
@@ -3113,6 +3113,12 @@ msgstr "Pierw_sza strona"
 msgid "_Last page"
 msgstr "_Ostatnia strona"
 
+msgid "R_andom page"
+msgstr "Losowa s_trona"
+
+msgid "Random boo_k"
+msgstr "Losowa ks_iążka"
+
 msgid "_Go to page…"
 msgstr "Przejdź _do strony…"
 
@@ -4408,6 +4414,9 @@ msgstr "_Włącz"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "Losowe archiwum w folderze"
 
 #~ msgid "Watch list…"
 #~ msgstr "Lista obserwowanych…"

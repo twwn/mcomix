@@ -27,7 +27,8 @@ if TYPE_CHECKING:
 #: would act on the hidden page in their name.  The Move to submenus
 #: grey their entries (move_menu.MoveToMenu).
 COVERED_GREYS = frozenset((
-    'next_page', 'previous_page', 'first_page', 'last_page', 'go_to',
+    'next_page', 'previous_page', 'first_page', 'last_page', 'random_page',
+    'go_to',
     'go_back', 'go_forward', 'slideshow', 'rotate_90', 'rotate_180',
     'rotate_270', 'flip_horiz', 'flip_vert', 'keep_transformation',
     'enhance_image', 'copy_page', 'extract_page', 'print_page', 'delete',
@@ -50,7 +51,6 @@ COVERED_WAITS = keys_of(COVERED_GREYS) | frozenset((
       for way in ('next', 'previous')
       for kind in ('', '_singlestep', '_dynamic', '_singlestep_dynamic',
                    '_ff', '_ff_dynamic')),
-    'random_page',
     *('scroll_%s' % where
       for where in ('down', 'up', 'left', 'right', 'middle',
                     'left_bottom', 'middle_bottom', 'right_bottom',

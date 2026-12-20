@@ -368,9 +368,9 @@ _VIEW = ('fullscreen', None,
 #: right-click menu's Go submenu.  Smart scrolling is how the keys and
 #: the wheel move through a page, so which way it goes is chosen here.
 _GO = ('next_page', 'previous_page', 'go_to',
-       'first_page', 'last_page', None,
+       'first_page', 'last_page', 'random_page', None,
        'go_back', 'go_forward', None,
-       'next_archive', 'previous_archive', 'shuffle_books',
+       'next_archive', 'previous_archive', 'random_archive', 'shuffle_books',
        'library_order', None,
        'next_directory', 'previous_directory', None,
        'invert_scroll')
@@ -537,6 +537,8 @@ class MainUI:
             _Entry('previous_page', 'go-previous-symbolic', _('_Previous page'), _('Previous page'), _action_lambda(window.flip_page, -1)),
             _Entry('first_page', 'go-first-symbolic', _('_First page'), _('First page'), _action_lambda(window.first_page)),
             _Entry('last_page', 'go-last-symbolic', _('_Last page'), _('Last page'), _action_lambda(window.last_page)),
+            _Entry('random_page', None, _('R_andom page'), None, _action_lambda(window.random_page)),
+            _Entry('random_archive', None, _('Random boo_k'), None, _action_lambda(window.filehandler.open_random_archive)),
             _Entry('go_to', 'go-jump-symbolic', _('_Go to page…'), _('Go to page…'), window.page_select),
             # TRANSLATORS: Go back to the page a jump (Home, End, Go to
             # page, a thumbnail, a bookmark) left, as a browser goes back.
@@ -1067,6 +1069,7 @@ class MainUI:
                    'previous_page',
                    'first_page',
                    'last_page',
+                   'random_page',
                    'go_to',
                    'refresh_archive',
                    'next_archive',
@@ -1084,6 +1087,12 @@ class MainUI:
         for name in general:
             sensitive = general_sensitive and name not in greyed
             self._actions.get_action(name).set_sensitive(sensitive)
+
+        # Picked from the folder's archives: there are none to pick from
+        # with a folder of pictures open.
+        self._actions.get_action('random_archive').set_sensitive(
+            general_sensitive
+            and self._window.filehandler.archive_type is not None)
 
         self._actions.get_action('comments').set_sensitive(
             general_sensitive

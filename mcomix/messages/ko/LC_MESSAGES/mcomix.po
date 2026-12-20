@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -752,8 +752,8 @@ msgstr "이전 책"
 msgid "Random page"
 msgstr "임의의 페이지"
 
-msgid "Random archive in the folder"
-msgstr "폴더의 임의의 압축 파일"
+msgid "Random book in the folder"
+msgstr "폴더의 임의의 책"
 
 msgid "Shuffle books"
 msgstr "책 섞기"
@@ -2628,6 +2628,12 @@ msgstr "처음 페이지(_F)"
 msgid "_Last page"
 msgstr "마지막 페이지(_L)"
 
+msgid "R_andom page"
+msgstr "임의의 페이지(_A)"
+
+msgid "Random boo_k"
+msgstr "임의의 책(_K)"
+
 msgid "_Go to page…"
 msgstr "특정 페이지 바로가기…(_G)"
 
@@ -3722,6 +3728,9 @@ msgstr "포함(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "폴더의 임의의 압축 파일"
 
 #~ msgid "Watch list…"
 #~ msgstr "와치 리스트…"

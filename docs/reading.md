@@ -54,6 +54,7 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 - A book that names none lists the folders its pages lie in: each run of pages in one folder is a chapter, titled by the folder's path below the folders all the pages share. A book in one folder, or with fewer than two such chapters, has no list.
 - "Go → Back" (CTRL+[) returns to the page a jump left.
 - "Go → Forward" (CTRL+]) goes there again.
+- "Go → Random page" turns to a page picked at random, never the one on screen.
 - Jumps are Home, End, Go to page, a thumbnail, a bookmark and a random page. Page turns are not remembered.
 - Both forget their pages when another book opens.
 - "Skip this page", under "Page" in the right-click menu, passes an advertisement or a blank page over when the pages are turned.
@@ -188,6 +189,7 @@ Dropping files on the page opens them too.
 - For a book opened from the [library](library.md), CTRL+SHIFT+N and CTRL+SHIFT+P open the next and previous of the books it shows, and stop at the last.
 - "Go → Books in library order" (CTRL+SHIFT+L) switches them between the library's books and the book's folder in natural order, as after CTRL+Enter in the library. The book and its page stay.
 - CTRL+N and CTRL+P open the next and previous folder with a book, the same way.
+- "Go → Random book" opens an archive of the folder picked at random, never the open one. It has no key until you give it one, nor has Random page.
 
 ### Shuffle
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -766,8 +766,8 @@ msgstr "החוברת הקודמת"
 msgid "Random page"
 msgstr "עמוד אקראי"
 
-msgid "Random archive in the folder"
-msgstr "ארכיון אקראי בתיקייה"
+msgid "Random book in the folder"
+msgstr "חוברת אקראית בתיקייה"
 
 msgid "Shuffle books"
 msgstr "ערבוב החוברות"
@@ -2667,6 +2667,12 @@ msgstr "עמוד _ראשון"
 msgid "_Last page"
 msgstr "עמוד _אחרון"
 
+msgid "R_andom page"
+msgstr "עמו_ד אקראי"
+
+msgid "Random boo_k"
+msgstr "חובר_ת אקראית"
+
 msgid "_Go to page…"
 msgstr "_מעבר לעמוד…"
 
@@ -3796,6 +3802,9 @@ msgstr "_כלול"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "ארכיון אקראי בתיקייה"
 
 #~ msgid "Watch list…"
 #~ msgstr "רשימת צפיה…"

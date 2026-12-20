@@ -140,7 +140,7 @@ Rotate and flip | Rotate 180°, Flip horizontally, Flip vertically
 Autorotate | Never autorotate, the two rotations under "Autorotate by width", the two under "Autorotate by height"
 Bars | Menubar, Toolbar, Statusbar, Scrollbars
 Pages | Title page alone, Print page, Random page
-Books | Open containing folder, Random archive in the folder, Shuffle books
+Books | Open containing folder, Random book in the folder, Shuffle books
 Free up space | Make pages smaller without loss…, Shrink oversized pages…, Repack as ZIP…
 Page on screen | Skip this page, Show this page alone, Cover in the library, Save rotation to file, Remove bookmark, Delete page: what the page's right-click menu does, for the page on screen
 Edit | Undo all, Put back pages picked out (Escape also puts them back)

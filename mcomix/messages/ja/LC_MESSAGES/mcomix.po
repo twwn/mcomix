@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -757,8 +757,8 @@ msgstr "前の本"
 msgid "Random page"
 msgstr "ランダムなページ"
 
-msgid "Random archive in the folder"
-msgstr "フォルダー内のランダムなアーカイブ"
+msgid "Random book in the folder"
+msgstr "フォルダー内のランダムな本"
 
 msgid "Shuffle books"
 msgstr "本をシャッフル"
@@ -2658,6 +2658,12 @@ msgstr "最初のページ(_F)"
 msgid "_Last page"
 msgstr "最後のページ(_L)"
 
+msgid "R_andom page"
+msgstr "ランダムなページ(_A)"
+
+msgid "Random boo_k"
+msgstr "ランダムな本(_K)"
+
 msgid "_Go to page…"
 msgstr "ページへ移動(_G)…"
 
@@ -3763,6 +3769,9 @@ msgstr "含める(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "フォルダー内のランダムなアーカイブ"
 
 #~ msgid "Watch list…"
 #~ msgstr "ウォッチリスト…"

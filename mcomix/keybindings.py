@@ -63,7 +63,7 @@ BINDING_INFO: "dict[str, dict[str, str]]" = {
     'next_archive': {'title': _('Next book'), 'group': _('Navigation')},
     'previous_archive': {'title': _('Previous book'), 'group': _('Navigation')},
     'random_page': {'title': _('Random page'), 'group': _('Navigation')},
-    'random_archive': {'title': _('Random archive in the folder'),
+    'random_archive': {'title': _('Random book in the folder'),
                        'group': _('Navigation')},
     'shuffle_books': {'title': _('Shuffle books'), 'group': _('Navigation')},
     'library_order': {'title': _('Books in library order'), 'group': _('Navigation')},

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -901,8 +901,8 @@ msgstr "Llibre anterior"
 msgid "Random page"
 msgstr "Pàgina a l'atzar"
 
-msgid "Random archive in the folder"
-msgstr "Arxiu a l'atzar de la carpeta"
+msgid "Random book in the folder"
+msgstr "Llibre a l'atzar de la carpeta"
 
 msgid "Shuffle books"
 msgstr "Barreja els llibres"
@@ -3094,6 +3094,12 @@ msgstr "Pr_imera pàgina"
 msgid "_Last page"
 msgstr "Ú_ltima pàgina"
 
+msgid "R_andom page"
+msgstr "Pàgina a l'a_tzar"
+
+msgid "Random boo_k"
+msgstr "Llibre a l'at_zar"
+
 msgid "_Go to page…"
 msgstr "_Vés a la pàgina…"
 
@@ -4364,6 +4370,9 @@ msgstr "_Inclou"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "Arxiu a l'atzar de la carpeta"
 
 #~ msgid "Watch list…"
 #~ msgstr "Llista de vigilància…"

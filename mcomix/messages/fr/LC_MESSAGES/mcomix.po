@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -781,8 +781,8 @@ msgstr "Livre précédent"
 msgid "Random page"
 msgstr "Page au hasard"
 
-msgid "Random archive in the folder"
-msgstr "Archive au hasard dans le dossier"
+msgid "Random book in the folder"
+msgstr "Livre au hasard dans le dossier"
 
 msgid "Shuffle books"
 msgstr "Livres au hasard"
@@ -2738,6 +2738,12 @@ msgstr "P_remière page"
 msgid "_Last page"
 msgstr "_Dernière page"
 
+msgid "R_andom page"
+msgstr "Page au _hasard"
+
+msgid "Random boo_k"
+msgstr "L_ivre au hasard"
+
 msgid "_Go to page…"
 msgstr "_Aller à la page…"
 
@@ -3902,6 +3908,9 @@ msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Rechercher automatiquement les nouveaux livres à l'_ouverture de la "
 "bibliothèque"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "Archive au hasard dans le dossier"
 
 #~ msgid "Watch list…"
 #~ msgstr "Liste de suivi…"

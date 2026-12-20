@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -778,8 +778,8 @@ msgstr "Ankstesnė knyga"
 msgid "Random page"
 msgstr "Atsitiktinis puslapis"
 
-msgid "Random archive in the folder"
-msgstr "Atsitiktinis archyvas aplanke"
+msgid "Random book in the folder"
+msgstr "Atsitiktinė knyga aplanke"
 
 msgid "Shuffle books"
 msgstr "Maišyti knygas"
@@ -2695,6 +2695,12 @@ msgstr "_Pirmas puslapis"
 msgid "_Last page"
 msgstr "Paskuti_nis puslapis"
 
+msgid "R_andom page"
+msgstr "A_tsitiktinis puslapis"
+
+msgid "Random boo_k"
+msgstr "Atsitiktinė kn_yga"
+
 msgid "_Go to page…"
 msgstr "_Eiti į puslapį…"
 
@@ -3855,6 +3861,9 @@ msgstr "Įt_raukti"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "Atsitiktinis archyvas aplanke"
 
 #~ msgid "Watch list…"
 #~ msgstr "Stebimų sąrašas…"

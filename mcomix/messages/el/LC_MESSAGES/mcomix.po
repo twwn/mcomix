@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:21+0100\n"
+"POT-Creation-Date: 2026-12-20 22:28+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -891,8 +891,8 @@ msgstr "Προηγούμενο βιβλίο"
 msgid "Random page"
 msgstr "Τυχαία σελίδα"
 
-msgid "Random archive in the folder"
-msgstr "Τυχαίο αρχείο συμπίεσης στον φάκελο"
+msgid "Random book in the folder"
+msgstr "Τυχαίο βιβλίο στον φάκελο"
 
 msgid "Shuffle books"
 msgstr "Ανακάτεμα βιβλίων"
@@ -3053,6 +3053,12 @@ msgstr "Πρώτη _σελίδα"
 msgid "_Last page"
 msgstr "_Τελευταία σελίδα"
 
+msgid "R_andom page"
+msgstr "Τ_υχαία σελίδα"
+
+msgid "Random boo_k"
+msgstr "Τυ_χαίο βιβλίο"
+
 #
 msgid "_Go to page…"
 msgstr "_Μετάβαση σε σελίδα…"
@@ -4331,6 +4337,9 @@ msgstr "Συ_μπερίληψη"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid "Random archive in the folder"
+#~ msgstr "Τυχαίο αρχείο συμπίεσης στον φάκελο"
 
 #~ msgid "Watch list…"
 #~ msgstr "Λίστα παρακολούθησης…"
