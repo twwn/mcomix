@@ -2741,6 +2741,28 @@ class BackToTheBookTest(_OneBookTest):
             left.assert_called_once_with()
         self.window.event_handler.window_state_event(self.window, None)
 
+    def test_the_leave_fullscreen_button_shows_over_the_covers(self):
+        """The button that leaves fullscreen lay under the library's
+        covers, and the pointer moving over them never showed it."""
+        button = self.window.leave_fullscreen_button.widget
+        with unittest.mock.patch.object(type(self.window), 'is_fullscreen',
+                                        return_value=True):
+            motion, = [controller for controller
+                       in self.dialog.observe_controllers()
+                       if isinstance(controller, Gtk.EventControllerMotion)
+                       and controller.get_widget() is self.dialog]
+            motion.emit('motion', 300.0, 200.0)
+            pump()
+            self.assertTrue(button.get_visible())
+            self.assertTrue(wait_for(lambda: button.get_mapped()))
+            bounds = button.compute_bounds(self.window)[1]
+            picked = self.window.pick(
+                bounds.get_x() + bounds.get_width() / 2,
+                bounds.get_y() + bounds.get_height() / 2,
+                Gtk.PickFlags.DEFAULT)
+            self.assertTrue(picked is button or picked.is_ancestor(button))
+        self.window.leave_fullscreen_button.update()
+
     def test_hide_all_in_a_window_is_offered_a_way_out(self):
         self.window.actiongroup.get_action('hide_all').set_active(True)
         pump()

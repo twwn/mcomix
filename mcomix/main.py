@@ -244,11 +244,14 @@ class MainWindow(Gtk.Window):
         self.animation_speed = 1.0
         self.page_counter = osd.PageCounter(self)
         self.leave_fullscreen_button = osd.LeaveFullscreenButton(self)
-        # The button lies over the page area, in its upper right corner.
+        # The panels lie over the page area (show_panel()), and the
+        # button over both, in their upper right corner: under the
+        # library's covers it was out of reach.
         page_overlay = Gtk.Overlay()
         page_overlay.set_child(self.page_area)
-        page_overlay.add_overlay(self.leave_fullscreen_button.widget)
         self._page_overlay = page_overlay
+        button_overlay = Gtk.Overlay(child=page_overlay)
+        button_overlay.add_overlay(self.leave_fullscreen_button.widget)
         #: The panels over the pages, one of each kind, each made the
         #: first time it is shown and kept from then on (show_panel()).
         self._panels: dict[type[page_panel.PagePanel],
@@ -298,7 +301,7 @@ class MainWindow(Gtk.Window):
                 (self.menubar,                            0, 0, 3, 1, False, False),
                 (self.toolbar,                            0, 1, 3, 1, False, False),
                 (self.thumbnailsidebar,                   0, 2, 1, 3, False, True),
-                (page_overlay,                            1, 2, 1, 1, True,  True),
+                (button_overlay,                          1, 2, 1, 1, True,  True),
                 (self._scroll[constants.PageAxis.HEIGHT], 2, 2, 1, 1, False, False),
                 (self._scroll[constants.PageAxis.WIDTH],  1, 4, 1, 1, False, False),
                 (self.statusbar,                          0, 5, 3, 1, False, False),

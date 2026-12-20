@@ -1764,8 +1764,9 @@ class MainWindowTest(MComixTest):
                                         return_value=True):
             move(controller, 11.0, 10.0)
             self.assertTrue(button.get_visible())
-            # It lies over the page area and takes no keys from it.
-            self.assertIs(button.get_parent(),
+            # It lies over the page area and the panels over it, and
+            # takes no keys from them.
+            self.assertIs(button.get_parent().get_child(),
                           self.window.page_area.get_parent())
             self.assertFalse(button.get_focusable())
             # The pointer resting on the button keeps it.

@@ -99,6 +99,13 @@ class PagePanel(Gtk.Box, widgets.Releasable):
         leftover = Gtk.EventControllerKey()
         leftover.connect('key-pressed', self._key_left)
         self.add_controller(leftover)
+        # The pointer moving over the panel shows the Leave fullscreen
+        # button that lies over it, as it does over the pages.
+        #: Where it last moved to, in the panel.
+        self._last_motion: tuple[float, float] | None = None
+        motion = Gtk.EventControllerMotion()
+        motion.connect('motion', self._pointer_moved)
+        self.add_controller(motion)
 
     @property
     def _window(self) -> 'main.MainWindow':
@@ -117,6 +124,15 @@ class PagePanel(Gtk.Box, widgets.Releasable):
         """A key nothing in the panel took is the window's."""
         return self._window.event_handler.shortcut_key_press(
             controller, keyval, keycode, state)
+
+    def _pointer_moved(self, controller: Gtk.EventControllerMotion,
+                       x: float, y: float) -> None:
+        """Only a motion that went somewhere: hiding the button changes
+        what lies under the pointer, and GTK makes up a motion for that
+        (EventHandler.mouse_move_event())."""
+        if (x, y) != self._last_motion:
+            self._last_motion = (x, y)
+            self._window.leave_fullscreen_button.pointer_moved()
 
     def holds_keyboard(self) -> bool:
         """Whether the panel is shown and the keyboard is in it."""
