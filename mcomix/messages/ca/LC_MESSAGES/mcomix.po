@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -2022,8 +2022,14 @@ msgstr "Mode d'animació:"
 msgid "Scaling quality:"
 msgstr "Mode d'escalat:"
 
+msgid "Colour profiles"
+msgstr "Perfils de color"
+
 msgid "Screen colour profile:"
 msgstr "Perfil de color de la pantalla:"
+
+msgid "No such file: the pages are not converted."
+msgstr "No existeix el fitxer: les pàgines no es converteixen."
 
 msgid "Rendering intent:"
 msgstr "Propòsit de la renderització:"
@@ -2079,6 +2085,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "Desempaqueta els llibres a:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix no pot escriure en aquesta carpeta: s’usa la carpeta temporal."
 
 msgid "Pages to keep in the cache:"
 msgstr "Nombre màxim de pàgines desades a la memòria cau:"
@@ -2396,6 +2405,12 @@ msgstr "Normal"
 
 msgid "Controls how animated images should be displayed."
 msgstr "Determina com es mostren les imatges animades."
+
+msgid "Choose a folder…"
+msgstr "Trieu una carpeta…"
+
+msgid "Choose a file…"
+msgstr "Trieu un fitxer…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

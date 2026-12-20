@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -1714,8 +1714,14 @@ msgstr "アニメーションのモード:"
 msgid "Scaling quality:"
 msgstr "スケーリングモード:"
 
+msgid "Colour profiles"
+msgstr "カラープロファイル"
+
 msgid "Screen colour profile:"
 msgstr "画面のカラープロファイル:"
+
+msgid "No such file: the pages are not converted."
+msgstr "ファイルがありません: ページは変換されません。"
 
 msgid "Rendering intent:"
 msgstr "レンダリングインテント:"
@@ -1765,6 +1771,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "本の展開先:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix はこのフォルダーに書き込めません: 一時フォルダーを使います。"
 
 msgid "Pages to keep in the cache:"
 msgstr "キャッシュに蓄積するページの最大数:"
@@ -2056,6 +2065,12 @@ msgstr "普通"
 
 msgid "Controls how animated images should be displayed."
 msgstr "アニメーション画像の表示方法を決めます。"
+
+msgid "Choose a folder…"
+msgstr "フォルダーを選択…"
+
+msgid "Choose a file…"
+msgstr "ファイルを選択…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

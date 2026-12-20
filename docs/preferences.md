@@ -3,6 +3,7 @@
 F12 or CTRL+comma opens the dialog. Six tabs: Appearance, Behaviour, Navigation, Display, Advanced, and Shortcuts, the keybinding editor ([Keyboard and mouse](shortcuts.md#changing-keys)).
 
 - A preference that does nothing while another is off is greyed, such as the click zones while left clicks turn no page.
+- A path that leads nowhere is marked with a warning sign in its field. "~" is the home folder.
 - Changes apply at once, except the language, the number of thumbnail threads and "Open files in the window that is already open", which are read at start.
 - Picking a language offers to restart MComix, keeping the book, page and window size. Declining keeps the choice for the next start.
 - "Clear dialog choices", beside Close, sets every prompt answered for good back to asking.
@@ -97,7 +98,7 @@ Zoom steps to double the size | Steps of the zoom keys, of CTRL and the mouse wh
 Automatically rotate images according to their metadata | Such as an Exif orientation tag. Thumbnails, the file chooser's preview and library covers turn the same way. Thumbnails in the desktop's shared store stay upright, as other programs expect.
 Animation mode | "Normal" plays an animated image; "Never" shows its first frame. P pauses; ] and [ change the speed.
 Scaling quality | "Nearest (pixel art)", "Normal (fast)", "Bilinear", "Bicubic" or "Lanczos (slow)", the default. Slower means sharper. Lanczos keeps fine lines and draws no moiré from screentones.
-Screen colour profile | The path of the screen's ICC profile. Pages are converted into it from sRGB. Empty, the default, converts nothing.
+Screen colour profile | The screen's ICC profile, typed or chosen with the button beside it. Pages are converted into it from sRGB. Empty, the default, converts nothing.
 Rendering intent | How colours the screen cannot show are fitted in: "Perceptual" (the default), "Relative colorimetric", "Saturation" or "Absolute colorimetric". Only with a screen colour profile.
 Lens size (in pixels) | The side of the square lens. 200 by default.
 Magnification factor | 2 by default.
@@ -110,6 +111,6 @@ Option | Explanation
 -------|------------
 Extraction threads | For formats more than one thread can unpack, such as ZIP and PDF. 0, the default, is one per processor. Each PDF thread runs a process of about 130 MB, so for PDFs 0 also keeps to a sixteenth of the memory.
 Thumbnail threads | Read at start. 0, the default, is one per processor.
-Unpack books in | The folder archives are unpacked into while they are read, such as a RAM disk. Empty, the system's temporary folder. Takes effect with the next book.
+Unpack books in | The folder archives are unpacked into while they are read, such as a RAM disk, typed or chosen with the button beside it. Empty, the system's temporary folder. Takes effect with the next book.
 Pages to keep in the cache | 7 by default. -1 caches the whole book; a large number can run MComix out of memory.
 Store thumbnails for opened files | In the freedesktop.org thumbnail directory that file managers and other programs share.

@@ -537,6 +537,7 @@ def to_screen(pixbuf: GdkPixbuf.Pixbuf, profile: str,
     """
     if not profile:
         return pixbuf
+    profile = os.path.expanduser(profile)
     try:
         stamp: int | None = os.stat(profile).st_mtime_ns
     except OSError:

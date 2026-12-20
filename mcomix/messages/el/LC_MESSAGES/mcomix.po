@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -1980,8 +1980,14 @@ msgstr "Λειτουργία κίνησης:"
 msgid "Scaling quality:"
 msgstr "Λειτουργία κλιμάκωσης:"
 
+msgid "Colour profiles"
+msgstr "Χρωματικά προφίλ"
+
 msgid "Screen colour profile:"
 msgstr "Χρωματική κατατομή οθόνης:"
+
+msgid "No such file: the pages are not converted."
+msgstr "Δεν υπάρχει το αρχείο: οι σελίδες δεν μετατρέπονται."
 
 msgid "Rendering intent:"
 msgstr "Στόχος χρωματικής απόδοσης:"
@@ -2036,6 +2042,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "Αποσυμπίεση βιβλίων στο:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "Το MComix δεν μπορεί να γράψει σε αυτόν τον φάκελο: χρησιμοποιείται ο προσωρινός φάκελος."
 
 msgid "Pages to keep in the cache:"
 msgstr "Μέγιστος αριθμός σελίδων στη λανθάνουσα μνήμη:"
@@ -2351,6 +2360,12 @@ msgstr "Κανονική"
 
 msgid "Controls how animated images should be displayed."
 msgstr "Καθορίζει πώς εμφανίζονται οι κινούμενες εικόνες."
+
+msgid "Choose a folder…"
+msgstr "Επιλογή φακέλου…"
+
+msgid "Choose a file…"
+msgstr "Επιλογή αρχείου…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

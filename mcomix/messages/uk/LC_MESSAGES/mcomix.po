@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -1741,8 +1741,14 @@ msgstr "Режим анімації:"
 msgid "Scaling quality:"
 msgstr "Режим масштабування:"
 
+msgid "Colour profiles"
+msgstr "Колірні профілі"
+
 msgid "Screen colour profile:"
 msgstr "Колірний профіль екрана:"
+
+msgid "No such file: the pages are not converted."
+msgstr "Немає такого файлу: сторінки не перетворюються."
 
 msgid "Rendering intent:"
 msgstr "Відтворення кольорів:"
@@ -1790,6 +1796,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "Розпаковувати книжки до:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix не може записувати в цю теку: використовується тимчасова тека."
 
 msgid "Pages to keep in the cache:"
 msgstr "Найбільша кількість сторінок, що зберігаються в кеші:"
@@ -2085,6 +2094,12 @@ msgstr "Звичайний"
 
 msgid "Controls how animated images should be displayed."
 msgstr "Визначає, як показувати анімовані зображення."
+
+msgid "Choose a folder…"
+msgstr "Вибрати теку…"
+
+msgid "Choose a file…"
+msgstr "Вибрати файл…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -1725,8 +1725,14 @@ msgstr "מצב הנפשה:"
 msgid "Scaling quality:"
 msgstr "מצב סילומיות:"
 
+msgid "Colour profiles"
+msgstr "פרופילי צבע"
+
 msgid "Screen colour profile:"
 msgstr "פרופיל צבע של המסך:"
+
+msgid "No such file: the pages are not converted."
+msgstr "אין קובץ כזה: העמודים אינם מומרים."
 
 msgid "Rendering intent:"
 msgstr "כוונת עיבוד:"
@@ -1776,6 +1782,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "חילוץ חוברות אל:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix אינו יכול לכתוב לתיקייה זו: נעשה שימוש בתיקייה הזמנית."
 
 msgid "Pages to keep in the cache:"
 msgstr "מספר עמודים מרבי לאחסון בתוך המטמון:"
@@ -2068,6 +2077,12 @@ msgstr "רגיל"
 
 msgid "Controls how animated images should be displayed."
 msgstr "קובע כיצד יוצגו תמונות מונפשות."
+
+msgid "Choose a folder…"
+msgstr "בחירת תיקייה…"
+
+msgid "Choose a file…"
+msgstr "בחירת קובץ…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

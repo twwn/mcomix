@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -2037,8 +2037,14 @@ msgstr "Animeringsläge:"
 msgid "Scaling quality:"
 msgstr "Skaleringsläge:"
 
+msgid "Colour profiles"
+msgstr "Färgprofiler"
+
 msgid "Screen colour profile:"
 msgstr "Skärmens färgprofil:"
+
+msgid "No such file: the pages are not converted."
+msgstr "Filen finns inte: sidorna konverteras inte."
 
 msgid "Rendering intent:"
 msgstr "Återgivningsmetod:"
@@ -2094,6 +2100,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "Packa upp böcker i:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix kan inte skriva i den här mappen: den tillfälliga mappen används."
 
 msgid "Pages to keep in the cache:"
 msgstr "Maximalt antal sidor att lagra i cacheminnet:"
@@ -2404,6 +2413,12 @@ msgstr "Normal"
 
 msgid "Controls how animated images should be displayed."
 msgstr "Kontrollerar hur animerade bilder ska visas."
+
+msgid "Choose a folder…"
+msgstr "Välj en mapp…"
+
+msgid "Choose a file…"
+msgstr "Välj en fil…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

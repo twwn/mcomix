@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -1678,8 +1678,14 @@ msgstr "动图模式："
 msgid "Scaling quality:"
 msgstr "缩放模式："
 
+msgid "Colour profiles"
+msgstr "颜色配置文件"
+
 msgid "Screen colour profile:"
 msgstr "屏幕色彩特性文件："
+
+msgid "No such file: the pages are not converted."
+msgstr "文件不存在：页面不会转换。"
 
 msgid "Rendering intent:"
 msgstr "再现意图："
@@ -1725,6 +1731,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "书籍解压到："
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix 无法写入此文件夹：将使用临时文件夹。"
 
 msgid "Pages to keep in the cache:"
 msgstr "缓存中存储的最大页面数："
@@ -1998,6 +2007,12 @@ msgstr "正常"
 
 msgid "Controls how animated images should be displayed."
 msgstr "控制动图如何显示。"
+
+msgid "Choose a folder…"
+msgstr "选择文件夹…"
+
+msgid "Choose a file…"
+msgstr "选择文件…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

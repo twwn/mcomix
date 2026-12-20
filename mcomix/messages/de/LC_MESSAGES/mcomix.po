@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -1773,8 +1773,14 @@ msgstr "Animationsmodus:"
 msgid "Scaling quality:"
 msgstr "Skalierungs-Modus:"
 
+msgid "Colour profiles"
+msgstr "Farbprofile"
+
 msgid "Screen colour profile:"
 msgstr "Farbprofil des Bildschirms:"
+
+msgid "No such file: the pages are not converted."
+msgstr "Datei nicht vorhanden: Die Seiten werden nicht umgewandelt."
 
 msgid "Rendering intent:"
 msgstr "Wiedergabeziel:"
@@ -1825,6 +1831,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "Bücher entpacken nach:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix kann nicht in diesen Ordner schreiben: Der temporäre Ordner wird verwendet."
 
 msgid "Pages to keep in the cache:"
 msgstr "Maximale Anzahl von Seiten im Zwischenspeicher:"
@@ -2130,6 +2139,12 @@ msgstr "Normal"
 
 msgid "Controls how animated images should be displayed."
 msgstr "Steuert wie animierte Bilder dargestellt werden."
+
+msgid "Choose a folder…"
+msgstr "Ordner wählen …"
+
+msgid "Choose a file…"
+msgstr "Datei wählen …"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

@@ -15,9 +15,10 @@ import unittest.mock
 from gi.repository import GdkPixbuf, Gtk
 
 from . import (MainWindowOpenTest, NORMAL_ZIP, children, descendants,
-               prompts_over, pump, visible_prompts)
+               file_dialog_standing, prompts_over, pump, visible_prompts)
 
 from mcomix import constants
+from mcomix import file_handler
 from mcomix import i18n
 from mcomix import keybindings
 from mcomix import message_dialog
@@ -113,6 +114,59 @@ class PreferencesDialogTest(MainWindowOpenTest):
                         'The pages on screen')]
         counter.set_value(osd.PageCounter.ALWAYS)
         self.assertTrue(clock.get_sensitive())
+
+    def _entry(self, tooltip):
+        """The entry of the open dialog whose tooltip starts <tooltip>."""
+        entry, = [widget for widget in descendants(self.dialog)
+                  if isinstance(widget, Gtk.Entry)
+                  and (widget.get_tooltip_text() or '').startswith(tooltip)]
+        return entry
+
+    def test_a_path_is_chosen_in_a_dialog_and_one_typed_wrong_is_said(self):
+        """The screen's colour profile and the unpack folder were bare
+        entries: a path had to be typed, "~" was taken literally, and
+        one typed wrong was only written to the log."""
+        home = os.path.expanduser('~')
+        with open(os.path.join(home, 'screen.icc'), 'wb'):
+            pass
+        os.mkdir(os.path.join(home, 'ram'))
+        self._open()
+        where = Gtk.EntryIconPosition.SECONDARY
+        for tooltip, kind, wrong, right, preference in (
+                ('The ICC profile', 'open', '~/gone.icc', '~/screen.icc',
+                 'screen profile'),
+                ('The folder archives', 'folder', '~/gone', '~/ram',
+                 'unpack folder')):
+            with self.subTest(preference=preference):
+                entry = self._entry(tooltip)
+                self.assertIsNone(entry.get_icon_name(where))
+                entry.set_text(wrong)
+                entry.emit('activate')
+                self.assertEqual(wrong, prefs[preference])
+                self.assertEqual('dialog-warning-symbolic',
+                                 entry.get_icon_name(where))
+                self.assertTrue(entry.get_icon_tooltip_text(where))
+                entry.set_text(right)
+                entry.emit('activate')
+                self.assertIsNone(entry.get_icon_name(where))
+                chooser = entry.get_next_sibling()
+                chooser.emit('clicked')
+                asked = file_dialog_standing()
+                self.assertEqual(kind, asked.kind)
+                # A profile's folder; a folder itself.
+                self.assertEqual(home if kind == 'open'
+                                 else os.path.join(home, 'ram'),
+                                 asked.folder)
+                self.assertEqual(['Colour profiles'] if kind == 'open'
+                                 else [], [each.get_name()
+                                           for each in asked.filters])
+                chosen = os.path.expanduser(right)
+                asked.files_chosen([chosen])
+                self.assertEqual(chosen, entry.get_text())
+                self.assertEqual(chosen, prefs[preference])
+        prefs['unpack folder'] = '~/ram'
+        self.assertEqual(os.path.join(home, 'ram'),
+                         file_handler.unpack_folder())
 
     def test_forgetting_what_was_read_is_not_what_enter_answers(self):
         """Turning off "Remember recently opened files" offers to delete

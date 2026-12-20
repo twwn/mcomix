@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -1942,8 +1942,14 @@ msgstr "حالت پویانمایی:"
 msgid "Scaling quality:"
 msgstr "حالت مقیاس‌بندی:"
 
+msgid "Colour profiles"
+msgstr "نمایه‌های رنگ"
+
 msgid "Screen colour profile:"
 msgstr "نمایهٔ رنگی صفحه‌نمایش:"
+
+msgid "No such file: the pages are not converted."
+msgstr "چنین پرونده‌ای نیست: صفحه‌ها تبدیل نمی‌شوند."
 
 msgid "Rendering intent:"
 msgstr "قصد پرداخت:"
@@ -1996,6 +2002,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "باز کردن کتاب‌ها در:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix نمی‌تواند در این پوشه بنویسد: پوشهٔ موقت به کار می‌رود."
 
 msgid "Pages to keep in the cache:"
 msgstr "بیشینهٔ شمار صفحه‌های نگه‌داشته در انباره:"
@@ -2302,6 +2311,12 @@ msgstr "عادی"
 
 msgid "Controls how animated images should be displayed."
 msgstr "تعیین می‌کند تصاویر پویا چگونه نمایش داده شوند."
+
+msgid "Choose a folder…"
+msgstr "انتخاب پوشه…"
+
+msgid "Choose a file…"
+msgstr "انتخاب پرونده…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

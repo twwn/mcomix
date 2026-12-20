@@ -1,6 +1,7 @@
 """preferences_dialog.py - Preferences dialog."""
 
 import operator
+import os
 import typing
 from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING, Literal
@@ -13,6 +14,7 @@ from mcomix.dialog import Dialog
 from mcomix import preferences_page
 from mcomix import widgets
 from mcomix import constants
+from mcomix import file_dialogs
 from mcomix import image_tools
 from mcomix import osd
 from mcomix import tools
@@ -549,7 +551,13 @@ class _PreferencesDialog(Dialog):
                      self._create_scaling_quality_combobox())
 
         profile = self._create_screen_profile_entry()
-        page.add_row(Gtk.Label(label=_('Screen colour profile:')), profile)
+        profiles = Gtk.FileFilter(name=_('Colour profiles'))
+        file_dialogs.add_extensions(profiles, ('icc', 'icm'))
+        page.add_row(Gtk.Label(label=_('Screen colour profile:')),
+                     self._path_row(
+                         profile, file_dialogs.OPEN, os.path.isfile,
+                         _('No such file: the pages are not converted.'),
+                         (profiles,)))
 
         intent_label = Gtk.Label(label=_('Rendering intent:'))
         intent = self._create_rendering_intent_combobox()
@@ -600,7 +608,12 @@ class _PreferencesDialog(Dialog):
                          _('Set the maximum number of concurrent threads used to generate thumbnails. A value of 0 uses one thread for each processor. Takes effect the next time MComix is started.')))
 
         page.add_row(Gtk.Label(label=_('Unpack books in:')),
-                     self._create_unpack_folder_entry())
+                     self._path_row(
+                         self._create_unpack_folder_entry(),
+                         file_dialogs.FOLDER,
+                         lambda folder: os.path.isdir(folder) and os.access(
+                             folder, os.W_OK | os.X_OK),
+                         _('MComix cannot write into this folder: the temporary folder is used.')))
 
         page.add_row(Gtk.Label(label=_('Pages to keep in the cache:')),
                      self._create_pref_spinner(
@@ -1125,6 +1138,50 @@ class _PreferencesDialog(Dialog):
             box.connect_changed(change_callback)
 
         return box
+
+    def _path_row(self, entry: Gtk.Entry, kind: str,
+                  usable: Callable[[str], bool], unusable: str,
+                  filters: Sequence[Gtk.FileFilter] = ()) -> Gtk.Box:
+        """<entry>, which holds a path, joined by a button that picks it
+        in the desktop's file dialog (<kind>, file_dialogs.OPEN or
+        FOLDER, offering <filters>).  While the path is neither empty
+        nor <usable>, a warning in the entry says <unusable>: a path
+        typed wrong was only written to the log.  "~" is the home
+        folder, as where the path is read."""
+        def mark(*_args: object) -> None:
+            path = os.path.expanduser(entry.get_text().strip())
+            wrong = bool(path) and not usable(path)
+            where = Gtk.EntryIconPosition.SECONDARY
+            entry.set_icon_from_icon_name(
+                where, 'dialog-warning-symbolic' if wrong else None)
+            entry.set_icon_tooltip_text(where, unusable if wrong else None)
+
+        mark()
+        _store_when_done(entry, mark)
+
+        def chosen(paths: list[str]) -> None:
+            entry.set_text(paths[0])
+            entry.emit('activate')
+
+        def choose(_button: Gtk.Button) -> None:
+            path = os.path.expanduser(entry.get_text().strip())
+            folder = path if kind == file_dialogs.FOLDER \
+                else os.path.dirname(path)
+            file_dialogs.ask(self, kind, chosen,
+                             folder=folder if os.path.isdir(folder) else None,
+                             filters=filters)
+
+        if kind == file_dialogs.FOLDER:
+            button = Gtk.Button(icon_name='folder-open-symbolic',
+                                tooltip_text=_('Choose a folder…'))
+        else:
+            button = Gtk.Button(icon_name='document-open-symbolic',
+                                tooltip_text=_('Choose a file…'))
+        button.connect('clicked', choose)
+        row = Gtk.Box(css_classes=['linked'])
+        row.append(entry)
+        row.append(button)
+        return row
 
     def _create_unpack_folder_entry(self) -> Gtk.Entry:
         """Where books are unpacked, typed in: empty is the system's

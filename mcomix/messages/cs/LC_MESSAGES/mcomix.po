@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -2020,8 +2020,14 @@ msgstr "Režim animace:"
 msgid "Scaling quality:"
 msgstr "Režim škálování:"
 
+msgid "Colour profiles"
+msgstr "Barevné profily"
+
 msgid "Screen colour profile:"
 msgstr "Barevný profil obrazovky:"
+
+msgid "No such file: the pages are not converted."
+msgstr "Soubor neexistuje: stránky se nepřevádějí."
 
 msgid "Rendering intent:"
 msgstr "Cíl vykreslování:"
@@ -2076,6 +2082,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "Rozbalovat knihy do:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix do této složky nemůže zapisovat: použije se dočasná složka."
 
 msgid "Pages to keep in the cache:"
 msgstr "Maximální počet stran uchovávaných v mezipaměti:"
@@ -2385,6 +2394,12 @@ msgstr "Normální"
 
 msgid "Controls how animated images should be displayed."
 msgstr "Určuje, jak se mají zobrazovat animované obrázky."
+
+msgid "Choose a folder…"
+msgstr "Vybrat složku…"
+
+msgid "Choose a file…"
+msgstr "Vybrat soubor…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

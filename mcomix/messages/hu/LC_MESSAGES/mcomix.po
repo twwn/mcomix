@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -1742,8 +1742,14 @@ msgstr "Animáció módja:"
 msgid "Scaling quality:"
 msgstr "Méretezési mód:"
 
+msgid "Colour profiles"
+msgstr "Színprofilok"
+
 msgid "Screen colour profile:"
 msgstr "A képernyő színprofilja:"
+
+msgid "No such file: the pages are not converted."
+msgstr "Nincs ilyen fájl: az oldalak nem lesznek átalakítva."
 
 msgid "Rendering intent:"
 msgstr "Megjelenítési cél:"
@@ -1793,6 +1799,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "Könyvek kibontása ide:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "Az MComix nem tud írni ebbe a mappába: az ideiglenes mappát használja."
 
 msgid "Pages to keep in the cache:"
 msgstr "A gyorsítótárban tárolt oldalak legnagyobb száma:"
@@ -2092,6 +2101,12 @@ msgstr "Normál"
 
 msgid "Controls how animated images should be displayed."
 msgstr "Meghatározza, hogyan jelenjenek meg az animált képek."
+
+msgid "Choose a folder…"
+msgstr "Mappa kiválasztása…"
+
+msgid "Choose a file…"
+msgstr "Fájl kiválasztása…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

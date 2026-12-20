@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -2058,8 +2058,14 @@ msgstr "Режим анимации:"
 msgid "Scaling quality:"
 msgstr "Режим масштабирования:"
 
+msgid "Colour profiles"
+msgstr "Цветовые профили"
+
 msgid "Screen colour profile:"
 msgstr "Цветовой профиль экрана:"
+
+msgid "No such file: the pages are not converted."
+msgstr "Нет такого файла: страницы не преобразуются."
 
 msgid "Rendering intent:"
 msgstr "Схема цветопередачи:"
@@ -2113,6 +2119,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "Распаковывать книги в:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix не может записывать в эту папку: используется временная папка."
 
 msgid "Pages to keep in the cache:"
 msgstr "Максимальное количество страниц, хранимое в кеше:"
@@ -2424,6 +2433,12 @@ msgstr "Обычный"
 
 msgid "Controls how animated images should be displayed."
 msgstr "Определяет, как показывать анимированные изображения."
+
+msgid "Choose a folder…"
+msgstr "Выбрать папку…"
+
+msgid "Choose a file…"
+msgstr "Выбрать файл…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

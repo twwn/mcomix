@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -1662,8 +1662,14 @@ msgstr "動畫模式："
 msgid "Scaling quality:"
 msgstr "縮放模式："
 
+msgid "Colour profiles"
+msgstr "色彩設定檔"
+
 msgid "Screen colour profile:"
 msgstr "螢幕色彩描述檔："
+
+msgid "No such file: the pages are not converted."
+msgstr "檔案不存在：頁面不會轉換。"
 
 msgid "Rendering intent:"
 msgstr "色彩對應方式："
@@ -1709,6 +1715,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "書籍解壓縮到："
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix 無法寫入此資料夾：將使用暫存資料夾。"
 
 msgid "Pages to keep in the cache:"
 msgstr "儲存在快取的最大頁數："
@@ -1987,6 +1996,12 @@ msgstr "正常"
 
 msgid "Controls how animated images should be displayed."
 msgstr "控制動畫圖片的顯示方式。"
+
+msgid "Choose a folder…"
+msgstr "選擇資料夾…"
+
+msgid "Choose a file…"
+msgstr "選擇檔案…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

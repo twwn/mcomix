@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -2026,8 +2026,14 @@ msgstr "Način animacije:"
 msgid "Scaling quality:"
 msgstr "Način skaliranja:"
 
+msgid "Colour profiles"
+msgstr "Profili boja"
+
 msgid "Screen colour profile:"
 msgstr "Profil boje zaslona:"
+
+msgid "No such file: the pages are not converted."
+msgstr "Datoteka ne postoji: stranice se ne pretvaraju."
 
 msgid "Rendering intent:"
 msgstr "Namjera prikaza:"
@@ -2083,6 +2089,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "Raspakiraj knjige u:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix ne može pisati u ovu mapu: koristi se privremena mapa."
 
 msgid "Pages to keep in the cache:"
 msgstr "Najveći broj stranica u predmemoriji:"
@@ -2396,6 +2405,12 @@ msgstr "Uobičajeno"
 
 msgid "Controls how animated images should be displayed."
 msgstr "Određuje kako se prikazuju animirane slike."
+
+msgid "Choose a folder…"
+msgstr "Odaberi mapu…"
+
+msgid "Choose a file…"
+msgstr "Odaberi datoteku…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

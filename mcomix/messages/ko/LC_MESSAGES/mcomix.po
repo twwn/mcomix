@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -1698,8 +1698,14 @@ msgstr "애니메이션 모드:"
 msgid "Scaling quality:"
 msgstr "스케일링 모드:"
 
+msgid "Colour profiles"
+msgstr "색 프로필"
+
 msgid "Screen colour profile:"
 msgstr "화면 색상 프로파일:"
+
+msgid "No such file: the pages are not converted."
+msgstr "파일이 없습니다: 페이지를 변환하지 않습니다."
 
 msgid "Rendering intent:"
 msgstr "렌더링 목적:"
@@ -1746,6 +1752,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "책 압축을 풀 폴더:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix가 이 폴더에 쓸 수 없습니다: 임시 폴더를 사용합니다."
 
 msgid "Pages to keep in the cache:"
 msgstr "캐시에 저장할 최대 페이지 수:"
@@ -2038,6 +2047,12 @@ msgstr "노멀"
 
 msgid "Controls how animated images should be displayed."
 msgstr "애니메이션 이미지가 어떻게 출력될지 결정합니다."
+
+msgid "Choose a folder…"
+msgstr "폴더 선택…"
+
+msgid "Choose a file…"
+msgstr "파일 선택…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -1736,8 +1736,14 @@ msgstr "Animacijos veiksena:"
 msgid "Scaling quality:"
 msgstr "Mastelio keitimo veiksena:"
 
+msgid "Colour profiles"
+msgstr "Spalvų profiliai"
+
 msgid "Screen colour profile:"
 msgstr "Ekrano spalvų profilis:"
+
+msgid "No such file: the pages are not converted."
+msgstr "Tokio failo nėra: puslapiai nekeičiami."
 
 msgid "Rendering intent:"
 msgstr "Atvaizdavimo paskirtis:"
@@ -1787,6 +1793,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "Išskleisti knygas į:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix negali rašyti į šį aplanką: naudojamas laikinasis aplankas."
 
 msgid "Pages to keep in the cache:"
 msgstr "Didžiausias podėlyje saugomų puslapių skaičius:"
@@ -2087,6 +2096,12 @@ msgstr "Normalus"
 
 msgid "Controls how animated images should be displayed."
 msgstr "Nurodo, kaip rodomi animuoti paveikslėliai."
+
+msgid "Choose a folder…"
+msgstr "Pasirinkti aplanką…"
+
+msgid "Choose a file…"
+msgstr "Pasirinkti failą…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

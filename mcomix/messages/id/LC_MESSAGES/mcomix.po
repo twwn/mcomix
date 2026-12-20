@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:54+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -2023,8 +2023,14 @@ msgstr "Mode animasi:"
 msgid "Scaling quality:"
 msgstr "Mode penskalaan:"
 
+msgid "Colour profiles"
+msgstr "Profil warna"
+
 msgid "Screen colour profile:"
 msgstr "Profil warna layar:"
+
+msgid "No such file: the pages are not converted."
+msgstr "Berkas tidak ada: halaman tidak dikonversi."
 
 msgid "Rendering intent:"
 msgstr "Maksud perenderan:"
@@ -2080,6 +2086,9 @@ msgstr ""
 
 msgid "Unpack books in:"
 msgstr "Bongkar buku ke:"
+
+msgid "MComix cannot write into this folder: the temporary folder is used."
+msgstr "MComix tidak dapat menulis ke folder ini: folder sementara yang dipakai."
 
 msgid "Pages to keep in the cache:"
 msgstr "Jumlah maksimum halaman yang disimpan dalam singgahan:"
@@ -2395,6 +2404,12 @@ msgstr "Normal"
 
 msgid "Controls how animated images should be displayed."
 msgstr "Menentukan cara gambar beranimasi ditampilkan."
+
+msgid "Choose a folder…"
+msgstr "Pilih folder…"
+
+msgid "Choose a file…"
+msgstr "Pilih berkas…"
 
 msgid ""
 "The folder archives are unpacked into while they are read, such as a RAM "

@@ -128,6 +128,7 @@ def unpack_folder() -> str | None:
     folder: str = prefs['unpack folder']
     if not folder:
         return None
+    folder = os.path.expanduser(folder)
     if os.path.isdir(folder) and os.access(folder, os.W_OK | os.X_OK):
         return folder
     log.warning(_('! Could not unpack into %s; the temporary folder is used instead.'),
