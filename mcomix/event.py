@@ -616,6 +616,7 @@ class EventHandler:
                 keycode, state, controller.get_group())
 
         if translated:
+            shift_typed = False
             if Gdk.keyval_to_upper(accel_keyval) != Gdk.keyval_to_lower(accel_keyval):
                 # A letter is bound in lower case, with <Shift> if Shift
                 # was held - whichever case it came out in.  Shift alone
@@ -626,10 +627,17 @@ class EventHandler:
                 consumed &= ~Gdk.ModifierType.SHIFT_MASK
             elif state & Gdk.ModifierType.SHIFT_MASK:
                 # A key with no case, such as Space, keeps the Shift held
-                # with it as well.
+                # with it as well.  One that Shift typed, such as ? or +
+                # on a US layout, is looked up without it below where
+                # nothing is bound with it, as GTK's own shortcuts are:
+                # Ctrl+? is written without the Shift that types ?.
+                shift_typed = bool(consumed & Gdk.ModifierType.SHIFT_MASK)
                 consumed &= ~Gdk.ModifierType.SHIFT_MASK
 
             modifiers = state & ~consumed & ALL_ACCELS_MASK
+            if (shift_typed
+                    and manager.action_for((accel_keyval, modifiers)) is None):
+                modifiers &= ~Gdk.ModifierType.SHIFT_MASK
             if (accel_keyval == Gdk.KEY_Escape and not modifiers
                     and self._window.selected_pages):
                 # Escape lets go of what is picked out before it does

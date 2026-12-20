@@ -85,6 +85,21 @@ class KeyPressTest(_BindingsRecordedTest):
         self.assertEqual([(Gdk.KEY_space, Gdk.ModifierType.SHIFT_MASK)],
                          self.executed)
 
+    def test_a_character_typed_with_shift_finds_its_binding_without_it(self):
+        """Ctrl+? opens Keyboard shortcuts, and on a US layout ? is
+        typed with Shift: the key arrived as Ctrl+Shift+question, and no
+        binding is written with that Shift, so the key did nothing.  As
+        GTK's own shortcuts do, a key with no case typed with Shift is
+        looked up again without it when nothing has that Shift."""
+        ctrl = Gdk.ModifierType.CONTROL_MASK
+        self._press(Gdk.KEY_slash, ctrl | Gdk.ModifierType.SHIFT_MASK)
+        self.assertEqual([(Gdk.KEY_question, ctrl)], self.executed)
+
+    def test_plus_typed_with_shift_is_the_plus_binding(self):
+        self._press(Gdk.KEY_equal, Gdk.ModifierType.SHIFT_MASK)
+        self.assertEqual([(Gdk.KEY_plus, Gdk.ModifierType(0))],
+                         self.executed)
+
     def test_the_modifiers_a_binding_is_looked_up_by(self):
         shift = Gdk.ModifierType.SHIFT_MASK
         for name, held, looked_up in (
