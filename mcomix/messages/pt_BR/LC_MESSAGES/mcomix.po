@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -334,7 +334,9 @@ msgid "_Save"
 msgstr "_Salvar"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "Manter estes valores para a próxima inicialização. Eles já se aplicam a todos os livros."
+msgstr ""
+"Manter estes valores para a próxima inicialização. Eles já se aplicam a "
+"todos os livros."
 
 msgid "A file of that name is there already."
 msgstr "Já existe um arquivo com esse nome."
@@ -1516,6 +1518,9 @@ msgstr "Extensões dos arquivos de comentário:"
 msgid "Prompts answered for good"
 msgstr "Perguntas respondidas de uma vez por todas"
 
+msgid "Ask _every prompt again"
+msgstr "Perguntar _novamente cada pergunta"
+
 msgid "Use smart scrolling"
 msgstr "Usar rolagem inteligente"
 
@@ -1856,19 +1861,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "_Restaurar as teclas"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Restaura todos os atalhos de teclado aos valores padrão."
-
-msgid "Clear _dialog choices"
-msgstr "Limpar as escolhas das _janelas"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr ""
-"Limpa todas as respostas de janelas sobre as quais você escolheu não ser "
-"perguntado novamente."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "Restaurar todos os atalhos de teclado?"
@@ -3912,6 +3904,19 @@ msgstr "_Incluir"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "Restaura todos os atalhos de teclado aos valores padrão."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "Limpar as escolhas das _janelas"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Limpa todas as respostas de janelas sobre as quais você escolheu não ser "
+#~ "perguntado novamente."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "_Inverter as cores da imagem"

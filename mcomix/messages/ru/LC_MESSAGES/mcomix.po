@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -406,7 +406,9 @@ msgid "_Save"
 msgstr "_Сохранить"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "Сохранить эти значения до следующего запуска. Они уже действуют для каждой книги."
+msgstr ""
+"Сохранить эти значения до следующего запуска. Они уже действуют для каждой "
+"книги."
 
 msgid "A file of that name is there already."
 msgstr "Файл с таким именем там уже есть."
@@ -1804,6 +1806,9 @@ msgstr "Расширения комментариев:"
 msgid "Prompts answered for good"
 msgstr "Вопросы, на которые ответ дан раз и навсегда"
 
+msgid "Ask _every prompt again"
+msgstr "Снова _спрашивать обо всём"
+
 #
 # File: src/preferences.py, line: 169
 msgid "Use smart scrolling"
@@ -2177,17 +2182,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "_Сбросить клавиши"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Возвращает все комбинации клавиш к значениям по умолчанию."
-
-msgid "Clear _dialog choices"
-msgstr "Очистить выбор в _диалогах"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr "Очищает все ответы в диалогах, которые вы решили больше не показывать."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "Сбросить все сочетания клавиш?"
@@ -4504,6 +4498,18 @@ msgstr "_Включить"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "Возвращает все комбинации клавиш к значениям по умолчанию."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "Очистить выбор в _диалогах"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Очищает все ответы в диалогах, которые вы решили больше не показывать."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "_Инвертировать цвета изображения"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -402,7 +402,9 @@ msgid "_Save"
 msgstr "_Zapisz"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "Zachowaj te wartości na następne uruchomienie. Już teraz dotyczą każdej książki."
+msgstr ""
+"Zachowaj te wartości na następne uruchomienie. Już teraz dotyczą każdej "
+"książki."
 
 msgid "A file of that name is there already."
 msgstr "Plik o tej nazwie już tam jest."
@@ -1783,6 +1785,9 @@ msgstr "Rozszerzenia plików z uwagami:"
 msgid "Prompts answered for good"
 msgstr "Pytania rozstrzygnięte raz na zawsze"
 
+msgid "Ask _every prompt again"
+msgstr "Pytaj ponownie o każde _pytanie"
+
 #
 # File: src/preferences.py, line: 169
 msgid "Use smart scrolling"
@@ -2164,18 +2169,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "_Przywróć klawisze"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Przywraca wszystkim skrótom klawiszowym wartości domyślne."
-
-msgid "Clear _dialog choices"
-msgstr "Wyczyść wybory w _oknach"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr ""
-"Czyści wszystkie odpowiedzi w oknach, o które wybrano nie pytać ponownie."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "Przywrócić wszystkie skróty klawiszowe?"
@@ -4477,6 +4470,18 @@ msgstr "_Włącz"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "Przywraca wszystkim skrótom klawiszowym wartości domyślne."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "Wyczyść wybory w _oknach"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Czyści wszystkie odpowiedzi w oknach, o które wybrano nie pytać ponownie."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "O_dwróć kolory obrazu"

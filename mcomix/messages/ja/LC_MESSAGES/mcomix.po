@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -1490,6 +1490,9 @@ msgstr "コメントファイルの拡張子:"
 msgid "Prompts answered for good"
 msgstr "一度で決めておく問い合わせ"
 
+msgid "Ask _every prompt again"
+msgstr "すべての問い合わせをもう一度たずねる(_A)"
+
 msgid "Use smart scrolling"
 msgstr "スマートスクロールを使用する"
 
@@ -1828,17 +1831,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "キーをリセット(_R)"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "全てのキーボードショートカットを既定値に戻します。"
-
-msgid "Clear _dialog choices"
-msgstr "ダイアログの選択を消去(_D)"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr "以前に再度聞かれないようにしたダイアログ選択のすべてをクリアします。"
 
 msgid "Reset every keyboard shortcut?"
 msgstr "すべてのキーボードショートカットをリセットしますか？"
@@ -3831,6 +3823,18 @@ msgstr "含める(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "全てのキーボードショートカットを既定値に戻します。"
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "ダイアログの選択を消去(_D)"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "以前に再度聞かれないようにしたダイアログ選択のすべてをクリアします。"
 
 #~ msgid "_Invert image colors"
 #~ msgstr "画像の色を反転(_I)"

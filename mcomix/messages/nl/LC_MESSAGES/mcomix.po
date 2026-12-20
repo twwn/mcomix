@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -380,7 +380,8 @@ msgid "_Save"
 msgstr "Op_slaan"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "Bewaar deze waarden voor de volgende start. Ze gelden al voor elk boek."
+msgstr ""
+"Bewaar deze waarden voor de volgende start. Ze gelden al voor elk boek."
 
 msgid "A file of that name is there already."
 msgstr "Er staat daar al een bestand met die naam."
@@ -1728,6 +1729,9 @@ msgstr "Extensies van commentaarbestanden:"
 msgid "Prompts answered for good"
 msgstr "Vragen die eens en voor altijd zijn beantwoord"
 
+msgid "Ask _every prompt again"
+msgstr "Alle vragen _opnieuw stellen"
+
 #
 msgid "Use smart scrolling"
 msgstr "Slim scrollen gebruiken"
@@ -2098,19 +2102,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "Toetsen _herstellen"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Herstelt alle sneltoetsen naar hun standaardwaarden."
-
-msgid "Clear _dialog choices"
-msgstr "Keuzes in _dialoogvensters wissen"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr ""
-"Wist alle antwoorden in dialoogvensters waarvan u eerder hebt gekozen ze "
-"niet meer te krijgen."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "Alle sneltoetsen herstellen?"
@@ -4382,6 +4373,19 @@ msgstr "Op_nemen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "Herstelt alle sneltoetsen naar hun standaardwaarden."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "Keuzes in _dialoogvensters wissen"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Wist alle antwoorden in dialoogvensters waarvan u eerder hebt gekozen ze "
+#~ "niet meer te krijgen."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "Afbeeldings_kleuren omkeren"

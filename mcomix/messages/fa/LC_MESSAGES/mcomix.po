@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -379,7 +379,9 @@ msgid "_Save"
 msgstr "_ذخیره"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "نگه داشتن این مقادیر برای اجرای بعدی. این مقادیر هم‌اکنون برای هر کتابی اعمال می‌شوند."
+msgstr ""
+"نگه داشتن این مقادیر برای اجرای بعدی. این مقادیر هم‌اکنون برای هر کتابی اعمال "
+"می‌شوند."
 
 msgid "A file of that name is there already."
 msgstr "پرونده‌ای با این نام از پیش آنجاست."
@@ -1710,6 +1712,9 @@ msgstr "پسوند پرونده‌های توضیح:"
 msgid "Prompts answered for good"
 msgstr "پرسش‌هایی که یک‌بار برای همیشه پاسخ داده شده‌اند"
 
+msgid "Ask _every prompt again"
+msgstr "دوباره از _هر پرسش بپرس"
+
 #
 msgid "Use smart scrolling"
 msgstr "استفاده از لغزش هوشمند"
@@ -2063,18 +2068,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "_بازنشانی کلیدها"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "همهٔ میان‌برهای صفحه‌کلید را به مقادیر پیش‌فرض بازمی‌گرداند."
-
-msgid "Clear _dialog choices"
-msgstr "پاک کردن گزینه‌های _محاوره‌ها"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr ""
-"همهٔ پاسخ‌های محاوره‌هایی را که پیش‌تر خواسته‌اید دیگر پرسیده نشوند پاک می‌کند."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "همهٔ میان‌برهای صفحه‌کلید بازنشانی شوند؟"
@@ -4293,6 +4286,18 @@ msgstr "شامل _کردن"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "همهٔ میان‌برهای صفحه‌کلید را به مقادیر پیش‌فرض بازمی‌گرداند."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "پاک کردن گزینه‌های _محاوره‌ها"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "همهٔ پاسخ‌های محاوره‌هایی را که پیش‌تر خواسته‌اید دیگر پرسیده نشوند پاک می‌کند."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "_وارونه کردن رنگ‌های تصویر"

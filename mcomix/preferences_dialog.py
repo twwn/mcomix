@@ -123,8 +123,8 @@ class _PreferencesDialog(Dialog):
         # that its handler does not set the preference again.
         self._following = False
 
-        # Button text is set later depending on active tab
-        self.reset_button = self.add_button('', constants.RESPONSE_REVERT_TO_DEFAULT)
+        # Close alone: what resets the prompts or the keys sits in the
+        # tab it acts on, so the row does not change as the tabs do.
         self.add_button(_('_Close'), Response.CLOSE)
 
         self._window = window
@@ -170,10 +170,6 @@ class _PreferencesDialog(Dialog):
         self.shortcuts = self._init_shortcuts_tab()
         notebook.append_page(
             self.shortcuts, Gtk.Label(label=_('Shortcuts')))
-
-        notebook.connect('switch-page', self._tab_page_changed)
-        # Update the Reset button's tooltip
-        self._tab_page_changed(notebook, None, 0)
 
         self.set_visible(True)
 
@@ -337,6 +333,15 @@ class _PreferencesDialog(Dialog):
             chooser = self._create_remembered_answer_control(dialog_id, prompt)
             self._remembered_answers.append(chooser)
             page.add_row(Gtk.Label(label=prompt.label), chooser)
+
+        self.ask_again_button = Gtk.Button.new_with_mnemonic(
+            _('Ask _every prompt again'))
+        self.ask_again_button.set_halign(Gtk.Align.START)
+        self.ask_again_button.set_sensitive(
+            bool(prefs['stored dialog choices']))
+        self.ask_again_button.connect(
+            'clicked', lambda _button: self._ask_every_prompt_again())
+        page.add_row(self.ask_again_button)
 
         return page
 
@@ -636,24 +641,27 @@ class _PreferencesDialog(Dialog):
         km = keybindings.keybinding_manager(self._window)
         page = keybindings_editor.KeybindingEditorWindow(km)
         self.shortcuts = page
+        # Under the list it acts on.  Every key set by hand goes, and is
+        # saved gone at once: so it asks.
+        self.reset_keys_button = Gtk.Button.new_with_mnemonic(
+            _('_Reset keys'))
+        self.reset_keys_button.set_halign(Gtk.Align.START)
+        self.reset_keys_button.connect(
+            'clicked', lambda _button: message_dialog.ask_first(
+                self, _('Reset every keyboard shortcut?'),
+                _('Each action gets its default keys back. The keys '
+                  'given by hand are lost.'),
+                _('_Reset keys'), self._reset_keys))
+        page.append(self.reset_keys_button)
         return page
 
-    def _tab_page_changed(self, notebook: Gtk.Notebook,
-                          page_ptr: "Gtk.Widget | None",
-                          page_num: int) -> None:
-        """ Dynamically switches the "Reset" button's text and tooltip
-        depending on the currently selected tab page. """
-        new_page = notebook.get_nth_page(page_num)
-        if new_page == self.shortcuts:
-            self.reset_button.set_label(_("_Reset keys"))
-            self.reset_button.set_tooltip_text(
-                _("Resets all keyboard shortcuts to their default values."))
-            self.reset_button.set_sensitive(True)
-        else:
-            self.reset_button.set_label(_('Clear _dialog choices'))
-            self.reset_button.set_tooltip_text(
-                _('Clears all dialog choices that you have previously chosen not to be asked again.'))
-            self.reset_button.set_sensitive(bool(prefs['stored dialog choices']))
+    def _ask_every_prompt_again(self) -> None:
+        """Forget every answer given for good, so that each prompt asks
+        again."""
+        prefs['stored dialog choices'] = {}
+        for chooser in self._remembered_answers:
+            chooser.set_value(None)
+        self.ask_again_button.set_sensitive(False)
 
     def _reset_keys(self) -> None:
         """Give every action its default keys back, and save that."""
@@ -664,35 +672,12 @@ class _PreferencesDialog(Dialog):
         self.shortcuts.refresh_model()
 
     def _response(self, dialog: Dialog, response: int) -> None:
-        if response != constants.RESPONSE_REVERT_TO_DEFAULT:
-            # A number or a folder typed into a field is taken in when
-            # the field loses the focus, and closing the window took
-            # none from it: what was typed and left for Close, Escape or
-            # the window's close button was lost.
-            self.set_focus(None)
-
-        if response == Response.CLOSE:
-            _close_dialog()
-
-        elif response == constants.RESPONSE_REVERT_TO_DEFAULT:
-            if self.notebook.get_nth_page(self.notebook.get_current_page()) == self.shortcuts:
-                # Every key set by hand goes, and is saved gone at once,
-                # from the button that clears the dialog choices on the
-                # other tabs: so it asks.
-                message_dialog.ask_first(
-                    self, _('Reset every keyboard shortcut?'),
-                    _('Each action gets its default keys back. The keys '
-                      'given by hand are lost.'),
-                    _('_Reset keys'), self._reset_keys)
-            else:
-                prefs['stored dialog choices'] = {}
-                for chooser in self._remembered_answers:
-                    chooser.set_value(None)
-                self.reset_button.set_sensitive(False)
-
-        else:
-            # Other responses close the dialog, e.g. clicking the X icon on the dialog.
-            _close_dialog()
+        # A number or a folder typed into a field is taken in when the
+        # field loses the focus, and closing the window took none from
+        # it: what was typed and left for Close, Escape or the window's
+        # close button was lost.  Every response closes the dialog.
+        self.set_focus(None)
+        _close_dialog()
 
     def _create_remembered_answer_control(
             self, dialog_id: "message_dialog.RememberedDialog",
@@ -721,7 +706,7 @@ class _PreferencesDialog(Dialog):
             # The preference is the dictionary, which is the same
             # dictionary it was: only the answer in it is new.
             preferences.changed()
-            self.reset_button.set_sensitive(
+            self.ask_again_button.set_sensitive(
                 bool(prefs['stored dialog choices']))
 
         chooser.connect_changed(answered)

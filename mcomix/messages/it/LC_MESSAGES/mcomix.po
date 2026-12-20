@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -340,7 +340,8 @@ msgid "_Save"
 msgstr "_Salva"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "Mantiene questi valori per il prossimo avvio. Valgono già per ogni libro."
+msgstr ""
+"Mantiene questi valori per il prossimo avvio. Valgono già per ogni libro."
 
 msgid "A file of that name is there already."
 msgstr "Un file con quel nome è già lì."
@@ -1527,6 +1528,9 @@ msgstr "Estensioni dei commenti:"
 msgid "Prompts answered for good"
 msgstr "Domande a cui è stato risposto una volta per tutte"
 
+msgid "Ask _every prompt again"
+msgstr "Chiedi _di nuovo ogni domanda"
+
 msgid "Use smart scrolling"
 msgstr "Usa lo scorrimento intelligente"
 
@@ -1876,19 +1880,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "_Ripristina i tasti"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Ripristina tutte le scorciatoie da tastiera ai valori predefiniti."
-
-msgid "Clear _dialog choices"
-msgstr "Cancella le scelte nelle finestre di _dialogo"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr ""
-"Cancella tutte le scelte nella finestra di dialogo che precedentemente hai "
-"scelto di non chiedere di nuovo"
 
 msgid "Reset every keyboard shortcut?"
 msgstr "Ripristinare tutte le scorciatoie da tastiera?"
@@ -3951,6 +3942,19 @@ msgstr "_Includi"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "Ripristina tutte le scorciatoie da tastiera ai valori predefiniti."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "Cancella le scelte nelle finestre di _dialogo"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Cancella tutte le scelte nella finestra di dialogo che precedentemente "
+#~ "hai scelto di non chiedere di nuovo"
 
 #~ msgid "_Invert image colors"
 #~ msgstr "Inverti i colori _dell'immagine"

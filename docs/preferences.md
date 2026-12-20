@@ -6,8 +6,6 @@ F12 or CTRL+comma opens the dialog. Six tabs: Appearance, Behaviour, Navigation,
 - A path that leads nowhere is marked with a warning sign in its field. "~" is the home folder.
 - Changes apply at once, except the language, the number of thumbnail threads and "Open files in the window that is already open", which are read at start.
 - Picking a language offers to restart MComix, keeping the book, page and window size. Declining keeps the choice for the next start.
-- "Clear dialog choices", beside Close, sets every prompt answered for good back to asking.
-- On the Shortcuts tab that button is "Reset keys": every key back to its default, once asked, since the keys given by hand are lost.
 
 ## Appearance tab
 
@@ -47,7 +45,7 @@ Make pages smaller without loss when saving an archive | PNG and GIF pages are w
 Keep the original dates when saving an archive | The saved file keeps the dates of the archive it was made from; see [Keep the original dates](editing.md#keep-the-original-dates). Off by default.
 Keep empty folders and comments when repacking as ZIP | "Repack as ZIP…" carries over a ZIP's empty folders and comments; see [Repack as ZIP…](free-up-space.md#repack-as-zip). On by default.
 Comment file extensions | Which files in an archive count as comments. txt, nfo and xml by default.
-Prompts answered for good | Every prompt whose answer can be remembered, with its answer. "Do not ask again" sets an answer here; "Ask every time" takes it back.
+Prompts answered for good | Every prompt whose answer can be remembered, with its answer. "Do not ask again" sets an answer here; "Ask every time" takes it back. "Ask every prompt again", under them, takes back all of them at once.
 
 ## Navigation tab
 

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -398,7 +398,9 @@ msgid "_Save"
 msgstr "_Spremi"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "Zadrži ove vrijednosti za sljedeće pokretanje. Već se primjenjuju na svaku knjigu."
+msgstr ""
+"Zadrži ove vrijednosti za sljedeće pokretanje. Već se primjenjuju na svaku "
+"knjigu."
 
 msgid "A file of that name is there already."
 msgstr "Datoteka tog imena već je ondje."
@@ -1774,6 +1776,9 @@ msgstr "Nastavci datoteka s komentarima:"
 msgid "Prompts answered for good"
 msgstr "Pitanja odgovorena jednom zauvijek"
 
+msgid "Ask _every prompt again"
+msgstr "Ponovno _pitaj svako pitanje"
+
 #
 # File: src/preferences.py, line: 169
 msgid "Use smart scrolling"
@@ -2151,19 +2156,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "_Vrati tipke"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Vraća sve tipkovne prečace na zadane vrijednosti."
-
-msgid "Clear _dialog choices"
-msgstr "Očisti odabire u _dijalozima"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr ""
-"Čisti sve odgovore u dijalozima za koje ste ranije odabrali da vas se više "
-"ne pita."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "Vratiti sve tipkovničke prečace?"
@@ -4455,6 +4447,19 @@ msgstr "U_ključi"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "Vraća sve tipkovne prečace na zadane vrijednosti."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "Očisti odabire u _dijalozima"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Čisti sve odgovore u dijalozima za koje ste ranije odabrali da vas se "
+#~ "više ne pita."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "_Invertiraj boje slike"

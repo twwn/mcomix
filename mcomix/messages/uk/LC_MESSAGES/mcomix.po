@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -335,7 +335,8 @@ msgid "_Save"
 msgstr "З_берегти"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "Зберегти ці значення до наступного запуску. Вони вже діють для кожної книжки."
+msgstr ""
+"Зберегти ці значення до наступного запуску. Вони вже діють для кожної книжки."
 
 msgid "A file of that name is there already."
 msgstr "Файл із такою назвою вже там є."
@@ -1515,6 +1516,9 @@ msgstr "Розширення файлів коментарів:"
 msgid "Prompts answered for good"
 msgstr "Питання, на які відповіли раз і назавжди"
 
+msgid "Ask _every prompt again"
+msgstr "Знову _питати про кожне питання"
+
 msgid "Use smart scrolling"
 msgstr "Вживати розумне прокручування"
 
@@ -1855,17 +1859,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "Скинути _клавіші"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Повертає всім сполученням клавіш типові значення."
-
-msgid "Clear _dialog choices"
-msgstr "Очистити вибір у _вікнах"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr "Очищає всі відповіді у вікнах, про які ви вирішили більше не питати."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "Скинути всі клавіатурні скорочення?"
@@ -3936,6 +3929,18 @@ msgstr "_Урахувати"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "Повертає всім сполученням клавіш типові значення."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "Очистити вибір у _вікнах"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Очищає всі відповіді у вікнах, про які ви вирішили більше не питати."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "_Інвертувати кольори зображення"

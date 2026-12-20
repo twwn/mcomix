@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -336,7 +336,9 @@ msgid "_Save"
 msgstr "_Enregistrer"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "Conserver ces valeurs pour le prochain démarrage. Elles s'appliquent déjà à tous les livres."
+msgstr ""
+"Conserver ces valeurs pour le prochain démarrage. Elles s'appliquent déjà à "
+"tous les livres."
 
 msgid "A file of that name is there already."
 msgstr "Un fichier de ce nom s'y trouve déjà."
@@ -1533,6 +1535,9 @@ msgstr "Extensions des fichiers de commentaires :"
 msgid "Prompts answered for good"
 msgstr "Questions répondues une fois pour toutes"
 
+msgid "Ask _every prompt again"
+msgstr "_Redemander chaque question"
+
 msgid "Use smart scrolling"
 msgstr "Utiliser le défilement intelligent"
 
@@ -1883,19 +1888,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "_Réinitialiser les raccourcis"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Réinitialise tout les raccourcis à leur valeur par défaut."
-
-msgid "Clear _dialog choices"
-msgstr "_Oublier les choix des dialogues"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr ""
-"Oublie les choix des dialogues pour lesquels vous avez précédemment "
-"sélectionner \"Ne plus demander\"."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "Réinitialiser tous les raccourcis clavier ?"
@@ -3972,6 +3964,19 @@ msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Rechercher automatiquement les nouveaux livres à l'_ouverture de la "
 "bibliothèque"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "Réinitialise tout les raccourcis à leur valeur par défaut."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "_Oublier les choix des dialogues"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Oublie les choix des dialogues pour lesquels vous avez précédemment "
+#~ "sélectionner \"Ne plus demander\"."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "_Inverser les couleurs de l'image"

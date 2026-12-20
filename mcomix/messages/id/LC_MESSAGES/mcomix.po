@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -392,7 +392,9 @@ msgid "_Save"
 msgstr "_Simpan"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "Simpan nilai ini untuk awal berikutnya. Nilai ini sudah berlaku untuk setiap buku."
+msgstr ""
+"Simpan nilai ini untuk awal berikutnya. Nilai ini sudah berlaku untuk setiap "
+"buku."
 
 msgid "A file of that name is there already."
 msgstr "Berkas dengan nama itu sudah ada di sana."
@@ -1769,6 +1771,9 @@ msgstr "Ekstensi berkas komentar:"
 msgid "Prompts answered for good"
 msgstr "Pertanyaan yang sudah dijawab untuk seterusnya"
 
+msgid "Ask _every prompt again"
+msgstr "Tanya _lagi setiap pertanyaan"
+
 #
 # File: src/preferences.py, line: 169
 msgid "Use smart scrolling"
@@ -2148,19 +2153,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "_Kembalikan tombol"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Mengembalikan semua pintasan papan ketik ke nilai bawaannya."
-
-msgid "Clear _dialog choices"
-msgstr "Hapus pilihan _dialog"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr ""
-"Menghapus semua jawaban dialog yang sebelumnya Anda pilih untuk tidak "
-"ditanyakan lagi."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "Kembalikan semua pintasan papan ketik?"
@@ -4377,6 +4369,19 @@ msgstr "_Sertakan"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "Mengembalikan semua pintasan papan ketik ke nilai bawaannya."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "Hapus pilihan _dialog"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Menghapus semua jawaban dialog yang sebelumnya Anda pilih untuk tidak "
+#~ "ditanyakan lagi."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "Balik _warna gambar"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -1785,6 +1785,9 @@ msgstr "Kommentarsfiländelser:"
 msgid "Prompts answered for good"
 msgstr "Frågor som besvarats en gång för alla"
 
+msgid "Ask _every prompt again"
+msgstr "Fråga _om alla frågor igen"
+
 #
 # File: src/preferences.py, line: 169
 msgid "Use smart scrolling"
@@ -2160,17 +2163,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "_Återställ tangenter"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Återställer alla tangentbordskortkommandon till standardvärdena."
-
-msgid "Clear _dialog choices"
-msgstr "Rensa _dialogval"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr "Rensar alla dialogval som du tidigare valt att inte bli ombedd igen."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "Återställa alla kortkommandon?"
@@ -4436,6 +4428,18 @@ msgstr "_Inkludera"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "Återställer alla tangentbordskortkommandon till standardvärdena."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "Rensa _dialogval"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Rensar alla dialogval som du tidigare valt att inte bli ombedd igen."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "_Invertera bildfärger"

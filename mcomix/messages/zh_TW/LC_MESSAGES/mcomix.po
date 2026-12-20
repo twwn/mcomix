@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -1463,6 +1463,9 @@ msgstr "註解檔的副檔名："
 msgid "Prompts answered for good"
 msgstr "已一次決定的詢問"
 
+msgid "Ask _every prompt again"
+msgstr "全部改回每次都詢問(_A)"
+
 msgid "Use smart scrolling"
 msgstr "使用智慧型捲動"
 
@@ -1771,17 +1774,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "重設按鍵(_R)"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "將所有鍵盤快速鍵重設為預設值。"
-
-msgid "Clear _dialog choices"
-msgstr "清除對話框選項(_D)"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr "清除你之前已選過的確認選項，不要再重問。"
 
 msgid "Reset every keyboard shortcut?"
 msgstr "重設所有鍵盤快速鍵嗎？"
@@ -3713,6 +3705,17 @@ msgstr "納入(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "將所有鍵盤快速鍵重設為預設值。"
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "清除對話框選項(_D)"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr "清除你之前已選過的確認選項，不要再重問。"
 
 #~ msgid "_Invert image colors"
 #~ msgstr "反轉圖片色彩(_I)"

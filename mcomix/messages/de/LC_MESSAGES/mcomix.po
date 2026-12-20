@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -343,7 +343,8 @@ msgid "_Save"
 msgstr "_Speichern"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "Diese Werte für den nächsten Start behalten. Sie gelten schon für jedes Buch."
+msgstr ""
+"Diese Werte für den nächsten Start behalten. Sie gelten schon für jedes Buch."
 
 msgid "A file of that name is there already."
 msgstr "Eine Datei dieses Namens ist dort bereits."
@@ -1537,6 +1538,9 @@ msgstr "Kommentarerweiterungen:"
 msgid "Prompts answered for good"
 msgstr "Dauerhaft beantwortete Nachfragen"
 
+msgid "Ask _every prompt again"
+msgstr "Jede _Nachfrage wieder stellen"
+
 msgid "Use smart scrolling"
 msgstr "Intelligentes Rollen benutzen"
 
@@ -1890,19 +1894,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "_Tasten zurücksetzen"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Setzt alle Tastenbelegungen auf Standard-Werte zurück."
-
-msgid "Clear _dialog choices"
-msgstr "_Dialogantworten löschen"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr ""
-"Löscht alle Dialogantworten, bei denen Sie vorher angegeben hatten, nicht "
-"mehr gefragt werden zu wollen."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "Alle Tastenkürzel zurücksetzen?"
@@ -3986,6 +3977,19 @@ msgstr "Ein_beziehen"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Aut_omatisch nach Büchern suchen, wenn Bibliothek geöffnet wird"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "Setzt alle Tastenbelegungen auf Standard-Werte zurück."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "_Dialogantworten löschen"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Löscht alle Dialogantworten, bei denen Sie vorher angegeben hatten, nicht "
+#~ "mehr gefragt werden zu wollen."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "Farben _invertieren"

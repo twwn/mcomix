@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -403,7 +403,9 @@ msgid "_Save"
 msgstr "_Guardar"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "Conservar estos valores para el próximo inicio. Ya se aplican a todos los libros."
+msgstr ""
+"Conservar estos valores para el próximo inicio. Ya se aplican a todos los "
+"libros."
 
 msgid "A file of that name is there already."
 msgstr "Ya existe un archivo con ese nombre."
@@ -1764,6 +1766,9 @@ msgstr "Extensiones de los comentarios:"
 msgid "Prompts answered for good"
 msgstr "Preguntas respondidas de una vez por todas"
 
+msgid "Ask _every prompt again"
+msgstr "Volver a preguntar _todas las preguntas"
+
 #
 # File: src/preferences.py, line: 169
 msgid "Use smart scrolling"
@@ -2150,19 +2155,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "_Restablecer las teclas"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Restablece todos los atajos de teclado a sus valores predeterminados."
-
-msgid "Clear _dialog choices"
-msgstr "Quitar las opciones de _diálogo"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr ""
-"Elimina todas las opciones de diálogo previamente elegidas para no ser "
-"preguntadas de nuevo."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "¿Restablecer todos los atajos de teclado?"
@@ -4430,6 +4422,20 @@ msgstr "_Incluir"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr ""
+#~ "Restablece todos los atajos de teclado a sus valores predeterminados."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "Quitar las opciones de _diálogo"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Elimina todas las opciones de diálogo previamente elegidas para no ser "
+#~ "preguntadas de nuevo."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "_Invertir los colores de la imagen"

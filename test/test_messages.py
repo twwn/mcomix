@@ -434,7 +434,7 @@ class DialogMnemonicTest(MComixTest):
                        'Automatically scan for new books when library is'
                        ' _opened'),
         'preferences, shortcuts tab': ('_Close', '_Reset keys'),
-        'preferences, other tabs': ('_Close', 'Clear _dialog choices'),
+        'preferences, behaviour tab': ('_Close', 'Ask _every prompt again'),
         'restart for the language': ('_Later', '_Restart'),
         'continue reading': ('Start _over', '_Continue'),
         'rename': ('_Cancel', '_Rename'),

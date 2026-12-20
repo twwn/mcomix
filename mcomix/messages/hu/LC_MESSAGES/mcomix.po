@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -332,7 +332,9 @@ msgid "_Save"
 msgstr "M_entés"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "Ezek az értékek megmaradnak a következő indításra. Már most minden könyvre érvényesek."
+msgstr ""
+"Ezek az értékek megmaradnak a következő indításra. Már most minden könyvre "
+"érvényesek."
 
 msgid "A file of that name is there already."
 msgstr "Már van ott ilyen nevű fájl."
@@ -1513,6 +1515,9 @@ msgstr "Megjegyzésfájlok kiterjesztései:"
 msgid "Prompts answered for good"
 msgstr "Egyszer s mindenkorra megválaszolt kérdések"
 
+msgid "Ask _every prompt again"
+msgstr "Kérdezzen _újra mindenről"
+
 msgid "Use smart scrolling"
 msgstr "Intelligens görgetés használata"
 
@@ -1857,19 +1862,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "Billentyűk _visszaállítása"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Visszaállítja az összes gyorsbillentyűt az alapértelmezett értékére."
-
-msgid "Clear _dialog choices"
-msgstr "A párbeszédablakok válaszainak _törlése"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr ""
-"Törli az összes olyan párbeszédablak-választ, amelyekről korábban azt kérte, "
-"hogy ne kérdezze újra."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "Visszaállítja az összes gyorsbillentyűt?"
@@ -3929,6 +3921,20 @@ msgstr "_Visszavétel"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr ""
+#~ "Visszaállítja az összes gyorsbillentyűt az alapértelmezett értékére."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "A párbeszédablakok válaszainak _törlése"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Törli az összes olyan párbeszédablak-választ, amelyekről korábban azt "
+#~ "kérte, hogy ne kérdezze újra."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "A kép színeinek _invertálása"

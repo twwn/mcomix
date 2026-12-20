@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -398,7 +398,8 @@ msgid "_Save"
 msgstr "_Uložit"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "Zachovat tyto hodnoty pro příští spuštění. Už teď platí pro každou knihu."
+msgstr ""
+"Zachovat tyto hodnoty pro příští spuštění. Už teď platí pro každou knihu."
 
 msgid "A file of that name is there already."
 msgstr "Soubor s tímto názvem už tam je."
@@ -1773,6 +1774,9 @@ msgstr "Přípony souborů s komentáři:"
 msgid "Prompts answered for good"
 msgstr "Dotazy zodpovězené jednou provždy"
 
+msgid "Ask _every prompt again"
+msgstr "Znovu se _zeptat na každý dotaz"
+
 #
 # File: src/preferences.py, line: 169
 msgid "Use smart scrolling"
@@ -2143,19 +2147,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "_Obnovit klávesy"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Obnoví všem klávesovým zkratkám výchozí hodnoty."
-
-msgid "Clear _dialog choices"
-msgstr "Vymazat volby v _dialozích"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr ""
-"Vymaže všechny odpovědi v dialozích, u kterých jste zvolili, že se MComix už "
-"nemá ptát."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "Obnovit všechny klávesové zkratky?"
@@ -4428,6 +4419,19 @@ msgstr "_Zahrnout"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "Obnoví všem klávesovým zkratkám výchozí hodnoty."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "Vymazat volby v _dialozích"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Vymaže všechny odpovědi v dialozích, u kterých jste zvolili, že se MComix "
+#~ "už nemá ptát."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "_Invertovat barvy obrázku"

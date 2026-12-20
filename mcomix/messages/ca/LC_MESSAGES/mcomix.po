@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -394,7 +394,9 @@ msgid "_Save"
 msgstr "_Desa"
 
 msgid "Keep these values for the next start. They apply to every book already."
-msgstr "Conserva aquests valors per a la propera execució. Ja s'apliquen a tots els llibres."
+msgstr ""
+"Conserva aquests valors per a la propera execució. Ja s'apliquen a tots els "
+"llibres."
 
 msgid "A file of that name is there already."
 msgstr "Ja hi ha un fitxer amb aquest nom."
@@ -1768,6 +1770,9 @@ msgstr "Extensions dels fitxers de comentaris:"
 msgid "Prompts answered for good"
 msgstr "Preguntes resoltes d'una vegada per sempre"
 
+msgid "Ask _every prompt again"
+msgstr "Torna a _preguntar cada pregunta"
+
 #
 # File: src/preferences.py, line: 169
 msgid "Use smart scrolling"
@@ -2146,19 +2151,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "_Restableix les tecles"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "Restableix totes les dreceres de teclat als valors predeterminats."
-
-msgid "Clear _dialog choices"
-msgstr "Esborra les tries dels _diàlegs"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr ""
-"Esborra totes les respostes dels diàlegs sobre les quals vau triar no tornar "
-"a ser preguntat."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "Voleu restablir totes les dreceres de teclat?"
@@ -4432,6 +4424,19 @@ msgstr "_Inclou"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "Restableix totes les dreceres de teclat als valors predeterminats."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "Esborra les tries dels _diàlegs"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr ""
+#~ "Esborra totes les respostes dels diàlegs sobre les quals vau triar no "
+#~ "tornar a ser preguntat."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "_Inverteix els colors de la imatge"

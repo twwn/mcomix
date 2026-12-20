@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:04+0100\n"
+"POT-Creation-Date: 2026-12-21 00:09+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -1504,6 +1504,9 @@ msgstr "סיומות הערה:"
 msgid "Prompts answered for good"
 msgstr "שאלות שנענו אחת ולתמיד"
 
+msgid "Ask _every prompt again"
+msgstr "לשאול שוב על _כל שאלה"
+
 # גלילה חכמה עם המקש רווח
 msgid "Use smart scrolling"
 msgstr "השתמש בגלילה חכמה"
@@ -1838,17 +1841,6 @@ msgstr ""
 
 msgid "_Reset keys"
 msgstr "אי_פוס מקשים"
-
-msgid "Resets all keyboard shortcuts to their default values."
-msgstr "מאפס את כל קיצורי המקלדת לערכי ברירת המחדל שלהם."
-
-msgid "Clear _dialog choices"
-msgstr "ניקוי בחירות _דו־שיח"
-
-msgid ""
-"Clears all dialog choices that you have previously chosen not to be asked "
-"again."
-msgstr "איפוס כל ברירות דו שיח שבעבר בחרת שלא להישאל עליהם בשנית."
 
 msgid "Reset every keyboard shortcut?"
 msgstr "לאפס את כל קיצורי המקלדת?"
@@ -3865,6 +3857,17 @@ msgstr "_כלול"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "Resets all keyboard shortcuts to their default values."
+#~ msgstr "מאפס את כל קיצורי המקלדת לערכי ברירת המחדל שלהם."
+
+#~ msgid "Clear _dialog choices"
+#~ msgstr "ניקוי בחירות _דו־שיח"
+
+#~ msgid ""
+#~ "Clears all dialog choices that you have previously chosen not to be asked "
+#~ "again."
+#~ msgstr "איפוס כל ברירות דו שיח שבעבר בחרת שלא להישאל עליהם בשנית."
 
 #~ msgid "_Invert image colors"
 #~ msgstr "היפוך _צבעי התמונה"

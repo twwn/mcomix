@@ -494,37 +494,55 @@ class PreferencesDialogTest(MainWindowOpenTest):
         pump()
         self.assertEqual({self._RESUME: int(Response.NO)},
                          prefs['stored dialog choices'])
-        self.assertTrue(self.dialog.reset_button.get_sensitive())
+        self.assertTrue(self.dialog.ask_again_button.get_sensitive())
 
     def test_clearing_them_all_puts_every_chooser_back_to_asking(self):
         prefs['stored dialog choices'][self._DELETE] = int(Response.OK)
         choosers = self._choosers()
-        self.dialog.response(constants.RESPONSE_REVERT_TO_DEFAULT)
+        self.dialog.ask_again_button.emit('clicked')
         pump()
         self.assertIsNone(choosers[self._DELETE].get_value())
 
-    def test_the_reset_button_offers_to_clear_the_dialog_choices(self):
-        """It is the only way back from a "Do not ask again" tick, and
-        the button it lives on says something else on the Shortcuts
-        tab."""
+    def test_the_button_row_holds_close_alone_on_every_tab(self):
+        """It held a second button that read "Clear dialog choices" on
+        five tabs and "Reset keys" on the sixth: it changed as the tabs
+        did, and neither said which tab's settings it reset.  Each now
+        sits in the tab it acts on."""
         prefs['stored dialog choices'][self._DELETE] = int(Response.OK)
         self._open()
-        self.assertEqual('Clear _dialog choices',
-                         self.dialog.reset_button.get_label())
-        self.assertTrue(self.dialog.reset_button.get_sensitive())
+        row = self.dialog.get_widget_for_response(Response.CLOSE).get_parent()
+        for page in range(self.dialog.notebook.get_n_pages()):
+            self.dialog.notebook.set_current_page(page)
+            pump()
+            labels = [child.get_label() for child in children(row)
+                      if child.get_visible()]
+            self.assertEqual(['_Close'], labels, page)
+        self.assertTrue(self.dialog.ask_again_button.is_ancestor(
+            self.dialog.notebook.get_nth_page(1)))
+        self.assertTrue(self.dialog.reset_keys_button.is_ancestor(
+            self.dialog.shortcuts))
+
+    def test_ask_every_prompt_again_is_the_way_back_from_do_not_ask(self):
+        """It is the only way back from every "Do not ask again" tick
+        at once."""
+        prefs['stored dialog choices'][self._DELETE] = int(Response.OK)
+        self._open()
+        self.assertEqual('Ask _every prompt again',
+                         self.dialog.ask_again_button.get_label())
+        self.assertTrue(self.dialog.ask_again_button.get_sensitive())
 
     def test_with_nothing_remembered_there_is_nothing_to_clear(self):
         self._open()
-        self.assertFalse(self.dialog.reset_button.get_sensitive())
+        self.assertFalse(self.dialog.ask_again_button.get_sensitive())
 
     def test_pressing_it_forgets_the_answers_and_says_so(self):
         prefs['stored dialog choices'][self._DELETE] = int(Response.OK)
         prefs['stored dialog choices'][self._REMOVE] = int(Response.YES)
         self._open()
-        self.dialog.response(constants.RESPONSE_REVERT_TO_DEFAULT)
+        self.dialog.ask_again_button.emit('clicked')
         pump()
         self.assertEqual({}, prefs['stored dialog choices'])
-        self.assertFalse(self.dialog.reset_button.get_sensitive())
+        self.assertFalse(self.dialog.ask_again_button.get_sensitive())
 
     # -- Changing the interface language -----------------------------------
 
@@ -608,18 +626,6 @@ class PreferencesDialogTest(MainWindowOpenTest):
         self.assertEqual([], restarted)
         self.assertEqual('de', prefs['language'])
 
-    def test_the_shortcuts_tab_offers_the_keys_instead(self):
-        """The same button resets the keyboard shortcuts there, so a
-        test of one has to know which tab it is on."""
-        prefs['stored dialog choices'][self._DELETE] = int(Response.OK)
-        self._open()
-        shortcuts = self.dialog.notebook.page_num(self.dialog.shortcuts)
-        self.dialog.notebook.set_current_page(shortcuts)
-        pump()
-        self.assertEqual('_Reset keys', self.dialog.reset_button.get_label())
-        self.assertEqual({self._DELETE: int(Response.OK)},
-                         prefs['stored dialog choices'])
-
     def _answer_the_reset(self, response):
         pump()
         asked = prompts_over(self.dialog)
@@ -639,12 +645,11 @@ class PreferencesDialogTest(MainWindowOpenTest):
         shortcuts = self.dialog.notebook.page_num(self.dialog.shortcuts)
         self.dialog.notebook.set_current_page(shortcuts)
         pump()
-        self.dialog.response(constants.RESPONSE_REVERT_TO_DEFAULT)
+        self.dialog.reset_keys_button.emit('clicked')
         return km, default
 
     def test_reset_keys_asks_and_cancel_keeps_the_keys(self):
-        """It cleared every key given by hand and saved that at once,
-        from the slot where the other tabs clear dialog choices."""
+        """It clears every key given by hand and saves that at once."""
         km = self._reset_keys_over_one_given_by_hand()[0]
         self.assertIn(keybindings.parse_accelerator('<Control>F9'),
                       km.get_bindings_for_action('next_page'))
