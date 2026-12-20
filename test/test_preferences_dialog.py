@@ -160,13 +160,13 @@ class PreferencesDialogTest(MainWindowOpenTest):
                 self.assertEqual(['Colour profiles'] if kind == 'open'
                                  else [], [each.get_name()
                                            for each in asked.filters])
-                chosen = os.path.expanduser(right)
+                chosen = os.path.join(home, os.path.basename(right))
                 asked.files_chosen([chosen])
                 self.assertEqual(chosen, entry.get_text())
                 self.assertEqual(chosen, prefs[preference])
         prefs['unpack folder'] = '~/ram'
         self.assertEqual(os.path.join(home, 'ram'),
-                         file_handler.unpack_folder())
+                         os.path.normpath(file_handler.unpack_folder()))
 
     def test_forgetting_what_was_read_is_not_what_enter_answers(self):
         """Turning off "Remember recently opened files" offers to delete
