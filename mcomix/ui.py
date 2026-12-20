@@ -199,9 +199,9 @@ class Actions:
         self._stateful: set[str] = set()
         #: Tooltips, by label, for the status bar helper.
         self.tooltips: dict[str, str] = {}
-        #: Asked, with a toggle's name, whether something else answered
+        #: Asked, with an action's name, whether something else answered
         #: for its menu item, tool button or key (the window's panels:
-        #: MainWindow.panels_take()), before the toggle turns.
+        #: MainWindow.panels_take()), before the action runs.
         self.taken: Callable[[str], bool] = lambda name: False
 
     def get_action(self, name: str) -> Action:
@@ -239,7 +239,8 @@ class Actions:
         for entry in entries:
             action = Gio.SimpleAction.new(_gio_name(entry.name), None)
             if entry.callback is not None:
-                action.connect('activate', self._activated, entry.callback)
+                action.connect('activate', self._activated, entry.name,
+                               entry.callback)
             self.group.add_action(action)
             self._remember(entry, action)
 
@@ -254,7 +255,7 @@ class Actions:
             action = Gio.SimpleAction.new(_gio_name(entry.name), None)
             if entry.callback is not None:
                 action.connect('activate', self._activated_with_data,
-                               entry.callback, user_data)
+                               entry.name, entry.callback, user_data)
             self.group.add_action(action)
             self._remember(entry, action)
 
@@ -286,15 +287,17 @@ class Actions:
                            GLib.Variant('i', choice.value), stateful=True)
 
     def _activated(self, action: Gio.SimpleAction,
-                   parameter: "GLib.Variant | None",
+                   parameter: "GLib.Variant | None", name: str,
                    callback: _PlainCallback) -> None:
-        callback(action)
+        if not self.taken(name):
+            callback(action)
 
     def _activated_with_data[D](self, action: Gio.SimpleAction,
-                                parameter: "GLib.Variant | None",
+                                parameter: "GLib.Variant | None", name: str,
                                 callback: "_DataCallback[D]",
                                 user_data: D) -> None:
-        callback(action, user_data)
+        if not self.taken(name):
+            callback(action, user_data)
 
     def _toggle_activated(self, action: Gio.SimpleAction,
                           parameter: "GLib.Variant | None",

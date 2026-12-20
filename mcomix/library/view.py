@@ -348,12 +348,18 @@ class LibraryView(page_panel.PagePanel):
 
     def take_action(self, action: str | None) -> bool:
         """F9, the window's key for the sidebar of thumbnails, which the
-        library hides, shows and hides the list of collections instead."""
-        if action != 'thumbnails':
-            return False
-        self._sidebar.change_state(
-            GLib.Variant('b', not self.collection_area.get_visible()))
-        return True
+        library hides, shows and hides the list of collections instead.
+        Close, CTRL+W, over a book gives the pages their place back as
+        Escape does, rather than close the book out of sight under the
+        covers."""
+        if action == 'thumbnails':
+            self._sidebar.change_state(
+                GLib.Variant('b', not self.collection_area.get_visible()))
+            return True
+        if action == 'close' and self.main_window.filehandler.file_loaded:
+            self.main_window.leave_library()
+            return True
+        return False
 
     def _key_left(self, controller: Gtk.EventControllerKey, keyval: int,
                   keycode: int, state: Gdk.ModifierType) -> bool:

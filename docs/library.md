@@ -5,7 +5,7 @@ A book is an archive in any format MComix opens.
 Folders cannot be added.
 
 - While no book is open, the main window shows the library: see [below](#while-no-book-is-open).
-- Over a book, CTRL+L shows the library. Escape, CTRL+L again or a book opened gives the pages back.
+- Over a book, CTRL+L shows the library. Escape, CTRL+L again, CTRL+W or a book opened gives the pages back; CTRL+W there leaves the book open.
 - In the search field, Escape first empties the search.
 
 ![The library in the main window, with the list of collections](images/mcomix-library.avif)

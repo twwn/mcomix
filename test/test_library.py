@@ -459,6 +459,21 @@ class LibraryDialogTest(_LibraryWindowTest):
         self.assertIsNone(self._shown())
         self.assertEqual('night', dialog._search.get_text())
 
+    def test_close_over_a_book_gives_the_pages_back_and_keeps_the_book(self):
+        """CTRL+W closed the library's own window; over a book it
+        closed the book out of sight under the library, and so did
+        File > Close."""
+        for close in (
+                lambda: press_over_library(self.window, Gdk.KEY_w,
+                                           Gdk.ModifierType.CONTROL_MASK),
+                lambda: self.window.activate_action('win.close', None)):
+            with self.subTest(close):
+                self._open()
+                close()
+                pump()
+                self.assertIsNone(self._shown())
+                self.assertTrue(self.window.filehandler.file_loaded)
+
     def test_library_again_over_a_book_gives_the_pages_back(self):
         library = self._open()
         self.assertTrue(self.window.panel_has_keyboard())
