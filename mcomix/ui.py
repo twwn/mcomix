@@ -1,7 +1,9 @@
 """ui.py - UI definitions for main window.
 """
 
-from gi.repository import Gio, GLib, Gtk
+from gi.repository import Gdk, Gio, GLib, Gtk
+
+import weakref
 
 from collections.abc import Callable, Sequence
 from typing import NamedTuple, Protocol, TYPE_CHECKING
@@ -345,6 +347,11 @@ _IMAGE = ('rotate_90', 'rotate_270', 'rotate_180', None,
           'keep_transformation', None,
           'invert_color', 'enhance_image')
 
+#: The bars: the View menu's Toolbars submenu, and the menu a right
+#: click on the menu bar or the tool bar opens.
+_BARS = ('menubar', 'toolbar', 'statusbar', 'scrollbar', 'thumbnails', None,
+         'hide_all')
+
 #: How the pages are laid out and drawn: the View menu, and the
 #: right-click menu's View submenu.
 _VIEW = ('fullscreen', None,
@@ -355,9 +362,7 @@ _VIEW = ('fullscreen', None,
          ('menu_zoom', ('zoom_in', 'zoom_out', 'zoom_original')),
          'stretch', 'crop_borders', None,
          'lens', 'slideshow', None,
-         ('menu_toolbars', ('menubar', 'toolbar', 'statusbar',
-                            'scrollbar', 'thumbnails', None,
-                            'hide_all')))
+         ('menu_toolbars', _BARS))
 
 #: Moving through the book and on to the next: the Go menu and the
 #: right-click menu's Go submenu.  Smart scrolling is how the keys and
@@ -446,6 +451,16 @@ _TOOLBAR = ('library', None,
             'double_page', 'manga_mode', 'continuous_mode', None,
             'lens')
 
+
+def _offer_bars(clicks: Gtk.GestureClick, _count: int, x: float, y: float,
+                manager: "weakref.ref[MainUI]") -> None:
+    """Open the bars' menu where the menu bar or the tool bar was right
+    clicked."""
+    ui = manager()
+    widget = clicks.get_widget()
+    if ui is not None and widget is not None:
+        clicks.set_state(Gtk.EventSequenceState.CLAIMED)
+        widgets.popup_at(ui.bars_popup, widget, x, y)
 
 class MainUI:
 
@@ -698,6 +713,18 @@ class MainUI:
         self.popup = widgets.context_menu(Gio.Menu())
         self.popup.set_parent(window)
         self.toolbar = self._build_toolbar()
+        # A right click on the menu bar or the tool bar offers the bars,
+        # as programs with a menu bar do: the tool bar is put away there,
+        # where it is, rather than through the View menu.  The handler
+        # holds this manager weakly: GTK holds it out of sight of the
+        # collector, and the closed window would stay.
+        self.bars_popup = widgets.context_menu(Gio.Menu())
+        self.bars_popup.set_parent(window)
+        for bar in (self.menubar, self.toolbar):
+            clicks = Gtk.GestureClick()
+            clicks.set_button(Gdk.BUTTON_SECONDARY)
+            clicks.connect('pressed', _offer_bars, weakref.ref(self))
+            bar.add_controller(clicks)
 
         # The popup is not shown here.  It is a Gtk.PopoverMenu, and a
         # popover that is visible is *open*: it takes an input grab, and
@@ -745,6 +772,7 @@ class MainUI:
     def _rebuild_menus(self) -> bool:
         self._rebuild_pending = None
         self.menubar.set_menu_model(self._build(_MENUBAR))
+        self.bars_popup.set_menu_model(self._build(_BARS))
         # The right-click menu is built when it is next opened: built
         # here, it was 10 ms of every start, for a menu many readers
         # never open.

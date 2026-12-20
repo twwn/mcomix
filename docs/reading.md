@@ -13,7 +13,7 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 
 ### Bars
 
-- "View → Toolbars" shows or hides the menubar, toolbar, statusbar, scrollbars and thumbnails.
+- "View → Toolbars" shows or hides the menubar, toolbar, statusbar, scrollbars and thumbnails. A right click on the menubar or the toolbar opens the same items.
 - "Hide all", in the same menu or the I key, puts them all away at once. Choosing a bar while they are away, such as the menubar with CTRL+M, shows it and ends "Hide all".
 - Right-clicking the status bar picks the fields it shows, and copies the file name or path of the page shown, except while the library or the archive editor covers the pages.
 - It also copies the file name, or the full path, of the file being read.

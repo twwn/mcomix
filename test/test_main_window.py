@@ -654,6 +654,30 @@ class MainWindowTest(MComixTest):
         self.assertFalse(self.window.statusbar.get_visible())
         self.assertEqual(self._bar_preferences(), self._toggles_ticked())
 
+    def test_a_right_click_on_a_bar_offers_the_bars(self):
+        """The tool bar had no key and no item but in the View menu,
+        which with the menu bar hidden took CTRL+M, the menu and CTRL+M
+        again.  A right click on the menu bar or the tool bar opens the
+        bars' menu, the Toolbars submenu's items, where it was clicked."""
+        popup = self.window.uimanager.bars_popup
+        for bar in (self.window.menubar, self.window.toolbar):
+            clicks = [controller for controller in bar.observe_controllers()
+                      if isinstance(controller, Gtk.GestureClick)
+                      and controller.get_button() == Gdk.BUTTON_SECONDARY]
+            self.assertEqual(1, len(clicks), bar)
+            clicks[0].emit('pressed', 1, 20, 5)
+            self.assertTrue(wait_for(popup.get_visible), bar)
+            self.assertEqual(
+                ['win.menubar', 'win.toolbar', 'win.statusbar',
+                 'win.scrollbar', 'win.thumbnails', 'win.hide-all'],
+                self._menu_actions(popup.get_menu_model()))
+            popup.popdown()
+            self._pump()
+        self.window.activate_action('win.toolbar', None)
+        self._pump()
+        self.assertFalse(self.window.toolbar.get_visible())
+        self.assertFalse(prefs['show toolbar'])
+
     def test_a_bar_chosen_in_fullscreen_ends_hide_all_there(self):
         prefs['hide all in fullscreen'] = True
         prefs['hide all'] = False
