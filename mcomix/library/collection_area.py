@@ -385,8 +385,8 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         if collection is None or collection in constants.COLLECTIONS_BUILT_IN:
             return
         old_name = self._collection_name(collection)
-        rename_dialog = message_dialog.MessageDialog(
-            self._library.window, buttons=Gtk.ButtonsType.OK_CANCEL)
+        rename_dialog = message_dialog.MessageDialog(self._library.window)
+        rename_dialog.ask(message_dialog.Question.RENAME)
         rename_dialog.set_text(
             _('Rename collection?'),
             _('Please enter a new name for the selected collection.')
@@ -722,8 +722,8 @@ def ask_new_collection(parent: Gtk.Window,
     cancelled, and where the collection cannot be added, <refused> the
     message that says why.  The sidebar's "New" asks, and so do the
     covers' "New collection..." entries."""
-    add_dialog = message_dialog.MessageDialog(
-        parent, buttons=Gtk.ButtonsType.OK_CANCEL)
+    add_dialog = message_dialog.MessageDialog(parent)
+    add_dialog.ask(message_dialog.Question.NEW_COLLECTION)
     add_dialog.set_default_response(Response.OK)
     add_dialog.set_text(
         _('Add new collection?'),

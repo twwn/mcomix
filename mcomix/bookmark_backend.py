@@ -508,9 +508,7 @@ class _BookmarksStore:
         Response.NO to create a new one alongside them, and anything else
         to abort creating one at all. """
         dialog = message_dialog.MessageDialog(self._window, modal=True)
-        dialog.add_buttons(_('_Yes'), Response.YES,
-                           _('_No'), Response.NO,
-                           _('_Cancel'), Response.CANCEL)
+        dialog.ask(message_dialog.Question.REPLACE_BOOKMARK)
         dialog.set_default_response(Response.YES)
         dialog.set_should_remember_choice(
             message_dialog.RememberedDialog.REPLACE_EXISTING_BOOKMARK)
@@ -525,8 +523,7 @@ class _BookmarksStore:
 
             _('The current book already contains marked pages. '
               'Do you want to replace them with a new bookmark on page %d?')
-            % new_page + '\n\n' +
-            _('Selecting "No" will create a new bookmark without affecting the other bookmarks.'))
+            % new_page)
 
         dialog.run_async(on_response)
 
@@ -537,8 +534,8 @@ class _BookmarksStore:
         Calls <on_response> with Response.YES to go ahead.  The prompt
         offers no "Do not ask again": this is the one bookmark action
         that cannot be undone one step at a time. """
-        dialog = message_dialog.MessageDialog(self._window, modal=True,
-                                              buttons=Gtk.ButtonsType.YES_NO)
+        dialog = message_dialog.MessageDialog(self._window, modal=True)
+        dialog.ask(message_dialog.Question.CLEAR_ALL_BOOKMARKS)
         # Every bookmark goes, so Enter must not be what does it, and the
         # button that does is drawn as the destructive action it is.
         dialog.set_default_response(Response.NO)

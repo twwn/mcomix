@@ -2,7 +2,7 @@
 
 import os
 
-from gi.repository import Gio, GLib, Gtk
+from gi.repository import Gio, GLib
 
 
 from mcomix import bookmark_backend
@@ -196,8 +196,8 @@ class BookmarksMenu:
         path = self._open_book()
         if path is None:
             return
-        dialog = message_dialog.MessageDialog(
-            self._window, buttons=Gtk.ButtonsType.YES_NO)
+        dialog = message_dialog.MessageDialog(self._window)
+        dialog.ask(message_dialog.Question.OPEN_BOOK_BOOKMARKS)
         dialog.set_text(
             _('Remove the bookmarks in "%s"?') % os.path.basename(path))
         dialog.set_default_response(Response.NO)

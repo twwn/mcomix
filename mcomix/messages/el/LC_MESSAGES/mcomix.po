@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -87,16 +87,6 @@ msgstr ""
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Δεν ήταν δυνατή η αποθήκευση του «%(file)s» στο «%(directory)s»"
 
-msgid "_Yes"
-msgstr "_Ναι"
-
-#
-msgid "_No"
-msgstr "Ό_χι"
-
-msgid "_Cancel"
-msgstr "_Ακύρωση"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -110,13 +100,6 @@ msgid ""
 msgstr ""
 "Αυτό το βιβλίο έχει ήδη σημειωμένες σελίδες. Θέλετε να τις αντικαταστήσετε "
 "με νέο σελιδοδείκτη στη σελίδα %d;"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr ""
-"Επιλέγοντας «Όχι» δημιουργείται νέος σελιδοδείκτης χωρίς να αλλάξουν οι "
-"υπόλοιποι."
 
 #
 msgid "Clear all bookmarks?"
@@ -490,6 +473,9 @@ msgstr ""
 "Ένα άλλο πρόγραμμα το έγραψε. Η αποθήκευση το αντικαθιστά με το βιβλίο όπως "
 "το δείχνει το MComix, και ό,τι άλλαξε εκείνο το πρόγραμμα χάνεται."
 
+msgid "_Cancel"
+msgstr "_Ακύρωση"
+
 #
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -715,14 +701,8 @@ msgid "Continue reading from page %d?"
 msgstr "Συνέχεια ανάγνωσης από τη σελίδα %d;"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"Σταματήσατε την ανάγνωση εδώ στις %(date)s, %(time)s. Αν επιλέξετε «Ναι», η "
-"ανάγνωση θα συνεχιστεί στη σελίδα %(page)d. Αλλιώς θα φορτωθεί η πρώτη "
-"σελίδα."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "Σταματήσατε να διαβάζετε εδώ στις %(date)s, %(time)s."
 
 #, python-format
 msgid ""
@@ -1275,6 +1255,42 @@ msgstr "ΠΡΟΒΟΛΗ ΕΝΑΛΛΑΓΗΣ"
 
 msgid "_OK"
 msgstr "Εντά_ξει"
+
+msgid "_Later"
+msgstr "_Αργότερα"
+
+msgid "_Restart"
+msgstr "Ε_πανεκκίνηση"
+
+msgid "Start _over"
+msgstr "Από την _αρχή"
+
+msgid "_Continue"
+msgstr "_Συνέχεια"
+
+msgid "_Rename"
+msgstr "_Μετονομασία"
+
+msgid "_Keep"
+msgstr "_Διατήρηση"
+
+msgid "_Remove all"
+msgstr "Αφαίρεση ό_λων"
+
+msgid "_Keep both"
+msgstr "_Διατήρηση και των δύο"
+
+msgid "_Relocate"
+msgstr "_Μετεγκατάσταση"
+
+msgid "C_reate"
+msgstr "_Δημιουργία"
+
+msgid "_Unlock"
+msgstr "_Ξεκλείδωμα"
+
+msgid "Move to _trash"
+msgstr "_Μετακίνηση στα απορρίμματα"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Κατά το άνοιγμα μισοδιαβασμένου βιβλίου:"
@@ -4384,6 +4400,33 @@ msgstr "Συ_μπερίληψη"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid "_Create"
+#~ msgstr "_Δημιουργία"
+
+#~ msgid "_Yes"
+#~ msgstr "_Ναι"
+
+#
+#~ msgid "_No"
+#~ msgstr "Ό_χι"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr ""
+#~ "Επιλέγοντας «Όχι» δημιουργείται νέος σελιδοδείκτης χωρίς να αλλάξουν οι "
+#~ "υπόλοιποι."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "Σταματήσατε την ανάγνωση εδώ στις %(date)s, %(time)s. Αν επιλέξετε «Ναι», "
+#~ "η ανάγνωση θα συνεχιστεί στη σελίδα %(page)d. Αλλιώς θα φορτωθεί η πρώτη "
+#~ "σελίδα."
 
 #~ msgid "Open the library on startup"
 #~ msgstr "Άνοιγμα της βιβλιοθήκης κατά την εκκίνηση"

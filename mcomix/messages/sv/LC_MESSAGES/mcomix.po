@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -90,19 +90,6 @@ msgstr "! Kunde inte spara %(file)s till %(directory)s: %(error)s"
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Kunde inte spara \"%(file)s\" till \"%(directory)s\""
 
-msgid "_Yes"
-msgstr "_Ja"
-
-#
-# File: src/ui.py, line: 69
-msgid "_No"
-msgstr "_Nej"
-
-#
-# File: src/preferences.py, line: 230
-msgid "_Cancel"
-msgstr "_Avbryt"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -116,13 +103,6 @@ msgid ""
 msgstr ""
 "Den aktuella boken innehåller redan märkta sidor. Vill du ersätta dem med "
 "ett nytt bokmärke på sidan %d?"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr ""
-"Om du väljer \"Nej\" skapas ett nytt bokmärke utan att påverka andra "
-"bokmärken."
 
 #
 # File: src/bookmark.py, line: 77
@@ -511,6 +491,11 @@ msgstr ""
 "MComix visar den, och det som det programmet ändrade går förlorat."
 
 #
+# File: src/preferences.py, line: 230
+msgid "_Cancel"
+msgstr "_Avbryt"
+
+#
 # File: src/library.py, line: 271
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -748,14 +733,8 @@ msgid "Continue reading from page %d?"
 msgstr "Fortsätt läsa från sidan %d?"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"Du slutade läsa här den %(date) s, %(time)s. Om du väljer \"Ja\", kommer "
-"läsningen att fortsätta på sidan %(page)d. I annat fall laddas den första "
-"sidan."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "Du slutade läsa här den %(date)s, %(time)s."
 
 #, python-format
 msgid ""
@@ -1314,6 +1293,42 @@ msgstr "BILDSPEL"
 
 msgid "_OK"
 msgstr "_OK"
+
+msgid "_Later"
+msgstr "_Senare"
+
+msgid "_Restart"
+msgstr "Starta _om"
+
+msgid "Start _over"
+msgstr "_Börja om"
+
+msgid "_Continue"
+msgstr "_Fortsätt"
+
+msgid "_Rename"
+msgstr "_Byt namn"
+
+msgid "_Keep"
+msgstr "_Behåll"
+
+msgid "_Remove all"
+msgstr "_Ta bort alla"
+
+msgid "_Keep both"
+msgstr "_Behåll båda"
+
+msgid "_Relocate"
+msgstr "Ange _plats"
+
+msgid "C_reate"
+msgstr "_Skapa"
+
+msgid "_Unlock"
+msgstr "_Lås upp"
+
+msgid "Move to _trash"
+msgstr "_Flytta till papperskorgen"
 
 msgid "Opening a book that was left part-read:"
 msgstr "När en delvis läst bok öppnas:"
@@ -4421,6 +4436,34 @@ msgstr "_Inkludera"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "_Create"
+#~ msgstr "_Skapa"
+
+#~ msgid "_Yes"
+#~ msgstr "_Ja"
+
+#
+# File: src/ui.py, line: 69
+#~ msgid "_No"
+#~ msgstr "_Nej"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr ""
+#~ "Om du väljer \"Nej\" skapas ett nytt bokmärke utan att påverka andra "
+#~ "bokmärken."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "Du slutade läsa här den %(date) s, %(time)s. Om du väljer \"Ja\", kommer "
+#~ "läsningen att fortsätta på sidan %(page)d. I annat fall laddas den första "
+#~ "sidan."
 
 #~ msgid "Open the library on startup"
 #~ msgstr "Öppna biblioteket vid start"

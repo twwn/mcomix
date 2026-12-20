@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -85,19 +85,6 @@ msgstr "! Nije moguće spremiti %(file)s u %(directory)s: %(error)s"
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Nije moguće spremiti „%(file)s” u „%(directory)s”"
 
-msgid "_Yes"
-msgstr "_Da"
-
-#
-# File: src/ui.py, line: 69
-msgid "_No"
-msgstr "_Ne"
-
-#
-# File: src/preferences.py, line: 230
-msgid "_Cancel"
-msgstr "O_dustani"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -112,11 +99,6 @@ msgid ""
 msgstr ""
 "Ova knjiga već sadrži označene stranice. Želite li ih zamijeniti novom "
 "oznakom na stranici %d?"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr "Odabir „Ne” stvara novu oznaku bez promjene ostalih."
 
 #
 # File: src/bookmark.py, line: 31
@@ -504,6 +486,11 @@ msgstr ""
 "MComix, a ono što je taj program promijenio gubi se."
 
 #
+# File: src/preferences.py, line: 230
+msgid "_Cancel"
+msgstr "O_dustani"
+
+#
 # File: src/library.py, line: 271
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -734,13 +721,8 @@ msgid "Continue reading from page %d?"
 msgstr "Nastaviti čitanje od stranice %d?"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"Ovdje ste prestali čitati %(date)s u %(time)s. Odaberete li „Da”, čitanje se "
-"nastavlja na stranici %(page)d. Inače će se učitati prva stranica."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "Ovdje ste prestali čitati %(date)s, %(time)s."
 
 #, python-format
 msgid ""
@@ -1297,6 +1279,42 @@ msgstr "PREZENTACIJA"
 
 msgid "_OK"
 msgstr "_U redu"
+
+msgid "_Later"
+msgstr "_Kasnije"
+
+msgid "_Restart"
+msgstr "_Ponovo pokreni"
+
+msgid "Start _over"
+msgstr "_Počni ispočetka"
+
+msgid "_Continue"
+msgstr "_Nastavi"
+
+msgid "_Rename"
+msgstr "_Preimenuj"
+
+msgid "_Keep"
+msgstr "_Zadrži"
+
+msgid "_Remove all"
+msgstr "Ukloni _sve"
+
+msgid "_Keep both"
+msgstr "Zadrži _obje"
+
+msgid "_Relocate"
+msgstr "_Navedi"
+
+msgid "C_reate"
+msgstr "_Stvori"
+
+msgid "_Unlock"
+msgstr "_Otključaj"
+
+msgid "Move to _trash"
+msgstr "_Premjesti u smeće"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Pri otvaranju napola pročitane knjige:"
@@ -4438,6 +4456,31 @@ msgstr "U_ključi"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
 
+#~ msgid "_Create"
+#~ msgstr "_Stvori"
+
+#~ msgid "_Yes"
+#~ msgstr "_Da"
+
+#
+# File: src/ui.py, line: 69
+#~ msgid "_No"
+#~ msgstr "_Ne"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr "Odabir „Ne” stvara novu oznaku bez promjene ostalih."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "Ovdje ste prestali čitati %(date)s u %(time)s. Odaberete li „Da”, čitanje "
+#~ "se nastavlja na stranici %(page)d. Inače će se učitati prva stranica."
+
 #~ msgid "Open the library on startup"
 #~ msgstr "Otvori biblioteku pri pokretanju"
 
@@ -5229,9 +5272,6 @@ msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
 
 #~ msgid "Type name of new folder"
 #~ msgstr "Upišite naziv nove mape"
-
-#~ msgid "_Create"
-#~ msgstr "_Stvori"
 
 #~ msgid "Create Folder"
 #~ msgstr "Stvori mapu"

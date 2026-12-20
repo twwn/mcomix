@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -84,19 +84,6 @@ msgstr "! Nepodařilo se uložit %(file)s do %(directory)s: %(error)s"
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Nepodařilo se uložit „%(file)s“ do „%(directory)s“"
 
-msgid "_Yes"
-msgstr "_Ano"
-
-#
-# File: src/ui.py, line: 69
-msgid "_No"
-msgstr "_Ne"
-
-#
-# File: src/preferences.py, line: 230
-msgid "_Cancel"
-msgstr "_Zrušit"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -111,11 +98,6 @@ msgid ""
 msgstr ""
 "Tato kniha už obsahuje označené strany. Chcete je nahradit novou záložkou na "
 "straně %d?"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr "Volba „Ne“ vytvoří novou záložku, aniž by změnila ostatní."
 
 #
 # File: src/bookmark.py, line: 31
@@ -503,6 +485,11 @@ msgstr ""
 "MComix, a to, co onen program změnil, se ztratí."
 
 #
+# File: src/preferences.py, line: 230
+msgid "_Cancel"
+msgstr "_Zrušit"
+
+#
 # File: src/library.py, line: 271
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -733,13 +720,8 @@ msgid "Continue reading from page %d?"
 msgstr "Pokračovat ve čtení od strany %d?"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"Čtení jste zde přerušili %(date)s v %(time)s. Zvolíte-li „Ano“, čtení bude "
-"pokračovat od strany %(page)d. Jinak se načte první strana."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "Čtení jste zde přerušili %(date)s, %(time)s."
 
 #, python-format
 msgid ""
@@ -1296,6 +1278,42 @@ msgstr "PROMÍTÁNÍ OBRÁZKŮ"
 
 msgid "_OK"
 msgstr "_Budiž"
+
+msgid "_Later"
+msgstr "_Později"
+
+msgid "_Restart"
+msgstr "_Restartovat"
+
+msgid "Start _over"
+msgstr "_Začít znovu"
+
+msgid "_Continue"
+msgstr "_Pokračovat"
+
+msgid "_Rename"
+msgstr "_Přejmenovat"
+
+msgid "_Keep"
+msgstr "_Ponechat"
+
+msgid "_Remove all"
+msgstr "Odstranit _vše"
+
+msgid "_Keep both"
+msgstr "Ponechat _obě"
+
+msgid "_Relocate"
+msgstr "_Přemístit"
+
+msgid "C_reate"
+msgstr "_Vytvořit"
+
+msgid "_Unlock"
+msgstr "_Odemknout"
+
+msgid "Move to _trash"
+msgstr "Přesunout do _koše"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Při otevírání rozečtené knihy:"
@@ -4411,6 +4429,31 @@ msgstr "_Zahrnout"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
 
+#~ msgid "_Create"
+#~ msgstr "_Vytvořit"
+
+#~ msgid "_Yes"
+#~ msgstr "_Ano"
+
+#
+# File: src/ui.py, line: 69
+#~ msgid "_No"
+#~ msgstr "_Ne"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr "Volba „Ne“ vytvoří novou záložku, aniž by změnila ostatní."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "Čtení jste zde přerušili %(date)s v %(time)s. Zvolíte-li „Ano“, čtení "
+#~ "bude pokračovat od strany %(page)d. Jinak se načte první strana."
+
 #~ msgid "Open the library on startup"
 #~ msgstr "Při spuštění otevřít knihovnu"
 
@@ -5193,9 +5236,6 @@ msgstr "Automaticky hledat nové knihy při _otevření knihovny"
 
 #~ msgid "Type name of new folder"
 #~ msgstr "Napište název nové složky"
-
-#~ msgid "_Create"
-#~ msgstr "_Vytvořit"
 
 #~ msgid "Create Folder"
 #~ msgstr "Vytvořit složku"

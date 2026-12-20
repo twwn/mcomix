@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -81,15 +81,6 @@ msgstr "! Не вдалося зберегти %(file)s у %(directory)s: %(erro
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Не вдалося зберегти «%(file)s» у «%(directory)s»"
 
-msgid "_Yes"
-msgstr "_Так"
-
-msgid "_No"
-msgstr "Н_і"
-
-msgid "_Cancel"
-msgstr "_Скасувати"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -104,11 +95,6 @@ msgid ""
 msgstr ""
 "Ця книжка вже містить позначені сторінки. Замінити їх новою закладкою на "
 "сторінці %d?"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr "Вибір «Ні» створить нову закладку, не зачіпаючи інших."
 
 msgid "Clear all bookmarks?"
 msgstr "Видалити всі закладки?"
@@ -438,6 +424,9 @@ msgstr ""
 "Його записала інша програма. Збереження замінить його книгою в тому вигляді, "
 "в якому її показує MComix, і те, що змінила та програма, буде втрачено."
 
+msgid "_Cancel"
+msgstr "_Скасувати"
+
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Не вдалося зберегти архів %(archivefile)s: %(error)s"
@@ -635,13 +624,8 @@ msgid "Continue reading from page %d?"
 msgstr "Продовжити читання зі сторінки %d?"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"Ви зупинилися тут %(date)s о %(time)s. Якщо вибрати «Так», читання "
-"продовжиться зі сторінки %(page)d. Інакше буде завантажено першу сторінку."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "Ви припинили читання тут: %(date)s, %(time)s."
 
 #, python-format
 msgid ""
@@ -1097,6 +1081,42 @@ msgstr "СЛАЙДШОУ"
 
 msgid "_OK"
 msgstr "_Гаразд"
+
+msgid "_Later"
+msgstr "_Пізніше"
+
+msgid "_Restart"
+msgstr "Пере_запустити"
+
+msgid "Start _over"
+msgstr "_Спочатку"
+
+msgid "_Continue"
+msgstr "_Продовжити"
+
+msgid "_Rename"
+msgstr "_Перейменувати"
+
+msgid "_Keep"
+msgstr "_Залишити"
+
+msgid "_Remove all"
+msgstr "Вилучити _все"
+
+msgid "_Keep both"
+msgstr "Залишити _обидві"
+
+msgid "_Relocate"
+msgstr "_Вказати"
+
+msgid "C_reate"
+msgstr "С_творити"
+
+msgid "_Unlock"
+msgstr "_Розблокувати"
+
+msgid "Move to _trash"
+msgstr "Пере_містити у смітник"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Під час відкриття недочитаної книжки:"
@@ -3917,6 +3937,29 @@ msgstr "_Урахувати"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
 
+#~ msgid "_Create"
+#~ msgstr "_Створити"
+
+#~ msgid "_Yes"
+#~ msgstr "_Так"
+
+#~ msgid "_No"
+#~ msgstr "Н_і"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr "Вибір «Ні» створить нову закладку, не зачіпаючи інших."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "Ви зупинилися тут %(date)s о %(time)s. Якщо вибрати «Так», читання "
+#~ "продовжиться зі сторінки %(page)d. Інакше буде завантажено першу сторінку."
+
 #~ msgid "Open the library on startup"
 #~ msgstr "Відкривати бібліотеку під час запуску"
 
@@ -4612,9 +4655,6 @@ msgstr "Автоматично шукати нові книжки при _від
 
 #~ msgid "Type name of new folder"
 #~ msgstr "Введіть назву нової теки"
-
-#~ msgid "_Create"
-#~ msgstr "_Створити"
 
 #~ msgid "Create Folder"
 #~ msgstr "Створити теку"

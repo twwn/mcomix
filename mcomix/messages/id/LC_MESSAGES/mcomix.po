@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -87,19 +87,6 @@ msgstr "! Tidak dapat menyimpan %(file)s ke %(directory)s: %(error)s"
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Tidak dapat menyimpan \"%(file)s\" ke \"%(directory)s\""
 
-msgid "_Yes"
-msgstr "_Ya"
-
-#
-# File: src/ui.py, line: 69
-msgid "_No"
-msgstr "_Tidak"
-
-#
-# File: src/preferences.py, line: 230
-msgid "_Cancel"
-msgstr "Ba_tal"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -112,11 +99,6 @@ msgid ""
 msgstr ""
 "Buku ini sudah memuat halaman yang ditandai. Gantikah dengan bookmark baru "
 "pada halaman %d?"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr "Memilih \"Tidak\" membuat bookmark baru tanpa mengubah yang lain."
 
 #
 # File: src/bookmark.py, line: 31
@@ -500,6 +482,11 @@ msgstr ""
 "seperti yang ditampilkan MComix, dan apa yang diubah program itu akan hilang."
 
 #
+# File: src/preferences.py, line: 230
+msgid "_Cancel"
+msgstr "Ba_tal"
+
+#
 # File: src/library.py, line: 271
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -722,14 +709,8 @@ msgid "Continue reading from page %d?"
 msgstr "Lanjutkan membaca dari halaman %d?"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"Anda berhenti membaca di sini pada %(date)s, %(time)s. Jika memilih \"Ya\", "
-"pembacaan dilanjutkan pada halaman %(page)d. Jika tidak, halaman pertama "
-"yang dimuat."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "Anda berhenti membaca di sini pada %(date)s, %(time)s."
 
 #, python-format
 msgid ""
@@ -1284,6 +1265,42 @@ msgstr "SALINDIA"
 
 msgid "_OK"
 msgstr "_Ok"
+
+msgid "_Later"
+msgstr "_Nanti"
+
+msgid "_Restart"
+msgstr "_Mulai ulang"
+
+msgid "Start _over"
+msgstr "_Mulai dari awal"
+
+msgid "_Continue"
+msgstr "_Lanjutkan"
+
+msgid "_Rename"
+msgstr "_Ganti nama"
+
+msgid "_Keep"
+msgstr "_Simpan"
+
+msgid "_Remove all"
+msgstr "Hapus _semua"
+
+msgid "_Keep both"
+msgstr "Simpan _keduanya"
+
+msgid "_Relocate"
+msgstr "_Pindahkan"
+
+msgid "C_reate"
+msgstr "_Buat"
+
+msgid "_Unlock"
+msgstr "_Buka kunci"
+
+msgid "Move to _trash"
+msgstr "Pindahkan ke tong sa_mpah"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Saat membuka buku yang belum selesai dibaca:"
@@ -4361,6 +4378,32 @@ msgstr "_Sertakan"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
 
+#~ msgid "_Create"
+#~ msgstr "_Buat"
+
+#~ msgid "_Yes"
+#~ msgstr "_Ya"
+
+#
+# File: src/ui.py, line: 69
+#~ msgid "_No"
+#~ msgstr "_Tidak"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr "Memilih \"Tidak\" membuat bookmark baru tanpa mengubah yang lain."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "Anda berhenti membaca di sini pada %(date)s, %(time)s. Jika memilih "
+#~ "\"Ya\", pembacaan dilanjutkan pada halaman %(page)d. Jika tidak, halaman "
+#~ "pertama yang dimuat."
+
 #~ msgid "Open the library on startup"
 #~ msgstr "Buka perpustakaan saat mulai"
 
@@ -5145,9 +5188,6 @@ msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
 
 #~ msgid "Type name of new folder"
 #~ msgstr "Ketikkan nama folder baru"
-
-#~ msgid "_Create"
-#~ msgstr "_Buat"
 
 #~ msgid "Create Folder"
 #~ msgstr "Buat Folder"

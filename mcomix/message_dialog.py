@@ -25,10 +25,58 @@ _BUTTONS = {
     Gtk.ButtonsType.OK: ((_('_OK'), Response.OK),),
     Gtk.ButtonsType.CLOSE: ((_('_Close'), Response.CLOSE),),
     Gtk.ButtonsType.CANCEL: ((_('_Cancel'), Response.CANCEL),),
-    Gtk.ButtonsType.YES_NO: ((_('_No'), Response.NO),
-                             (_('_Yes'), Response.YES)),
-    Gtk.ButtonsType.OK_CANCEL: ((_('_Cancel'), Response.CANCEL),
-                                (_('_OK'), Response.OK)),
+}
+
+
+class Question(StrEnum):
+
+    """A question MComix asks, whose buttons say what each does, as
+    GNOME's guidelines ask, rather than Yes and No or OK and Cancel: see
+    ANSWERS.  Their labels live here rather than with the callers, some
+    of which build a menu whose every label is one scope of access keys
+    (test_messages.MnemonicTest.MENU_MODULES)."""
+
+    RESTART_FOR_LANGUAGE = 'restart for the language'
+    CONTINUE_READING = 'continue reading'
+    RENAME = 'rename'
+    DELETED_BOOK_BOOKMARKS = "deleted book's bookmarks"
+    OPEN_BOOK_BOOKMARKS = "open book's bookmarks"
+    CLEAR_ALL_BOOKMARKS = 'clear all bookmarks'
+    REPLACE_BOOKMARK = 'replace a bookmark'
+    RELOCATE_BOOKS = 'relocate books'
+    NEW_COLLECTION = 'new collection'
+    PASSWORD = 'password'
+    BOOKS_TO_TRASH = 'books to the trash'
+
+
+#: The buttons of each Question, as label and response: Cancel, or the
+#: answer that changes nothing, first and the default last.  The
+#: responses are those Yes and No, OK and Cancel gave, which the answers
+#: kept by "Do not ask again" are stored as.
+ANSWERS: "dict[Question, tuple[tuple[str, Response], ...]]" = {
+    Question.RESTART_FOR_LANGUAGE: ((_('_Later'), Response.NO),
+                                    (_('_Restart'), Response.YES)),
+    Question.CONTINUE_READING: ((_('Start _over'), Response.NO),
+                                (_('_Continue'), Response.YES)),
+    Question.RENAME: ((_('_Cancel'), Response.CANCEL),
+                      (_('_Rename'), Response.OK)),
+    Question.DELETED_BOOK_BOOKMARKS: ((_('_Keep'), Response.NO),
+                                      (_('_Remove'), Response.YES)),
+    Question.OPEN_BOOK_BOOKMARKS: ((_('_Cancel'), Response.NO),
+                                   (_('_Remove'), Response.YES)),
+    Question.CLEAR_ALL_BOOKMARKS: ((_('_Cancel'), Response.NO),
+                                   (_('_Remove all'), Response.YES)),
+    Question.REPLACE_BOOKMARK: ((_('_Cancel'), Response.CANCEL),
+                                (_('_Keep both'), Response.NO),
+                                (_('_Replace'), Response.YES)),
+    Question.RELOCATE_BOOKS: ((_('_Cancel'), Response.CANCEL),
+                              (_('_Relocate'), Response.OK)),
+    Question.NEW_COLLECTION: ((_('_Cancel'), Response.CANCEL),
+                              (_('C_reate'), Response.OK)),
+    Question.PASSWORD: ((_('_Cancel'), Response.CANCEL),
+                        (_('_Unlock'), Response.OK)),
+    Question.BOOKS_TO_TRASH: ((_('_Cancel'), Response.NO),
+                              (_('Move to _trash'), Response.YES)),
 }
 
 
@@ -166,6 +214,11 @@ class MessageDialog(Dialog):
         self.remember_checkbox.set_visible(False)
         self.remember_checkbox.set_can_focus(False)
         area.append(self.remember_checkbox)
+
+    def ask(self, question: Question) -> None:
+        """Offer the buttons that answer <question>."""
+        for label, response in ANSWERS[question]:
+            self.add_button(label, response)
 
     def set_text(self, primary: str | None,
                  secondary: str | None = None) -> None:

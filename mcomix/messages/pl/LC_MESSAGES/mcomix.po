@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -87,19 +87,6 @@ msgstr "! Nie udało się zapisać %(file)s w %(directory)s: %(error)s"
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Nie udało się zapisać \"%(file)s\" w \"%(directory)s\""
 
-msgid "_Yes"
-msgstr "_Tak"
-
-#
-# File: src/ui.py, line: 69
-msgid "_No"
-msgstr "_Nie"
-
-#
-# File: src/preferences.py, line: 230
-msgid "_Cancel"
-msgstr "_Anuluj"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -114,11 +101,6 @@ msgid ""
 msgstr ""
 "Bieżąca książka zawiera już zaznaczone strony. Czy zastąpić je nową zakładką "
 "na stronie %d?"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr "Wybranie \"Nie\" utworzy nową zakładkę, nie zmieniając pozostałych."
 
 #
 # File: src/bookmark.py, line: 31
@@ -510,6 +492,11 @@ msgstr ""
 "pokazuje ją MComix, a to, co zmienił tamten program, przepadnie."
 
 #
+# File: src/preferences.py, line: 230
+msgid "_Cancel"
+msgstr "_Anuluj"
+
+#
 # File: src/library.py, line: 271
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -741,14 +728,8 @@ msgid "Continue reading from page %d?"
 msgstr "Kontynuować czytanie od strony %d?"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"Czytanie przerwano tutaj %(date)s o %(time)s. Po wybraniu \"Tak\" czytanie "
-"zostanie wznowione na stronie %(page)d. W przeciwnym razie wczytana zostanie "
-"pierwsza strona."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "Czytanie przerwano tutaj %(date)s, %(time)s."
 
 #, python-format
 msgid ""
@@ -1306,6 +1287,42 @@ msgstr "POKAZ SLAJDÓW"
 
 msgid "_OK"
 msgstr "_OK"
+
+msgid "_Later"
+msgstr "_Później"
+
+msgid "_Restart"
+msgstr "_Uruchom ponownie"
+
+msgid "Start _over"
+msgstr "Od _początku"
+
+msgid "_Continue"
+msgstr "_Kontynuuj"
+
+msgid "_Rename"
+msgstr "Zmień _nazwę"
+
+msgid "_Keep"
+msgstr "_Zachowaj"
+
+msgid "_Remove all"
+msgstr "Usuń _wszystkie"
+
+msgid "_Keep both"
+msgstr "Zachowaj _obie"
+
+msgid "_Relocate"
+msgstr "_Wskaż"
+
+msgid "C_reate"
+msgstr "_Utwórz"
+
+msgid "_Unlock"
+msgstr "_Odblokuj"
+
+msgid "Move to _trash"
+msgstr "_Przenieś do kosza"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Przy otwieraniu książki przeczytanej do połowy:"
@@ -4461,6 +4478,32 @@ msgstr "_Włącz"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
 
+#~ msgid "_Create"
+#~ msgstr "_Utwórz"
+
+#~ msgid "_Yes"
+#~ msgstr "_Tak"
+
+#
+# File: src/ui.py, line: 69
+#~ msgid "_No"
+#~ msgstr "_Nie"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr "Wybranie \"Nie\" utworzy nową zakładkę, nie zmieniając pozostałych."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "Czytanie przerwano tutaj %(date)s o %(time)s. Po wybraniu \"Tak\" "
+#~ "czytanie zostanie wznowione na stronie %(page)d. W przeciwnym razie "
+#~ "wczytana zostanie pierwsza strona."
+
 #~ msgid "Open the library on startup"
 #~ msgstr "Otwieraj bibliotekę przy uruchamianiu"
 
@@ -5253,9 +5296,6 @@ msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
 
 #~ msgid "Type name of new folder"
 #~ msgstr "Nazwa nowego katalogu"
-
-#~ msgid "_Create"
-#~ msgstr "_Utwórz"
 
 #~ msgid "Create Folder"
 #~ msgstr "Tworzy katalog"

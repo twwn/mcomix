@@ -815,8 +815,8 @@ class _PreferencesDialog(Dialog):
         rather than a notice, and declining it leaves the preference
         set for the next start.
         """
-        dialog = message_dialog.MessageDialog(
-            self, modal=True, buttons=Gtk.ButtonsType.YES_NO)
+        dialog = message_dialog.MessageDialog(self, modal=True)
+        dialog.ask(message_dialog.Question.RESTART_FOR_LANGUAGE)
         dialog.set_default_response(Response.YES)
         dialog.set_text(
             _('Restart MComix in the language you picked?'),

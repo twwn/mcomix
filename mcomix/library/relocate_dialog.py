@@ -55,8 +55,9 @@ class RelocateDialog(message_dialog.MessageDialog):
     now, and has the library follow the books when it is answered OK."""
 
     def __init__(self, library: "view.LibraryView") -> None:
-        super().__init__(library.window, buttons=Gtk.ButtonsType.OK_CANCEL,
-                         modal=True, destroy_with_parent=True)
+        super().__init__(library.window, modal=True,
+                         destroy_with_parent=True)
+        self.ask(message_dialog.Question.RELOCATE_BOOKS)
         self._library = library
         self.set_default_response(Response.OK)
         self.set_text(

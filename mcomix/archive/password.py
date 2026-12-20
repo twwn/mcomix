@@ -104,8 +104,8 @@ def ask_for_password(archive: str,
 
     Returns what takes the dialog down unanswered, for a book closed
     while it is up: <on_password> is then never called."""
-    dialog = message_dialog.MessageDialog(
-            None, modal=True, buttons=Gtk.ButtonsType.OK_CANCEL)
+    dialog = message_dialog.MessageDialog(None, modal=True)
+    dialog.ask(message_dialog.Question.PASSWORD)
     dialog.set_text(
         _("The archive is password-protected:"),
         archive + '\n\n' +

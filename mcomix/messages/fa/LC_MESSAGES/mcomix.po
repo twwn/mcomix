@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -84,16 +84,6 @@ msgstr "! ذخیرهٔ %(file)s در %(directory)s ممکن نشد: %(error)s"
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "ذخیرهٔ «%(file)s» در «%(directory)s» ممکن نشد"
 
-msgid "_Yes"
-msgstr "_بله"
-
-#
-msgid "_No"
-msgstr "_خیر"
-
-msgid "_Cancel"
-msgstr "_انصراف"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -107,11 +97,6 @@ msgid ""
 msgstr ""
 "این کتاب هم‌اکنون صفحه‌های نشان‌شده دارد. آیا می‌خواهید آن‌ها را با نشانک تازه‌ای "
 "در صفحهٔ %d جایگزین کنید؟"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr "انتخاب «خیر» نشانک تازه‌ای می‌سازد بدون آنکه بقیه تغییر کنند."
 
 #
 msgid "Clear all bookmarks?"
@@ -481,6 +466,9 @@ msgstr ""
 "برنامهٔ دیگری آن را نوشته است. ذخیره کردن آن را با کتاب همان‌طور که MComix "
 "نشان می‌دهد جایگزین می‌کند و آنچه آن برنامه تغییر داده از دست می‌رود."
 
+msgid "_Cancel"
+msgstr "_انصراف"
+
 #
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -702,14 +690,8 @@ msgid "Continue reading from page %d?"
 msgstr "خواندن از صفحهٔ %d ادامه یابد؟"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"شما در %(date)s، %(time)s اینجا خواندن را متوقف کردید. اگر «بله» را "
-"برگزینید، خواندن از صفحهٔ %(page)d پی گرفته می‌شود. در غیر این صورت نخستین "
-"صفحه بار می‌شود."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "شما در %(date)s، %(time)s خواندن را در اینجا رها کردید."
 
 #, python-format
 msgid ""
@@ -1262,6 +1244,42 @@ msgstr "نمایش اسلایدی"
 
 msgid "_OK"
 msgstr "_تأیید"
+
+msgid "_Later"
+msgstr "_بعداً"
+
+msgid "_Restart"
+msgstr "_راه‌اندازی مجدد"
+
+msgid "Start _over"
+msgstr "_شروع دوباره"
+
+msgid "_Continue"
+msgstr "ا_دامه"
+
+msgid "_Rename"
+msgstr "_تغییر نام"
+
+msgid "_Keep"
+msgstr "_نگه‌داشتن"
+
+msgid "_Remove all"
+msgstr "برداشتن _همه"
+
+msgid "_Keep both"
+msgstr "نگه‌داشتن _هر دو"
+
+msgid "_Relocate"
+msgstr "_جابه‌جایی"
+
+msgid "C_reate"
+msgstr "ای_جاد"
+
+msgid "_Unlock"
+msgstr "_بازکردن قفل"
+
+msgid "Move to _trash"
+msgstr "انتقال به _زباله‌دان"
 
 msgid "Opening a book that was left part-read:"
 msgstr "هنگام گشودن کتابی که نیمه‌خوانده رها شده:"
@@ -4275,6 +4293,31 @@ msgstr "شامل _کردن"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "_Create"
+#~ msgstr "ای_جاد"
+
+#~ msgid "_Yes"
+#~ msgstr "_بله"
+
+#
+#~ msgid "_No"
+#~ msgstr "_خیر"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr "انتخاب «خیر» نشانک تازه‌ای می‌سازد بدون آنکه بقیه تغییر کنند."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "شما در %(date)s، %(time)s اینجا خواندن را متوقف کردید. اگر «بله» را "
+#~ "برگزینید، خواندن از صفحهٔ %(page)d پی گرفته می‌شود. در غیر این صورت نخستین "
+#~ "صفحه بار می‌شود."
 
 #~ msgid "Open the library on startup"
 #~ msgstr "باز کردن کتاب‌خانه هنگام آغاز"

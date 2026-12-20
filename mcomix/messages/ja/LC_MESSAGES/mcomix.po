@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -86,15 +86,6 @@ msgstr "! %(file)s を %(directory)s に保存できませんでした: %(error)
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "\"%(file)s\" を \"%(directory)s\" に保存できませんでした"
 
-msgid "_Yes"
-msgstr "はい(_Y)"
-
-msgid "_No"
-msgstr "いいえ(_N)"
-
-msgid "_Cancel"
-msgstr "キャンセル(_C)"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -107,13 +98,6 @@ msgid ""
 msgstr ""
 "現在の本には既にブックマークされたページがあります。それらをページ %d の新し"
 "いブックマークで置き換えますか?"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr ""
-"\"No\" の選択は他のブックマークへの影響なしに、新しいブックマークを作成しま"
-"す。"
 
 msgid "Clear all bookmarks?"
 msgstr "全てのブックマークを消去しますか?"
@@ -430,6 +414,9 @@ msgstr ""
 "別のプログラムが書き込みました。保存すると MComix に表示されている本で置き換"
 "えられ、そのプログラムが変更した内容は失われます。"
 
+msgid "_Cancel"
+msgstr "キャンセル(_C)"
+
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! アーカイブファイル %(archivefile)s を保存できませんでした: %(error)s"
@@ -617,14 +604,8 @@ msgid "Continue reading from page %d?"
 msgstr "%d ページから続けて閲覧していきますか?"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"%(date)s 、%(time)s にこのページで閲覧を止めています。もし \"Yes\" を選択すれ"
-"ば、閲覧を %(page)d ページで再開します。そうでなければ、最初のページが読み込"
-"まれます。"
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "%(date)s %(time)s にここで読むのをやめました。"
 
 #, python-format
 msgid ""
@@ -1080,6 +1061,42 @@ msgstr "SLIDESHOW"
 
 msgid "_OK"
 msgstr "OK(_O)"
+
+msgid "_Later"
+msgstr "後で(_L)"
+
+msgid "_Restart"
+msgstr "再起動(_R)"
+
+msgid "Start _over"
+msgstr "最初から(_S)"
+
+msgid "_Continue"
+msgstr "続ける(_C)"
+
+msgid "_Rename"
+msgstr "名前を変更(_R)"
+
+msgid "_Keep"
+msgstr "残す(_K)"
+
+msgid "_Remove all"
+msgstr "すべて削除(_A)"
+
+msgid "_Keep both"
+msgstr "両方残す(_B)"
+
+msgid "_Relocate"
+msgstr "場所を変更(_L)"
+
+msgid "C_reate"
+msgstr "作成(_E)"
+
+msgid "_Unlock"
+msgstr "ロック解除(_U)"
+
+msgid "Move to _trash"
+msgstr "ゴミ箱へ移動する(_M)"
 
 msgid "Opening a book that was left part-read:"
 msgstr "読みかけの本を開くとき:"
@@ -3814,6 +3831,32 @@ msgstr "含める(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid "_Create"
+#~ msgstr "作成(_E)"
+
+#~ msgid "_Yes"
+#~ msgstr "はい(_Y)"
+
+#~ msgid "_No"
+#~ msgstr "いいえ(_N)"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr ""
+#~ "\"No\" の選択は他のブックマークへの影響なしに、新しいブックマークを作成し"
+#~ "ます。"
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "%(date)s 、%(time)s にこのページで閲覧を止めています。もし \"Yes\" を選択"
+#~ "すれば、閲覧を %(page)d ページで再開します。そうでなければ、最初のページが"
+#~ "読み込まれます。"
 
 #~ msgid "Open the library on startup"
 #~ msgstr "起動時にライブラリーを開く"

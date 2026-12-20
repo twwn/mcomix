@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -83,16 +83,6 @@ msgstr "! Kon %(file)s niet opslaan in %(directory)s: %(error)s"
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Kon \"%(file)s\" niet opslaan in \"%(directory)s\""
 
-msgid "_Yes"
-msgstr "_Ja"
-
-#
-msgid "_No"
-msgstr "_Nee"
-
-msgid "_Cancel"
-msgstr "A_nnuleren"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -106,12 +96,6 @@ msgid ""
 msgstr ""
 "Dit boek bevat al gemarkeerde pagina's. Wilt u ze vervangen door een nieuwe "
 "bladwijzer op pagina %d?"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr ""
-"Met \"Nee\" wordt een nieuwe bladwijzer gemaakt zonder de andere te wijzigen."
 
 #
 msgid "Clear all bookmarks?"
@@ -485,6 +469,9 @@ msgstr ""
 "Een ander programma heeft het geschreven. Opslaan vervangt het door het boek "
 "zoals MComix het toont, en wat dat programma heeft gewijzigd gaat verloren."
 
+msgid "_Cancel"
+msgstr "A_nnuleren"
+
 #
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -710,14 +697,8 @@ msgid "Continue reading from page %d?"
 msgstr "Verder lezen vanaf pagina %d?"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"U bent hier gestopt met lezen op %(date)s, %(time)s. Kiest u \"Ja\", dan "
-"gaat het lezen verder op pagina %(page)d. Anders wordt de eerste pagina "
-"geladen."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "U bent hier gestopt met lezen op %(date)s, %(time)s."
 
 #, python-format
 msgid ""
@@ -1271,6 +1252,42 @@ msgstr "SLIDESHOW"
 
 msgid "_OK"
 msgstr "_Ok"
+
+msgid "_Later"
+msgstr "_Later"
+
+msgid "_Restart"
+msgstr "_Herstarten"
+
+msgid "Start _over"
+msgstr "_Opnieuw beginnen"
+
+msgid "_Continue"
+msgstr "_Doorgaan"
+
+msgid "_Rename"
+msgstr "_Hernoemen"
+
+msgid "_Keep"
+msgstr "_Behouden"
+
+msgid "_Remove all"
+msgstr "_Alles verwijderen"
+
+msgid "_Keep both"
+msgstr "_Beide behouden"
+
+msgid "_Relocate"
+msgstr "_Opgeven"
+
+msgid "C_reate"
+msgstr "_Aanmaken"
+
+msgid "_Unlock"
+msgstr "_Ontgrendelen"
+
+msgid "Move to _trash"
+msgstr "Naar prullenbak _verplaatsen"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Bij het openen van een half gelezen boek:"
@@ -4365,6 +4382,33 @@ msgstr "Op_nemen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "_Create"
+#~ msgstr "_Aanmaken"
+
+#~ msgid "_Yes"
+#~ msgstr "_Ja"
+
+#
+#~ msgid "_No"
+#~ msgstr "_Nee"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr ""
+#~ "Met \"Nee\" wordt een nieuwe bladwijzer gemaakt zonder de andere te "
+#~ "wijzigen."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "U bent hier gestopt met lezen op %(date)s, %(time)s. Kiest u \"Ja\", dan "
+#~ "gaat het lezen verder op pagina %(page)d. Anders wordt de eerste pagina "
+#~ "geladen."
 
 #~ msgid "Open the library on startup"
 #~ msgstr "Bibliotheek openen bij het opstarten"

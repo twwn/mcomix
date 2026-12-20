@@ -32,7 +32,7 @@ import threading
 import random
 import re
 import pickle
-from gi.repository import GLib, Gtk
+from gi.repository import GLib
 
 from mcomix.preferences import prefs
 from mcomix import archive_extractor
@@ -1363,17 +1363,16 @@ class FileHandler:
             tools.call_soon(on_answer, False)
             return
 
-        dialog = message_dialog.MessageDialog(
-            self._window, modal=True, buttons=Gtk.ButtonsType.YES_NO)
+        dialog = message_dialog.MessageDialog(self._window, modal=True)
+        dialog.ask(message_dialog.Question.CONTINUE_READING)
         dialog.set_default_response(Response.YES)
         dialog.set_should_remember_choice(
             message_dialog.RememberedDialog.RESUME_FROM_LAST_READ_PAGE)
         dialog.set_text(
             (_('Continue reading from page %d?') % last_read_page),
-            _('You stopped reading here on %(date)s, %(time)s. '
-              'If you choose "Yes", reading will resume on page %(page)d. Otherwise, '
-              'the first page will be loaded.') % {'date': read_date.date().strftime("%x"),
-                                                   'time': read_date.time().strftime("%X"), 'page': last_read_page})
+            _('You stopped reading here on %(date)s, %(time)s.')
+            % {'date': read_date.date().strftime("%x"),
+               'time': read_date.time().strftime("%X")})
         self._resume_prompt = dialog
 
         def answered(response: int) -> None:

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -85,15 +85,6 @@ msgstr "! לא ניתן היה לשמור את %(file)s ב־%(directory)s: %(err
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "לא ניתן היה לשמור את \"%(file)s\" ב־\"%(directory)s\""
 
-msgid "_Yes"
-msgstr "_כן"
-
-msgid "_No"
-msgstr "_לא"
-
-msgid "_Cancel"
-msgstr "בי_טול"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -106,12 +97,6 @@ msgid ""
 "with a new bookmark on page %d?"
 msgstr ""
 "חוברת זו כבר מכילה עמודים מסומנים. האם ברצונך להחליפם בסימנייה חדשה בעמוד %d?"
-
-# מבלי לשנות
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr "בבוחרך \"לא\" תיווצר סימנייה חדשה וזאת מבלי להשפיע על הסימניות האחרות."
 
 msgid "Clear all bookmarks?"
 msgstr "לנקות את כל הסימניות?"
@@ -432,6 +417,9 @@ msgstr ""
 "תוכנה אחרת כתבה אותו. שמירה תחליף אותו בספר כפי ש־MComix מציג אותו, ומה "
 "שאותה תוכנה שינתה יאבד."
 
+msgid "_Cancel"
+msgstr "בי_טול"
+
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! לא ניתן היה לשמור את הארכיון %(archivefile)s: %(error)s"
@@ -629,13 +617,8 @@ msgid "Continue reading from page %d?"
 msgstr "להמשיך לקרוא מעמוד %d?"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"הפסקת לקרוא כאן בתאריך %(date)s, %(time)s. בבוחרך \"כן\", הקריאה תימשך בעמוד "
-"%(page)d. אחרת, העמוד הראשון יוטען במקום."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "הפסקת לקרוא כאן ב-%(date)s, %(time)s."
 
 #, python-format
 msgid ""
@@ -1092,6 +1075,42 @@ msgstr "מצגת"
 
 msgid "_OK"
 msgstr "_אישור"
+
+msgid "_Later"
+msgstr "_מאוחר יותר"
+
+msgid "_Restart"
+msgstr "_הפעלה מחדש"
+
+msgid "Start _over"
+msgstr "_התחל מחדש"
+
+msgid "_Continue"
+msgstr "ה_משך"
+
+msgid "_Rename"
+msgstr "שינוי _שם"
+
+msgid "_Keep"
+msgstr "_השאר"
+
+msgid "_Remove all"
+msgstr "הסרת _הכול"
+
+msgid "_Keep both"
+msgstr "_השאר את שניהם"
+
+msgid "_Relocate"
+msgstr "שינוי _מיקום"
+
+msgid "C_reate"
+msgstr "_יצירה"
+
+msgid "_Unlock"
+msgstr "_שחרור נעילה"
+
+msgid "Move to _trash"
+msgstr "ה_עברה לאשפה"
 
 msgid "Opening a book that was left part-read:"
 msgstr "בעת פתיחת חוברת שנקראה למחצה:"
@@ -3846,6 +3865,31 @@ msgstr "_כלול"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "_Create"
+#~ msgstr "_יצירה"
+
+#~ msgid "_Yes"
+#~ msgstr "_כן"
+
+#~ msgid "_No"
+#~ msgstr "_לא"
+
+# מבלי לשנות
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr ""
+#~ "בבוחרך \"לא\" תיווצר סימנייה חדשה וזאת מבלי להשפיע על הסימניות האחרות."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "הפסקת לקרוא כאן בתאריך %(date)s, %(time)s. בבוחרך \"כן\", הקריאה תימשך "
+#~ "בעמוד %(page)d. אחרת, העמוד הראשון יוטען במקום."
 
 #~ msgid "Open the library on startup"
 #~ msgstr "פתיחת הספרייה עם ההפעלה"

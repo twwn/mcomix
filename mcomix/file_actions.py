@@ -2070,8 +2070,8 @@ class FileActions:
         bookmarks = bookmark_backend.BookmarksStore.bookmarks_for_path(path)
         if not bookmarks:
             return
-        dialog = message_dialog.MessageDialog(
-            self._window, buttons=Gtk.ButtonsType.YES_NO)
+        dialog = message_dialog.MessageDialog(self._window)
+        dialog.ask(message_dialog.Question.DELETED_BOOK_BOOKMARKS)
         dialog.set_should_remember_choice(
             message_dialog.RememberedDialog.REMOVE_BOOKMARKS_OF_DELETED_FILE)
         message = i18n.get_translation().ngettext(

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -80,15 +80,6 @@ msgstr "! Não foi possível salvar %(file)s em %(directory)s: %(error)s"
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Não foi possível salvar \"%(file)s\" em \"%(directory)s\""
 
-msgid "_Yes"
-msgstr "_Sim"
-
-msgid "_No"
-msgstr "_Não"
-
-msgid "_Cancel"
-msgstr "Ca_ncelar"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -102,11 +93,6 @@ msgid ""
 msgstr ""
 "Este livro já contém páginas marcadas. Deseja substituí-las por um novo "
 "favorito na página %d?"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr "Escolher \"Não\" cria um novo favorito sem alterar os demais."
 
 msgid "Clear all bookmarks?"
 msgstr "Limpar todos os favoritos?"
@@ -437,6 +423,9 @@ msgstr ""
 "Outro programa o gravou. Salvar o substitui pelo livro como o MComix o "
 "mostra, e o que aquele programa mudou é perdido."
 
+msgid "_Cancel"
+msgstr "Ca_ncelar"
+
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Não foi possível salvar o arquivo %(archivefile)s: %(error)s"
@@ -632,14 +621,8 @@ msgid "Continue reading from page %d?"
 msgstr "Continuar a leitura a partir da página %d?"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"Você parou de ler aqui em %(date)s, %(time)s. Ao escolher \"Sim\", a leitura "
-"continua na página %(page)d. Caso contrário, a primeira página será "
-"carregada."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "Você parou de ler aqui em %(date)s, %(time)s."
 
 #, python-format
 msgid ""
@@ -1094,6 +1077,42 @@ msgstr "Apresentação de slides"
 
 msgid "_OK"
 msgstr "_OK"
+
+msgid "_Later"
+msgstr "_Depois"
+
+msgid "_Restart"
+msgstr "_Reiniciar"
+
+msgid "Start _over"
+msgstr "_Recomeçar"
+
+msgid "_Continue"
+msgstr "_Continuar"
+
+msgid "_Rename"
+msgstr "_Renomear"
+
+msgid "_Keep"
+msgstr "_Manter"
+
+msgid "_Remove all"
+msgstr "Remover _tudo"
+
+msgid "_Keep both"
+msgstr "Manter _ambos"
+
+msgid "_Relocate"
+msgstr "_Realocar"
+
+msgid "C_reate"
+msgstr "_Criar"
+
+msgid "_Unlock"
+msgstr "_Desbloquear"
+
+msgid "Move to _trash"
+msgstr "_Mover para a lixeira"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Ao abrir um livro deixado pela metade:"
@@ -3894,6 +3913,30 @@ msgstr "_Incluir"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
 
+#~ msgid "_Create"
+#~ msgstr "_Criar"
+
+#~ msgid "_Yes"
+#~ msgstr "_Sim"
+
+#~ msgid "_No"
+#~ msgstr "_Não"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr "Escolher \"Não\" cria um novo favorito sem alterar os demais."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "Você parou de ler aqui em %(date)s, %(time)s. Ao escolher \"Sim\", a "
+#~ "leitura continua na página %(page)d. Caso contrário, a primeira página "
+#~ "será carregada."
+
 #~ msgid "Open the library on startup"
 #~ msgstr "Abrir a biblioteca ao iniciar"
 
@@ -4593,9 +4636,6 @@ msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
 
 #~ msgid "Type name of new folder"
 #~ msgstr "Digite o nome da nova pasta"
-
-#~ msgid "_Create"
-#~ msgstr "_Criar"
 
 #~ msgid "Create Folder"
 #~ msgstr "Criar pasta"

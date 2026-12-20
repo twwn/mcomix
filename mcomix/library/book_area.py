@@ -1648,8 +1648,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                 permanently=True, books=books, parent=parent,
                 removed=removed))
             return
-        choice_dialog = message_dialog.MessageDialog(
-            parent, buttons=Gtk.ButtonsType.YES_NO)
+        choice_dialog = message_dialog.MessageDialog(parent)
+        choice_dialog.ask(message_dialog.Question.BOOKS_TO_TRASH)
         # These books are deleted from the disk, so Enter must not be
         # what does it.  They go to the trash, from where they can be
         # restored, so the button that does it is the suggested action
@@ -1845,8 +1845,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         marked = [path for path in paths if store.bookmarks_for_path(path)]
         if not marked:
             return
-        dialog = message_dialog.MessageDialog(
-            parent, buttons=Gtk.ButtonsType.YES_NO)
+        dialog = message_dialog.MessageDialog(parent)
+        dialog.ask(message_dialog.Question.DELETED_BOOK_BOOKMARKS)
         dialog.set_should_remember_choice(
             message_dialog.RememberedDialog.REMOVE_BOOKMARKS_OF_DELETED_FILE)
         # Named rather than positional, so that a language whose

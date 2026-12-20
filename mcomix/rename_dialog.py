@@ -97,8 +97,8 @@ def ask(parent: Gtk.Window, *, title: str, prompt: str, name: str,
     answer of Cancel.  The text rather than a name, because what a name
     typed here means is the caller's to say.
     """
-    dialog = message_dialog.MessageDialog(
-        parent, buttons=Gtk.ButtonsType.OK_CANCEL)
+    dialog = message_dialog.MessageDialog(parent)
+    dialog.ask(message_dialog.Question.RENAME)
     dialog.set_text(title, prompt)
     dialog.set_default_response(Response.OK)
 

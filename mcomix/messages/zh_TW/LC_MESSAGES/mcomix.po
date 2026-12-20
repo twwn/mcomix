@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -88,15 +88,6 @@ msgstr "！ 無法將 %(file)s 儲存到 %(directory)s：%(error)s"
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "無法將 \"%(file)s\" 儲存到 \"%(directory)s\""
 
-msgid "_Yes"
-msgstr "是(_Y)"
-
-msgid "_No"
-msgstr "否(_N)"
-
-msgid "_Cancel"
-msgstr "取消(_C)"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -107,11 +98,6 @@ msgid ""
 "The current book already contains marked pages. Do you want to replace them "
 "with a new bookmark on page %d?"
 msgstr "目前這本書已經有標記的頁面，你想要以第 %d 頁的新書籤替換掉嗎？"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr "選擇「否」就可以建立不影響其他書籤的新書籤。"
 
 msgid "Clear all bookmarks?"
 msgstr "要清除所有書籤嗎？"
@@ -423,6 +409,9 @@ msgstr ""
 "另一個程式寫入了它。儲存會以 MComix 中顯示的書取代它，那個程式所做的變更將會"
 "遺失。"
 
+msgid "_Cancel"
+msgstr "取消(_C)"
+
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "！ 無法儲存壓縮檔 %(archivefile)s：%(error)s"
@@ -610,13 +599,8 @@ msgid "Continue reading from page %d?"
 msgstr "要從第%d頁開始繼續讀嗎？"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"你在 %(date)s %(time)s 時讀到這裏就停了。如果你選「是」，可以從第 %(page)d 頁"
-"開始讀；否則就會載入第一頁。"
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "您在 %(date)s %(time)s 於此處停止了閱讀。"
 
 #, python-format
 msgid ""
@@ -1068,6 +1052,42 @@ msgstr "投影片放映"
 
 msgid "_OK"
 msgstr "確定(_O)"
+
+msgid "_Later"
+msgstr "稍後(_L)"
+
+msgid "_Restart"
+msgstr "重新啟動(_R)"
+
+msgid "Start _over"
+msgstr "從頭開始(_S)"
+
+msgid "_Continue"
+msgstr "繼續(_C)"
+
+msgid "_Rename"
+msgstr "重新命名(_R)"
+
+msgid "_Keep"
+msgstr "保留(_K)"
+
+msgid "_Remove all"
+msgstr "全部移除(_A)"
+
+msgid "_Keep both"
+msgstr "兩個都保留(_B)"
+
+msgid "_Relocate"
+msgstr "重新定位(_L)"
+
+msgid "C_reate"
+msgstr "建立(_N)"
+
+msgid "_Unlock"
+msgstr "解鎖(_U)"
+
+msgid "Move to _trash"
+msgstr "丟進垃圾桶(_M)"
 
 msgid "Opening a book that was left part-read:"
 msgstr "開啟一本讀到一半的書時："
@@ -3693,6 +3713,29 @@ msgstr "納入(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#~ msgid "_Create"
+#~ msgstr "建立(_N)"
+
+#~ msgid "_Yes"
+#~ msgstr "是(_Y)"
+
+#~ msgid "_No"
+#~ msgstr "否(_N)"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr "選擇「否」就可以建立不影響其他書籤的新書籤。"
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "你在 %(date)s %(time)s 時讀到這裏就停了。如果你選「是」，可以從第 "
+#~ "%(page)d 頁開始讀；否則就會載入第一頁。"
 
 #~ msgid "Open the library on startup"
 #~ msgstr "啟動時開啟書庫"

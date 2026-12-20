@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -81,15 +81,6 @@ msgstr "! %(file)s을(를) %(directory)s(으)로 저장할 수 없습니다: %(e
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "\"%(file)s\"을(를) \"%(directory)s\"(으)로 저장할 수 없습니다"
 
-msgid "_Yes"
-msgstr "예(_Y)"
-
-msgid "_No"
-msgstr "아니요(_N)"
-
-msgid "_Cancel"
-msgstr "취소(_C)"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -102,12 +93,6 @@ msgid ""
 msgstr ""
 "이 책에는 이미 표시된 페이지가 있습니다. 페이지 %d의 새 책갈피로 교체하시겠습"
 "니까?"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr ""
-"\"아니요\"를 선택하면 다른 책갈피에 영향을 주지 않고 새 책갈피를 생성합니다."
 
 msgid "Clear all bookmarks?"
 msgstr "모든 책갈피를 지우시겠습니까?"
@@ -425,6 +410,9 @@ msgstr ""
 "다른 프로그램이 이 파일을 썼습니다. 저장하면 MComix에 보이는 책으로 바뀌고, "
 "그 프로그램이 바꾼 내용은 사라집니다."
 
+msgid "_Cancel"
+msgstr "취소(_C)"
+
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! 압축 파일 %(archivefile)s을(를) 저장할 수 없습니다: %(error)s"
@@ -612,14 +600,8 @@ msgid "Continue reading from page %d?"
 msgstr "%d 페이지부터 계속해서 읽으시겠습니까?"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"%(date)s, %(time)s에 여기까지 읽으셨습니다. \n"
-"\"네\"를 선택하면 %(page)d 페이지로 돌아갑니다. \n"
-"아니면 첫 페이지를 불러옵니다."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "%(date)s %(time)s에 여기까지 읽으셨습니다."
 
 #, python-format
 msgid ""
@@ -1073,6 +1055,42 @@ msgstr "슬라이드쇼"
 
 msgid "_OK"
 msgstr "확인(_O)"
+
+msgid "_Later"
+msgstr "나중에(_L)"
+
+msgid "_Restart"
+msgstr "다시 시작(_R)"
+
+msgid "Start _over"
+msgstr "처음부터(_S)"
+
+msgid "_Continue"
+msgstr "계속(_C)"
+
+msgid "_Rename"
+msgstr "이름 바꾸기(_R)"
+
+msgid "_Keep"
+msgstr "유지(_K)"
+
+msgid "_Remove all"
+msgstr "모두 제거(_A)"
+
+msgid "_Keep both"
+msgstr "둘 다 유지(_B)"
+
+msgid "_Relocate"
+msgstr "위치 변경(_L)"
+
+msgid "C_reate"
+msgstr "만들기(_N)"
+
+msgid "_Unlock"
+msgstr "잠금 해제(_U)"
+
+msgid "Move to _trash"
+msgstr "휴지통으로 옮기기(_M)"
 
 msgid "Opening a book that was left part-read:"
 msgstr "읽다 만 책을 열 때:"
@@ -3772,6 +3790,32 @@ msgstr "포함(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#~ msgid "_Create"
+#~ msgstr "만들기(_N)"
+
+#~ msgid "_Yes"
+#~ msgstr "예(_Y)"
+
+#~ msgid "_No"
+#~ msgstr "아니요(_N)"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr ""
+#~ "\"아니요\"를 선택하면 다른 책갈피에 영향을 주지 않고 새 책갈피를 생성합니"
+#~ "다."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "%(date)s, %(time)s에 여기까지 읽으셨습니다. \n"
+#~ "\"네\"를 선택하면 %(page)d 페이지로 돌아갑니다. \n"
+#~ "아니면 첫 페이지를 불러옵니다."
 
 #~ msgid "Open the library on startup"
 #~ msgstr "시작할 때 라이브러리 열기"

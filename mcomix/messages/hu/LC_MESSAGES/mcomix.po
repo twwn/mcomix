@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -80,15 +80,6 @@ msgstr ""
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Nem sikerült menteni: „%(file)s” ide: „%(directory)s”"
 
-msgid "_Yes"
-msgstr "_Igen"
-
-msgid "_No"
-msgstr "_Nem"
-
-msgid "_Cancel"
-msgstr "Mé_gse"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -102,11 +93,6 @@ msgid ""
 msgstr ""
 "Ez a könyv már tartalmaz megjelölt oldalakat. Lecseréli őket egy új, a %d. "
 "oldalra mutató könyvjelzőre?"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr "A „Nem” választása új könyvjelzőt hoz létre a többi érintése nélkül."
 
 msgid "Clear all bookmarks?"
 msgstr "Törli az összes könyvjelzőt?"
@@ -436,6 +422,9 @@ msgstr ""
 "Egy másik program írta. A mentés lecseréli a könyvre úgy, ahogy az MComix "
 "mutatja, és elvész, amit az a program módosított."
 
+msgid "_Cancel"
+msgstr "Mé_gse"
+
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Nem sikerült menteni a(z) %(archivefile)s archívumot: %(error)s"
@@ -629,14 +618,8 @@ msgid "Continue reading from page %d?"
 msgstr "Folytatja az olvasást a %d. oldaltól?"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"Itt hagyta abba az olvasást ekkor: %(date)s, %(time)s. Az „Igen” "
-"választásakor az olvasás a %(page)d. oldalon folytatódik, egyébként az első "
-"oldal töltődik be."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "Itt hagyta abba az olvasást: %(date)s, %(time)s."
 
 #, python-format
 msgid ""
@@ -1094,6 +1077,42 @@ msgstr "Diavetítés"
 
 msgid "_OK"
 msgstr "_OK"
+
+msgid "_Later"
+msgstr "_Később"
+
+msgid "_Restart"
+msgstr "_Újraindítás"
+
+msgid "Start _over"
+msgstr "_Elölről"
+
+msgid "_Continue"
+msgstr "_Folytatás"
+
+msgid "_Rename"
+msgstr "_Átnevezés"
+
+msgid "_Keep"
+msgstr "_Megtartás"
+
+msgid "_Remove all"
+msgstr "_Mind eltávolítása"
+
+msgid "_Keep both"
+msgstr "_Mindkettő megtartása"
+
+msgid "_Relocate"
+msgstr "_Megadás"
+
+msgid "C_reate"
+msgstr "_Létrehozás"
+
+msgid "_Unlock"
+msgstr "_Feloldás"
+
+msgid "Move to _trash"
+msgstr "Á_thelyezés a Kukába"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Félbehagyott könyv megnyitásakor:"
@@ -3912,6 +3931,31 @@ msgstr "_Visszavétel"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
 
+#~ msgid "_Create"
+#~ msgstr "_Létrehozás"
+
+#~ msgid "_Yes"
+#~ msgstr "_Igen"
+
+#~ msgid "_No"
+#~ msgstr "_Nem"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr ""
+#~ "A „Nem” választása új könyvjelzőt hoz létre a többi érintése nélkül."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "Itt hagyta abba az olvasást ekkor: %(date)s, %(time)s. Az „Igen” "
+#~ "választásakor az olvasás a %(page)d. oldalon folytatódik, egyébként az "
+#~ "első oldal töltődik be."
+
 #~ msgid "Open the library on startup"
 #~ msgstr "A könyvtár megnyitása induláskor"
 
@@ -4606,9 +4650,6 @@ msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
 
 #~ msgid "Type name of new folder"
 #~ msgstr "Adja meg az új mappa nevét"
-
-#~ msgid "_Create"
-#~ msgstr "_Létrehozás"
 
 #~ msgid "Create Folder"
 #~ msgstr "Mappa létrehozása"

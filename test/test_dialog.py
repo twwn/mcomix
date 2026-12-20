@@ -328,14 +328,26 @@ class MessageDialogTest(MComixTest):
                 pump()
                 self.assertIsNone(built.get_transient_for())
 
-    def test_yes_comes_after_no(self):
-        """The answer that goes ahead stands last, nearest the corner,
-        as in GTK's own message dialogs."""
-        built = self._build(buttons=Gtk.ButtonsType.YES_NO)
-        no, yes = (built.get_widget_for_response(response)
-                   for response in (Response.NO, Response.YES))
-        row = list(children(no.get_parent()))
-        self.assertLess(row.index(no), row.index(yes))
+    def test_no_dialog_asks_yes_or_no(self):
+        """A button says what it does, as GNOME's guidelines ask: the
+        sets of Yes and No, and of OK and Cancel, are gone, and with
+        them every prompt that offered them."""
+        self.assertEqual({Gtk.ButtonsType.NONE, Gtk.ButtonsType.OK,
+                          Gtk.ButtonsType.CLOSE, Gtk.ButtonsType.CANCEL},
+                         set(message_dialog._BUTTONS))
+
+    def test_each_question_scope_is_checked_for_access_keys(self):
+        """test_messages checks the access keys of every Question's
+        buttons, under the Question's own name."""
+        from test.test_messages import DialogMnemonicTest
+        for question, answers in message_dialog.ANSWERS.items():
+            self.assertEqual(tuple(label for label, _response in answers),
+                             DialogMnemonicTest.SCOPES[str(question)])
+
+    def _ok_cancel(self, **kwargs):
+        built = self._build(**kwargs)
+        built.add_buttons('_Cancel', Response.CANCEL, '_OK', Response.OK)
+        return built
 
     def _label(self, built, text):
         """The label of <built> that holds <text>."""
@@ -388,7 +400,7 @@ class MessageDialogTest(MComixTest):
         the prompt, so that nothing can be answered for good without the
         preferences dialog being able to list it.
         """
-        built = self._build(buttons=Gtk.ButtonsType.OK_CANCEL)
+        built = self._ok_cancel()
         built.set_should_remember_choice(self._PROMPT)
         return built
 
@@ -461,7 +473,7 @@ class MessageDialogTest(MComixTest):
         book or opens the next, and closing turns the main loop over,
         which would paint a dialog that had been answered and not yet
         taken down."""
-        built = self._build(buttons=Gtk.ButtonsType.OK_CANCEL)
+        built = self._ok_cancel()
         standing = []
         built.run_async(lambda response: standing.append(built.get_visible()))
         built.response(Response.OK)
@@ -473,7 +485,7 @@ class MessageDialogTest(MComixTest):
         read it in the callback like any other: destroying a window
         neither unparents its children nor finalises them while there is
         still a reference to them."""
-        built = self._build(buttons=Gtk.ButtonsType.OK_CANCEL)
+        built = self._ok_cancel()
         entry = Gtk.Entry()
         widgets.pack(built.get_content_area(), entry, True, True, 0)
         typed = []

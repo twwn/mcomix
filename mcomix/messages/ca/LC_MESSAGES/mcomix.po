@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -86,19 +86,6 @@ msgstr "! No s'ha pogut desar %(file)s a %(directory)s: %(error)s"
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "No s'ha pogut desar «%(file)s» a «%(directory)s»"
 
-msgid "_Yes"
-msgstr "_Sí"
-
-#
-# File: src/ui.py, line: 69
-msgid "_No"
-msgstr "_No"
-
-#
-# File: src/preferences.py, line: 230
-msgid "_Cancel"
-msgstr "_Cancel·la"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -112,11 +99,6 @@ msgid ""
 msgstr ""
 "Aquest llibre ja conté pàgines marcades. Voleu substituir-les per un "
 "marcador nou a la pàgina %d?"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr "Si trieu «No» es crearà un marcador nou sense afectar els altres."
 
 #
 # File: src/bookmark.py, line: 31
@@ -499,6 +481,11 @@ msgstr ""
 "el mostra MComix, i es perd el que hi ha canviat aquell programa."
 
 #
+# File: src/preferences.py, line: 230
+msgid "_Cancel"
+msgstr "_Cancel·la"
+
+#
 # File: src/library.py, line: 271
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -724,14 +711,8 @@ msgid "Continue reading from page %d?"
 msgstr "Voleu continuar llegint des de la pàgina %d?"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"Vau deixar de llegir aquí el %(date)s a les %(time)s. Si trieu «Sí», la "
-"lectura continuarà a la pàgina %(page)d. Altrament es carregarà la primera "
-"pàgina."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "Vau deixar la lectura aquí el %(date)s, %(time)s."
 
 #, python-format
 msgid ""
@@ -1287,6 +1268,42 @@ msgstr "PRESENTACIÓ"
 
 msgid "_OK"
 msgstr "D'ac_ord"
+
+msgid "_Later"
+msgstr "_Més tard"
+
+msgid "_Restart"
+msgstr "_Reinicia"
+
+msgid "Start _over"
+msgstr "Comença de _nou"
+
+msgid "_Continue"
+msgstr "_Continua"
+
+msgid "_Rename"
+msgstr "_Reanomena"
+
+msgid "_Keep"
+msgstr "_Conserva"
+
+msgid "_Remove all"
+msgstr "Elimina _tot"
+
+msgid "_Keep both"
+msgstr "Conserva els _dos"
+
+msgid "_Relocate"
+msgstr "_Reubica"
+
+msgid "C_reate"
+msgstr "C_rea"
+
+msgid "_Unlock"
+msgstr "_Desbloqueja"
+
+msgid "Move to _trash"
+msgstr "_Mou a la paperera"
 
 msgid "Opening a book that was left part-read:"
 msgstr "En obrir un llibre llegit a mitges:"
@@ -4416,6 +4433,32 @@ msgstr "_Inclou"
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
 
+#~ msgid "_Create"
+#~ msgstr "_Crea"
+
+#~ msgid "_Yes"
+#~ msgstr "_Sí"
+
+#
+# File: src/ui.py, line: 69
+#~ msgid "_No"
+#~ msgstr "_No"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr "Si trieu «No» es crearà un marcador nou sense afectar els altres."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "Vau deixar de llegir aquí el %(date)s a les %(time)s. Si trieu «Sí», la "
+#~ "lectura continuarà a la pàgina %(page)d. Altrament es carregarà la "
+#~ "primera pàgina."
+
 #~ msgid "Open the library on startup"
 #~ msgstr "Obre la biblioteca en iniciar"
 
@@ -5212,9 +5255,6 @@ msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
 
 #~ msgid "Type name of new folder"
 #~ msgstr "Escriviu el nom de la carpeta nova"
-
-#~ msgid "_Create"
-#~ msgstr "_Crea"
 
 #~ msgid "Create Folder"
 #~ msgstr "Crea una carpeta"

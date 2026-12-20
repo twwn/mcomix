@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -93,19 +93,6 @@ msgstr "! Не удалось сохранить %(file)s в %(directory)s: %(er
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr "Не удалось сохранить «%(file)s» в «%(directory)s»"
 
-msgid "_Yes"
-msgstr "_Да"
-
-#
-# File: src/ui.py, line: 69
-msgid "_No"
-msgstr "_Нет"
-
-#
-# File: src/preferences.py, line: 230
-msgid "_Cancel"
-msgstr "О_тменить"
-
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
@@ -120,13 +107,6 @@ msgid ""
 msgstr ""
 "В текущей книге уже есть отмеченные страницы. Заменить их новой закладкой на "
 "странице %d?"
-
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr ""
-"Если выбрать «Нет», будет создана новая закладка, а остальные останутся без "
-"изменений."
 
 #
 # File: src/bookmark.py, line: 77
@@ -518,6 +498,11 @@ msgstr ""
 "каком её показывает MComix, и то, что изменила та программа, будет потеряно."
 
 #
+# File: src/preferences.py, line: 230
+msgid "_Cancel"
+msgstr "О_тменить"
+
+#
 # File: src/library.py, line: 271
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -759,13 +744,8 @@ msgid "Continue reading from page %d?"
 msgstr "Продолжить чтение со страницы %d?"
 
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
-msgstr ""
-"Вы остановились здесь %(date)s в %(time)s. Если выбрать «Да», чтение "
-"продолжится со страницы %(page)d. Иначе будет открыта первая страница."
+msgid "You stopped reading here on %(date)s, %(time)s."
+msgstr "Вы остановили чтение здесь: %(date)s, %(time)s."
 
 #, python-format
 msgid ""
@@ -1324,6 +1304,42 @@ msgstr "СЛАЙДШОУ"
 
 msgid "_OK"
 msgstr "_ОК"
+
+msgid "_Later"
+msgstr "_Позже"
+
+msgid "_Restart"
+msgstr "Пере_запустить"
+
+msgid "Start _over"
+msgstr "_Сначала"
+
+msgid "_Continue"
+msgstr "_Продолжить"
+
+msgid "_Rename"
+msgstr "_Переименовать"
+
+msgid "_Keep"
+msgstr "_Оставить"
+
+msgid "_Remove all"
+msgstr "Удалить _все"
+
+msgid "_Keep both"
+msgstr "_Оставить обе"
+
+msgid "_Relocate"
+msgstr "_Указать"
+
+msgid "C_reate"
+msgstr "_Создать"
+
+msgid "_Unlock"
+msgstr "_Разблокировать"
+
+msgid "Move to _trash"
+msgstr "_Переместить в корзину"
 
 msgid "Opening a book that was left part-read:"
 msgstr "При открытии недочитанной книги:"
@@ -4489,6 +4505,33 @@ msgstr "_Включить"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#~ msgid "_Create"
+#~ msgstr "_Создать"
+
+#~ msgid "_Yes"
+#~ msgstr "_Да"
+
+#
+# File: src/ui.py, line: 69
+#~ msgid "_No"
+#~ msgstr "_Нет"
+
+#~ msgid ""
+#~ "Selecting \"No\" will create a new bookmark without affecting the other "
+#~ "bookmarks."
+#~ msgstr ""
+#~ "Если выбрать «Нет», будет создана новая закладка, а остальные останутся "
+#~ "без изменений."
+
+#, python-format
+#~ msgid ""
+#~ "You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
+#~ "reading will resume on page %(page)d. Otherwise, the first page will be "
+#~ "loaded."
+#~ msgstr ""
+#~ "Вы остановились здесь %(date)s в %(time)s. Если выбрать «Да», чтение "
+#~ "продолжится со страницы %(page)d. Иначе будет открыта первая страница."
 
 #~ msgid "Open the library on startup"
 #~ msgstr "Открывать библиотеку при запуске"

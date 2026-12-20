@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 23:49+0100\n"
+"POT-Creation-Date: 2026-12-21 00:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -101,51 +101,25 @@ msgstr ""
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr ""
 
-#: mcomix/bookmark_backend.py:511 mcomix/message_dialog.py:29
-msgid "_Yes"
-msgstr ""
-
-#: mcomix/bookmark_backend.py:512 mcomix/message_dialog.py:28
-msgid "_No"
-msgstr ""
-
-#: mcomix/bookmark_backend.py:513 mcomix/file_actions.py:1214
-#: mcomix/file_actions.py:1837 mcomix/file_actions.py:2022
-#: mcomix/file_actions.py:2450 mcomix/file_chooser_base_dialog.py:231
-#: mcomix/file_chooser_library_dialog.py:39 mcomix/message_dialog.py:27
-#: mcomix/message_dialog.py:30 mcomix/message_dialog.py:261
-#: mcomix/pageselect.py:61 mcomix/printing.py:308 mcomix/save_progress.py:131
-#: mcomix/shrink_dialog.py:166 mcomix/shrink_dialog.py:356
-#: mcomix/shrink_dialog.py:428 mcomix/webp_dialog.py:156
-#: mcomix/library/duplicates_dialog.py:329 mcomix/library/join_dialog.py:38
-msgid "_Cancel"
-msgstr ""
-
-#: mcomix/bookmark_backend.py:521
+#: mcomix/bookmark_backend.py:519
 #, python-format
 msgid "Replace existing bookmark on page %s?"
 msgid_plural "Replace existing bookmarks on pages %s?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/bookmark_backend.py:526
+#: mcomix/bookmark_backend.py:524
 #, python-format
 msgid ""
 "The current book already contains marked pages. Do you want to replace them "
 "with a new bookmark on page %d?"
 msgstr ""
 
-#: mcomix/bookmark_backend.py:529
-msgid ""
-"Selecting \"No\" will create a new bookmark without affecting the other "
-"bookmarks."
-msgstr ""
-
-#: mcomix/bookmark_backend.py:549
+#: mcomix/bookmark_backend.py:546
 msgid "Clear all bookmarks?"
 msgstr ""
 
-#: mcomix/bookmark_backend.py:550
+#: mcomix/bookmark_backend.py:547
 msgid ""
 "All stored bookmarks will be removed. Are you sure that you want to continue?"
 msgstr ""
@@ -158,7 +132,8 @@ msgstr ""
 msgid "C_lear bookmarks…"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1844 mcomix/openwith.py:429
+#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1844 mcomix/message_dialog.py:64
+#: mcomix/message_dialog.py:66 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:156 mcomix/library/collection_area.py:373
 #: mcomix/library/duplicates_dialog.py:330 mcomix/library/watchlist.py:74
 msgid "_Remove"
@@ -554,6 +529,22 @@ msgid ""
 "shows it, and what that program changed is lost."
 msgstr ""
 
+#: mcomix/file_actions.py:1214 mcomix/file_actions.py:1837
+#: mcomix/file_actions.py:2022 mcomix/file_actions.py:2450
+#: mcomix/file_chooser_base_dialog.py:231
+#: mcomix/file_chooser_library_dialog.py:39 mcomix/message_dialog.py:27
+#: mcomix/message_dialog.py:61 mcomix/message_dialog.py:65
+#: mcomix/message_dialog.py:67 mcomix/message_dialog.py:69
+#: mcomix/message_dialog.py:72 mcomix/message_dialog.py:74
+#: mcomix/message_dialog.py:76 mcomix/message_dialog.py:78
+#: mcomix/message_dialog.py:314 mcomix/pageselect.py:61 mcomix/printing.py:308
+#: mcomix/save_progress.py:131 mcomix/shrink_dialog.py:166
+#: mcomix/shrink_dialog.py:356 mcomix/shrink_dialog.py:428
+#: mcomix/webp_dialog.py:156 mcomix/library/duplicates_dialog.py:329
+#: mcomix/library/join_dialog.py:38
+msgid "_Cancel"
+msgstr ""
+
 #: mcomix/file_actions.py:1366 mcomix/webp_dialog.py:423
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -672,7 +663,8 @@ msgstr ""
 msgid "Re_name"
 msgstr ""
 
-#: mcomix/file_actions.py:2454 mcomix/rename_dialog.py:125
+#: mcomix/file_actions.py:2454 mcomix/message_dialog.py:71
+#: mcomix/rename_dialog.py:125
 msgid "_Replace"
 msgstr ""
 
@@ -811,13 +803,10 @@ msgstr ""
 
 #: mcomix/file_handler.py:1373
 #, python-format
-msgid ""
-"You stopped reading here on %(date)s, %(time)s. If you choose \"Yes\", "
-"reading will resume on page %(page)d. Otherwise, the first page will be "
-"loaded."
+msgid "You stopped reading here on %(date)s, %(time)s."
 msgstr ""
 
-#: mcomix/file_handler.py:1977
+#: mcomix/file_handler.py:1976
 #, python-format
 msgid ""
 "! Corrupt file \"%s\", deleting it; the last file read will not be reopened."
@@ -1469,99 +1458,147 @@ msgstr ""
 msgid "SLIDESHOW"
 msgstr ""
 
-#: mcomix/message_dialog.py:25 mcomix/message_dialog.py:31
+#: mcomix/message_dialog.py:25
 msgid "_OK"
 msgstr ""
 
-#: mcomix/message_dialog.py:74
-msgid "Opening a book that was left part-read:"
+#: mcomix/message_dialog.py:57
+msgid "_Later"
+msgstr ""
+
+#: mcomix/message_dialog.py:58
+msgid "_Restart"
+msgstr ""
+
+#: mcomix/message_dialog.py:59
+msgid "Start _over"
+msgstr ""
+
+#: mcomix/message_dialog.py:60
+msgid "_Continue"
+msgstr ""
+
+#: mcomix/message_dialog.py:62
+msgid "_Rename"
+msgstr ""
+
+#: mcomix/message_dialog.py:63
+msgid "_Keep"
+msgstr ""
+
+#: mcomix/message_dialog.py:68
+msgid "_Remove all"
+msgstr ""
+
+#: mcomix/message_dialog.py:70
+msgid "_Keep both"
+msgstr ""
+
+#: mcomix/message_dialog.py:73
+msgid "_Relocate"
 msgstr ""
 
 #: mcomix/message_dialog.py:75
-msgid "Continue from the last read page"
+msgid "C_reate"
 msgstr ""
 
-#: mcomix/message_dialog.py:76
-msgid "Start at the first page"
-msgstr ""
-
-#: mcomix/message_dialog.py:78
-msgid "Deleting the opened file:"
+#: mcomix/message_dialog.py:77
+msgid "_Unlock"
 msgstr ""
 
 #: mcomix/message_dialog.py:79
+msgid "Move to _trash"
+msgstr ""
+
+#: mcomix/message_dialog.py:122
+msgid "Opening a book that was left part-read:"
+msgstr ""
+
+#: mcomix/message_dialog.py:123
+msgid "Continue from the last read page"
+msgstr ""
+
+#: mcomix/message_dialog.py:124
+msgid "Start at the first page"
+msgstr ""
+
+#: mcomix/message_dialog.py:126
+msgid "Deleting the opened file:"
+msgstr ""
+
+#: mcomix/message_dialog.py:127
 msgid "Delete it"
 msgstr ""
 
-#: mcomix/message_dialog.py:81
+#: mcomix/message_dialog.py:129
 msgid "Bookmarking a page in a book that has bookmarks already:"
 msgstr ""
 
-#: mcomix/message_dialog.py:82
+#: mcomix/message_dialog.py:130
 msgid "Replace the existing bookmark"
 msgstr ""
 
-#: mcomix/message_dialog.py:83
+#: mcomix/message_dialog.py:131
 msgid "Keep both bookmarks"
 msgstr ""
 
-#: mcomix/message_dialog.py:85
+#: mcomix/message_dialog.py:133
 msgid "Deleting books that are removed from the library:"
 msgstr ""
 
-#: mcomix/message_dialog.py:86
+#: mcomix/message_dialog.py:134
 msgid "Delete them"
 msgstr ""
 
-#: mcomix/message_dialog.py:88
+#: mcomix/message_dialog.py:136
 msgid "Changing the pages of the book being read:"
 msgstr ""
 
-#: mcomix/message_dialog.py:89
+#: mcomix/message_dialog.py:137
 msgid "Write the archive again at once"
 msgstr ""
 
-#: mcomix/message_dialog.py:90
+#: mcomix/message_dialog.py:138
 msgid "Leave the archive as it is"
 msgstr ""
 
-#: mcomix/message_dialog.py:95
+#: mcomix/message_dialog.py:143
 msgid "Closing a book whose changes are not written:"
 msgstr ""
 
-#: mcomix/message_dialog.py:96
+#: mcomix/message_dialog.py:144
 msgid "Write the archive"
 msgstr ""
 
-#: mcomix/message_dialog.py:97
+#: mcomix/message_dialog.py:145
 msgid "Close without writing"
 msgstr ""
 
-#: mcomix/message_dialog.py:99
+#: mcomix/message_dialog.py:147
 msgid "Leaving a book with pages still picked out:"
 msgstr ""
 
-#: mcomix/message_dialog.py:100
+#: mcomix/message_dialog.py:148
 msgid "Remove them and write the archive"
 msgstr ""
 
-#: mcomix/message_dialog.py:101
+#: mcomix/message_dialog.py:149
 msgid "Leave the book as it is"
 msgstr ""
 
-#: mcomix/message_dialog.py:103
+#: mcomix/message_dialog.py:151
 msgid "Deleting a file that is bookmarked:"
 msgstr ""
 
-#: mcomix/message_dialog.py:104
+#: mcomix/message_dialog.py:152
 msgid "Remove its bookmarks"
 msgstr ""
 
-#: mcomix/message_dialog.py:105
+#: mcomix/message_dialog.py:153
 msgid "Keep its bookmarks"
 msgstr ""
 
-#: mcomix/message_dialog.py:165
+#: mcomix/message_dialog.py:213
 msgid "Do not ask again."
 msgstr ""
 
@@ -4628,26 +4665,26 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/library/relocate_dialog.py:63
+#: mcomix/library/relocate_dialog.py:64
 msgid "Relocate books?"
 msgstr ""
 
-#: mcomix/library/relocate_dialog.py:64
+#: mcomix/library/relocate_dialog.py:65
 msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
 
-#: mcomix/library/relocate_dialog.py:72
+#: mcomix/library/relocate_dialog.py:73
 msgid "The books were in:"
 msgstr ""
 
-#: mcomix/library/relocate_dialog.py:73
+#: mcomix/library/relocate_dialog.py:74
 msgid "They are now in:"
 msgstr ""
 
-#: mcomix/library/relocate_dialog.py:75 mcomix/library/relocate_dialog.py:76
-#: mcomix/library/relocate_dialog.py:119
+#: mcomix/library/relocate_dialog.py:76 mcomix/library/relocate_dialog.py:77
+#: mcomix/library/relocate_dialog.py:120
 msgid "Select a Folder"
 msgstr ""
 
