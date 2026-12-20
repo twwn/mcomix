@@ -54,6 +54,21 @@ class OwnIconsTest(MComixTest):
         cannot read the directory, says something."""
         self.assertTrue(self._theme().has_icon('mcomix-archive'))
 
+    def test_every_icon_of_its_own_the_program_names_is_among_them(self):
+        """The magnifying lens was drawn with the desktop's search icon,
+        top right where GNOME puts search, while the library's search had
+        no button; it has its own, as the fit modes have."""
+        named = set()
+        for name in ('ui.py', 'bookmark_menu_item.py'):
+            with open(os.path.join(ROOT, 'mcomix', name),
+                      encoding='utf-8') as source:
+                named.update(re.findall(r"'(mcomix-[a-z0-9-]+)'",
+                                        source.read()))
+        self.assertIn('mcomix-lens-symbolic', named)
+        theme = self._theme()
+        self.assertEqual([], sorted(name for name in named
+                                    if not theme.has_icon(name)))
+
 
 class IconSizesTest(MComixTest):
 

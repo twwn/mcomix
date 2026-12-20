@@ -622,7 +622,7 @@ class MainUI:
             _Entry('keep_transformation', None, _('_Keep transformation'), _('Keeps the currently selected transformation for the next pages.'),
                    window.change_keep_transformation),
             _Entry('slideshow', 'media-playback-start-symbolic', _('Start slid_eshow'), _('Start slideshow'), window.slideshow.toggle),
-            _Entry('lens', 'edit-find-symbolic', _('Magnifying _lens'), _('Magnifying lens'), window.lens.toggle),
+            _Entry('lens', 'mcomix-lens-symbolic', _('Magnifying _lens'), _('Magnifying lens'), window.lens.toggle),
             _Entry('stretch', None, _('Stretch small images'), _('Stretch images to fit to the screen, depending on zoom mode.'),
                    window.change_stretch),
             _Entry('crop_borders', None, _('Crop borders'), _('Cut off the plain margins around each page.'),
