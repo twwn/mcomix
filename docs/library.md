@@ -164,7 +164,7 @@ What the library says of its books is in the main window's status bar, while tha
 
 ### Messages
 
-What the library has done, such as how many books were added or removed, is said in a message over the middle of the covers' bottom, which moves none of them and shows in fullscreen too. It goes after five seconds, or by its close button. One that says what could not be done, such as a book that could not be added or a library file that can only be read, stays until it is closed or the library is left. One that comes while the pages are shown, from a watched folder say, waits for the library to be shown.
+What the library has done, such as how many books were added or removed, is said in a message over the middle of the covers' bottom, which moves none of them and shows in fullscreen too. It goes after five seconds, or by its close button; while the pointer is over it, or after a click in its text, it stays. Its text can be selected and copied. One that says what could not be done, such as a book that could not be added or a library file that can only be read, stays until it is closed or the library is left. One that comes while the pages are shown, from a watched folder say, waits for the library to be shown.
 
 ### Sort and size
 

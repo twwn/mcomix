@@ -290,6 +290,38 @@ class LibraryDialogTest(_LibraryWindowTest):
         dialog._message_over()
         self.assertTrue(wait_for(lambda: not self._told()))
 
+    def test_a_message_can_be_copied_and_stays_while_it_is_handled(self):
+        """The text of the message, which names the books and folders
+        that could not be added, could not be selected, and a message
+        that was not an error went after five seconds even with the
+        pointer on it.  Like a libadwaita toast, it stays while the
+        pointer is over it or the keyboard in it."""
+        dialog = self._open_all()
+        dialog.tell('Could not add "a.cbz".')
+        pump()
+        label = dialog._message_label
+        self.assertTrue(label.get_selectable())
+        box = dialog._message_revealer.get_child()
+        controllers = {type(controller): controller for controller
+                       in box.observe_controllers()}
+        hover = controllers[Gtk.EventControllerMotion]
+        focus = controllers[Gtk.EventControllerFocus]
+        self.assertIsNotNone(dialog._message_held)
+        hover.emit('enter', 1.0, 1.0)
+        self.assertIsNone(dialog._message_held)
+        # A click in the text puts the keyboard there, which holds it
+        # once the pointer has left, as a drag to select does.
+        focus.emit('enter')
+        hover.emit('leave')
+        self.assertIsNone(dialog._message_held)
+        focus.emit('leave')
+        self.assertIsNotNone(dialog._message_held)
+        # And copying takes the text, not the page: the keyboard is in
+        # the library, whose keys its widgets have first.
+        self.assertTrue(label.grab_focus())
+        pump()
+        self.assertTrue(self.window.panel_has_keyboard())
+
     def test_an_error_stays_until_it_is_closed(self):
         dialog = self._open_all()
         dialog.tell_error('Could not change the library.')

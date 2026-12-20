@@ -177,6 +177,10 @@ class LibraryView(page_panel.PagePanel):
         self._message: str | None = None
         self._message_error = False
         self._message_held: int | None = None
+        #: Whether the pointer is over the message, and whether the
+        #: keyboard is in it: either holds it on the covers.
+        self._message_hovered = False
+        self._message_focused = False
         #: Whether the window shows the library, from opened() to
         #: closed(): it is still hidden as opened() runs.
         self._showing = False
@@ -455,10 +459,13 @@ class LibraryView(page_panel.PagePanel):
     def _message_bar(self) -> Gtk.Revealer:
         """The message over the covers (tell()): its text, as wide as it
         is up to sixty characters and wrapped beyond, and a button that
-        closes it."""
+        closes it.  The text can be selected and copied - it names the
+        books and folders that could not be added - and the message
+        stays while the pointer is over it or the keyboard in it, as a
+        libadwaita toast does, so that it does not go mid-selection."""
         self._message_label = Gtk.Label(
             wrap=True, max_width_chars=60, xalign=0,
-            wrap_mode=Pango.WrapMode.WORD_CHAR)
+            wrap_mode=Pango.WrapMode.WORD_CHAR, selectable=True)
         close = Gtk.Button.new_from_icon_name('window-close-symbolic')
         close.add_css_class('flat')
         close.add_css_class('circular')
@@ -469,6 +476,14 @@ class LibraryView(page_panel.PagePanel):
         box.add_css_class(_MESSAGE_CLASS)
         box.append(self._message_label)
         box.append(close)
+        hover = Gtk.EventControllerMotion()
+        hover.connect('enter', self._message_hover, True)
+        hover.connect('leave', self._message_hover, False)
+        box.add_controller(hover)
+        focus = Gtk.EventControllerFocus()
+        focus.connect('enter', self._message_focus, True)
+        focus.connect('leave', self._message_focus, False)
+        box.add_controller(focus)
         self._message_revealer = Gtk.Revealer(
             child=box, halign=Gtk.Align.CENTER, valign=Gtk.Align.END,
             transition_type=Gtk.RevealerTransitionType.SLIDE_UP)
@@ -879,12 +894,32 @@ class LibraryView(page_panel.PagePanel):
         self._message_label.set_text(self._message)
         self._message_revealer.set_visible(True)
         self._message_revealer.set_reveal_child(True)
+        self._time_message()
+
+    def _time_message(self) -> None:
+        """Take the message away MESSAGE_SECONDS from now, unless it says
+        what could not be done, or the pointer or the keyboard is in it,
+        which hold it until they leave."""
         if self._message_held is not None:
             GLib.source_remove(self._message_held)
             self._message_held = None
-        if not self._message_error:
+        if self._message is not None and not self._message_error \
+                and not self._message_hovered and not self._message_focused:
             self._message_held = GLib.timeout_add_seconds(
                 MESSAGE_SECONDS, self._message_over)
+
+    def _message_hover(self, controller: Gtk.EventControllerMotion,
+                       *args: object) -> None:
+        """The pointer came over the message or left it, the last
+        argument says which."""
+        self._message_hovered = bool(args[-1])
+        self._time_message()
+
+    def _message_focus(self, controller: Gtk.EventControllerFocus,
+                       entered: bool) -> None:
+        """The keyboard came into the message or left it."""
+        self._message_focused = entered
+        self._time_message()
 
     def _message_over(self) -> bool:
         self._message_held = None
