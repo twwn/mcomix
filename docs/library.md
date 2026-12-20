@@ -5,7 +5,7 @@ A book is an archive in any format MComix opens.
 Folders cannot be added.
 
 - While no book is open, the main window shows the library: see [below](#while-no-book-is-open).
-- Over a book, CTRL+L shows the library. Escape, CTRL+L again, CTRL+W or a book opened gives the pages back; CTRL+W there leaves the book open. Meanwhile the menu bar's commands on the book or page out of sight are greyed, their keys with them: turning and transforming the page, "Copy", "Save page as…", "Print…", "Delete", "Move to", "Rename archive…", "Properties", comments, "Open with", "Open containing folder" and "Free up space". The covers' menu has these for the selected books.
+- Over a book, "File → Library", CTRL+L or the toolbar's first button shows the library; the item is ticked while it is shown. Escape, CTRL+L again, CTRL+W or a book opened gives the pages back; CTRL+W there leaves the book open. Meanwhile the menu bar's commands on the book or page out of sight are greyed, their keys with them: turning and transforming the page, "Copy", "Save page as…", "Print…", "Delete", "Move to", "Rename archive…", "Properties", comments, "Open with", "Open containing folder" and "Free up space". The covers' menu has these for the selected books.
 - In the search field, Escape first empties the search.
 
 ![The library in the main window, with the list of collections](images/mcomix-library.avif)

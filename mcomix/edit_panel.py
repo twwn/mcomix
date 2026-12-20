@@ -51,6 +51,8 @@ class EditPanel(page_panel.PagePanel):
     #: Properties and comments, Open with, Open containing folder, and
     #: Save, which writes the editor's changes.  So does the window's
     #: undo: the editor's changes are the book's, on the one stack.
+    toggled_by = 'edit_archive'
+
     greys = page_panel.COVERED_GREYS | frozenset((
         'zoom_in', 'zoom_out', 'zoom_original', 'rename_book',
         'store_webp', 'shrink_pages', 'repack_book', 'menu_free_space'))
@@ -453,7 +455,7 @@ class EditPanel(page_panel.PagePanel):
         self._window.hide_editor()
 
 
-def open_editor(action: Gio.SimpleAction, window: "main.MainWindow") -> None:
+def open_editor(action: object, window: "main.MainWindow") -> None:
     """Edit archive: the open book's pages and comment files take the pages'
     place in the window until the editor is closed, saved, or the book
     closes.  Asked for while it is shown already, it closes the editor as

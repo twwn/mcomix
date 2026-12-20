@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -3294,25 +3294,21 @@ msgid "_Keyboard shortcuts"
 msgstr "_میانبرهای صفحه‌کلید"
 
 #
-# File: src/ui.py, line: 117
-msgid "_Edit archive…"
-msgstr "ویرای_ش بایگانی…"
-
-msgid "Opens the archive editor."
-msgstr "ویرایشگر بایگانی را می‌گشاید."
-
-#
 # File: src/ui.py, line: 119
 msgid "_Open…"
 msgstr "_باز کردن…"
 
-msgid "Enha_nce image…"
-msgstr "بهبود _تصویر…"
+msgid "_Edit archive"
+msgstr "ویرای_ش بایگانی"
 
-#
-# File: src/ui.py, line: 132
-msgid "_Library…"
-msgstr "ک_تاب‌خانه…"
+msgid "Opens the archive editor."
+msgstr "ویرایشگر بایگانی را می‌گشاید."
+
+msgid "Enha_nce image"
+msgstr "بهبود _تصویر"
+
+msgid "_Library"
+msgstr "ک_تاب‌خانه"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4173,6 +4169,19 @@ msgstr "همراه با زیرشاخه‌ها"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#
+# File: src/ui.py, line: 117
+#~ msgid "_Edit archive…"
+#~ msgstr "ویرای_ش بایگانی…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "بهبود _تصویر…"
+
+#
+# File: src/ui.py, line: 132
+#~ msgid "_Library…"
+#~ msgstr "ک_تاب‌خانه…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "میان‌بر تازه…"

@@ -73,6 +73,11 @@ class PagePanel(Gtk.Box, widgets.Releasable):
     #: other panel shown before it.
     covers_pages = True
 
+    #: The check item of the menus that shows and hides the panel, ticked
+    #: while it is shown (MainUI.follow_panels()), by the name ui.MainUI
+    #: gives it; None for a panel no item stands for.
+    toggled_by: str | None = None
+
     #: The window's actions greyed while the panel is shown, by the
     #: names ui.MainUI gives them.
     greys: frozenset[str] = frozenset()

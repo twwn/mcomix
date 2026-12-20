@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -2910,20 +2910,20 @@ msgstr "הע_דפות"
 msgid "_Keyboard shortcuts"
 msgstr "_צירופי מקשים"
 
-msgid "_Edit archive…"
-msgstr "ער_יכת ארכיון…"
+msgid "_Open…"
+msgstr "_פתיחה…"
+
+msgid "_Edit archive"
+msgstr "ער_יכת ארכיון"
 
 msgid "Opens the archive editor."
 msgstr "פתיחת עורך הארכיון."
 
-msgid "_Open…"
-msgstr "_פתיחה…"
+msgid "Enha_nce image"
+msgstr "ש_יפור תמונה"
 
-msgid "Enha_nce image…"
-msgstr "ש_יפור תמונה…"
-
-msgid "_Library…"
-msgstr "ספריי_ה…"
+msgid "_Library"
+msgstr "ספריי_ה"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3741,6 +3741,15 @@ msgstr "עם מדורי משנה"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "_Edit archive…"
+#~ msgstr "ער_יכת ארכיון…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "ש_יפור תמונה…"
+
+#~ msgid "_Library…"
+#~ msgstr "ספריי_ה…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "קיצור דרך חדש…"

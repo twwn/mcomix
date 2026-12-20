@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -3371,25 +3371,21 @@ msgid "_Keyboard shortcuts"
 msgstr "Συντομεύσεις _πληκτρολογίου"
 
 #
-# File: src/ui.py, line: 117
-msgid "_Edit archive…"
-msgstr "_Επεξεργασία αρχείου…"
-
-msgid "Opens the archive editor."
-msgstr "Ανοίγει τον επεξεργαστή αρχείου."
-
-#
 # File: src/ui.py, line: 119
 msgid "_Open…"
 msgstr "_Άνοιγμα…"
 
-msgid "Enha_nce image…"
-msgstr "Βελτίωση _εικόνας…"
+msgid "_Edit archive"
+msgstr "_Επεξεργασία αρχείου"
 
-#
-# File: src/ui.py, line: 132
-msgid "_Library…"
-msgstr "_Βιβλιοθήκη…"
+msgid "Opens the archive editor."
+msgstr "Ανοίγει τον επεξεργαστή αρχείου."
+
+msgid "Enha_nce image"
+msgstr "Βελτίωση _εικόνας"
+
+msgid "_Library"
+msgstr "_Βιβλιοθήκη"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4271,6 +4267,19 @@ msgstr "Με τους υποκαταλόγους"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#
+# File: src/ui.py, line: 117
+#~ msgid "_Edit archive…"
+#~ msgstr "_Επεξεργασία αρχείου…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "Βελτίωση _εικόνας…"
+
+#
+# File: src/ui.py, line: 132
+#~ msgid "_Library…"
+#~ msgstr "_Βιβλιοθήκη…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Νέα συντόμευση…"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -3409,25 +3409,21 @@ msgid "_Keyboard shortcuts"
 msgstr "Prečaci _tipkovnice"
 
 #
-# File: src/ui.py, line: 117
-msgid "_Edit archive…"
-msgstr "_Uredi arhivu…"
-
-msgid "Opens the archive editor."
-msgstr "Otvara uređivač arhive."
-
-#
 # File: src/ui.py, line: 119
 msgid "_Open…"
 msgstr "O_tvori…"
 
-msgid "Enha_nce image…"
-msgstr "_Poboljšaj sliku…"
+msgid "_Edit archive"
+msgstr "_Uredi arhivu"
 
-#
-# File: src/ui.py, line: 132
-msgid "_Library…"
-msgstr "_Biblioteka…"
+msgid "Opens the archive editor."
+msgstr "Otvara uređivač arhive."
+
+msgid "Enha_nce image"
+msgstr "_Poboljšaj sliku"
+
+msgid "_Library"
+msgstr "_Biblioteka"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4331,6 +4327,19 @@ msgstr "S poddirektorijima"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#
+# File: src/ui.py, line: 117
+#~ msgid "_Edit archive…"
+#~ msgstr "_Uredi arhivu…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "_Poboljšaj sliku…"
+
+#
+# File: src/ui.py, line: 132
+#~ msgid "_Library…"
+#~ msgstr "_Biblioteka…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Novi prečac…"

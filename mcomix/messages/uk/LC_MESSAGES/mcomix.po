@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -2947,20 +2947,20 @@ msgstr "_Параметри"
 msgid "_Keyboard shortcuts"
 msgstr "_Клавіатурні скорочення"
 
-msgid "_Edit archive…"
-msgstr "_Редагувати архів…"
+msgid "_Open…"
+msgstr "Ві_дкрити…"
+
+msgid "_Edit archive"
+msgstr "_Редагувати архів"
 
 msgid "Opens the archive editor."
 msgstr "Відкриває редактор архіву."
 
-msgid "_Open…"
-msgstr "Ві_дкрити…"
+msgid "Enha_nce image"
+msgstr "По_кращити зображення"
 
-msgid "Enha_nce image…"
-msgstr "По_кращити зображення…"
-
-msgid "_Library…"
-msgstr "_Бібліотека…"
+msgid "_Library"
+msgstr "_Бібліотека"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3807,6 +3807,15 @@ msgstr "З підкаталогами"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#~ msgid "_Edit archive…"
+#~ msgstr "_Редагувати архів…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "По_кращити зображення…"
+
+#~ msgid "_Library…"
+#~ msgstr "_Бібліотека…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Нове сполучення клавіш…"

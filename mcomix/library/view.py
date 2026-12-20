@@ -2,7 +2,7 @@
 
 The library's covers take the place of the pages: while no book is
 open, where the preference 'show library without book' asks for them,
-and over a book being read when Library… (CTRL+L) asks for them, until
+and over a book being read when Library (CTRL+L) asks for them, until
 Escape, CTRL+L again or a book opened gives the pages their place back
 (MainWindow.update_library()).  Beside the covers the list of
 collections shows while F9 or the covers' menu asks for it; over them
@@ -143,6 +143,8 @@ class LibraryView(page_panel.PagePanel):
     It owns the backend the areas in it read through: LibraryBackend()
     hands out the one connection there is.
     """
+
+    toggled_by = 'library'
 
     def __init__(self, window: 'main.MainWindow') -> None:
         super().__init__(window)
@@ -987,8 +989,8 @@ class LibraryView(page_panel.PagePanel):
         file_chooser_library_dialog.close_library_filechooser_dialog()
 
 
-def toggle(action: Gio.SimpleAction, window: 'main.MainWindow') -> None:
-    """Library…, CTRL+L: show the library in the place of the pages, or
+def toggle(action: object, window: 'main.MainWindow') -> None:
+    """Library, CTRL+L: show the library in the place of the pages, or
     give the pages their place back."""
     window.toggle_library()
 

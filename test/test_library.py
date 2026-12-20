@@ -520,6 +520,42 @@ class LibraryDialogTest(_LibraryWindowTest):
         pump()
         self.assertEqual([True, True], offered())
 
+    def test_the_panels_items_are_ticked_while_their_panel_is_shown(self):
+        """Library…, Edit archive… and Enhance image… read as dialogs, with
+        an ellipsis though they ask nothing, and no tick said what was
+        shown; the library had no toolbar button.  They are check items,
+        each ticked while its panel is shown, and the toolbar opens with
+        the library's."""
+        action = self.window.actiongroup.get_action
+        names = ('library', 'edit_archive', 'enhance_image')
+
+        def ticked():
+            return [name for name in names if action(name).get_active()]
+        for name in names:
+            self.assertFalse(self.window.actiongroup.label(name)
+                             .endswith('…'), name)
+        self.assertEqual([], ticked())
+        action('library').activate()
+        pump()
+        self.assertIsNotNone(self._shown())
+        self.assertEqual(['library'], ticked())
+        action('edit_archive').activate()
+        pump()
+        self.assertTrue(self.window.editor_shown())
+        self.assertEqual(['edit_archive'], ticked())
+        action('edit_archive').activate()
+        pump()
+        self.assertEqual([], ticked())
+        action('enhance_image').activate()
+        pump()
+        self.assertEqual(['enhance_image'], ticked())
+        action('enhance_image').activate()
+        pump()
+        self.assertEqual([], ticked())
+        first = self.window.toolbar.get_first_child()
+        self.assertIsInstance(first, Gtk.ToggleButton)
+        self.assertEqual('win.library', first.get_action_name())
+
     def test_library_again_over_a_book_gives_the_pages_back(self):
         library = self._open()
         self.assertTrue(self.window.panel_has_keyboard())

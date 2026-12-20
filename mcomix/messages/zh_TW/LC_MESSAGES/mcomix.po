@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -2808,20 +2808,20 @@ msgstr "偏好設定(_F)"
 msgid "_Keyboard shortcuts"
 msgstr "鍵盤快捷鍵(_K)"
 
-msgid "_Edit archive…"
-msgstr "編輯壓縮檔(_E)…"
+msgid "_Open…"
+msgstr "開啟(_O)…"
+
+msgid "_Edit archive"
+msgstr "編輯壓縮檔(_E)"
 
 msgid "Opens the archive editor."
 msgstr "開啟壓縮檔編輯程式。"
 
-msgid "_Open…"
-msgstr "開啟(_O)…"
+msgid "Enha_nce image"
+msgstr "圖片強化(_N)"
 
-msgid "Enha_nce image…"
-msgstr "圖片強化(_N)…"
-
-msgid "_Library…"
-msgstr "書庫(_L)…"
+msgid "_Library"
+msgstr "書庫(_L)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3588,6 +3588,15 @@ msgstr "含子目錄"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#~ msgid "_Edit archive…"
+#~ msgstr "編輯壓縮檔(_E)…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "圖片強化(_N)…"
+
+#~ msgid "_Library…"
+#~ msgstr "書庫(_L)…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "新快速鍵…"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -2937,20 +2937,20 @@ msgstr "Nustat_ymai"
 msgid "_Keyboard shortcuts"
 msgstr "_Klaviatūros trumpiniai"
 
-msgid "_Edit archive…"
-msgstr "_Keisti archyvą…"
+msgid "_Open…"
+msgstr "At_verti…"
+
+msgid "_Edit archive"
+msgstr "_Keisti archyvą"
 
 msgid "Opens the archive editor."
 msgstr "Atveria archyvo rengyklę."
 
-msgid "_Open…"
-msgstr "At_verti…"
+msgid "Enha_nce image"
+msgstr "Pag_erinti paveikslėlį"
 
-msgid "Enha_nce image…"
-msgstr "Pag_erinti paveikslėlį…"
-
-msgid "_Library…"
-msgstr "_Biblioteka…"
+msgid "_Library"
+msgstr "_Biblioteka"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3798,6 +3798,15 @@ msgstr "Su poaplankiais"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "_Edit archive…"
+#~ msgstr "_Keisti archyvą…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "Pag_erinti paveikslėlį…"
+
+#~ msgid "_Library…"
+#~ msgstr "_Biblioteka…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Nauja sparčioji klavišų kombinacija…"

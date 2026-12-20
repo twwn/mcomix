@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -2947,20 +2947,20 @@ msgstr "_Preferências"
 msgid "_Keyboard shortcuts"
 msgstr "Atalhos do _teclado"
 
-msgid "_Edit archive…"
-msgstr "Edi_tar arquivo…"
+msgid "_Open…"
+msgstr "Abrir arq_uivo…"
+
+msgid "_Edit archive"
+msgstr "Edi_tar arquivo"
 
 msgid "Opens the archive editor."
 msgstr "Abre o editor do arquivo."
 
-msgid "_Open…"
-msgstr "Abrir arq_uivo…"
+msgid "Enha_nce image"
+msgstr "Melhorar _a imagem"
 
-msgid "Enha_nce image…"
-msgstr "Melhorar _a imagem…"
-
-msgid "_Library…"
-msgstr "_Biblioteca…"
+msgid "_Library"
+msgstr "_Biblioteca"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3782,6 +3782,15 @@ msgstr "Com subdiretórios"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
+
+#~ msgid "_Edit archive…"
+#~ msgstr "Edi_tar arquivo…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "Melhorar _a imagem…"
+
+#~ msgid "_Library…"
+#~ msgstr "_Biblioteca…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Novo atalho…"

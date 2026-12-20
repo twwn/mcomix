@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -3412,25 +3412,21 @@ msgid "_Keyboard shortcuts"
 msgstr "_Atajos del teclado"
 
 #
-# File: src/ui.py, line: 117
-msgid "_Edit archive…"
-msgstr "_Editar archivador…"
-
-msgid "Opens the archive editor."
-msgstr "Abre el editor de archivadores."
-
-#
 # File: src/ui.py, line: 119
 msgid "_Open…"
 msgstr "_Abrir…"
 
-msgid "Enha_nce image…"
-msgstr "A_umentar imagen…"
+msgid "_Edit archive"
+msgstr "_Editar archivador"
 
-#
-# File: src/ui.py, line: 132
-msgid "_Library…"
-msgstr "_Biblioteca…"
+msgid "Opens the archive editor."
+msgstr "Abre el editor de archivadores."
+
+msgid "Enha_nce image"
+msgstr "A_umentar imagen"
+
+msgid "_Library"
+msgstr "_Biblioteca"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4311,6 +4307,19 @@ msgstr "Con subcarpetas"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
+
+#
+# File: src/ui.py, line: 117
+#~ msgid "_Edit archive…"
+#~ msgstr "_Editar archivador…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "A_umentar imagen…"
+
+#
+# File: src/ui.py, line: 132
+#~ msgid "_Library…"
+#~ msgstr "_Biblioteca…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Nuevo atajo…"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -2821,20 +2821,20 @@ msgstr "首选项(_F)"
 msgid "_Keyboard shortcuts"
 msgstr "键盘快捷键(_K)"
 
-msgid "_Edit archive…"
-msgstr "编辑文件包(_E)…"
+msgid "_Open…"
+msgstr "打开(_O)…"
+
+msgid "_Edit archive"
+msgstr "编辑文件包(_E)"
 
 msgid "Opens the archive editor."
 msgstr "打开文件包编辑器。"
 
-msgid "_Open…"
-msgstr "打开(_O)…"
+msgid "Enha_nce image"
+msgstr "增强图片(_N)"
 
-msgid "Enha_nce image…"
-msgstr "增强图片(_N)…"
-
-msgid "_Library…"
-msgstr "收藏库(_L)…"
+msgid "_Library"
+msgstr "收藏库(_L)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3602,6 +3602,15 @@ msgstr "包含子目录"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "当打开收藏库时自动扫描新书(_O)"
+
+#~ msgid "_Edit archive…"
+#~ msgstr "编辑文件包(_E)…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "增强图片(_N)…"
+
+#~ msgid "_Library…"
+#~ msgstr "收藏库(_L)…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "新快捷键…"

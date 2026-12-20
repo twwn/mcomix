@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -2988,20 +2988,20 @@ msgstr "Préfére_nces"
 msgid "_Keyboard shortcuts"
 msgstr "_Raccourcis clavier"
 
-msgid "_Edit archive…"
-msgstr "_Éditer l'archive…"
+msgid "_Open…"
+msgstr "_Ouvrir…"
+
+msgid "_Edit archive"
+msgstr "_Éditer l'archive"
 
 msgid "Opens the archive editor."
 msgstr "Ouvre l'éditeur d'archive."
 
-msgid "_Open…"
-msgstr "_Ouvrir…"
+msgid "Enha_nce image"
+msgstr "Am_élioration de l'image"
 
-msgid "Enha_nce image…"
-msgstr "Am_élioration de l'image…"
-
-msgid "_Library…"
-msgstr "_Bibliothèque…"
+msgid "_Library"
+msgstr "_Bibliothèque"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3838,6 +3838,15 @@ msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Rechercher automatiquement les nouveaux livres à l'_ouverture de la "
 "bibliothèque"
+
+#~ msgid "_Edit archive…"
+#~ msgstr "_Éditer l'archive…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "Am_élioration de l'image…"
+
+#~ msgid "_Library…"
+#~ msgstr "_Bibliothèque…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Nouveau raccourci…"

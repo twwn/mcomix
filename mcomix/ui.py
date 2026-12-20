@@ -437,7 +437,8 @@ _POPUP = (
 )
 
 #: The tool bar.
-_TOOLBAR = ('previous_archive', 'first_page', 'previous_page', 'go_to',
+_TOOLBAR = ('library', None,
+            'previous_archive', 'first_page', 'previous_page', 'go_to',
             'next_page', 'last_page', 'next_archive', None,
             'fullscreen', 'slideshow', 'expander',
             'best_fit_mode', 'fit_width_mode', 'fit_height_mode',
@@ -664,13 +665,18 @@ class MainUI:
 
         # Some actions added separately since they need extra arguments.
         self._actions.add_with_data([
-            _Entry('edit_archive', 'document-edit-symbolic', _('_Edit archive…'), _('Opens the archive editor.'),
-                   edit_panel.open_editor),
-            _Entry('open', 'document-open', _('_Open…'), None, file_chooser_main_dialog.open_main_filechooser_dialog),
-            _Entry('enhance_image', 'mcomix-enhance-image', _('Enha_nce image…'), None, enhance_panel.toggle)], window)
+            _Entry('open', 'document-open', _('_Open…'), None, file_chooser_main_dialog.open_main_filechooser_dialog)], window)
 
-        self._actions.add_with_data([
-            _Entry('library', 'mcomix-library', _('_Library…'), None, library_view.toggle)], window)
+        # What shows and hides a panel over the pages is ticked while it
+        # is shown (follow_panels()).  None asks anything first, so none
+        # has an ellipsis.
+        self._actions.add_toggle([
+            _Entry('edit_archive', 'document-edit-symbolic', _('_Edit archive'), _('Opens the archive editor.'),
+                   self._panel_toggle(edit_panel.open_editor)),
+            _Entry('enhance_image', 'mcomix-enhance-image', _('Enha_nce image'), None,
+                   self._panel_toggle(enhance_panel.toggle)),
+            _Entry('library', 'view-grid-symbolic', _('_Library'), _('Library'),
+                   self._panel_toggle(library_view.toggle))])
 
         self._window.insert_action_group(Actions.PREFIX, self._actions.group)
         self._actions.taken = window.panels_take
@@ -956,6 +962,26 @@ class MainUI:
             self._window.filehandler.file_loaded
             and 'save_book' not in self._window.panels_grey()
             and self._window.file_actions.has_unsaved_changes())
+
+    #: The check items that show and hide a panel over the pages
+    #: (page_panel.PagePanel.toggled_by).
+    _PANEL_TOGGLES = ('library', 'edit_archive', 'enhance_image')
+
+    def _panel_toggle(self, toggle: "Callable[[object, main.MainWindow], None]"
+                      ) -> _ToggleCallback:
+        """What the check item that runs <toggle> does: show its panel
+        or hide it, and then tick the item as the panel is, since a
+        library shown without a book stays when it is asked away."""
+        def run(action: Action) -> None:
+            toggle(action, self._window)
+            self.follow_panels()
+        return run
+
+    def follow_panels(self) -> None:
+        """Tick the check items of the panels shown, and only those."""
+        shown = {panel.toggled_by for panel in self._window.shown_panels()}
+        for name in self._PANEL_TOGGLES:
+            self._actions.get_action(name).show_active(name in shown)
 
     #: The actions offered at all times but while a panel over the pages
     #: greys them (page_panel.COVERED_GREYS and the panels' own).

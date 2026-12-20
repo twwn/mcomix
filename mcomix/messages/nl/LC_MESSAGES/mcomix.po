@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -3358,25 +3358,21 @@ msgid "_Keyboard shortcuts"
 msgstr "_Sneltoetsen"
 
 #
-# File: src/ui.py, line: 117
-msgid "_Edit archive…"
-msgstr "Archief be_werken…"
-
-msgid "Opens the archive editor."
-msgstr "Opent de archiefbewerker."
-
-#
 # File: src/ui.py, line: 119
 msgid "_Open…"
 msgstr "_Openen…"
 
-msgid "Enha_nce image…"
-msgstr "A_fbeelding verbeteren…"
+msgid "_Edit archive"
+msgstr "Archief be_werken"
 
-#
-# File: src/ui.py, line: 132
-msgid "_Library…"
-msgstr "Bib_liotheek…"
+msgid "Opens the archive editor."
+msgstr "Opent de archiefbewerker."
+
+msgid "Enha_nce image"
+msgstr "A_fbeelding verbeteren"
+
+msgid "_Library"
+msgstr "Bib_liotheek"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4253,6 +4249,19 @@ msgstr "Met submappen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#
+# File: src/ui.py, line: 117
+#~ msgid "_Edit archive…"
+#~ msgstr "Archief be_werken…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "A_fbeelding verbeteren…"
+
+#
+# File: src/ui.py, line: 132
+#~ msgid "_Library…"
+#~ msgstr "Bib_liotheek…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Nieuwe sneltoets…"

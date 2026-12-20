@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -3446,27 +3446,21 @@ msgid "_Keyboard shortcuts"
 msgstr "_Комбинации клавиш"
 
 #
-# File: src/ui.py, line: 117
-msgid "_Edit archive…"
-msgstr "Ре_дактировать архив…"
-
-msgid "Opens the archive editor."
-msgstr "Открывает редактор архива."
-
-#
 # File: src/ui.py, line: 119
 msgid "_Open…"
 msgstr "_Открыть…"
 
-#
-# File: src/ui.py, line: 123
-msgid "Enha_nce image…"
-msgstr "_Улучшение изображения…"
+msgid "_Edit archive"
+msgstr "Ре_дактировать архив"
 
-#
-# File: src/ui.py, line: 132
-msgid "_Library…"
-msgstr "_Библиотека…"
+msgid "Opens the archive editor."
+msgstr "Открывает редактор архива."
+
+msgid "Enha_nce image"
+msgstr "_Улучшение изображения"
+
+msgid "_Library"
+msgstr "_Библиотека"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4386,6 +4380,21 @@ msgstr "С подкаталогами"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#
+# File: src/ui.py, line: 117
+#~ msgid "_Edit archive…"
+#~ msgstr "Ре_дактировать архив…"
+
+#
+# File: src/ui.py, line: 123
+#~ msgid "Enha_nce image…"
+#~ msgstr "_Улучшение изображения…"
+
+#
+# File: src/ui.py, line: 132
+#~ msgid "_Library…"
+#~ msgstr "_Библиотека…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Новая комбинация клавиш…"

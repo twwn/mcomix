@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -3392,24 +3392,20 @@ msgid "_Keyboard shortcuts"
 msgstr "Pintasan papan ti_k"
 
 #
-# File: src/ui.py, line: 117
-msgid "_Edit archive…"
-msgstr "Su_nting arsip…"
-
-msgid "Opens the archive editor."
-msgstr "Membuka penyunting arsip."
-
-#
 # File: src/ui.py, line: 119
 msgid "_Open…"
 msgstr "B_uka…"
 
-msgid "Enha_nce image…"
-msgstr "Per_baiki gambar…"
+msgid "_Edit archive"
+msgstr "Su_nting arsip"
 
-#
-# File: src/ui.py, line: 132
-msgid "_Library…"
+msgid "Opens the archive editor."
+msgstr "Membuka penyunting arsip."
+
+msgid "Enha_nce image"
+msgstr "Per_baiki gambar"
+
+msgid "_Library"
 msgstr "Pustaka _buku"
 
 #, python-format
@@ -4255,6 +4251,19 @@ msgstr "Dengan subdirektori"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#
+# File: src/ui.py, line: 117
+#~ msgid "_Edit archive…"
+#~ msgstr "Su_nting arsip…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "Per_baiki gambar…"
+
+#
+# File: src/ui.py, line: 132
+#~ msgid "_Library…"
+#~ msgstr "Pustaka _buku"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Pintasan baru…"

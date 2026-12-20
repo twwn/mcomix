@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -3425,24 +3425,20 @@ msgid "_Keyboard shortcuts"
 msgstr "_Skróty klawiszowe"
 
 #
-# File: src/ui.py, line: 117
-msgid "_Edit archive…"
+# File: src/ui.py, line: 119
+msgid "_Open…"
+msgstr "_Otwórz…"
+
+msgid "_Edit archive"
 msgstr "_Edytuj archiwum"
 
 msgid "Opens the archive editor."
 msgstr "Otwiera edytor archiwum."
 
-#
-# File: src/ui.py, line: 119
-msgid "_Open…"
-msgstr "_Otwórz…"
+msgid "Enha_nce image"
+msgstr "Popra_w obraz"
 
-msgid "Enha_nce image…"
-msgstr "Popra_w obraz…"
-
-#
-# File: src/ui.py, line: 132
-msgid "_Library…"
+msgid "_Library"
 msgstr "_Biblioteka"
 
 #, python-format
@@ -4353,6 +4349,19 @@ msgstr "Z podkatalogami"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
+
+#
+# File: src/ui.py, line: 117
+#~ msgid "_Edit archive…"
+#~ msgstr "_Edytuj archiwum"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "Popra_w obraz…"
+
+#
+# File: src/ui.py, line: 132
+#~ msgid "_Library…"
+#~ msgstr "_Biblioteka"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Nowy skrót…"

@@ -5,7 +5,7 @@ corner of its pages, which go on turning under it."""
 
 import math
 
-from gi.repository import Gdk, GdkPixbuf, Gio, Gtk
+from gi.repository import Gdk, GdkPixbuf, Gtk
 from . import histogram
 
 from mcomix import widgets
@@ -49,6 +49,8 @@ class EnhancePanel(page_panel.PagePanel):
     """
 
     covers_pages = False
+
+    toggled_by = 'enhance_image'
 
     #: Pixels between the card and the edges of the pages, as the OSD's
     #: box and the leave-fullscreen button keep.
@@ -412,8 +414,8 @@ class EnhancePanel(page_panel.PagePanel):
         self._change_values()
 
 
-def toggle(action: Gio.SimpleAction, window: "main.MainWindow") -> None:
-    """Enhance image…, E: show the card over the pages, or hide it if it
+def toggle(action: object, window: "main.MainWindow") -> None:
+    """Enhance image, E: show the card over the pages, or hide it if it
     is shown, so that the key toggles it."""
     if window.panel_shown(EnhancePanel) is not None:
         window.hide_panel(EnhancePanel)

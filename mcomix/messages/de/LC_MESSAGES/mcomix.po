@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -2998,20 +2998,20 @@ msgstr "_Einstellungen"
 msgid "_Keyboard shortcuts"
 msgstr "Tasten_kürzel"
 
-msgid "_Edit archive…"
-msgstr "_Archive bearbeiten …"
+msgid "_Open…"
+msgstr "Ö_ffnen …"
+
+msgid "_Edit archive"
+msgstr "_Archive bearbeiten"
 
 msgid "Opens the archive editor."
 msgstr "Öffnet den Archiv-Editor."
 
-msgid "_Open…"
-msgstr "Ö_ffnen …"
+msgid "Enha_nce image"
+msgstr "Bild aufbesser_n"
 
-msgid "Enha_nce image…"
-msgstr "Bild aufbesser_n…"
-
-msgid "_Library…"
-msgstr "Bibliothe_k …"
+msgid "_Library"
+msgstr "Bibliothe_k"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3851,6 +3851,15 @@ msgstr "Mit Unterverzeichnissen"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Aut_omatisch nach Büchern suchen, wenn Bibliothek geöffnet wird"
+
+#~ msgid "_Edit archive…"
+#~ msgstr "_Archive bearbeiten …"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "Bild aufbesser_n…"
+
+#~ msgid "_Library…"
+#~ msgstr "Bibliothe_k …"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Neues Tastenkürzel…"

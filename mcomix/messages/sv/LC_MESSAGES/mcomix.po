@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -3411,27 +3411,21 @@ msgid "_Keyboard shortcuts"
 msgstr "_Tangentbordsgenvägar"
 
 #
-# File: src/ui.py, line: 117
-msgid "_Edit archive…"
-msgstr "_Redigera arkiv…"
-
-msgid "Opens the archive editor."
-msgstr "Öppnar arkivredigeraren."
-
-#
 # File: src/ui.py, line: 119
 msgid "_Open…"
 msgstr "_Öppna…"
 
-#
-# File: src/ui.py, line: 123
-msgid "Enha_nce image…"
-msgstr "_Förbättra bild…"
+msgid "_Edit archive"
+msgstr "_Redigera arkiv"
 
-#
-# File: src/ui.py, line: 132
-msgid "_Library…"
-msgstr "Bib_liotek…"
+msgid "Opens the archive editor."
+msgstr "Öppnar arkivredigeraren."
+
+msgid "Enha_nce image"
+msgstr "_Förbättra bild"
+
+msgid "_Library"
+msgstr "Bib_liotek"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4318,6 +4312,21 @@ msgstr "Med underkataloger"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#
+# File: src/ui.py, line: 117
+#~ msgid "_Edit archive…"
+#~ msgstr "_Redigera arkiv…"
+
+#
+# File: src/ui.py, line: 123
+#~ msgid "Enha_nce image…"
+#~ msgstr "_Förbättra bild…"
+
+#
+# File: src/ui.py, line: 132
+#~ msgid "_Library…"
+#~ msgstr "Bib_liotek…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Ny snabbtangent…"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -3385,24 +3385,20 @@ msgid "_Keyboard shortcuts"
 msgstr "_Klávesové zkratky"
 
 #
-# File: src/ui.py, line: 117
-msgid "_Edit archive…"
+# File: src/ui.py, line: 119
+msgid "_Open…"
+msgstr "_Otevřít…"
+
+msgid "_Edit archive"
 msgstr "Upravit _archiv"
 
 msgid "Opens the archive editor."
 msgstr "Otevře editor archivu."
 
-#
-# File: src/ui.py, line: 119
-msgid "_Open…"
-msgstr "_Otevřít…"
+msgid "Enha_nce image"
+msgstr "V_ylepšit obrázek"
 
-msgid "Enha_nce image…"
-msgstr "V_ylepšit obrázek…"
-
-#
-# File: src/ui.py, line: 132
-msgid "_Library…"
+msgid "_Library"
 msgstr "Kn_ihovna"
 
 #, python-format
@@ -4307,6 +4303,19 @@ msgstr "S podadresáři"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#
+# File: src/ui.py, line: 117
+#~ msgid "_Edit archive…"
+#~ msgstr "Upravit _archiv"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "V_ylepšit obrázek…"
+
+#
+# File: src/ui.py, line: 132
+#~ msgid "_Library…"
+#~ msgstr "Kn_ihovna"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Nová zkratka…"

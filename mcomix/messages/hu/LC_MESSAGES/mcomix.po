@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -2956,20 +2956,20 @@ msgstr "B_eállítások"
 msgid "_Keyboard shortcuts"
 msgstr "_Gyorsbillentyűk"
 
-msgid "_Edit archive…"
-msgstr "_Arhívum szerkesztése…"
+msgid "_Open…"
+msgstr "_Megnyitás…"
+
+msgid "_Edit archive"
+msgstr "_Arhívum szerkesztése"
 
 msgid "Opens the archive editor."
 msgstr "Megnyitja az archívumszerkesztőt."
 
-msgid "_Open…"
-msgstr "_Megnyitás…"
+msgid "Enha_nce image"
+msgstr "Kép _javítása"
 
-msgid "Enha_nce image…"
-msgstr "Kép _javítása…"
-
-msgid "_Library…"
-msgstr "Köny_vtár…"
+msgid "_Library"
+msgstr "Köny_vtár"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3801,6 +3801,15 @@ msgstr "Almappákkal együtt"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "_Edit archive…"
+#~ msgstr "_Arhívum szerkesztése…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "Kép _javítása…"
+
+#~ msgid "_Library…"
+#~ msgstr "Köny_vtár…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Új gyorsbillentyű…"

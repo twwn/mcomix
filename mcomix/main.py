@@ -130,7 +130,7 @@ class MainWindow(Gtk.Window):
         self.was_out_of_focus = False
         #: Set once the window is being taken down for good.
         self._terminated = False
-        #: Whether Library… asked for the library over the book being
+        #: Whether Library asked for the library over the book being
         #: read (toggle_library()).
         self._library_asked = False
         #: The page the right-click menu was opened over, which is what
@@ -1274,28 +1274,29 @@ class MainWindow(Gtk.Window):
         panel = self.built_panel(kind)
         return panel if panel is not None and panel.get_visible() else None
 
-    def _shown_panels(self) -> list[page_panel.PagePanel]:
+    def shown_panels(self) -> list[page_panel.PagePanel]:
+        """The panels the window shows over the pages."""
         return [panel for panel in self._panels.values()
                 if panel.get_visible()]
 
     def covering_panel(self) -> page_panel.PagePanel | None:
         """The panel that has the pages' place, if one has."""
-        return next((panel for panel in self._shown_panels()
+        return next((panel for panel in self.shown_panels()
                      if panel.covers_pages), None)
 
     def panel_has_keyboard(self) -> bool:
         """Whether the keyboard is in a panel the window shows."""
-        return any(panel.holds_keyboard() for panel in self._shown_panels())
+        return any(panel.holds_keyboard() for panel in self.shown_panels())
 
     def panels_grey(self) -> frozenset[str]:
         """The window's actions the panels shown grey."""
         return frozenset().union(
-            *(panel.greys for panel in self._shown_panels()))
+            *(panel.greys for panel in self.shown_panels()))
 
     def panels_wait(self) -> frozenset[str]:
         """The key actions that do nothing while the panels are shown."""
         return frozenset().union(
-            *(panel.waits for panel in self._shown_panels()))
+            *(panel.waits for panel in self.shown_panels()))
 
     def show_panel(self, kind: type[_PanelT]) -> _PanelT:
         """Show the panel of <kind> over the pages, made the first time
@@ -1314,11 +1315,12 @@ class MainWindow(Gtk.Window):
         elif panel.get_visible():
             return panel
         if panel.covers_pages:
-            for other in self._shown_panels():
+            for other in self.shown_panels():
                 self._hide(other)
             self.slideshow.stop()
         panel.opened()
         panel.set_visible(True)
+        self.uimanager.follow_panels()
         panel.take_keyboard()
         self.update_title()
         self._update_thumbnails_visibility()
@@ -1354,6 +1356,7 @@ class MainWindow(Gtk.Window):
             # finds next to a hidden list.
             self.set_focus(None)
         panel.set_visible(False)
+        self.uimanager.follow_panels()
         panel.closed()
         if isinstance(panel, library_view.LibraryView):
             # Hidden by whatever took its place, the library is no
@@ -1393,19 +1396,19 @@ class MainWindow(Gtk.Window):
         """Whether a panel shown answered for the key action <action>
         itself (PagePanel.take_action())."""
         return any(panel.take_action(action)
-                   for panel in self._shown_panels())
+                   for panel in self.shown_panels())
 
     def panels_answer_escape(self) -> bool:
         """Whether a panel shown answered Escape itself
         (PagePanel.answer_escape())."""
-        return any(panel.answer_escape() for panel in self._shown_panels())
+        return any(panel.answer_escape() for panel in self.shown_panels())
 
     def library_shown(self) -> bool:
         """Whether the library has the place of the pages."""
         return self.panel_shown(library_view.LibraryView) is not None
 
     def toggle_library(self) -> None:
-        """Library…, CTRL+L: show the library in the place of the pages,
+        """Library, CTRL+L: show the library in the place of the pages,
         over the book being read too, or give the pages their place
         back.  Without a book, where the preference shows the library
         anyway, the covers take the keyboard instead."""
@@ -1419,13 +1422,13 @@ class MainWindow(Gtk.Window):
             covers.take_keyboard()
 
     def show_library(self) -> None:
-        """Show the library in the place of the pages, as Library…
+        """Show the library in the place of the pages, as Library
         does, if it is not shown."""
         self._library_asked = True
         self.update_library()
 
     def leave_library(self) -> None:
-        """Give the pages their place back, from a library Library…
+        """Give the pages their place back, from a library Library
         showed over them."""
         self._library_asked = False
         self.update_library()
@@ -1433,7 +1436,7 @@ class MainWindow(Gtk.Window):
     def update_library(self) -> bool:
         """Show the library where the pages would be, while no book is
         open or on its way and the preference asks for it, or while
-        Library… asked for it, and take it away otherwise.  Answers
+        Library asked for it, and take it away otherwise.  Answers
         False, for the idle queue."""
         handler = self.filehandler
         wanted = not self._terminated and (

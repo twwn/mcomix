@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:37+0100\n"
+"POT-Creation-Date: 2026-12-20 18:24+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -3405,25 +3405,21 @@ msgid "_Keyboard shortcuts"
 msgstr "_Dreceres de teclat"
 
 #
-# File: src/ui.py, line: 117
-msgid "_Edit archive…"
-msgstr "Ed_ita l'arxiu…"
-
-msgid "Opens the archive editor."
-msgstr "Obre l'editor de l'arxiu."
-
-#
 # File: src/ui.py, line: 119
 msgid "_Open…"
 msgstr "_Obre…"
 
-msgid "Enha_nce image…"
-msgstr "Mi_llora la imatge…"
+msgid "_Edit archive"
+msgstr "Ed_ita l'arxiu"
 
-#
-# File: src/ui.py, line: 132
-msgid "_Library…"
-msgstr "_Biblioteca…"
+msgid "Opens the archive editor."
+msgstr "Obre l'editor de l'arxiu."
+
+msgid "Enha_nce image"
+msgstr "Mi_llora la imatge"
+
+msgid "_Library"
+msgstr "_Biblioteca"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4307,6 +4303,19 @@ msgstr "Amb subdirectoris"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#
+# File: src/ui.py, line: 117
+#~ msgid "_Edit archive…"
+#~ msgstr "Ed_ita l'arxiu…"
+
+#~ msgid "Enha_nce image…"
+#~ msgstr "Mi_llora la imatge…"
+
+#
+# File: src/ui.py, line: 132
+#~ msgid "_Library…"
+#~ msgstr "_Biblioteca…"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Drecera nova…"
