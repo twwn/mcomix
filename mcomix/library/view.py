@@ -93,7 +93,7 @@ def _paint_ground(display: Gdk.Display) -> None:
     provider = Gtk.CssProvider()
     provider.load_from_string(
         '.%s { background-color: @view_bg_color; color: @view_fg_color; }'
-        '.%s searchbar > revealer > box { margin: 0 0 8px 8px;'
+        '.%s searchbar > revealer > box { margin: 0 8px 8px 8px;'
         ' border-radius: 0 0 8px 8px;'
         ' box-shadow: 0 2px 6px alpha(black, 0.35); }'
         % (_CSS_CLASS, _CSS_CLASS))
@@ -206,10 +206,10 @@ class LibraryView(page_panel.PagePanel):
         self._empty = self._empty_library()
         content.append(self._empty)
         # The search field lies on the covers and moves none of them.
-        # It is as wide as what it holds and sits at the covers' end:
-        # they fill each row from the start, so the best matches are
-        # first, and a search that narrows them leaves the end of the
-        # first row empty.
+        # It is as wide as what it holds and centred over them: it hides
+        # only the tops of two or three covers, whose titles stay in
+        # sight, and sits on the axis of the view, half its width nearer
+        # the first results than its end is.
         overlay = Gtk.Overlay(child=content, vexpand=True, hexpand=True)
         overlay.add_overlay(self._search_bar())
 
@@ -325,8 +325,8 @@ class LibraryView(page_panel.PagePanel):
                 (_('Finished'), backend_types.ReadState.FINISHED)]
 
     def _search_bar(self) -> Gtk.SearchBar:
-        """The search field and the reading state beside it, over the top
-        end of the covers: shown by CTRL+F, or by typing over the covers, which
+        """The search field, the reading state and a close button, centred
+        over the top of the covers: shown by CTRL+F, or by typing over the covers, which
         starts the search with what is typed; gone with Escape.  Keys
         with Ctrl or Alt, the function keys, Escape, Enter and the arrows
         keep their meaning over the covers."""
@@ -343,11 +343,22 @@ class LibraryView(page_panel.PagePanel):
         self._read_state_chooser = widgets.Chooser(
             self._read_states(), backend_types.ReadState.ANY)
         self._read_state_chooser.connect_changed(self._read_state_chosen)
+        # The bar's own close button sits in the end of a centre box
+        # whose start is kept as wide to centre the field: across the
+        # view that centred it, but a bar as wide as what it holds was
+        # left with an empty patch before the field.  This one sits in
+        # the row, which has the same room on either side.
+        close = Gtk.Button(icon_name='window-close-symbolic',
+                           tooltip_text=_('Close'), valign=Gtk.Align.CENTER,
+                           css_classes=['flat', 'circular'])
+        close.connect('clicked',
+                      lambda _button: self._search_box.set_search_mode(False))
         box = Gtk.Box(spacing=6)
         box.append(self._search)
         box.append(self._read_state_chooser)
-        self._search_box = Gtk.SearchBar(child=box, show_close_button=True,
-                                         halign=Gtk.Align.END,
+        box.append(close)
+        self._search_box = Gtk.SearchBar(child=box, show_close_button=False,
+                                         halign=Gtk.Align.CENTER,
                                          valign=Gtk.Align.START,
                                          key_capture_widget=self.book_area)
         self._search_box.connect_entry(self._search)

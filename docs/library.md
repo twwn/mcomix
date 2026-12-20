@@ -121,7 +121,7 @@ While no book is open, the main window shows the library.
 
 - The search field shows the books whose name or path contains every word typed, case aside.
 - It searches as soon as the typing pauses, or at once on Enter. Its clear button shows every book again.
-- CTRL+F opens the field over the top right corner of the covers (the top left in right-to-left languages), where it moves no cover: a search shows its best matches first, at the left. Typing over the covers opens it too, and searches for what is typed; keys with CTRL or ALT, the function keys, Escape, Enter and the arrows keep their meaning there.
+- CTRL+F opens the field over the top of the covers, centred, where it moves no cover. Typing over the covers opens it too, and searches for what is typed; keys with CTRL or ALT, the function keys, Escape, Enter and the arrows keep their meaning there.
 - Over "Recent" it looks among every book, and "Recent" comes back once the search is emptied.
 - The choice beside the field shows all books, or only the unread, started or finished ones. It holds together with the search, in every collection, and stays when the field is closed. "Reading state" in the covers' right-click menu is the same choice.
 - A book left past its first page is started. One left on its last page is finished.

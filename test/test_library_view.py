@@ -847,12 +847,12 @@ class ViewSearchTest(_ViewWindowTest):
         self.assertTrue(wait_for(revealer.get_child_revealed))
         self.assertTrue(wait_for(lambda: self.view._search.get_width() > 0))
 
-    def test_the_field_lies_on_the_covers_end_and_moves_none(self):
+    def test_the_field_lies_centred_on_the_covers_and_moves_none(self):
         """A bar across the whole view pushed every cover down as it
-        opened and up as it closed; centred over the covers, the field
-        hid the first row's middle covers, the best matches.  It lies on
-        the covers as wide as what it holds, at the end of the first
-        row, which a narrowed search leaves empty, and moves none."""
+        opened and up as it closed.  The field lies on the covers as
+        wide as what it holds, centred, and moves none; its row has as
+        much room before the field as after the close button, where
+        the bar's own close button left an empty patch before it."""
         def covers():
             return self.view.book_area.compute_bounds(self.window)[1]
         self.assertTrue(wait_for(lambda: self.view.book_area.get_height() > 0))
@@ -863,9 +863,23 @@ class ViewSearchTest(_ViewWindowTest):
         bar = self.view._search_box.compute_bounds(self.window)[1]
         area = covers()
         self.assertLess(bar.get_width(), area.get_width() / 2)
-        self.assertLess(abs((bar.get_x() + bar.get_width())
-                            - (area.get_x() + area.get_width())), 2)
+        self.assertLess(abs((bar.get_x() + bar.get_width() / 2)
+                            - (area.get_x() + area.get_width() / 2)), 2)
         self.assertLess(abs(bar.get_y() - area.get_y()), 2)
+        # The bar's own close button kept an empty slot as wide as
+        # itself before the field, to centre it: the row has its own.
+        self.assertFalse(self.view._search_box.get_show_close_button())
+        row = self.view._search.get_parent()
+        close = row.get_last_child()
+        self.assertEqual('window-close-symbolic', close.get_icon_name())
+        ground = row.get_parent().compute_bounds(self.window)[1]
+        field = self.view._search.compute_bounds(self.window)[1]
+        end = close.compute_bounds(self.window)[1]
+        self.assertLess(abs((field.get_x() - ground.get_x())
+                            - (ground.get_x() + ground.get_width()
+                               - end.get_x() - end.get_width())), 2)
+        close.emit('clicked')
+        self.assertFalse(self.view._search_box.get_search_mode())
 
     def test_typing_over_the_covers_starts_the_search(self):
         """A letter typed over the covers opened nothing: CTRL+F was the
