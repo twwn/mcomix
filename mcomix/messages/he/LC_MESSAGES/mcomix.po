@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:19+0100\n"
+"POT-Creation-Date: 2026-12-20 15:27+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -252,14 +252,17 @@ msgstr "תמונות"
 msgid "Comment files"
 msgstr "קבצי הערות"
 
-msgid "Undo all"
-msgstr "בטל הכול"
+msgid "Undo earlier changes too?"
+msgstr "לבטל גם שינויים קודמים?"
 
 #, python-format
 msgid ""
-"Undo all also takes back %d of the changes the main window made before the "
-"editor opened."
-msgstr "בטל הכול מבטל גם %d מהשינויים שנעשו בחלון הראשי לפני פתיחת העורך."
+"Undo all also takes back %d change made to the book before the editor opened."
+msgid_plural ""
+"Undo all also takes back %d changes made to the book before the editor "
+"opened."
+msgstr[0] "בטל הכול מבטל גם %d שינוי שנעשה בספר לפני פתיחת העורך."
+msgstr[1] "בטל הכול מבטל גם %d שינויים שנעשו בספר לפני פתיחת העורך."
 
 msgid "_Keep them"
 msgstr "_להשאיר"
@@ -937,6 +940,9 @@ msgstr "עריכה"
 
 msgid "Redo"
 msgstr "ביצוע חוזר"
+
+msgid "Undo all"
+msgstr "בטל הכול"
 
 msgid "Copy page"
 msgstr "העתקת עמוד"
@@ -3640,6 +3646,12 @@ msgstr "עם מדורי משנה"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#, python-format
+#~ msgid ""
+#~ "Undo all also takes back %d of the changes the main window made before "
+#~ "the editor opened."
+#~ msgstr "בטל הכול מבטל גם %d מהשינויים שנעשו בחלון הראשי לפני פתיחת העורך."
 
 #~ msgid "Copy"
 #~ msgstr "העתקה"

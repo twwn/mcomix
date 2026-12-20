@@ -22,6 +22,7 @@ from mcomix import widgets
 from mcomix import constants
 from mcomix import message_dialog
 from mcomix import webp_books
+from mcomix import i18n
 from mcomix.i18n import _
 
 from mcomix.dialog import Response
@@ -295,9 +296,10 @@ class EditPanel(page_panel.PagePanel):
     def undo_all(self) -> bool:
         """Take back every change made to the book since it was opened.
 
-        Those include the changes the main window made before the editor
-        opened, so when there are any the reader is asked first, and the
-        changes are taken back only if they say so.  False when nothing was
+        Those include the changes made before the editor opened, in the
+        main window or in the editor open before, so when there are any
+        the reader is asked first, and the changes are taken back only if
+        they say so.  False when nothing was
         taken back here and now: nothing to undo, or the question is still
         open."""
         # Lowered here too, for a change that reached the stack without
@@ -309,9 +311,12 @@ class EditPanel(page_panel.PagePanel):
         dialog = message_dialog.MessageDialog(
             self._window, modal=True, buttons=Gtk.ButtonsType.NONE)
         dialog.set_text(
-            _('Undo all'),
-            _('Undo all also takes back %d of the changes the main window made '
-              'before the editor opened.') % before)
+            _('Undo earlier changes too?'),
+            i18n.get_translation().ngettext(
+                'Undo all also takes back %d change made to the book '
+                'before the editor opened.',
+                'Undo all also takes back %d changes made to the book '
+                'before the editor opened.', before) % before)
         dialog.add_confirmation_buttons(_('_Keep them'), Response.NO,
                                         _('Undo a_ll'), Response.YES)
         dialog.run_async(self._undo_all_answered)

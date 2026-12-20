@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:19+0100\n"
+"POT-Creation-Date: 2026-12-20 15:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -46,7 +46,7 @@ msgstr ""
 
 #: mcomix/archive_extractor.py:452 mcomix/archive_tools.py:255
 #: mcomix/book_store.py:66 mcomix/book_store.py:71
-#: mcomix/edit_image_area.py:357 mcomix/edit_panel.py:371
+#: mcomix/edit_image_area.py:357 mcomix/edit_panel.py:376
 #: mcomix/image_tools.py:521
 #, python-format
 msgid "! Could not read %s"
@@ -96,7 +96,7 @@ msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr ""
 
 #: mcomix/bookmark_backend.py:496 mcomix/file_actions.py:1769
-#: mcomix/main.py:3072 mcomix/webp_dialog.py:661
+#: mcomix/main.py:3082 mcomix/webp_dialog.py:661
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr ""
@@ -158,14 +158,14 @@ msgstr ""
 msgid "C_lear bookmarks…"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1778 mcomix/openwith.py:429
+#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1788 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:155
 #: mcomix/library/duplicates_dialog.py:330 mcomix/library/watchlist.py:69
 msgid "_Remove"
 msgstr ""
 
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
-#: mcomix/edit_panel.py:98 mcomix/message_dialog.py:26
+#: mcomix/edit_panel.py:99 mcomix/message_dialog.py:26
 #: mcomix/preferences_dialog.py:110 mcomix/properties_dialog.py:37
 #: mcomix/shrink_dialog.py:357 mcomix/webp_dialog.py:595
 #: mcomix/library/book_check_dialog.py:166 mcomix/library/book_properties.py:79
@@ -182,7 +182,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:65 mcomix/main.py:3053 mcomix/ui.py:559
+#: mcomix/bookmark_dialog.py:65 mcomix/main.py:3063 mcomix/ui.py:559
 #: mcomix/library/book_properties.py:126 mcomix/library/view.py:529
 msgid "Page"
 msgstr ""
@@ -260,17 +260,17 @@ msgid "Remove from archive"
 msgstr ""
 
 #: mcomix/edit_comment_area.py:102 mcomix/edit_image_area.py:199
-#: mcomix/edit_panel.py:124 mcomix/edit_panel.py:127 mcomix/ui.py:489
+#: mcomix/edit_panel.py:125 mcomix/edit_panel.py:128 mcomix/ui.py:489
 msgid "_Undo"
 msgstr ""
 
 #: mcomix/edit_comment_area.py:103 mcomix/edit_image_area.py:200
-#: mcomix/edit_panel.py:125 mcomix/edit_panel.py:316 mcomix/ui.py:492
+#: mcomix/edit_panel.py:126 mcomix/edit_panel.py:321 mcomix/ui.py:492
 msgid "Undo a_ll"
 msgstr ""
 
 #: mcomix/edit_comment_area.py:104 mcomix/edit_image_area.py:201
-#: mcomix/edit_panel.py:126 mcomix/ui.py:495
+#: mcomix/edit_panel.py:127 mcomix/ui.py:495
 msgid "_Redo"
 msgstr ""
 
@@ -316,39 +316,42 @@ msgstr ""
 msgid "Select _All"
 msgstr ""
 
-#: mcomix/edit_panel.py:96
+#: mcomix/edit_panel.py:97
 msgid "_Import"
 msgstr ""
 
-#: mcomix/edit_panel.py:99
+#: mcomix/edit_panel.py:100
 msgid "Save _As"
 msgstr ""
 
-#: mcomix/edit_panel.py:136 mcomix/preferences_dialog.py:501
+#: mcomix/edit_panel.py:137 mcomix/preferences_dialog.py:501
 msgid "Images"
 msgstr ""
 
-#: mcomix/edit_panel.py:137 mcomix/edit_panel.py:379
+#: mcomix/edit_panel.py:138 mcomix/edit_panel.py:384
 msgid "Comment files"
 msgstr ""
 
-#: mcomix/edit_panel.py:312 mcomix/keybindings.py:166
-msgid "Undo all"
+#: mcomix/edit_panel.py:314
+msgid "Undo earlier changes too?"
 msgstr ""
 
-#: mcomix/edit_panel.py:313
+#: mcomix/edit_panel.py:316
 #, python-format
 msgid ""
-"Undo all also takes back %d of the changes the main window made before the "
-"editor opened."
-msgstr ""
+"Undo all also takes back %d change made to the book before the editor opened."
+msgid_plural ""
+"Undo all also takes back %d changes made to the book before the editor "
+"opened."
+msgstr[0] ""
+msgstr[1] ""
 
-#: mcomix/edit_panel.py:315 mcomix/main.py:1777
+#: mcomix/edit_panel.py:320 mcomix/main.py:1787
 #: mcomix/preferences_dialog.py:905
 msgid "_Keep them"
 msgstr ""
 
-#: mcomix/edit_panel.py:411
+#: mcomix/edit_panel.py:416
 msgid "Save as a ZIP archive"
 msgstr ""
 
@@ -1261,6 +1264,10 @@ msgstr ""
 msgid "Redo"
 msgstr ""
 
+#: mcomix/keybindings.py:166
+msgid "Undo all"
+msgstr ""
+
 #: mcomix/keybindings.py:167
 msgid "Copy page"
 msgstr ""
@@ -1380,25 +1387,25 @@ msgstr ""
 msgid "! Could not remove file \"%s\""
 msgstr ""
 
-#: mcomix/main.py:1769
+#: mcomix/main.py:1779
 #, python-format
 msgid "Remove the page picked out of \"%s\"?"
 msgid_plural "Remove the pages picked out of \"%s\"?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/main.py:1772
+#: mcomix/main.py:1782
 msgid ""
 "They are taken out of the archive on disk, which is written again at once. "
 "Leaving the book without removing them forgets which pages they were."
 msgstr ""
 
-#: mcomix/main.py:2051
+#: mcomix/main.py:2061
 #, python-format
 msgid "Animation speed: %s"
 msgstr ""
 
-#: mcomix/main.py:2729
+#: mcomix/main.py:2739
 msgid "SLIDESHOW"
 msgstr ""
 
@@ -4151,11 +4158,11 @@ msgstr ""
 msgid "Open with"
 msgstr ""
 
-#: mcomix/library/book_area.py:2260
+#: mcomix/library/book_area.py:2264
 msgid "Books with errors"
 msgstr ""
 
-#: mcomix/library/book_area.py:2267 mcomix/library/collection_area.py:753
+#: mcomix/library/book_area.py:2271 mcomix/library/collection_area.py:753
 #: mcomix/library/duplicates_dialog.py:305
 #, python-format
 msgid "Could not add a new collection called '%s'."

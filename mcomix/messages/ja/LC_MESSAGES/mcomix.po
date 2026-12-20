@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:19+0100\n"
+"POT-Creation-Date: 2026-12-20 15:27+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -251,16 +251,17 @@ msgstr "画像"
 msgid "Comment files"
 msgstr "コメントファイル"
 
-msgid "Undo all"
-msgstr "すべて元に戻す"
+msgid "Undo earlier changes too?"
+msgstr "以前の変更も元に戻しますか？"
 
 #, python-format
 msgid ""
-"Undo all also takes back %d of the changes the main window made before the "
-"editor opened."
-msgstr ""
-"すべて元に戻すは、エディターを開く前にメインウィンドウで行った変更のうち %d "
-"件も元に戻します。"
+"Undo all also takes back %d change made to the book before the editor opened."
+msgid_plural ""
+"Undo all also takes back %d changes made to the book before the editor "
+"opened."
+msgstr[0] ""
+"すべて元に戻すは、エディターを開く前に本に行った %d 件の変更も元に戻します。"
 
 msgid "_Keep them"
 msgstr "残す(_K)"
@@ -926,6 +927,9 @@ msgstr "編集"
 
 msgid "Redo"
 msgstr "やり直す"
+
+msgid "Undo all"
+msgstr "すべて元に戻す"
 
 msgid "Copy page"
 msgstr "ページをコピー"
@@ -3606,6 +3610,14 @@ msgstr "サブディレクトリー含む"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#, python-format
+#~ msgid ""
+#~ "Undo all also takes back %d of the changes the main window made before "
+#~ "the editor opened."
+#~ msgstr ""
+#~ "すべて元に戻すは、エディターを開く前にメインウィンドウで行った変更のうち "
+#~ "%d 件も元に戻します。"
 
 #~ msgid "Copy"
 #~ msgstr "コピー"

@@ -1865,6 +1865,26 @@ class EditArchiveTest(MComixTest):
                          'Undo all asked about a window change already undone')
         self.assertFalse(self.window.file_actions.can_undo())
 
+    def test_the_question_counts_what_an_earlier_editor_changed(self):
+        """The changes made before the editor opened include those it
+        made when it was open before, which the question called the main
+        window's; and one change was "1 of the changes"."""
+        self._first_page_removed()
+        self.window.hide_editor()
+        pump()
+        edit_panel.open_editor(None, self.window)
+        pump()
+        self.panel = self.window.built_panel(edit_panel.EditPanel)
+        self.assertFalse(self.panel.undo_all())
+        pump()
+        asked, = self._undo_questions()
+        texts = label_texts(asked)
+        self.assertIn('Undo earlier changes too?', texts)
+        self.assertIn('Undo all also takes back 1 change made to the book '
+                      'before the editor opened.', texts)
+        asked.emit('response', Response.NO)
+        pump()
+
     def _undo_questions(self):
         """The questions Undo all asks, shown or not yet."""
         return [dialog for dialog in prompts_over(self.window)

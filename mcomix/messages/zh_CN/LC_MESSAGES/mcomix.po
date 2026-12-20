@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:19+0100\n"
+"POT-Creation-Date: 2026-12-20 15:27+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -257,14 +257,16 @@ msgstr "图像文件"
 msgid "Comment files"
 msgstr "注释文件"
 
-msgid "Undo all"
-msgstr "全部撤销"
+msgid "Undo earlier changes too?"
+msgstr "也撤销之前的更改吗？"
 
 #, python-format
 msgid ""
-"Undo all also takes back %d of the changes the main window made before the "
-"editor opened."
-msgstr "全部撤销还会撤销编辑器打开前在主窗口中所做的 %d 项更改。"
+"Undo all also takes back %d change made to the book before the editor opened."
+msgid_plural ""
+"Undo all also takes back %d changes made to the book before the editor "
+"opened."
+msgstr[0] "全部撤销还会撤销编辑器打开前对本书所做的 %d 项更改。"
 
 msgid "_Keep them"
 msgstr "保留(_K)"
@@ -926,6 +928,9 @@ msgstr "编辑"
 
 msgid "Redo"
 msgstr "重做"
+
+msgid "Undo all"
+msgstr "全部撤销"
 
 msgid "Copy page"
 msgstr "复制页面"
@@ -3503,6 +3508,12 @@ msgstr "包含子目录"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "当打开收藏库时自动扫描新书(_O)"
+
+#, python-format
+#~ msgid ""
+#~ "Undo all also takes back %d of the changes the main window made before "
+#~ "the editor opened."
+#~ msgstr "全部撤销还会撤销编辑器打开前在主窗口中所做的 %d 项更改。"
 
 #~ msgid "Copy"
 #~ msgstr "复制"
