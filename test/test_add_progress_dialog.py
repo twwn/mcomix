@@ -32,7 +32,7 @@ class _StubLibrary(Gtk.Window):
         self.backend = library_backend
         self.messages = []
 
-    def set_status_message(self, message):
+    def tell(self, message, error=False):
         self.messages.append(message)
 
 

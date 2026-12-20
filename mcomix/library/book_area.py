@@ -1529,7 +1529,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                 "Removed %(num)d book from '%(collection)s'.",
                 "Removed %(num)d books from '%(collection)s'.",
                 len(selected))
-        self._library.set_status_message(
+        self._library.tell(
             message % {'num': len(selected), 'collection': coll_name})
 
     def _remove_books_from_library(self, *args: object) -> None:
@@ -1541,7 +1541,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
 
     def remove_from_library(self, book_ids: Sequence[int]) -> None:
         """Remove the books with <book_ids> from the library, and those
-        shown from the _BookArea, saying so in the status bar."""
+        shown from the _BookArea, saying so over the covers."""
         wanted = set(book_ids)
         # As above: the mode has to be put back whatever happens, or the
         # library stops committing anything for the rest of the session.
@@ -1562,7 +1562,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             'Removed %d book from the library.',
             'Removed %d books from the library.',
             len(book_ids))
-        self._library.set_status_message(msg % len(book_ids))
+        self._library.tell(msg % len(book_ids))
 
     def _write_failed(self, error: sqlite3.Error) -> None:
         """Say that the library could not be changed.
@@ -1572,8 +1572,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         a menu's or a drop's handler showed nowhere but in the log.
         """
         log.error('Could not change the library: %s', error)
-        self._library.set_status_message(
-            _('Could not change the library: %s') % error)
+        self._library.tell(
+            _('Could not change the library: %s') % error, error=True)
 
     def drop_books(self, book_ids: Collection[int]) -> None:
         """Take the covers of the books with <book_ids>, gone from the
@@ -1781,8 +1781,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                         '%d book could not be moved to the trash.',
                         '%d books could not be moved to the trash.',
                         len(not_trashed))
-                    self._library.set_status_message(
-                        message % len(not_trashed))
+                    self._library.tell(message % len(not_trashed),
+                                       error=True)
                 self._books_deleted([path for path in paths
                                      if path not in kept + not_trashed],
                                     parent)
@@ -2186,7 +2186,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                      command: openwith.OpenWithCommand) -> None:
         """Run <command> once for each book selected."""
         for item in self._selected_items():
-            command.execute_on_book(item.path, self._library.set_status_message)
+            command.execute_on_book(item.path, self._library.tell_error)
 
     def store_pages_as_webp(self, *args: object) -> None:
         """Offer to store the PNG pages of the selected books as WebP:
@@ -2329,8 +2329,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             else backend.add_collection(name)
         if collection is None:
             # A library SQLite may only read, most likely.
-            self._library.set_status_message(
-                _("Could not add a new collection called '%s'.") % name)
+            self._library.tell(
+                _("Could not add a new collection called '%s'.") % name,
+                error=True)
             return
         try:
             with backend.transaction():

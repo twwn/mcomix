@@ -69,6 +69,12 @@ class _Library(Gtk.Window):
     def set_status_message(self, message):
         self.messages.append(message)
 
+    def tell(self, message, error=False):
+        self.messages.append(message)
+
+    def tell_error(self, message):
+        self.messages.append(message)
+
 
 class CollectionAreaTest(MComixTest):
 

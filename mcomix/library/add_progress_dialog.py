@@ -25,12 +25,12 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from mcomix.library import view
 
-#: How many of the books not added the status bar names.
+#: How many of the books not added the message names.
 _NAMES_SHOWN = 3
 
 
 def not_added_message(paths: Sequence[str]) -> str:
-    """What the status bar says about the books at <paths>, which were
+    """What the library says about the books at <paths>, which were
     not added: the reader is told, not only the log, and by name, since
     the book itself is what they have to look at."""
     names = ', '.join(i18n.to_display_string(os.path.basename(path))
@@ -99,7 +99,7 @@ class _AddLibraryProgressDialog(Dialog):
         total_added = 0
         #: How many of the books were added, and which could not be:
         #: what the caller says about the batch has to agree with the
-        #: status bar's account of it.
+        #: message's account of it.
         self.added = 0
         self.not_added: list[str] = []
 
@@ -139,7 +139,7 @@ class _AddLibraryProgressDialog(Dialog):
 
         self.not_added = not_added
         if not_added:
-            library.set_status_message(not_added_message(not_added))
+            library.tell(not_added_message(not_added), error=True)
         if not self._destroy:
             self._response()
 

@@ -183,10 +183,13 @@ class _LibraryWindow(Gtk.Window):
             uimanager=types.SimpleNamespace(recent=self.recent),
             filehandler=self.open_book, file_actions=self.open_book)
         self.update_info = _ControlArea().update_info
-        #: What set_status_message() was told, in order.
+        #: What tell() was told, in order.
         self.messages = []
 
-    def set_status_message(self, message):
+    def tell(self, message, error=False):
+        self.messages.append(message)
+
+    def tell_error(self, message):
         self.messages.append(message)
 
 
@@ -1177,7 +1180,10 @@ class _RecordingLibrary:
         self.messages = []
         self.collection_area = self
 
-    def set_status_message(self, message):
+    def tell(self, message, error=False):
+        self.messages.append(message)
+
+    def tell_error(self, message):
         self.messages.append(message)
 
     def get_current_collection(self):

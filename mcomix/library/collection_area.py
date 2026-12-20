@@ -272,14 +272,15 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
     def ask_new_collection(self, added: Callable[[int], None]) -> None:
         """Ask for the name of a new collection, add it, and hand <added>
         its id; nothing where the dialog is cancelled, and where the
-        collection cannot be added, the status line says why."""
+        collection cannot be added, the message over the covers says
+        why."""
         ask_new_collection(self._library.window, self._library.backend, added,
-                           self._library.set_status_message)
+                           self._library.tell_error)
 
     def _add_answered(self, response: int, name: str) -> None:
         """Create the collection the add dialog asked about, and show it."""
         _add_answered(self._library.backend, response, name,
-                      self._show_added, self._library.set_status_message)
+                      self._show_added, self._library.tell_error)
 
     def display_collections_kept(self) -> None:
         """Draw the collections again, one added, with the covers on
@@ -289,7 +290,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
     def clean_collection(self, collection: int | None) -> None:
         """ Removes from the library every book in <collection> whose
         file has gone from its folder, or every such book there is when
-        <collection> is None, says in the status bar how many went and
+        <collection> is None, says over the covers how many went and
         how many were kept, their folder not there, and redraws the
         covers of the collection on show. """
 
@@ -307,7 +308,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
                 'Kept %d books whose folders are not there, as on a drive'
                 ' not connected.',
                 kept) % kept
-        self._library.set_status_message(msg)
+        self._library.tell(msg)
 
         # The covers drawn again by the backend's books_removed(), which
         # every library view on show listens to.
@@ -320,9 +321,9 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         GLib.idle_add(self._library.book_area.display_covers, collection)
 
     def _books_joined(self, joined: int) -> None:
-        """Say in the status bar how many books Clean up joined with the
+        """Say over the covers how many books Clean up joined with the
         book of their file (join_dialog), and draw the covers again."""
-        self._library.set_status_message(i18n.get_translation().ngettext(
+        self._library.tell(i18n.get_translation().ngettext(
             'Joined %d book with the book of its file.',
             'Joined %d books with the books of their files.',
             joined) % joined)
@@ -419,8 +420,8 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
     def _name_refused(self, message: str, name: str) -> None:
         """Show <message>, that the library refused a collection called
         <name>, saying why where the name is already taken."""
-        self._library.set_status_message(
-            _refusal(self._library.backend, message, name))
+        self._library.tell(
+            _refusal(self._library.backend, message, name), error=True)
 
     def _duplicate_collection(self, *args: object) -> None:
         """Duplicate the currently selected collection."""
@@ -430,8 +431,8 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         if self._library.backend.duplicate_collection(collection):
             self.display_collections()
         else:
-            self._library.set_status_message(
-                _('Could not duplicate collection.'))
+            self._library.tell(
+                _('Could not duplicate collection.'), error=True)
 
     def _button_press(self, gesture: Gtk.GestureClick, n_press: int,
                       x: float, y: float) -> None:
@@ -603,7 +604,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         here are both hovered over this list, and each has its own rules
         about where it may land: a collection goes into another one or
         beside it, books only into one.  Where the drop would do
-        something, the library's status bar is told what, and the answer
+        something, the status bar is told what, and the answer
         is the action GTK is to show the cursor for; where it would not,
         the message is cleared and the answer is no action at all.
         """

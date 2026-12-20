@@ -498,7 +498,7 @@ class LibraryViewTest(_ViewWindowTest):
         crate = library.get_collection_by_name('Crate')
         self.assertEqual([self.books[0]],
                          [book.path for book in crate.get_books()])
-        # Filed again under a name taken: said in the status bar.
+        # Filed again under a name taken: said over the covers.
         actions.activate_action('add-to-new-collection', None)
         pump()
         prompt, = visible_prompts()
@@ -509,7 +509,7 @@ class LibraryViewTest(_ViewWindowTest):
         pump()
         self.assertEqual([], visible_prompts())
         self.assertIn('already exists',
-                      self.window.statusbar.message.get_text())
+                      self._shown()._message_label.get_text())
 
     def test_books_are_filed_from_here_in_a_collection_there_is(self):
         library = backend.LibraryBackend()

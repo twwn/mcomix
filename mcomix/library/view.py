@@ -17,7 +17,7 @@ import sqlite3
 from collections.abc import Iterable, Sequence
 from typing import TYPE_CHECKING
 
-from gi.repository import Gdk, Gio, GLib, Gtk
+from gi.repository import Gdk, Gio, GLib, GObject, Gtk, Pango
 
 from mcomix import bookmark_backend
 from mcomix import constants
@@ -46,13 +46,15 @@ if TYPE_CHECKING:
     from mcomix import main
 
 _CSS_CLASS = 'mcomix-library'
+#: The class of the message over the covers.
+_MESSAGE_CLASS = 'mcomix-library-message'
 
 #: How long typing has to pause before the books shown follow it: a
 #: query per keystroke would run on every letter of a word, over a
 #: library of tens of thousands of books.  Enter still searches at once.
 SEARCH_DELAY_MS = 300
-#: How long a message holds the status bar before the line on the books
-#: comes back, in seconds.
+#: How long a message over the covers stays, in seconds; an error stays
+#: until it is closed.
 MESSAGE_SECONDS = 5
 
 #: The window's actions greyed while the library has the place of a
@@ -79,16 +81,19 @@ _ZOOM_STEPS = {'zoom_in': 1, 'zoom_out': -1, 'zoom_original': 0}
 def _paint_ground(display: Gdk.Display) -> None:
     """Give <display> the rules that paint the view as the covers'
     ground, in the colour scheme's colours of a view, and the search
-    field as lying on the covers - a solid ground, rounded below, with a
-    shadow, and room inside its revealer for that shadow - once: the
-    provider stays with the display."""
+    field and the message as lying on the covers - a solid ground,
+    rounded, with a shadow, and room inside its revealer for that shadow
+    - once: the provider stays with the display."""
     provider = Gtk.CssProvider()
     provider.load_from_string(
         '.%s { background-color: @view_bg_color; color: @view_fg_color; }'
         '.%s searchbar > revealer > box { margin: 0 8px 8px 8px;'
         ' border-radius: 0 0 8px 8px;'
         ' box-shadow: 0 2px 6px alpha(black, 0.35); }'
-        % (_CSS_CLASS, _CSS_CLASS))
+        '.%s .%s { margin: 8px 8px 16px 8px; padding: 4px 4px 4px 14px;'
+        ' border-radius: 8px; background-color: @window_bg_color;'
+        ' box-shadow: 0 2px 6px alpha(black, 0.35); }'
+        % (_CSS_CLASS, _CSS_CLASS, _CSS_CLASS, _MESSAGE_CLASS))
     Gtk.StyleContext.add_provider_for_display(
         display, provider, theme.VIEW_COLOUR_PRIORITY)
 
@@ -160,11 +165,15 @@ class LibraryView(page_panel.PagePanel):
         self.greys: frozenset[str] = frozenset()
         self.waits: frozenset[str] = frozenset()
         self._closed = False
-        #: The line on the books selected or on show; the message said
-        #: in its place, kept until the library is shown if it is not;
-        #: and the timer that holds that message once it is shown.
+        #: The status bar's line on the books selected or on show, and
+        #: the hint a drag over the collections shows in its place.
         self._info = ''
+        self._hint = ''
+        #: The message over the covers (tell()), kept until the library
+        #: is shown if it is not; whether it is an error, which stays
+        #: until it is closed; and the timer that ends any other.
         self._message: str | None = None
+        self._message_error = False
         self._message_held: int | None = None
         #: Whether the window shows the library, from opened() to
         #: closed(): it is still hidden as opened() runs.
@@ -189,11 +198,9 @@ class LibraryView(page_panel.PagePanel):
         self.book_area.set_hexpand(True)
         self.collection_area = library_collection_area._CollectionArea(self)
 
-        # The search field is a bar above the covers, which moves them
-        # down while it is open, so that it hides none of them.  No line
-        # above them says which collection they are: the list beside
-        # them does, where it is shown, the window's title, and the
-        # covers' menu.
+        # No line above the covers says which collection they are: the
+        # list beside them does, where it is shown, the window's title,
+        # and the covers' menu.
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
                           vexpand=True, hexpand=True)
         content.append(self.book_area)
@@ -206,6 +213,11 @@ class LibraryView(page_panel.PagePanel):
         # the first results than its end is.
         overlay = Gtk.Overlay(child=content, vexpand=True, hexpand=True)
         overlay.add_overlay(self._search_bar())
+        # What the library did, and what it could not do, lies on the
+        # covers too, centred at their bottom: where the pages' own
+        # messages are, away from the search field, and seen in
+        # fullscreen, where the status bar is hidden.  It moves nothing.
+        overlay.add_overlay(self._message_bar())
 
         self._paned = Gtk.Paned(start_child=self.collection_area,
                                 end_child=overlay,
@@ -323,6 +335,33 @@ class LibraryView(page_panel.PagePanel):
                 (_('Started'), backend_types.ReadState.STARTED),
                 (_('Finished'), backend_types.ReadState.FINISHED)]
 
+    def _message_bar(self) -> Gtk.Revealer:
+        """The message over the covers (tell()): its text, as wide as it
+        is up to sixty characters and wrapped beyond, and a button that
+        closes it."""
+        self._message_label = Gtk.Label(
+            wrap=True, max_width_chars=60, xalign=0,
+            wrap_mode=Pango.WrapMode.WORD_CHAR)
+        close = Gtk.Button.new_from_icon_name('window-close-symbolic')
+        close.add_css_class('flat')
+        close.add_css_class('circular')
+        close.set_valign(Gtk.Align.CENTER)
+        close.set_tooltip_text(_('Close'))
+        close.connect('clicked', lambda _button: self._end_message())
+        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        box.add_css_class(_MESSAGE_CLASS)
+        box.append(self._message_label)
+        box.append(close)
+        self._message_revealer = Gtk.Revealer(
+            child=box, halign=Gtk.Align.CENTER, valign=Gtk.Align.END,
+            transition_type=Gtk.RevealerTransitionType.SLIDE_UP)
+        # Hidden while closed, so that it takes no click meant for the
+        # covers under it.
+        self._message_revealer.set_visible(False)
+        self._message_revealer.connect(
+            'notify::child-revealed', self._message_slid)
+        return self._message_revealer
+
     def _search_bar(self) -> Gtk.SearchBar:
         """The search field, the reading state and a close button, centred
         over the top of the covers: shown by CTRL+F, or by typing over the covers, which
@@ -383,10 +422,8 @@ class LibraryView(page_panel.PagePanel):
         self.follow_book()
         self._show_empty_or_covers()
         self.collection_area.display_collections()
-        if self._message is not None:
-            self._hold_message()
-        else:
-            self._say(self._info)
+        self._say(self._info)
+        self._show_message()
         if not self._started:
             self._started = True
             self.watch_folders()
@@ -405,12 +442,12 @@ class LibraryView(page_panel.PagePanel):
 
     def closed(self) -> None:
         """The pages have their place back, and the status bar tells of
-        them again.  A message on show has been seen, and goes."""
+        them again.  A message on show, an error too, has been seen, and
+        goes."""
         self._showing = False
-        if self._message_held is not None:
-            GLib.source_remove(self._message_held)
-            self._message_held = None
-            self._message = None
+        if self._message_revealer.get_visible():
+            self._end_message()
+        self._hint = ''
         self.main_window.statusbar.let_go_message()
 
     def take_keyboard(self) -> None:
@@ -633,11 +670,11 @@ class LibraryView(page_panel.PagePanel):
 
     def update_info(self, selected: Sequence[int]) -> None:
         """Say what the books <selected> in the covers are, or, with none
-        selected, what has been read of the books on show: once a
-        message said last has been there MESSAGE_SECONDS."""
+        selected, what has been read of the books on show, unless a drag
+        shows its hint there."""
         self._info = ' · '.join(
             part for part in self._describe(selected) if part)
-        if self._message is None:
+        if not self._hint:
             self._say(self._info)
 
     def _describe(self, selected: Sequence[int]) -> list[str]:
@@ -678,30 +715,63 @@ class LibraryView(page_panel.PagePanel):
         return [i18n.to_unicode(book.name), ', '.join(details),
                 i18n.to_unicode(os.path.dirname(book.path))]
 
-    def set_status_message(self, message: str) -> None:
-        """Say <message> in the window's status bar while the library is
-        shown, in place of what it said before, for MESSAGE_SECONDS at
-        least: the covers drawn again once books came in would replace
-        it with the line on them before it could be read.  Said while
-        the pages have their place, by a watched folder's scan, say, it
-        waits for the library to be shown."""
-        self._message = i18n.to_unicode(message)
-        self._hold_message()
+    def set_status_message(self, hint: str) -> None:
+        """Show <hint>, what a drag over the collections would do, in the
+        status bar in place of the line on the books; an empty one gives
+        the line back."""
+        self._hint = i18n.to_unicode(hint)
+        self._say(self._hint or self._info)
 
-    def _hold_message(self) -> None:
+    def tell(self, message: str, error: bool = False) -> None:
+        """Say <message>, what the library did, over the covers, in place
+        of the message before: for MESSAGE_SECONDS, or, for an <error>,
+        what it could not do, until it is closed or the library is left.
+        Said while the pages have their place, by a watched folder's
+        scan, say, it waits for the library to be shown."""
+        self._message = i18n.to_unicode(message)
+        self._message_error = error
+        self._show_message()
+
+    def tell_error(self, message: str) -> None:
+        """Say <message>, what the library could not do, over the covers
+        until it is closed (tell())."""
+        self.tell(message, error=True)
+
+    def _show_message(self) -> None:
         if not self._showing or self._message is None:
             return
-        self._say(self._message)
+        self._message_label.set_text(self._message)
+        self._message_revealer.set_visible(True)
+        self._message_revealer.set_reveal_child(True)
         if self._message_held is not None:
             GLib.source_remove(self._message_held)
-        self._message_held = GLib.timeout_add_seconds(MESSAGE_SECONDS,
-                                                      self._message_over)
+            self._message_held = None
+        if not self._message_error:
+            self._message_held = GLib.timeout_add_seconds(
+                MESSAGE_SECONDS, self._message_over)
 
     def _message_over(self) -> bool:
         self._message_held = None
-        self._message = None
-        self._say(self._info)
+        self._end_message()
         return GLib.SOURCE_REMOVE
+
+    def _end_message(self) -> None:
+        """Take the message off the covers: it slides away."""
+        if self._message_held is not None:
+            GLib.source_remove(self._message_held)
+            self._message_held = None
+        self._message = None
+        self._message_revealer.set_reveal_child(False)
+        if not self._showing:
+            self._message_revealer.set_visible(False)
+
+    def _message_slid(self, revealer: Gtk.Revealer,
+                      _pspec: GObject.ParamSpec) -> None:
+        """Hide the message once it has slid away, so that it takes no
+        click meant for the covers under it."""
+        if not revealer.get_child_revealed() \
+                and not revealer.get_reveal_child():
+            revealer.set_visible(False)
 
     def _say(self, text: str) -> None:
         if self._showing:
@@ -787,7 +857,7 @@ class LibraryView(page_panel.PagePanel):
         page_marks.relocate(old_folder, new_folder)
         page_rotations.relocate(old_folder, new_folder)
         reading_directions.relocate(old_folder, new_folder)
-        self.set_status_message(_('Books relocated: %d') % moved)
+        self.tell(_('Books relocated: %d') % moved)
         if moved:
             GLib.idle_add(self.book_area.display_covers,
                           self.collection_area.get_current_collection())
@@ -798,7 +868,7 @@ class LibraryView(page_panel.PagePanel):
     def scan_for_new_files(self) -> None:
         """Start scanning for new files from the watch list."""
         if self.backend.watchlist.get_watchlist():
-            self.set_status_message(_("Scanning for new books…"))
+            self.tell(_("Scanning for new books…"))
             self._scans_running += 1
             self.set_busy(True)
             self.backend.watchlist.scan_for_new_files()
@@ -840,7 +910,10 @@ class LibraryView(page_panel.PagePanel):
         report, self._scan_report = self._scan_report, _ScanReport()
         message = report.message()
         if message:
-            self.set_status_message(message)
+            # One that names what could not be added or read stays until
+            # it is closed, to be read in full.
+            self.tell(message, error=bool(report.failed or report.not_added
+                                          or report.unread))
 
     def _new_files_found(self, filelist: Sequence[str],
                          watchentry: "backend_types._WatchListEntry") -> None:

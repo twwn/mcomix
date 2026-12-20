@@ -40,7 +40,7 @@ Shown over a book, or once a book closes, it selects that book's cover where the
 - An empty library shows "Add…" and "Watch list…" in place of the covers.
 - A book is its file. A symbolic link to a book the library holds, or another name of its file (a hard link), adds no second book.
 - The path added first is kept. The book's last page read is found through either path.
-- A book that cannot be read, or one with no picture in it (an archive of videos, say), is not added. The status bar names it.
+- A book that cannot be read, or one with no picture in it (an archive of videos, say), is not added. A message over the covers names it.
 - A RAR book in volumes is added as its first volume. Deleting, moving or renaming the book takes all of its volumes.
 - An encrypted book is added without asking its password. Its cover is a padlock; the password is asked when it is opened.
 
@@ -64,7 +64,7 @@ Without dragging, use the books' right-click menu:
 
 Each lists every collection but the one on show and "Recent", one under another as "Box / Inner".
 "New collection…" asks for a name and files the books in the collection made.
-A name refused is said in the status bar.
+A name refused is said in a message over the covers.
 
 ### Organise collections
 
@@ -157,7 +157,11 @@ What the library says of its books is in the main window's status bar, while tha
 - With one book selected: its folder, size, page count, and the page it was left on or when it was finished.
 - With several selected: how many, their pages and size together, and how many are started and finished.
 - With none selected, it counts the books on show: how many, how many started and finished, the pages read, and when the last was read.
-- A message, such as how many books were added, stays five seconds before the line comes back. One that comes while the pages are shown, from a watched folder say, waits for the library to be shown.
+- While books are dragged over the collections, it says what the drop would do.
+
+### Messages
+
+What the library has done, such as how many books were added or removed, is said in a message over the middle of the covers' bottom, which moves none of them and shows in fullscreen too. It goes after five seconds, or by its close button. One that says what could not be done, such as a book that could not be added or a library file that can only be read, stays until it is closed or the library is left. One that comes while the pages are shown, from a watched folder say, waits for the library to be shown.
 
 ### Sort and size
 
@@ -309,7 +313,7 @@ Trash folders among the subfolders are passed over.
 
 ### What a search does
 
-- Once every folder has been searched, the status bar says in one message how many books were added from each folder, and names those that could not be added, such as a damaged archive, and the folders that could not be read.
+- Once every folder has been searched, one message over the covers says how many books were added from each folder, and names those that could not be added, such as a damaged archive, and the folders that could not be read.
 - Later searches pass over those until the file changes or MComix starts again.
 - It follows a book moved or renamed within the folder, or moved into it from elsewhere, found by its name and size. The book keeps its collections, cover, bookmarks and the page it was left at.
 - It removes a book deleted from the folder.

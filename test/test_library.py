@@ -94,9 +94,15 @@ class _LibraryWindowTest(MComixTest):
         """What the window's status bar says in place of its fields."""
         return self.window.statusbar.message.get_text()
 
-    def _status_tip(self):
-        """The status bar's message whole, as its tooltip has it."""
-        return self.window.statusbar.message.get_tooltip_text() or ''
+    def _told(self):
+        """The message over the covers of the library shown, or '' while
+        none is on show."""
+        library = self._shown()
+        revealer = library._message_revealer if library is not None else None
+        if revealer is None or not revealer.get_visible() \
+                or not revealer.get_reveal_child():
+            return ''
+        return library._message_label.get_text()
 
     def _open(self):
         """Show the library over the book, as Library… does, and answer
@@ -242,32 +248,59 @@ class LibraryDialogTest(_LibraryWindowTest):
             pump()
         set_items.assert_not_called()
 
-    def test_a_long_status_message_does_not_widen_the_window(self):
+    def test_a_long_message_does_not_widen_the_window(self):
         """A watched folder named in the status line made the library
-        window 1495 pixels wide for a 150-character path.  The main
-        window's status bar cuts it short and has it whole in its
-        tooltip."""
+        window 1495 pixels wide for a 150-character path.  The message
+        over the covers wraps it, whole."""
         dialog = self._open()
         self.assertTrue(wait_for(lambda: self.window.get_width() > 0))
         width = self.window.get_width()
         message = '/a/watched/folder/' + 'n' * 150
-        dialog.set_status_message(message)
+        dialog.tell(message)
         pump()
         wait_for(lambda: self.window.get_width() != width, seconds=0.3)
         self.assertEqual(width, self.window.get_width())
-        self.assertEqual(message, self._status_tip())
+        self.assertEqual(message, self._told())
 
-    def test_a_message_stays_until_it_can_have_been_read(self):
-        """The covers drawn again once books came in said what they hold
-        at once, in place of the message saying how the adding went."""
+    def test_a_message_lies_on_the_covers_and_goes_after_a_while(self):
+        """Messages were said in the status bar, which fullscreen hides,
+        for five seconds in place of the line on the books.  They lie on
+        the covers, at the middle of their bottom, and move none; the
+        line on the books stays in the status bar."""
         dialog = self._open_all()
-        dialog.set_status_message('Added 3 books.')
+        content = dialog._message_revealer.get_parent().get_child()
+        covers = content.compute_bounds(self.window)[1]
+        dialog.tell('Added 3 books.')
         dialog.update_info([])
-        self.assertEqual('Added 3 books.', self._status())
+        pump()
+        self.assertEqual('Added 3 books.', self._told())
+        self.assertEqual(dialog._info, self._said())
+        self.assertEqual(covers.get_y(), content.compute_bounds(
+            self.window)[1].get_y())
+        self.assertTrue(wait_for(
+            lambda: dialog._message_revealer.get_child_revealed()))
+        shown = dialog._message_revealer.get_child().compute_bounds(
+            self.window)[1]
+        middle = shown.get_x() + shown.get_width() / 2
+        self.assertAlmostEqual(covers.get_x() + covers.get_width() / 2,
+                               middle, delta=1)
+        self.assertLess(covers.get_y() + covers.get_height() / 2,
+                        shown.get_y())
+        self.assertIsNotNone(dialog._message_held)
         dialog._message_over()
-        self.assertNotEqual('Added 3 books.', self._status())
-        dialog.update_info([])
-        self.assertNotEqual('Added 3 books.', self._status())
+        self.assertTrue(wait_for(lambda: not self._told()))
+
+    def test_an_error_stays_until_it_is_closed(self):
+        dialog = self._open_all()
+        dialog.tell_error('Could not change the library.')
+        pump()
+        self.assertIsNone(dialog._message_held)
+        self.assertEqual('Could not change the library.', self._told())
+        close, = [widget for widget in descendants(
+            dialog._message_revealer) if isinstance(widget, Gtk.Button)]
+        self.assertEqual('Close', close.get_tooltip_text())
+        close.emit('clicked')
+        self.assertTrue(wait_for(lambda: not self._told()))
 
     def _said(self):
         """What the status bar shows in place of its fields, or None
@@ -303,7 +336,7 @@ class LibraryDialogTest(_LibraryWindowTest):
         with unittest.mock.patch.object(backend_types._WatchList,
                                         'scan_for_new_files'):
             self._open()
-        self.assertEqual('Scanning for new books…', self._said())
+        self.assertEqual('Scanning for new books…', self._told())
 
     def test_a_message_said_while_it_is_hidden_waits_for_its_showing(self):
         """A watched folder's scan that ended while the pages had their
@@ -311,16 +344,16 @@ class LibraryDialogTest(_LibraryWindowTest):
         never said."""
         library = self._open()
         self.window.toggle_library()
-        library.set_status_message('Added 3 books.')
-        self.assertNotEqual('Added 3 books.', self._said())
+        library.tell('Added 3 books.')
+        self.assertNotEqual('Added 3 books.', self._told())
         self._open()
-        self.assertEqual('Added 3 books.', self._said())
+        self.assertEqual('Added 3 books.', self._told())
 
     def test_a_message_seen_does_not_outlast_the_library_hidden(self):
         """Hidden and shown again, the library showed its line, and kept
         it while the message it no longer showed was held."""
         library = self._open()
-        library.set_status_message('Added 3 books.')
+        library.tell('Added 3 books.')
         self.window.toggle_library()
         self._open()
         with unittest.mock.patch.object(library, '_describe',
@@ -629,7 +662,7 @@ class LibraryDialogTest(_LibraryWindowTest):
         dialog.add_books([damaged])
         pump()
         self.assertIn('Could not add 1 book to the library: bad.cbz',
-                      self._status())
+                      self._told())
 
     def test_a_closed_library_is_not_told_about_books_filed_later(self):
         """The cover view stayed subscribed to the backend, which outlives
@@ -988,12 +1021,12 @@ class FolderWatchTest(_LibraryWindowTest):
         self.assertEqual(
             "Added new book 'good.cbz' from folder '%s'. Could not add 1 "
             "book to the library: bad.cbz" % folder,
-            self._status().strip())
+            self._told().strip())
         dialog._new_files_found([damaged], entry)
         dialog._scan_finished()
         pump()
         self.assertEqual('Could not add 1 book to the library: bad.cbz',
-                         self._status().strip())
+                         self._told().strip())
 
     def test_a_scan_of_two_folders_says_what_both_found_at_once(self):
         """Each folder walked was told in turn, each message replacing the
@@ -1016,7 +1049,7 @@ class FolderWatchTest(_LibraryWindowTest):
                 raise PermissionError(13, 'Permission denied', third)
             return real(entry, filelist, stop)
 
-        dialog.set_status_message('')
+        dialog._end_message()
         with unittest.mock.patch.object(
                 backend_types._WatchListEntry, 'get_new_files', unlisted), \
                 self.assertLogs('mcomix', 'ERROR'):
@@ -1025,7 +1058,7 @@ class FolderWatchTest(_LibraryWindowTest):
                                      seconds=20))
         self.assertEqual(
             "Added new book 'new.cbz' from folder '%s'. Could not read "
-            "folder '%s'." % (first, third), self._status().strip())
+            "folder '%s'." % (first, third), self._told().strip())
 
     def test_a_book_that_cannot_be_added_is_passed_over_until_it_changes(self):
         folder = self._watched()
@@ -1037,11 +1070,11 @@ class FolderWatchTest(_LibraryWindowTest):
         watchlist.add_directory(folder)
 
         def scanned():
-            dialog.set_status_message('')
+            dialog._end_message()
             watchlist.scan_for_new_files()
             self.assertTrue(wait_for(
-                lambda: self._status().strip(), seconds=10))
-            return self._status().strip()
+                lambda: self._told().strip(), seconds=10))
+            return self._told().strip()
 
         refused = 'Could not add 1 book to the library: bad.cbz'
         self.assertEqual(refused, scanned())
@@ -1484,7 +1517,7 @@ class ReadOnlyLibraryTest(_OneBookTest):
                 'attempt to write a readonly database'))
 
     def _status(self):
-        return self._status_tip()
+        return self._told()
 
     def test_a_book_not_removed_says_so_and_stays(self):
         book = self._item().uid
@@ -2814,7 +2847,7 @@ class OpenWithTest(_OneBookTest):
         pump()
         self._popup()
         self.area._popup_actions.activate_action('open-with-0', None)
-        self.assertIn('no such program', self._status())
+        self.assertIn('no such program', self._told())
 
 
 class AddBooksTest(_LibraryWindowTest):
@@ -2964,7 +2997,7 @@ class NewBooksMessageTest(MComixTest):
             def add_books(self, paths, collection):
                 return len(paths), []
 
-            def set_status_message(self, message):
+            def tell(self, message, error=False):
                 self.message = message
 
             def _follow_and_remove(self, filelist, entry):
@@ -3038,7 +3071,7 @@ class AddCollectionTest(_LibraryWindowTest):
         dialog.backend.add_collection('Shelf')
         self._add('Shelf')
         self.assertEqual(['Shelf'], self._names(dialog))
-        self.assertIn('already exists', self._status())
+        self.assertIn('already exists', self._told())
 
 
 class CollectionMenuTest(_LibraryWindowTest):
@@ -3075,7 +3108,7 @@ class CollectionMenuTest(_LibraryWindowTest):
         self.assertIsNone(dialog.backend.get_book_by_path(other))
         self.assertIsNotNone(dialog.backend.get_book_by_path(path))
         self.assertEqual('Joined 1 book with the book of its file.',
-                         self._status_tip())
+                         self._told())
         # Once joined, nothing is left to ask about.
         dialog.collection_area._clean_collection()
         self.assertEqual([], prompts_over(dialog.window))
@@ -3097,7 +3130,7 @@ class CollectionMenuTest(_LibraryWindowTest):
         self.assertEqual(
             'Removed 0 books from the library. Kept 1 book whose folder'
             ' is not there, as on a drive not connected.',
-            self._status_tip())
+            self._told())
 
     def test_renaming_takes_the_name_without_its_spaces(self):
         dialog = self._open()
@@ -3113,7 +3146,7 @@ class CollectionMenuTest(_LibraryWindowTest):
         box = self._id(dialog, 'Box')
         dialog.collection_area._rename_answered(Response.OK, box, 'Shelf')
         self.assertEqual('Box', dialog.backend.get_collection_name(box))
-        self.assertIn('already exists', self._status())
+        self.assertIn('already exists', self._told())
 
     def test_a_collection_name_is_shown_as_typed_whatever_it_holds(self):
         # The tree's names are Pango markup: one that holds markup's own
@@ -3137,7 +3170,7 @@ class CollectionMenuTest(_LibraryWindowTest):
                                         return_value=False):
             dialog.collection_area._duplicate_collection()
         self.assertIn('Could not duplicate collection.',
-                      self._status())
+                      self._told())
 
 
 class RelocateBooksTest(_LibraryWindowTest):
@@ -3247,7 +3280,7 @@ class RelocateBooksTest(_LibraryWindowTest):
         self.assertEqual(book.id, backend.get_book_by_path(new_a).id)
         self.assertIsNotNone(backend.get_book_by_path(new_b))
         self.assertEqual([book.id], backend.get_books_in_collection(shelf))
-        self.assertIn('Books relocated: 2', self._status())
+        self.assertIn('Books relocated: 2', self._told())
         self.assertEqual([new_b],
                          [bookmark._path for bookmark in store.get_bookmarks()])
         self.assertTrue(page_marks.marked(new_a, 'p02.jpg', page_marks.SKIP))
