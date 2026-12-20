@@ -377,7 +377,9 @@ class EditPanel(page_panel.PagePanel):
         return self.import_files(copies, position)
 
     def ask_import(self) -> None:
-        """Ask for files to add to the archive, over the editor."""
+        """Ask for files to add to the archive, over the editor; the
+        images go after the last page selected, as a paste does, or at
+        the end."""
         # The comment files have a filter of their own: the dialog
         # takes them as it takes images (_importable()), but the
         # chooser held only image filters, and so no way to pick one.
@@ -386,7 +388,8 @@ class EditPanel(page_panel.PagePanel):
                                     prefs['comment extensions'])
         filters = file_dialogs.format_filters(images=True)
         file_dialogs.ask(self._window, file_dialogs.OPEN,
-                         self.import_files,
+                         lambda paths: self.import_files(
+                             paths, self._image_area.insertion_point()),
                          filters=filters[:1] + [comments] + filters[1:])
 
     def load_original_files(self) -> bool:

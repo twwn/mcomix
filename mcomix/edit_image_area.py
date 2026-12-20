@@ -238,7 +238,10 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         it shows is what it holds now.  An entry already made for a page
         is kept, with the thumbnail it has, so a page that has only moved,
         or comes back by an undo, is not made again.  The pages picked
-        out here stay picked out, by their files.
+        out here stay picked out, by their files; pages added, by an
+        import, a paste, a drop or an undo, are picked out instead and
+        scrolled to; and where those picked out are gone, the page now in
+        the place of the first of them is picked out, for the next Delete.
         """
         pages = self._window.imagehandler.get_image_files()
         names = self._window.file_actions.page_names()
@@ -270,6 +273,20 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         self._name_entries(items, names, {id(item) for item in shown})
         self._grid.set_items(items)
         self.select_paths(picked)
+        # A grid that showed nothing is being filled, not changed.
+        if not shown:
+            return
+        before = {item.uid for item in shown}
+        added = [position for position, item in enumerate(items)
+                 if item.uid not in before]
+        if added:
+            self._grid.select_positions(added)
+            self._grid.scroll_to(added[0], Gtk.ListScrollFlags.NONE, None)
+        elif picked and items and not self._grid.get_selected_positions():
+            gone = set(picked)
+            first = min(position for position, item in enumerate(shown)
+                        if item.uid in gone)
+            self._grid.select_positions([min(first, len(items) - 1)])
 
     def _name_entries(self, items: list[thumbnail_list.ThumbnailItem],
                       names: dict[str, str],
@@ -371,12 +388,17 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             Gdk.ContentProvider.new_for_value(Gdk.FileList.new_from_list(
                 [Gio.File.new_for_path(path) for path in paths])))
 
+    def insertion_point(self) -> int:
+        """Where pages pasted or imported go: after the last page
+        selected, or at the end where none is."""
+        selected = self._grid.get_selected_positions()
+        return max(selected) + 1 if selected \
+            else self._grid.model.get_n_items()
+
     def _paste(self, *args: object) -> None:
         """Add the files on the clipboard, or the picture, after the
         last page selected, or at the end where none is."""
-        selected = self._grid.get_selected_positions()
-        position = max(selected) + 1 if selected \
-            else self._grid.model.get_n_items()
+        position = self.insertion_point()
         clipboard = widgets.display().get_clipboard()
         formats = clipboard.get_formats()
         if formats.contain_gtype(Gdk.FileList):

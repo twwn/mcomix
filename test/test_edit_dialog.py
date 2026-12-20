@@ -1947,21 +1947,55 @@ class EditArchiveTest(MComixTest):
         self.panel.undo()
         self.assertEqual(self._pages(), before)
 
-    def test_an_import_is_one_change_however_many_files_it_added(self):
-        self._load()
-        pages = self._pages()
+    def _png_copies(self, *names):
+        """Copies of a PNG in the temporary folder, under <names>."""
         added = []
-        for name in ('imported-1.png', 'imported-2.png'):
+        for name in names:
             path = os.path.join(self.tmp_dir, name)
             with open(get_testfile_path('images', '03-PNG-RGB.png'), 'rb') \
                     as source, open(path, 'wb') as copy:
                 copy.write(source.read())
             added.append(path)
+        return added
+
+    def test_an_import_is_one_change_however_many_files_it_added(self):
+        self._load()
+        pages = self._pages()
+        added = self._png_copies('imported-1.png', 'imported-2.png')
         self.panel.import_files(added)
         self.assertEqual(self._pages(), pages + added)
 
         self.assertTrue(self.panel.undo())
         self.assertEqual(self._pages(), pages)
+
+    def test_import_adds_after_the_selection_and_picks_out_what_it_added(self):
+        """Import added at the end whatever was picked out, while Paste
+        adds after it; and neither picked out the pages it added."""
+        self._load()
+        pages = self._pages()
+        added = self._png_copies('imported-1.png', 'imported-2.png')
+        area = self.panel._image_area
+        area._grid.select_only(0)
+        with unittest.mock.patch.object(
+                edit_panel.file_dialogs, 'ask',
+                lambda parent, kind, chosen, **options: chosen(added)):
+            self.panel.ask_import()
+        self.assertEqual(pages[:1] + added + pages[1:], self._pages())
+        self.assertEqual(added, area.selected_paths())
+
+    def test_delete_picks_out_the_page_that_takes_the_place(self):
+        """After Delete the grid picked out the pages it had just taken
+        out, which is none, so a second Delete did nothing."""
+        self._load()
+        area = self.panel._image_area
+        pages = self._pages()
+        self.assertGreater(len(pages), 3, 'the fixture has too few pages')
+        area._grid.select_only(1)
+        area._remove_pages()
+        self.assertEqual([pages[2]], area.selected_paths())
+        area._grid.select_only(len(pages) - 2)
+        area._remove_pages()
+        self.assertEqual([pages[-2]], area.selected_paths())
 
     def test_importing_nothing_is_not_a_change_to_undo(self):
         self._load()
@@ -2290,19 +2324,21 @@ class EditArchiveTest(MComixTest):
 
     def test_import_asks_for_images(self):
         imported = []
-        with unittest.mock.patch.object(self.panel, 'import_files',
-                                        imported.append):
+        with unittest.mock.patch.object(
+                self.panel, 'import_files',
+                lambda paths, position=None: imported.append(paths)):
             self.panel.ask_import()
             pump()
-        chooser = file_dialog_standing()
-        self.assertEqual('open', chooser.kind)
-        self.assertIsNone(chooser.title)
-        self.assertEqual(['All images', 'Comment files'],
-                         [each.get_name() for each in chooser.filters[:2]])
-        # Absolute on every system: Windows reads "/a.jpg" as "\\a.jpg".
-        paths = [os.path.join(self.tmp_dir, name)
-                 for name in ('a.jpg', 'b.png')]
-        chooser.files_chosen(paths)
+            chooser = file_dialog_standing()
+            self.assertEqual('open', chooser.kind)
+            self.assertIsNone(chooser.title)
+            self.assertEqual(
+                ['All images', 'Comment files'],
+                [each.get_name() for each in chooser.filters[:2]])
+            # Absolute on every system: Windows reads "/a.jpg" as "\\a.jpg".
+            paths = [os.path.join(self.tmp_dir, name)
+                     for name in ('a.jpg', 'b.png')]
+            chooser.files_chosen(paths)
         self.assertEqual([paths], imported)
 
 

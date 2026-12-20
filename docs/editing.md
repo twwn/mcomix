@@ -40,10 +40,10 @@ The archive on disk is untouched until the changes are written.
 
 - "Images" shows the pages as thumbnails, each with its file name under it, cut to the thumbnail's width; the whole name is in the tooltip. Drag them into another order, or with the keyboard: Ctrl+Home and Ctrl+End move the selected pages to the first or last place, Ctrl+Left and Ctrl+Right one place earlier or later in the book, and Ctrl+Up and Ctrl+Down one row of thumbnails up or down, as many places as a row holds at the window's width. With several pages selected, a drag from one of them moves them all, in their order. Hold a dragged page near the top or bottom edge to scroll.
 - "Comment files" lists the text files that came with them.
-- "Remove from archive", in either list's right-click menu, or Delete, takes out what is selected.
+- "Remove from archive", in either list's right-click menu, or Delete, takes out what is selected; the page that takes the place of the first one removed is selected next. Pages added, by Import, Paste, a drop or an undo, are selected and scrolled to.
 - "Rename page…" or F2 names the selected page, pasted or dropped in pages too; "Rename file…" or F2 names a comment file, when it is the only one picked out.
 - "Save page as…" in the page's right-click menu saves a copy of the selected page to a file of its own.
-- "Import" adds images and comment files from disk. It is also "Import…" in the page grid's right-click menu.
+- "Import" adds images and comment files from disk, the images after the last page selected, as Paste does, or at the end. It is also "Import…" in the page grid's right-click menu.
 - A page dragged out of "Images" is copied to where it is dropped: another MComix's archive editor, or a file manager. With several pages selected, a drag from one of them takes them all.
 - Hold Shift as you drop to move the pages instead: they leave this book, and Undo puts them back.
 - "Copy pages" (CTRL+C), in the page's right-click menu, puts the selected pages on the clipboard as files.
