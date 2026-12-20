@@ -146,6 +146,31 @@ Free up space | Make pages smaller without loss…, Shrink oversized pages…, R
 Page on screen | Skip this page, Show this page alone, Cover in the library, Save rotation to file, Remove bookmark, Delete page: what the page's right-click menu does, for the page on screen
 Edit | Undo all, Put back pages picked out (Escape also puts them back)
 
+## The archive editor
+
+The editor (CTRL+E) uses the main window's keys for its commands, so a key changed in the Shortcuts tab changes in the editor too. Its menus show the keys.
+
+Editor command | Default key | Takes the key of
+---------------|-------------|-----------------
+Rename the selected page or comment file | F2 | Rename page
+Remove what is selected | Delete, KeyPadDelete | Delete the page or the file
+Copy the selected pages, as files | CTRL+C | Copy the page
+Save the selected page as… | CTRL+SHIFT+S | Save currently opened image
+Undo, Redo | CTRL+Z; CTRL+Y, CTRL+SHIFT+Z | Undo, Redo
+Undo all | none | Undo all
+
+These keys are the editor's own and cannot be changed:
+
+Editor command | Key
+---------------|----
+Paste after the selected page | CTRL+V
+Select all pages | CTRL+A
+Move the focus without changing the selection; add the focused page to it | CTRL+arrow keys; CTRL+Space
+Move the selected pages one place, one row, to the start or to the end | ALT+Left or ALT+Right, ALT+Up or ALT+Down, ALT+Home, ALT+End
+Show the focused page in the main window and close the editor | Return, KeyPadEnter
+Open the menu of the list with the focus | Menu, SHIFT+F10
+Close the editor | Escape
+
 ## Changing keys
 
 - The preferences' Shortcuts tab lists every function by group, with a column per key. The groups follow the menu bar, File first, and are open. The field above the list narrows it to the functions whose name or key holds what you type.
