@@ -189,20 +189,18 @@ class CommentAreaTest(MComixTest):
         self.area._remove_file()
         self.assertEqual(self.area.get_file_listing(), self.paths)
 
-    def test_delete_removes_the_selected_comment(self):
+    def test_the_window_s_delete_removes_the_selected_comment(self):
+        """Delete, or whatever key the preferences give the window's
+        Delete, removes the file selected: the key is the window's, and
+        the list hands it on rather than answer it itself."""
         self.area.fetch_comments()
         self.area._list.select_only(0)
-        self.assertEqual(
-            self.area._key_press(None, Gdk.KEY_Delete, 0, 0),
-            Gdk.EVENT_STOP)
-        self.assertEqual(self.area.get_file_listing(), self.paths[1:])
-
-    def test_the_keypad_delete_removes_it_too(self):
-        self.area.fetch_comments()
-        self.area._list.select_only(0)
-        self.assertEqual(
-            self.area._key_press(None, Gdk.KEY_KP_Delete, 0, 0),
-            Gdk.EVENT_STOP)
+        for keyval in (Gdk.KEY_Delete, Gdk.KEY_KP_Delete):
+            self.assertEqual(
+                self.area._key_press(None, keyval, 0, 0),
+                Gdk.EVENT_PROPAGATE)
+        self.assertEqual(self.area.get_file_listing(), self.paths)
+        self.assertTrue(self.area.answer_key('delete'))
         self.assertEqual(self.area.get_file_listing(), self.paths[1:])
 
     # -- Renaming a comment file ------------------------------------------
@@ -275,13 +273,19 @@ class CommentAreaTest(MComixTest):
                          ['one.txt', 'two.txt', 'three.txt'])
         self.assertEqual(self.book.changes, 0)
 
-    def test_f2_asks_for_a_name(self):
+    def test_the_window_s_rename_asks_for_a_name(self):
+        """F2, the window's Rename page, renames the file selected; other
+        window keys are not the list's."""
         self.area.fetch_comments()
         self.area._list.select_only(0)
         with unittest.mock.patch.object(self.area, '_rename_file') as asked:
             self.assertEqual(
                 self.area._key_press(None, Gdk.KEY_F2, 0, 0),
-                Gdk.EVENT_STOP)
+                Gdk.EVENT_PROPAGATE)
+            asked.assert_not_called()
+            self.assertTrue(self.area.answer_key('rename_page'))
+            self.assertFalse(self.area.answer_key('copy_page'))
+            self.assertFalse(self.area.answer_key(None))
         asked.assert_called_once_with()
 
     def test_another_key_is_left_to_whoever_wants_it(self):

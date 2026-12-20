@@ -59,10 +59,9 @@ class EditPanel(page_panel.PagePanel):
 
     #: The key actions that do nothing while the editor has the pages'
     #: place: those of the greyed entries, and the keys that turn and
-    #: scroll the page on screen (page_panel.COVERED_WAITS).  Delete, F2
-    #: and CTRL+C are the editor's own keys for its pages.  The window's
-    #: undo keys do not wait: they take back the editor's changes, which
-    #: are the book's.
+    #: scroll the page on screen (page_panel.COVERED_WAITS), but for those
+    #: take_action() answers in the editor.  The window's undo keys do not
+    #: wait: they take back the editor's changes, which are the book's.
     waits = page_panel.COVERED_WAITS | page_panel.keys_of(greys)
 
     def __init__(self, window: "main.MainWindow") -> None:
@@ -155,14 +154,13 @@ class EditPanel(page_panel.PagePanel):
         # panel's so that a key goes to them before the panel hands what is
         # left to the window: GTK runs a widget's own controllers in an
         # order of its own, and Escape left fullscreen as well.
+        # Undo, Undo all and Redo are not among them: the window's keys
+        # for them reach the editor's changes, which are the book's, and
+        # follow a key given them in the preferences.
         shortcuts = Gtk.ShortcutController()
-        for accelerator, name in (('<Control>z', 'undo'),
-                                  ('<Control>y', 'redo'),
-                                  ('<Control><Shift>z', 'redo'),
-                                  ('Escape', 'close')):
-            shortcuts.add_shortcut(Gtk.Shortcut.new(
-                Gtk.ShortcutTrigger.parse_string(accelerator),
-                Gtk.NamedAction.new('editor.' + name)))
+        shortcuts.add_shortcut(Gtk.Shortcut.new(
+            Gtk.ShortcutTrigger.parse_string('Escape'),
+            Gtk.NamedAction.new('editor.close')))
         notebook.add_controller(shortcuts)
 
     def release(self) -> None:
@@ -194,6 +192,17 @@ class EditPanel(page_panel.PagePanel):
             action = self._actions.lookup_action(name)
             assert isinstance(action, Gio.SimpleAction)
             action.set_enabled(enabled)
+
+    def take_action(self, action: str | None) -> bool:
+        """The window's keys for renaming, deleting, copying and saving
+        the page on screen do the same to what is selected in the list on
+        show: F2, Delete, CTRL+C and CTRL+SHIFT+S, or whatever keys the
+        preferences give those commands."""
+        area = self._notebook.get_nth_page(self._notebook.get_current_page())
+        if isinstance(area, (edit_image_area._ImageArea,
+                             edit_comment_area._CommentArea)):
+            return area.answer_key(action)
+        return False
 
     def take_keyboard(self) -> None:
         """Put the keyboard on the page list as the editor opens.  The

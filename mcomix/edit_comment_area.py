@@ -256,12 +256,23 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
 
     def _key_press(self, controller: Gtk.EventControllerKey, keyval: int,
                    keycode: int, state: Gdk.ModifierType) -> bool:
-        """Handle key presses on the area: the keys of the list of
-        pages beside it."""
-        if widgets.list_key(
-                keyval, state, self._remove_file, self._rename_file,
-                self._popup):
+        """Handle key presses on the area: the menu keys, as in the list
+        of pages beside it.  Renaming and removing are the window's keys
+        (answer_key())."""
+        if widgets.menu_key(keyval, state):
+            self._popup()
             return Gdk.EVENT_STOP
         return Gdk.EVENT_PROPAGATE
+
+    def answer_key(self, action: str | None) -> bool:
+        """Rename or remove the files selected on the window's keys for
+        renaming and deleting the page on screen, F2 and Delete or the
+        keys the preferences give them; whether <action> was one."""
+        command = {'rename_page': self._rename_file,
+                   'delete': self._remove_file}.get(action or '')
+        if command is None:
+            return False
+        command()
+        return True
 
 # vim: expandtab:sw=4:ts=4

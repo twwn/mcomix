@@ -611,27 +611,36 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
                    keycode: int, state: Gdk.ModifierType) -> bool:
         """Handle key presses on the thumbnail area.
 
-        F2 is the rename the list's own menu offers: one page, the one
-        selected.  The menu names what the keyboard can do with the
-        pages, and was reachable with the pointer alone; from the
-        keyboard it opens at the corner of the view, which has no
-        position of its own to open at.  CTRL+C and CTRL+V copy and
-        paste pages, as the menu's Copy and Paste do.
+        The menu names what the keyboard can do with the pages, and was
+        reachable with the pointer alone; from the keyboard it opens at
+        the corner of the view, which has no position of its own to open
+        at.  CTRL+V pastes pages, as the menu's Paste does: the window
+        has no Paste whose key it could follow.  Renaming, removing,
+        copying and saving pages are the window's keys (answer_key()).
         """
         if state & Gdk.ModifierType.CONTROL_MASK and not state & (
-                Gdk.ModifierType.SHIFT_MASK | Gdk.ModifierType.ALT_MASK):
-            key = Gdk.keyval_to_lower(keyval)
-            if key == Gdk.KEY_c:
-                self._copy_pages()
-                return Gdk.EVENT_STOP
-            if key == Gdk.KEY_v:
-                self._paste()
-                return Gdk.EVENT_STOP
-        if widgets.list_key(
-                keyval, state, self._remove_pages, self._rename_page,
-                self._popup):
+                Gdk.ModifierType.SHIFT_MASK | Gdk.ModifierType.ALT_MASK) \
+                and Gdk.keyval_to_lower(keyval) == Gdk.KEY_v:
+            self._paste()
+            return Gdk.EVENT_STOP
+        if widgets.menu_key(keyval, state):
+            self._popup()
             return Gdk.EVENT_STOP
         return Gdk.EVENT_PROPAGATE
+
+    def answer_key(self, action: str | None) -> bool:
+        """Do to the pages selected what the window's key action <action>
+        does to the page on screen, if it is one this list has: Rename
+        page, Delete, Copy page and Save page as, by whatever keys the
+        preferences give them; whether it was."""
+        command = {'rename_page': self._rename_page,
+                   'delete': self._remove_pages,
+                   'copy_page': self._copy_pages,
+                   'extract_page': self._save_page}.get(action or '')
+        if command is None:
+            return False
+        command()
+        return True
 
     def _move_key(self, controller: Gtk.EventControllerKey | None,
                   keyval: int, keycode: int,

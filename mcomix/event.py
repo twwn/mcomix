@@ -662,9 +662,12 @@ class EventHandler:
                 # image's.
                 pass
             else:
+                # A panel takes its own share of the window's keys first,
+                # those that would otherwise wait while it is shown: the
+                # archive editor's Delete removes its pages, not the book.
                 action = manager.action_for((accel_keyval, modifiers))
-                if (action not in self._window.panels_wait()
-                        and not self._window.panels_take(action)):
+                if (not self._window.panels_take(action)
+                        and action not in self._window.panels_wait()):
                     manager.execute((accel_keyval, modifiers))
 
         # ----------------------------------------------------------------

@@ -20,7 +20,7 @@ from . import (MComixTest, MainWindowLaterTest, children, closing_offers,
                descendants, label_texts, get_testfile_path, hold_open, prompts_over, pump,
                file_dialog_standing, key_typed, take_activation_from,
                drawn_page, wait_for, windows_refusal)
-from .test_key_press import bindings_recorded
+from .test_key_press import _Controller, bindings_recorded
 
 from mcomix import archive_packer
 from mcomix import archive_tools
@@ -719,24 +719,14 @@ class EditArchiveTest(MComixTest):
 
     # -- Taking a change back ---------------------------------------------
 
-    def _shortcut(self, accelerator):
-        """The editor's Gtk.Shortcut for <accelerator>, if it has one."""
-        wanted = Gtk.ShortcutTrigger.parse_string(accelerator).to_string()
-        for controller in self.panel._notebook.observe_controllers():
-            if not isinstance(controller, Gtk.ShortcutController):
-                continue
-            for index in range(controller.get_n_items()):
-                shortcut = controller.get_item(index)
-                if shortcut.get_trigger().to_string() == wanted:
-                    return shortcut
-        return None
-
     def _press(self, accelerator):
-        """Do what pressing <accelerator> in the editor does."""
-        shortcut = self._shortcut(accelerator)
-        self.assertIsNotNone(shortcut, '%s is not bound' % accelerator)
-        return shortcut.get_action().activate(
-            Gtk.ShortcutActionFlags(0), self.panel._notebook, None)
+        """Press <accelerator> in the editor, as the panel hands the
+        window a key nothing in it took: the editor's keys for its pages
+        and its changes are the window's."""
+        _parsed, keyval, state = Gtk.accelerator_parse(accelerator)
+        keycode, typed = key_typed(self.window, keyval, state)
+        self.window.event_handler.shortcut_key_press(
+            _Controller(), typed, keycode, state)
 
     def _save_as_chooser(self):
         """Answer the editor with Save as; the chooser that opens."""
@@ -1658,7 +1648,6 @@ class EditArchiveTest(MComixTest):
     def _copy_selected(self):
         """CTRL+C over the pages selected; the paths it put on the
         clipboard."""
-        area = self.panel._image_area
         clipboard, patched = self._clipboard()
         listed = []
         made = Gdk.FileList.new_from_list
@@ -1670,8 +1659,7 @@ class EditArchiveTest(MComixTest):
         # PyGObject cannot read a value back out of a provider.
         with patched, unittest.mock.patch.object(
                 Gdk.FileList, 'new_from_list', new_from_list):
-            self.assertEqual(Gdk.EVENT_STOP, area._key_press(
-                None, Gdk.KEY_c, 0, Gdk.ModifierType.CONTROL_MASK))
+            self._press('<Control>c')
         self.assertTrue(clipboard.content.ref_formats().contain_gtype(
             Gdk.FileList))
         copied, = listed
@@ -1792,9 +1780,7 @@ class EditArchiveTest(MComixTest):
         area = self.panel._image_area
         area._grid.select_only(0)
         with unittest.mock.patch.object(area, '_rename_page') as asked:
-            self.assertEqual(
-                area._key_press(None, Gdk.KEY_F2, 0, Gdk.ModifierType(0)),
-                Gdk.EVENT_STOP)
+            self._press('F2')
         asked.assert_called_once_with()
 
     def test_a_right_click_on_a_page_picks_it_and_opens_the_menu(self):
@@ -1885,21 +1871,52 @@ class EditArchiveTest(MComixTest):
         self.assertFalse(area._popup_menu.get_visible())
 
     def _assert_the_key_removes_the_first_page(self, key):
-        """<key> on the page list, the first page selected, is handled
-        and takes that page out."""
+        """<key> on the page list, the first page selected, takes that
+        page out, and the book stays open."""
         self._load()
         before = self._pages()
         area = self.panel._image_area
         area._grid.select_only(0)
-        self.assertEqual(Gdk.EVENT_STOP, area._key_press(
-            None, key, 0, Gdk.ModifierType(0)))
+        book = self.window.filehandler.get_path_to_base()
+        self._press(key)
+        pump()
         self.assertEqual(before[1:], self._pages())
+        self.assertEqual(book, self.window.filehandler.get_path_to_base())
+        self.assertTrue(os.path.exists(book), 'the book was deleted')
 
     def test_the_delete_key_takes_the_selected_pages_out(self):
-        self._assert_the_key_removes_the_first_page(Gdk.KEY_Delete)
+        self._assert_the_key_removes_the_first_page('Delete')
 
     def test_the_keypad_delete_removes_the_page_too(self):
-        self._assert_the_key_removes_the_first_page(Gdk.KEY_KP_Delete)
+        self._assert_the_key_removes_the_first_page('KP_Delete')
+
+    def test_the_editor_s_keys_follow_the_preferences(self):
+        """The editor's keys for its pages and changes were its own:
+        a key given Undo, Rename page or Delete in the preferences did
+        nothing there, and the old one went on working.  They are the
+        window's keys for the same commands now."""
+        self._load()
+        before = self._pages()
+        manager = keybindings.keybinding_manager(self.window)
+        manager.edit_accel('delete', 'r', 'Delete')
+        manager.edit_accel('undo', '<Control>u', '<Control>z')
+        manager.edit_accel('rename_page', 'F6', 'F2')
+        area = self.panel._image_area
+        area._grid.select_only(0)
+        self._press('Delete')
+        self.assertEqual(before, self._pages(), 'the old Delete removed')
+        self._press('r')
+        self.assertEqual(before[1:], self._pages())
+        self._press('<Control>z')
+        self.assertEqual(before[1:], self._pages(), 'the old undo undid')
+        self._press('<Control>u')
+        self.assertEqual(before, self._pages())
+        area._grid.select_only(0)
+        with unittest.mock.patch.object(area, '_rename_page') as asked:
+            self._press('F2')
+            asked.assert_not_called()
+            self._press('F6')
+        asked.assert_called_once_with()
 
     def test_with_nothing_or_two_selected_there_is_nothing_to_act_on(self):
         """Removing needs a page picked out, and renaming exactly one."""
