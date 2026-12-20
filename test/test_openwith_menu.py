@@ -18,6 +18,10 @@ class _StubWindow(Gtk.Window):
         super().__init__()
         self.filehandler = StubFileHandler()
 
+    def panels_grey(self):
+        """No panel over the pages greys anything here."""
+        return frozenset()
+
     @callback.Callback
     def page_changed(self):
         """What the editor binds to, to re-test the selected command."""

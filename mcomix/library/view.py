@@ -55,32 +55,21 @@ SEARCH_DELAY_MS = 300
 #: comes back, in seconds.
 MESSAGE_SECONDS = 5
 
-#: The key actions that do nothing while the library has the place of a
-#: book's pages, and the actions greyed then: those of the archive
-#: editor, which takes that place the same way.
-_MID_READ_WAITS = frozenset((
-    *('%s_page%s' % (way, kind)
-      for way in ('next', 'previous')
-      for kind in ('', '_singlestep', '_dynamic', '_singlestep_dynamic',
-                   '_ff', '_ff_dynamic')),
-    'first_page', 'last_page', 'go_to', 'go_back', 'go_forward',
-    'random_page', 'slideshow',
-    *('scroll_%s' % where
-      for where in ('down', 'up', 'left', 'right', 'middle',
-                    'left_bottom', 'middle_bottom', 'right_bottom',
-                    'left_middle', 'right_middle',
-                    'left_top', 'middle_top', 'right_top')),
-    'smart_scroll_down', 'smart_scroll_up',
-    'rotate_90', 'rotate_180', 'rotate_270', 'flip_horiz', 'flip_vert',
-    'keep_transformation', 'enhance_image',
-    'skip_page', 'page_alone', 'library_cover', 'write_turn',
-    'delete', 'delete_permanently', 'rename_page', 'copy_page',
-    'osd_panel', 'popup_menu'))
-_MID_READ_GREYS = frozenset((
-    'next_page', 'previous_page', 'first_page', 'last_page', 'go_to',
-    'go_back', 'go_forward', 'slideshow', 'rotate_90', 'rotate_180',
-    'rotate_270', 'flip_horiz', 'flip_vert', 'keep_transformation',
-    'enhance_image'))
+#: The window's actions greyed while the library has the place of a
+#: book's pages: what acts on the page out of sight, as under the
+#: archive editor (page_panel.COVERED_GREYS), and what acts on the book
+#: out of sight - its Properties and comments, Rename archive, Open
+#: with, Open containing folder and Free up space - whose like the
+#: covers' menu has for the books selected.
+_MID_READ_GREYS = page_panel.COVERED_GREYS | frozenset((
+    'properties', 'comments', 'rename_book', 'menu_open_with',
+    'menu_open_with_popup', 'open_containing_folder',
+    'open_containing_folder_popup', 'store_webp', 'shrink_pages',
+    'repack_book', 'menu_free_space'))
+#: The key actions that do nothing then: the greyed entries', and the
+#: keys that turn and scroll the page on screen.
+_MID_READ_WAITS = (page_panel.COVERED_WAITS
+                   | page_panel.keys_of(_MID_READ_GREYS))
 
 
 @functools.cache

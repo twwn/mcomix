@@ -72,8 +72,8 @@ class OpenWithMenu:
 
         self._construct_menu()
 
-        self._window.filehandler.file_opened += self._set_sensitivity
-        self._window.filehandler.file_closed += self._set_sensitivity
+        self._window.filehandler.file_opened += self.update_sensitivity
+        self._window.filehandler.file_closed += self.update_sensitivity
         self._openwith_manager.set_commands += self._construct_menu
 
     def release(self) -> None:
@@ -95,12 +95,14 @@ class OpenWithMenu:
         editing.append(_('_Edit commands'), '%s.edit' % self.ACTION_PREFIX)
         self.model.append_section(None, editing)
 
-        self._set_sensitivity()
+        self.update_sensitivity()
 
-    def _set_sensitivity(self, *args: object) -> None:
-        """ Enables or disables the commands depending on files being loaded. """
+    def update_sensitivity(self, *args: object) -> None:
+        """Offer the commands while a book is open and on screen: not
+        while the library hides it (library/view.py)."""
         widgets.simple_action(self._actions, 'run').set_enabled(
-            self._window.filehandler.file_loaded)
+            self._window.filehandler.file_loaded
+            and 'menu_open_with' not in self._window.panels_grey())
 
     def _run_command(self, action: Gio.SimpleAction,
                      target: GLib.Variant) -> None:

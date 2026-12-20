@@ -10,12 +10,55 @@ import weakref
 
 from gi.repository import Gdk, Gtk
 
+from mcomix import keybindings
 from mcomix import widgets
 
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from mcomix import main
+
+
+#: The window's actions on the page on screen or on its file, which a
+#: panel that takes the pages' place greys: they would turn, transform,
+#: copy, save, print, delete or move what is out of sight, or magnify
+#: it or invert its colours.  Delete and CTRL+C are the panels' own keys
+#: for what they select, so the window's entries that show those keys
+#: would act on the hidden page in their name.  The Move to submenus
+#: grey their entries (move_menu.MoveToMenu).
+COVERED_GREYS = frozenset((
+    'next_page', 'previous_page', 'first_page', 'last_page', 'go_to',
+    'go_back', 'go_forward', 'slideshow', 'rotate_90', 'rotate_180',
+    'rotate_270', 'flip_horiz', 'flip_vert', 'keep_transformation',
+    'enhance_image', 'copy_page', 'extract_page', 'print_page', 'delete',
+    'delete_permanently', 'menu_move_to', 'menu_move_to_popup', 'lens',
+    'invert_color'))
+
+
+
+def keys_of(actions: frozenset[str]) -> frozenset[str]:
+    """Those of the window's <actions> that have a key of their own: a
+    submenu has none."""
+    return actions & keybindings.BINDING_INFO.keys()
+
+
+#: The key actions that do nothing while a panel has the pages' place:
+#: those of the entries COVERED_GREYS greys, and the keys that turn and
+#: scroll the page on screen, open its menu or lay its details over it.
+COVERED_WAITS = keys_of(COVERED_GREYS) | frozenset((
+    *('%s_page%s' % (way, kind)
+      for way in ('next', 'previous')
+      for kind in ('', '_singlestep', '_dynamic', '_singlestep_dynamic',
+                   '_ff', '_ff_dynamic')),
+    'random_page',
+    *('scroll_%s' % where
+      for where in ('down', 'up', 'left', 'right', 'middle',
+                    'left_bottom', 'middle_bottom', 'right_bottom',
+                    'left_middle', 'right_middle',
+                    'left_top', 'middle_top', 'right_top')),
+    'smart_scroll_down', 'smart_scroll_up',
+    'skip_page', 'page_alone', 'library_cover', 'write_turn',
+    'rename_page', 'osd_panel', 'popup_menu'))
 
 
 class PagePanel(Gtk.Box, widgets.Releasable):

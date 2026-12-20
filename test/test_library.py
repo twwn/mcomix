@@ -474,6 +474,33 @@ class LibraryDialogTest(_LibraryWindowTest):
                 self.assertIsNone(self._shown())
                 self.assertTrue(self.window.filehandler.file_loaded)
 
+    def test_what_acts_on_the_book_out_of_sight_greys_under_the_library(self):
+        """File and Edit stayed live on the book under the covers: Delete
+        and CTRL+C, which over the covers act on the selected books, Save
+        page as, Print, Properties, Rename archive, Open with, Open
+        containing folder, and Move to, which moved the book out of sight
+        without a question.  They come back with the pages."""
+        self._open()
+        action = self.window.actiongroup.get_action
+        ui = self.window.uimanager
+        greyed = ('copy_page', 'extract_page', 'print_page', 'delete',
+                  'delete_permanently', 'lens', 'invert_color',
+                  'properties', 'rename_book', 'open_containing_folder')
+        for name in greyed:
+            self.assertFalse(action(name).get_sensitive(), name)
+        for group, name in ((ui.move_to._actions, 'move'),
+                            (ui._openwith._actions, 'run')):
+            self.assertFalse(
+                widgets.simple_action(group, name).get_enabled(), name)
+        self.window.leave_library()
+        pump()
+        for name in greyed:
+            self.assertTrue(action(name).get_sensitive(), name)
+        for group, name in ((ui.move_to._actions, 'move'),
+                            (ui._openwith._actions, 'run')):
+            self.assertTrue(
+                widgets.simple_action(group, name).get_enabled(), name)
+
     def test_library_again_over_a_book_gives_the_pages_back(self):
         library = self._open()
         self.assertTrue(self.window.panel_has_keyboard())

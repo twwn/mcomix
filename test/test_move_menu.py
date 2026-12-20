@@ -56,6 +56,10 @@ class _StubWindow(Gtk.Window):
         self.imagehandler = _StubImageHandler()
         self.file_actions = _StubFileActions()
 
+    def panels_grey(self):
+        """No panel over the pages greys anything here."""
+        return frozenset()
+
     @property
     def moved_to(self):
         return self.file_actions.moved_to

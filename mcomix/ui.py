@@ -957,6 +957,12 @@ class MainUI:
             and 'save_book' not in self._window.panels_grey()
             and self._window.file_actions.has_unsaved_changes())
 
+    #: The actions offered at all times but while a panel over the pages
+    #: greys them (page_panel.COVERED_GREYS and the panels' own).
+    _GREYED_ONLY_BY_PANELS = ('lens', 'invert_color', 'zoom_in', 'zoom_out',
+                              'zoom_original', 'menu_move_to',
+                              'menu_open_with')
+
     def set_sensitivities(self) -> None:
         """Sets the main UI's widget's sensitivities appropriately."""
         general = ('properties',
@@ -1057,6 +1063,16 @@ class MainUI:
         self.set_history_sensitivities()
 
         self.bookmarks.set_sensitive(general_sensitive)
+
+        # What a panel over the pages greys is greyed whatever the rest
+        # above made of it, and what nothing above sets is offered again
+        # once no panel greys it.
+        for name in self._GREYED_ONLY_BY_PANELS:
+            self._actions.get_action(name).set_sensitive(name not in greyed)
+        for name in greyed:
+            self._actions.get_action(name).set_sensitive(False)
+        self.move_to.update_sensitivity()
+        self._openwith.update_sensitivity()
 
     def set_history_sensitivities(self) -> None:
         """Offer Back and Forward only where there is a page to go to,

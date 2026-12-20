@@ -200,6 +200,31 @@ class EditArchiveTest(MComixTest):
         self.assertFalse(self.window.actiongroup.get_action('go_back')
                          .get_sensitive(), 'Back is offered under the editor')
 
+    def test_what_acts_on_the_page_out_of_sight_greys_under_the_editor(self):
+        """Edit > Copy and File > Delete showed CTRL+C and Delete, the
+        editor's keys for its pages, and copied or deleted the page out of
+        sight; Save page as, Print, the lens, zoom and Invert stayed on it
+        too, Move to moved it, and Rename archive and Free up space
+        renamed or rewrote the archive under the editor's unsaved
+        changes.  What is about the book being edited stays offered, and
+        the rest comes back as the editor closes."""
+        self._editing_from_page_3()
+        action = self.window.actiongroup.get_action
+        moves = self.window.uimanager.move_to._actions
+        greyed = ('copy_page', 'extract_page', 'print_page', 'delete',
+                  'delete_permanently', 'lens', 'invert_color', 'zoom_in',
+                  'zoom_out', 'zoom_original', 'rename_book')
+        for name in greyed:
+            self.assertFalse(action(name).get_sensitive(), name)
+        self.assertFalse(widgets.simple_action(moves, 'move').get_enabled())
+        for name in ('properties', 'open_containing_folder', 'close'):
+            self.assertTrue(action(name).get_sensitive(), name)
+        self.window.hide_editor()
+        pump()
+        for name in greyed:
+            self.assertTrue(action(name).get_sensitive(), name)
+        self.assertTrue(widgets.simple_action(moves, 'move').get_enabled())
+
     def test_every_greyed_entry_s_key_waits_under_the_editor(self):
         """The keys that wait are the greyed entries' and keys the window
         knows: a name of either list that the other lacks is one that

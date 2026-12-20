@@ -137,13 +137,14 @@ class _MoveMenu:
         chooser.append(_('Other folder…'), '%s.other' % self.ACTION_PREFIX)
         self.model.append_section(None, chooser)
 
-        self._set_sensitivity()
+        self.update_sensitivity()
 
     def update(self) -> None:
         """Offer what can be moved now, and where to."""
         self._rebuild()
 
-    def _set_sensitivity(self, *args: object) -> None:
+    def update_sensitivity(self, *args: object) -> None:
+        """Offer the entries while there is something to move."""
         can_move = self._can_move()
         for name in ('move', 'other'):
             widgets.simple_action(self._actions, name).set_enabled(can_move)
@@ -225,8 +226,10 @@ class MoveToMenu(_MoveMenu):
         return [current] if current else []
 
     def _can_move(self) -> bool:
-        # Not until a file is open.
-        return self._window.filehandler.file_loaded
+        # Not until a file is open, nor while a panel over the pages,
+        # such as the library, hides it (page_panel.COVERED_GREYS).
+        return (self._window.filehandler.file_loaded
+                and 'menu_move_to' not in self._window.panels_grey())
 
     def _move(self, directory: str) -> None:
         self._window.file_actions.move_current_file(directory)

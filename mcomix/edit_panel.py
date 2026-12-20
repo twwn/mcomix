@@ -43,41 +43,25 @@ class EditPanel(page_panel.PagePanel):
     of what it holds of a book that has closed.
     """
 
-    #: What waits while the editor has the pages' place: turning and
-    #: transforming the pages, and Back and Forward.  Their keys wait too
-    #: (waits below).  The window's undo does not: the editor's changes
-    #: are the book's, on the one stack.
-    greys = frozenset((
-        'next_page', 'previous_page', 'first_page', 'last_page', 'go_to',
-        'go_back', 'go_forward', 'slideshow', 'rotate_90', 'rotate_180',
-        'rotate_270', 'flip_horiz', 'flip_vert', 'keep_transformation',
-        'enhance_image'))
+    #: What waits while the editor has the pages' place: what acts on
+    #: the page out of sight (page_panel.COVERED_GREYS), zooming it, and
+    #: what renames or rewrites the archive under the editor's unsaved
+    #: changes - Rename archive and Free up space.  Their keys wait too
+    #: (waits below).  What is about the book being edited stays: its
+    #: Properties and comments, Open with, Open containing folder, and
+    #: Save, which writes the editor's changes.  So does the window's
+    #: undo: the editor's changes are the book's, on the one stack.
+    greys = page_panel.COVERED_GREYS | frozenset((
+        'zoom_in', 'zoom_out', 'zoom_original', 'rename_book',
+        'store_webp', 'shrink_pages', 'repack_book', 'menu_free_space'))
 
     #: The key actions that do nothing while the editor has the pages'
-    #: place.  What they would act on is under the panel: they turn,
-    #: scroll and transform the page on screen, open its menu or lay the
-    #: page's details over it.  Delete, F2 and CTRL+C are the editor's own
-    #: keys for its pages, so the window's actions on the page on screen
-    #: wait as well.  The window's undo keys do not: they take back the
-    #: editor's changes, which are the book's.
-    waits = frozenset((
-        *('%s_page%s' % (way, kind)
-          for way in ('next', 'previous')
-          for kind in ('', '_singlestep', '_dynamic', '_singlestep_dynamic',
-                       '_ff', '_ff_dynamic')),
-        'first_page', 'last_page', 'go_to', 'go_back', 'go_forward',
-        'random_page', 'slideshow',
-        *('scroll_%s' % where
-          for where in ('down', 'up', 'left', 'right', 'middle',
-                        'left_bottom', 'middle_bottom', 'right_bottom',
-                        'left_middle', 'right_middle',
-                        'left_top', 'middle_top', 'right_top')),
-        'smart_scroll_down', 'smart_scroll_up',
-        'rotate_90', 'rotate_180', 'rotate_270', 'flip_horiz', 'flip_vert',
-        'keep_transformation', 'enhance_image',
-        'skip_page', 'page_alone', 'library_cover', 'write_turn',
-        'delete', 'delete_permanently', 'rename_page', 'copy_page',
-        'osd_panel', 'popup_menu'))
+    #: place: those of the greyed entries, and the keys that turn and
+    #: scroll the page on screen (page_panel.COVERED_WAITS).  Delete, F2
+    #: and CTRL+C are the editor's own keys for its pages.  The window's
+    #: undo keys do not wait: they take back the editor's changes, which
+    #: are the book's.
+    waits = page_panel.COVERED_WAITS | page_panel.keys_of(greys)
 
     def __init__(self, window: "main.MainWindow") -> None:
         super().__init__(window)
