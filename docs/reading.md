@@ -285,7 +285,7 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 - By default it scrolls 50 pixels every three seconds.
 - A delay of 0.05 seconds with a step of 1 pixel scrolls smoothly. Both are preferences.
 - While it runs, MComix asks the desktop to keep the screen on: on Windows, and on Linux through the desktop portal, in the Flatpak too.
-- Closing the book ends it, and so does the end of the last book it can go on to.
+- Closing the book ends it, and so do the end of the last book it can go on to and the library or the archive editor taking the pages' place.
 
 ## Enhancing the image
 

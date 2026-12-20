@@ -7,7 +7,20 @@ from gi.repository import GLib, Gtk
 from . import MComixTest, NORMAL_ZIP, pump, wait_for
 
 from mcomix import message_dialog
+from mcomix import page_panel
 from mcomix.preferences import prefs
+
+
+class _Covering(page_panel.PagePanel):
+
+    """A panel in the pages' place."""
+
+
+class _Floating(page_panel.PagePanel):
+
+    """A panel that leaves the pages in view."""
+
+    covers_pages = False
 
 
 class SlideshowTest(MComixTest):
@@ -65,6 +78,22 @@ class SlideshowTest(MComixTest):
         self.assertTrue(wait_for(lambda: self.window.filehandler.file_loaded))
         self.assertFalse(self.slideshow.is_running())
         self.assertNotIn('SLIDESHOW', self.window.get_title())
+
+    def test_a_panel_in_the_pages_place_ends_it(self):
+        """It went on turning the pages under the library or the
+        archive editor, whose toggle and key were held back there, so
+        nothing could stop it; walking on into the next book under the
+        editor closed the book being edited."""
+        self.action.set_active(True)
+        self.window.show_panel(_Covering)
+        self.assertFalse(self.slideshow.is_running())
+        self.assertFalse(self.action.get_active())
+        self.assertFalse(self.slideshow._screen.is_held())
+
+    def test_a_panel_beside_the_pages_leaves_it_going(self):
+        self.action.set_active(True)
+        self.window.show_panel(_Floating)
+        self.assertTrue(self.slideshow.is_running())
 
     def test_a_book_opened_over_the_last_keeps_it_going(self):
         """Which is how it goes on to the next book."""

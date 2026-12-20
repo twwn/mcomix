@@ -1275,7 +1275,11 @@ class MainWindow(Gtk.Window):
     def show_panel(self, kind: type[_PanelT]) -> _PanelT:
         """Show the panel of <kind> over the pages, made the first time
         and kept, hidden, between showings, and answer it.  A panel that
-        takes the pages' place hides the panels shown before it."""
+        takes the pages' place hides the panels shown before it, and ends
+        a slideshow: the panel holds back its toggle and its key, so
+        nothing could stop it turning pages out of sight, and walking on
+        into the next book under the archive editor closed the book
+        being edited."""
         panel = self.built_panel(kind)
         if panel is None:
             panel = kind(self)
@@ -1287,6 +1291,7 @@ class MainWindow(Gtk.Window):
         if panel.covers_pages:
             for other in self._shown_panels():
                 self._hide(other)
+            self.slideshow.stop()
         panel.opened()
         panel.set_visible(True)
         panel.take_keyboard()
