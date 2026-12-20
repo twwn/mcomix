@@ -104,6 +104,12 @@ class EditPanel(page_panel.PagePanel):
             pgettext('archive editor', '_Close'))
         self._save_button = Gtk.Button.new_with_mnemonic(
             pgettext('archive editor', 'Save _As…'))
+        # Writes the book as File > Save does, over its own archive: the
+        # editor's edits are in the book at once, and this is what keeps
+        # them.  Greyed while there is nothing to write.
+        self._write_button = Gtk.Button.new_with_mnemonic(
+            pgettext('archive editor', '_Save'))
+        self._write_button.add_css_class('suggested-action')
         ends = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         ends.set_margin_end(6)
         # What the editor does as a whole, for its buttons, its keys and
@@ -113,6 +119,7 @@ class EditPanel(page_panel.PagePanel):
         for name, done in (('import', self.ask_import),
                            ('close', self.close),
                            ('save-as', self.save_as),
+                           ('save', self._save),
                            ('undo', self.undo),
                            ('undo-all', self.undo_all),
                            ('redo', self.redo)):
@@ -124,6 +131,7 @@ class EditPanel(page_panel.PagePanel):
         self._import_button.set_action_name('editor.import')
         self._close_button.set_action_name('editor.close')
         self._save_button.set_action_name('editor.save-as')
+        self._write_button.set_action_name('editor.save')
         # Undo, Undo all and Redo: the page list and the comment list name
         # them in their menus, but the editor showed no control that did.
         # Their keys, Ctrl+Z and Ctrl+Y, are the same actions.
@@ -137,6 +145,7 @@ class EditPanel(page_panel.PagePanel):
         widgets.pack(ends, self._history_button, False, False, 0)
         widgets.pack(ends, self._close_button, False, False, 0)
         widgets.pack(ends, self._save_button, False, False, 0)
+        widgets.pack(ends, self._write_button, False, False, 0)
 
         notebook = Gtk.Notebook()
         widgets.set_border(notebook, 6)
@@ -175,6 +184,17 @@ class EditPanel(page_panel.PagePanel):
         while self._notebook.get_n_pages():
             self._notebook.remove_page(-1)
 
+    def _save(self) -> None:
+        """Save: write the book over its archive, as File > Save does."""
+        self._window.file_actions.save_book()
+
+    def unwritten_changed(self) -> None:
+        """Grey Save unless the book has changes its archive does not
+        hold and can be written back to take them."""
+        action = self._actions.lookup_action('save')
+        assert isinstance(action, Gio.SimpleAction)
+        action.set_enabled(self._window.file_actions.has_unsaved_changes())
+
     def take_keyboard(self) -> None:
         """Put the keyboard on the page list as the editor opens.  The
         panel's keys, Escape among them, reach it only while the focus is
@@ -187,6 +207,7 @@ class EditPanel(page_panel.PagePanel):
         list, and Undo all counts the changes the book has now as the
         window's."""
         self._changes_before = self._window.file_actions.undo_count()
+        self.unwritten_changed()
         self._notebook.set_current_page(0)
         self._image_area.opened()
         self._comment_area.opened()

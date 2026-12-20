@@ -73,7 +73,8 @@ class EditArchiveTest(MComixTest):
 
     def test_the_buttons_share_the_tab_row(self):
         """The buttons sit in the tab row, not in a row of their own: Import,
-        which closes nothing, at its start, and Close and Save As at its end.
+        which closes nothing, at its start, and Close, Save As and Save at
+        its end.
         There is no Apply: the book takes the editor's changes as they are
         made."""
         notebook = self.panel._notebook
@@ -83,7 +84,7 @@ class EditArchiveTest(MComixTest):
         ends = notebook.get_action_widget(Gtk.PackType.END)
         labels = [child.get_label() for child in children(ends)
                   if isinstance(child, Gtk.Button)]
-        self.assertEqual(['_Close', 'Save _As…'], labels)
+        self.assertEqual(['_Close', 'Save _As…', '_Save'], labels)
         self.assertFalse(hasattr(self.panel, '_apply_button'))
 
     def test_a_popup_menu_closes_with_the_editor(self):
@@ -2389,6 +2390,27 @@ class SavedArchiveContentsTest(MainWindowLaterTest):
         edit_panel.open_editor(None, self.window)
         pump()
         self.panel = self.window.built_panel(edit_panel.EditPanel)
+
+    def test_save_in_the_row_writes_the_book_and_is_greyed_without_changes(
+            self):
+        """The editor's edits go into the book at once; Save, beside Save
+        As…, writes them over its archive as File > Save does."""
+        save = self.panel._actions.lookup_action('save')
+        self.panel.load_original_files()
+        pump()
+        self.assertFalse(save.get_enabled(), 'Save with nothing to write')
+        self.panel._image_area._grid.select_only(0)
+        self.panel._image_area._remove_pages()
+        pump()
+        self.assertTrue(save.get_enabled(), 'a change left Save greyed')
+        self.panel._write_button.emit('clicked')
+        pump()
+        with zipfile.ZipFile(self.source) as written:
+            pages = [name for name in written.namelist()
+                     if name.endswith('.png')
+                     and not os.path.basename(name).startswith('._')]
+        self.assertEqual(2, len(pages), written.namelist())
+        self.assertFalse(save.get_enabled(), 'Save stayed up once saved')
 
     def test_a_save_ends_with_a_picture_imported_from_another_drive(self):
         """On Windows os.path.relpath() raises ValueError for two paths
