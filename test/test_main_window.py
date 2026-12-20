@@ -25,7 +25,8 @@ from PIL import Image
 
 from . import (FileDialogStub, MComixTest, MainWindowLaterTest, NORMAL_ZIP,
                children,
-               close_a_main_window, copy_rar_set, descendants, drawn_page,
+               close_a_main_window, closing_offers, copy_rar_set, descendants,
+               drawn_page,
                encoded,
                fresh_bookmarks_store, get_testfile_path,
                held_by_another_process, hold_open, line_art_png, menu_keys,
@@ -2984,9 +2985,12 @@ class MainWindowTest(MComixTest):
     # -- Writing the book back over its archive ---------------------------
 
     def _save_prompts(self):
+        """The offer to write the book made at a change, and the
+        question asked before it closes."""
         return [window for window in prompts_over(self.window)
-                if window.dialog_id == message_dialog.RememberedDialog
-                .SAVE_EDITED_ARCHIVE]
+                if window.dialog_id in (
+                    message_dialog.RememberedDialog.SAVE_EDITED_ARCHIVE,
+                    message_dialog.RememberedDialog.SAVE_BEFORE_CLOSING)]
 
     def test_removing_a_page_asks_whether_to_write_the_archive_again(self):
         self._remove_second_page()
@@ -3557,17 +3561,40 @@ class MainWindowTest(MComixTest):
 
     # -- Closing a book whose changes have not been written ---------------
 
-    def _forget_stored_answer(self):
-        """Take back the remembered answer a test stored, which is
-        written into the preferences the whole process shares."""
-        prefs['stored dialog choices'].pop(
-            message_dialog.RememberedDialog.SAVE_EDITED_ARCHIVE, None)
+    #: The offer made at a change and the question asked before the
+    #: book closes, each remembered on its own.
+    _SAVE_QUESTIONS = (message_dialog.RememberedDialog.SAVE_EDITED_ARCHIVE,
+                       message_dialog.RememberedDialog.SAVE_BEFORE_CLOSING)
 
-    def _remember_answer(self, response):
-        prefs['stored dialog choices'][
-            message_dialog.RememberedDialog.SAVE_EDITED_ARCHIVE] = \
-            int(response)
+    def _forget_stored_answer(self):
+        """Take back the remembered answers a test stored, which are
+        written into the preferences the whole process shares."""
+        for question in self._SAVE_QUESTIONS:
+            prefs['stored dialog choices'].pop(question, None)
+
+    def _remember_answer(self, response, questions=_SAVE_QUESTIONS):
+        """Answer <questions>, both by default, for good."""
+        for question in questions:
+            prefs['stored dialog choices'][question] = int(response)
         self.addCleanup(self._forget_stored_answer)
+
+    def test_not_now_for_good_on_the_offer_still_asks_before_closing(self):
+        """The question before closing shared the offer's remembered
+        answer: "Do not ask again" on the offer's Not now closed the
+        book without writing its changes, and without a word."""
+        self._ready()
+        self._swap_the_first_two()
+        self._remember_answer(Response.NO, questions=(
+            message_dialog.RememberedDialog.SAVE_EDITED_ARCHIVE,))
+        self._close_prompts()
+        closed = []
+        self.window.file_actions.before_closing(lambda: closed.append(1))
+        self._pump()
+        try:
+            self.assertEqual([], closed, 'closed without asking')
+            self.assertEqual(1, len(closing_offers()))
+        finally:
+            self._close_prompts()
 
     def test_a_change_that_has_not_been_written_is_one_to_save(self):
         self._ready()

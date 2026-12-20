@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -1101,6 +1101,15 @@ msgstr "Iškart įrašyti archyvą iš naujo"
 
 msgid "Leave the archive as it is"
 msgstr "Palikti archyvą tokį, koks yra"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "Uždarant knygą su neįrašytais pakeitimais:"
+
+msgid "Write the archive"
+msgstr "Įrašyti archyvą"
+
+msgid "Close without writing"
+msgstr "Uždaryti neįrašius"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "Paliekant knygą su vis dar pasirinktais puslapiais:"

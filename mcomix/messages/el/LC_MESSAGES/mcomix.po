@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -1275,6 +1275,15 @@ msgstr "Εγγραφή του αρχείου ξανά αμέσως"
 
 msgid "Leave the archive as it is"
 msgstr "Να μείνει το αρχείο ως έχει"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "Κλείσιμο βιβλίου με αλλαγές που δεν έχουν εγγραφεί:"
+
+msgid "Write the archive"
+msgstr "Εγγραφή του αρχείου"
+
+msgid "Close without writing"
+msgstr "Κλείσιμο χωρίς εγγραφή"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "Έξοδος από βιβλίο με σελίδες ακόμη επιλεγμένες:"

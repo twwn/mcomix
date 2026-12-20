@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -1103,6 +1103,15 @@ msgstr "Riscrivere subito l'archivio"
 
 msgid "Leave the archive as it is"
 msgstr "Lasciare l'archivio com'è"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "Quando si chiude un libro con modifiche non scritte:"
+
+msgid "Write the archive"
+msgstr "Scrivere l'archivio"
+
+msgid "Close without writing"
+msgstr "Chiudere senza scrivere"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "Quando si lascia un libro con pagine ancora scelte:"

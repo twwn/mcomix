@@ -61,7 +61,7 @@ The archive on disk is untouched until the changes are written.
 
 - MComix offers to write the archive after any change made to the pages in the main window, and when a book with pages picked out is left.
 - A change not yet written, one made in the archive editor too, is offered on the way out: closing the book, opening another (also by turning past the last page), and quitting.
-- Each offer can be answered for good, and that answer also stands on the way out. Take it back under "Prompts answered for good" in the preferences.
+- Each offer can be answered for good. The question on the way out has an answer of its own, so "Not now" for good after a change still asks before a change is lost. Take either back under "Prompts answered for good" in the preferences.
 - Nothing is asked when every change was undone, when the book was saved after its last change, or when MComix deleted the archive.
 - An archive another program has written since the book was opened is not written over unasked: what that program changed would be lost. "Cancel" leaves it as it is, and on the way out keeps the book open.
 - A save that takes more than half a second shows its progress. "Cancel" leaves the archive on disk as it was and the changes to be written later; on the way out it also keeps the book open.

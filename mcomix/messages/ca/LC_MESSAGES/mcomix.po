@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -1291,6 +1291,15 @@ msgstr "Torna a escriure l'arxiu de seguida"
 
 msgid "Leave the archive as it is"
 msgstr "Deixa l'arxiu tal com és"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "En tancar un llibre amb canvis sense escriure:"
+
+msgid "Write the archive"
+msgstr "Escriu l'arxiu"
+
+msgid "Close without writing"
+msgstr "Tanca sense escriure"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "En deixar un llibre amb pàgines encara triades:"

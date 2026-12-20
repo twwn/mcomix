@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -1288,6 +1288,15 @@ msgstr "Langsung tulis ulang arsip"
 
 msgid "Leave the archive as it is"
 msgstr "Biarkan arsip apa adanya"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "Saat menutup buku yang perubahannya belum ditulis:"
+
+msgid "Write the archive"
+msgstr "Tulis arsip"
+
+msgid "Close without writing"
+msgstr "Tutup tanpa menulis"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "Saat meninggalkan buku dengan halaman yang masih dipilih:"

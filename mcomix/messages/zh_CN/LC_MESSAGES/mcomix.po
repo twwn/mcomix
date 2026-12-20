@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -1083,6 +1083,15 @@ msgstr "立即重新写入压缩包"
 
 msgid "Leave the archive as it is"
 msgstr "保持压缩包不变"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "关闭有未写入更改的书时："
+
+msgid "Write the archive"
+msgstr "写入压缩包"
+
+msgid "Close without writing"
+msgstr "不写入并关闭"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "在仍有选中页面时离开一本书："

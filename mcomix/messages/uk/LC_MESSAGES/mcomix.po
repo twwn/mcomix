@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -1097,6 +1097,15 @@ msgstr "Одразу записувати архів заново"
 
 msgid "Leave the archive as it is"
 msgstr "Залишати архів як є"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "При закритті книги з незаписаними змінами:"
+
+msgid "Write the archive"
+msgstr "Записати архів"
+
+msgid "Close without writing"
+msgstr "Закрити без запису"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "При виході з книги з ще вибраними сторінками:"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1271,6 +1271,15 @@ msgstr "Het archief meteen opnieuw schrijven"
 
 msgid "Leave the archive as it is"
 msgstr "Het archief laten zoals het is"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "Bij het sluiten van een boek met niet-geschreven wijzigingen:"
+
+msgid "Write the archive"
+msgstr "Het archief schrijven"
+
+msgid "Close without writing"
+msgstr "Sluiten zonder te schrijven"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "Bij het verlaten van een boek met nog gekozen pagina's:"

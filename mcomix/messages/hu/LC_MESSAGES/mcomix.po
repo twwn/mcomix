@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -1095,6 +1095,15 @@ msgstr "Az archívum azonnali újraírása"
 
 msgid "Leave the archive as it is"
 msgstr "Az archívum változatlanul hagyása"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "Nem kiírt módosításokat tartalmazó könyv bezárása:"
+
+msgid "Write the archive"
+msgstr "Az archívum kiírása"
+
+msgid "Close without writing"
+msgstr "Bezárás kiírás nélkül"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "Olyan könyv elhagyása, amelyben oldalak vannak kijelölve:"

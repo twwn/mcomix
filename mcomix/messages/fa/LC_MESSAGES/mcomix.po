@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -1262,6 +1262,15 @@ msgstr "بایگانی بی‌درنگ دوباره نوشته شود"
 
 msgid "Leave the archive as it is"
 msgstr "بایگانی همان‌طور که هست بماند"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "هنگام بستن کتابی که تغییرهایش نوشته نشده:"
+
+msgid "Write the archive"
+msgstr "بایگانی نوشته شود"
+
+msgid "Close without writing"
+msgstr "بستن بدون نوشتن"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "هنگام ترک کتابی که هنوز صفحه‌هایی در آن گزیده است:"

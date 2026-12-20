@@ -47,6 +47,7 @@ class RememberedDialog(StrEnum):
     REPLACE_EXISTING_BOOKMARK = 'replace-existing-bookmark'
     LIBRARY_REMOVE_BOOK_FROM_DISK = 'library-remove-book-from-disk'
     SAVE_EDITED_ARCHIVE = 'save-edited-archive'
+    SAVE_BEFORE_CLOSING = 'save-before-closing'
     REMOVE_PICKED_OUT_PAGES = 'remove-picked-out-pages'
     REMOVE_BOOKMARKS_OF_DELETED_FILE = 'remove-bookmarks-of-deleted-file'
 
@@ -87,6 +88,13 @@ REMEMBERED_DIALOGS = {
         _('Changing the pages of the book being read:'),
         ((_('Write the archive again at once'), Response.YES),
          (_('Leave the archive as it is'), Response.NO))),
+    # A question of its own: it shared the offer's answer, and a "Do not
+    # ask again" on the offer's Not now closed every edited book without
+    # writing it, and without a word.
+    RememberedDialog.SAVE_BEFORE_CLOSING: _Prompt(
+        _('Closing a book whose changes are not written:'),
+        ((_('Write the archive'), Response.YES),
+         (_('Close without writing'), Response.NO))),
     RememberedDialog.REMOVE_PICKED_OUT_PAGES: _Prompt(
         _('Leaving a book with pages still picked out:'),
         ((_('Remove them and write the archive'), Response.YES),

@@ -790,7 +790,7 @@ def closing_offers():
     from mcomix import message_dialog
     return [window for window in Gtk.Window.list_toplevels()
             if isinstance(window, message_dialog.MessageDialog)
-            and window.dialog_id == message_dialog.RememberedDialog.SAVE_EDITED_ARCHIVE]
+            and window.dialog_id == message_dialog.RememberedDialog.SAVE_BEFORE_CLOSING]
 
 
 def dismissed():

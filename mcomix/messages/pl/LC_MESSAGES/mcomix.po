@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -1310,6 +1310,15 @@ msgstr "Od razu zapisać archiwum ponownie"
 
 msgid "Leave the archive as it is"
 msgstr "Zostawić archiwum bez zmian"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "Podczas zamykania książki z niezapisanymi zmianami:"
+
+msgid "Write the archive"
+msgstr "Zapisać archiwum"
+
+msgid "Close without writing"
+msgstr "Zamknąć bez zapisywania"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "Podczas opuszczania książki z wciąż wybranymi stronami:"

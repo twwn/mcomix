@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -1301,6 +1301,15 @@ msgstr "Odmah ponovno zapisati arhiv"
 
 msgid "Leave the archive as it is"
 msgstr "Ostaviti arhiv kakav jest"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "Zatvaranje knjige s nezapisanim promjenama:"
+
+msgid "Write the archive"
+msgstr "Zapisati arhiv"
+
+msgid "Close without writing"
+msgstr "Zatvoriti bez zapisivanja"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "Napuštanje knjige s još odabranim stranicama:"

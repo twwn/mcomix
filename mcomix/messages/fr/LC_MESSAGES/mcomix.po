@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -1107,6 +1107,16 @@ msgstr "Réécrire l'archive aussitôt"
 
 msgid "Leave the archive as it is"
 msgstr "Laisser l'archive telle quelle"
+
+msgid "Closing a book whose changes are not written:"
+msgstr ""
+"Lors de la fermeture d'un livre dont les modifications ne sont pas écrites :"
+
+msgid "Write the archive"
+msgstr "Écrire l'archive"
+
+msgid "Close without writing"
+msgstr "Fermer sans écrire"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "En quittant un livre dont des pages sont encore sélectionnées :"

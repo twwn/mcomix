@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -1068,6 +1068,15 @@ msgstr "立即重新寫入壓縮檔"
 
 msgid "Leave the archive as it is"
 msgstr "保持壓縮檔不變"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "關閉有未寫入變更的書時："
+
+msgid "Write the archive"
+msgstr "寫入壓縮檔"
+
+msgid "Close without writing"
+msgstr "不寫入並關閉"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "在仍有選取頁面時離開一本書："

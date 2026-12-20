@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -1092,6 +1092,15 @@ msgstr "לכתוב את הארכיון מחדש מיד"
 
 msgid "Leave the archive as it is"
 msgstr "להשאיר את הארכיון כפי שהוא"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "בסגירת ספר ששינוייו לא נכתבו:"
+
+msgid "Write the archive"
+msgstr "לכתוב את הארכיון"
+
+msgid "Close without writing"
+msgstr "לסגור בלי לכתוב"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "ביציאה מספר שעדיין נבחרו בו עמודים:"

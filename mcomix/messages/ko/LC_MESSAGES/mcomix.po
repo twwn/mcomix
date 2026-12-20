@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -1073,6 +1073,15 @@ msgstr "압축 파일을 즉시 다시 쓰기"
 
 msgid "Leave the archive as it is"
 msgstr "압축 파일을 그대로 두기"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "변경을 쓰지 않은 책을 닫을 때:"
+
+msgid "Write the archive"
+msgstr "압축 파일 쓰기"
+
+msgid "Close without writing"
+msgstr "쓰지 않고 닫기"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "쪽을 선택한 채 책을 떠날 때:"

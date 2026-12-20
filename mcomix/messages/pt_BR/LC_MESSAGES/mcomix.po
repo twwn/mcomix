@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -1094,6 +1094,15 @@ msgstr "Gravar o arquivo novamente de imediato"
 
 msgid "Leave the archive as it is"
 msgstr "Deixar o arquivo como está"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "Ao fechar um livro com alterações não gravadas:"
+
+msgid "Write the archive"
+msgstr "Gravar o arquivo"
+
+msgid "Close without writing"
+msgstr "Fechar sem gravar"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "Ao sair de um livro com páginas ainda escolhidas:"

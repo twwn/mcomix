@@ -1081,7 +1081,7 @@ class FileActions:
         dialog = message_dialog.MessageDialog(
             self._window, modal=True, buttons=Gtk.ButtonsType.NONE)
         dialog.set_should_remember_choice(
-            message_dialog.RememberedDialog.SAVE_EDITED_ARCHIVE)
+            message_dialog.RememberedDialog.SAVE_BEFORE_CLOSING)
         dialog.set_text(
             _('Write "%s" again before closing it?') % os.path.basename(path),
             _('The book has changes that the archive on disk does not '

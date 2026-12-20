@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:58+0100\n"
+"POT-Creation-Date: 2026-12-20 16:11+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -1316,6 +1316,15 @@ msgstr "Skriv arkivet igen med detsamma"
 
 msgid "Leave the archive as it is"
 msgstr "Låt arkivet vara som det är"
+
+msgid "Closing a book whose changes are not written:"
+msgstr "När en bok med oskrivna ändringar stängs:"
+
+msgid "Write the archive"
+msgstr "Skriv arkivet"
+
+msgid "Close without writing"
+msgstr "Stäng utan att skriva"
 
 msgid "Leaving a book with pages still picked out:"
 msgstr "När en bok lämnas med sidor fortfarande valda:"
