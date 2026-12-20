@@ -946,6 +946,22 @@ class ViewSearchTest(_ViewWindowTest):
         self.assertTrue(wait_for(self.window.panel_has_keyboard))
         self.assertFalse(self.view.search_has_focus())
 
+    def test_closing_the_search_keeps_the_reading_state(self):
+        """Closing the search set the reading state back to all books, so
+        "Unread" could not stay on past a search: it stays, and the
+        covers' menu goes on showing it."""
+        self.view.activate_action('library.read-state',
+                                  GLib.Variant('s', 'unread'))
+        self.view.search()
+        self._search_for('tar')
+        self.view._search.emit('stop-search')
+        self.assertEqual('', self.view._search.get_text())
+        self.assertEqual(backend_types.ReadState.UNREAD, self.view.read_state)
+        self.assertEqual(backend_types.ReadState.UNREAD,
+                         self.view._read_state_chooser.get_value())
+        self.assertEqual('unread',
+                         self.view._read_state_action.get_state().get_string())
+
     def _drawings(self):
         """The list each drawing of the covers from now on adds its
         collection to."""

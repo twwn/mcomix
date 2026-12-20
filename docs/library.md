@@ -123,7 +123,7 @@ While no book is open, the main window shows the library.
 - It searches as soon as the typing pauses, or at once on Enter. Its clear button shows every book again.
 - CTRL+F opens the field in a bar above the covers, which moves them down while it is open. Typing over the covers opens it too, and searches for what is typed; keys with CTRL or ALT, the function keys, Escape, Enter and the arrows keep their meaning there.
 - Over "Recent" it looks among every book, and "Recent" comes back once the search is emptied.
-- The choice beside the field shows all books, or only the unread, started or finished ones. It holds together with the search, in every collection. "Reading state" in the covers' right-click menu is the same choice.
+- The choice beside the field shows all books, or only the unread, started or finished ones. It holds together with the search, in every collection, and stays when the field is closed. "Reading state" in the covers' right-click menu is the same choice.
 - A book left past its first page is started. One left on its last page is finished.
 
 ## Covers and what they show

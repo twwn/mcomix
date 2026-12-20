@@ -32,7 +32,7 @@ from mcomix import reading_directions
 from mcomix import status
 from mcomix import theme
 from mcomix import widgets
-from mcomix.i18n import _
+from mcomix.i18n import _, pgettext
 from mcomix.preferences import prefs
 from mcomix.library import add_progress_dialog as library_add_progress_dialog
 from mcomix.library import backend as library_backend
@@ -306,7 +306,9 @@ class LibraryView(page_panel.PagePanel):
         """The reading states the covers can be narrowed to, under the
         names the choice beside the search field and the covers' menu
         give them."""
-        return [(_('All books'), backend_types.ReadState.ANY),
+        # Not "All books", which is the name of a collection.
+        return [(pgettext('reading state', 'All'),
+                 backend_types.ReadState.ANY),
                 (_('Unread'), backend_types.ReadState.UNREAD),
                 (_('Started'), backend_types.ReadState.STARTED),
                 (_('Finished'), backend_types.ReadState.FINISHED)]
@@ -571,23 +573,22 @@ class LibraryView(page_panel.PagePanel):
     def _search_mode_changed(self, bar: Gtk.SearchBar,
                              _param: object) -> None:
         """Closed - by Escape or its button - the search lets go of its
-        text and its reading state, and the covers have the keyboard
-        again."""
+        text, and the covers have the keyboard again.  The reading state
+        stays, in every collection, as the covers' menu shows it: a
+        reader who wants the unread books alone wants them after a
+        search too."""
         if bar.get_search_mode():
             return
         # The field's text, or its close button, held the keyboard.
         focus = self.main_window.get_focus()
         refocus = focus is None or focus.is_ancestor(bar)
-        # Let go of first, so that the field and the chooser emptied
-        # find nothing changed: the covers are drawn once, and only if
-        # the search held anything back - drawn anew, they are scrolled
-        # to the top and none stays selected.
-        searching = (self.filter_string is not None
-                     or self.read_state != backend_types.ReadState.ANY)
+        # Let go of first, so that the field emptied finds nothing
+        # changed: the covers are drawn once, and only if the text held
+        # anything back - drawn anew, they are scrolled to the top and
+        # none stays selected.
+        searching = self.filter_string is not None
         self.filter_string = None
-        self.read_state = backend_types.ReadState.ANY
         self._search.set_text('')
-        self._read_state_chooser.set_value(backend_types.ReadState.ANY)
         if searching:
             self._filter_books()
         if refocus and self.book_area.get_visible():
