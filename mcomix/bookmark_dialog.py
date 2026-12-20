@@ -29,11 +29,22 @@ class _BookmarksDialog(Dialog):
         super().__init__(
             title=_('Edit bookmarks'), transient_for=window,
             destroy_with_parent=True)
-        self.add_buttons(_('C_lear bookmarks…'), constants.RESPONSE_CLEAR,
-                         _('_Remove'), constants.RESPONSE_REMOVE,
+        self.add_buttons(_('_Remove'), constants.RESPONSE_REMOVE,
+                         _('C_lear bookmarks…'), constants.RESPONSE_CLEAR,
                          _('_Close'), Response.CLOSE)
         clears = self.get_widget_for_response(constants.RESPONSE_CLEAR)
-        assert clears is not None
+        closes = self.get_widget_for_response(Response.CLOSE)
+        assert clears is not None and closes is not None
+        # The two that act on the list start the row, under the list's
+        # left edge, and Close ends it: Remove sat beside Close, where a
+        # press that missed Close took a bookmark out without asking.
+        # One row, so the list keeps its height.
+        self._button_row.set_halign(Gtk.Align.FILL)
+        self.put_in_button_row(Gtk.Box(hexpand=True), closes)
+        # The window has no border, so that the list reaches its edges;
+        # the row keeps off them as the note row above it does.
+        widgets.set_border(self._button_row, 6)
+        self._button_row.set_margin_top(0)
         clears.add_css_class('destructive-action')
         self._clear_button = clears
 
@@ -41,8 +52,7 @@ class _BookmarksDialog(Dialog):
 
         self.set_default_response(Response.CLOSE)
         # No margin around what the window holds, so that the list of
-        # bookmarks reaches its edges; the button row below the content
-        # area brings its own spacing.
+        # bookmarks reaches its edges.
         widgets.set_border(self, 0)
 
         scrolled = Gtk.ScrolledWindow()

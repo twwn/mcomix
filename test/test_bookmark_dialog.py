@@ -236,6 +236,23 @@ class BookmarksDialogTest(MComixTest):
     def _remove_button(self):
         return self.dialog.get_widget_for_response(constants.RESPONSE_REMOVE)
 
+    def test_the_list_buttons_stand_apart_from_close(self):
+        """Remove and Clear bookmarks start the row and Close ends it,
+        with the row's width between them: Remove sat beside Close, so a
+        press that missed Close took a bookmark out without asking."""
+        row = self.dialog._button_row
+        children = []
+        child = row.get_first_child()
+        while child is not None:
+            children.append(child)
+            child = child.get_next_sibling()
+        labels = [getattr(child, 'get_label', lambda: None)()
+                  for child in children]
+        self.assertEqual(['_Remove', 'C_lear bookmarks…', None, '_Close'],
+                         labels)
+        self.assertTrue(children[2].get_hexpand())
+        self.assertEqual(Gtk.Align.FILL, row.get_halign())
+
     def test_remove_is_insensitive_until_something_is_selected(self):
         """It answered a press with nothing at all, where the "open
         with" editor's Remove is insensitive until a row is picked."""
