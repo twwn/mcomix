@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:29+0100\n"
+"POT-Creation-Date: 2026-12-20 17:35+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -201,8 +201,8 @@ msgstr "Ta bort bokmärkena i \"%s\"?"
 msgid "! Callback %(function)r failed: %(error)s"
 msgstr "! Återanrop %(function)r misslyckades: %(error)s"
 
-msgid "New accelerator…"
-msgstr "Ny snabbtangent…"
+msgid "Press a key…"
+msgstr "Tryck på en tangent…"
 
 #
 # File: src/comment.py, line: 16
@@ -4311,6 +4311,9 @@ msgstr "Med underkataloger"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "New accelerator…"
+#~ msgstr "Ny snabbtangent…"
 
 #~ msgid "_Import"
 #~ msgstr "_Importera"

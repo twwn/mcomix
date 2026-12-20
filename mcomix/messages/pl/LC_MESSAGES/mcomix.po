@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:29+0100\n"
+"POT-Creation-Date: 2026-12-20 17:35+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -197,8 +197,8 @@ msgstr "Usunąć zakładki w „%s”?"
 msgid "! Callback %(function)r failed: %(error)s"
 msgstr "! Wywołanie zwrotne %(function)r nie powiodło się: %(error)s"
 
-msgid "New accelerator…"
-msgstr "Nowy skrót…"
+msgid "Press a key…"
+msgstr "Naciśnij klawisz…"
 
 #
 # File: src/comment.py, line: 16
@@ -4346,6 +4346,9 @@ msgstr "Z podkatalogami"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
+
+#~ msgid "New accelerator…"
+#~ msgstr "Nowy skrót…"
 
 #~ msgid "_Import"
 #~ msgstr "_Importuj"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:29+0100\n"
+"POT-Creation-Date: 2026-12-20 17:35+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -194,8 +194,8 @@ msgstr "Voleu suprimir els marcadors de «%s»?"
 msgid "! Callback %(function)r failed: %(error)s"
 msgstr "! Ha fallat la crida de retorn %(function)r: %(error)s"
 
-msgid "New accelerator…"
-msgstr "Drecera nova…"
+msgid "Press a key…"
+msgstr "Premeu una tecla…"
 
 #
 # File: src/comment.py, line: 16
@@ -4300,6 +4300,9 @@ msgstr "Amb subdirectoris"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#~ msgid "New accelerator…"
+#~ msgstr "Drecera nova…"
 
 #~ msgid "_Import"
 #~ msgstr "_Importa"

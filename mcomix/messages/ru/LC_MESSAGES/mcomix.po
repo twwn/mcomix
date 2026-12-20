@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:29+0100\n"
+"POT-Creation-Date: 2026-12-20 17:35+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -204,8 +204,8 @@ msgstr "Удалить закладки в «%s»?"
 msgid "! Callback %(function)r failed: %(error)s"
 msgstr "! Обратный вызов %(function)r завершился ошибкой: %(error)s"
 
-msgid "New accelerator…"
-msgstr "Новая комбинация клавиш…"
+msgid "Press a key…"
+msgstr "Нажмите клавишу…"
 
 #
 # File: src/comment.py, line: 16
@@ -4379,6 +4379,9 @@ msgstr "С подкаталогами"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#~ msgid "New accelerator…"
+#~ msgstr "Новая комбинация клавиш…"
 
 #~ msgid "_Import"
 #~ msgstr "_Импортировать"

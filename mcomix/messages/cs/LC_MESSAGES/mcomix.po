@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:29+0100\n"
+"POT-Creation-Date: 2026-12-20 17:35+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -194,8 +194,8 @@ msgstr "Smazat záložky v „%s“?"
 msgid "! Callback %(function)r failed: %(error)s"
 msgstr "! Zpětné volání %(function)r selhalo: %(error)s"
 
-msgid "New accelerator…"
-msgstr "Nová zkratka…"
+msgid "Press a key…"
+msgstr "Stiskněte klávesu…"
 
 #
 # File: src/comment.py, line: 16
@@ -4300,6 +4300,9 @@ msgstr "S podadresáři"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "New accelerator…"
+#~ msgstr "Nová zkratka…"
 
 #~ msgid "_Import"
 #~ msgstr "_Importovat"

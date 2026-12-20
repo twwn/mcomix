@@ -424,8 +424,9 @@ class ColumnListViewTest(MComixTest):
             cell._pressed(None, Gdk.KEY_b, 0, Gdk.ModifierType.CONTROL_MASK))
         cell.emit('clicked')
         self.assertEqual(self._caps(cell.label), [])
-        self.assertEqual(self._hint(cell.label),
-                         column_list._ASK_FOR_ONE_HINT)
+        # "New accelerator…" named the thing a reader has no word for,
+        # and not what to do.
+        self.assertEqual(self._hint(cell.label), 'Press a key…')
         # A modifier pressed on its own, on the way to a combination,
         # is no shortcut: it is swallowed and the cell goes on
         # waiting.
@@ -484,7 +485,7 @@ class ColumnListViewTest(MComixTest):
 
     def test_a_cell_left_waiting_for_a_shortcut_stops_waiting(self):
         """A cell clicked and then left - for another cell, or anywhere
-        else - went on showing "New accelerator..." in place of its
+        else - went on showing "Press a key…" in place of its
         shortcut, and the next key pressed when the focus came back to
         it became the shortcut.  A Gtk.CellRendererAccel stopped editing
         when the focus left it."""

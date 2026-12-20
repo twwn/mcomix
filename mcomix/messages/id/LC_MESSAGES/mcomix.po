@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:29+0100\n"
+"POT-Creation-Date: 2026-12-20 17:35+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -193,8 +193,8 @@ msgstr "Hapus bookmark dalam \"%s\"?"
 msgid "! Callback %(function)r failed: %(error)s"
 msgstr "! Panggilan balik %(function)r gagal: %(error)s"
 
-msgid "New accelerator…"
-msgstr "Pintasan baru…"
+msgid "Press a key…"
+msgstr "Tekan tombol…"
 
 #
 # File: src/comment.py, line: 16
@@ -4248,6 +4248,9 @@ msgstr "Dengan subdirektori"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "New accelerator…"
+#~ msgstr "Pintasan baru…"
 
 #~ msgid "_Import"
 #~ msgstr "_Impor"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:29+0100\n"
+"POT-Creation-Date: 2026-12-20 17:35+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -193,8 +193,8 @@ msgstr "Ukloniti oznake u „%s”?"
 msgid "! Callback %(function)r failed: %(error)s"
 msgstr "! Povratni poziv %(function)r nije uspio: %(error)s"
 
-msgid "New accelerator…"
-msgstr "Novi prečac…"
+msgid "Press a key…"
+msgstr "Pritisnite tipku…"
 
 #
 # File: src/comment.py, line: 16
@@ -4324,6 +4324,9 @@ msgstr "S poddirektorijima"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#~ msgid "New accelerator…"
+#~ msgstr "Novi prečac…"
 
 #~ msgid "_Import"
 #~ msgstr "_Uvezi"
