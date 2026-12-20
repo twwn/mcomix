@@ -10,7 +10,8 @@ import weakref
 from gi.repository import Gdk, Gio, GLib, Graphene, Gtk
 
 from . import (MainWindowLaterTest, collect_garbage, descendants,
-               get_testfile_path, key_typed, pump, visible_prompts, wait_for,
+               get_testfile_path, key_typed, menu_keys, pump, visible_prompts,
+               wait_for,
                wait_frames)
 from .test_key_press import _Controller, bindings_recorded
 
@@ -289,13 +290,18 @@ class LibraryViewTest(_ViewWindowTest):
         self.assertEqual([(Gdk.KEY_o, Gdk.ModifierType.CONTROL_MASK)],
                          executed)
 
-    def test_f9_shows_and_hides_the_collections_and_not_the_thumbnails(self):
-        """F9 is the window's key for its thumbnails, which the library
-        hides: over it, the key is the list of collections'."""
+    def _shown_without_its_sidebar(self):
+        """Show the library, holding a book, with its list of
+        collections hidden; answer it."""
         prefs['show library sidebar'] = False
         backend.LibraryBackend().add_book(self.books[0])
         self._window()
-        found = self._shown()
+        return self._shown()
+
+    def test_f9_shows_and_hides_the_collections_and_not_the_thumbnails(self):
+        """F9 is the window's key for its thumbnails, which the library
+        hides: over it, the key is the list of collections'."""
+        found = self._shown_without_its_sidebar()
         thumbnails = prefs['show thumbnails']
         press_over_library(self.window, Gdk.KEY_F9)
         self.assertTrue(found.collection_area.get_visible())
@@ -304,6 +310,28 @@ class LibraryViewTest(_ViewWindowTest):
         self.assertFalse(found.collection_area.get_visible())
         self.assertFalse(prefs['show library sidebar'])
         self.assertEqual(thumbnails, prefs['show thumbnails'])
+
+    def test_the_thumbnails_item_over_it_is_the_collections_too(self):
+        """View > Thumbnails, which shows F9 beside it, toggled the
+        hidden thumbnails' preference over the library, which the key
+        does not: the panel answered for the key only."""
+        found = self._shown_without_its_sidebar()
+        thumbnails = prefs['show thumbnails']
+        self.window.activate_action('win.thumbnails', None)
+        self.assertTrue(found.collection_area.get_visible())
+        self.assertEqual(thumbnails, prefs['show thumbnails'])
+        self.assertEqual(
+            thumbnails,
+            self.window.actiongroup.get_action('thumbnails').get_active())
+
+    def test_show_sidebar_shows_the_key_that_toggles_it(self):
+        self._window()
+        found = self._shown()
+        found._list_collections()
+        keys = menu_keys(found.book_area._book_menu.get_menu_model())
+        self.assertEqual(self.window.uimanager.accelerator('thumbnails'),
+                         keys.get('library.sidebar'))
+        self.assertIsNotNone(keys.get('library.sidebar'))
 
     def test_the_preference_turned_off_shows_nothing(self):
         prefs['show library without book'] = False

@@ -193,7 +193,7 @@ class LibraryView(page_panel.PagePanel):
         self.insert_action_group('library', actions)
         self._collections = Gio.Menu()
         self.book_area.add_view_items(
-            [Gio.MenuItem.new(_('Show sidebar'), 'library.sidebar'),
+            [self._sidebar_item(),
              Gio.MenuItem.new_submenu(_('Collection'), self._collections)],
             self._list_collections)
 
@@ -378,9 +378,18 @@ class LibraryView(page_panel.PagePanel):
         if self.collection_area.get_visible() and paned.get_position() > 0:
             prefs['library sidebar width'] = paned.get_position()
 
+    def _sidebar_item(self) -> Gio.MenuItem:
+        """Show sidebar, with the window's key for its thumbnails
+        beside it, which the library takes for the sidebar
+        (take_action())."""
+        return widgets.menu_item(
+            _('Show sidebar'), 'library.sidebar',
+            self.main_window.uimanager.accelerator('thumbnails'))
+
     def _list_collections(self) -> None:
         """Offer every collection the library has now, the one shown
-        ticked."""
+        ticked, and Show sidebar with the key it has now."""
+        self.book_area.replace_view_item(0, self._sidebar_item())
         self._collections.remove_all()
         entries = list(library_collection_area.built_in_collections())
         for collection in self.backend.get_all_collections():

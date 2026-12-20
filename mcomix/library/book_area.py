@@ -647,6 +647,12 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             self._view_menu.prepend_item(item)
         self._before_popup = before_popup
 
+    def replace_view_item(self, index: int, item: Gio.MenuItem) -> None:
+        """Put <item> in the place of the item add_view_items() offered
+        at <index>."""
+        self._view_menu.remove(index)
+        self._view_menu.insert_item(index, item)
+
     @staticmethod
     def _current_cover_size() -> int:
         """The cover size as the menu states it: 0 stands for "custom"."""

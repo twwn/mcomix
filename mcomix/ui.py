@@ -199,6 +199,10 @@ class Actions:
         self._stateful: set[str] = set()
         #: Tooltips, by label, for the status bar helper.
         self.tooltips: dict[str, str] = {}
+        #: Asked, with a toggle's name, whether something else answered
+        #: for its menu item, tool button or key (the window's panels:
+        #: MainWindow.panels_take()), before the toggle turns.
+        self.taken: Callable[[str], bool] = lambda name: False
 
     def get_action(self, name: str) -> Action:
         return self._by_name[name]
@@ -262,6 +266,7 @@ class Actions:
                 _gio_name(entry.name), None, GLib.Variant('b', False))
             action.connect('change-state', self._toggled,
                            entry.name, entry.callback)
+            action.connect('activate', self._toggle_activated, entry.name)
             self.group.add_action(action)
             self._remember(entry, action, stateful=True)
 
@@ -290,6 +295,20 @@ class Actions:
                                 callback: "_DataCallback[D]",
                                 user_data: D) -> None:
         callback(action, user_data)
+
+    def _toggle_activated(self, action: Gio.SimpleAction,
+                          parameter: "GLib.Variant | None",
+                          name: str) -> None:
+        """A toggle's menu item, tool button or key: turn it the other
+        way, as Gio does for a toggle with no handler of its own, unless
+        a panel over the pages answers for it.  Only the key asked the
+        panels before: over the library, View > Thumbnails toggled the
+        hidden thumbnails while F9 beside it toggled the collections."""
+        if self.taken(name):
+            return
+        state = action.get_state()
+        assert state is not None
+        action.change_state(GLib.Variant('b', not state.get_boolean()))
 
     def _toggled(self, action: Gio.SimpleAction, value: GLib.Variant,
                  name: str,
@@ -648,6 +667,7 @@ class MainUI:
             _Entry('library', 'mcomix-library', _('_Library…'), None, library_view.toggle)], window)
 
         self._window.insert_action_group(Actions.PREFIX, self._actions.group)
+        self._actions.taken = window.panels_take
 
         # The three menus whose contents change while the program runs
         # keep models of their own, spliced into the layouts below.
