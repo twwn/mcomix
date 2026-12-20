@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:17+0100\n"
+"POT-Creation-Date: 2026-12-21 00:22+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -1723,12 +1723,11 @@ msgstr ""
 "Přidá informace o všech souborech otevřených v MComixu do sdíleného seznamu "
 "nedávných souborů."
 
-msgid "Save page as opens at the last folder saved into"
-msgstr "„Uložit jako“ se otevře v adresáři, kam se ukládalo naposledy"
+msgid "Open \"Save page as…\" in the folder last saved into"
+msgstr "Otevřít „Uložit stránku jako…“ ve složce, do které se naposledy ukládalo"
 
-msgid "Open the save dialog at the folder the last page was saved into."
-msgstr ""
-"Otevře dialog „Uložit jako“ v adresáři, kam byl uložen poslední soubor."
+msgid "Otherwise it opens in the home folder."
+msgstr "Jinak se otevře v domovské složce."
 
 msgid "Save an edited archive as:"
 msgstr "Upravený archiv uložit jako:"
@@ -1823,24 +1822,17 @@ msgid "Turn the page when scrolling past its edge"
 msgstr "Listovat při posunutí za okraj strany"
 
 msgid ""
-"Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
-"arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
-"arrow keys for the pages to be flipped."
-msgstr ""
-"Listuje při posouvání „mimo stranu“ kolečkem myši nebo klávesami se šipkami. "
-"K přelistování je potřeba n po sobě jdoucích „kroků“ kolečkem nebo šipkami."
+"Scrolling past the edge of a page, with the wheel or the arrow keys, turns "
+"to the next or previous page, after the steps set below."
+msgstr "Posunutí za okraj strany kolečkem nebo šipkami přejde na další nebo předchozí stranu, po počtu kroků nastaveném níže."
 
 msgid "Steps past the edge before the page turns:"
 msgstr "Počet „kroků“ před přelistováním strany:"
 
 msgid ""
-"Set the number of \"steps\" needed to flip to the next or previous page.  "
-"Less steps will allow for very fast page turning but you might find yourself "
-"accidentally turning pages."
-msgstr ""
-"Nastaví počet „kroků“ potřebných k přechodu na následující nebo předchozí "
-"stranu. Menší počet umožní listovat velmi rychle, ale snadněji se to stane "
-"omylem."
+"Wheel or arrow key steps past the edge of a page before it turns. Fewer turn "
+"pages faster, and more often by accident."
+msgstr "Počet kroků kolečkem nebo šipkou za okraj strany, než se strana přelistuje. Méně kroků listuje rychleji a častěji omylem."
 
 msgid "Count the steps also when the page fits"
 msgstr "Počítat kroky i u strany, která se vejde"
@@ -1901,13 +1893,9 @@ msgid "Go on into the next folder"
 msgstr "Automaticky otevírat následující adresář"
 
 msgid ""
-"Automatically open the first file in the next sibling directory when "
-"flipping past the last page of the last file in a directory, or the previous "
-"directory when flipping past the first page of the first file."
-msgstr ""
-"Automaticky otevře první soubor v následujícím sousedním adresáři po "
-"přelistování poslední strany posledního souboru v adresáři, nebo předchozí "
-"adresář po přelistování zpět za první stranu prvního souboru."
+"Past the last book in a folder, open the next folder beside it that holds a "
+"book; past the first, the previous one."
+msgstr "Za poslední knihou ve složce otevře další sousední složku, která obsahuje knihu; před první předchozí."
 
 msgid "Open the previous book at its first page"
 msgstr "Otevřít první soubor při přechodu na předchozí archiv"
@@ -1929,11 +1917,9 @@ msgid "Open a folder with the folders in it as one book"
 msgstr "Otevřít složku i se složkami v ní jako jednu knihu"
 
 msgid ""
-"The files of the folders in a folder, two levels down, follow its own. The "
-"next directory is then the one beside it."
-msgstr ""
-"Soubory složek ve složce, do hloubky dvou úrovní, následují za jejími "
-"vlastními. Následující adresář je pak ten vedle ní."
+"A folder is read with the folders in it, two levels down. The next folder is "
+"then the one beside it."
+msgstr "Složka se čte spolu se složkami v ní, do hloubky dvou úrovní. Další složka je pak ta vedle ní."
 
 msgid "File order"
 msgstr "Pořadí souborů"
@@ -1977,11 +1963,10 @@ msgstr "Umožní v režimu promítání automaticky otevřít následující arc
 msgid "Turn two pages at a time"
 msgstr "Listovat po dvou stranách v režimu dvou stran"
 
-#
-# File: src/preferences.py, line: 184
 msgid ""
-"Flip two pages, instead of one, each time we flip pages in double page mode."
-msgstr "Obracet dvě strany místo jedné při listování ve dvoustránkovém režimu."
+"While two pages are shown, each page turn moves two pages. CTRL with Page Up "
+"or Page Down always turns one."
+msgstr "Při zobrazení dvou stran se každým listováním posunou dvě strany. CTRL s Page Up nebo Page Down vždy listuje po jedné."
 
 msgid "Show a page alone:"
 msgstr "Zobrazovat jen jednu stranu tam, kde je to vhodné:"
@@ -2004,32 +1989,27 @@ msgstr ""
 "Kniha, jejíž první stránky jsou většinou alespoň dvakrát vyšší než širší, se "
 "zobrazí v souvislém režimu. Nabídka Zobrazit jej pro tuto knihu vypne."
 
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "Fit to size mode"
-msgstr "Režim přizpůsobení velikosti"
+msgid ""
+"In fit size mode, a page wider than high, such as a spread, is scaled to fit "
+"within this width and height."
+msgstr "V režimu přizpůsobení velikosti se strana širší než vyšší, například dvoustrana, přizpůsobí této šířce a výšce."
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for wide pages:"
-msgstr "Pevná šířka pro široké strany:"
+msgid ""
+"In fit size mode, every other page is scaled to fit within this width and "
+"height."
+msgstr "V režimu přizpůsobení velikosti se každá další strana přizpůsobí této šířce a výšce."
 
-#
-# File: src/preferences.py, line: 264
-# File: src/ui.py, line: 292
-msgid "Fixed height for wide pages:"
-msgstr "Pevná výška pro široké strany:"
+msgid "Width for wide pages (in pixels):"
+msgstr "Šířka pro široké strany (v pixelech):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for other pages:"
-msgstr "Pevná šířka pro ostatní strany:"
+msgid "Height for wide pages (in pixels):"
+msgstr "Výška pro široké strany (v pixelech):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed height for other pages:"
-msgstr "Pevná výška pro ostatní strany:"
+msgid "Width for other pages (in pixels):"
+msgstr "Šířka pro ostatní strany (v pixelech):"
+
+msgid "Height for other pages (in pixels):"
+msgstr "Výška pro ostatní strany (v pixelech):"
 
 msgid "Zoom steps to double the size:"
 msgstr "Kroků přiblížení na dvojnásobnou velikost:"
@@ -2097,7 +2077,10 @@ msgid ""
 "Set the maximum number of concurrent threads for formats that support it. "
 "\"Auto\", or 0, uses one thread for each processor, and for PDFs keeps "
 "within a sixteenth of the memory."
-msgstr "Nastaví maximální počet souběžných vláken pro formáty, které to podporují. „Auto“, nebo 0, použije jedno vlákno pro každý procesor a u PDF se drží v šestnáctině paměti."
+msgstr ""
+"Nastaví maximální počet souběžných vláken pro formáty, které to podporují. "
+"„Auto“, nebo 0, použije jedno vlákno pro každý procesor a u PDF se drží v "
+"šestnáctině paměti."
 
 msgctxt "threads"
 msgid "Auto"
@@ -2110,7 +2093,10 @@ msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. "
 "\"Auto\", or 0, uses one thread for each processor. Takes effect the next "
 "time MComix is started."
-msgstr "Nastaví maximální počet souběžných vláken pro tvorbu náhledů. „Auto“, nebo 0, použije jedno vlákno pro každý procesor. Projeví se při příštím spuštění MComixu."
+msgstr ""
+"Nastaví maximální počet souběžných vláken pro tvorbu náhledů. „Auto“, nebo "
+"0, použije jedno vlákno pro každý procesor. Projeví se při příštím spuštění "
+"MComixu."
 
 msgid "Unpack books in:"
 msgstr "Rozbalovat knihy do:"
@@ -2123,7 +2109,9 @@ msgstr "Maximální počet stran uchovávaných v mezipaměti:"
 
 msgid ""
 "Set the max number of pages to cache. \"All\", or -1, caches the whole book."
-msgstr "Nastaví maximální počet stran v mezipaměti. „Vše“, nebo -1, zahrne celý archiv."
+msgstr ""
+"Nastaví maximální počet stran v mezipaměti. „Vše“, nebo -1, zahrne celý "
+"archiv."
 
 msgctxt "pages to cache"
 msgid "All"
@@ -3424,6 +3412,12 @@ msgid "Fit _size mode"
 msgstr "_Režim přizpůsobení velikosti"
 
 #
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "Fit to size mode"
+msgstr "Režim přizpůsobení velikosti"
+
+#
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "Režim ručního _přiblížení"
@@ -4419,6 +4413,76 @@ msgstr "_Zahrnout"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "Save page as opens at the last folder saved into"
+#~ msgstr "„Uložit jako“ se otevře v adresáři, kam se ukládalo naposledy"
+
+#~ msgid "Open the save dialog at the folder the last page was saved into."
+#~ msgstr ""
+#~ "Otevře dialog „Uložit jako“ v adresáři, kam byl uložen poslední soubor."
+
+#~ msgid ""
+#~ "Flip pages when scrolling \"off the page\" with the scroll wheel or with "
+#~ "the arrow keys. It takes n consecutive \"steps\" with the scroll wheel or "
+#~ "the arrow keys for the pages to be flipped."
+#~ msgstr ""
+#~ "Listuje při posouvání „mimo stranu“ kolečkem myši nebo klávesami se "
+#~ "šipkami. K přelistování je potřeba n po sobě jdoucích „kroků“ kolečkem "
+#~ "nebo šipkami."
+
+#~ msgid ""
+#~ "Set the number of \"steps\" needed to flip to the next or previous page.  "
+#~ "Less steps will allow for very fast page turning but you might find "
+#~ "yourself accidentally turning pages."
+#~ msgstr ""
+#~ "Nastaví počet „kroků“ potřebných k přechodu na následující nebo předchozí "
+#~ "stranu. Menší počet umožní listovat velmi rychle, ale snadněji se to "
+#~ "stane omylem."
+
+#~ msgid ""
+#~ "Automatically open the first file in the next sibling directory when "
+#~ "flipping past the last page of the last file in a directory, or the "
+#~ "previous directory when flipping past the first page of the first file."
+#~ msgstr ""
+#~ "Automaticky otevře první soubor v následujícím sousedním adresáři po "
+#~ "přelistování poslední strany posledního souboru v adresáři, nebo "
+#~ "předchozí adresář po přelistování zpět za první stranu prvního souboru."
+
+#~ msgid ""
+#~ "The files of the folders in a folder, two levels down, follow its own. "
+#~ "The next directory is then the one beside it."
+#~ msgstr ""
+#~ "Soubory složek ve složce, do hloubky dvou úrovní, následují za jejími "
+#~ "vlastními. Následující adresář je pak ten vedle ní."
+
+#
+# File: src/preferences.py, line: 184
+#~ msgid ""
+#~ "Flip two pages, instead of one, each time we flip pages in double page "
+#~ "mode."
+#~ msgstr ""
+#~ "Obracet dvě strany místo jedné při listování ve dvoustránkovém režimu."
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for wide pages:"
+#~ msgstr "Pevná šířka pro široké strany:"
+
+#
+# File: src/preferences.py, line: 264
+# File: src/ui.py, line: 292
+#~ msgid "Fixed height for wide pages:"
+#~ msgstr "Pevná výška pro široké strany:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for other pages:"
+#~ msgstr "Pevná šířka pro ostatní strany:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed height for other pages:"
+#~ msgstr "Pevná výška pro ostatní strany:"
 
 #~ msgid ""
 #~ "Set the maximum number of concurrent threads for formats that support it. "

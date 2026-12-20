@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:17+0100\n"
+"POT-Creation-Date: 2026-12-21 00:22+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -1725,13 +1725,11 @@ msgstr ""
 "Dodaje podatke o svim datotekama otvorenima iz MComixa na zajednički popis "
 "nedavnih datoteka."
 
-msgid "Save page as opens at the last folder saved into"
-msgstr "„Spremi kao” otvara se u direktoriju u koji se posljednji put spremalo"
+msgid "Open \"Save page as…\" in the folder last saved into"
+msgstr "Otvori „Spremi stranicu kao…” u mapi u koju je zadnje spremljeno"
 
-msgid "Open the save dialog at the folder the last page was saved into."
-msgstr ""
-"Otvara dijalog „Spremi kao” u direktoriju u koji je spremljena posljednja "
-"datoteka."
+msgid "Otherwise it opens in the home folder."
+msgstr "Inače se otvara u početnoj mapi."
 
 msgid "Save an edited archive as:"
 msgstr "Spremi uređenu arhivu kao:"
@@ -1826,25 +1824,17 @@ msgid "Turn the page when scrolling past its edge"
 msgstr "Okreni stranicu pri pomicanju preko ruba stranice"
 
 msgid ""
-"Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
-"arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
-"arrow keys for the pages to be flipped."
-msgstr ""
-"Okreće stranicu pri pomicanju „izvan stranice” kotačićem miša ili "
-"strelicama. Za okretanje je potrebno n uzastopnih „koraka” kotačićem ili "
-"strelicama."
+"Scrolling past the edge of a page, with the wheel or the arrow keys, turns "
+"to the next or previous page, after the steps set below."
+msgstr "Pomicanje preko ruba stranice, kotačićem ili tipkama sa strelicama, okreće na sljedeću ili prethodnu stranicu, nakon dolje postavljenih koraka."
 
 msgid "Steps past the edge before the page turns:"
 msgstr "Broj „koraka” prije okretanja stranice:"
 
 msgid ""
-"Set the number of \"steps\" needed to flip to the next or previous page.  "
-"Less steps will allow for very fast page turning but you might find yourself "
-"accidentally turning pages."
-msgstr ""
-"Postavlja koliko je „koraka” potrebno za prelazak na sljedeću ili prethodnu "
-"stranicu. Manje koraka omogućuje vrlo brzo okretanje, ali se lakše dogodi "
-"slučajno."
+"Wheel or arrow key steps past the edge of a page before it turns. Fewer turn "
+"pages faster, and more often by accident."
+msgstr "Broj koraka kotačića ili tipki sa strelicama preko ruba stranice prije okretanja stranice. Manje koraka okreće brže, a češće slučajno."
 
 msgid "Count the steps also when the page fits"
 msgstr "Brojati korake i kad stranica stane"
@@ -1905,13 +1895,9 @@ msgid "Go on into the next folder"
 msgstr "Automatski otvori sljedeći direktorij"
 
 msgid ""
-"Automatically open the first file in the next sibling directory when "
-"flipping past the last page of the last file in a directory, or the previous "
-"directory when flipping past the first page of the first file."
-msgstr ""
-"Automatski otvara prvu datoteku sljedećeg susjednog direktorija kad se "
-"prijeđe posljednja stranica posljednje datoteke u direktoriju, odnosno "
-"prethodni direktorij kad se vrati prije prve stranice prve datoteke."
+"Past the last book in a folder, open the next folder beside it that holds a "
+"book; past the first, the previous one."
+msgstr "Nakon zadnje knjige u mapi otvori sljedeću susjednu mapu koja sadrži knjigu; prije prve, prethodnu."
 
 msgid "Open the previous book at its first page"
 msgstr "Otvori prvu datoteku pri prelasku na prethodnu arhivu"
@@ -1933,11 +1919,9 @@ msgid "Open a folder with the folders in it as one book"
 msgstr "Otvori mapu s mapama u njoj kao jednu knjigu"
 
 msgid ""
-"The files of the folders in a folder, two levels down, follow its own. The "
-"next directory is then the one beside it."
-msgstr ""
-"Datoteke mapa u mapi, dvije razine u dubinu, slijede nakon njezinih. "
-"Sljedeći direktorij tada je onaj pokraj nje."
+"A folder is read with the folders in it, two levels down. The next folder is "
+"then the one beside it."
+msgstr "Mapa se čita s mapama u njoj, dvije razine dublje. Sljedeća mapa je tada susjedna."
 
 msgid "File order"
 msgstr "Redoslijed datoteka"
@@ -1981,13 +1965,10 @@ msgstr "Dopušta da se u načinu prezentacije sljedeća arhiva otvori automatski
 msgid "Turn two pages at a time"
 msgstr "Okreni dvije stranice u dvostranom načinu"
 
-#
-# File: src/preferences.py, line: 184
 msgid ""
-"Flip two pages, instead of one, each time we flip pages in double page mode."
-msgstr ""
-"Okreni dvije stranice, umjesto jedne, svaki put kad okrenemo stranicu kod "
-"prikaza dvostrukih stranica."
+"While two pages are shown, each page turn moves two pages. CTRL with Page Up "
+"or Page Down always turns one."
+msgstr "Dok su prikazane dvije stranice, svako okretanje pomiče dvije stranice. CTRL s Page Up ili Page Down uvijek okreće jednu."
 
 msgid "Show a page alone:"
 msgstr "Prikaži samo jednu stranicu gdje je to prikladno:"
@@ -2011,32 +1992,27 @@ msgstr ""
 "prikazuje se u neprekinutom prikazu. Izbornik Prikaz isključuje ga za tu "
 "knjigu."
 
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "Fit to size mode"
-msgstr "Način prilagodbe veličini"
+msgid ""
+"In fit size mode, a page wider than high, such as a spread, is scaled to fit "
+"within this width and height."
+msgstr "U načinu prilagodbe veličini, stranica šira nego viša, poput dvostrane, skalira se tako da stane u ovu širinu i visinu."
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for wide pages:"
-msgstr "Stalna širina za široke stranice:"
+msgid ""
+"In fit size mode, every other page is scaled to fit within this width and "
+"height."
+msgstr "U načinu prilagodbe veličini, svaka druga stranica skalira se tako da stane u ovu širinu i visinu."
 
-#
-# File: src/preferences.py, line: 264
-# File: src/ui.py, line: 292
-msgid "Fixed height for wide pages:"
-msgstr "Stalna visina za široke stranice:"
+msgid "Width for wide pages (in pixels):"
+msgstr "Širina za široke stranice (u pikselima):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for other pages:"
-msgstr "Stalna širina za ostale stranice:"
+msgid "Height for wide pages (in pixels):"
+msgstr "Visina za široke stranice (u pikselima):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed height for other pages:"
-msgstr "Stalna visina za ostale stranice:"
+msgid "Width for other pages (in pixels):"
+msgstr "Širina za ostale stranice (u pikselima):"
+
+msgid "Height for other pages (in pixels):"
+msgstr "Visina za ostale stranice (u pikselima):"
 
 msgid "Zoom steps to double the size:"
 msgstr "Koraka zumiranja do dvostruke veličine:"
@@ -2105,7 +2081,10 @@ msgid ""
 "Set the maximum number of concurrent threads for formats that support it. "
 "\"Auto\", or 0, uses one thread for each processor, and for PDFs keeps "
 "within a sixteenth of the memory."
-msgstr "Postavlja najveći broj istodobnih dretvi za formate koji to podržavaju. „Auto”, ili 0, koristi jednu dretvu za svaki procesor, a za PDF-ove se drži šesnaestine memorije."
+msgstr ""
+"Postavlja najveći broj istodobnih dretvi za formate koji to podržavaju. "
+"„Auto”, ili 0, koristi jednu dretvu za svaki procesor, a za PDF-ove se drži "
+"šesnaestine memorije."
 
 msgctxt "threads"
 msgid "Auto"
@@ -2118,7 +2097,10 @@ msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. "
 "\"Auto\", or 0, uses one thread for each processor. Takes effect the next "
 "time MComix is started."
-msgstr "Postavlja najveći broj istodobnih dretvi za stvaranje sličica. „Auto”, ili 0, koristi jednu dretvu za svaki procesor. Primjenjuje se pri sljedećem pokretanju MComixa."
+msgstr ""
+"Postavlja najveći broj istodobnih dretvi za stvaranje sličica. „Auto”, ili "
+"0, koristi jednu dretvu za svaki procesor. Primjenjuje se pri sljedećem "
+"pokretanju MComixa."
 
 msgid "Unpack books in:"
 msgstr "Raspakiraj knjige u:"
@@ -2131,7 +2113,9 @@ msgstr "Najveći broj stranica u predmemoriji:"
 
 msgid ""
 "Set the max number of pages to cache. \"All\", or -1, caches the whole book."
-msgstr "Postavlja najveći broj stranica u predmemoriji. „Sve”, ili -1, sprema cijelu arhivu."
+msgstr ""
+"Postavlja najveći broj stranica u predmemoriji. „Sve”, ili -1, sprema cijelu "
+"arhivu."
 
 msgctxt "pages to cache"
 msgid "All"
@@ -3448,6 +3432,12 @@ msgid "Fit _size mode"
 msgstr "N_ačin prilagodbe veličini"
 
 #
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "Fit to size mode"
+msgstr "Način prilagodbe veličini"
+
+#
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "R_učno uvećanje"
@@ -4446,6 +4436,79 @@ msgstr "U_ključi"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#~ msgid "Save page as opens at the last folder saved into"
+#~ msgstr ""
+#~ "„Spremi kao” otvara se u direktoriju u koji se posljednji put spremalo"
+
+#~ msgid "Open the save dialog at the folder the last page was saved into."
+#~ msgstr ""
+#~ "Otvara dijalog „Spremi kao” u direktoriju u koji je spremljena posljednja "
+#~ "datoteka."
+
+#~ msgid ""
+#~ "Flip pages when scrolling \"off the page\" with the scroll wheel or with "
+#~ "the arrow keys. It takes n consecutive \"steps\" with the scroll wheel or "
+#~ "the arrow keys for the pages to be flipped."
+#~ msgstr ""
+#~ "Okreće stranicu pri pomicanju „izvan stranice” kotačićem miša ili "
+#~ "strelicama. Za okretanje je potrebno n uzastopnih „koraka” kotačićem ili "
+#~ "strelicama."
+
+#~ msgid ""
+#~ "Set the number of \"steps\" needed to flip to the next or previous page.  "
+#~ "Less steps will allow for very fast page turning but you might find "
+#~ "yourself accidentally turning pages."
+#~ msgstr ""
+#~ "Postavlja koliko je „koraka” potrebno za prelazak na sljedeću ili "
+#~ "prethodnu stranicu. Manje koraka omogućuje vrlo brzo okretanje, ali se "
+#~ "lakše dogodi slučajno."
+
+#~ msgid ""
+#~ "Automatically open the first file in the next sibling directory when "
+#~ "flipping past the last page of the last file in a directory, or the "
+#~ "previous directory when flipping past the first page of the first file."
+#~ msgstr ""
+#~ "Automatski otvara prvu datoteku sljedećeg susjednog direktorija kad se "
+#~ "prijeđe posljednja stranica posljednje datoteke u direktoriju, odnosno "
+#~ "prethodni direktorij kad se vrati prije prve stranice prve datoteke."
+
+#~ msgid ""
+#~ "The files of the folders in a folder, two levels down, follow its own. "
+#~ "The next directory is then the one beside it."
+#~ msgstr ""
+#~ "Datoteke mapa u mapi, dvije razine u dubinu, slijede nakon njezinih. "
+#~ "Sljedeći direktorij tada je onaj pokraj nje."
+
+#
+# File: src/preferences.py, line: 184
+#~ msgid ""
+#~ "Flip two pages, instead of one, each time we flip pages in double page "
+#~ "mode."
+#~ msgstr ""
+#~ "Okreni dvije stranice, umjesto jedne, svaki put kad okrenemo stranicu kod "
+#~ "prikaza dvostrukih stranica."
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for wide pages:"
+#~ msgstr "Stalna širina za široke stranice:"
+
+#
+# File: src/preferences.py, line: 264
+# File: src/ui.py, line: 292
+#~ msgid "Fixed height for wide pages:"
+#~ msgstr "Stalna visina za široke stranice:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for other pages:"
+#~ msgstr "Stalna širina za ostale stranice:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed height for other pages:"
+#~ msgstr "Stalna visina za ostale stranice:"
 
 #~ msgid ""
 #~ "Set the maximum number of concurrent threads for formats that support it. "

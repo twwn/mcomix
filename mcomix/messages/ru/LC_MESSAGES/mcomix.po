@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:17+0100\n"
+"POT-Creation-Date: 2026-12-21 00:22+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -1754,13 +1754,11 @@ msgstr ""
 "Добавлять информацию о файлах открытых MComix в общий список недавно "
 "использовавшихся документов."
 
-msgid "Save page as opens at the last folder saved into"
-msgstr "«Сохранить как» открывается в каталоге, куда сохраняли в прошлый раз"
+msgid "Open \"Save page as…\" in the folder last saved into"
+msgstr "Открывать «Сохранить страницу как…» в папке последнего сохранения"
 
-msgid "Open the save dialog at the folder the last page was saved into."
-msgstr ""
-"Открывает диалог «Сохранить как» в каталоге, куда был сохранён последний "
-"файл."
+msgid "Otherwise it opens in the home folder."
+msgstr "Иначе она открывается в домашней папке."
 
 msgid "Save an edited archive as:"
 msgstr "Сохранять изменённый архив как:"
@@ -1857,25 +1855,17 @@ msgid "Turn the page when scrolling past its edge"
 msgstr "Перелистывать при прокручивании за край страницы"
 
 msgid ""
-"Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
-"arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
-"arrow keys for the pages to be flipped."
-msgstr ""
-"Перелистывать при прокручивании \"за страницу\" колёсиком мыши или "
-"стрелками. Чтобы перелистнуть страницу, нужно будет сделать несколько "
-"нажатий на стрелки или некоторое время крутить колёсико."
+"Scrolling past the edge of a page, with the wheel or the arrow keys, turns "
+"to the next or previous page, after the steps set below."
+msgstr "Прокрутка за край страницы колесом или стрелками перелистывает на следующую или предыдущую страницу после шагов, заданных ниже."
 
 msgid "Steps past the edge before the page turns:"
 msgstr "Число «шагов» перед перелистыванием страницы:"
 
 msgid ""
-"Set the number of \"steps\" needed to flip to the next or previous page.  "
-"Less steps will allow for very fast page turning but you might find yourself "
-"accidentally turning pages."
-msgstr ""
-"Установить количество \"шагов\", необходимых для перелистывания страницы. "
-"Меньшее количество шагов позволит переворачивать страницы быстрее, "
-"увеличивая шанс случайно перелистнуть страницу."
+"Wheel or arrow key steps past the edge of a page before it turns. Fewer turn "
+"pages faster, and more often by accident."
+msgstr "Число шагов колеса или стрелок за край страницы перед перелистыванием. Чем меньше, тем быстрее перелистывание и чаще случайное."
 
 msgid "Count the steps also when the page fits"
 msgstr "Считать шаги и для страницы, которая помещается"
@@ -1937,14 +1927,9 @@ msgid "Go on into the next folder"
 msgstr "Автоматически открывать следующую директорию"
 
 msgid ""
-"Automatically open the first file in the next sibling directory when "
-"flipping past the last page of the last file in a directory, or the previous "
-"directory when flipping past the first page of the first file."
-msgstr ""
-"Автоматически переходить в следующую директорию (на том же уровне "
-"вложенности) при прокрутке вниз последней страницы последнего файла в "
-"текущей директории, или, наоборот, в предыдущую директорию при прокрутке "
-"вверх первой страницы первого файла в текущей директории."
+"Past the last book in a folder, open the next folder beside it that holds a "
+"book; past the first, the previous one."
+msgstr "После последней книги в папке открывать следующую соседнюю папку с книгой; перед первой — предыдущую."
 
 msgid "Open the previous book at its first page"
 msgstr "Открывать первый файл при переходе к предыдущему архиву"
@@ -1966,11 +1951,9 @@ msgid "Open a folder with the folders in it as one book"
 msgstr "Открывать папку вместе с вложенными папками как одну книгу"
 
 msgid ""
-"The files of the folders in a folder, two levels down, follow its own. The "
-"next directory is then the one beside it."
-msgstr ""
-"Файлы папок внутри папки, на два уровня вглубь, следуют за её собственными. "
-"Следующая директория — тогда соседняя."
+"A folder is read with the folders in it, two levels down. The next folder is "
+"then the one beside it."
+msgstr "Папка читается вместе с вложенными папками, на два уровня вглубь. Следующей тогда будет соседняя папка."
 
 msgid "File order"
 msgstr "Порядок файлов"
@@ -2013,11 +1996,10 @@ msgstr "В режиме слайдшоу следующий архив буде�
 msgid "Turn two pages at a time"
 msgstr "Перелистывать по две страницы в двухстраничном режиме"
 
-#
-# File: src/preferences.py, line: 184
 msgid ""
-"Flip two pages, instead of one, each time we flip pages in double page mode."
-msgstr "Перелистывать две страницы вместо одной в двухстраничном режиме."
+"While two pages are shown, each page turn moves two pages. CTRL with Page Up "
+"or Page Down always turns one."
+msgstr "Пока показаны две страницы, каждое перелистывание сдвигает на две страницы. CTRL с Page Up или Page Down всегда перелистывает одну."
 
 msgid "Show a page alone:"
 msgstr "Показывать одну страницу, где это уместно:"
@@ -2040,32 +2022,27 @@ msgstr ""
 "ширины, показывается в непрерывном режиме. Меню «Вид» отключает его для этой "
 "книги."
 
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "Fit to size mode"
-msgstr "Режим подгонки под размер"
+msgid ""
+"In fit size mode, a page wider than high, such as a spread, is scaled to fit "
+"within this width and height."
+msgstr "В режиме подгонки под размер страница, которая шире, чем выше, например разворот, масштабируется так, чтобы поместиться в эту ширину и высоту."
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for wide pages:"
-msgstr "Фиксированная ширина для широких страниц:"
+msgid ""
+"In fit size mode, every other page is scaled to fit within this width and "
+"height."
+msgstr "В режиме подгонки под размер любая другая страница масштабируется так, чтобы поместиться в эту ширину и высоту."
 
-#
-# File: src/preferences.py, line: 264
-# File: src/ui.py, line: 292
-msgid "Fixed height for wide pages:"
-msgstr "Фиксированная высота для широких страниц:"
+msgid "Width for wide pages (in pixels):"
+msgstr "Ширина для широких страниц (в пикселях):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for other pages:"
-msgstr "Фиксированная ширина для остальных страниц:"
+msgid "Height for wide pages (in pixels):"
+msgstr "Высота для широких страниц (в пикселях):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed height for other pages:"
-msgstr "Фиксированная высота для остальных страниц:"
+msgid "Width for other pages (in pixels):"
+msgstr "Ширина для остальных страниц (в пикселях):"
+
+msgid "Height for other pages (in pixels):"
+msgstr "Высота для остальных страниц (в пикселях):"
 
 msgid "Zoom steps to double the size:"
 msgstr "Шагов масштаба до удвоения размера:"
@@ -2132,7 +2109,10 @@ msgid ""
 "Set the maximum number of concurrent threads for formats that support it. "
 "\"Auto\", or 0, uses one thread for each processor, and for PDFs keeps "
 "within a sixteenth of the memory."
-msgstr "Задаёт максимальное число одновременных потоков для форматов, которые это поддерживают. «Авто», или 0, задаёт один поток на каждый процессор, а для PDF не выходит за шестнадцатую часть памяти."
+msgstr ""
+"Задаёт максимальное число одновременных потоков для форматов, которые это "
+"поддерживают. «Авто», или 0, задаёт один поток на каждый процессор, а для "
+"PDF не выходит за шестнадцатую часть памяти."
 
 msgctxt "threads"
 msgid "Auto"
@@ -2145,7 +2125,10 @@ msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. "
 "\"Auto\", or 0, uses one thread for each processor. Takes effect the next "
 "time MComix is started."
-msgstr "Задаёт максимальное число одновременных потоков для создания миниатюр. «Авто», или 0, задаёт один поток на каждый процессор. Вступает в силу при следующем запуске MComix."
+msgstr ""
+"Задаёт максимальное число одновременных потоков для создания миниатюр. "
+"«Авто», или 0, задаёт один поток на каждый процессор. Вступает в силу при "
+"следующем запуске MComix."
 
 msgid "Unpack books in:"
 msgstr "Распаковывать книги в:"
@@ -2158,7 +2141,9 @@ msgstr "Максимальное количество страниц, храни
 
 msgid ""
 "Set the max number of pages to cache. \"All\", or -1, caches the whole book."
-msgstr "Установить количество страниц в кеше. «Все», или -1, означает сохранение всего архива."
+msgstr ""
+"Установить количество страниц в кеше. «Все», или -1, означает сохранение "
+"всего архива."
 
 msgctxt "pages to cache"
 msgid "All"
@@ -3483,6 +3468,12 @@ msgid "Fit _size mode"
 msgstr "Режим подгонки под _размер"
 
 #
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "Fit to size mode"
+msgstr "Режим подгонки под размер"
+
+#
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "Ру_чное масштабирование"
@@ -4498,6 +4489,78 @@ msgstr "_Включить"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#~ msgid "Save page as opens at the last folder saved into"
+#~ msgstr ""
+#~ "«Сохранить как» открывается в каталоге, куда сохраняли в прошлый раз"
+
+#~ msgid "Open the save dialog at the folder the last page was saved into."
+#~ msgstr ""
+#~ "Открывает диалог «Сохранить как» в каталоге, куда был сохранён последний "
+#~ "файл."
+
+#~ msgid ""
+#~ "Flip pages when scrolling \"off the page\" with the scroll wheel or with "
+#~ "the arrow keys. It takes n consecutive \"steps\" with the scroll wheel or "
+#~ "the arrow keys for the pages to be flipped."
+#~ msgstr ""
+#~ "Перелистывать при прокручивании \"за страницу\" колёсиком мыши или "
+#~ "стрелками. Чтобы перелистнуть страницу, нужно будет сделать несколько "
+#~ "нажатий на стрелки или некоторое время крутить колёсико."
+
+#~ msgid ""
+#~ "Set the number of \"steps\" needed to flip to the next or previous page.  "
+#~ "Less steps will allow for very fast page turning but you might find "
+#~ "yourself accidentally turning pages."
+#~ msgstr ""
+#~ "Установить количество \"шагов\", необходимых для перелистывания страницы. "
+#~ "Меньшее количество шагов позволит переворачивать страницы быстрее, "
+#~ "увеличивая шанс случайно перелистнуть страницу."
+
+#~ msgid ""
+#~ "Automatically open the first file in the next sibling directory when "
+#~ "flipping past the last page of the last file in a directory, or the "
+#~ "previous directory when flipping past the first page of the first file."
+#~ msgstr ""
+#~ "Автоматически переходить в следующую директорию (на том же уровне "
+#~ "вложенности) при прокрутке вниз последней страницы последнего файла в "
+#~ "текущей директории, или, наоборот, в предыдущую директорию при прокрутке "
+#~ "вверх первой страницы первого файла в текущей директории."
+
+#~ msgid ""
+#~ "The files of the folders in a folder, two levels down, follow its own. "
+#~ "The next directory is then the one beside it."
+#~ msgstr ""
+#~ "Файлы папок внутри папки, на два уровня вглубь, следуют за её "
+#~ "собственными. Следующая директория — тогда соседняя."
+
+#
+# File: src/preferences.py, line: 184
+#~ msgid ""
+#~ "Flip two pages, instead of one, each time we flip pages in double page "
+#~ "mode."
+#~ msgstr "Перелистывать две страницы вместо одной в двухстраничном режиме."
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for wide pages:"
+#~ msgstr "Фиксированная ширина для широких страниц:"
+
+#
+# File: src/preferences.py, line: 264
+# File: src/ui.py, line: 292
+#~ msgid "Fixed height for wide pages:"
+#~ msgstr "Фиксированная высота для широких страниц:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for other pages:"
+#~ msgstr "Фиксированная ширина для остальных страниц:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed height for other pages:"
+#~ msgstr "Фиксированная высота для остальных страниц:"
 
 #~ msgid ""
 #~ "Set the maximum number of concurrent threads for formats that support it. "

@@ -302,9 +302,10 @@ class _PreferencesDialog(Dialog):
             'store recent file info',
             _('Add information about all files opened from within MComix to the shared recent files list.')))
 
-        page.add_row(self._create_pref_check_button(_('Save page as opens at the last folder saved into'),
-                                                    'store last saved in directory',
-                                                    _('Open the save dialog at the folder the last page was saved into.')))
+        page.add_row(self._create_pref_check_button(
+            _('Open "Save page as…" in the folder last saved into'),
+            'store last saved in directory',
+            _('Otherwise it opens in the home folder.')))
 
         page.add_row(Gtk.Label(label=_('Save an edited archive as:')),
                      self._create_save_format_combobox())
@@ -385,7 +386,7 @@ class _PreferencesDialog(Dialog):
         flip_with_wheel = self._create_pref_check_button(
             _('Turn the page when scrolling past its edge'),
             'flip with wheel',
-            _('Flip pages when scrolling "off the page" with the scroll wheel or with the arrow keys. It takes n consecutive "steps" with the scroll wheel or the arrow keys for the pages to be flipped.'))
+            _('Scrolling past the edge of a page, with the wheel or the arrow keys, turns to the next or previous page, after the steps set below.'))
         page.add_row(flip_with_wheel)
 
         steps_label = Gtk.Label(
@@ -393,7 +394,7 @@ class _PreferencesDialog(Dialog):
         steps = self._create_pref_spinner(
             'number of key presses before page turn',
             1, 1, 100, 1, 3, 0,
-            _('Set the number of "steps" needed to flip to the next or previous page.  Less steps will allow for very fast page turning but you might find yourself accidentally turning pages.'))
+            _('Wheel or arrow key steps past the edge of a page before it turns. Fewer turn pages faster, and more often by accident.'))
         page.add_row(steps_label, steps)
 
         steps_when_fits = self._create_pref_check_button(
@@ -437,7 +438,7 @@ class _PreferencesDialog(Dialog):
         page.add_row(self._create_pref_check_button(
             _('Go on into the next folder'),
             'auto open next directory',
-            _('Automatically open the first file in the next sibling directory when flipping past the last page of the last file in a directory, or the previous directory when flipping past the first page of the first file.')))
+            _('Past the last book in a folder, open the next folder beside it that holds a book; past the first, the previous one.')))
 
         page.add_row(self._create_pref_check_button(
             _('Open the previous book at its first page'),
@@ -452,7 +453,7 @@ class _PreferencesDialog(Dialog):
         page.add_row(self._create_pref_check_button(
             _('Open a folder with the folders in it as one book'),
             'open folder tree as one book',
-            _('The files of the folders in a folder, two levels down, follow its own. The next directory is then the one beside it.')))
+            _('A folder is read with the folders in it, two levels down. The next folder is then the one beside it.')))
 
         page.new_section(_('File order'))
 
@@ -493,7 +494,7 @@ class _PreferencesDialog(Dialog):
         page.add_row(self._create_pref_check_button(
             _('Turn two pages at a time'),
             'double step in double page mode',
-            _('Flip two pages, instead of one, each time we flip pages in double page mode.')))
+            _('While two pages are shown, each page turn moves two pages. CTRL with Page Up or Page Down always turns one.')))
 
         page.add_row(Gtk.Label(label=_('Show a page alone:')),
                      self._create_doublepage_as_one_control())
@@ -513,27 +514,26 @@ class _PreferencesDialog(Dialog):
             'continuous for long strips',
             _('A book most of whose first pages are at least twice as high as wide is shown in continuous mode. The View menu turns it off for that book.')))
 
-        page.new_section(_('Fit to size mode'))
+        # Named as the View menu names the mode.
+        page.new_section(_('Fit size mode'))
 
-        page.add_row(Gtk.Label(label=_('Fixed width for wide pages:')),
-                     self._create_pref_spinner(
-                         'fit to size width wide',
-                         1, 10, constants.RENDER_SIZE_LIMIT, 10, 50, 0, None))
-
-        page.add_row(Gtk.Label(label=_('Fixed height for wide pages:')),
-                     self._create_pref_spinner(
-                         'fit to size height wide',
-                         1, 10, constants.RENDER_SIZE_LIMIT, 10, 50, 0, None))
-
-        page.add_row(Gtk.Label(label=_('Fixed width for other pages:')),
-                     self._create_pref_spinner(
-                         'fit to size width other',
-                         1, 10, constants.RENDER_SIZE_LIMIT, 10, 50, 0, None))
-
-        page.add_row(Gtk.Label(label=_('Fixed height for other pages:')),
-                     self._create_pref_spinner(
-                         'fit to size height other',
-                         1, 10, constants.RENDER_SIZE_LIMIT, 10, 50, 0, None))
+        wide = _('In fit size mode, a page wider than high, such as a '
+                 'spread, is scaled to fit within this width and height.')
+        other = _('In fit size mode, every other page is scaled to fit '
+                  'within this width and height.')
+        for label, preference, tooltip in (
+                (_('Width for wide pages (in pixels):'),
+                 'fit to size width wide', wide),
+                (_('Height for wide pages (in pixels):'),
+                 'fit to size height wide', wide),
+                (_('Width for other pages (in pixels):'),
+                 'fit to size width other', other),
+                (_('Height for other pages (in pixels):'),
+                 'fit to size height other', other)):
+            page.add_row(Gtk.Label(label=label),
+                         self._create_pref_spinner(
+                             preference, 1, 10, constants.RENDER_SIZE_LIMIT,
+                             10, 50, 0, tooltip))
 
         page.new_section(_('Zoom'))
 

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:17+0100\n"
+"POT-Creation-Date: 2026-12-21 00:22+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -1681,13 +1681,11 @@ msgstr ""
 "Προσθέτει πληροφορίες για όλα τα αρχεία που ανοίγονται μέσα από το MComix "
 "στην κοινή λίστα πρόσφατων αρχείων."
 
-msgid "Save page as opens at the last folder saved into"
-msgstr "Η «Αποθήκευση ως» ανοίγει στον τελευταίο κατάλογο αποθήκευσης"
+msgid "Open \"Save page as…\" in the folder last saved into"
+msgstr "Άνοιγμα του «Αποθήκευση σελίδας ως…» στον φάκελο της τελευταίας αποθήκευσης"
 
-msgid "Open the save dialog at the folder the last page was saved into."
-msgstr ""
-"Ανοίγει τον διάλογο «Αποθήκευση ως» στον κατάλογο όπου αποθηκεύτηκε το "
-"τελευταίο αρχείο."
+msgid "Otherwise it opens in the home folder."
+msgstr "Διαφορετικά ανοίγει στον προσωπικό φάκελο."
 
 msgid "Save an edited archive as:"
 msgstr "Αποθήκευση επεξεργασμένου αρχείου ως:"
@@ -1777,27 +1775,18 @@ msgstr "Αλλαγή σελίδας"
 msgid "Turn the page when scrolling past its edge"
 msgstr "Αλλαγή σελίδας όταν η κύλιση περνά τα άκρα της σελίδας"
 
-#
 msgid ""
-"Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
-"arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
-"arrow keys for the pages to be flipped."
-msgstr ""
-"Αλλάζει σελίδα όταν η κύλιση βγαίνει «εκτός σελίδας» με τη ροδέλα ή τα βέλη. "
-"Χρειάζονται n διαδοχικά «βήματα» με τη ροδέλα ή τα βέλη για να αλλάξει η "
-"σελίδα."
+"Scrolling past the edge of a page, with the wheel or the arrow keys, turns "
+"to the next or previous page, after the steps set below."
+msgstr "Η κύλιση πέρα από την άκρη μιας σελίδας, με τον τροχό ή τα βέλη, αλλάζει στην επόμενη ή την προηγούμενη σελίδα, μετά τα βήματα που ορίζονται παρακάτω."
 
 msgid "Steps past the edge before the page turns:"
 msgstr "Αριθμός «βημάτων» πριν την αλλαγή σελίδας:"
 
 msgid ""
-"Set the number of \"steps\" needed to flip to the next or previous page.  "
-"Less steps will allow for very fast page turning but you might find yourself "
-"accidentally turning pages."
-msgstr ""
-"Ορίζει πόσα «βήματα» χρειάζονται για τη μετάβαση στην επόμενη ή προηγούμενη "
-"σελίδα. Με λιγότερα βήματα αλλάζετε σελίδα πολύ γρήγορα, αλλά και πιο εύκολα "
-"κατά λάθος."
+"Wheel or arrow key steps past the edge of a page before it turns. Fewer turn "
+"pages faster, and more often by accident."
+msgstr "Βήματα με τον τροχό ή τα βέλη πέρα από την άκρη μιας σελίδας πριν αλλάξει η σελίδα. Λιγότερα βήματα αλλάζουν σελίδα πιο γρήγορα και πιο συχνά κατά λάθος."
 
 msgid "Count the steps also when the page fits"
 msgstr "Μέτρηση βημάτων και όταν η σελίδα χωρά"
@@ -1860,13 +1849,9 @@ msgid "Go on into the next folder"
 msgstr "Αυτόματο άνοιγμα του επόμενου καταλόγου"
 
 msgid ""
-"Automatically open the first file in the next sibling directory when "
-"flipping past the last page of the last file in a directory, or the previous "
-"directory when flipping past the first page of the first file."
-msgstr ""
-"Ανοίγει αυτόματα το πρώτο αρχείο του επόμενου αδελφικού καταλόγου όταν "
-"περνάτε την τελευταία σελίδα του τελευταίου αρχείου ενός καταλόγου, ή τον "
-"προηγούμενο κατάλογο όταν γυρίζετε πριν την πρώτη σελίδα του πρώτου αρχείου."
+"Past the last book in a folder, open the next folder beside it that holds a "
+"book; past the first, the previous one."
+msgstr "Μετά το τελευταίο βιβλίο ενός φακέλου ανοίγει ο επόμενος διπλανός φάκελος που περιέχει βιβλίο· πριν από το πρώτο, ο προηγούμενος."
 
 msgid "Open the previous book at its first page"
 msgstr "Άνοιγμα του πρώτου αρχείου κατά τη μετάβαση στο προηγούμενο αρχείο"
@@ -1888,11 +1873,9 @@ msgid "Open a folder with the folders in it as one book"
 msgstr "Άνοιγμα φακέλου μαζί με τους φακέλους του ως ένα βιβλίο"
 
 msgid ""
-"The files of the folders in a folder, two levels down, follow its own. The "
-"next directory is then the one beside it."
-msgstr ""
-"Τα αρχεία των φακέλων μέσα σε έναν φάκελο, έως δύο επίπεδα κάτω, ακολουθούν "
-"τα δικά του. Ο επόμενος κατάλογος είναι τότε ο διπλανός του."
+"A folder is read with the folders in it, two levels down. The next folder is "
+"then the one beside it."
+msgstr "Ένας φάκελος διαβάζεται μαζί με τους φακέλους του, σε βάθος δύο επιπέδων. Ο επόμενος φάκελος είναι τότε ο διπλανός του."
 
 msgid "File order"
 msgstr "Σειρά αρχείων"
@@ -1936,12 +1919,10 @@ msgstr ""
 msgid "Turn two pages at a time"
 msgstr "Αλλαγή δύο σελίδων στη λειτουργία διπλής σελίδας"
 
-#
-# File: src/preferences.py, line: 184
 msgid ""
-"Flip two pages, instead of one, each time we flip pages in double page mode."
-msgstr ""
-"Αλλάζει δύο σελίδες αντί για μία κάθε φορά στη λειτουργία διπλής σελίδας."
+"While two pages are shown, each page turn moves two pages. CTRL with Page Up "
+"or Page Down always turns one."
+msgstr "Όταν εμφανίζονται δύο σελίδες, κάθε αλλαγή σελίδας προχωρά δύο σελίδες. Το CTRL με Page Up ή Page Down αλλάζει πάντα μία."
 
 msgid "Show a page alone:"
 msgstr "Εμφάνιση μόνο μίας σελίδας όπου αρμόζει:"
@@ -1964,30 +1945,27 @@ msgstr ""
 "διπλάσιο του πλάτους εμφανίζεται σε συνεχή προβολή. Το μενού Προβολή την "
 "απενεργοποιεί για αυτό το βιβλίο."
 
-#
-msgid "Fit to size mode"
-msgstr "Λειτουργία προσαρμογής στο μέγεθος"
+msgid ""
+"In fit size mode, a page wider than high, such as a spread, is scaled to fit "
+"within this width and height."
+msgstr "Στη λειτουργία προσαρμογής στο μέγεθος, μια σελίδα πλατύτερη από ό,τι ψηλή, όπως μια διπλή σελίδα, κλιμακώνεται ώστε να χωράει σε αυτό το πλάτος και ύψος."
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for wide pages:"
-msgstr "Σταθερό πλάτος για τις πλατιές σελίδες:"
+msgid ""
+"In fit size mode, every other page is scaled to fit within this width and "
+"height."
+msgstr "Στη λειτουργία προσαρμογής στο μέγεθος, κάθε άλλη σελίδα κλιμακώνεται ώστε να χωράει σε αυτό το πλάτος και ύψος."
 
-#
-# File: src/preferences.py, line: 264
-# File: src/ui.py, line: 292
-msgid "Fixed height for wide pages:"
-msgstr "Σταθερό ύψος για τις πλατιές σελίδες:"
+msgid "Width for wide pages (in pixels):"
+msgstr "Πλάτος για τις πλατιές σελίδες (σε εικονοστοιχεία):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for other pages:"
-msgstr "Σταθερό πλάτος για τις υπόλοιπες σελίδες:"
+msgid "Height for wide pages (in pixels):"
+msgstr "Ύψος για τις πλατιές σελίδες (σε εικονοστοιχεία):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed height for other pages:"
-msgstr "Σταθερό ύψος για τις υπόλοιπες σελίδες:"
+msgid "Width for other pages (in pixels):"
+msgstr "Πλάτος για τις υπόλοιπες σελίδες (σε εικονοστοιχεία):"
+
+msgid "Height for other pages (in pixels):"
+msgstr "Ύψος για τις υπόλοιπες σελίδες (σε εικονοστοιχεία):"
 
 msgid "Zoom steps to double the size:"
 msgstr "Βήματα μεγέθυνσης για διπλάσιο μέγεθος:"
@@ -2056,7 +2034,10 @@ msgid ""
 "Set the maximum number of concurrent threads for formats that support it. "
 "\"Auto\", or 0, uses one thread for each processor, and for PDFs keeps "
 "within a sixteenth of the memory."
-msgstr "Ορίζει τον μέγιστο αριθμό ταυτόχρονων νημάτων για τις μορφές που το υποστηρίζουν. Το «Αυτ.», ή 0, χρησιμοποιεί ένα νήμα για κάθε επεξεργαστή και, για τα PDF, περιορίζεται στο ένα δέκατο έκτο της μνήμης."
+msgstr ""
+"Ορίζει τον μέγιστο αριθμό ταυτόχρονων νημάτων για τις μορφές που το "
+"υποστηρίζουν. Το «Αυτ.», ή 0, χρησιμοποιεί ένα νήμα για κάθε επεξεργαστή "
+"και, για τα PDF, περιορίζεται στο ένα δέκατο έκτο της μνήμης."
 
 msgctxt "threads"
 msgid "Auto"
@@ -2069,7 +2050,10 @@ msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. "
 "\"Auto\", or 0, uses one thread for each processor. Takes effect the next "
 "time MComix is started."
-msgstr "Ορίζει τον μέγιστο αριθμό ταυτόχρονων νημάτων για τη δημιουργία προεπισκοπήσεων. Το «Αυτ.», ή 0, χρησιμοποιεί ένα νήμα για κάθε επεξεργαστή. Ισχύει από την επόμενη εκκίνηση του MComix."
+msgstr ""
+"Ορίζει τον μέγιστο αριθμό ταυτόχρονων νημάτων για τη δημιουργία "
+"προεπισκοπήσεων. Το «Αυτ.», ή 0, χρησιμοποιεί ένα νήμα για κάθε επεξεργαστή. "
+"Ισχύει από την επόμενη εκκίνηση του MComix."
 
 msgid "Unpack books in:"
 msgstr "Αποσυμπίεση βιβλίων στο:"
@@ -2084,7 +2068,9 @@ msgstr "Μέγιστος αριθμός σελίδων στη λανθάνουσ
 
 msgid ""
 "Set the max number of pages to cache. \"All\", or -1, caches the whole book."
-msgstr "Ορίζει τον μέγιστο αριθμό σελίδων στη λανθάνουσα μνήμη. Το «Όλες», ή -1, κρατά ολόκληρο το αρχείο."
+msgstr ""
+"Ορίζει τον μέγιστο αριθμό σελίδων στη λανθάνουσα μνήμη. Το «Όλες», ή -1, "
+"κρατά ολόκληρο το αρχείο."
 
 msgctxt "pages to cache"
 msgid "All"
@@ -3408,6 +3394,10 @@ msgid "Fit _size mode"
 msgstr "Λειτουργία προσαρμογής στο _μέγεθος"
 
 #
+msgid "Fit to size mode"
+msgstr "Λειτουργία προσαρμογής στο μέγεθος"
+
+#
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "Λειτουργία _χειροκίνητου ζουμ"
@@ -4390,6 +4380,79 @@ msgstr "Συ_μπερίληψη"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid "Save page as opens at the last folder saved into"
+#~ msgstr "Η «Αποθήκευση ως» ανοίγει στον τελευταίο κατάλογο αποθήκευσης"
+
+#~ msgid "Open the save dialog at the folder the last page was saved into."
+#~ msgstr ""
+#~ "Ανοίγει τον διάλογο «Αποθήκευση ως» στον κατάλογο όπου αποθηκεύτηκε το "
+#~ "τελευταίο αρχείο."
+
+#
+#~ msgid ""
+#~ "Flip pages when scrolling \"off the page\" with the scroll wheel or with "
+#~ "the arrow keys. It takes n consecutive \"steps\" with the scroll wheel or "
+#~ "the arrow keys for the pages to be flipped."
+#~ msgstr ""
+#~ "Αλλάζει σελίδα όταν η κύλιση βγαίνει «εκτός σελίδας» με τη ροδέλα ή τα "
+#~ "βέλη. Χρειάζονται n διαδοχικά «βήματα» με τη ροδέλα ή τα βέλη για να "
+#~ "αλλάξει η σελίδα."
+
+#~ msgid ""
+#~ "Set the number of \"steps\" needed to flip to the next or previous page.  "
+#~ "Less steps will allow for very fast page turning but you might find "
+#~ "yourself accidentally turning pages."
+#~ msgstr ""
+#~ "Ορίζει πόσα «βήματα» χρειάζονται για τη μετάβαση στην επόμενη ή "
+#~ "προηγούμενη σελίδα. Με λιγότερα βήματα αλλάζετε σελίδα πολύ γρήγορα, αλλά "
+#~ "και πιο εύκολα κατά λάθος."
+
+#~ msgid ""
+#~ "Automatically open the first file in the next sibling directory when "
+#~ "flipping past the last page of the last file in a directory, or the "
+#~ "previous directory when flipping past the first page of the first file."
+#~ msgstr ""
+#~ "Ανοίγει αυτόματα το πρώτο αρχείο του επόμενου αδελφικού καταλόγου όταν "
+#~ "περνάτε την τελευταία σελίδα του τελευταίου αρχείου ενός καταλόγου, ή τον "
+#~ "προηγούμενο κατάλογο όταν γυρίζετε πριν την πρώτη σελίδα του πρώτου "
+#~ "αρχείου."
+
+#~ msgid ""
+#~ "The files of the folders in a folder, two levels down, follow its own. "
+#~ "The next directory is then the one beside it."
+#~ msgstr ""
+#~ "Τα αρχεία των φακέλων μέσα σε έναν φάκελο, έως δύο επίπεδα κάτω, "
+#~ "ακολουθούν τα δικά του. Ο επόμενος κατάλογος είναι τότε ο διπλανός του."
+
+#
+# File: src/preferences.py, line: 184
+#~ msgid ""
+#~ "Flip two pages, instead of one, each time we flip pages in double page "
+#~ "mode."
+#~ msgstr ""
+#~ "Αλλάζει δύο σελίδες αντί για μία κάθε φορά στη λειτουργία διπλής σελίδας."
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for wide pages:"
+#~ msgstr "Σταθερό πλάτος για τις πλατιές σελίδες:"
+
+#
+# File: src/preferences.py, line: 264
+# File: src/ui.py, line: 292
+#~ msgid "Fixed height for wide pages:"
+#~ msgstr "Σταθερό ύψος για τις πλατιές σελίδες:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for other pages:"
+#~ msgstr "Σταθερό πλάτος για τις υπόλοιπες σελίδες:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed height for other pages:"
+#~ msgstr "Σταθερό ύψος για τις υπόλοιπες σελίδες:"
 
 #~ msgid ""
 #~ "Set the maximum number of concurrent threads for formats that support it. "

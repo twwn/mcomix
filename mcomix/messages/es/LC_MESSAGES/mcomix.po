@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:17+0100\n"
+"POT-Creation-Date: 2026-12-21 00:22+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -1713,13 +1713,11 @@ msgstr ""
 "Agregar información sobre todos los archivos abiertos desde MComix a la "
 "lista compartida de archivos recientes."
 
-msgid "Save page as opens at the last folder saved into"
-msgstr "«Guardar como» se abre en la última carpeta en la que se guardó"
+msgid "Open \"Save page as…\" in the folder last saved into"
+msgstr "Abrir «Guardar página como…» en la carpeta donde se guardó por última vez"
 
-msgid "Open the save dialog at the folder the last page was saved into."
-msgstr ""
-"Abre el diálogo «Guardar como» en la carpeta en la que se guardó el último "
-"archivo."
+msgid "Otherwise it opens in the home folder."
+msgstr "Si no, se abre en la carpeta personal."
 
 msgid "Save an edited archive as:"
 msgstr "Guardar un archivo editado como:"
@@ -1821,25 +1819,17 @@ msgid "Turn the page when scrolling past its edge"
 msgstr "Pasar páginas al desplazarse fuera de los bordes de la página"
 
 msgid ""
-"Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
-"arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
-"arrow keys for the pages to be flipped."
-msgstr ""
-"Pasa las páginas cuando se desplaza \"fuera de la página\" con la rueda del "
-"ratón o con las teclas de dirección. Toma n \"pasos\" consecutivos de la "
-"rueda del ratón o de las teclas de flechas para activarse."
+"Scrolling past the edge of a page, with the wheel or the arrow keys, turns "
+"to the next or previous page, after the steps set below."
+msgstr "Desplazarse más allá del borde de una página, con la rueda o las teclas de dirección, pasa a la página siguiente o anterior, tras los pasos indicados abajo."
 
 msgid "Steps past the edge before the page turns:"
 msgstr "Número de \"pasos\" a dar antes de pasar la página:"
 
 msgid ""
-"Set the number of \"steps\" needed to flip to the next or previous page.  "
-"Less steps will allow for very fast page turning but you might find yourself "
-"accidentally turning pages."
-msgstr ""
-"Establecer el número de \"pasos\" necesarios para pasar a la página anterior "
-"o siguiente. Menos pasos permitirán un paso de página muy rápido, pero puede "
-"provocar avances o retrocesos accidentales."
+"Wheel or arrow key steps past the edge of a page before it turns. Fewer turn "
+"pages faster, and more often by accident."
+msgstr "Pasos con la rueda o las teclas de dirección más allá del borde de una página antes de pasarla. Menos pasos pasan página más rápido, y más a menudo por error."
 
 msgid "Count the steps also when the page fits"
 msgstr "Contar los pasos también cuando la página cabe"
@@ -1899,14 +1889,9 @@ msgid "Go on into the next folder"
 msgstr "Abrir automáticamente la carpeta siguiente"
 
 msgid ""
-"Automatically open the first file in the next sibling directory when "
-"flipping past the last page of the last file in a directory, or the previous "
-"directory when flipping past the first page of the first file."
-msgstr ""
-"Abrir automáticamente el primer archivo en el siguiente carpeta hermana "
-"cuando se pase la última página del último archivo en una carpeta, o en la "
-"anterior carpeta cuando se pase hacia atrás la primera página del primer "
-"archivo."
+"Past the last book in a folder, open the next folder beside it that holds a "
+"book; past the first, the previous one."
+msgstr "Tras el último libro de una carpeta, abre la siguiente carpeta contigua que contenga un libro; antes del primero, la anterior."
 
 msgid "Open the previous book at its first page"
 msgstr "Abrir el primer archivo al ir al archivador anterior"
@@ -1928,11 +1913,9 @@ msgid "Open a folder with the folders in it as one book"
 msgstr "Abrir una carpeta con las carpetas que contiene como un solo libro"
 
 msgid ""
-"The files of the folders in a folder, two levels down, follow its own. The "
-"next directory is then the one beside it."
-msgstr ""
-"Los archivos de las carpetas de una carpeta, hasta dos niveles más abajo, "
-"siguen a los suyos. La carpeta siguiente es entonces la de al lado."
+"A folder is read with the folders in it, two levels down. The next folder is "
+"then the one beside it."
+msgstr "Una carpeta se lee con las carpetas que contiene, dos niveles más abajo. La carpeta siguiente es entonces la contigua."
 
 msgid "File order"
 msgstr "Orden de archivos"
@@ -1979,13 +1962,10 @@ msgstr ""
 msgid "Turn two pages at a time"
 msgstr "Pasar ambas páginas en el modo a doble página"
 
-#
-# File: src/preferences.py, line: 184
 msgid ""
-"Flip two pages, instead of one, each time we flip pages in double page mode."
-msgstr ""
-"Cambia las dos páginas, en lugar de una, cada vez que se pasan las páginas "
-"en el modo a doble página."
+"While two pages are shown, each page turn moves two pages. CTRL with Page Up "
+"or Page Down always turns one."
+msgstr "Mientras se muestran dos páginas, cada cambio de página avanza dos páginas. CTRL con Page Up o Page Down siempre pasa una."
 
 msgid "Show a page alone:"
 msgstr "Muestra solo una página donde sea apropiado:"
@@ -2009,32 +1989,27 @@ msgstr ""
 "que de anchas se muestra en modo continuo. El menú Ver lo desactiva para ese "
 "libro."
 
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "Fit to size mode"
-msgstr "Modo de ajuste al tamaño"
+msgid ""
+"In fit size mode, a page wider than high, such as a spread, is scaled to fit "
+"within this width and height."
+msgstr "En el modo de ajuste al tamaño, una página más ancha que alta, como una doble página, se escala para caber en este ancho y alto."
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for wide pages:"
-msgstr "Anchura fija para las páginas anchas:"
+msgid ""
+"In fit size mode, every other page is scaled to fit within this width and "
+"height."
+msgstr "En el modo de ajuste al tamaño, las demás páginas se escalan para caber en este ancho y alto."
 
-#
-# File: src/preferences.py, line: 264
-# File: src/ui.py, line: 292
-msgid "Fixed height for wide pages:"
-msgstr "Altura fija para las páginas anchas:"
+msgid "Width for wide pages (in pixels):"
+msgstr "Anchura para las páginas anchas (en píxeles):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for other pages:"
-msgstr "Anchura fija para las demás páginas:"
+msgid "Height for wide pages (in pixels):"
+msgstr "Altura para las páginas anchas (en píxeles):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed height for other pages:"
-msgstr "Altura fija para las demás páginas:"
+msgid "Width for other pages (in pixels):"
+msgstr "Anchura para las demás páginas (en píxeles):"
+
+msgid "Height for other pages (in pixels):"
+msgstr "Altura para las demás páginas (en píxeles):"
 
 msgid "Zoom steps to double the size:"
 msgstr "Pasos de zoom para duplicar el tamaño:"
@@ -2103,7 +2078,10 @@ msgid ""
 "Set the maximum number of concurrent threads for formats that support it. "
 "\"Auto\", or 0, uses one thread for each processor, and for PDFs keeps "
 "within a sixteenth of the memory."
-msgstr "Establece el número máximo de hilos concurrentes para los formatos que lo admiten. «Auto», o 0, usa un hilo por cada procesador y, para los PDF, se limita a una dieciseisava parte de la memoria."
+msgstr ""
+"Establece el número máximo de hilos concurrentes para los formatos que lo "
+"admiten. «Auto», o 0, usa un hilo por cada procesador y, para los PDF, se "
+"limita a una dieciseisava parte de la memoria."
 
 msgctxt "threads"
 msgid "Auto"
@@ -2116,7 +2094,10 @@ msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. "
 "\"Auto\", or 0, uses one thread for each processor. Takes effect the next "
 "time MComix is started."
-msgstr "Establece el número máximo de hilos concurrentes que se usan para generar las miniaturas. «Auto», o 0, usa un hilo por cada procesador. Surte efecto la próxima vez que se inicie MComix."
+msgstr ""
+"Establece el número máximo de hilos concurrentes que se usan para generar "
+"las miniaturas. «Auto», o 0, usa un hilo por cada procesador. Surte efecto "
+"la próxima vez que se inicie MComix."
 
 msgid "Unpack books in:"
 msgstr "Descomprimir los libros en:"
@@ -2129,7 +2110,9 @@ msgstr "Máximo número de páginas a almacenar en caché:"
 
 msgid ""
 "Set the max number of pages to cache. \"All\", or -1, caches the whole book."
-msgstr "Indicar el número máximo de páginas a almacenar en caché. «Todas», o -1, almacena en caché el archivador entero."
+msgstr ""
+"Indicar el número máximo de páginas a almacenar en caché. «Todas», o -1, "
+"almacena en caché el archivador entero."
 
 msgctxt "pages to cache"
 msgid "All"
@@ -3447,6 +3430,12 @@ msgid "Fit _size mode"
 msgstr "Modo d_e ajuste al tamaño"
 
 #
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "Fit to size mode"
+msgstr "Modo de ajuste al tamaño"
+
+#
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "Modo de ampliación m_anual"
@@ -4421,6 +4410,79 @@ msgstr "_Incluir"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
+
+#~ msgid "Save page as opens at the last folder saved into"
+#~ msgstr "«Guardar como» se abre en la última carpeta en la que se guardó"
+
+#~ msgid "Open the save dialog at the folder the last page was saved into."
+#~ msgstr ""
+#~ "Abre el diálogo «Guardar como» en la carpeta en la que se guardó el "
+#~ "último archivo."
+
+#~ msgid ""
+#~ "Flip pages when scrolling \"off the page\" with the scroll wheel or with "
+#~ "the arrow keys. It takes n consecutive \"steps\" with the scroll wheel or "
+#~ "the arrow keys for the pages to be flipped."
+#~ msgstr ""
+#~ "Pasa las páginas cuando se desplaza \"fuera de la página\" con la rueda "
+#~ "del ratón o con las teclas de dirección. Toma n \"pasos\" consecutivos de "
+#~ "la rueda del ratón o de las teclas de flechas para activarse."
+
+#~ msgid ""
+#~ "Set the number of \"steps\" needed to flip to the next or previous page.  "
+#~ "Less steps will allow for very fast page turning but you might find "
+#~ "yourself accidentally turning pages."
+#~ msgstr ""
+#~ "Establecer el número de \"pasos\" necesarios para pasar a la página "
+#~ "anterior o siguiente. Menos pasos permitirán un paso de página muy "
+#~ "rápido, pero puede provocar avances o retrocesos accidentales."
+
+#~ msgid ""
+#~ "Automatically open the first file in the next sibling directory when "
+#~ "flipping past the last page of the last file in a directory, or the "
+#~ "previous directory when flipping past the first page of the first file."
+#~ msgstr ""
+#~ "Abrir automáticamente el primer archivo en el siguiente carpeta hermana "
+#~ "cuando se pase la última página del último archivo en una carpeta, o en "
+#~ "la anterior carpeta cuando se pase hacia atrás la primera página del "
+#~ "primer archivo."
+
+#~ msgid ""
+#~ "The files of the folders in a folder, two levels down, follow its own. "
+#~ "The next directory is then the one beside it."
+#~ msgstr ""
+#~ "Los archivos de las carpetas de una carpeta, hasta dos niveles más abajo, "
+#~ "siguen a los suyos. La carpeta siguiente es entonces la de al lado."
+
+#
+# File: src/preferences.py, line: 184
+#~ msgid ""
+#~ "Flip two pages, instead of one, each time we flip pages in double page "
+#~ "mode."
+#~ msgstr ""
+#~ "Cambia las dos páginas, en lugar de una, cada vez que se pasan las "
+#~ "páginas en el modo a doble página."
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for wide pages:"
+#~ msgstr "Anchura fija para las páginas anchas:"
+
+#
+# File: src/preferences.py, line: 264
+# File: src/ui.py, line: 292
+#~ msgid "Fixed height for wide pages:"
+#~ msgstr "Altura fija para las páginas anchas:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for other pages:"
+#~ msgstr "Anchura fija para las demás páginas:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed height for other pages:"
+#~ msgstr "Altura fija para las demás páginas:"
 
 #~ msgid ""
 #~ "Set the maximum number of concurrent threads for formats that support it. "

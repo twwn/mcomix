@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:17+0100\n"
+"POT-Creation-Date: 2026-12-21 00:22+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -1734,13 +1734,11 @@ msgstr ""
 "Lägg till information om alla filer som öppnas inifrån MComix till den "
 "delade listan med senast öppnade filer."
 
-msgid "Save page as opens at the last folder saved into"
-msgstr "\\\"Spara som\\\" öppnas i den katalog som senast sparats i"
+msgid "Open \"Save page as…\" in the folder last saved into"
+msgstr "Öppna ”Spara sidan som…” i mappen som senast sparades i"
 
-msgid "Open the save dialog at the folder the last page was saved into."
-msgstr ""
-"Öppna dialogrutan \\\"Spara som\\\" i den katalog där den senaste filen "
-"sparades."
+msgid "Otherwise it opens in the home folder."
+msgstr "Annars öppnas den i hemmappen."
 
 msgid "Save an edited archive as:"
 msgstr "Spara ett redigerat arkiv som:"
@@ -1833,25 +1831,17 @@ msgid "Turn the page when scrolling past its edge"
 msgstr "Vänd blad vid rullning förbi sidans kanter"
 
 msgid ""
-"Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
-"arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
-"arrow keys for the pages to be flipped."
-msgstr ""
-"Vänd blad när du scrollar \"bortom sidan\" med scrollhjulet eller med "
-"piltangenterna. Det krävs tre på varandra följande \"steg\" med scrollhjulet "
-"eller piltangenterna för att sidan ska vändas."
+"Scrolling past the edge of a page, with the wheel or the arrow keys, turns "
+"to the next or previous page, after the steps set below."
+msgstr "Rullning förbi kanten på en sida, med hjulet eller piltangenterna, bläddrar till nästa eller föregående sida, efter de steg som anges nedan."
 
 msgid "Steps past the edge before the page turns:"
 msgstr "Antal nödvändiga \"steg\" innan bladet vänds:"
 
 msgid ""
-"Set the number of \"steps\" needed to flip to the next or previous page.  "
-"Less steps will allow for very fast page turning but you might find yourself "
-"accidentally turning pages."
-msgstr ""
-"Ange antal nödvändiga \"steg\" som krävs för att bläddra till nästa eller "
-"föregående blad. Färre steg medför snabbare vändning av blad men kan "
-"innebära att du bläddrar av misstag."
+"Wheel or arrow key steps past the edge of a page before it turns. Fewer turn "
+"pages faster, and more often by accident."
+msgstr "Antal steg med hjulet eller piltangenterna förbi kanten på en sida innan den bläddras. Färre steg bläddrar snabbare, och oftare av misstag."
 
 msgid "Count the steps also when the page fits"
 msgstr "Räkna stegen även när sidan får plats"
@@ -1912,13 +1902,9 @@ msgid "Go on into the next folder"
 msgstr "Öppna automatiskt nästa katalog"
 
 msgid ""
-"Automatically open the first file in the next sibling directory when "
-"flipping past the last page of the last file in a directory, or the previous "
-"directory when flipping past the first page of the first file."
-msgstr ""
-"Öppna den första filen automatiskt i nästa broschyrkatalog när du bläddrar "
-"över den sista sidan i den sista filen i en katalog eller i den tidigare "
-"katalogen när du bläddrar över första sidan av den första filen."
+"Past the last book in a folder, open the next folder beside it that holds a "
+"book; past the first, the previous one."
+msgstr "Efter sista boken i en mapp öppnas nästa mapp bredvid som innehåller en bok; före den första den föregående."
 
 msgid "Open the previous book at its first page"
 msgstr "Öppna den första filen när du går till föregående arkiv"
@@ -1940,11 +1926,9 @@ msgid "Open a folder with the folders in it as one book"
 msgstr "Öppna en mapp med mapparna i den som en bok"
 
 msgid ""
-"The files of the folders in a folder, two levels down, follow its own. The "
-"next directory is then the one beside it."
-msgstr ""
-"Filerna i mapparna i en mapp, två nivåer ned, följer efter mappens egna. "
-"Nästa katalog är då den bredvid."
+"A folder is read with the folders in it, two levels down. The next folder is "
+"then the one beside it."
+msgstr "En mapp läses med mapparna i den, två nivåer ned. Nästa mapp är då den bredvid."
 
 msgid "File order"
 msgstr "Filordning"
@@ -1988,13 +1972,10 @@ msgstr "Vid bildspelsläge kommer nästa arkiv automatiskt öppnas."
 msgid "Turn two pages at a time"
 msgstr "Bläddra två sidor i dubbelsidesläge"
 
-#
-# File: src/preferences.py, line: 184
 msgid ""
-"Flip two pages, instead of one, each time we flip pages in double page mode."
-msgstr ""
-"Bläddra två sidor, istället för en, varje gång vi byter sida i "
-"dubbelsidesläge."
+"While two pages are shown, each page turn moves two pages. CTRL with Page Up "
+"or Page Down always turns one."
+msgstr "När två sidor visas flyttar varje sidbyte två sidor. CTRL med Page Up eller Page Down bläddrar alltid en."
 
 msgid "Show a page alone:"
 msgstr "Visa endast en sida där det är lämpligt:"
@@ -2017,32 +1998,27 @@ msgstr ""
 "En bok där de flesta av de första sidorna är minst dubbelt så höga som breda "
 "visas i kontinuerligt läge. Menyn Visa stänger av det för den boken."
 
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "Fit to size mode"
-msgstr "Anpassa till storleksläge"
+msgid ""
+"In fit size mode, a page wider than high, such as a spread, is scaled to fit "
+"within this width and height."
+msgstr "I läget Anpassa storleksläge skalas en sida som är bredare än hög, till exempel ett uppslag, så att den ryms inom denna bredd och höjd."
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for wide pages:"
-msgstr "Fast bredd för breda sidor:"
+msgid ""
+"In fit size mode, every other page is scaled to fit within this width and "
+"height."
+msgstr "I läget Anpassa storleksläge skalas varje annan sida så att den ryms inom denna bredd och höjd."
 
-#
-# File: src/preferences.py, line: 264
-# File: src/ui.py, line: 292
-msgid "Fixed height for wide pages:"
-msgstr "Fast höjd för breda sidor:"
+msgid "Width for wide pages (in pixels):"
+msgstr "Bredd för breda sidor (i pixlar):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for other pages:"
-msgstr "Fast bredd för övriga sidor:"
+msgid "Height for wide pages (in pixels):"
+msgstr "Höjd för breda sidor (i pixlar):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed height for other pages:"
-msgstr "Fast höjd för övriga sidor:"
+msgid "Width for other pages (in pixels):"
+msgstr "Bredd för övriga sidor (i pixlar):"
+
+msgid "Height for other pages (in pixels):"
+msgstr "Höjd för övriga sidor (i pixlar):"
 
 msgid "Zoom steps to double the size:"
 msgstr "Zoomsteg till dubbel storlek:"
@@ -2111,7 +2087,10 @@ msgid ""
 "Set the maximum number of concurrent threads for formats that support it. "
 "\"Auto\", or 0, uses one thread for each processor, and for PDFs keeps "
 "within a sixteenth of the memory."
-msgstr "Ange det maximala antalet samtidiga trådar för format som stöder det. ”Auto”, eller 0, använder en tråd per processor och håller sig för PDF-filer inom en sextondel av minnet."
+msgstr ""
+"Ange det maximala antalet samtidiga trådar för format som stöder det. "
+"”Auto”, eller 0, använder en tråd per processor och håller sig för PDF-filer "
+"inom en sextondel av minnet."
 
 msgctxt "threads"
 msgid "Auto"
@@ -2124,7 +2103,10 @@ msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. "
 "\"Auto\", or 0, uses one thread for each processor. Takes effect the next "
 "time MComix is started."
-msgstr "Ange det maximala antalet samtidiga trådar som används för att skapa miniatyrbilder. ”Auto”, eller 0, använder en tråd per processor. Träder i kraft nästa gång MComix startas."
+msgstr ""
+"Ange det maximala antalet samtidiga trådar som används för att skapa "
+"miniatyrbilder. ”Auto”, eller 0, använder en tråd per processor. Träder i "
+"kraft nästa gång MComix startas."
 
 msgid "Unpack books in:"
 msgstr "Packa upp böcker i:"
@@ -2138,7 +2120,8 @@ msgstr "Maximalt antal sidor att lagra i cacheminnet:"
 
 msgid ""
 "Set the max number of pages to cache. \"All\", or -1, caches the whole book."
-msgstr "Ange maximalt antal sidor att cacha. ”Alla”, eller -1, cachar hela arkivet."
+msgstr ""
+"Ange maximalt antal sidor att cacha. ”Alla”, eller -1, cachar hela arkivet."
 
 msgctxt "pages to cache"
 msgid "All"
@@ -3446,6 +3429,12 @@ msgid "Fit _size mode"
 msgstr "Passa _storleksläge"
 
 #
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "Fit to size mode"
+msgstr "Anpassa till storleksläge"
+
+#
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "M_anuellt zoomläge"
@@ -4427,6 +4416,78 @@ msgstr "_Inkludera"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "Save page as opens at the last folder saved into"
+#~ msgstr "\\\"Spara som\\\" öppnas i den katalog som senast sparats i"
+
+#~ msgid "Open the save dialog at the folder the last page was saved into."
+#~ msgstr ""
+#~ "Öppna dialogrutan \\\"Spara som\\\" i den katalog där den senaste filen "
+#~ "sparades."
+
+#~ msgid ""
+#~ "Flip pages when scrolling \"off the page\" with the scroll wheel or with "
+#~ "the arrow keys. It takes n consecutive \"steps\" with the scroll wheel or "
+#~ "the arrow keys for the pages to be flipped."
+#~ msgstr ""
+#~ "Vänd blad när du scrollar \"bortom sidan\" med scrollhjulet eller med "
+#~ "piltangenterna. Det krävs tre på varandra följande \"steg\" med "
+#~ "scrollhjulet eller piltangenterna för att sidan ska vändas."
+
+#~ msgid ""
+#~ "Set the number of \"steps\" needed to flip to the next or previous page.  "
+#~ "Less steps will allow for very fast page turning but you might find "
+#~ "yourself accidentally turning pages."
+#~ msgstr ""
+#~ "Ange antal nödvändiga \"steg\" som krävs för att bläddra till nästa eller "
+#~ "föregående blad. Färre steg medför snabbare vändning av blad men kan "
+#~ "innebära att du bläddrar av misstag."
+
+#~ msgid ""
+#~ "Automatically open the first file in the next sibling directory when "
+#~ "flipping past the last page of the last file in a directory, or the "
+#~ "previous directory when flipping past the first page of the first file."
+#~ msgstr ""
+#~ "Öppna den första filen automatiskt i nästa broschyrkatalog när du "
+#~ "bläddrar över den sista sidan i den sista filen i en katalog eller i den "
+#~ "tidigare katalogen när du bläddrar över första sidan av den första filen."
+
+#~ msgid ""
+#~ "The files of the folders in a folder, two levels down, follow its own. "
+#~ "The next directory is then the one beside it."
+#~ msgstr ""
+#~ "Filerna i mapparna i en mapp, två nivåer ned, följer efter mappens egna. "
+#~ "Nästa katalog är då den bredvid."
+
+#
+# File: src/preferences.py, line: 184
+#~ msgid ""
+#~ "Flip two pages, instead of one, each time we flip pages in double page "
+#~ "mode."
+#~ msgstr ""
+#~ "Bläddra två sidor, istället för en, varje gång vi byter sida i "
+#~ "dubbelsidesläge."
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for wide pages:"
+#~ msgstr "Fast bredd för breda sidor:"
+
+#
+# File: src/preferences.py, line: 264
+# File: src/ui.py, line: 292
+#~ msgid "Fixed height for wide pages:"
+#~ msgstr "Fast höjd för breda sidor:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for other pages:"
+#~ msgstr "Fast bredd för övriga sidor:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed height for other pages:"
+#~ msgstr "Fast höjd för övriga sidor:"
 
 #~ msgid ""
 #~ "Set the maximum number of concurrent threads for formats that support it. "

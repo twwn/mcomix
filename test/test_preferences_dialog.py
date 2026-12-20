@@ -218,6 +218,34 @@ class PreferencesDialogTest(MainWindowOpenTest):
         finally:
             question.destroy()
 
+    def test_the_fit_size_rows_name_their_unit_and_say_what_they_do(self):
+        """The four rows read "Fixed width for wide pages:" and the like,
+        with no unit and no tooltip, under a heading the View menu did
+        not use for the mode."""
+        made = {}
+        original = preferences_dialog._PreferencesDialog._create_pref_spinner
+
+        def record(dialog, prefkey, *args):
+            made[prefkey] = original(dialog, prefkey, *args)
+            return made[prefkey]
+
+        with unittest.mock.patch.object(preferences_dialog._PreferencesDialog,
+                                        '_create_pref_spinner', record):
+            self._open()
+        labels = {label.get_mnemonic_widget(): label.get_label()
+                  for label in descendants(self.dialog)
+                  if isinstance(label, Gtk.Label)}
+        for preference in ('fit to size width wide', 'fit to size height wide',
+                           'fit to size width other',
+                           'fit to size height other'):
+            with self.subTest(preference=preference):
+                spinner = made[preference]
+                self.assertIn('(in pixels)', labels[spinner])
+                self.assertTrue(spinner.get_tooltip_text())
+        self.assertIn('Fit size mode', [label.get_label() for label in
+                                        descendants(self.dialog)
+                                        if isinstance(label, Gtk.Label)])
+
     def test_no_limit_is_shown_as_a_word_and_kept_past_the_focus(self):
         """0 threads is one per processor and -1 pages the whole book,
         which only the tooltips said: the spinners now say "Auto" and

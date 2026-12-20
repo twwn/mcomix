@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:17+0100\n"
+"POT-Creation-Date: 2026-12-21 00:22+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -1718,12 +1718,11 @@ msgstr ""
 "Afegeix informació sobre tots els fitxers oberts des de MComix a la llista "
 "compartida de fitxers recents."
 
-msgid "Save page as opens at the last folder saved into"
-msgstr "«Anomena i desa» s'obre al darrer directori on s'ha desat"
+msgid "Open \"Save page as…\" in the folder last saved into"
+msgstr "Obre «Anomena i desa la pàgina…» a la carpeta on s'ha desat l'última vegada"
 
-msgid "Open the save dialog at the folder the last page was saved into."
-msgstr ""
-"Obre el diàleg «Anomena i desa» al directori on s'ha desat el darrer fitxer."
+msgid "Otherwise it opens in the home folder."
+msgstr "Si no, s'obre a la carpeta personal."
 
 msgid "Save an edited archive as:"
 msgstr "Desa un arxiu editat com a:"
@@ -1821,25 +1820,17 @@ msgid "Turn the page when scrolling past its edge"
 msgstr "Passa de pàgina en desplaçar-se més enllà de la vora"
 
 msgid ""
-"Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
-"arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
-"arrow keys for the pages to be flipped."
-msgstr ""
-"Passa de pàgina en desplaçar-se «fora de la pàgina» amb la roda del ratolí o "
-"les tecles de fletxa. Calen n «passos» consecutius amb la roda o les fletxes "
-"perquè es passi de pàgina."
+"Scrolling past the edge of a page, with the wheel or the arrow keys, turns "
+"to the next or previous page, after the steps set below."
+msgstr "En desplaçar-se més enllà de la vora d'una pàgina, amb la roda o les tecles de fletxa, es passa a la pàgina següent o anterior, després dels passos indicats a continuació."
 
 msgid "Steps past the edge before the page turns:"
 msgstr "Nombre de «passos» abans de passar de pàgina:"
 
 msgid ""
-"Set the number of \"steps\" needed to flip to the next or previous page.  "
-"Less steps will allow for very fast page turning but you might find yourself "
-"accidentally turning pages."
-msgstr ""
-"Estableix quants «passos» calen per a anar a la pàgina següent o anterior. "
-"Amb menys passos es passa de pàgina molt de pressa, però és més fàcil fer-ho "
-"sense voler."
+"Wheel or arrow key steps past the edge of a page before it turns. Fewer turn "
+"pages faster, and more often by accident."
+msgstr "Passos amb la roda o les tecles de fletxa més enllà de la vora d'una pàgina abans de passar de pàgina. Menys passos passen de pàgina més de pressa, i més sovint per error."
 
 msgid "Count the steps also when the page fits"
 msgstr "Compta els passos també quan la pàgina hi cap"
@@ -1899,13 +1890,9 @@ msgid "Go on into the next folder"
 msgstr "Obre automàticament el directori següent"
 
 msgid ""
-"Automatically open the first file in the next sibling directory when "
-"flipping past the last page of the last file in a directory, or the previous "
-"directory when flipping past the first page of the first file."
-msgstr ""
-"Obre automàticament el primer fitxer del directori germà següent en passar "
-"de la darrera pàgina del darrer fitxer d'un directori, o el directori "
-"anterior en retrocedir més enllà de la primera pàgina del primer fitxer."
+"Past the last book in a folder, open the next folder beside it that holds a "
+"book; past the first, the previous one."
+msgstr "Després de l'últim llibre d'una carpeta, obre la carpeta següent del costat que tingui un llibre; abans del primer, l'anterior."
 
 msgid "Open the previous book at its first page"
 msgstr "Obre el primer fitxer en anar a l'arxiu anterior"
@@ -1927,11 +1914,9 @@ msgid "Open a folder with the folders in it as one book"
 msgstr "Obre una carpeta amb les carpetes que conté com un sol llibre"
 
 msgid ""
-"The files of the folders in a folder, two levels down, follow its own. The "
-"next directory is then the one beside it."
-msgstr ""
-"Els fitxers de les carpetes d'una carpeta, fins a dos nivells avall, "
-"segueixen els seus. El directori següent és llavors el del costat."
+"A folder is read with the folders in it, two levels down. The next folder is "
+"then the one beside it."
+msgstr "Una carpeta es llegeix amb les carpetes que conté, dos nivells avall. La carpeta següent és llavors la del costat."
 
 msgid "File order"
 msgstr "Ordre dels fitxers"
@@ -1976,13 +1961,10 @@ msgstr ""
 msgid "Turn two pages at a time"
 msgstr "Passa dues pàgines en el mode de pàgina doble"
 
-#
-# File: src/preferences.py, line: 184
 msgid ""
-"Flip two pages, instead of one, each time we flip pages in double page mode."
-msgstr ""
-"Gira dues pàgines, en lloc de una, cada cop que canviem de pàgina en el mode "
-"de doble pàgina."
+"While two pages are shown, each page turn moves two pages. CTRL with Page Up "
+"or Page Down always turns one."
+msgstr "Mentre es mostren dues pàgines, cada canvi de pàgina n'avança dues. CTRL amb Page Up o Page Down sempre en passa una."
 
 msgid "Show a page alone:"
 msgstr "Mostra només una pàgina quan sigui adequat:"
@@ -2006,32 +1988,27 @@ msgstr ""
 "d'altes que d'amples es mostra en mode continu. El menú Visualitza el "
 "desactiva per a aquest llibre."
 
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "Fit to size mode"
-msgstr "Mode d'ajust a la mida"
+msgid ""
+"In fit size mode, a page wider than high, such as a spread, is scaled to fit "
+"within this width and height."
+msgstr "En el mode d'ajust a la mida, una pàgina més ampla que alta, com ara una doble pàgina, s'escala per ajustar-se a aquesta amplada i alçada."
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for wide pages:"
-msgstr "Amplada fixa per a les pàgines amples:"
+msgid ""
+"In fit size mode, every other page is scaled to fit within this width and "
+"height."
+msgstr "En el mode d'ajust a la mida, la resta de pàgines s'escalen per ajustar-se a aquesta amplada i alçada."
 
-#
-# File: src/preferences.py, line: 264
-# File: src/ui.py, line: 292
-msgid "Fixed height for wide pages:"
-msgstr "Alçada fixa per a les pàgines amples:"
+msgid "Width for wide pages (in pixels):"
+msgstr "Amplada per a les pàgines amples (en píxels):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for other pages:"
-msgstr "Amplada fixa per a la resta de pàgines:"
+msgid "Height for wide pages (in pixels):"
+msgstr "Alçada per a les pàgines amples (en píxels):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed height for other pages:"
-msgstr "Alçada fixa per a la resta de pàgines:"
+msgid "Width for other pages (in pixels):"
+msgstr "Amplada per a la resta de pàgines (en píxels):"
+
+msgid "Height for other pages (in pixels):"
+msgstr "Alçada per a la resta de pàgines (en píxels):"
 
 msgid "Zoom steps to double the size:"
 msgstr "Passos de zoom per doblar la mida:"
@@ -2100,7 +2077,10 @@ msgid ""
 "Set the maximum number of concurrent threads for formats that support it. "
 "\"Auto\", or 0, uses one thread for each processor, and for PDFs keeps "
 "within a sixteenth of the memory."
-msgstr "Estableix el nombre màxim de fils concurrents per als formats que ho admeten. «Auto», o 0, fa servir un fil per a cada processador i, per als PDF, es limita a una setzena part de la memòria."
+msgstr ""
+"Estableix el nombre màxim de fils concurrents per als formats que ho "
+"admeten. «Auto», o 0, fa servir un fil per a cada processador i, per als "
+"PDF, es limita a una setzena part de la memòria."
 
 msgctxt "threads"
 msgid "Auto"
@@ -2113,7 +2093,10 @@ msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. "
 "\"Auto\", or 0, uses one thread for each processor. Takes effect the next "
 "time MComix is started."
-msgstr "Estableix el nombre màxim de fils concurrents per a generar miniatures. «Auto», o 0, fa servir un fil per a cada processador. Té efecte el proper cop que s'iniciï MComix."
+msgstr ""
+"Estableix el nombre màxim de fils concurrents per a generar miniatures. "
+"«Auto», o 0, fa servir un fil per a cada processador. Té efecte el proper "
+"cop que s'iniciï MComix."
 
 msgid "Unpack books in:"
 msgstr "Desempaqueta els llibres a:"
@@ -2126,7 +2109,9 @@ msgstr "Nombre màxim de pàgines desades a la memòria cau:"
 
 msgid ""
 "Set the max number of pages to cache. \"All\", or -1, caches the whole book."
-msgstr "Estableix el nombre màxim de pàgines a la memòria cau. «Tot», o -1, hi desa tot l'arxiu."
+msgstr ""
+"Estableix el nombre màxim de pàgines a la memòria cau. «Tot», o -1, hi desa "
+"tot l'arxiu."
 
 msgctxt "pages to cache"
 msgid "All"
@@ -3443,6 +3428,12 @@ msgid "Fit _size mode"
 msgstr "M_ode d'ajust a la mida"
 
 #
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "Fit to size mode"
+msgstr "Mode d'ajust a la mida"
+
+#
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "Zoom m_anual"
@@ -4423,6 +4414,79 @@ msgstr "_Inclou"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#~ msgid "Save page as opens at the last folder saved into"
+#~ msgstr "«Anomena i desa» s'obre al darrer directori on s'ha desat"
+
+#~ msgid "Open the save dialog at the folder the last page was saved into."
+#~ msgstr ""
+#~ "Obre el diàleg «Anomena i desa» al directori on s'ha desat el darrer "
+#~ "fitxer."
+
+#~ msgid ""
+#~ "Flip pages when scrolling \"off the page\" with the scroll wheel or with "
+#~ "the arrow keys. It takes n consecutive \"steps\" with the scroll wheel or "
+#~ "the arrow keys for the pages to be flipped."
+#~ msgstr ""
+#~ "Passa de pàgina en desplaçar-se «fora de la pàgina» amb la roda del "
+#~ "ratolí o les tecles de fletxa. Calen n «passos» consecutius amb la roda o "
+#~ "les fletxes perquè es passi de pàgina."
+
+#~ msgid ""
+#~ "Set the number of \"steps\" needed to flip to the next or previous page.  "
+#~ "Less steps will allow for very fast page turning but you might find "
+#~ "yourself accidentally turning pages."
+#~ msgstr ""
+#~ "Estableix quants «passos» calen per a anar a la pàgina següent o "
+#~ "anterior. Amb menys passos es passa de pàgina molt de pressa, però és més "
+#~ "fàcil fer-ho sense voler."
+
+#~ msgid ""
+#~ "Automatically open the first file in the next sibling directory when "
+#~ "flipping past the last page of the last file in a directory, or the "
+#~ "previous directory when flipping past the first page of the first file."
+#~ msgstr ""
+#~ "Obre automàticament el primer fitxer del directori germà següent en "
+#~ "passar de la darrera pàgina del darrer fitxer d'un directori, o el "
+#~ "directori anterior en retrocedir més enllà de la primera pàgina del "
+#~ "primer fitxer."
+
+#~ msgid ""
+#~ "The files of the folders in a folder, two levels down, follow its own. "
+#~ "The next directory is then the one beside it."
+#~ msgstr ""
+#~ "Els fitxers de les carpetes d'una carpeta, fins a dos nivells avall, "
+#~ "segueixen els seus. El directori següent és llavors el del costat."
+
+#
+# File: src/preferences.py, line: 184
+#~ msgid ""
+#~ "Flip two pages, instead of one, each time we flip pages in double page "
+#~ "mode."
+#~ msgstr ""
+#~ "Gira dues pàgines, en lloc de una, cada cop que canviem de pàgina en el "
+#~ "mode de doble pàgina."
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for wide pages:"
+#~ msgstr "Amplada fixa per a les pàgines amples:"
+
+#
+# File: src/preferences.py, line: 264
+# File: src/ui.py, line: 292
+#~ msgid "Fixed height for wide pages:"
+#~ msgstr "Alçada fixa per a les pàgines amples:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for other pages:"
+#~ msgstr "Amplada fixa per a la resta de pàgines:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed height for other pages:"
+#~ msgstr "Alçada fixa per a la resta de pàgines:"
 
 #~ msgid ""
 #~ "Set the maximum number of concurrent threads for formats that support it. "

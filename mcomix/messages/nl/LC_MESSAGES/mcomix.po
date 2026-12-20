@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:17+0100\n"
+"POT-Creation-Date: 2026-12-21 00:22+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1677,13 +1677,11 @@ msgstr ""
 "Voegt gegevens over alle in MComix geopende bestanden toe aan de gedeelde "
 "lijst met recente bestanden."
 
-msgid "Save page as opens at the last folder saved into"
-msgstr "\\\"Opslaan als\\\" opent in de map waarin het laatst is opgeslagen"
+msgid "Open \"Save page as…\" in the folder last saved into"
+msgstr "“Pagina opslaan als…” openen in de map waar het laatst in is opgeslagen"
 
-msgid "Open the save dialog at the folder the last page was saved into."
-msgstr ""
-"Opent het venster \\\"Opslaan als\\\" in de map waarin het laatste bestand "
-"is opgeslagen."
+msgid "Otherwise it opens in the home folder."
+msgstr "Anders opent het in de thuismap."
 
 msgid "Save an edited archive as:"
 msgstr "Een bewerkt archief opslaan als:"
@@ -1775,27 +1773,18 @@ msgstr "Bladeren"
 msgid "Turn the page when scrolling past its edge"
 msgstr "Bladeren wanneer voorbij de rand van de pagina wordt gescrold"
 
-#
 msgid ""
-"Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
-"arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
-"arrow keys for the pages to be flipped."
-msgstr ""
-"Bladert wanneer met het muiswiel of de pijltoetsen \"van de pagina af\" "
-"wordt gescrold. Er zijn n opeenvolgende \"stappen\" met het wiel of de "
-"pijltoetsen nodig om te bladeren."
+"Scrolling past the edge of a page, with the wheel or the arrow keys, turns "
+"to the next or previous page, after the steps set below."
+msgstr "Voorbij de rand van een pagina scrollen, met het wiel of de pijltoetsen, bladert naar de volgende of vorige pagina, na de hieronder ingestelde stappen."
 
 msgid "Steps past the edge before the page turns:"
 msgstr "Aantal \"stappen\" voordat er wordt gebladerd:"
 
 msgid ""
-"Set the number of \"steps\" needed to flip to the next or previous page.  "
-"Less steps will allow for very fast page turning but you might find yourself "
-"accidentally turning pages."
-msgstr ""
-"Stelt in hoeveel \"stappen\" er nodig zijn om naar de volgende of vorige "
-"pagina te bladeren. Met minder stappen bladert u heel snel, maar ook eerder "
-"per ongeluk."
+"Wheel or arrow key steps past the edge of a page before it turns. Fewer turn "
+"pages faster, and more often by accident."
+msgstr "Stappen met het wiel of de pijltoetsen voorbij de rand van een pagina voordat er wordt gebladerd. Minder stappen bladert sneller, en vaker per ongeluk."
 
 msgid "Count the steps also when the page fits"
 msgstr "Stappen ook tellen als de pagina past"
@@ -1857,14 +1846,9 @@ msgid "Go on into the next folder"
 msgstr "Volgende map automatisch openen"
 
 msgid ""
-"Automatically open the first file in the next sibling directory when "
-"flipping past the last page of the last file in a directory, or the previous "
-"directory when flipping past the first page of the first file."
-msgstr ""
-"Opent automatisch het eerste bestand in de volgende map op hetzelfde niveau "
-"wanneer voorbij de laatste pagina van het laatste bestand wordt gebladerd, "
-"of de vorige map wanneer voor de eerste pagina van het eerste bestand wordt "
-"teruggebladerd."
+"Past the last book in a folder, open the next folder beside it that holds a "
+"book; past the first, the previous one."
+msgstr "Na het laatste boek in een map de volgende map ernaast openen die een boek bevat; vóór het eerste de vorige."
 
 msgid "Open the previous book at its first page"
 msgstr "Eerste bestand openen bij het teruggaan naar het vorige archief"
@@ -1886,11 +1870,9 @@ msgid "Open a folder with the folders in it as one book"
 msgstr "Een map met de mappen erin als één boek openen"
 
 msgid ""
-"The files of the folders in a folder, two levels down, follow its own. The "
-"next directory is then the one beside it."
-msgstr ""
-"De bestanden van de mappen in een map, twee niveaus diep, volgen op die van "
-"de map zelf. De volgende map is dan de map ernaast."
+"A folder is read with the folders in it, two levels down. The next folder is "
+"then the one beside it."
+msgstr "Een map wordt gelezen met de mappen erin, twee niveaus diep. De volgende map is dan die ernaast."
 
 msgid "File order"
 msgstr "Bestandsvolgorde"
@@ -1933,11 +1915,10 @@ msgstr ""
 msgid "Turn two pages at a time"
 msgstr "Twee pagina's tegelijk bladeren in dubbelpaginamodus"
 
-#
-# File: src/preferences.py, line: 184
 msgid ""
-"Flip two pages, instead of one, each time we flip pages in double page mode."
-msgstr "Blader in dubbelpaginamodus telkens twee pagina's in plaats van één."
+"While two pages are shown, each page turn moves two pages. CTRL with Page Up "
+"or Page Down always turns one."
+msgstr "Terwijl twee pagina's worden getoond, gaat elke paginasprong twee pagina's verder. CTRL met Page Up of Page Down bladert altijd één pagina."
 
 msgid "Show a page alone:"
 msgstr "Slechts één pagina tonen waar dat past:"
@@ -1960,30 +1941,27 @@ msgstr ""
 "breed zijn, wordt in doorlopende modus getoond. Het menu Beeld zet die voor "
 "dat boek uit."
 
-#
-msgid "Fit to size mode"
-msgstr "Passend op grootte"
+msgid ""
+"In fit size mode, a page wider than high, such as a spread, is scaled to fit "
+"within this width and height."
+msgstr "In de modus Passend op grootte wordt een pagina die breder dan hoog is, zoals een dubbele pagina, geschaald om binnen deze breedte en hoogte te passen."
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for wide pages:"
-msgstr "Vaste breedte voor brede pagina's:"
+msgid ""
+"In fit size mode, every other page is scaled to fit within this width and "
+"height."
+msgstr "In de modus Passend op grootte wordt elke andere pagina geschaald om binnen deze breedte en hoogte te passen."
 
-#
-# File: src/preferences.py, line: 264
-# File: src/ui.py, line: 292
-msgid "Fixed height for wide pages:"
-msgstr "Vaste hoogte voor brede pagina's:"
+msgid "Width for wide pages (in pixels):"
+msgstr "Breedte voor brede pagina's (in pixels):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for other pages:"
-msgstr "Vaste breedte voor overige pagina's:"
+msgid "Height for wide pages (in pixels):"
+msgstr "Hoogte voor brede pagina's (in pixels):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed height for other pages:"
-msgstr "Vaste hoogte voor overige pagina's:"
+msgid "Width for other pages (in pixels):"
+msgstr "Breedte voor overige pagina's (in pixels):"
+
+msgid "Height for other pages (in pixels):"
+msgstr "Hoogte voor overige pagina's (in pixels):"
 
 msgid "Zoom steps to double the size:"
 msgstr "Zoomstappen tot dubbele grootte:"
@@ -2051,7 +2029,10 @@ msgid ""
 "Set the maximum number of concurrent threads for formats that support it. "
 "\"Auto\", or 0, uses one thread for each processor, and for PDFs keeps "
 "within a sixteenth of the memory."
-msgstr "Stelt het maximale aantal gelijktijdige threads in voor formaten die dat ondersteunen. \"Auto\", of 0, gebruikt één thread per processor en blijft voor pdf's binnen een zestiende van het geheugen."
+msgstr ""
+"Stelt het maximale aantal gelijktijdige threads in voor formaten die dat "
+"ondersteunen. \"Auto\", of 0, gebruikt één thread per processor en blijft "
+"voor pdf's binnen een zestiende van het geheugen."
 
 msgctxt "threads"
 msgid "Auto"
@@ -2064,7 +2045,10 @@ msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. "
 "\"Auto\", or 0, uses one thread for each processor. Takes effect the next "
 "time MComix is started."
-msgstr "Stelt het maximale aantal gelijktijdige threads in voor het maken van voorbeelden. \"Auto\", of 0, gebruikt één thread per processor. Werkt vanaf de volgende start van MComix."
+msgstr ""
+"Stelt het maximale aantal gelijktijdige threads in voor het maken van "
+"voorbeelden. \"Auto\", of 0, gebruikt één thread per processor. Werkt vanaf "
+"de volgende start van MComix."
 
 msgid "Unpack books in:"
 msgstr "Boeken uitpakken in:"
@@ -2078,7 +2062,9 @@ msgstr "Maximaal aantal pagina's in de cache:"
 
 msgid ""
 "Set the max number of pages to cache. \"All\", or -1, caches the whole book."
-msgstr "Stelt het maximale aantal pagina's in de cache in. \"Alle\", of -1, bewaart het hele archief."
+msgstr ""
+"Stelt het maximale aantal pagina's in de cache in. \"Alle\", of -1, bewaart "
+"het hele archief."
 
 msgctxt "pages to cache"
 msgid "All"
@@ -3396,6 +3382,10 @@ msgid "Fit _size mode"
 msgstr "Passend op _grootte"
 
 #
+msgid "Fit to size mode"
+msgstr "Passend op grootte"
+
+#
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "H_andmatig zoomen"
@@ -4372,6 +4362,79 @@ msgstr "Op_nemen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "Save page as opens at the last folder saved into"
+#~ msgstr "\\\"Opslaan als\\\" opent in de map waarin het laatst is opgeslagen"
+
+#~ msgid "Open the save dialog at the folder the last page was saved into."
+#~ msgstr ""
+#~ "Opent het venster \\\"Opslaan als\\\" in de map waarin het laatste "
+#~ "bestand is opgeslagen."
+
+#
+#~ msgid ""
+#~ "Flip pages when scrolling \"off the page\" with the scroll wheel or with "
+#~ "the arrow keys. It takes n consecutive \"steps\" with the scroll wheel or "
+#~ "the arrow keys for the pages to be flipped."
+#~ msgstr ""
+#~ "Bladert wanneer met het muiswiel of de pijltoetsen \"van de pagina af\" "
+#~ "wordt gescrold. Er zijn n opeenvolgende \"stappen\" met het wiel of de "
+#~ "pijltoetsen nodig om te bladeren."
+
+#~ msgid ""
+#~ "Set the number of \"steps\" needed to flip to the next or previous page.  "
+#~ "Less steps will allow for very fast page turning but you might find "
+#~ "yourself accidentally turning pages."
+#~ msgstr ""
+#~ "Stelt in hoeveel \"stappen\" er nodig zijn om naar de volgende of vorige "
+#~ "pagina te bladeren. Met minder stappen bladert u heel snel, maar ook "
+#~ "eerder per ongeluk."
+
+#~ msgid ""
+#~ "Automatically open the first file in the next sibling directory when "
+#~ "flipping past the last page of the last file in a directory, or the "
+#~ "previous directory when flipping past the first page of the first file."
+#~ msgstr ""
+#~ "Opent automatisch het eerste bestand in de volgende map op hetzelfde "
+#~ "niveau wanneer voorbij de laatste pagina van het laatste bestand wordt "
+#~ "gebladerd, of de vorige map wanneer voor de eerste pagina van het eerste "
+#~ "bestand wordt teruggebladerd."
+
+#~ msgid ""
+#~ "The files of the folders in a folder, two levels down, follow its own. "
+#~ "The next directory is then the one beside it."
+#~ msgstr ""
+#~ "De bestanden van de mappen in een map, twee niveaus diep, volgen op die "
+#~ "van de map zelf. De volgende map is dan de map ernaast."
+
+#
+# File: src/preferences.py, line: 184
+#~ msgid ""
+#~ "Flip two pages, instead of one, each time we flip pages in double page "
+#~ "mode."
+#~ msgstr ""
+#~ "Blader in dubbelpaginamodus telkens twee pagina's in plaats van één."
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for wide pages:"
+#~ msgstr "Vaste breedte voor brede pagina's:"
+
+#
+# File: src/preferences.py, line: 264
+# File: src/ui.py, line: 292
+#~ msgid "Fixed height for wide pages:"
+#~ msgstr "Vaste hoogte voor brede pagina's:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for other pages:"
+#~ msgstr "Vaste breedte voor overige pagina's:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed height for other pages:"
+#~ msgstr "Vaste hoogte voor overige pagina's:"
 
 #~ msgid ""
 #~ "Set the maximum number of concurrent threads for formats that support it. "

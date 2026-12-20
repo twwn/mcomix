@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:17+0100\n"
+"POT-Creation-Date: 2026-12-21 00:22+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -1661,13 +1661,11 @@ msgstr ""
 "اطلاعات همهٔ پرونده‌های گشوده‌شده در MComix را به فهرست مشترک پرونده‌های اخیر "
 "می‌افزاید."
 
-msgid "Save page as opens at the last folder saved into"
-msgstr "«ذخیره به نام» در آخرین شاخهٔ ذخیره گشوده می‌شود"
+msgid "Open \"Save page as…\" in the folder last saved into"
+msgstr "گشودن «ذخیره صفحه با نام…» در پوشه‌ای که آخرین بار در آن ذخیره شد"
 
-msgid "Open the save dialog at the folder the last page was saved into."
-msgstr ""
-"محاورهٔ «ذخیره به نام» را در شاخه‌ای می‌گشاید که آخرین پرونده در آن ذخیره شده "
-"است."
+msgid "Otherwise it opens in the home folder."
+msgstr "در غیر این صورت در پوشهٔ خانه گشوده می‌شود."
 
 msgid "Save an edited archive as:"
 msgstr "ذخیرهٔ بایگانی ویرایش‌شده به شکل:"
@@ -1753,25 +1751,18 @@ msgstr "ورق زدن"
 msgid "Turn the page when scrolling past its edge"
 msgstr "ورق زدن هنگام لغزش از لبه‌های صفحه"
 
-#
 msgid ""
-"Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
-"arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
-"arrow keys for the pages to be flipped."
-msgstr ""
-"با چرخ موشی یا کلیدهای جهت‌دار، هنگام لغزش «بیرون از صفحه» ورق می‌زند. برای "
-"ورق خوردن، n «گام» پیاپی با چرخ یا کلیدهای جهت‌دار لازم است."
+"Scrolling past the edge of a page, with the wheel or the arrow keys, turns "
+"to the next or previous page, after the steps set below."
+msgstr "لغزش از لبهٔ صفحه، با چرخ یا کلیدهای جهت‌دار، پس از گام‌های تعیین‌شده در زیر، به صفحهٔ بعدی یا قبلی می‌رود."
 
 msgid "Steps past the edge before the page turns:"
 msgstr "شمار «گام»ها پیش از ورق خوردن صفحه:"
 
 msgid ""
-"Set the number of \"steps\" needed to flip to the next or previous page.  "
-"Less steps will allow for very fast page turning but you might find yourself "
-"accidentally turning pages."
-msgstr ""
-"تعیین می‌کند برای رفتن به صفحهٔ بعدی یا پیشین چند «گام» لازم است. گام‌های کمتر "
-"ورق زدن را بسیار تند می‌کند، اما ورق خوردن ناخواسته هم آسان‌تر می‌شود."
+"Wheel or arrow key steps past the edge of a page before it turns. Fewer turn "
+"pages faster, and more often by accident."
+msgstr "شمار گام‌های چرخ یا کلید جهت‌دار از لبهٔ صفحه پیش از ورق خوردن. گام کمتر سریع‌تر ورق می‌زند و بیشتر به‌اشتباه."
 
 msgid "Count the steps also when the page fits"
 msgstr "شمردن گام‌ها حتی وقتی صفحه جا می‌شود"
@@ -1829,13 +1820,9 @@ msgid "Go on into the next folder"
 msgstr "گشودن خودکار شاخهٔ بعدی"
 
 msgid ""
-"Automatically open the first file in the next sibling directory when "
-"flipping past the last page of the last file in a directory, or the previous "
-"directory when flipping past the first page of the first file."
-msgstr ""
-"هنگام گذشتن از آخرین صفحهٔ آخرین پروندهٔ یک شاخه، نخستین پروندهٔ شاخهٔ هم‌تراز "
-"بعدی را و هنگام بازگشت از نخستین صفحهٔ نخستین پرونده، شاخهٔ پیشین را به‌طور "
-"خودکار می‌گشاید."
+"Past the last book in a folder, open the next folder beside it that holds a "
+"book; past the first, the previous one."
+msgstr "پس از آخرین کتاب در یک پوشه، پوشهٔ کناریِ بعدی را که کتابی دارد می‌گشاید؛ پیش از نخستین، پوشهٔ قبلی را."
 
 msgid "Open the previous book at its first page"
 msgstr "گشودن نخستین پرونده هنگام رفتن به بایگانی پیشین"
@@ -1857,11 +1844,9 @@ msgid "Open a folder with the folders in it as one book"
 msgstr "گشودن پوشه همراه با پوشه‌های درونش به‌صورت یک کتاب"
 
 msgid ""
-"The files of the folders in a folder, two levels down, follow its own. The "
-"next directory is then the one beside it."
-msgstr ""
-"پرونده‌های پوشه‌های درون یک پوشه، تا دو سطح پایین‌تر، پس از پرونده‌های خود آن "
-"می‌آیند. شاخهٔ بعدی آنگاه شاخهٔ کناری آن است."
+"A folder is read with the folders in it, two levels down. The next folder is "
+"then the one beside it."
+msgstr "یک پوشه همراه با پوشه‌های درونش، تا دو سطح پایین‌تر، خوانده می‌شود. پوشهٔ بعدی آن‌گاه پوشهٔ کناری است."
 
 msgid "File order"
 msgstr "ترتیب پرونده‌ها"
@@ -1903,11 +1888,10 @@ msgstr "اجازه می‌دهد در حالت نمایش اسلایدی بای�
 msgid "Turn two pages at a time"
 msgstr "ورق زدن دو صفحه در حالت دوصفحه‌ای"
 
-#
-# File: src/preferences.py, line: 184
 msgid ""
-"Flip two pages, instead of one, each time we flip pages in double page mode."
-msgstr "در حالت دوصفحه‌ای هر بار به جای یک صفحه، دو صفحه ورق می‌زند."
+"While two pages are shown, each page turn moves two pages. CTRL with Page Up "
+"or Page Down always turns one."
+msgstr "تا وقتی دو صفحه نشان داده می‌شود، هر ورق زدن دو صفحه جلو می‌رود. CTRL با Page Up یا Page Down همیشه یک صفحه ورق می‌زند."
 
 msgid "Show a page alone:"
 msgstr "نمایش تنها یک صفحه هرجا مناسب باشد:"
@@ -1929,30 +1913,27 @@ msgstr ""
 "کتابی که بیشتر صفحه‌های نخست آن دست‌کم دو برابر پهنایشان بلندی دارند در حالت "
 "پیوسته نمایش داده می‌شود. منوی نما آن را برای همان کتاب خاموش می‌کند."
 
-#
-msgid "Fit to size mode"
-msgstr "حالت جا شدن در اندازه"
+msgid ""
+"In fit size mode, a page wider than high, such as a spread, is scaled to fit "
+"within this width and height."
+msgstr "در حالت جا شدن در اندازه، صفحه‌ای که پهن‌تر از بلندی‌اش است، مانند دوصفحه‌ای، چنان مقیاس می‌شود که در این پهنا و بلندا جا شود."
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for wide pages:"
-msgstr "پهنای ثابت برای صفحه‌های پهن:"
+msgid ""
+"In fit size mode, every other page is scaled to fit within this width and "
+"height."
+msgstr "در حالت جا شدن در اندازه، هر صفحهٔ دیگر چنان مقیاس می‌شود که در این پهنا و بلندا جا شود."
 
-#
-# File: src/preferences.py, line: 264
-# File: src/ui.py, line: 292
-msgid "Fixed height for wide pages:"
-msgstr "بلندای ثابت برای صفحه‌های پهن:"
+msgid "Width for wide pages (in pixels):"
+msgstr "پهنا برای صفحه‌های پهن (به پیکسل):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for other pages:"
-msgstr "پهنای ثابت برای دیگر صفحه‌ها:"
+msgid "Height for wide pages (in pixels):"
+msgstr "بلندا برای صفحه‌های پهن (به پیکسل):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed height for other pages:"
-msgstr "بلندای ثابت برای دیگر صفحه‌ها:"
+msgid "Width for other pages (in pixels):"
+msgstr "پهنا برای دیگر صفحه‌ها (به پیکسل):"
+
+msgid "Height for other pages (in pixels):"
+msgstr "بلندا برای دیگر صفحه‌ها (به پیکسل):"
 
 msgid "Zoom steps to double the size:"
 msgstr "گام‌های بزرگ‌نمایی تا دو برابر شدن اندازه:"
@@ -2019,7 +2000,10 @@ msgid ""
 "Set the maximum number of concurrent threads for formats that support it. "
 "\"Auto\", or 0, uses one thread for each processor, and for PDFs keeps "
 "within a sixteenth of the memory."
-msgstr "بیشینهٔ شمار رشته‌های هم‌زمان را برای قالب‌هایی که پشتیبانی می‌کنند تعیین می‌کند. «خودکار» یا ۰ برای هر پردازنده یک رشته به کار می‌برد و برای PDF از یک‌شانزدهم حافظه فراتر نمی‌رود."
+msgstr ""
+"بیشینهٔ شمار رشته‌های هم‌زمان را برای قالب‌هایی که پشتیبانی می‌کنند تعیین می‌کند. "
+"«خودکار» یا ۰ برای هر پردازنده یک رشته به کار می‌برد و برای PDF از یک‌شانزدهم "
+"حافظه فراتر نمی‌رود."
 
 msgctxt "threads"
 msgid "Auto"
@@ -2032,7 +2016,9 @@ msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. "
 "\"Auto\", or 0, uses one thread for each processor. Takes effect the next "
 "time MComix is started."
-msgstr "بیشینهٔ شمار رشته‌های هم‌زمان ساخت مسطوره‌ها را تعیین می‌کند. «خودکار» یا ۰ برای هر پردازنده یک رشته به کار می‌برد. از راه‌اندازی بعدی MComix اثر می‌گذارد."
+msgstr ""
+"بیشینهٔ شمار رشته‌های هم‌زمان ساخت مسطوره‌ها را تعیین می‌کند. «خودکار» یا ۰ برای "
+"هر پردازنده یک رشته به کار می‌برد. از راه‌اندازی بعدی MComix اثر می‌گذارد."
 
 msgid "Unpack books in:"
 msgstr "باز کردن کتاب‌ها در:"
@@ -2045,7 +2031,9 @@ msgstr "بیشینهٔ شمار صفحه‌های نگه‌داشته در ان�
 
 msgid ""
 "Set the max number of pages to cache. \"All\", or -1, caches the whole book."
-msgstr "بیشینهٔ شمار صفحه‌های انباره را تعیین می‌کند. «همه» یا ‎-۱ همهٔ بایگانی را نگه می‌دارد."
+msgstr ""
+"بیشینهٔ شمار صفحه‌های انباره را تعیین می‌کند. «همه» یا ‎-۱ همهٔ بایگانی را نگه "
+"می‌دارد."
 
 msgctxt "pages to cache"
 msgid "All"
@@ -3334,6 +3322,10 @@ msgid "Fit _size mode"
 msgstr "_حالت جا شدن در اندازه"
 
 #
+msgid "Fit to size mode"
+msgstr "حالت جا شدن در اندازه"
+
+#
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "حا_لت بزرگ‌نمایی دستی"
@@ -4286,6 +4278,75 @@ msgstr "شامل _کردن"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "Save page as opens at the last folder saved into"
+#~ msgstr "«ذخیره به نام» در آخرین شاخهٔ ذخیره گشوده می‌شود"
+
+#~ msgid "Open the save dialog at the folder the last page was saved into."
+#~ msgstr ""
+#~ "محاورهٔ «ذخیره به نام» را در شاخه‌ای می‌گشاید که آخرین پرونده در آن ذخیره "
+#~ "شده است."
+
+#
+#~ msgid ""
+#~ "Flip pages when scrolling \"off the page\" with the scroll wheel or with "
+#~ "the arrow keys. It takes n consecutive \"steps\" with the scroll wheel or "
+#~ "the arrow keys for the pages to be flipped."
+#~ msgstr ""
+#~ "با چرخ موشی یا کلیدهای جهت‌دار، هنگام لغزش «بیرون از صفحه» ورق می‌زند. برای "
+#~ "ورق خوردن، n «گام» پیاپی با چرخ یا کلیدهای جهت‌دار لازم است."
+
+#~ msgid ""
+#~ "Set the number of \"steps\" needed to flip to the next or previous page.  "
+#~ "Less steps will allow for very fast page turning but you might find "
+#~ "yourself accidentally turning pages."
+#~ msgstr ""
+#~ "تعیین می‌کند برای رفتن به صفحهٔ بعدی یا پیشین چند «گام» لازم است. گام‌های "
+#~ "کمتر ورق زدن را بسیار تند می‌کند، اما ورق خوردن ناخواسته هم آسان‌تر می‌شود."
+
+#~ msgid ""
+#~ "Automatically open the first file in the next sibling directory when "
+#~ "flipping past the last page of the last file in a directory, or the "
+#~ "previous directory when flipping past the first page of the first file."
+#~ msgstr ""
+#~ "هنگام گذشتن از آخرین صفحهٔ آخرین پروندهٔ یک شاخه، نخستین پروندهٔ شاخهٔ هم‌تراز "
+#~ "بعدی را و هنگام بازگشت از نخستین صفحهٔ نخستین پرونده، شاخهٔ پیشین را به‌طور "
+#~ "خودکار می‌گشاید."
+
+#~ msgid ""
+#~ "The files of the folders in a folder, two levels down, follow its own. "
+#~ "The next directory is then the one beside it."
+#~ msgstr ""
+#~ "پرونده‌های پوشه‌های درون یک پوشه، تا دو سطح پایین‌تر، پس از پرونده‌های خود آن "
+#~ "می‌آیند. شاخهٔ بعدی آنگاه شاخهٔ کناری آن است."
+
+#
+# File: src/preferences.py, line: 184
+#~ msgid ""
+#~ "Flip two pages, instead of one, each time we flip pages in double page "
+#~ "mode."
+#~ msgstr "در حالت دوصفحه‌ای هر بار به جای یک صفحه، دو صفحه ورق می‌زند."
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for wide pages:"
+#~ msgstr "پهنای ثابت برای صفحه‌های پهن:"
+
+#
+# File: src/preferences.py, line: 264
+# File: src/ui.py, line: 292
+#~ msgid "Fixed height for wide pages:"
+#~ msgstr "بلندای ثابت برای صفحه‌های پهن:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for other pages:"
+#~ msgstr "پهنای ثابت برای دیگر صفحه‌ها:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed height for other pages:"
+#~ msgstr "بلندای ثابت برای دیگر صفحه‌ها:"
 
 #~ msgid ""
 #~ "Set the maximum number of concurrent threads for formats that support it. "

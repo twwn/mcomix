@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:17+0100\n"
+"POT-Creation-Date: 2026-12-21 00:22+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -1719,13 +1719,11 @@ msgstr ""
 "Menambahkan informasi tentang semua berkas yang dibuka dari MComix ke daftar "
 "berkas terkini bersama."
 
-msgid "Save page as opens at the last folder saved into"
-msgstr "\\\"Simpan sebagai\\\" membuka direktori tempat penyimpanan terakhir"
+msgid "Open \"Save page as…\" in the folder last saved into"
+msgstr "Buka \"Simpan halaman sebagai…\" di folder terakhir tempat menyimpan"
 
-msgid "Open the save dialog at the folder the last page was saved into."
-msgstr ""
-"Membuka dialog \\\"Simpan sebagai\\\" di direktori tempat berkas terakhir "
-"disimpan."
+msgid "Otherwise it opens in the home folder."
+msgstr "Jika tidak, dibuka di folder rumah."
 
 msgid "Save an edited archive as:"
 msgstr "Simpan arsip yang disunting sebagai:"
@@ -1819,25 +1817,17 @@ msgid "Turn the page when scrolling past its edge"
 msgstr "Balik halaman saat menggulir melewati tepi halaman"
 
 msgid ""
-"Flip pages when scrolling \"off the page\" with the scroll wheel or with the "
-"arrow keys. It takes n consecutive \"steps\" with the scroll wheel or the "
-"arrow keys for the pages to be flipped."
-msgstr ""
-"Membalik halaman saat menggulir \"keluar halaman\" dengan roda tetikus atau "
-"tombol panah. Diperlukan n \"langkah\" berturut-turut dengan roda atau "
-"tombol panah agar halaman terbalik."
+"Scrolling past the edge of a page, with the wheel or the arrow keys, turns "
+"to the next or previous page, after the steps set below."
+msgstr "Menggulir melewati tepi halaman, dengan roda atau tombol panah, membalik ke halaman berikutnya atau sebelumnya, setelah langkah yang diatur di bawah."
 
 msgid "Steps past the edge before the page turns:"
 msgstr "Jumlah \"langkah\" sebelum halaman dibalik:"
 
 msgid ""
-"Set the number of \"steps\" needed to flip to the next or previous page.  "
-"Less steps will allow for very fast page turning but you might find yourself "
-"accidentally turning pages."
-msgstr ""
-"Menentukan berapa \"langkah\" yang diperlukan untuk berpindah ke halaman "
-"berikutnya atau sebelumnya. Langkah yang lebih sedikit membuat perpindahan "
-"sangat cepat, tetapi lebih mudah terjadi tanpa sengaja."
+"Wheel or arrow key steps past the edge of a page before it turns. Fewer turn "
+"pages faster, and more often by accident."
+msgstr "Jumlah langkah roda atau tombol panah melewati tepi halaman sebelum halaman dibalik. Lebih sedikit langkah membalik lebih cepat, dan lebih sering tidak sengaja."
 
 msgid "Count the steps also when the page fits"
 msgstr "Hitung langkah juga saat halaman muat"
@@ -1898,14 +1888,9 @@ msgid "Go on into the next folder"
 msgstr "Buka direktori berikutnya secara otomatis"
 
 msgid ""
-"Automatically open the first file in the next sibling directory when "
-"flipping past the last page of the last file in a directory, or the previous "
-"directory when flipping past the first page of the first file."
-msgstr ""
-"Membuka berkas pertama pada direktori sejajar berikutnya secara otomatis "
-"ketika melewati halaman terakhir berkas terakhir dalam sebuah direktori, "
-"atau direktori sebelumnya ketika mundur melewati halaman pertama berkas "
-"pertama."
+"Past the last book in a folder, open the next folder beside it that holds a "
+"book; past the first, the previous one."
+msgstr "Setelah buku terakhir dalam folder, buka folder berikutnya di sebelahnya yang berisi buku; sebelum yang pertama, folder sebelumnya."
 
 msgid "Open the previous book at its first page"
 msgstr "Buka berkas pertama saat berpindah ke arsip sebelumnya"
@@ -1927,12 +1912,9 @@ msgid "Open a folder with the folders in it as one book"
 msgstr "Buka folder beserta folder di dalamnya sebagai satu buku"
 
 msgid ""
-"The files of the folders in a folder, two levels down, follow its own. The "
-"next directory is then the one beside it."
-msgstr ""
-"Berkas dari folder-folder di dalam sebuah folder, hingga dua tingkat ke "
-"bawah, menyusul berkasnya sendiri. Direktori berikutnya adalah yang di "
-"sebelahnya."
+"A folder is read with the folders in it, two levels down. The next folder is "
+"then the one beside it."
+msgstr "Folder dibaca beserta folder di dalamnya, sedalam dua tingkat. Folder berikutnya adalah yang ada di sebelahnya."
 
 msgid "File order"
 msgstr "Urutan berkas"
@@ -1976,13 +1958,10 @@ msgstr "Memungkinkan arsip berikutnya terbuka otomatis dalam mode presentasi."
 msgid "Turn two pages at a time"
 msgstr "Balik dua halaman dalam mode halaman ganda"
 
-#
-# File: src/preferences.py, line: 184
 msgid ""
-"Flip two pages, instead of one, each time we flip pages in double page mode."
-msgstr ""
-"Lipat dua halaman, ketimbang satu, tiap kali kami menggulung dalam mode "
-"halaman ganda."
+"While two pages are shown, each page turn moves two pages. CTRL with Page Up "
+"or Page Down always turns one."
+msgstr "Saat dua halaman ditampilkan, setiap pembalikan memindahkan dua halaman. CTRL dengan Page Up atau Page Down selalu membalik satu."
 
 msgid "Show a page alone:"
 msgstr "Tampilkan hanya satu halaman bila sesuai:"
@@ -2006,32 +1985,27 @@ msgstr ""
 "daripada lebarnya ditampilkan dalam mode bersambung. Menu Tampilan "
 "mematikannya untuk buku itu."
 
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "Fit to size mode"
-msgstr "Mode penyesuaian ke ukuran"
+msgid ""
+"In fit size mode, a page wider than high, such as a spread, is scaled to fit "
+"within this width and height."
+msgstr "Dalam mode penyesuaian ukuran, halaman yang lebih lebar daripada tingginya, seperti halaman bentang, diskalakan agar muat dalam lebar dan tinggi ini."
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for wide pages:"
-msgstr "Lebar tetap untuk halaman lebar:"
+msgid ""
+"In fit size mode, every other page is scaled to fit within this width and "
+"height."
+msgstr "Dalam mode penyesuaian ukuran, setiap halaman lainnya diskalakan agar muat dalam lebar dan tinggi ini."
 
-#
-# File: src/preferences.py, line: 264
-# File: src/ui.py, line: 292
-msgid "Fixed height for wide pages:"
-msgstr "Tinggi tetap untuk halaman lebar:"
+msgid "Width for wide pages (in pixels):"
+msgstr "Lebar untuk halaman lebar (dalam piksel):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed width for other pages:"
-msgstr "Lebar tetap untuk halaman lainnya:"
+msgid "Height for wide pages (in pixels):"
+msgstr "Tinggi untuk halaman lebar (dalam piksel):"
 
-#
-# File: src/ui.py, line: 103
-msgid "Fixed height for other pages:"
-msgstr "Tinggi tetap untuk halaman lainnya:"
+msgid "Width for other pages (in pixels):"
+msgstr "Lebar untuk halaman lainnya (dalam piksel):"
+
+msgid "Height for other pages (in pixels):"
+msgstr "Tinggi untuk halaman lainnya (dalam piksel):"
 
 msgid "Zoom steps to double the size:"
 msgstr "Langkah zoom untuk menggandakan ukuran:"
@@ -2101,7 +2075,10 @@ msgid ""
 "Set the maximum number of concurrent threads for formats that support it. "
 "\"Auto\", or 0, uses one thread for each processor, and for PDFs keeps "
 "within a sixteenth of the memory."
-msgstr "Menentukan jumlah maksimum utas serentak untuk format yang mendukungnya. \"Auto\", atau 0, memakai satu utas untuk setiap prosesor dan, untuk PDF, tetap dalam seperenam belas memori."
+msgstr ""
+"Menentukan jumlah maksimum utas serentak untuk format yang mendukungnya. "
+"\"Auto\", atau 0, memakai satu utas untuk setiap prosesor dan, untuk PDF, "
+"tetap dalam seperenam belas memori."
 
 msgctxt "threads"
 msgid "Auto"
@@ -2114,7 +2091,10 @@ msgid ""
 "Set the maximum number of concurrent threads used to generate thumbnails. "
 "\"Auto\", or 0, uses one thread for each processor. Takes effect the next "
 "time MComix is started."
-msgstr "Menentukan jumlah maksimum utas serentak untuk membuat miniatur gambar. \"Auto\", atau 0, memakai satu utas untuk setiap prosesor. Berlaku saat MComix dijalankan berikutnya."
+msgstr ""
+"Menentukan jumlah maksimum utas serentak untuk membuat miniatur gambar. "
+"\"Auto\", atau 0, memakai satu utas untuk setiap prosesor. Berlaku saat "
+"MComix dijalankan berikutnya."
 
 msgid "Unpack books in:"
 msgstr "Bongkar buku ke:"
@@ -2128,7 +2108,9 @@ msgstr "Jumlah maksimum halaman yang disimpan dalam singgahan:"
 
 msgid ""
 "Set the max number of pages to cache. \"All\", or -1, caches the whole book."
-msgstr "Menentukan jumlah maksimum halaman dalam singgahan. \"Semua\", atau -1, menyimpan seluruh arsip."
+msgstr ""
+"Menentukan jumlah maksimum halaman dalam singgahan. \"Semua\", atau -1, "
+"menyimpan seluruh arsip."
 
 msgctxt "pages to cache"
 msgid "All"
@@ -3431,6 +3413,12 @@ msgid "Fit _size mode"
 msgstr "Mode penye_suaian ukuran"
 
 #
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "Fit to size mode"
+msgstr "Mode penyesuaian ke ukuran"
+
+#
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "Mode pembesaran m_anual"
@@ -4368,6 +4356,81 @@ msgstr "_Sertakan"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "Save page as opens at the last folder saved into"
+#~ msgstr ""
+#~ "\\\"Simpan sebagai\\\" membuka direktori tempat penyimpanan terakhir"
+
+#~ msgid "Open the save dialog at the folder the last page was saved into."
+#~ msgstr ""
+#~ "Membuka dialog \\\"Simpan sebagai\\\" di direktori tempat berkas terakhir "
+#~ "disimpan."
+
+#~ msgid ""
+#~ "Flip pages when scrolling \"off the page\" with the scroll wheel or with "
+#~ "the arrow keys. It takes n consecutive \"steps\" with the scroll wheel or "
+#~ "the arrow keys for the pages to be flipped."
+#~ msgstr ""
+#~ "Membalik halaman saat menggulir \"keluar halaman\" dengan roda tetikus "
+#~ "atau tombol panah. Diperlukan n \"langkah\" berturut-turut dengan roda "
+#~ "atau tombol panah agar halaman terbalik."
+
+#~ msgid ""
+#~ "Set the number of \"steps\" needed to flip to the next or previous page.  "
+#~ "Less steps will allow for very fast page turning but you might find "
+#~ "yourself accidentally turning pages."
+#~ msgstr ""
+#~ "Menentukan berapa \"langkah\" yang diperlukan untuk berpindah ke halaman "
+#~ "berikutnya atau sebelumnya. Langkah yang lebih sedikit membuat "
+#~ "perpindahan sangat cepat, tetapi lebih mudah terjadi tanpa sengaja."
+
+#~ msgid ""
+#~ "Automatically open the first file in the next sibling directory when "
+#~ "flipping past the last page of the last file in a directory, or the "
+#~ "previous directory when flipping past the first page of the first file."
+#~ msgstr ""
+#~ "Membuka berkas pertama pada direktori sejajar berikutnya secara otomatis "
+#~ "ketika melewati halaman terakhir berkas terakhir dalam sebuah direktori, "
+#~ "atau direktori sebelumnya ketika mundur melewati halaman pertama berkas "
+#~ "pertama."
+
+#~ msgid ""
+#~ "The files of the folders in a folder, two levels down, follow its own. "
+#~ "The next directory is then the one beside it."
+#~ msgstr ""
+#~ "Berkas dari folder-folder di dalam sebuah folder, hingga dua tingkat ke "
+#~ "bawah, menyusul berkasnya sendiri. Direktori berikutnya adalah yang di "
+#~ "sebelahnya."
+
+#
+# File: src/preferences.py, line: 184
+#~ msgid ""
+#~ "Flip two pages, instead of one, each time we flip pages in double page "
+#~ "mode."
+#~ msgstr ""
+#~ "Lipat dua halaman, ketimbang satu, tiap kali kami menggulung dalam mode "
+#~ "halaman ganda."
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for wide pages:"
+#~ msgstr "Lebar tetap untuk halaman lebar:"
+
+#
+# File: src/preferences.py, line: 264
+# File: src/ui.py, line: 292
+#~ msgid "Fixed height for wide pages:"
+#~ msgstr "Tinggi tetap untuk halaman lebar:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed width for other pages:"
+#~ msgstr "Lebar tetap untuk halaman lainnya:"
+
+#
+# File: src/ui.py, line: 103
+#~ msgid "Fixed height for other pages:"
+#~ msgstr "Tinggi tetap untuk halaman lainnya:"
 
 #~ msgid ""
 #~ "Set the maximum number of concurrent threads for formats that support it. "

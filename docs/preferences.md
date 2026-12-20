@@ -39,7 +39,7 @@ Show the library at start | As `-l` does: the library takes the place of the pag
 Show the library while no book is open | The window shows the library's covers where the pages would be, until a book opens. On by default; see [Library](library.md).
 Open files in the window that is already open | A book opened from a file manager or command line goes to the running MComix. Off by default. Read at start; needs a D-Bus session bus.
 Remember recently opened files | Keeps File → Recent and each book's last page, stored two seconds after the last page turn. On by default. Turning it off offers to clear both.
-Save page as opens at the last folder saved into | Instead of the book's own directory.
+Open "Save page as…" in the folder last saved into | Otherwise it opens in the home folder.
 Save an edited archive as | "A ZIP, where it is one; others through Save As" (the default), "The format it was opened in", or "Always a ZIP, replacing other formats"; see [The format a save is written in](editing.md#the-format-a-save-is-written-in).
 Make pages smaller without loss when saving an archive | PNG and GIF pages are written as WebP where every pixel is kept; see [Make pages smaller without loss](editing.md#make-pages-smaller-without-loss). Off by default.
 Keep the original dates when saving an archive | The saved file keeps the dates of the archive it was made from; see [Keep the original dates](editing.md#keep-the-original-dates). Off by default.
@@ -88,10 +88,10 @@ Show a page alone | When double page mode shows one page: "Never", "Only for tit
 Page auto-resizing | How two pages of different sizes are fitted side by side: "Prefer same scale", "Prefer same size" or "Fit to same size".
 Space between two pages (in pixels) | 0 to 100; 2 by default.
 Open long strips in continuous mode | A book most of whose first six pages are at least twice as high as wide opens in [continuous mode](reading.md#continuous-mode). On by default.
-Fixed width for wide pages | "Fit size mode" gives wide pages, such as spreads, a size of their own. 3790 by default.
-Fixed height for wide pages | 960 by default.
-Fixed width for other pages | 1450 by default.
-Fixed height for other pages | 1800 by default.
+Width for wide pages (in pixels) | "Fit size mode" scales a page wider than high, such as a spread, to fit within this width and the height below. 3790 by default.
+Height for wide pages (in pixels) | 960 by default.
+Width for other pages (in pixels) | Every other page fits within this width and the height below. 1450 by default.
+Height for other pages (in pixels) | 1800 by default.
 Zoom steps to double the size | Steps of the zoom keys, of CTRL and the mouse wheel, or of a pinch that double the size: 4 by default, 1 to 16.
 Automatically rotate images according to their metadata | Such as an Exif orientation tag. Thumbnails, the file chooser's preview and library covers turn the same way. Thumbnails in the desktop's shared store stay upright, as other programs expect.
 Animation mode | "Normal" plays an animated image; "Never" shows its first frame. P pauses; ] and [ change the speed.
