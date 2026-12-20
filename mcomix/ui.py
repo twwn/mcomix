@@ -18,6 +18,7 @@ from mcomix import preferences_dialog
 from mcomix import recent
 from mcomix import dialog_handler
 from mcomix import widgets
+from mcomix import keybindings
 from mcomix import constants
 from mcomix import file_chooser_main_dialog
 from mcomix.preferences import prefs
@@ -1144,6 +1145,9 @@ class MainUI:
             tooltip = self._actions.tooltips.get(self._actions.label(name))
             if tooltip:
                 button.set_tooltip_text(tooltip)
+            # An icon alone: the name the Shortcuts tab gives the action.
+            widgets.name_for_screen_reader(
+                button, keybindings.BINDING_INFO[name]['title'])
             if target is not None:
                 button.set_action_target_value(target)
             button.set_action_name(detailed)

@@ -99,6 +99,7 @@ class EnhancePanel(page_panel.PagePanel):
         close = Gtk.Button.new_from_icon_name('window-close-symbolic')
         close.add_css_class('flat')
         close.set_tooltip_text(_('Close'))
+        widgets.name_for_screen_reader(close, _('Close'))
         close.connect('clicked', self._close)
         title_row.append(close)
         card.append(title_row)

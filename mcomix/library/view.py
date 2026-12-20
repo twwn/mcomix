@@ -471,6 +471,7 @@ class LibraryView(page_panel.PagePanel):
         close.add_css_class('circular')
         close.set_valign(Gtk.Align.CENTER)
         close.set_tooltip_text(_('Close'))
+        widgets.name_for_screen_reader(close, _('Close'))
         close.connect('clicked', lambda _button: self._end_message())
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         box.add_css_class(_MESSAGE_CLASS)
@@ -521,6 +522,7 @@ class LibraryView(page_panel.PagePanel):
         close = Gtk.Button(icon_name='window-close-symbolic',
                            tooltip_text=_('Close'), valign=Gtk.Align.CENTER,
                            css_classes=['flat', 'circular'])
+        widgets.name_for_screen_reader(close, _('Close'))
         close.connect('clicked',
                       lambda _button: self._search_box.set_search_mode(False))
         box = Gtk.Box(spacing=6)

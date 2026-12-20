@@ -426,12 +426,6 @@ def _found(words: tuple[str, ...], name: str) -> bool:
     return all(word in folded for word in words)
 
 
-def _label(widget: Gtk.Widget, text: str) -> None:
-    """Name <widget> to a screen reader with <text>, as GTK's chooser
-    names its own."""
-    widget.update_property([Gtk.AccessibleProperty.LABEL], [text])
-
-
 def _focus_in(widget: Gtk.Widget) -> bool:
     """Whether the focus is in <widget>, on it or on what it holds."""
     root = widget.get_root()
@@ -657,7 +651,7 @@ class _PathBar(Gtk.ScrolledWindow):
         if name is None:
             button.set_icon_name('drive-harddisk-symbolic')
             # An icon alone says nothing to a screen reader.
-            _label(button, _('Computer'))
+            widgets.name_for_screen_reader(button, _('Computer'))
         elif mount is not None:
             content = Gtk.Box(spacing=4)
             content.append(Gtk.Image(gicon=mount.get_symbolic_icon()))
@@ -1494,7 +1488,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         # reader otherwise reads as a list or grid of nothing in
         # particular.
         for view in (self.listing, self.grid):
-            _label(view, _('Files'))
+            widgets.name_for_screen_reader(view, _('Files'))
         #: Whether the files are shown as a grid, rather than a list.
         self._grid_shown = False
         # Several files at once, as both dialogs choose them.
@@ -1557,7 +1551,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         #: the path typed in place of them.
         self.path_bar = _PathBar(self._go_from_bar)
         self.location_entry = Gtk.Entry(hexpand=True)
-        _label(self.location_entry, _gtk('Location'))
+        widgets.name_for_screen_reader(self.location_entry, _gtk('Location'))
         self.location_entry.connect('activate', self._location_typed)
         self.location_entry.connect('changed', self._location_changed)
         typing = Gtk.EventControllerKey()
@@ -1568,7 +1562,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         self.search_entry = Gtk.SearchEntry(placeholder_text=_('Search'),
                                             hexpand=True)
         # A placeholder is gone once something is typed.
-        _label(self.search_entry, _('Search'))
+        widgets.name_for_screen_reader(self.search_entry, _('Search'))
         self.search_entry.connect('search-changed', self._search_changed)
         self.search_entry.connect('stop-search', self._search_stopped)
         down = Gtk.EventControllerKey()
@@ -1644,7 +1638,7 @@ class FileBrowser(Gtk.Box, widgets.Releasable):
         self.filter_choice = Gtk.DropDown(
             model=self._filter_names, visible=False,
             tooltip_text=_gtk('Select which types of files are shown'))
-        _label(self.filter_choice, _gtk('Filter'))
+        widgets.name_for_screen_reader(self.filter_choice, _gtk('Filter'))
         self.filter_choice.connect('notify::selected', self._filter_chosen)
         #: The row under the list: the filters at its start, and room at
         #: its end for the buttons of the dialog the browser is in.

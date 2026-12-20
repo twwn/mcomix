@@ -72,6 +72,8 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         self._list.add_text_column('', 'name', expand=True, markup=True,
                                    width_chars=_SIDEBAR_MIN_CHARS,
                                    max_width_chars=_SIDEBAR_MAX_CHARS)
+        # Its one column has no heading to name it.
+        widgets.name_for_screen_reader(self._list, _('Collections'))
         self._list.set_show_column_separators(False)
         self._list.selection.connect('selection-changed',
                                      self._collection_selected)

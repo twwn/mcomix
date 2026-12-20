@@ -1178,6 +1178,7 @@ class _PreferencesDialog(Dialog):
         else:
             button = Gtk.Button(icon_name='document-open-symbolic',
                                 tooltip_text=_('Choose a file…'))
+        widgets.name_for_screen_reader(button, button.get_tooltip_text() or '')
         button.connect('clicked', choose)
         row = Gtk.Box(css_classes=['linked'])
         row.append(entry)

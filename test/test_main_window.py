@@ -176,6 +176,22 @@ class MainWindowTest(MComixTest):
         finally:
             toolbar.set_direction(Gtk.TextDirection.NONE)
 
+    def test_a_button_that_shows_an_icon_alone_is_named(self):
+        """The tool buttons, the close buttons and the button that leaves
+        fullscreen showed an icon and had no name for a screen reader."""
+        from mcomix import enhance_panel
+        self.window.show_panel(enhance_panel.EnhancePanel)
+        pump()
+        buttons = [widget for widget in descendants(self.window)
+                   if isinstance(widget, Gtk.Button)
+                   and not widget.get_label()
+                   and isinstance(widget.get_child(), Gtk.Image)]
+        self.assertGreater(len(buttons), 19)
+        unnamed = [button.get_tooltip_text() for button in buttons
+                   if not Gtk.test_accessible_has_property(
+                       button, Gtk.AccessibleProperty.LABEL)]
+        self.assertEqual([], unnamed)
+
     def test_a_book_moved_keeps_the_password_typed_for_it(self):
         """As it keeps its marks and its place in the library: the move
         reopens it, and asked again as if it were another book."""

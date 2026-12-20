@@ -368,6 +368,13 @@ def content(gtype: GObject.GType, value: "GObject.Object | Gio.File"
     return Gdk.ContentProvider.new_for_value(GObject.Value(gtype, value))
 
 
+def name_for_screen_reader(widget: Gtk.Widget, text: str) -> None:
+    """Name <widget> to a screen reader with <text>: one that shows an
+    icon alone, or nothing a reader could read, says nothing otherwise.
+    GTK's file chooser names its own so."""
+    widget.update_property([Gtk.AccessibleProperty.LABEL], [text])
+
+
 def menu_label(text: str) -> str:
     """<text> as a menu item's label, with nothing read as a mnemonic.
 

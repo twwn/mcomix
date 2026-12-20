@@ -11,6 +11,7 @@ from gi.repository import Gio, GLib, Gtk
 
 from mcomix import message_dialog
 from mcomix import tools
+from mcomix import widgets
 from mcomix.dialog import Response
 from mcomix.i18n import _
 
@@ -72,6 +73,7 @@ class RelocateDialog(message_dialog.MessageDialog):
         self._new = self._folder_entry(grid, 1, _('They are now in:'))
         browse = Gtk.Button.new_from_icon_name('folder-open-symbolic')
         browse.set_tooltip_text(_('Select a Folder'))
+        widgets.name_for_screen_reader(browse, _('Select a Folder'))
         browse.connect('clicked', self._browse)
         grid.attach(browse, 2, 1, 1, 1)
         self.get_content_area().append(grid)

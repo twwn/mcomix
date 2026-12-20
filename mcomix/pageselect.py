@@ -73,6 +73,7 @@ class Pageselector(Dialog):
                                       self._selector_adjustment)
         page_selector.set_draw_value(False)
         page_selector.set_digits(0)
+        widgets.name_for_screen_reader(page_selector, _('Page'))
 
         self._page_spinner = Gtk.SpinButton.new(self._selector_adjustment, 0.0, 0)
         self._page_spinner.connect('changed', self._page_text_changed)
@@ -131,6 +132,7 @@ class Pageselector(Dialog):
         self._chapter_selector.set_search_match_mode(
             Gtk.StringFilterMatchMode.SUBSTRING)
         widgets.set_border(self._chapter_selector, 5)
+        widgets.name_for_screen_reader(self._chapter_selector, _('Chapter'))
         self._chapter_selector.set_visible(False)
         #: Set while the list follows the page, which is no choice made.
         self._following_page = False

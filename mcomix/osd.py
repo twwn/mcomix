@@ -295,6 +295,7 @@ class LeaveFullscreenButton:
         self._inside = False
         button = Gtk.Button.new_from_icon_name('view-restore-symbolic')
         button.set_tooltip_text(_('Leave fullscreen'))
+        widgets.name_for_screen_reader(button, _('Leave fullscreen'))
         button.add_css_class('osd')
         button.add_css_class('circular')
         button.set_halign(Gtk.Align.END)
