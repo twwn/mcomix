@@ -364,6 +364,12 @@ class MigratePreferencesTest(MComixTest):
         self._read_for_its_key_moves({_FORMAT_VERSION_KEY: 15})
         self.assertEqual([('hide_all', '<Control>M', 'menubar'),
                           ('hide_all', '<Control>M', '')],
+                         preferences.keybinding_moves[:2])
+
+    def test_a_file_at_format_16_takes_n_off_minimize(self) -> None:
+        """Off Minimize only: a key given by hand to another stays."""
+        self._read_for_its_key_moves({_FORMAT_VERSION_KEY: 16})
+        self.assertEqual([('', 'n', 'minimize')],
                          preferences.keybinding_moves)
 
     def test_the_ten_page_turns_move_to_the_ones_that_follow_manga_mode(

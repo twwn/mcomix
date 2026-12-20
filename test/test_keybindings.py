@@ -129,7 +129,8 @@ class StoredKeybindingsTest(MComixTest):
     def _stored_manager(self, stored, defaults, moves=None):
         """Return a manager over a keybindings.conf holding <stored>,
         with each (action, default) of <defaults> registered on it to
-        add the action to self.fired; given <moves>, as
+        add the action to self.fired, with no key where the default is
+        None; given <moves>, as
         preferences.keybinding_moves holds them, it takes them over."""
         if moves is not None:
             self.addCleanup(preferences.keybinding_moves.clear)
@@ -140,7 +141,7 @@ class StoredKeybindingsTest(MComixTest):
         manager = keybindings._KeybindingManager(self.window)
         self.fired = []
         for action, default in defaults:
-            manager.register(action, [default],
+            manager.register(action, [default] if default else [],
                              self.fired.append, args=[action])
         if moves is not None:
             manager.take_over_moved_keys()
@@ -256,6 +257,31 @@ class StoredKeybindingsTest(MComixTest):
                 self.assertEqual(keybindings.parse_accelerator('i'),
                                  manager.get_bindings_for_action(
                                      'hide_all')[0])
+
+    def test_an_old_key_file_takes_n_off_minimize(self):
+        """N hid the window at a slip of the finger.  It comes off
+        Minimize, and stays with an action it was given to by hand."""
+        self.addCleanup(preferences.keybinding_moves.clear)
+        n = keybindings.parse_accelerator('n')
+        for stored, holder in (({'minimize': ['n']}, None),
+                               ({'minimize': ['n', 'F9']}, None),
+                               ({'minimize': [], 'slideshow': ['n']},
+                                'slideshow')):
+            with self.subTest(stored=stored):
+                preferences.keybinding_moves.clear()
+                preferences._migrate_preferences(
+                    {preferences._FORMAT_VERSION_KEY: 16})
+                manager = self._stored_manager(
+                    stored, [('minimize', None), ('slideshow', 'F5')],
+                    list(preferences.keybinding_moves))
+                self.assertEqual(holder, manager._binding_to_action.get(n))
+                self.assertNotIn(
+                    n, manager.get_bindings_for_action('minimize'))
+        self.assertEqual([keybindings.parse_accelerator('F9')],
+                         self._stored_manager(
+                             {'minimize': ['n', 'F9']}, [('minimize', None)],
+                             [('', 'n', 'minimize')])
+                         .get_bindings_for_action('minimize'))
 
     def test_the_menus_show_what_a_moved_key_leaves_its_holder(self):
         """A key moved off an action changes the key its menu shows: the
@@ -708,7 +734,6 @@ class DocumentedKeyBindingsTest(MComixTest):
         'Add bookmark': 'add_bookmark',
         'Edit archive': 'edit_archive',
         'Edit bookmarks': 'edit_bookmarks',
-        'Minimize window': 'minimize',
         'Quit program': 'quit',
         'Quit and resume later': 'save_and_quit',
     }

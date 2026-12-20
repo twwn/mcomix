@@ -37,7 +37,7 @@ from mcomix import tools
 #:      where the reader has not bound those keys elsewhere.
 #:  11: F5 refreshes, as in file managers and browsers, where the
 #:      reader has not bound it elsewhere.
-CONFIG_FORMAT_VERSION = 16
+CONFIG_FORMAT_VERSION = 17
 
 #: Keys a step of _migrate_preferences() has given to another action, as
 #: (action, accelerator, holder): the key bindings are read after the
@@ -689,6 +689,12 @@ def _migrate_preferences(saved_prefs: dict[str, object]) -> None:
         keybinding_moves.extend((
             ('hide_all', '<Control>M', 'menubar'),
             ('hide_all', '<Control>M', '')))
+
+    if version < 17:
+        # Minimize lost N: a bare letter that hides the window was
+        # pressed by mistake.  Off Minimize only, so a key given by hand
+        # to another action stays.
+        keybinding_moves.append(('', 'n', 'minimize'))
 
     saved_prefs[_FORMAT_VERSION_KEY] = CONFIG_FORMAT_VERSION
 

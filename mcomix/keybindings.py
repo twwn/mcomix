@@ -316,7 +316,8 @@ class _KeybindingManager:
         The key is taken off the action that held it, as edit_accel()
         takes it - and only off the action the move names, where it
         names one - and goes on the end of the new action's list, which
-        keeps its own keys.  Done after registering rather than while
+        keeps its own keys.  A move to the action '' takes the key off
+        and gives it to none.  Done after registering rather than while
         reading the file: an action with nothing stored takes its
         defaults only where its list is empty.
         """
@@ -340,8 +341,13 @@ class _KeybindingManager:
                 self.announce_accelerator(
                     holder, Gtk.accelerator_name(*remaining[0])
                     if remaining else '')
-            self._binding_to_action[binding] = name
-            self._action_to_bindings[name].append(binding)
+            if name:
+                self._binding_to_action[binding] = name
+                self._action_to_bindings[name].append(binding)
+            elif holder is not None:
+                del self._binding_to_action[binding]
+            else:
+                continue
             moved = True
         if moved:
             self.save()

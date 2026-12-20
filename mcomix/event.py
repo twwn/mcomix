@@ -539,9 +539,9 @@ class EventHandler:
         # User interface
         manager.register('osd_panel', ['Tab'])
 
-        manager.register('minimize',
-                         ['n'],
-                         self._window.minimize)
+        # No default key: a bare letter that hid the window was pressed
+        # by mistake, and the window manager has a key of its own.
+        manager.register('minimize', [], self._window.minimize)
 
         manager.register('fullscreen', ['f', 'F11'])
         manager.register('toolbar', [])
