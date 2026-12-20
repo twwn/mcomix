@@ -70,6 +70,22 @@ def _store_when_done(entry: Gtk.Entry,
     entry.add_controller(focus)
 
 
+def _applies_while(source: GObject.Object, prop: str,
+                   applies: Callable[[], bool],
+                   *dependents: Gtk.Widget) -> None:
+    """Grey <dependents> whenever <applies>() says false, asked each time
+    <source>'s <prop> changes and once now.
+
+    A preference that does nothing while another is off is greyed, not
+    hidden, as GNOME's guidelines have it: it stays where it is found,
+    and shows what it waits on.
+    """
+    for dependent in dependents:
+        source.bind_property(prop, dependent, 'sensitive',
+                             GObject.BindingFlags.SYNC_CREATE,
+                             lambda _binding, _value: applies())
+
+
 def _text_entry(text: str, tooltip: str,
                 store: Callable[[Gtk.Entry], None],
                 placeholder: str | None = None) -> Gtk.Entry:
@@ -187,7 +203,10 @@ class _PreferencesDialog(Dialog):
             _('Use dynamic background colour'),
             'smart bg',
             _('Automatically pick a background colour that fits the viewed image.'))
-        page.add_row(fixed_bg_button, self._create_color_button('bg colour'))
+        bg_colour = self._create_color_button('bg colour')
+        _applies_while(fixed_bg_button, 'active', fixed_bg_button.get_active,
+                       bg_colour)
+        page.add_row(fixed_bg_button, bg_colour)
         page.add_row(dynamic_bg_button)
 
         page.add_row(self._create_pref_check_button(
@@ -203,7 +222,10 @@ class _PreferencesDialog(Dialog):
             _('Use dynamic background colour'),
             'smart thumb bg',
             _('Automatically use the colour that fits the viewed image for the thumbnail background.'))
-        page.add_row(thumb_fixed_bg_button, self._create_color_button('thumb bg colour'))
+        thumb_bg_colour = self._create_color_button('thumb bg colour')
+        _applies_while(thumb_fixed_bg_button, 'active',
+                       thumb_fixed_bg_button.get_active, thumb_bg_colour)
+        page.add_row(thumb_fixed_bg_button, thumb_bg_colour)
         page.add_row(thumb_dynamic_bg_button)
 
         page.add_row(self._create_pref_check_button(
@@ -231,13 +253,17 @@ class _PreferencesDialog(Dialog):
             _('Automatically hide all toolbars in fullscreen'),
             'hide all in fullscreen', None))
 
+        page_counter = self._create_page_counter_combobox()
         page.add_row(Gtk.Label(label=_('Page number in fullscreen:')),
-                     self._create_page_counter_combobox())
+                     page_counter)
         clock = self._create_pref_check_button(
             _('Show the time beside the page number'), 'page counter clock',
             None)
         clock.connect('toggled', lambda button:
                       self._window.page_counter.update(again=True))
+        _applies_while(page_counter, 'selected',
+                       lambda: page_counter.get_value()
+                       != osd.PageCounter.NEVER, clock)
         page.add_row(clock)
 
         return page
@@ -348,21 +374,27 @@ class _PreferencesDialog(Dialog):
 
         page.new_section(_('Page turning'))
 
-        page.add_row(self._create_pref_check_button(
+        flip_with_wheel = self._create_pref_check_button(
             _('Turn the page when scrolling past its edge'),
             'flip with wheel',
-            _('Flip pages when scrolling "off the page" with the scroll wheel or with the arrow keys. It takes n consecutive "steps" with the scroll wheel or the arrow keys for the pages to be flipped.')))
+            _('Flip pages when scrolling "off the page" with the scroll wheel or with the arrow keys. It takes n consecutive "steps" with the scroll wheel or the arrow keys for the pages to be flipped.'))
+        page.add_row(flip_with_wheel)
 
-        page.add_row(Gtk.Label(label=_('Steps past the edge before the page turns:')),
-                     self._create_pref_spinner(
-                         'number of key presses before page turn',
-                         1, 1, 100, 1, 3, 0,
-                         _('Set the number of "steps" needed to flip to the next or previous page.  Less steps will allow for very fast page turning but you might find yourself accidentally turning pages.')))
+        steps_label = Gtk.Label(
+            label=_('Steps past the edge before the page turns:'))
+        steps = self._create_pref_spinner(
+            'number of key presses before page turn',
+            1, 1, 100, 1, 3, 0,
+            _('Set the number of "steps" needed to flip to the next or previous page.  Less steps will allow for very fast page turning but you might find yourself accidentally turning pages.'))
+        page.add_row(steps_label, steps)
 
-        page.add_row(self._create_pref_check_button(
+        steps_when_fits = self._create_pref_check_button(
             _('Count the steps also when the page fits'),
             'steps also when page fits',
-            _('A page that fits the window turns on the first step past it. With this, it takes as many steps as above.')))
+            _('A page that fits the window turns on the first step past it. With this, it takes as many steps as above.'))
+        page.add_row(steps_when_fits)
+        _applies_while(flip_with_wheel, 'active', flip_with_wheel.get_active,
+                       steps_label, steps, steps_when_fits)
 
         page.add_row(Gtk.Label(label=_('Wheel pause after a page turn (in milliseconds):')),
                      self._create_pref_spinner(
@@ -370,13 +402,17 @@ class _PreferencesDialog(Dialog):
                          1, 0, 2000, 50, 250, 0,
                          _('Keeps a fast wheel from turning several pages at once. 0 ignores nothing.')))
 
-        page.add_row(self._create_pref_check_button(
+        flip_with_click = self._create_pref_check_button(
             _('Flip pages with a left click'),
             'flip with click',
-            _('A left click on the page turns to the next one. Clicks with SHIFT or ALT turn pages either way.')))
+            _('A left click on the page turns to the next one. Clicks with SHIFT or ALT turn pages either way.'))
+        page.add_row(flip_with_click)
 
-        page.add_row(Gtk.Label(label=_('Where a click lands:')),
-                     self._create_click_zones_combobox())
+        zones_label = Gtk.Label(label=_('Where a click lands:'))
+        zones = self._create_click_zones_combobox()
+        _applies_while(flip_with_click, 'active', flip_with_click.get_active,
+                       zones_label, zones)
+        page.add_row(zones_label, zones)
 
         page.add_row(self._create_pref_check_button(
             _('Skip pages that cannot be shown'),
@@ -512,11 +548,14 @@ class _PreferencesDialog(Dialog):
         page.add_row(Gtk.Label(label=_('Scaling quality:')),
                      self._create_scaling_quality_combobox())
 
-        page.add_row(Gtk.Label(label=_('Screen colour profile:')),
-                     self._create_screen_profile_entry())
+        profile = self._create_screen_profile_entry()
+        page.add_row(Gtk.Label(label=_('Screen colour profile:')), profile)
 
-        page.add_row(Gtk.Label(label=_('Rendering intent:')),
-                     self._create_rendering_intent_combobox())
+        intent_label = Gtk.Label(label=_('Rendering intent:'))
+        intent = self._create_rendering_intent_combobox()
+        _applies_while(profile, 'text', lambda: bool(profile.get_text().strip()),
+                       intent_label, intent)
+        page.add_row(intent_label, intent)
 
         page.new_section(_('Magnifying lens'))
 

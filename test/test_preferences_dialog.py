@@ -21,6 +21,7 @@ from mcomix import constants
 from mcomix import i18n
 from mcomix import keybindings
 from mcomix import message_dialog
+from mcomix import osd
 from mcomix import preferences_dialog
 from mcomix import theme
 from mcomix import image_tools
@@ -56,6 +57,62 @@ class PreferencesDialogTest(MainWindowOpenTest):
         spread = [type(tab).__name__ for tab in tabs
                   if tab.compute_expand(Gtk.Orientation.VERTICAL)]
         self.assertEqual([], spread)
+
+    def _labelled(self, text):
+        """The label or check button of the open dialog reading <text>."""
+        for widget in descendants(self.dialog):
+            if isinstance(widget, (Gtk.Label, Gtk.CheckButton)) \
+                    and widget.get_label() == text:
+                return widget
+        self.fail('nothing reads %r' % text)
+
+    def test_a_preference_that_does_nothing_is_greyed(self):
+        """Steps past the edge with no turning at the edge, click zones
+        with no turning by click, a rendering intent with no profile, a
+        clock with no page number, a background colour while the colour
+        is picked from the page: each stood ready to be set, and setting
+        it did nothing."""
+        prefs['flip with wheel'] = False
+        prefs['flip with click'] = True
+        prefs['screen profile'] = ''
+        prefs['page counter'] = osd.PageCounter.NEVER
+        prefs['smart bg'] = True
+        prefs['smart thumb bg'] = False
+        self._open()
+        wheel = self._labelled('Turn the page when scrolling past its edge')
+        click = self._labelled('Flip pages with a left click')
+        steps = self._labelled('Steps past the edge before the page turns:')
+        fits = self._labelled('Count the steps also when the page fits')
+        zones = self._labelled('Where a click lands:')
+        intent = self._labelled('Rendering intent:')
+        clock = self._labelled('Show the time beside the page number')
+        fixed = self._labelled('Use this colour as background:')
+        colours = [widget for widget in descendants(self.dialog)
+                   if isinstance(widget, Gtk.ColorDialogButton)]
+        self.assertEqual([False, False, True, False, False],
+                         [widget.get_sensitive() for widget in
+                          (steps, fits, zones, intent, clock)])
+        self.assertEqual([False, True],
+                         [button.get_sensitive() for button in colours])
+        wheel.set_active(True)
+        click.set_active(False)
+        fixed.set_active(True)
+        self.assertEqual([True, True, False],
+                         [widget.get_sensitive() for widget in
+                          (steps, fits, zones)])
+        self.assertTrue(colours[0].get_sensitive())
+        profile, = [widget for widget in descendants(self.dialog)
+                    if isinstance(widget, Gtk.Entry)
+                    and (widget.get_tooltip_text() or '').startswith(
+                        'The ICC profile')]
+        profile.set_text('/screen.icc')
+        self.assertTrue(intent.get_sensitive())
+        counter, = [widget for widget in descendants(self.dialog)
+                    if isinstance(widget, Gtk.DropDown)
+                    and (widget.get_tooltip_text() or '').startswith(
+                        'The pages on screen')]
+        counter.set_value(osd.PageCounter.ALWAYS)
+        self.assertTrue(clock.get_sensitive())
 
     def test_forgetting_what_was_read_is_not_what_enter_answers(self):
         """Turning off "Remember recently opened files" offers to delete
