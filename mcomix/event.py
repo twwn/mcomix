@@ -807,14 +807,13 @@ class EventHandler:
             self._window.show_page_menu(over, x, y,
                                         self._window.page_at(x, y))
 
-        elif button == 8:
-            # The thumb button marked "back" turns back a page, as it did
-            # before Go back went back over jumps; its key is the Back
-            # key of a keyboard that has one.
-            self._flip_page(-1)
-
-        elif button == 9:
-            self._window.show_info_panel()
+        elif button == 8 or button == 9:
+            # The thumb buttons marked "back" and "forward" turn a page
+            # back and forward, a pair: the forward one showed the
+            # information panel, which Tab shows.  The keyboard's Back
+            # and Forward keys go back and forward over jumps instead
+            # (Go back and Go forward).
+            self._flip_page(-1 if button == 8 else 1)
 
     def mouse_cancel_event(self, gesture: Gtk.GestureClick,
                            sequence: "Gdk.EventSequence | None") -> None:

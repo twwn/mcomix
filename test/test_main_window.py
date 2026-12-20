@@ -1224,15 +1224,15 @@ class MainWindowTest(MComixTest):
         self._pump()
         self.assertEqual(2, self.window.imagehandler.get_current_page())
 
-    def test_the_forward_thumb_button_shows_the_osd_panel(self):
-        """Button 9 carries what the keybindings page documented on
-        button 4 for years, which GDK never reported as a press."""
+    def test_the_forward_thumb_button_turns_forward_a_page(self):
+        """Button 9, the one beside "back", showed the information
+        panel, which Tab shows, while button 8 turns back a page."""
         self._ready()
-        self.window.osd.clear()
+        self.window.set_page(2)
+        self._pump()
         self._press(9)
-        self.assertIsNotNone(self.window.osd._last_osd_rect,
-                             'the OSD panel was not put on the page')
-        self.window.osd.clear()
+        self._pump()
+        self.assertEqual(3, self.window.imagehandler.get_current_page())
 
     def test_the_osd_panel_says_the_pages_on_screen_in_a_sentence(self):
         """It glued the word "Page" to the numbers, where a translation
