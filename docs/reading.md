@@ -298,7 +298,6 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 - "Reset" takes every enhancement off, without saving.
 - "Logarithmic scale" draws the histogram so that colours few pixels have still show.
 - "Save" keeps the values for the next start; "Revert" goes back to the saved ones.
-- CTRL+I is kept for the next start straight away.
 
 ## Rotating and flipping
 
