@@ -3344,6 +3344,24 @@ class MainWindowTest(MComixTest):
         self.assertTrue(save.get_sensitive(),
                         'an undo after the save left Save greyed')
 
+    def test_the_title_starts_with_an_asterisk_while_changes_are_unwritten(
+            self):
+        """As an editor marks a document with changes not saved; a
+        folder's changes, which no archive can take, count too."""
+        self._open_a_copy()
+        self.assertFalse(self.window.get_title().startswith('*'))
+        self._remove_first_page_quietly()
+        self.assertTrue(self.window.get_title().startswith('*'),
+                        self.window.get_title())
+        self.assertTrue(self.window.file_actions.save_archive())
+        self._pump()
+        self.assertFalse(self.window.get_title().startswith('*'),
+                         'the title kept its asterisk once saved')
+        with unittest.mock.patch.object(self.window.file_actions,
+                                        'edits_pending', return_value=True):
+            self.window.update_title()
+            self.assertTrue(self.window.get_title().startswith('*'))
+
     def test_a_book_just_saved_has_nothing_left_to_save(self):
         """The archive on disk holds the book as it stands once it is
         written, so closing it has nothing to offer: it asked "Write

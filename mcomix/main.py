@@ -1246,8 +1246,11 @@ class MainWindow(Gtk.Window):
 
     def unwritten_changes_moved(self) -> None:
         """The changes the archive does not hold have changed: one made
-        or taken back, or the book written.  File > Save follows."""
+        or taken back, or the book written.  File > Save and the title
+        follow."""
         self.uimanager.update_save()
+        if self.filehandler.file_loaded:
+            self.update_title()
 
     def undo_all(self, *args: object) -> None:
         """Undo all, from the menu or its key: the archive editor's while
@@ -2771,6 +2774,14 @@ class MainWindow(Gtk.Window):
 
         if self.slideshow.is_running():
             title = '[%s] %s' % (_('SLIDESHOW'), title)
+
+        # Changes no archive holds yet, as an editor marks a document
+        # with changes not saved: a writeable book's, which File > Save
+        # writes, or a folder's, which only the archive editor's Save As
+        # can keep.
+        if self.file_actions.has_unsaved_changes() \
+                or self.file_actions.edits_pending():
+            title = '*' + title
 
         self.set_title(i18n.to_display_string(title))
 
