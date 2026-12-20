@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -1442,9 +1442,12 @@ msgstr "! No se pudo dibujar el fotograma siguiente: %s"
 msgid "_Go"
 msgstr "_Ir"
 
+msgid "_Page:"
+msgstr "_Página:"
+
 #, python-format
-msgid " of %s"
-msgstr " de %s"
+msgid "of %d"
+msgstr "de %d"
 
 #
 # File: src/preferences.py, line: 161
@@ -2717,6 +2720,10 @@ msgstr "_Eliminar los originales permanentemente"
 # File: src/preferences.py, line: 279
 msgid "Stop slideshow"
 msgstr "Detener diapositivas"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Página %(pages)s de %(total)d"
 
 msgid "Show page numbers"
 msgstr "Mostrar números de página"
@@ -4219,6 +4226,10 @@ msgstr "Con subcarpetas"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " de %s"
 
 #, python-format
 #~ msgid ""

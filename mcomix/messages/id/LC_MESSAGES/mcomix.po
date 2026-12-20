@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -1448,9 +1448,12 @@ msgstr "! Tidak dapat menggambar bingkai berikutnya: %s"
 msgid "_Go"
 msgstr "_Ke"
 
+msgid "_Page:"
+msgstr "_Halaman:"
+
 #, python-format
-msgid " of %s"
-msgstr " dari %s"
+msgid "of %d"
+msgstr "dari %d"
 
 #
 # File: src/preferences.py, line: 161
@@ -2699,6 +2702,10 @@ msgstr "_Hapus Aslinya Secara Permanen"
 # File: src/preferences.py, line: 279
 msgid "Stop slideshow"
 msgstr "Hentikan presentasi"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Halaman %(pages)s dari %(total)d"
 
 msgid "Show page numbers"
 msgstr "Tampilkan nomor halaman"
@@ -4162,6 +4169,10 @@ msgstr "Dengan subdirektori"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " dari %s"
 
 #, python-format
 #~ msgid ""

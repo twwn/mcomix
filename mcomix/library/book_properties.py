@@ -25,6 +25,7 @@ from mcomix import image_tools
 from mcomix import log
 from mcomix import properties_dialog
 from mcomix import properties_page
+from mcomix import status
 from mcomix import tools
 from mcomix import widgets
 from mcomix.archive import password as archive_password
@@ -122,8 +123,9 @@ class BookPropertiesDialog(Dialog):
         last_page = book.get_last_read_page()
         last_date = book.get_last_read_date()
         if last_page is not None and last_date is not None:
-            rows.append((_('Last read'), '%s %d/%d, %s' % (
-                _('Page'), last_page, book.pages, last_date.strftime(_DATE))))
+            rows.append((_('Last read'), '%s, %s' % (
+                status.page_of_total([last_page], book.pages),
+                last_date.strftime(_DATE))))
         names = [collection.name for collection in book.get_collections()
                  if collection.id is not None]
         if names:

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -1201,9 +1201,12 @@ msgstr "！ 無法繪製下一個影格：%s"
 msgid "_Go"
 msgstr "前往(_G)"
 
+msgid "_Page:"
+msgstr "頁次(_P):"
+
 #, python-format
-msgid " of %s"
-msgstr " / %s"
+msgid "of %d"
+msgstr "/ %d"
 
 msgid "Appearance"
 msgstr "外觀"
@@ -2264,6 +2267,10 @@ msgstr "永久刪除原本的書(_D)"
 
 msgid "Stop slideshow"
 msgstr "停止投影片放映"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "第 %(pages)s 頁，共 %(total)d 頁"
 
 msgid "Show page numbers"
 msgstr "顯示頁碼"
@@ -3501,6 +3508,10 @@ msgstr "含子目錄"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " / %s"
 
 #, python-format
 #~ msgid ""

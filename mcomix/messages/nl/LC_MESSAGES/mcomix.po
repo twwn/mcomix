@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1418,9 +1418,12 @@ msgstr "! Kon het volgende beeld niet tekenen: %s"
 msgid "_Go"
 msgstr "_Ga naar"
 
+msgid "_Page:"
+msgstr "_Pagina:"
+
 #, python-format
-msgid " of %s"
-msgstr " van %s"
+msgid "of %d"
+msgstr "van %d"
 
 #
 # File: src/preferences.py, line: 161
@@ -2659,6 +2662,10 @@ msgstr "Originelen _definitief verwijderen"
 # File: src/preferences.py, line: 279
 msgid "Stop slideshow"
 msgstr "Slideshow stoppen"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Pagina %(pages)s van %(total)d"
 
 msgid "Show page numbers"
 msgstr "Paginanummers tonen"
@@ -4159,6 +4166,10 @@ msgstr "Met submappen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " van %s"
 
 #, python-format
 #~ msgid ""

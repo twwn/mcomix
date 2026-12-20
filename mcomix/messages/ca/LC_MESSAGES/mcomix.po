@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -1447,9 +1447,12 @@ msgstr "! No s'ha pogut dibuixar el fotograma següent: %s"
 msgid "_Go"
 msgstr "Vé_s"
 
+msgid "_Page:"
+msgstr "_Pàgina:"
+
 #, python-format
-msgid " of %s"
-msgstr " de %s"
+msgid "of %d"
+msgstr "de %d"
 
 #
 # File: src/preferences.py, line: 161
@@ -2710,6 +2713,10 @@ msgstr "_Suprimeix els originals definitivament"
 # File: src/preferences.py, line: 279
 msgid "Stop slideshow"
 msgstr "Atura la projecció"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Pàgina %(pages)s de %(total)d"
 
 msgid "Show page numbers"
 msgstr "Mostra els números de pàgina"
@@ -4214,6 +4221,10 @@ msgstr "Amb subdirectoris"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " de %s"
 
 #, python-format
 #~ msgid ""

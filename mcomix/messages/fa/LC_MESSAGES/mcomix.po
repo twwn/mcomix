@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -1406,9 +1406,12 @@ msgstr "! کشیدن فریم بعدی ممکن نشد: %s"
 msgid "_Go"
 msgstr "_رفتن"
 
+msgid "_Page:"
+msgstr "_صفحه:"
+
 #, python-format
-msgid " of %s"
-msgstr " از %s"
+msgid "of %d"
+msgstr "از %d"
 
 #
 # File: src/preferences.py, line: 161
@@ -2605,6 +2608,10 @@ msgstr "_حذف همیشگی اصل‌ها"
 # File: src/preferences.py, line: 279
 msgid "Stop slideshow"
 msgstr "توقف نمایش اسلایدی"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "صفحهٔ %(pages)s از %(total)d"
 
 msgid "Show page numbers"
 msgstr "نمایش شمارهٔ صفحه"
@@ -4080,6 +4087,10 @@ msgstr "همراه با زیرشاخه‌ها"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " از %s"
 
 #, python-format
 #~ msgid ""

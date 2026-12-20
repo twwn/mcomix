@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -1206,9 +1206,12 @@ msgstr "! 다음 프레임을 그릴 수 없습니다: %s"
 msgid "_Go"
 msgstr "바로가기(_G)"
 
+msgid "_Page:"
+msgstr "페이지(_P):"
+
 #, python-format
-msgid " of %s"
-msgstr " %s 의"
+msgid "of %d"
+msgstr "/ %d"
 
 msgid "Appearance"
 msgstr "보기"
@@ -2318,6 +2321,10 @@ msgstr "원본을 영구히 삭제(_D)"
 
 msgid "Stop slideshow"
 msgstr "슬라이드쇼"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "%(total)d페이지 중 %(pages)s페이지"
 
 msgid "Show page numbers"
 msgstr "페이지 번호 보기"
@@ -3575,6 +3582,10 @@ msgstr "하위 디렉토리 포함"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " %s 의"
 
 #, python-format
 #~ msgid ""

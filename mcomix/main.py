@@ -3087,10 +3087,12 @@ class MainWindow(Gtk.Window):
             text += '(%d / %d)\n' % (file_number, file_count)
         else:
             text += '\n'
-        page_number = self.imagehandler.get_current_page()
-        number_of_pages = self.imagehandler.get_number_of_pages()
-        if page_number:
-            text += '%s %d / %d' % (_('Page'), page_number, number_of_pages)
+        pages = self.pages_read()
+        if pages:
+            # Both pages in double page mode, as the status bar and the
+            # title say.
+            text += status.page_of_total(
+                pages, self.imagehandler.get_number_of_pages())
         text = text.strip('\n')
         if text:
             self.osd.show(text)

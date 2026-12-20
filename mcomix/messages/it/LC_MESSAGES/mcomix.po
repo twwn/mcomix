@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -1239,9 +1239,12 @@ msgstr "! Impossibile disegnare il fotogramma successivo: %s"
 msgid "_Go"
 msgstr "Va_i"
 
+msgid "_Page:"
+msgstr "_Pagina:"
+
 #, python-format
-msgid " of %s"
-msgstr " di %s"
+msgid "of %d"
+msgstr "di %d"
 
 msgid "Appearance"
 msgstr "Aspetto"
@@ -2419,6 +2422,10 @@ msgstr "Elimina gli originali _definitivamente"
 
 msgid "Stop slideshow"
 msgstr "Ferma la presentazione"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Pagina %(pages)s di %(total)d"
 
 msgid "Show page numbers"
 msgstr "Mostra i numeri delle pagine"
@@ -3733,6 +3740,10 @@ msgstr "Con le sottodirectory"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " di %s"
 
 #, python-format
 #~ msgid ""

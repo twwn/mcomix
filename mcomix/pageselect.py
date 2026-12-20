@@ -86,7 +86,11 @@ class Pageselector(Dialog):
         keys.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
         keys.connect('key-pressed', self._enter_pressed)
         self._page_spinner.add_controller(keys)
-        pages_label = Gtk.Label(label=_(' of %s') % self._number_of_pages)
+        # "Page [ 5 ] of 40": the words either side of the number are
+        # whole messages, without the spaces that stood for the box.
+        page_label = Gtk.Label.new_with_mnemonic(_('_Page:'))
+        page_label.set_mnemonic_widget(self._page_spinner)
+        pages_label = Gtk.Label(label=_('of %d') % self._number_of_pages)
         pages_label.set_xalign(0)
 
         # A Gtk.Image draws whatever it is given at an icon size; a
@@ -109,8 +113,9 @@ class Pageselector(Dialog):
         widgets.pack(preview_box, self._image_preview, True, True, 0)
         widgets.pack(preview_box, page_selector, False, False, 0)
         # Below them, group selection spinner and current page label
-        selection_box = Gtk.Box.new(Gtk.Orientation.HORIZONTAL, 0)
+        selection_box = Gtk.Box.new(Gtk.Orientation.HORIZONTAL, 6)
         widgets.set_border(selection_box, 5)
+        widgets.pack(selection_box, page_label, False, False, 0)
         widgets.pack(selection_box, self._page_spinner, True, True, 0)
         widgets.pack(selection_box, pages_label, False, False, 0)
 

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -1229,9 +1229,12 @@ msgstr "! Nem sikerült kirajzolni a következő képkockát: %s"
 msgid "_Go"
 msgstr "_Ugrás"
 
+msgid "_Page:"
+msgstr "_Oldal:"
+
 #, python-format
-msgid " of %s"
-msgstr " / %s"
+msgid "of %d"
+msgstr "/ %d"
 
 msgid "Appearance"
 msgstr "Megjelenés"
@@ -2391,6 +2394,10 @@ msgstr "Az eredetik _végleges törlése"
 
 msgid "Stop slideshow"
 msgstr "Diavetítés leállítása"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Oldal: %(pages)s / %(total)d"
 
 msgid "Show page numbers"
 msgstr "Oldalszámok megjelenítése"
@@ -3709,6 +3716,10 @@ msgstr "Almappákkal együtt"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " / %s"
 
 #, python-format
 #~ msgid ""

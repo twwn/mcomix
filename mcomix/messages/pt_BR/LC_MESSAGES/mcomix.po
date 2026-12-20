@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -1230,9 +1230,12 @@ msgstr "! Não foi possível desenhar o próximo quadro: %s"
 msgid "_Go"
 msgstr "_Ir"
 
+msgid "_Page:"
+msgstr "_Página:"
+
 #, python-format
-msgid " of %s"
-msgstr " de %s"
+msgid "of %d"
+msgstr "de %d"
 
 msgid "Appearance"
 msgstr "Aparência"
@@ -2387,6 +2390,10 @@ msgstr "_Excluir originais permanentemente"
 
 msgid "Stop slideshow"
 msgstr "Parar a apresentação"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Página %(pages)s de %(total)d"
 
 msgid "Show page numbers"
 msgstr "Mostrar os números de página"
@@ -3690,6 +3697,10 @@ msgstr "Com subdiretórios"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " de %s"
 
 #, python-format
 #~ msgid ""

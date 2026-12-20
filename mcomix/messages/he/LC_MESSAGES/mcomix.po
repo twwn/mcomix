@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -1225,9 +1225,12 @@ msgstr "! לא ניתן היה לצייר את הפריים הבא: %s"
 msgid "_Go"
 msgstr "מ_עבר"
 
+msgid "_Page:"
+msgstr "_עמוד:"
+
 #, python-format
-msgid " of %s"
-msgstr " של %s"
+msgid "of %d"
+msgstr "מתוך %d"
 
 msgid "Appearance"
 msgstr "מראה"
@@ -2357,6 +2360,10 @@ msgstr "מחיקת המקוריים _לצמיתות"
 
 msgid "Stop slideshow"
 msgstr "הפסק מצגת"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "עמוד %(pages)s מתוך %(total)d"
 
 msgid "Show page numbers"
 msgstr "הצג מספרי עמוד"
@@ -3653,6 +3660,10 @@ msgstr "עם מדורי משנה"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " של %s"
 
 #, python-format
 #~ msgid ""

@@ -12,7 +12,7 @@ from unittest import TestCase, mock
 
 from gi.repository import Gdk, Gtk
 
-from . import MComixTest, NORMAL_ZIP, children, pump, wait_for
+from . import MComixTest, NORMAL_ZIP, children, descendants, pump, wait_for
 
 from mcomix import main
 from mcomix import pageselect
@@ -52,6 +52,18 @@ class PageselectTest(_WindowTest):
         self.assertEqual(adjustment.get_lower(), 1)
         self.assertEqual(adjustment.get_upper(),
                          self.window.imagehandler.get_number_of_pages())
+
+    def test_the_page_box_is_labelled_in_whole_messages(self):
+        """"of %s" was a fragment beginning with a space that stood for
+        the box before it, and nothing named the box."""
+        labels = [widget for widget in descendants(self.dialog)
+                  if isinstance(widget, Gtk.Label)]
+        page = next(label for label in labels
+                    if label.get_label() == '_Page:')
+        self.assertIs(self.dialog._page_spinner, page.get_mnemonic_widget())
+        self.assertIn(
+            'of %d' % self.window.imagehandler.get_number_of_pages(),
+            [label.get_label() for label in labels])
 
     def test_the_preview_is_not_enlarged_past_its_own_size(self):
         self.assertEqual(Gtk.ContentFit.SCALE_DOWN,

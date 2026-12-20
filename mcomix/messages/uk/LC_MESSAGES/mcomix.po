@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -1231,9 +1231,12 @@ msgstr "! Не вдалося намалювати наступний кадр: 
 msgid "_Go"
 msgstr "Пере_йти"
 
+msgid "_Page:"
+msgstr "_Сторінка:"
+
 #, python-format
-msgid " of %s"
-msgstr " з %s"
+msgid "of %d"
+msgstr "з %d"
 
 msgid "Appearance"
 msgstr "Вигляд"
@@ -2387,6 +2390,10 @@ msgstr "В_илучити оригінали остаточно"
 
 msgid "Stop slideshow"
 msgstr "Зупинити слайдшоу"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Сторінка %(pages)s з %(total)d"
 
 msgid "Show page numbers"
 msgstr "Показувати номери сторінок"
@@ -3714,6 +3721,10 @@ msgstr "З підкаталогами"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " з %s"
 
 #, python-format
 #~ msgid ""

@@ -90,7 +90,7 @@ class BookPropertiesTest(MComixTest):
         for row in ('Location:', 'Size:', 'Modified:', 'Date added:',
                     'Last read:', 'Collection:'):
             self.assertIn(row, texts)
-        self.assertIn('Page 2/%d, 2026-03-04, 05:06:07' % book.pages, texts)
+        self.assertIn('Page 2 of %d, 2026-03-04, 05:06:07' % book.pages, texts)
         self.assertIn('Westerns', texts)
 
     def test_a_book_never_read_and_filed_nowhere_says_neither(self):

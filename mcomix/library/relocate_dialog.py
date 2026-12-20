@@ -91,6 +91,7 @@ class RelocateDialog(message_dialog.MessageDialog):
         entry.set_width_chars(40)
         entry.set_activates_default(True)
         entry.connect('changed', self._folders_changed)
+        label.set_mnemonic_widget(entry)
         grid.attach(label, 0, row, 1, 1)
         grid.attach(entry, 1, row, 1, 1)
         return entry

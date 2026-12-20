@@ -33,6 +33,15 @@ def format_page_number(pages: Sequence[int], total: int) -> str:
     return '%s / %d' % (','.join('%d' % page for page in pages), total)
 
 
+def page_of_total(pages: Sequence[int], total: int) -> str:
+    """"Page 2,3 of 40": the pages on screen, or the page a book was
+    left at, out of the whole book, as a sentence.  One message, so
+    that a translation can put the words where its language puts
+    them."""
+    return _('Page %(pages)s of %(total)d') % {
+        'pages': ','.join('%d' % page for page in pages), 'total': total}
+
+
 class _Field(Gtk.Label):
 
     """One field of the status bar.

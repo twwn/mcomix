@@ -2177,7 +2177,7 @@ class BookInfoTest(_OneBookTest):
     def test_a_book_left_part_read_shows_the_page_it_was_left_on(self):
         self._left_on(2)
         self._select()
-        self.assertEqual('Page 2/4, %s' % self._size(), self._parts()[1])
+        self.assertEqual('Page 2 of 4, %s' % self._size(), self._parts()[1])
 
     def test_a_book_read_to_the_end_says_when_it_was_finished(self):
         self._left_on(4)

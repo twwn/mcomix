@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -1421,9 +1421,12 @@ msgstr "! Δεν ήταν δυνατή η σχεδίαση του επόμενο
 msgid "_Go"
 msgstr "Πήγαι_νε"
 
+msgid "_Page:"
+msgstr "_Σελίδα:"
+
 #, python-format
-msgid " of %s"
-msgstr " από %s"
+msgid "of %d"
+msgstr "από %d"
 
 #
 # File: src/preferences.py, line: 161
@@ -2669,6 +2672,10 @@ msgstr "Οριστική _διαγραφή των πρωτοτύπων"
 # File: src/preferences.py, line: 279
 msgid "Stop slideshow"
 msgstr "Διακοπή προβολής εναλλαγής"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Σελίδα %(pages)s από %(total)d"
 
 msgid "Show page numbers"
 msgstr "Εμφάνιση αριθμών σελίδας"
@@ -4175,6 +4182,10 @@ msgstr "Με τους υποκαταλόγους"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " από %s"
 
 #, python-format
 #~ msgid ""

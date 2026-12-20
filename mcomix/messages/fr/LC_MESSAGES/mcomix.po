@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -1247,9 +1247,12 @@ msgstr "! Impossible d'afficher l'image suivante : %s"
 msgid "_Go"
 msgstr "A_ller à"
 
+msgid "_Page:"
+msgstr "_Page :"
+
 #, python-format
-msgid " of %s"
-msgstr " de %s"
+msgid "of %d"
+msgstr "sur %d"
 
 msgid "Appearance"
 msgstr "Apparence"
@@ -2422,6 +2425,10 @@ msgstr "_Supprimer les originaux définitivement"
 
 msgid "Stop slideshow"
 msgstr "Arrêter le diaporama"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Page %(pages)s sur %(total)d"
 
 msgid "Show page numbers"
 msgstr "Afficher les numéros de page"
@@ -3745,6 +3752,10 @@ msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Rechercher automatiquement les nouveaux livres à l'_ouverture de la "
 "bibliothèque"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " de %s"
 
 #, python-format
 #~ msgid ""

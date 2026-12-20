@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -1470,9 +1470,12 @@ msgstr "! Kunde inte rita nästa bildruta: %s"
 msgid "_Go"
 msgstr "_Gå"
 
+msgid "_Page:"
+msgstr "_Sida:"
+
 #, python-format
-msgid " of %s"
-msgstr " av %s"
+msgid "of %d"
+msgstr "av %d"
 
 #
 # File: src/preferences.py, line: 161
@@ -2715,6 +2718,10 @@ msgstr "_Ta bort originalen permanent"
 # File: src/preferences.py, line: 279
 msgid "Stop slideshow"
 msgstr "Stoppa bildspel"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Sida %(pages)s av %(total)d"
 
 msgid "Show page numbers"
 msgstr "Visa sidnummer"
@@ -4226,6 +4233,10 @@ msgstr "Med underkataloger"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " av %s"
 
 #, python-format
 #~ msgid ""

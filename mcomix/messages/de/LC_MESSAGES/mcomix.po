@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -1252,9 +1252,12 @@ msgstr "! Konnte das nächste Einzelbild nicht zeichnen: %s"
 msgid "_Go"
 msgstr "_Gehe"
 
+msgid "_Page:"
+msgstr "_Seite:"
+
 #, python-format
-msgid " of %s"
-msgstr " von %s"
+msgid "of %d"
+msgstr "von %d"
 
 msgid "Appearance"
 msgstr "Aussehen"
@@ -2430,6 +2433,10 @@ msgstr "Originale _dauerhaft löschen"
 
 msgid "Stop slideshow"
 msgstr "Diaschau anhalten"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Seite %(pages)s von %(total)d"
 
 msgid "Show page numbers"
 msgstr "Seitennummer anzeigen"
@@ -3762,6 +3769,10 @@ msgstr "Mit Unterverzeichnissen"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Aut_omatisch nach Büchern suchen, wenn Bibliothek geöffnet wird"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " von %s"
 
 #, python-format
 #~ msgid ""

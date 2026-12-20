@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -1465,9 +1465,12 @@ msgstr "! Nie udało się narysować następnej klatki: %s"
 msgid "_Go"
 msgstr "P_rzejdź"
 
+msgid "_Page:"
+msgstr "_Strona:"
+
 #, python-format
-msgid " of %s"
-msgstr " z %s"
+msgid "of %d"
+msgstr "z %d"
 
 #
 # File: src/preferences.py, line: 161
@@ -2729,6 +2732,10 @@ msgstr "Usuń o_ryginały trwale"
 # File: src/preferences.py, line: 279
 msgid "Stop slideshow"
 msgstr "Zatrzymaj pokaz slajdów"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Strona %(pages)s z %(total)d"
 
 msgid "Show page numbers"
 msgstr "Pokazuj numery stron"
@@ -4258,6 +4265,10 @@ msgstr "Z podkatalogami"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " z %s"
 
 #, python-format
 #~ msgid ""

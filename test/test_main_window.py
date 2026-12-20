@@ -1234,6 +1234,21 @@ class MainWindowTest(MComixTest):
                              'the OSD panel was not put on the page')
         self.window.osd.clear()
 
+    def test_the_osd_panel_says_the_pages_on_screen_in_a_sentence(self):
+        """It glued the word "Page" to the numbers, where a translation
+        could not move it, and named one page where two were on screen,
+        as the status bar and the title do not."""
+        self._ready()
+        shown = []
+        total = self.window.imagehandler.get_number_of_pages()
+        with unittest.mock.patch.object(self.window, 'pages_read',
+                                        return_value=[1, 2]), \
+                unittest.mock.patch.object(self.window.osd, 'show',
+                                           shown.append):
+            self.window.show_info_panel()
+        self.assertEqual('Page 1,2 of %d' % total,
+                         shown[0].split('\n')[-1])
+
     def test_a_sideways_wheel_turn_obeys_the_flip_with_wheel_preference(self):
         """Every other wheel direction stops turning pages when the
         preference is off, and sideways has to as well."""
@@ -4273,12 +4288,12 @@ class MainWindowTest(MComixTest):
         self._pump()
         number, count = self.window.filehandler.get_file_number()
         self.assertGreater(count, 1, 'the archive stands alone')
-        self.assertEqual(['01-ZIP-Normal.zip\n(%d / %d)\nPage 2 / 4'
+        self.assertEqual(['01-ZIP-Normal.zip\n(%d / %d)\nPage 2 of 4'
                           % (number, count)], self._info_panel())
 
     def test_for_loose_images_it_leaves_out_the_place_of_the_file(self):
         self._folder_book(3)
-        self.assertEqual([os.path.join('folder', '01.png') + '\n\nPage 1 / 3'],
+        self.assertEqual([os.path.join('folder', '01.png') + '\n\nPage 1 of 3'],
                          self._info_panel())
 
     def test_with_no_book_open_it_shows_nothing(self):

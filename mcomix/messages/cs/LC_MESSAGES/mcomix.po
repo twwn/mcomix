@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -1455,9 +1455,12 @@ msgstr "! Nepodařilo se vykreslit další snímek: %s"
 msgid "_Go"
 msgstr "_Přejít"
 
+msgid "_Page:"
+msgstr "_Strana:"
+
 #, python-format
-msgid " of %s"
-msgstr " z %s"
+msgid "of %d"
+msgstr "z %d"
 
 #
 # File: src/preferences.py, line: 161
@@ -2696,6 +2699,10 @@ msgstr "_Smazat originály trvale"
 # File: src/preferences.py, line: 279
 msgid "Stop slideshow"
 msgstr "Zastavit promítání"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Strana %(pages)s z %(total)d"
 
 msgid "Show page numbers"
 msgstr "Zobrazovat čísla stran"
@@ -4214,6 +4221,10 @@ msgstr "S podadresáři"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " z %s"
 
 #, python-format
 #~ msgid ""

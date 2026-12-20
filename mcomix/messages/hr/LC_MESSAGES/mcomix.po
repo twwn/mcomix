@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -1456,9 +1456,12 @@ msgstr "! Nije moguće iscrtati sljedeći okvir: %s"
 msgid "_Go"
 msgstr "_Idi na"
 
+msgid "_Page:"
+msgstr "_Stranica:"
+
 #, python-format
-msgid " of %s"
-msgstr " od %s"
+msgid "of %d"
+msgstr "od %d"
 
 #
 # File: src/preferences.py, line: 161
@@ -2717,6 +2720,10 @@ msgstr "_Obriši izvornike trajno"
 # File: src/preferences.py, line: 279
 msgid "Stop slideshow"
 msgstr "Zaustavi prezentaciju"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Stranica %(pages)s od %(total)d"
 
 msgid "Show page numbers"
 msgstr "Prikaži brojeve stranica"
@@ -4238,6 +4245,10 @@ msgstr "S poddirektorijima"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " od %s"
 
 #, python-format
 #~ msgid ""

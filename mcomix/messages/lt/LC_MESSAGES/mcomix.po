@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:55+0100\n"
+"POT-Creation-Date: 2026-12-20 15:58+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -1234,9 +1234,12 @@ msgstr "! Nepavyko nupiešti kito kadro: %s"
 msgid "_Go"
 msgstr "_Eiti"
 
+msgid "_Page:"
+msgstr "_Puslapis:"
+
 #, python-format
-msgid " of %s"
-msgstr " iš %s"
+msgid "of %d"
+msgstr "iš %d"
 
 msgid "Appearance"
 msgstr "Išvaizda"
@@ -2382,6 +2385,10 @@ msgstr "_Ištrinti originalus negrįžtamai"
 
 msgid "Stop slideshow"
 msgstr "Stabdyti skaidrių rodymą"
+
+#, python-format
+msgid "Page %(pages)s of %(total)d"
+msgstr "Puslapis %(pages)s iš %(total)d"
 
 msgid "Show page numbers"
 msgstr "Rodyti puslapių numerius"
@@ -3707,6 +3714,10 @@ msgstr "Su poaplankiais"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#, python-format
+#~ msgid " of %s"
+#~ msgstr " iš %s"
 
 #, python-format
 #~ msgid ""

@@ -29,6 +29,7 @@ from mcomix import page_marks
 from mcomix import page_panel
 from mcomix import page_rotations
 from mcomix import reading_directions
+from mcomix import status
 from mcomix import theme
 from mcomix import widgets
 from mcomix.i18n import _
@@ -588,7 +589,7 @@ class LibraryView(page_panel.PagePanel):
         last_date = book.get_last_read_date()
         details = []
         if last_page is not None and pages is not None and last_page != pages:
-            details.append('%s %d/%d' % (_('Page'), last_page, pages))
+            details.append(status.page_of_total([last_page], pages))
         elif pages is not None:
             details.append(ngettext('%d page', '%d pages', pages) % pages)
         if book.size is not None:
