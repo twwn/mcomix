@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:11+0100\n"
+"POT-Creation-Date: 2026-12-20 16:16+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -4036,6 +4036,18 @@ msgid_plural "Joined %d books with the books of their files."
 msgstr[0] "Объединена %d книга с книгой её файла."
 msgstr[1] "Объединены %d книги с книгами их файлов."
 msgstr[2] "Объединено %d книг с книгами их файлов."
+
+#, python-format
+msgid "Remove the collection \"%s\"?"
+msgstr "Удалить коллекцию «%s»?"
+
+msgid ""
+"Its books stay in the library, and the collections in it move to the top. "
+"Which books it held, and in which order, cannot be brought back."
+msgstr ""
+"Её книги останутся в библиотеке, а вложенные коллекции переместятся на "
+"верхний уровень. Какие книги в ней были и в каком порядке, восстановить "
+"нельзя."
 
 #
 # File: src/library.py, line: 251

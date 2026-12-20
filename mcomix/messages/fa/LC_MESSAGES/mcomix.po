@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:11+0100\n"
+"POT-Creation-Date: 2026-12-20 16:16+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -3836,6 +3836,17 @@ msgid "Joined %d book with the book of its file."
 msgid_plural "Joined %d books with the books of their files."
 msgstr[0] "%d کتاب با کتاب پرونده‌اش ادغام شد."
 msgstr[1] "%d کتاب با کتاب‌های پرونده‌هایشان ادغام شدند."
+
+#, python-format
+msgid "Remove the collection \"%s\"?"
+msgstr "مجموعهٔ «%s» برداشته شود؟"
+
+msgid ""
+"Its books stay in the library, and the collections in it move to the top. "
+"Which books it held, and in which order, cannot be brought back."
+msgstr ""
+"کتاب‌هایش در کتابخانه می‌مانند و مجموعه‌های درون آن به بالاترین سطح می‌روند. "
+"اینکه چه کتاب‌هایی و به چه ترتیبی در آن بودند بازگرداندنی نیست."
 
 #
 # File: src/library.py, line: 251

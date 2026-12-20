@@ -15,8 +15,8 @@ import unittest.mock
 
 from gi.repository import Gdk, Gtk
 
-from . import (MComixTest, focused_row, hold_open, menu_keys, pump,
-               take_activation_from, wait_for)
+from . import (MComixTest, focused_row, hold_open, menu_keys, prompts_over,
+               pump, take_activation_from, wait_for)
 
 from mcomix import constants
 from mcomix.dialog import Response
@@ -278,10 +278,22 @@ class CollectionAreaTest(MComixTest):
 
     # -- Removing and renaming --------------------------------------------
 
+    def _answered(self, response):
+        """Answer the one question standing over the library with
+        <response>, and say what it asked."""
+        pump()
+        asked = prompts_over(self.library)
+        self.assertEqual(1, len(asked), 'no question, or several')
+        text = asked[0]._primary.get_text()
+        asked[0].response(response)
+        pump()
+        return text
+
     def test_the_delete_key_removes_the_selected_collection(self):
         self.area._list.select_row(self._row_for(self.manga))
         self.assertEqual(Gdk.EVENT_STOP, self.area._key_press(
             None, Gdk.KEY_Delete, 0, Gdk.ModifierType(0)))
+        self._answered(Response.OK)
         self.assertNotIn(self.manga, self._shown())
         self.assertIsNone(self.backend.get_collection_name(self.manga))
 
@@ -289,7 +301,17 @@ class CollectionAreaTest(MComixTest):
         self.area._list.select_row(self._row_for(self.manga))
         self.assertEqual(Gdk.EVENT_STOP, self.area._key_press(
             None, Gdk.KEY_KP_Delete, 0, Gdk.ModifierType(0)))
+        self._answered(Response.OK)
         self.assertNotIn(self.manga, self._shown())
+
+    def test_removing_a_collection_asks_first_and_cancel_keeps_it(self):
+        """Remove and Delete removed it at once, with which books it
+        held and in which order, which nothing brings back."""
+        self.area._list.select_row(self._row_for(self.manga))
+        self.area._remove_collection()
+        self.assertIn('Manga', self._answered(Response.CANCEL))
+        self.assertIn(self.manga, self._shown())
+        self.assertEqual('Manga', self.backend.get_collection_name(self.manga))
 
     def test_all_books_is_not_a_collection_that_can_be_removed(self):
         self.area._list.select_row(
@@ -350,6 +372,7 @@ class CollectionAreaTest(MComixTest):
     def test_the_menu_item_removes_the_selected_collection(self):
         self.area._list.select_row(self._row_for(self.manga))
         self._activate('remove')
+        self._answered(Response.OK)
         self.assertNotIn(self.manga, self._shown())
 
     def test_the_menu_item_duplicates_the_selected_collection(self):
@@ -391,6 +414,7 @@ class CollectionAreaTest(MComixTest):
             self.area._button_press(gesture, 1, x, y)
         self.assertEqual(self.manga, self.area.get_current_collection())
         self._activate('remove')
+        self._answered(Response.OK)
         self.assertNotIn(self.manga, self._shown())
         self.assertIn(self.comics, self._shown())
 

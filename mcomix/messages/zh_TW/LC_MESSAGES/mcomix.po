@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:11+0100\n"
+"POT-Creation-Date: 2026-12-20 16:16+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -3299,6 +3299,17 @@ msgstr[0] "保留了 %d 本資料夾不存在的書（例如未連接的磁碟�
 msgid "Joined %d book with the book of its file."
 msgid_plural "Joined %d books with the books of their files."
 msgstr[0] "已將 %d 本書與其檔案的書籍合併。"
+
+#, python-format
+msgid "Remove the collection \"%s\"?"
+msgstr "移除書集「%s」嗎？"
+
+msgid ""
+"Its books stay in the library, and the collections in it move to the top. "
+"Which books it held, and in which order, cannot be brought back."
+msgstr ""
+"其中的書仍留在書庫中，其中的子書集移到最上層。它包含哪些書以及順序如何，將無"
+"法復原。"
 
 msgid "Rename collection?"
 msgstr "重新命名書集？"

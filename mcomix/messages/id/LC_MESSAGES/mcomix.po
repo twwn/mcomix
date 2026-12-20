@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:11+0100\n"
+"POT-Creation-Date: 2026-12-20 16:16+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -3922,6 +3922,18 @@ msgstr[0] ""
 msgid "Joined %d book with the book of its file."
 msgid_plural "Joined %d books with the books of their files."
 msgstr[0] "%d buku digabungkan dengan buku dari berkasnya."
+
+#, python-format
+msgid "Remove the collection \"%s\"?"
+msgstr "Hapus koleksi \"%s\"?"
+
+msgid ""
+"Its books stay in the library, and the collections in it move to the top. "
+"Which books it held, and in which order, cannot be brought back."
+msgstr ""
+"Buku-bukunya tetap di perpustakaan, dan koleksi di dalamnya pindah ke "
+"tingkat teratas. Buku apa saja yang dimuatnya, dan urutannya, tidak dapat "
+"dikembalikan."
 
 #
 # File: src/library.py, line: 251

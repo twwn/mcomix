@@ -355,14 +355,25 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         relocate_dialog.RelocateDialog(self._library)
 
     def _remove_collection(self, *args: object) -> None:
-        """Remove the currently selected collection from the library."""
+        """Remove the currently selected collection from the library,
+        once asked: which books it held, in which order, cannot be
+        brought back, and Delete over the list removed it at once."""
         collection = self.get_current_collection()
+        if collection is None or collection in constants.COLLECTIONS_BUILT_IN:
+            return
+        message_dialog.ask_to_remove(
+            self._library.window,
+            _('Remove the collection "%s"?')
+            % self._collection_name(collection),
+            _('Its books stay in the library, and the collections in it '
+              'move to the top. Which books it held, and in which order, '
+              'cannot be brought back.'),
+            lambda: self._removed(collection))
 
-        if collection is not None \
-                and collection not in constants.COLLECTIONS_BUILT_IN:
-            self._library.backend.remove_collection(collection)
-            prefs['last library collection'] = constants.COLLECTION_ALL
-            self.display_collections()
+    def _removed(self, collection: int) -> None:
+        self._library.backend.remove_collection(collection)
+        prefs['last library collection'] = constants.COLLECTION_ALL
+        self.display_collections()
 
     def _rename_collection(self, *args: object) -> None:
         """Rename the currently selected collection, using a dialog."""

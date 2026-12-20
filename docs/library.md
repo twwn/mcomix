@@ -81,7 +81,7 @@ Right-click a collection for:
 | "Duplicate" | Makes a copy beside it, holding every book it shows |
 | "Clean up" | Drops books whose files are gone: see below |
 | "Relocate…" | Follows a folder of books that was moved: see below |
-| "Remove" | Removes it (Delete). The books stay in the library, and the collections under it move to the top. |
+| "Remove" | Removes it (Delete), once asked: which books it held, and in which order, cannot be brought back. The books stay in the library, and the collections under it move to the top. |
 
 ### Clean up missing books
 

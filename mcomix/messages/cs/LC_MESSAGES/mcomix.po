@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:11+0100\n"
+"POT-Creation-Date: 2026-12-20 16:16+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -3960,6 +3960,17 @@ msgid_plural "Joined %d books with the books of their files."
 msgstr[0] "%d kniha sloučena s knihou svého souboru."
 msgstr[1] "%d knihy sloučeny s knihami svých souborů."
 msgstr[2] "%d knih sloučeno s knihami svých souborů."
+
+#, python-format
+msgid "Remove the collection \"%s\"?"
+msgstr "Odstranit sbírku „%s“?"
+
+msgid ""
+"Its books stay in the library, and the collections in it move to the top. "
+"Which books it held, and in which order, cannot be brought back."
+msgstr ""
+"Její knihy zůstanou v knihovně a sbírky v ní se přesunou na nejvyšší úroveň. "
+"Které knihy obsahovala a v jakém pořadí, už nelze obnovit."
 
 #
 # File: src/library.py, line: 251

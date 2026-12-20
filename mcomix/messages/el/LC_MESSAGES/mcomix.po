@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:11+0100\n"
+"POT-Creation-Date: 2026-12-20 16:16+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -3925,6 +3925,18 @@ msgid "Joined %d book with the book of its file."
 msgid_plural "Joined %d books with the books of their files."
 msgstr[0] "Συγχωνεύτηκε %d βιβλίο με το βιβλίο του αρχείου του."
 msgstr[1] "Συγχωνεύτηκαν %d βιβλία με τα βιβλία των αρχείων τους."
+
+#, python-format
+msgid "Remove the collection \"%s\"?"
+msgstr "Αφαίρεση της συλλογής «%s»;"
+
+msgid ""
+"Its books stay in the library, and the collections in it move to the top. "
+"Which books it held, and in which order, cannot be brought back."
+msgstr ""
+"Τα βιβλία της μένουν στη βιβλιοθήκη και οι συλλογές μέσα της μετακινούνται "
+"στην κορυφή. Ποια βιβλία περιείχε, και με ποια σειρά, δεν μπορεί να "
+"επανέλθει."
 
 #
 # File: src/library.py, line: 251

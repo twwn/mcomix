@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:11+0100\n"
+"POT-Creation-Date: 2026-12-20 16:16+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -3984,6 +3984,17 @@ msgid_plural "Joined %d books with the books of their files."
 msgstr[0] "Spojena je %d knjiga s knjigom svoje datoteke."
 msgstr[1] "Spojene su %d knjige s knjigama svojih datoteka."
 msgstr[2] "Spojeno je %d knjiga s knjigama svojih datoteka."
+
+#, python-format
+msgid "Remove the collection \"%s\"?"
+msgstr "Ukloniti kolekciju „%s”?"
+
+msgid ""
+"Its books stay in the library, and the collections in it move to the top. "
+"Which books it held, and in which order, cannot be brought back."
+msgstr ""
+"Njezine knjige ostaju u knjižnici, a kolekcije u njoj premještaju se na vrh. "
+"Koje je knjige sadržavala i kojim redom, ne može se vratiti."
 
 #
 # File: src/library.py, line: 251

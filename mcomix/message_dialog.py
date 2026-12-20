@@ -246,4 +246,26 @@ class MessageDialog(Dialog):
         self.remember_checkbox.set_can_focus(True)
 
 
+def ask_to_remove(parent: Gtk.Window, primary: str, secondary: str,
+                  removed: Callable[[], object]) -> MessageDialog:
+    """Ask <primary>, explained by <secondary>, over <parent>, and call
+    <removed> once the answer is Remove.  Cancel, which changes nothing,
+    is what Enter answers.
+
+    Here rather than where it is asked, since a module's mnemonics are
+    read as one menu (test_messages.py): Remove's R and Cancel's C would
+    be counted against the menu items beside them."""
+    prompt = MessageDialog(parent, modal=True)
+    prompt.set_text(primary, secondary)
+    prompt.add_confirmation_buttons(_('_Cancel'), Response.CANCEL,
+                                    _('_Remove'), Response.OK)
+
+    def answered(response: int) -> None:
+        if response == Response.OK:
+            removed()
+
+    prompt.run_async(answered)
+    return prompt
+
+
 # vim: expandtab:sw=4:ts=4

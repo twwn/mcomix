@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:11+0100\n"
+"POT-Creation-Date: 2026-12-20 16:16+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -3314,6 +3314,17 @@ msgstr[0] "保留了 %d 本文件夹不存在的书（如未连接的驱动器�
 msgid "Joined %d book with the book of its file."
 msgid_plural "Joined %d books with the books of their files."
 msgstr[0] "已将 %d 本书与其文件的书籍合并。"
+
+#, python-format
+msgid "Remove the collection \"%s\"?"
+msgstr "移除收藏“%s”吗？"
+
+msgid ""
+"Its books stay in the library, and the collections in it move to the top. "
+"Which books it held, and in which order, cannot be brought back."
+msgstr ""
+"其中的书仍留在书库中，其中的子收藏移到顶层。它包含哪些书以及顺序如何，将无法"
+"恢复。"
 
 msgid "Rename collection?"
 msgstr "重命名收藏？"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:11+0100\n"
+"POT-Creation-Date: 2026-12-20 16:16+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -3979,6 +3979,18 @@ msgid "Joined %d book with the book of its file."
 msgid_plural "Joined %d books with the books of their files."
 msgstr[0] "Slog ihop %d bok med boken för dess fil."
 msgstr[1] "Slog ihop %d böcker med böckerna för deras filer."
+
+#, python-format
+msgid "Remove the collection \"%s\"?"
+msgstr "Ta bort samlingen ”%s”?"
+
+msgid ""
+"Its books stay in the library, and the collections in it move to the top. "
+"Which books it held, and in which order, cannot be brought back."
+msgstr ""
+"Dess böcker stannar i biblioteket, och samlingarna i den flyttas upp till "
+"översta nivån. Vilka böcker den höll, och i vilken ordning, kan inte "
+"återställas."
 
 #
 # File: src/library.py, line: 251

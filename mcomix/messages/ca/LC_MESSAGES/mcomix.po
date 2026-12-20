@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:11+0100\n"
+"POT-Creation-Date: 2026-12-20 16:16+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -3964,6 +3964,18 @@ msgid "Joined %d book with the book of its file."
 msgid_plural "Joined %d books with the books of their files."
 msgstr[0] "S'ha unit %d llibre amb el llibre del seu fitxer."
 msgstr[1] "S'han unit %d llibres amb els llibres dels seus fitxers."
+
+#, python-format
+msgid "Remove the collection \"%s\"?"
+msgstr "Voleu suprimir la col·lecció «%s»?"
+
+msgid ""
+"Its books stay in the library, and the collections in it move to the top. "
+"Which books it held, and in which order, cannot be brought back."
+msgstr ""
+"Els seus llibres es queden a la biblioteca, i les col·leccions que conté "
+"passen al nivell superior. Quins llibres contenia, i en quin ordre, no es "
+"pot recuperar."
 
 #
 # File: src/library.py, line: 251
