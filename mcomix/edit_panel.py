@@ -232,6 +232,10 @@ class EditPanel(page_panel.PagePanel):
         # selected here.  Nothing goes back the other way: a
         # selection here is no reason to remove a page there.
         self._image_area.select_paths(self._window.selected_page_paths())
+        # It opens where the reader is: at the first of those pages, or
+        # else at the page on screen, rather than at the book's start.
+        self._image_area.show_from(
+            self._window.imagehandler.get_current_page() - 1)
 
     def book_changed(self) -> None:
         """The book has changed in the window, or in this editor, which

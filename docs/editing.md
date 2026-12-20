@@ -36,7 +36,7 @@ The archive on disk is untouched until the changes are written.
 
 <sub>The pages are from "The Potion of Flight", episode 1 of [Pepper&Carrot](https://www.peppercarrot.com/) by David Revoy, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled down.</sub>
 
-"Edit → Edit archive" or CTRL+E opens it on the book: an archive or a folder of images. CTRL+E again closes it, as "Close" does, and keeps its changes.
+"Edit → Edit archive" or CTRL+E opens it on the book: an archive or a folder of images. It opens at the page on screen, or at the first page picked out. CTRL+E again closes it, as "Close" does, and keeps its changes.
 
 - "Images" shows the pages as thumbnails, each with its file name under it, cut to the thumbnail's width; the whole name is in the tooltip. Drag them into another order, or with the keyboard, as covers move in the library: ALT+HOME and ALT+END move the selected pages to the first or last place, ALT+LEFT and ALT+RIGHT one place earlier or later in the book, and ALT+UP and ALT+DOWN one row of thumbnails up or down, as many places as a row holds at the window's width. CTRL with the arrows moves the focus and leaves the selection as it is, and CTRL+SPACE adds the focused page to it or takes it out, so pages far apart can be gathered before a move. With several pages selected, a drag from one of them moves them all, in their order. Hold a dragged page near the top or bottom edge to scroll.
 - "Comment files" lists the text files that came with them.

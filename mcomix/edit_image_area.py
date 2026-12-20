@@ -468,6 +468,14 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         """The file of every page picked out here, in the order shown."""
         return [item.uid for item in self._grid.get_selected_items()]
 
+    def show_from(self, page: int) -> None:
+        """Scroll to the first page picked out, or else to the page at
+        position <page>, and put the keyboard focus on it, for the arrow
+        keys to go on from there.  A page not picked out stays so: a
+        Delete is not to take the page the reader was on."""
+        selected = self._grid.get_selected_positions()
+        self._grid.scroll_and_focus(selected[0] if selected else page)
+
     def select_paths(self, paths: "Iterable[str]") -> None:
         """Pick out the pages whose files are <paths>, and no others."""
         wanted = set(paths)

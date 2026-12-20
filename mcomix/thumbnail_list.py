@@ -305,6 +305,9 @@ class _ThumbnailViewBase(widgets.Releasable):
         self._labels_fit = False
         #: The items whose cells are on screen right now.
         self._bound: dict[ThumbnailItem, int] = {}
+        # The entry waiting for the keyboard focus until the view has
+        # been laid out again; see _focus_after_layout().
+        self._focus_wanted: ThumbnailItem | None = None
         #: The entries bound since the main loop last turned, whose
         #: thumbnails are to be asked for once it does.
         self._unasked: list[ThumbnailItem] = []
@@ -606,22 +609,44 @@ class _ThumbnailViewBase(widgets.Releasable):
         up or down to show it.  After the frame has been painted, the
         cells are where the reader sees them.
         """
+        # One entry waits at a time: the last asked for.  Opening the
+        # archive editor asks for the page on screen, and a removal right
+        # after it for the page that took the removed one's place, which
+        # is the one to have it.
+        waiting = self._focus_wanted is not None
+        self._focus_wanted = item
+        if waiting:
+            return
         clock = cast(Gtk.Widget, self).get_frame_clock()
         if clock is None:
             # Not on screen, so there is no layout to wait for.
-            GLib.idle_add(self._focus_entry, item)
+            GLib.idle_add(self._focus_the_one_wanted)
             return
         handler = 0
 
         def painted(clock: Gdk.FrameClock) -> None:
             clock.disconnect(handler)
-            self._focus_entry(item)
+            self._focus_the_one_wanted()
 
         handler = clock.connect('after-paint', painted)
         clock.request_phase(Gdk.FrameClockPhase.LAYOUT)
 
+    def _focus_the_one_wanted(self) -> bool:
+        """Give the focus to the entry _focus_after_layout() was last
+        asked for."""
+        item, self._focus_wanted = self._focus_wanted, None
+        if item is not None:
+            self._focus_entry(item)
+        return GLib.SOURCE_REMOVE
+
     def _focus_entry(self, item: ThumbnailItem) -> bool:
-        """Give the keyboard focus to the cell showing <item>, if one is."""
+        """Give the keyboard focus to the cell showing <item>, if one is,
+        unless it has gone somewhere else in the meantime: to another
+        entry the reader clicked or moved to, or out of the view."""
+        root = cast(Gtk.Widget, self).get_root()
+        focus = None if root is None else root.get_focus()
+        if focus is not None and focus is not cast(Gtk.Widget, self):
+            return GLib.SOURCE_REMOVE
         for cell in self._each_cell():
             parent = cell.get_parent()
             if (parent is not None and 0 <= cell.position
@@ -1067,6 +1092,24 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
             callback()
         else:
             self._after_layout.append(callback)
+
+    def scroll_and_focus(self, position: int) -> None:
+        """Scroll to the entry at <position> and give it the keyboard
+        focus, leaving what is selected as it is.
+
+        Not before the view has first been laid out, as when the archive
+        editor has only just been shown.  And where the entry was far
+        from those on screen, its cell is made but not yet placed, and
+        cannot take the focus: it stays on the view itself, or nowhere,
+        until the frame has been painted, when the cell is given it.
+        """
+        def scroll() -> None:
+            if not 0 <= position < self.store.get_n_items():
+                return
+            self.scroll_to(position, Gtk.ListScrollFlags.FOCUS, None)
+            self._focus_after_layout(
+                cast(ThumbnailItem, self.store.get_item(position)))
+        self.when_laid_out(scroll)
 
     def _call_after_layout(self) -> bool:
         """Call what waited for the view to be laid out."""

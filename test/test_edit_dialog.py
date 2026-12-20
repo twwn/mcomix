@@ -19,7 +19,7 @@ from gi.repository import Gdk, Gio, GObject, Gtk
 from . import (MComixTest, MainWindowLaterTest, children, closing_offers,
                descendants, label_texts, get_testfile_path, hold_open, prompts_over, pump,
                file_dialog_standing, key_typed, take_activation_from,
-               wait_for, windows_refusal)
+               drawn_page, wait_for, windows_refusal)
 from .test_key_press import bindings_recorded
 
 from mcomix import archive_packer
@@ -1118,8 +1118,10 @@ class EditArchiveTest(MComixTest):
         grid's key controller answers it; returns what it answered."""
         area = self.panel._image_area
         area._grid.select_and_focus(position)
-        pump()
-        self.assertEqual(position, area._grid.focused_position())
+        # The cell that takes the focus is bound when the view is next
+        # laid out, which on a slow runner comes after a pump.
+        self.assertTrue(wait_for(
+            lambda: area._grid.focused_position() == position))
         return area._enter_key(None, Gdk.KEY_Return, 0,
                                Gdk.ModifierType(0))
 
@@ -2501,6 +2503,65 @@ class EditArchiveTest(MComixTest):
                 info.set_name(name)
                 info.set_display_name(name)
                 self.assertEqual(wanted, comments.match(info))
+
+
+class EditorOpensAtThePageTest(MComixTest):
+
+    """The editor opened scrolled to the book's start, whatever page the
+    window showed: on page 40 of 60, the reader had to find it again."""
+
+    def setUp(self):
+        super().setUp()
+        self.prepare_main_window()
+        # Pages of a page's proportions: the 1x1 samples make cells so
+        # low that all sixty fit, and nothing is left to scroll to.
+        page = os.path.join(self.tmp_dir, 'page.jpg')
+        drawn_page(1, (300, 450)).save(page)
+        path = os.path.join(self.tmp_dir, 'long.cbz')
+        with zipfile.ZipFile(path, 'w') as book:
+            for number in range(60):
+                book.write(page, 'page%02d.jpg' % number)
+        self.open_main_window(open_path=path)
+        self.wait_for_pages()
+        self.window.set_page(40)
+        pump()
+
+    def tearDown(self):
+        self.window.hide_editor()
+        self.close_main_window()
+        super().tearDown()
+
+    def _open(self):
+        edit_panel.open_editor(None, self.window)
+        pump()
+        panel = self.window.built_panel(edit_panel.EditPanel)
+        grid = panel._image_area._grid
+        self.assertTrue(wait_for(lambda: grid.store.get_n_items() == 60))
+        pump()
+        return grid
+
+    def _on_screen(self, grid, position):
+        first, last = grid._positions_on_screen()
+        return first <= position <= last
+
+    def test_it_opens_at_the_page_on_screen(self):
+        grid = self._open()
+        self.assertTrue(wait_for(lambda: self._on_screen(grid, 39)
+                                 and grid.get_vadjustment().get_value() > 0))
+        self.assertTrue(wait_for(lambda: grid.focused_position() == 39))
+        self.assertEqual([], grid.get_selected_positions())
+
+    def test_it_opens_at_the_first_page_picked_out(self):
+        self.window.set_page(55)
+        pump()
+        with unittest.mock.patch.object(
+                self.window, 'selected_page_paths',
+                return_value=[self.window.imagehandler.get_image_files()[49]]):
+            grid = self._open()
+        self.assertTrue(wait_for(lambda: self._on_screen(grid, 49)
+                                 and grid.get_vadjustment().get_value() > 0))
+        self.assertTrue(wait_for(lambda: grid.focused_position() == 49))
+        self.assertEqual([49], grid.get_selected_positions())
 
 
 class SavedArchiveContentsTest(MainWindowLaterTest):
