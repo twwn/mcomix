@@ -67,6 +67,32 @@ class PreferencesDialogTest(MainWindowOpenTest):
                 return widget
         self.fail('nothing reads %r' % text)
 
+    def test_a_label_beside_a_control_names_it(self):
+        """add_row() tied no label to its control: Preferences' spinners,
+        dropdowns, entries and colour buttons had no name for a screen
+        reader, and a click on the label did nothing."""
+        dialog = self._open()
+        tied = []
+        for widget in descendants(dialog):
+            row = widget.get_parent()
+            if not isinstance(widget, Gtk.Label) or row is None \
+                    or row.get_next_sibling() is None \
+                    or row.get_valign() != Gtk.Align.CENTER \
+                    or widget.get_use_markup():
+                # A section's heading is no control's.
+                continue
+            control = widget.get_mnemonic_widget()
+            self.assertIsNotNone(control, widget.get_label())
+            self.assertNotIsInstance(control, Gtk.Box, widget.get_label())
+            self.assertTrue(Gtk.test_accessible_has_relation(
+                control, Gtk.AccessibleRelation.LABELLED_BY),
+                widget.get_label())
+            tied.append(control)
+        self.assertGreater(len(tied), 20)
+        for kind in (Gtk.SpinButton, Gtk.DropDown, Gtk.Entry):
+            self.assertTrue(any(isinstance(control, kind)
+                                for control in tied), kind)
+
     def test_a_preference_that_does_nothing_is_greyed(self):
         """Steps past the edge with no turning at the edge, click zones
         with no turning by click, a rendering intent with no profile, a

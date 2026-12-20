@@ -59,5 +59,20 @@ class _PreferencePage(Gtk.Box):
             left_box, right_box = section.new_split_boxes()
             widgets.pack(left_box, left_item)
             widgets.pack(right_box, right_item)
+            if isinstance(left_item, Gtk.Label):
+                # The label names the control to a screen reader, and a
+                # click on it puts the focus there.  No access key: the
+                # rows of libadwaita's preferences carry none either.
+                left_item.set_mnemonic_widget(_control(right_item))
+
+
+def _control(widget: Gtk.Widget) -> Gtk.Widget:
+    """The control <widget> is, or the first in it where it is a box of
+    them: an entry and the button that chooses its file, say."""
+    while isinstance(widget, Gtk.Box) and widget.get_first_child():
+        child = widget.get_first_child()
+        assert child is not None
+        widget = child
+    return widget
 
 # vim: expandtab:sw=4:ts=4
