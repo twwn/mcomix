@@ -980,6 +980,34 @@ class ViewSearchTest(_ViewWindowTest):
         self.assertTrue(prefs['show toolbar'])
         self.assertFalse(self.view._search_box.get_search_mode())
 
+    def test_ctrl_m_brings_the_bars_back_where_each_is_turned_off(self):
+        """With the menubar, toolbar and statusbar each turned off, Hide
+        all put away and brought back only the scrollbars, and over the
+        covers there was no menu left to bring the bars back with: the
+        press that would change nothing turns the three on."""
+        for preference in ('show menubar', 'show toolbar', 'show statusbar'):
+            prefs[preference] = False
+        hide_all = self.window.actiongroup.get_action('hide_all')
+        for hiding in (False, True):
+            with self.subTest(hiding=hiding):
+                prefs['hide all'] = hiding
+                hide_all.show_active(hiding)
+                self.window.draw_image()
+                pump()
+                self.assertFalse(self.window.toolbar.get_visible())
+                self._press_over_covers(
+                    Gdk.KEY_m, Gdk.ModifierType.CONTROL_MASK)
+                pump()
+                self.assertFalse(prefs['hide all'])
+                self.assertFalse(hide_all.get_active())
+                for bar in (self.window.menubar, self.window.toolbar,
+                            self.window.statusbar):
+                    self.assertTrue(bar.get_visible())
+                self.assertTrue(prefs['show toolbar'])
+                for preference in ('show menubar', 'show toolbar',
+                                   'show statusbar'):
+                    prefs[preference] = False
+
     def _reveal_the_field(self):
         """Open the search field and wait until it is laid out.  Where
         animations are off, as on the Windows runner, the revealer says

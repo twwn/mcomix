@@ -566,8 +566,12 @@ class MainWindow(Gtk.Window):
 
     def _should_toggle_be_visible(self, preference: str) -> bool:
         """Return <True> if "toggle" widget for <preference> should be visible."""
-        visible = not self._hides_all()
-        visible &= preferences.by_name(preference)
+        return not self._hides_all() and self._shown_without_hiding(preference)
+
+    def _shown_without_hiding(self, preference: str) -> bool:
+        """Whether the "toggle" widget for <preference> is on screen
+        while Hide all is off."""
+        visible = bool(preferences.by_name(preference))
         if preference == 'show thumbnails':
             visible &= self.filehandler.file_loaded
             visible &= self.imagehandler.get_number_of_pages() > 0
@@ -2322,7 +2326,30 @@ class MainWindow(Gtk.Window):
         """Hide all, the I key: in a window the preference 'hide all';
         in fullscreen, where "hide all in fullscreen" decides, it shows
         the bars or puts them away until fullscreen is left, and leaves
-        both preferences as they are."""
+        both preferences as they are.
+
+        Where it would change nothing on screen - the menubar, toolbar
+        and statusbar each turned off, and no thumbnails to show - it
+        turns those three bars on and ends Hide all instead.  It only
+        put the bars away and brought none back, and over the library,
+        with neither the menubar nor the toolbar to right-click and no
+        page menu, nothing else brought them back.  The scrollbars do
+        not count, since they show only where the page overflows.
+        """
+        if not any(self._shown_without_hiding(preference) for preference
+                   in ('show menubar', 'show toolbar', 'show statusbar',
+                       'show thumbnails')):
+            for preference in ('show menubar', 'show toolbar',
+                               'show statusbar'):
+                preferences.set_by_name(preference, True)
+            if self.is_fullscreen():
+                self._hiding_in_fullscreen = False
+            else:
+                prefs['hide all'] = False
+            toggleaction.show_active(False)
+            self.update_bar_ticks()
+            self.draw_image()
+            return
         if not self.is_fullscreen():
             self._update_toggle_preference('hide all', toggleaction)
         elif toggleaction.get_active() != self._hides_all():
