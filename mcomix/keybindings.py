@@ -164,7 +164,7 @@ BINDING_INFO: "dict[str, dict[str, str]]" = {
     'undo': {'title': _('Undo'), 'group': _('Edit')},
     'redo': {'title': _('Redo'), 'group': _('Edit')},
     'undo_all': {'title': _('Undo all'), 'group': _('Edit')},
-    'copy_page': {'title': _('Copy'), 'group': _('Edit')},
+    'copy_page': {'title': _('Copy page'), 'group': _('Edit')},
     'refresh_archive': {'title': _('Refresh'), 'group': _('File')},
     'close': {'title': _('Close'), 'group': _('File')},
     'quit': {'title': _('Quit'), 'group': _('File')},
@@ -196,6 +196,7 @@ BINDING_INFO: "dict[str, dict[str, str]]" = {
     'library_cover': {'title': _('Cover in the library'),
                       'group': _('Image')},
     'write_turn': {'title': _('Save rotation to file'), 'group': _('Image')},
+    'delete_page': {'title': _('Delete page'), 'group': _('Edit')},
     'unpick_pages': {'title': _('Put back pages picked out'),
                      'group': _('Edit')},
 }

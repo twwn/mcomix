@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -1105,8 +1105,8 @@ msgstr "Sunting"
 msgid "Redo"
 msgstr "Jadi lagi"
 
-msgid "Copy"
-msgstr "Salin"
+msgid "Copy page"
+msgstr "Salin halaman"
 
 #
 # File: src/edit.py, line: 51
@@ -1185,6 +1185,9 @@ msgstr "Sampul di perpustakaan"
 
 msgid "Save rotation to file"
 msgstr "Jadikan rotasi permanen di berkas"
+
+msgid "Delete page"
+msgstr "Hapus halaman"
 
 msgid "Put back pages picked out"
 msgstr "Lepaskan halaman yang dipilih"
@@ -2209,6 +2212,9 @@ msgstr ""
 "Ini akan menghapus semua entri dari menu \"Terkini\" dan membersihkan "
 "informasi tentang halaman terakhir yang dibaca."
 
+msgid "_Delete"
+msgstr "_Hapus"
+
 msgid "Nearest (pixel art)"
 msgstr "Tetangga terdekat (seni piksel)"
 
@@ -2921,9 +2927,6 @@ msgstr "_Salin halaman"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Menyalin ke papan klip halaman tempat menu dibuka."
-
-msgid "_Delete"
-msgstr "_Hapus"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Menghapus berkas atau arsip saat ini dari cakram."
@@ -4147,6 +4150,9 @@ msgstr "Dengan subdirektori"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "Copy"
+#~ msgstr "Salin"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Ta_mpilkan bilah sisi"

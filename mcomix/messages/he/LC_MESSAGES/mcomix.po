@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -938,8 +938,8 @@ msgstr "עריכה"
 msgid "Redo"
 msgstr "ביצוע חוזר"
 
-msgid "Copy"
-msgstr "העתקה"
+msgid "Copy page"
+msgstr "העתקת עמוד"
 
 msgid "Refresh"
 msgstr "רענון"
@@ -1000,6 +1000,9 @@ msgstr "כריכה בספרייה"
 
 msgid "Save rotation to file"
 msgstr "שמירת הסיבוב לקובץ"
+
+msgid "Delete page"
+msgstr "מחיקת עמוד"
 
 msgid "Put back pages picked out"
 msgstr "ביטול בחירת העמודים"
@@ -1889,6 +1892,9 @@ msgstr ""
 "אפשרות זו תסיר את כל הרשומות שבתפריט \"קבצים אחרונים\", ותאפס מידע אודות "
 "עמודים שנקראו לאחרונה."
 
+msgid "_Delete"
+msgstr "_מחיקה"
+
 msgid "Nearest (pixel art)"
 msgstr "השכן הקרוב (פיקסל ארט)"
 
@@ -2518,9 +2524,6 @@ msgstr "העת_קת עמוד"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "מעתיק אל לוח הגזירים את העמוד שמעליו נפתח התפריט."
-
-msgid "_Delete"
-msgstr "_מחיקה"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "מחיקת הקובץ או הארכיון הנוכחי מן הכונן."
@@ -3637,6 +3640,9 @@ msgstr "עם מדורי משנה"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "Copy"
+#~ msgstr "העתקה"
 
 #~ msgid "Show side_bar"
 #~ msgstr "הצגת _סרגל הצד"

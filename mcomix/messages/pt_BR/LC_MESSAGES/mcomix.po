@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -938,8 +938,8 @@ msgstr "Editar"
 msgid "Redo"
 msgstr "Refazer"
 
-msgid "Copy"
-msgstr "Copiar"
+msgid "Copy page"
+msgstr "Copiar página"
 
 msgid "Refresh"
 msgstr "Atualizar"
@@ -1000,6 +1000,9 @@ msgstr "Capa na biblioteca"
 
 msgid "Save rotation to file"
 msgstr "Gravar rotação no arquivo"
+
+msgid "Delete page"
+msgstr "Excluir página"
 
 msgid "Put back pages picked out"
 msgstr "Liberar as páginas escolhidas"
@@ -1905,6 +1908,9 @@ msgstr ""
 "Isso remove todas as entradas do menu \"Recentes\" e limpa as informações "
 "sobre as últimas páginas lidas."
 
+msgid "_Delete"
+msgstr "E_xcluir"
+
 msgid "Nearest (pixel art)"
 msgstr "Vizinho mais próximo (pixel art)"
 
@@ -2546,9 +2552,6 @@ msgstr "C_opiar página"
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr ""
 "Copia para a área de transferência a página sobre a qual o menu foi aberto."
-
-msgid "_Delete"
-msgstr "E_xcluir"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Exclui do disco o arquivo atual."
@@ -3672,6 +3675,9 @@ msgstr "Com subdiretórios"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
+
+#~ msgid "Copy"
+#~ msgstr "Copiar"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Mostrar ba_rra lateral"

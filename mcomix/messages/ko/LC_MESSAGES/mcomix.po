@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -922,8 +922,8 @@ msgstr "편집"
 msgid "Redo"
 msgstr "다시 실행"
 
-msgid "Copy"
-msgstr "복사"
+msgid "Copy page"
+msgstr "쪽 복사"
 
 msgid "Refresh"
 msgstr "새로 고침"
@@ -984,6 +984,9 @@ msgstr "라이브러리의 커버"
 
 msgid "Save rotation to file"
 msgstr "회전을 파일에 저장"
+
+msgid "Delete page"
+msgstr "쪽 삭제"
 
 msgid "Put back pages picked out"
 msgstr "쪽 선택 해제"
@@ -1862,6 +1865,9 @@ msgstr ""
 "\"최근 파일\" 메뉴의 모든 항목을 제거합니다. 그리고 이전에 읽은 페이지 정보"
 "를 지웁니다."
 
+msgid "_Delete"
+msgstr "삭제(_D)"
+
 msgid "Nearest (pixel art)"
 msgstr "최근접 이웃(픽셀 아트)"
 
@@ -2480,9 +2486,6 @@ msgstr "쪽 복사(_P)"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "메뉴를 연 페이지를 클립보드에 복사합니다."
-
-msgid "_Delete"
-msgstr "삭제(_D)"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "현재 파일 또는 압축파일을 디스크에서 삭제."
@@ -3561,6 +3564,9 @@ msgstr "하위 디렉토리 포함"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#~ msgid "Copy"
+#~ msgstr "복사"
 
 #~ msgid "Show side_bar"
 #~ msgstr "가장자리 창 표시(_B)"

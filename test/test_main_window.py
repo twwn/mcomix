@@ -28,7 +28,7 @@ from . import (FileDialogStub, MComixTest, MainWindowLaterTest, NORMAL_ZIP,
                close_a_main_window, copy_rar_set, descendants, drawn_page,
                encoded,
                fresh_bookmarks_store, get_testfile_path,
-               held_by_another_process, hold_open, line_art_png,
+               held_by_another_process, hold_open, line_art_png, menu_keys,
                prompts_over, pump, sample_pages, visible_prompts, wait_for,
                windows_refusal)
 
@@ -4111,6 +4111,33 @@ class MainWindowTest(MComixTest):
         # Pressed again, on the page now on screen, it marks that one.
         manager.execute(keybindings.parse_accelerator('<Control>k'))
         self.assertTrue(self.window.imagehandler.is_skipped(3))
+
+    def test_delete_page_can_be_given_a_key(self):
+        """The page menu's Delete page had no binding, so it alone of
+        the menu's items could be given no key in the Shortcuts tab."""
+        self._ready()
+        self.window.set_page(2)
+        self._turned_to(2)
+        manager = keybindings.keybinding_manager(self.window)
+        self.assertIsNone(manager.edit_accel('delete_page', '<Control>k', ''))
+        with unittest.mock.patch.object(self.window.file_actions,
+                                        'delete_page') as deleted:
+            manager.execute(keybindings.parse_accelerator('<Control>k'))
+        deleted.assert_called_once_with(2)
+
+    def test_the_page_menu_shows_the_keys_of_what_it_does(self):
+        """Keys are announced under the bindings' names and the page
+        menu's items are named X_popup, so "Rename page…" showed no F2
+        and "Save page as…" no Ctrl+Shift+S."""
+        ui_manager = self.window.uimanager
+        keys = menu_keys(ui_manager._build(ui._POPUP, hide_disabled=True))
+        for binding in ('rename_page', 'extract_page', 'copy_page'):
+            with self.subTest(binding):
+                key = ui_manager.accelerator(binding)
+                self.assertIsNotNone(key)
+                detailed, _target = ui_manager.actions.detailed(
+                    binding + '_popup')
+                self.assertEqual(key, keys.get(detailed))
 
     def _views(self):
         """The pages shown together, turning forward through the book

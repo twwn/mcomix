@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -1110,8 +1110,8 @@ msgstr "Úpravy"
 msgid "Redo"
 msgstr "Znovu"
 
-msgid "Copy"
-msgstr "Kopírovat"
+msgid "Copy page"
+msgstr "Kopírovat stránku"
 
 #
 # File: src/edit.py, line: 51
@@ -1190,6 +1190,9 @@ msgstr "Obálka v knihovně"
 
 msgid "Save rotation to file"
 msgstr "Uložit otočení do souboru"
+
+msgid "Delete page"
+msgstr "Smazat stránku"
 
 msgid "Put back pages picked out"
 msgstr "Zrušit výběr stránek"
@@ -2198,6 +2201,9 @@ msgstr ""
 "Tím se odstraní všechny položky z nabídky „Nedávné“ a informace o naposledy "
 "čtených stranách."
 
+msgid "_Delete"
+msgstr "_Smazat"
+
 msgid "Nearest (pixel art)"
 msgstr "Nejbližší soused (pixel art)"
 
@@ -2913,9 +2919,6 @@ msgstr "Kopí_rovat stránku"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Zkopíruje do schránky stranu, nad kterou byla nabídka otevřena."
-
-msgid "_Delete"
-msgstr "_Smazat"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Smaže aktuální soubor nebo archiv z disku."
@@ -4194,6 +4197,9 @@ msgstr "S podadresáři"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "Copy"
+#~ msgstr "Kopírovat"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Zo_brazit postranní panel"

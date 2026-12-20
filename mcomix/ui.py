@@ -693,6 +693,15 @@ class MainUI:
         <name>, if it has one."""
         return self._accelerators.get(name)
 
+    def menu_key(self, item: str) -> str | None:
+        """The key the menu item <item> shows.  An item of the
+        right-click menu, X_popup, does to the page or book the menu was
+        opened over what the binding X does to the one on screen, so it
+        shows X's key: the Page submenu showed none, F2 and Ctrl+Shift+S
+        included."""
+        return (self._accelerators.get(item)
+                or self._accelerators.get(item.removesuffix('_popup')))
+
     def build_menus(self) -> None:
         """Build the menus now, rather than from the idle a change of
         accelerator leaves.  The window calls this once it has
@@ -863,7 +872,7 @@ class MainUI:
                 continue
             detailed, target = self._actions.detailed(item)
             entry = widgets.menu_item(self._actions.label(item), detailed,
-                                      self._accelerators.get(item), target)
+                                      self.menu_key(item), target)
             if hide_disabled or item in self._HIDDEN_WHILE_DISABLED:
                 entry.set_attribute_value('hidden-when',
                                           GLib.Variant('s', 'action-disabled'))

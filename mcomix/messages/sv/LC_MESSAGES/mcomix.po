@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -1127,8 +1127,8 @@ msgstr "Redigera"
 msgid "Redo"
 msgstr "Gör om"
 
-msgid "Copy"
-msgstr "Kopiera"
+msgid "Copy page"
+msgstr "Kopiera sidan"
 
 #
 # File: src/edit.py, line: 51
@@ -1207,6 +1207,9 @@ msgstr "Omslag i biblioteket"
 
 msgid "Save rotation to file"
 msgstr "Spara rotationen i filen"
+
+msgid "Delete page"
+msgstr "Ta bort sidan"
 
 msgid "Put back pages picked out"
 msgstr "Avmarkera valda sidor"
@@ -2218,6 +2221,9 @@ msgstr ""
 "Detta tar bort alla poster från menyn \"Senaste\" och raderar information om "
 "senaste lästa sidor."
 
+msgid "_Delete"
+msgstr "_Ta bort"
+
 msgid "Nearest (pixel art)"
 msgstr "Närmaste granne (pixelkonst)"
 
@@ -2936,9 +2942,6 @@ msgstr "Kopi_era sidan"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Kopierar den sida som menyn öppnades över till Urklipp."
-
-msgid "_Delete"
-msgstr "_Ta bort"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Tar bort aktuell fil eller arkiv från disken."
@@ -4208,6 +4211,9 @@ msgstr "Med underkataloger"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "Copy"
+#~ msgstr "Kopiera"
 
 #~ msgid "Show side_bar"
 #~ msgstr "_Visa sidopanel"

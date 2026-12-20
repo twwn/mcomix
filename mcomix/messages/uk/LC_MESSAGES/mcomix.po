@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -940,8 +940,8 @@ msgstr "Зміни"
 msgid "Redo"
 msgstr "Повторити"
 
-msgid "Copy"
-msgstr "Копіювати"
+msgid "Copy page"
+msgstr "Копіювати сторінку"
 
 msgid "Refresh"
 msgstr "Оновити"
@@ -1002,6 +1002,9 @@ msgstr "Обкладинка в бібліотеці"
 
 msgid "Save rotation to file"
 msgstr "Зберегти поворот у файл"
+
+msgid "Delete page"
+msgstr "Вилучити сторінку"
 
 msgid "Put back pages picked out"
 msgstr "Зняти вибір сторінок"
@@ -1901,6 +1904,9 @@ msgstr ""
 "Це вилучить усі записи з меню «Нещодавні» та відомості про останні прочитані "
 "сторінки."
 
+msgid "_Delete"
+msgstr "В_илучити"
+
 msgid "Nearest (pixel art)"
 msgstr "Найближчий сусід (піксель-арт)"
 
@@ -2545,9 +2551,6 @@ msgstr "К_опіювати сторінку"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Копіює до буфера обміну сторінку, над якою було відкрито меню."
-
-msgid "_Delete"
-msgstr "В_илучити"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Видаляє поточний файл або архів з диска."
@@ -3696,6 +3699,9 @@ msgstr "З підкаталогами"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#~ msgid "Copy"
+#~ msgstr "Копіювати"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Показати _бічну панель"

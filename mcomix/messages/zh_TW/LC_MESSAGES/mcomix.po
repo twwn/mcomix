@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -916,8 +916,8 @@ msgstr "編輯"
 msgid "Redo"
 msgstr "重做"
 
-msgid "Copy"
-msgstr "複製"
+msgid "Copy page"
+msgstr "複製頁面"
 
 msgid "Refresh"
 msgstr "重新整理"
@@ -978,6 +978,9 @@ msgstr "書庫中的封面"
 
 msgid "Save rotation to file"
 msgstr "將旋轉儲存到檔案"
+
+msgid "Delete page"
+msgstr "刪除頁面"
 
 msgid "Put back pages picked out"
 msgstr "取消選取頁面"
@@ -1816,6 +1819,9 @@ msgid ""
 msgstr ""
 "這樣將會移除「最近開啟過的檔案」選單裏的項目、並清除最後讀取頁數的資訊。"
 
+msgid "_Delete"
+msgstr "刪除(_D)"
+
 msgid "Nearest (pixel art)"
 msgstr "最近鄰 (像素畫)"
 
@@ -2425,9 +2431,6 @@ msgstr "複製頁面(_P)"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "將開啟選單時所在的頁面複製到剪貼簿。"
-
-msgid "_Delete"
-msgstr "刪除(_D)"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "從磁碟刪除目前這個檔案或壓縮檔。"
@@ -3486,6 +3489,9 @@ msgstr "含子目錄"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#~ msgid "Copy"
+#~ msgstr "複製"
 
 #~ msgid "Show side_bar"
 #~ msgstr "顯示側邊欄(_B)"

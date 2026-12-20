@@ -506,6 +506,8 @@ class EventHandler:
                          args=['library_cover_popup'])
         manager.register('write_turn', [], self._window.on_page_on_screen,
                          args=['write_turn_popup'])
+        manager.register('delete_page', [], self._window.on_page_on_screen,
+                         args=['delete_page_popup'])
         manager.register('unpick_pages', [])
 
         manager.register('invert_color', ['<Control>I'])

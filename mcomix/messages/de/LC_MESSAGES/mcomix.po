@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -958,8 +958,8 @@ msgstr "Bearbeiten"
 msgid "Redo"
 msgstr "Wiederholen"
 
-msgid "Copy"
-msgstr "Kopieren"
+msgid "Copy page"
+msgstr "Seite kopieren"
 
 msgid "Refresh"
 msgstr "Aktualisieren"
@@ -1020,6 +1020,9 @@ msgstr "Deckblatt in der Bibliothek"
 
 msgid "Save rotation to file"
 msgstr "Drehung in Datei speichern"
+
+msgid "Delete page"
+msgstr "Seite löschen"
 
 msgid "Put back pages picked out"
 msgstr "Seitenauswahl aufheben"
@@ -1944,6 +1947,9 @@ msgstr ""
 "Dies entfernt alle Einträge aus dem \"Zuletzt geöffnet\"-Menü, und löscht "
 "Informationen zu zuletzt gelesenen Seiten."
 
+msgid "_Delete"
+msgstr "_Löschen"
+
 msgid "Nearest (pixel art)"
 msgstr "Nächster Nachbar (Pixel-Art)"
 
@@ -2589,9 +2595,6 @@ msgstr "Seite ko_pieren"
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr ""
 "Kopiert die Seite, über der das Menü geöffnet wurde, in die Zwischenablage."
-
-msgid "_Delete"
-msgstr "_Löschen"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Löscht die aktuelle Seite oder das Archiv von der Festplatte."
@@ -3744,6 +3747,9 @@ msgstr "Mit Unterverzeichnissen"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Aut_omatisch nach Büchern suchen, wenn Bibliothek geöffnet wird"
+
+#~ msgid "Copy"
+#~ msgstr "Kopieren"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Seiten_leiste anzeigen"

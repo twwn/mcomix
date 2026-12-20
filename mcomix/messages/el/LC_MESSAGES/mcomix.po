@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -1095,8 +1095,8 @@ msgstr "Επεξεργασία"
 msgid "Redo"
 msgstr "Επανάληψη"
 
-msgid "Copy"
-msgstr "Αντιγραφή"
+msgid "Copy page"
+msgstr "Αντιγραφή σελίδας"
 
 #
 msgid "Refresh"
@@ -1173,6 +1173,9 @@ msgstr "Εξώφυλλο στη βιβλιοθήκη"
 
 msgid "Save rotation to file"
 msgstr "Αποθήκευση περιστροφής στο αρχείο"
+
+msgid "Delete page"
+msgstr "Διαγραφή σελίδας"
 
 msgid "Put back pages picked out"
 msgstr "Ακύρωση επιλογής σελίδων"
@@ -2161,6 +2164,9 @@ msgstr ""
 "Αυτό θα αφαιρέσει όλες τις καταχωρίσεις από το μενού «Πρόσφατα» και θα "
 "σβήσει τις πληροφορίες για τις τελευταίες σελίδες που διαβάστηκαν."
 
+msgid "_Delete"
+msgstr "Δ_ιαγραφή"
+
 msgid "Nearest (pixel art)"
 msgstr "Πλησιέστερος γείτονας (pixel art)"
 
@@ -2886,9 +2892,6 @@ msgstr "_Αντιγραφή σελίδας"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Αντιγράφει στο πρόχειρο τη σελίδα πάνω από την οποία άνοιξε το μενού."
-
-msgid "_Delete"
-msgstr "Δ_ιαγραφή"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Διαγράφει το τρέχον αρχείο από τον δίσκο."
@@ -4157,6 +4160,9 @@ msgstr "Με τους υποκαταλόγους"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid "Copy"
+#~ msgstr "Αντιγραφή"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Ε_μφάνιση πλευρικής στήλης"

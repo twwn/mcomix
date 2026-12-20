@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1090,8 +1090,8 @@ msgstr "Bewerken"
 msgid "Redo"
 msgstr "Opnieuw"
 
-msgid "Copy"
-msgstr "Kopiëren"
+msgid "Copy page"
+msgstr "Pagina kopiëren"
 
 #
 msgid "Refresh"
@@ -1168,6 +1168,9 @@ msgstr "Omslag in de bibliotheek"
 
 msgid "Save rotation to file"
 msgstr "Draaiing in bestand opslaan"
+
+msgid "Delete page"
+msgstr "Pagina verwijderen"
 
 msgid "Put back pages picked out"
 msgstr "Paginaselectie opheffen"
@@ -2152,6 +2155,9 @@ msgstr ""
 "Hiermee worden alle items uit het menu \"Recent\" verwijderd en de gegevens "
 "over de laatst gelezen pagina's gewist."
 
+msgid "_Delete"
+msgstr "V_erwijderen"
+
 msgid "Nearest (pixel art)"
 msgstr "Naaste buur (pixelart)"
 
@@ -2875,9 +2881,6 @@ msgstr "Pagi_na kopiëren"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Kopieert de pagina waarboven het menu is geopend naar het klembord."
-
-msgid "_Delete"
-msgstr "V_erwijderen"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Verwijdert het huidige bestand of archief van de schijf."
@@ -4141,6 +4144,9 @@ msgstr "Met submappen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "Copy"
+#~ msgstr "Kopiëren"
 
 #~ msgid "Show side_bar"
 #~ msgstr "_Zijbalk tonen"

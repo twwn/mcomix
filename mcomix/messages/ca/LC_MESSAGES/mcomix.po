@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -1106,8 +1106,8 @@ msgstr "Edició"
 msgid "Redo"
 msgstr "Refés"
 
-msgid "Copy"
-msgstr "Copia"
+msgid "Copy page"
+msgstr "Copia la pàgina"
 
 #
 # File: src/edit.py, line: 51
@@ -1186,6 +1186,9 @@ msgstr "Coberta a la biblioteca"
 
 msgid "Save rotation to file"
 msgstr "Desa el gir al fitxer"
+
+msgid "Delete page"
+msgstr "Suprimeix la pàgina"
 
 msgid "Put back pages picked out"
 msgstr "Allibera les pàgines triades"
@@ -2208,6 +2211,9 @@ msgstr ""
 "Això traurà totes les entrades del menú «Recents» i esborrarà la informació "
 "sobre les darreres pàgines llegides."
 
+msgid "_Delete"
+msgstr "_Suprimeix"
+
 msgid "Nearest (pixel art)"
 msgstr "Veí més proper (pixel art)"
 
@@ -2931,9 +2937,6 @@ msgstr "Copia la pà_gina"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Copia al porta-retalls la pàgina sobre la qual s'ha obert el menú."
-
-msgid "_Delete"
-msgstr "_Suprimeix"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Suprimeix del disc el fitxer o arxiu actual."
@@ -4198,6 +4201,9 @@ msgstr "Amb subdirectoris"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#~ msgid "Copy"
+#~ msgstr "Copia"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Mostra la _barra lateral"

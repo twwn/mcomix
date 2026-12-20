@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -1134,8 +1134,8 @@ msgstr "Правка"
 msgid "Redo"
 msgstr "Вернуть"
 
-msgid "Copy"
-msgstr "Копировать"
+msgid "Copy page"
+msgstr "Копировать страницу"
 
 #
 # File: src/edit.py, line: 51
@@ -1214,6 +1214,9 @@ msgstr "Обложка в библиотеке"
 
 msgid "Save rotation to file"
 msgstr "Сохранить поворот в файл"
+
+msgid "Delete page"
+msgstr "Удалить страницу"
 
 msgid "Put back pages picked out"
 msgstr "Снять выбор страниц"
@@ -2232,6 +2235,9 @@ msgstr ""
 "Это удалит все записи из меню «Недавние» и очистит сведения о последних "
 "прочитанных страницах."
 
+msgid "_Delete"
+msgstr "_Удалить"
+
 msgid "Nearest (pixel art)"
 msgstr "Ближайший сосед (пиксель-арт)"
 
@@ -2963,9 +2969,6 @@ msgstr "Коп_ировать страницу"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Копирует в буфер обмена страницу, над которой было открыто меню."
-
-msgid "_Delete"
-msgstr "_Удалить"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Удалить текущий файл или архив с диска."
@@ -4270,6 +4273,9 @@ msgstr "С подкаталогами"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#~ msgid "Copy"
+#~ msgstr "Копировать"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Пока_зать боковую панель"

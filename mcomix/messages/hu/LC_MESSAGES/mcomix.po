@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -935,8 +935,8 @@ msgstr "Szerkesztés"
 msgid "Redo"
 msgstr "Újra"
 
-msgid "Copy"
-msgstr "Másolás"
+msgid "Copy page"
+msgstr "Oldal másolása"
 
 msgid "Refresh"
 msgstr "Frissítés"
@@ -997,6 +997,9 @@ msgstr "Borító a könyvtárban"
 
 msgid "Save rotation to file"
 msgstr "Forgatás mentése a fájlba"
+
+msgid "Delete page"
+msgstr "Oldal törlése"
 
 msgid "Put back pages picked out"
 msgstr "Oldalak kijelölésének megszüntetése"
@@ -1907,6 +1910,9 @@ msgstr ""
 "Ez eltávolít minden bejegyzést a „Legutóbbiak” menüből, és törli a legutóbb "
 "olvasott oldalak adatait."
 
+msgid "_Delete"
+msgstr "T_örlés"
+
 msgid "Nearest (pixel art)"
 msgstr "Legközelebbi szomszéd (pixel art)"
 
@@ -2549,9 +2555,6 @@ msgstr "_Oldal másolása"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "A vágólapra másolja azt az oldalt, amely fölött a menü megnyílt."
-
-msgid "_Delete"
-msgstr "T_örlés"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Törli a lemezről a jelenlegi fájlt vagy archívumot."
@@ -3691,6 +3694,9 @@ msgstr "Almappákkal együtt"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "Copy"
+#~ msgstr "Másolás"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Ol_dalsáv megjelenítése"

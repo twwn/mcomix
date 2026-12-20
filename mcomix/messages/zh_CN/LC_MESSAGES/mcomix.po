@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -927,8 +927,8 @@ msgstr "编辑"
 msgid "Redo"
 msgstr "重做"
 
-msgid "Copy"
-msgstr "复制"
+msgid "Copy page"
+msgstr "复制页面"
 
 msgid "Refresh"
 msgstr "刷新"
@@ -991,6 +991,9 @@ msgstr "收藏库中的封面"
 
 msgid "Save rotation to file"
 msgstr "将旋转保存到文件"
+
+msgid "Delete page"
+msgstr "删除页面"
 
 msgid "Put back pages picked out"
 msgstr "取消选中页面"
@@ -1828,6 +1831,9 @@ msgid ""
 "about last read pages."
 msgstr "这将删除所有“最近打开的文件”目录下记录，并清除相应的最后阅读页信息。"
 
+msgid "_Delete"
+msgstr "删除(_D)"
+
 msgid "Nearest (pixel art)"
 msgstr "最近邻 (像素画)"
 
@@ -2436,9 +2442,6 @@ msgstr "复制页面(_P)"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "复制打开菜单时所在的页面到剪切板。"
-
-msgid "_Delete"
-msgstr "删除(_D)"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "从硬盘上删除当前文件或文件包。"
@@ -3500,6 +3503,9 @@ msgstr "包含子目录"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "当打开收藏库时自动扫描新书(_O)"
+
+#~ msgid "Copy"
+#~ msgstr "复制"
 
 #~ msgid "Show side_bar"
 #~ msgstr "显示侧边栏(_B)"

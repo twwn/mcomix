@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -948,8 +948,8 @@ msgstr "Édition"
 msgid "Redo"
 msgstr "Rétablir"
 
-msgid "Copy"
-msgstr "Copier"
+msgid "Copy page"
+msgstr "Copier la page"
 
 msgid "Refresh"
 msgstr "Actualiser"
@@ -1010,6 +1010,9 @@ msgstr "Couverture dans la bibliothèque"
 
 msgid "Save rotation to file"
 msgstr "Enregistrer la rotation dans le fichier"
+
+msgid "Delete page"
+msgstr "Supprimer la page"
 
 msgid "Put back pages picked out"
 msgstr "Désélectionner les pages"
@@ -1931,6 +1934,9 @@ msgstr ""
 "Ceci va effacer toutes les entrées concernant le menu « Récemment ouverts » "
 "et supprimer les informations sur les dernières pages lues."
 
+msgid "_Delete"
+msgstr "_Supprimer"
+
 msgid "Nearest (pixel art)"
 msgstr "Plus proche voisin (pixel art)"
 
@@ -2582,9 +2588,6 @@ msgstr "Co_pier la page"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Copie dans le presse-papier la page sur laquelle le menu a été ouvert."
-
-msgid "_Delete"
-msgstr "_Supprimer"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Supprime le fichier ou l'archive courant du disque"
@@ -3727,6 +3730,9 @@ msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Rechercher automatiquement les nouveaux livres à l'_ouverture de la "
 "bibliothèque"
+
+#~ msgid "Copy"
+#~ msgstr "Copier"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Afficher le pa_nneau latéral"

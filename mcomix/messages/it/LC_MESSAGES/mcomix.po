@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -945,8 +945,8 @@ msgstr "Modifica"
 msgid "Redo"
 msgstr "Ripeti"
 
-msgid "Copy"
-msgstr "Copia"
+msgid "Copy page"
+msgstr "Copia pagina"
 
 msgid "Refresh"
 msgstr "Aggiorna"
@@ -1007,6 +1007,9 @@ msgstr "Copertina nella libreria"
 
 msgid "Save rotation to file"
 msgstr "Salva la rotazione nel file"
+
+msgid "Delete page"
+msgstr "Elimina pagina"
 
 msgid "Put back pages picked out"
 msgstr "Rilascia le pagine scelte"
@@ -1928,6 +1931,9 @@ msgstr ""
 "Questo rimuoverà tutte le voci presenti nel menu \"Recenti\" e le "
 "informazioni delle ultime pagine lette."
 
+msgid "_Delete"
+msgstr "_Elimina"
+
 msgid "Nearest (pixel art)"
 msgstr "Vicino più prossimo (pixel art)"
 
@@ -2577,9 +2583,6 @@ msgstr "Copia pa_gina"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Copia negli appunti la pagina su cui è stato aperto il menù."
-
-msgid "_Delete"
-msgstr "_Elimina"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Elimina l'attuale file o archivio dal disco."
@@ -3715,6 +3718,9 @@ msgstr "Con le sottodirectory"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"
+
+#~ msgid "Copy"
+#~ msgstr "Copia"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Mostra _barra laterale"

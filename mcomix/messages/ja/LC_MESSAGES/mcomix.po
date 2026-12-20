@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -927,8 +927,8 @@ msgstr "編集"
 msgid "Redo"
 msgstr "やり直す"
 
-msgid "Copy"
-msgstr "コピー"
+msgid "Copy page"
+msgstr "ページをコピー"
 
 msgid "Refresh"
 msgstr "再読み込み"
@@ -989,6 +989,9 @@ msgstr "ライブラリーでのカバー"
 
 msgid "Save rotation to file"
 msgstr "回転をファイルに保存"
+
+msgid "Delete page"
+msgstr "ページを削除"
 
 msgid "Put back pages picked out"
 msgstr "ページの選択を解除"
@@ -1879,6 +1882,9 @@ msgstr ""
 "これは全てのエントリーを \"最近のファイルを開く\" から削除し、最後に閲覧した"
 "ページについての情報をクリアします。"
 
+msgid "_Delete"
+msgstr "消去(_D)"
+
 msgid "Nearest (pixel art)"
 msgstr "ニアレストネイバー (ドット絵)"
 
@@ -2510,9 +2516,6 @@ msgstr "ページをコピー(_P)"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "メニューを開いたページをクリップボードにコピーします。"
-
-msgid "_Delete"
-msgstr "消去(_D)"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "ディスクから現在のファイルを消去します。"
@@ -3603,6 +3606,9 @@ msgstr "サブディレクトリー含む"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid "Copy"
+#~ msgstr "コピー"
 
 #~ msgid "Show side_bar"
 #~ msgstr "サイドバーを表示(_B)"

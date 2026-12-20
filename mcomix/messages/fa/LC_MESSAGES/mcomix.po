@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -1083,8 +1083,8 @@ msgstr "ویرایش"
 msgid "Redo"
 msgstr "ازنو"
 
-msgid "Copy"
-msgstr "رونوشت"
+msgid "Copy page"
+msgstr "رونوشت صفحه"
 
 #
 msgid "Refresh"
@@ -1161,6 +1161,9 @@ msgstr "جلد در کتاب‌خانه"
 
 msgid "Save rotation to file"
 msgstr "ذخیرهٔ چرخش در پرونده"
+
+msgid "Delete page"
+msgstr "حذف صفحه"
 
 msgid "Put back pages picked out"
 msgstr "لغو گزینش صفحه‌ها"
@@ -2116,6 +2119,9 @@ msgstr ""
 "این کار همهٔ مدخل‌ها را از فهرست «اخیر» برمی‌دارد و اطلاعات آخرین صفحه‌های "
 "خوانده‌شده را پاک می‌کند."
 
+msgid "_Delete"
+msgstr "_حذف"
+
 msgid "Nearest (pixel art)"
 msgstr "نزدیک‌ترین همسایه (پیکسل‌آرت)"
 
@@ -2821,9 +2827,6 @@ msgstr "ر_ونوشت صفحه"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "صفحه‌ای را که فهرست روی آن گشوده شد در تخته‌گیره رونوشت می‌کند."
-
-msgid "_Delete"
-msgstr "_حذف"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "پرونده یا بایگانی کنونی را از دیسک حذف می‌کند."
@@ -4062,6 +4065,9 @@ msgstr "همراه با زیرشاخه‌ها"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "Copy"
+#~ msgstr "رونوشت"
 
 #~ msgid "Show side_bar"
 #~ msgstr "نمایش نوار _کناری"

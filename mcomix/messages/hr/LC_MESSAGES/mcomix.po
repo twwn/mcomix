@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -1110,8 +1110,8 @@ msgstr "Uređivanje"
 msgid "Redo"
 msgstr "Ponovi"
 
-msgid "Copy"
-msgstr "Kopiraj"
+msgid "Copy page"
+msgstr "Kopiraj stranicu"
 
 #
 # File: src/edit.py, line: 51
@@ -1190,6 +1190,9 @@ msgstr "Naslovnica u biblioteci"
 
 msgid "Save rotation to file"
 msgstr "Spremi okretanje u datoteku"
+
+msgid "Delete page"
+msgstr "Izbriši stranicu"
 
 msgid "Put back pages picked out"
 msgstr "Poništi odabir stranica"
@@ -2206,6 +2209,9 @@ msgstr ""
 "Time se uklanjaju sve stavke iz izbornika „Nedavno” i brišu podaci o "
 "posljednje pročitanim stranicama."
 
+msgid "_Delete"
+msgstr "Ob_riši"
+
 msgid "Nearest (pixel art)"
 msgstr "Najbliži susjed (pikselna umjetnost)"
 
@@ -2933,9 +2939,6 @@ msgstr "Kopir_aj stranicu"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Kopira u međuspremnik stranicu nad kojom je izbornik otvoren."
-
-msgid "_Delete"
-msgstr "Ob_riši"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Briše trenutnu datoteku ili arhivu s diska."
@@ -4217,6 +4220,9 @@ msgstr "S poddirektorijima"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#~ msgid "Copy"
+#~ msgstr "Kopiraj"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Prikaži _bočnu traku"

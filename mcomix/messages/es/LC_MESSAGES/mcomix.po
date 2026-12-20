@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -1107,8 +1107,8 @@ msgstr "Editar"
 msgid "Redo"
 msgstr "Rehacer"
 
-msgid "Copy"
-msgstr "Copiar"
+msgid "Copy page"
+msgstr "Copiar página"
 
 msgid "Refresh"
 msgstr "Refrescar"
@@ -1185,6 +1185,9 @@ msgstr "Portada en la biblioteca"
 
 msgid "Save rotation to file"
 msgstr "Guardar la rotación en el fichero"
+
+msgid "Delete page"
+msgstr "Eliminar página"
 
 msgid "Put back pages picked out"
 msgstr "Soltar las páginas elegidas"
@@ -2210,6 +2213,9 @@ msgid ""
 "about last read pages."
 msgstr "Esto eliminará todas las entradas del menú \"Recent\", y "
 
+msgid "_Delete"
+msgstr "_Eliminar"
+
 msgid "Nearest (pixel art)"
 msgstr "Vecino más cercano (pixel art)"
 
@@ -2936,9 +2942,6 @@ msgstr "Co_piar página"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Copia al portapapeles la página sobre la que se abrió el menú."
-
-msgid "_Delete"
-msgstr "_Eliminar"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Elimina el archivo o archivador actual del disco."
@@ -4201,6 +4204,9 @@ msgstr "Con subcarpetas"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
+
+#~ msgid "Copy"
+#~ msgstr "Copiar"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Mostrar barra _lateral"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -1118,8 +1118,8 @@ msgstr "Edycja"
 msgid "Redo"
 msgstr "Ponów"
 
-msgid "Copy"
-msgstr "Skopiuj"
+msgid "Copy page"
+msgstr "Skopiuj stronę"
 
 #
 # File: src/edit.py, line: 51
@@ -1198,6 +1198,9 @@ msgstr "Okładka w bibliotece"
 
 msgid "Save rotation to file"
 msgstr "Zapisz obrót do pliku"
+
+msgid "Delete page"
+msgstr "Usuń stronę"
 
 msgid "Put back pages picked out"
 msgstr "Odznacz wybrane strony"
@@ -2217,6 +2220,9 @@ msgstr ""
 "Usunie to wszystkie pozycje z menu \"Ostatnie\" oraz informacje o ostatnio "
 "czytanych stronach."
 
+msgid "_Delete"
+msgstr "_Usuń"
+
 msgid "Nearest (pixel art)"
 msgstr "Najbliższy sąsiad (pixel art)"
 
@@ -2945,9 +2951,6 @@ msgstr "S_kopiuj stronę"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Kopiuje do schowka stronę, nad którą otwarto menu."
-
-msgid "_Delete"
-msgstr "_Usuń"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Usuwa bieżący plik lub archiwum z dysku."
@@ -4237,6 +4240,9 @@ msgstr "Z podkatalogami"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
+
+#~ msgid "Copy"
+#~ msgstr "Skopiuj"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Wyświetl panel _boczny"

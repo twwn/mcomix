@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-19 23:33+0100\n"
+"POT-Creation-Date: 2026-12-20 15:19+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -941,8 +941,8 @@ msgstr "Taisa"
 msgid "Redo"
 msgstr "Atstatyti"
 
-msgid "Copy"
-msgstr "Kopijuoti"
+msgid "Copy page"
+msgstr "Kopijuoti puslapį"
 
 msgid "Refresh"
 msgstr "Atnaujinti"
@@ -1003,6 +1003,9 @@ msgstr "Viršelis bibliotekoje"
 
 msgid "Save rotation to file"
 msgstr "Įrašyti pasukimą į failą"
+
+msgid "Delete page"
+msgstr "Šalinti puslapį"
 
 msgid "Put back pages picked out"
 msgstr "Atšaukti puslapių pasirinkimą"
@@ -1899,6 +1902,9 @@ msgstr ""
 "Tai pašalins visus įrašus iš meniu „Naujausi“ ir išvalys informaciją apie "
 "paskutinius skaitytus puslapius."
 
+msgid "_Delete"
+msgstr "_Ištrinti"
+
 msgid "Nearest (pixel art)"
 msgstr "Artimiausias kaimynas (pikselių menas)"
 
@@ -2537,9 +2543,6 @@ msgstr "Kopij_uoti puslapį"
 
 msgid "Copies the page the menu was opened over to the clipboard."
 msgstr "Nukopijuoja į iškarpinę puslapį, virš kurio buvo atvertas meniu."
-
-msgid "_Delete"
-msgstr "_Ištrinti"
 
 msgid "Deletes the current file or archive from disk."
 msgstr "Ištrina esamą failą ar archyvą iš disko."
@@ -3686,6 +3689,9 @@ msgstr "Su poaplankiais"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "Copy"
+#~ msgstr "Kopijuoti"
 
 #~ msgid "Show side_bar"
 #~ msgstr "R_odyti šoninę juostą"
