@@ -18,6 +18,7 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 - "View → Toolbars → Statusbar fields" picks the fields the status bar shows. Right-clicking the status bar picks them too, and copies the file name or path of the page shown, except while the library or the archive editor covers the pages.
 - It also copies the file name, or the full path, of the file being read.
 - The status bar's fields keep their place from page to page of a book.
+- "View → Page information" (Tab) lays the file's name, its number among the folder's books and the pages on screen over the page for a moment, in fullscreen too.
 - Its date is the picture's own, as the archive records it.
 - A PDF or MOBI book records none, and shows the file's date.
 

@@ -1353,6 +1353,28 @@ class MainWindowTest(MComixTest):
         self.assertEqual('Page 1,2 of %d' % total,
                          shown[0].split('\n')[-1])
 
+    def test_the_view_menu_shows_the_page_information(self):
+        """Tab laid the page's details over it, and nothing in the menus
+        said so.  View has Page information, after the magnifying lens,
+        greyed with no book open."""
+        view = [model for model in self._submenus(
+            self.window.menubar.get_menu_model())
+            if 'win.fullscreen' in self._menu_actions(model)][0]
+        actions = self._menu_actions(view)
+        self.assertEqual(actions.index('win.lens') + 1,
+                         actions.index('win.osd-panel'))
+        self._ready()
+        shown = []
+        with unittest.mock.patch.object(self.window.osd, 'show',
+                                        shown.append):
+            self.assertTrue(
+                self.window.activate_action('win.osd-panel', None))
+        self.assertEqual(1, len(shown))
+        self.window.filehandler.close_file()
+        self._pump()
+        self.assertFalse(self.window.actiongroup.get_action(
+            'osd_panel').get_sensitive())
+
     def test_a_sideways_wheel_turn_obeys_the_flip_with_wheel_preference(self):
         """Every other wheel direction stops turning pages when the
         preference is off, and sideways has to as well."""

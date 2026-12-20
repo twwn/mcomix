@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:28+0100\n"
+"POT-Creation-Date: 2026-12-20 22:32+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -901,8 +901,8 @@ msgstr "Kézi nagyítás"
 msgid "Leave fullscreen"
 msgstr "Kilépés a teljes képernyőből"
 
-msgid "OSD panel"
-msgstr "Képernyőpanel"
+msgid "Page information"
+msgstr "Oldal adatai"
 
 msgid "Minimize"
 msgstr "Minimalizálás"
@@ -2710,6 +2710,9 @@ msgstr "U_tolsó oldal"
 msgid "R_andom page"
 msgstr "Vé_letlen oldal"
 
+msgid "Page _information"
+msgstr "_Oldal adatai"
+
 msgid "Random boo_k"
 msgstr "Véletlen kön_yv"
 
@@ -3866,6 +3869,9 @@ msgstr "_Visszavétel"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "OSD panel"
+#~ msgstr "Képernyőpanel"
 
 #~ msgid "Random archive in the folder"
 #~ msgstr "Véletlen archívum a mappában"

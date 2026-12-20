@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:28+0100\n"
+"POT-Creation-Date: 2026-12-20 22:32+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -889,8 +889,8 @@ msgstr "手動でズームを調整する"
 msgid "Leave fullscreen"
 msgstr "全画面表示から退出"
 
-msgid "OSD panel"
-msgstr "OSD パネルを表示"
+msgid "Page information"
+msgstr "ページ情報"
 
 msgid "Minimize"
 msgstr "最小化"
@@ -2661,6 +2661,9 @@ msgstr "最後のページ(_L)"
 msgid "R_andom page"
 msgstr "ランダムなページ(_A)"
 
+msgid "Page _information"
+msgstr "ページ情報(_I)"
+
 msgid "Random boo_k"
 msgstr "ランダムな本(_K)"
 
@@ -3769,6 +3772,9 @@ msgstr "含める(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid "OSD panel"
+#~ msgstr "OSD パネルを表示"
 
 #~ msgid "Random archive in the folder"
 #~ msgstr "フォルダー内のランダムなアーカイブ"

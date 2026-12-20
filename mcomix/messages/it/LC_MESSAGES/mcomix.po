@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:28+0100\n"
+"POT-Creation-Date: 2026-12-20 22:32+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -911,8 +911,8 @@ msgstr "Modalità di ingrandimento manuale"
 msgid "Leave fullscreen"
 msgstr "Esci dalla modalità a schermo intero"
 
-msgid "OSD panel"
-msgstr "Mostra il pannello OSD"
+msgid "Page information"
+msgstr "Informazioni sulla pagina"
 
 msgid "Minimize"
 msgstr "Minimizza"
@@ -2734,6 +2734,9 @@ msgstr "_Ultima pagina"
 msgid "R_andom page"
 msgstr "Pagina a ca_so"
 
+msgid "Page _information"
+msgstr "I_nformazioni sulla pagina"
+
 msgid "Random boo_k"
 msgstr "Libro a cas_o"
 
@@ -3888,6 +3891,9 @@ msgstr "_Includi"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"
+
+#~ msgid "OSD panel"
+#~ msgstr "Mostra il pannello OSD"
 
 #~ msgid "Random archive in the folder"
 #~ msgstr "Archivio a caso nella cartella"

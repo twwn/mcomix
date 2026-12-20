@@ -537,9 +537,7 @@ class EventHandler:
                          self._smart_scroll_up)
 
         # User interface
-        manager.register('osd_panel',
-                         ['Tab'],
-                         self._window.show_info_panel)
+        manager.register('osd_panel', ['Tab'])
 
         manager.register('minimize',
                          ['n'],

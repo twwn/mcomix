@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:28+0100\n"
+"POT-Creation-Date: 2026-12-20 22:32+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -896,8 +896,8 @@ msgstr "Modo de zoom manual"
 msgid "Leave fullscreen"
 msgstr "Saír da pantalla completa"
 
-msgid "OSD panel"
-msgstr "Panel en pantalla"
+msgid "Page information"
+msgstr "Información da páxina"
 
 msgid "Minimize"
 msgstr "Minimizar"
@@ -2690,6 +2690,9 @@ msgstr "_Ultima páxina"
 msgid "R_andom page"
 msgstr "Páxina ao _chou"
 
+msgid "Page _information"
+msgstr "I_nformación da páxina"
+
 msgid "Random boo_k"
 msgstr "Libro ao c_hou"
 
@@ -3833,6 +3836,9 @@ msgstr "_Incluír"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Buscar automaticamente libros novos ao _abrir a biblioteca"
+
+#~ msgid "OSD panel"
+#~ msgstr "Panel en pantalla"
 
 #~ msgid "Random archive in the folder"
 #~ msgstr "Arquivo comprimido ao chou do cartafol"

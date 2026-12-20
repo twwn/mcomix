@@ -56,7 +56,7 @@ Smart scroll up | SHIFT+Space, MouseWheelUp
 Inverse direction of smart scrolling | X
 Align the page to a corner, an edge or the centre | KeyPad1 to KeyPad9, as the keys lie
 Show magnifying lens | L, MiddleMouse
-Show OSD panel | TAB
+Show page information | TAB
 
 - The wheel scrolls smartly only with "Use smart scrolling" on; otherwise by a fixed number of pixels.
 - Two pages side by side that scroll down only: smart scrolling reads the first to its bottom, then the second from its top. The wheel waits there as it does before a page turn. A wide page shown alone in double page mode is read the same way.

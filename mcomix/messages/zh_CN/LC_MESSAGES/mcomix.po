@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:28+0100\n"
+"POT-Creation-Date: 2026-12-20 22:32+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -890,8 +890,8 @@ msgstr "手动缩放模式"
 msgid "Leave fullscreen"
 msgstr "退出全屏模式"
 
-msgid "OSD panel"
-msgstr "显示嵌入消息面板"
+msgid "Page information"
+msgstr "页面信息"
 
 msgid "Minimize"
 msgstr "最小化"
@@ -2584,6 +2584,9 @@ msgstr "最后一页(_L)"
 msgid "R_andom page"
 msgstr "随机页面(_A)"
 
+msgid "Page _information"
+msgstr "页面信息(_I)"
+
 msgid "Random boo_k"
 msgstr "随机书籍(_K)"
 
@@ -3663,6 +3666,9 @@ msgstr "包含(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "当打开收藏库时自动扫描新书(_O)"
+
+#~ msgid "OSD panel"
+#~ msgstr "显示嵌入消息面板"
 
 #~ msgid "Random archive in the folder"
 #~ msgstr "文件夹中的随机压缩包"

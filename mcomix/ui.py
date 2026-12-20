@@ -361,7 +361,7 @@ _VIEW = ('fullscreen', None,
          'fit_size_mode', 'fit_manual_mode', None,
          ('menu_zoom', ('zoom_in', 'zoom_out', 'zoom_original')),
          'stretch', 'crop_borders', None,
-         'lens', 'slideshow', None,
+         'lens', 'osd_panel', 'slideshow', None,
          ('menu_toolbars', _BARS))
 
 #: Moving through the book and on to the next: the Go menu and the
@@ -538,6 +538,7 @@ class MainUI:
             _Entry('first_page', 'go-first-symbolic', _('_First page'), _('First page'), _action_lambda(window.first_page)),
             _Entry('last_page', 'go-last-symbolic', _('_Last page'), _('Last page'), _action_lambda(window.last_page)),
             _Entry('random_page', None, _('R_andom page'), None, _action_lambda(window.random_page)),
+            _Entry('osd_panel', None, _('Page _information'), None, _action_lambda(window.show_info_panel)),
             _Entry('random_archive', None, _('Random boo_k'), None, _action_lambda(window.filehandler.open_random_archive)),
             _Entry('go_to', 'go-jump-symbolic', _('_Go to page…'), _('Go to page…'), window.page_select),
             # TRANSLATORS: Go back to the page a jump (Home, End, Go to
@@ -1070,6 +1071,7 @@ class MainUI:
                    'first_page',
                    'last_page',
                    'random_page',
+                   'osd_panel',
                    'go_to',
                    'refresh_archive',
                    'next_archive',

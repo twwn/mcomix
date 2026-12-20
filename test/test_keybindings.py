@@ -669,7 +669,7 @@ class DocumentedKeyBindingsTest(MComixTest):
         'Scroll left': 'scroll_left',
         'Scroll right': 'scroll_right',
         'Inverse direction of smart scrolling': 'invert_scroll',
-        'Show OSD panel': 'osd_panel',
+        'Show page information': 'osd_panel',
         'Toggle fullscreen mode': 'fullscreen',
         'Leave fullscreen mode': 'exit_fullscreen',
         'Toggle double page mode': 'double_page',

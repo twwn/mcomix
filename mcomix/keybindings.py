@@ -128,7 +128,7 @@ BINDING_INFO: "dict[str, dict[str, str]]" = {
     # General UI
     'exit_fullscreen': {'title': _('Leave fullscreen'), 'group': _('User interface')},
 
-    'osd_panel': {'title': _('OSD panel'), 'group': _('User interface')},
+    'osd_panel': {'title': _('Page information'), 'group': _('User interface')},
     'minimize': {'title': _('Minimize'), 'group': _('User interface')},
     'manual': {'title': _('Manual'), 'group': _('User interface')},
     'shortcuts': {'title': _('Keyboard shortcuts'),

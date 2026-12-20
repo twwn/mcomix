@@ -32,6 +32,7 @@ COVERED_GREYS = frozenset((
     'go_back', 'go_forward', 'slideshow', 'rotate_90', 'rotate_180',
     'rotate_270', 'flip_horiz', 'flip_vert', 'keep_transformation',
     'enhance_image', 'copy_page', 'extract_page', 'print_page', 'delete',
+    'osd_panel',
     'delete_permanently', 'menu_move_to', 'menu_move_to_popup', 'lens',
     'invert_color'))
 
@@ -58,7 +59,7 @@ COVERED_WAITS = keys_of(COVERED_GREYS) | frozenset((
                     'left_top', 'middle_top', 'right_top')),
     'smart_scroll_down', 'smart_scroll_up',
     'skip_page', 'page_alone', 'library_cover', 'write_turn',
-    'rename_page', 'osd_panel', 'popup_menu'))
+    'rename_page', 'popup_menu'))
 
 
 class PagePanel(Gtk.Box, widgets.Releasable):

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:28+0100\n"
+"POT-Creation-Date: 2026-12-20 22:32+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -1053,8 +1053,8 @@ msgstr "Χειροκίνητη προβολή ζουμ"
 msgid "Leave fullscreen"
 msgstr "Έξοδος από την πλήρη οθόνη"
 
-msgid "OSD panel"
-msgstr "Πίνακας οθόνης"
+msgid "Page information"
+msgstr "Πληροφορίες σελίδας"
 
 msgid "Minimize"
 msgstr "Ελαχιστοποίηση"
@@ -3056,6 +3056,9 @@ msgstr "_Τελευταία σελίδα"
 msgid "R_andom page"
 msgstr "Τ_υχαία σελίδα"
 
+msgid "Page _information"
+msgstr "Π_ληροφορίες σελίδας"
+
 msgid "Random boo_k"
 msgstr "Τυ_χαίο βιβλίο"
 
@@ -4337,6 +4340,9 @@ msgstr "Συ_μπερίληψη"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid "OSD panel"
+#~ msgstr "Πίνακας οθόνης"
 
 #~ msgid "Random archive in the folder"
 #~ msgstr "Τυχαίο αρχείο συμπίεσης στον φάκελο"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:28+0100\n"
+"POT-Creation-Date: 2026-12-20 22:32+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -906,8 +906,8 @@ msgstr "Ручне масштабування"
 msgid "Leave fullscreen"
 msgstr "Вийти з повноекранного режиму"
 
-msgid "OSD panel"
-msgstr "Екранна панель"
+msgid "Page information"
+msgstr "Інформація про сторінку"
 
 msgid "Minimize"
 msgstr "Згорнути"
@@ -2703,6 +2703,9 @@ msgstr "_Остання сторінка"
 msgid "R_andom page"
 msgstr "_Випадкова сторінка"
 
+msgid "Page _information"
+msgstr "_Інформація про сторінку"
+
 msgid "Random boo_k"
 msgstr "Вип_адкова книжка"
 
@@ -3871,6 +3874,9 @@ msgstr "_Урахувати"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#~ msgid "OSD panel"
+#~ msgstr "Екранна панель"
 
 #~ msgid "Random archive in the folder"
 #~ msgstr "Випадковий архів у теці"

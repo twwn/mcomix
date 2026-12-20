@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:28+0100\n"
+"POT-Creation-Date: 2026-12-20 22:32+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -1070,8 +1070,8 @@ msgstr "Ruční přiblížení"
 msgid "Leave fullscreen"
 msgstr "Opustit celou obrazovku"
 
-msgid "OSD panel"
-msgstr "Panel OSD"
+msgid "Page information"
+msgstr "Informace o straně"
 
 msgid "Minimize"
 msgstr "Minimalizovat"
@@ -3081,6 +3081,9 @@ msgstr "P_oslední strana"
 msgid "R_andom page"
 msgstr "Ná_hodná strana"
 
+msgid "Page _information"
+msgstr "_Informace o straně"
+
 msgid "Random boo_k"
 msgstr "Náhodná kn_iha"
 
@@ -4365,6 +4368,9 @@ msgstr "_Zahrnout"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "OSD panel"
+#~ msgstr "Panel OSD"
 
 #~ msgid "Random archive in the folder"
 #~ msgstr "Náhodný archiv ve složce"

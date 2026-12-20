@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:28+0100\n"
+"POT-Creation-Date: 2026-12-20 22:32+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -1060,8 +1060,8 @@ msgstr "Mode pembesaran manual"
 msgid "Leave fullscreen"
 msgstr "Keluar dari layar penuh"
 
-msgid "OSD panel"
-msgstr "Panel layar"
+msgid "Page information"
+msgstr "Informasi halaman"
 
 msgid "Minimize"
 msgstr "Minimalkan"
@@ -3086,6 +3086,9 @@ msgstr "Halaman _terakhir"
 msgid "R_andom page"
 msgstr "_Halaman acak"
 
+msgid "Page _information"
+msgstr "_Informasi halaman"
+
 msgid "Random boo_k"
 msgstr "Buku a_cak"
 
@@ -4314,6 +4317,9 @@ msgstr "_Sertakan"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "OSD panel"
+#~ msgstr "Panel layar"
 
 #~ msgid "Random archive in the folder"
 #~ msgstr "Arsip acak di folder"

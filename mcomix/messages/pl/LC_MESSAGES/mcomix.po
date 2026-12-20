@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:28+0100\n"
+"POT-Creation-Date: 2026-12-20 22:32+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -1079,8 +1079,8 @@ msgstr "Ręczny tryb zoomu"
 msgid "Leave fullscreen"
 msgstr "Opuść tryb pełnoekranowy"
 
-msgid "OSD panel"
-msgstr "Panel OSD"
+msgid "Page information"
+msgstr "Informacje o stronie"
 
 msgid "Minimize"
 msgstr "Zminimalizuj"
@@ -3116,6 +3116,9 @@ msgstr "_Ostatnia strona"
 msgid "R_andom page"
 msgstr "Losowa s_trona"
 
+msgid "Page _information"
+msgstr "_Informacje o stronie"
+
 msgid "Random boo_k"
 msgstr "Losowa ks_iążka"
 
@@ -4414,6 +4417,9 @@ msgstr "_Włącz"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
+
+#~ msgid "OSD panel"
+#~ msgstr "Panel OSD"
 
 #~ msgid "Random archive in the folder"
 #~ msgstr "Losowe archiwum w folderze"
