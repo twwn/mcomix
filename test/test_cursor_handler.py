@@ -153,11 +153,9 @@ class HandSetCursorTest(unittest.TestCase):
     """Why the slow paths have to go through set_busy().
 
     Saving an archive used to put the wait cursor straight on the window
-    with set_layout_cursor(), which the handler knows nothing about.  The
-    pointer hides itself once it has rested a while - auto_hide_on() is
-    called from MainWindow.__init__(), so the timer is armed in every mode
-    and not only in fullscreen - and the timer then draws the hidden cursor
-    over the wait one.  A save that takes longer than two seconds left the
+    with set_layout_cursor(), which the handler knows nothing about.  In
+    fullscreen the pointer hides itself once it has rested a while, and
+    the timer then drew the hidden cursor over the wait one.  A save that takes longer than two seconds left the
     reader with no pointer at all and no sign that anything was happening.
     """
 

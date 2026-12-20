@@ -510,6 +510,19 @@ class MainWindowTest(MComixTest):
                                         return_value=fullscreen):
             self.window.event_handler.window_state_event(self.window, None)
 
+    def test_the_pointer_hides_at_rest_in_fullscreen_only(self):
+        """The hide timer was armed once at start, for a window too, so
+        the pointer vanished over a windowed page after two seconds,
+        where the preference, the manual and the button it goes with
+        all speak of fullscreen."""
+        handler = self.window.cursor_handler
+        self.assertFalse(handler._auto_hide, 'it hides in a window')
+        self._state_changes_to(True)
+        self.assertTrue(handler._auto_hide)
+        self._state_changes_to(False)
+        self.assertFalse(handler._auto_hide)
+        self.assertFalse(handler._timer.running)
+
     def _popup_labels(self):
         """The labels the right-click menu shows, opened over the page."""
         hold_open(self.window.popup)
@@ -1754,6 +1767,9 @@ class MainWindowTest(MComixTest):
             drawn = self.window.page_area.get_cursor()
             return drawn is not None and drawn.get_name() == 'none'
 
+        # What entering fullscreen turns on.
+        cursor.auto_hide_on()
+        self.addCleanup(cursor.auto_hide_off)
         with unittest.mock.patch.object(self.window, 'is_fullscreen',
                                         return_value=True):
             move(controller, 40.0, 30.0)

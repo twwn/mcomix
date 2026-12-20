@@ -425,8 +425,6 @@ class MainWindow(Gtk.Window):
         # Once the window stands, and only if no book is on its way in.
         GLib.idle_add(self.update_library)
 
-        self.cursor_handler.auto_hide_on()
-
     def _activate_view_modes(self, double_page: bool, manga_mode: bool,
                              zoom_mode: "constants.ZoomMode | None") -> None:
         """Turn on the page layout, zoom and transformation modes the

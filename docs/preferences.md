@@ -15,7 +15,7 @@ Option | Explanation
 -------|------------
 Language (needs restart) | "Auto-detect (Default)" follows the system.
 Theme | "Follow the system", "Light", "Dark", or "Pitch black", dark with black backgrounds, for OLED screens. The library's covers are shown on the scheme's ground.
-Hide the pointer after (in seconds) | Once the mouse rests over the page. The Leave fullscreen button goes with it. 2 by default; 0 keeps both.
+Hide the pointer after (in seconds) | Once the mouse rests over the page in fullscreen; in a window it stays. The Leave fullscreen button goes with it. 2 by default; 0 keeps both.
 Use this colour as background | The colour behind the page.
 Use dynamic background colour | A colour taken from the page's edges instead: a page with a white border is shown on white. The default, for the page and for the thumbnails.
 Use checkered background for transparent images | A grey checkerboard behind transparent parts, instead of white.

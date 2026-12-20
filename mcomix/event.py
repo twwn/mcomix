@@ -171,6 +171,12 @@ class EventHandler:
             self._window.follow_hiding()
             self._window.page_counter.update()
             self._window.leave_fullscreen_button.update()
+            # The pointer hides once it rests in fullscreen only, with
+            # the button; in a window it stays.
+            if is_fullscreen:
+                self._window.cursor_handler.auto_hide_on()
+            else:
+                self._window.cursor_handler.auto_hide_off()
             # The right-click menu offers the way out only while there
             # is one to take.
             self._window.actiongroup.get_action('leave_fullscreen') \
