@@ -501,6 +501,25 @@ class LibraryDialogTest(_LibraryWindowTest):
             self.assertTrue(
                 widgets.simple_action(group, name).get_enabled(), name)
 
+    def test_the_status_bar_copies_nothing_of_the_book_under_the_library(self):
+        """Its Copy file name and Copy path copied the book under the
+        covers, not the cover selected."""
+        bar = self.window.statusbar
+        gesture = unittest.mock.Mock()
+        gesture.get_current_button.return_value = 3
+
+        def offered():
+            with unittest.mock.patch('mcomix.widgets.popup_at'):
+                bar._button_released(gesture, 1, 0, 0)
+            return [bar._field_actions.lookup_action(name).get_enabled()
+                    for name, label in bar.COPIES]
+        self.assertEqual([True, True], offered())
+        self._open()
+        self.assertEqual([False, False], offered())
+        self.window.leave_library()
+        pump()
+        self.assertEqual([True, True], offered())
+
     def test_library_again_over_a_book_gives_the_pages_back(self):
         library = self._open()
         self.assertTrue(self.window.panel_has_keyboard())

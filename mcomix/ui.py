@@ -1073,6 +1073,8 @@ class MainUI:
             self._actions.get_action(name).set_sensitive(False)
         self.move_to.update_sensitivity()
         self._openwith.update_sensitivity()
+        self._window.statusbar.pages_hidden = (
+            self._window.covering_panel() is not None)
 
     def set_history_sensitivities(self) -> None:
         """Offer Back and Forward only where there is a page to go to,

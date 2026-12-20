@@ -15,7 +15,7 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 
 - "View → Toolbars" shows or hides the menubar, toolbar, statusbar, scrollbars and thumbnails.
 - "Hide all", in the same menu or the I key, puts them all away at once.
-- Right-clicking the status bar picks the fields it shows.
+- Right-clicking the status bar picks the fields it shows, and copies the file name or path of the page shown, except while the library or the archive editor covers the pages.
 - It also copies the file name, or the full path, of the file being read.
 - The status bar's fields keep their place from page to page of a book.
 - Its date is the picture's own, as the archive records it.

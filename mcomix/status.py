@@ -122,6 +122,10 @@ class Statusbar(Gtk.Box, widgets.Releasable):
         self._loading = True
         #: The line hold_message() keeps in place of the fields, or None.
         self._held: str | None = None
+        #: Whether a panel, such as the library, has the pages' place: the
+        #: entries that copy the file name and path then copy nothing, as
+        #: what they name is out of sight (MainUI.set_sensitivities()).
+        self.pages_hidden = False
 
         # Gtk.Statusbar is deprecated as of GTK 4.10, and its message
         # stack was never used here.  A message, such as an error,
@@ -435,7 +439,7 @@ class Statusbar(Gtk.Box, widgets.Releasable):
         if gesture.get_current_button() == 3:
             for name, label in self.COPIES:
                 widgets.simple_action(self._field_actions, name).set_enabled(
-                    bool(self._copied_text(name)))
+                    not self.pages_hidden and bool(self._copied_text(name)))
             widgets.popup_at(self._fields_menu, self, x, y)
 
     def _update_sensitivity(self) -> None:
