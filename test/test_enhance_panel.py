@@ -287,6 +287,24 @@ class EnhancePanelTest(MComixTest):
         self.assertTrue(dialog._invert_color_button.get_active())
 
 
+    def test_ctrl_i_keeps_the_inversion_only_as_the_checkbox_does(self):
+        """Ctrl+I saved the inversion for the next start at once, where
+        the card's checkbox, like every other enhancement, is kept only
+        by the card's Save; and Revert could not take it back."""
+        self.assertFalse(prefs['invert color'])
+        self.window.actiongroup.get_action('invert_color').activate()
+        pump()
+        self.assertTrue(self.window.enhancer.invert_color)
+        self.assertFalse(prefs['invert color'])
+        card = self._opened()
+        card._revert()
+        pump()
+        self.assertFalse(self.window.enhancer.invert_color)
+        self.window.actiongroup.get_action('invert_color').activate()
+        pump()
+        card._save()
+        self.assertTrue(prefs['invert color'])
+
     def test_ticking_invert_in_the_card_lets_ctrl_i_take_it_off(self):
         """The checkbox inverted the colours and left Ctrl+I's action
         off, so the next Ctrl+I turned it on over colours that were

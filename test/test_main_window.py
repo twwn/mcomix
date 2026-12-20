@@ -446,11 +446,9 @@ class MainWindowTest(MComixTest):
         self._pump()
         self.assertTrue(self.window.enhancer.invert_color,
                         'the action says inverted and the pages are not')
-        self.assertTrue(prefs['invert color'])
         action.set_active(False)
         self._pump()
         self.assertFalse(self.window.enhancer.invert_color)
-        self.assertFalse(prefs['invert color'])
 
     def test_asking_for_fullscreen_leaves_the_menu_item_usable(self):
         """change_fullscreen() used to make the item insensitive and rely

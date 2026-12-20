@@ -2222,16 +2222,17 @@ class MainWindow(Gtk.Window):
             self.unfullscreen()
 
     def change_invert_color(self, toggleaction: "ui.Action") -> None:
-        """Draw the pages in their own colours or in the opposite ones.
+        """Draw the pages in their own colours or in the opposite ones,
+        until MComix closes: like every enhancement, the inversion is kept
+        for the next start only by the Enhance image card's Save, which
+        Revert goes back to.
 
-        The action's own state is what the preference and the enhancer
-        are set to, rather than the opposite of what the enhancer holds:
-        the enhance dialog sets the same thing, so the two are only ever
-        in step if each follows the action.  No menu carries it; Ctrl+I
-        is what toggles it.
+        The action's own state is what the enhancer is set to, rather
+        than the opposite of what it holds: the card's checkbox sets the
+        same thing, so the two are only ever in step if each follows the
+        action.  "Image → Invert image colors" and Ctrl+I toggle it.
         """
-        prefs['invert color'] = toggleaction.get_active()
-        self.enhancer.invert_color = prefs['invert color']
+        self.enhancer.invert_color = toggleaction.get_active()
         self.enhancer.signal_update()
 
     def change_zoom_mode(self, radioaction: "ui.Action | None" = None,
