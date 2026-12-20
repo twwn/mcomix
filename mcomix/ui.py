@@ -653,7 +653,7 @@ class MainUI:
             _Entry('about', 'help-about', _('A_bout'), None, dialog_handler.open_dialog)], (window, 'about-dialog'))
 
         self._actions.add_with_data([
-            _Entry('comments', 'mcomix-comments', _('Co_mments…'), None, dialog_handler.open_dialog)], (window, 'comments-dialog'))
+            _Entry('comments', 'mcomix-comments', _('Co_mments'), None, dialog_handler.open_dialog)], (window, 'comments-dialog'))
 
         self._actions.add_with_data([
             _Entry('properties', 'document-properties', _('Proper_ties'), None, dialog_handler.open_dialog)], (window, 'properties-dialog'))

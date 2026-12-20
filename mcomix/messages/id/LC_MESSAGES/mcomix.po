@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -201,6 +201,9 @@ msgstr "Tekan tombol…"
 # File: src/preferences.py, line: 288
 msgid "Comments"
 msgstr "Komentar"
+
+msgid "No comment files"
+msgstr "Tidak ada berkas komentar"
 
 #
 # File: src/comment.py, line: 53
@@ -3377,8 +3380,8 @@ msgstr "Mode pembesaran m_anual"
 msgid "A_bout"
 msgstr "T_entang"
 
-msgid "Co_mments…"
-msgstr "Ko_mentar…"
+msgid "Co_mments"
+msgstr "Ko_mentar"
 
 msgid "Proper_ties"
 msgstr "_Properti"
@@ -4251,6 +4254,9 @@ msgstr "Dengan subdirektori"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "Co_mments…"
+#~ msgstr "Ko_mentar…"
 
 #
 # File: src/ui.py, line: 117

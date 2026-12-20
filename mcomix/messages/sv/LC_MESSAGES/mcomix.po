@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -209,6 +209,9 @@ msgstr "Tryck på en tangent…"
 # File: src/preferences.py, line: 288
 msgid "Comments"
 msgstr "Kommentarer"
+
+msgid "No comment files"
+msgstr "Inga kommentarfiler"
 
 #
 # File: src/comment.py, line: 53
@@ -3394,8 +3397,8 @@ msgstr "M_anuellt zoomläge"
 msgid "A_bout"
 msgstr "_Om"
 
-msgid "Co_mments…"
-msgstr "_Kommentarer…"
+msgid "Co_mments"
+msgstr "_Kommentarer"
 
 #
 # File: src/properties.py, line: 89
@@ -4312,6 +4315,9 @@ msgstr "Med underkataloger"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "Co_mments…"
+#~ msgstr "_Kommentarer…"
 
 #
 # File: src/ui.py, line: 117

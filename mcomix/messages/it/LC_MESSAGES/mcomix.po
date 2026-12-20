@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -180,6 +180,9 @@ msgstr "Premi un tasto…"
 
 msgid "Comments"
 msgstr "Commenti"
+
+msgid "No comment files"
+msgstr "Nessun file di commenti"
 
 #, python-format
 msgid "Could not read %s"
@@ -2971,8 +2974,8 @@ msgstr "Moda_lità di ingrandimento manuale"
 msgid "A_bout"
 msgstr "_Informazioni"
 
-msgid "Co_mments…"
-msgstr "Co_mmenti…"
+msgid "Co_mments"
+msgstr "Co_mmenti"
 
 msgid "Proper_ties"
 msgstr "_Proprietà"
@@ -3822,6 +3825,9 @@ msgstr "Con le sottodirectory"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"
+
+#~ msgid "Co_mments…"
+#~ msgstr "Co_mmenti…"
 
 #~ msgid "_Edit archive…"
 #~ msgstr "_Modifica archivio…"

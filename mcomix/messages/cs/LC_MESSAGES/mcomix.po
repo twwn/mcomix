@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -202,6 +202,9 @@ msgstr "Stiskněte klávesu…"
 # File: src/preferences.py, line: 288
 msgid "Comments"
 msgstr "Komentáře"
+
+msgid "No comment files"
+msgstr "Žádné soubory s komentáři"
 
 #
 # File: src/comment.py, line: 53
@@ -3370,8 +3373,8 @@ msgstr "Režim ručního _přiblížení"
 msgid "A_bout"
 msgstr "O p_rogramu"
 
-msgid "Co_mments…"
-msgstr "_Komentáře…"
+msgid "Co_mments"
+msgstr "_Komentáře"
 
 msgid "Proper_ties"
 msgstr "_Vlastnosti"
@@ -4303,6 +4306,9 @@ msgstr "S podadresáři"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "Co_mments…"
+#~ msgstr "_Komentáře…"
 
 #
 # File: src/ui.py, line: 117

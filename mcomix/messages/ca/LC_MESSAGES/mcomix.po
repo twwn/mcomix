@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -202,6 +202,9 @@ msgstr "Premeu una tecla…"
 # File: src/preferences.py, line: 288
 msgid "Comments"
 msgstr "Comentaris"
+
+msgid "No comment files"
+msgstr "Cap fitxer de comentaris"
 
 #
 # File: src/comment.py, line: 53
@@ -3390,8 +3393,8 @@ msgstr "Zoom m_anual"
 msgid "A_bout"
 msgstr "_Quant a"
 
-msgid "Co_mments…"
-msgstr "Co_mentaris…"
+msgid "Co_mments"
+msgstr "Co_mentaris"
 
 msgid "Proper_ties"
 msgstr "_Propietats"
@@ -4303,6 +4306,9 @@ msgstr "Amb subdirectoris"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#~ msgid "Co_mments…"
+#~ msgstr "Co_mentaris…"
 
 #
 # File: src/ui.py, line: 117

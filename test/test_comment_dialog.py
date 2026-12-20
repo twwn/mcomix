@@ -115,6 +115,24 @@ class CommentsDialogTest(MainWindowLaterTest):
         # that has nothing in it, which GTK warns about.
         self.assertFalse(self.dialog._notebook.get_visible())
 
+    def test_a_book_without_comment_files_is_said_to_have_none(self):
+        """The window was left blank, with the item that opened it
+        reading as a dialog that asks first ("Co_mments…")."""
+        self._open(self._archive_with_comments(
+            'commented.zip', ('one.txt', 'first')))
+        self.dialog = comment_dialog._CommentsDialog(self.window)
+        self.assertTrue(wait_for(
+            lambda: len(notebook_tabs(self.dialog._notebook)) == 1,
+            seconds=20))
+        self.assertFalse(self.dialog._none.get_visible())
+        # The item greys for a book without comments, but a window open
+        # stays as the next book opens.
+        self._open(self._archive_with_comments('plain.zip'))
+        wait_for(lambda: not notebook_tabs(self.dialog._notebook), seconds=20)
+        self.assertTrue(self.dialog._none.get_visible())
+        self.assertEqual('Co_mments',
+                         self.window.actiongroup.label('comments'))
+
     def test_a_comment_that_was_extracted_late_is_shown(self):
         """The dialog is told when a file comes out of the archive, and
         adds the tab it could not add while the file was not there."""

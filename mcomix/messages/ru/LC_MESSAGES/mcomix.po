@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -212,6 +212,9 @@ msgstr "Нажмите клавишу…"
 # File: src/preferences.py, line: 288
 msgid "Comments"
 msgstr "Комментарии"
+
+msgid "No comment files"
+msgstr "Нет файлов комментариев"
 
 #
 # File: src/comment.py, line: 53
@@ -3429,8 +3432,8 @@ msgstr "Ру_чное масштабирование"
 msgid "A_bout"
 msgstr "О _программе"
 
-msgid "Co_mments…"
-msgstr "Ко_мментарии…"
+msgid "Co_mments"
+msgstr "Ко_мментарии"
 
 #
 # File: src/properties.py, line: 89
@@ -4380,6 +4383,9 @@ msgstr "С подкаталогами"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#~ msgid "Co_mments…"
+#~ msgstr "Ко_мментарии…"
 
 #
 # File: src/ui.py, line: 117

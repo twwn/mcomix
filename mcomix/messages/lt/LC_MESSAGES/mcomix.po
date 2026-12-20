@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -176,6 +176,9 @@ msgstr "Paspauskite klavišą…"
 
 msgid "Comments"
 msgstr "Komentarai"
+
+msgid "No comment files"
+msgstr "Komentarų failų nėra"
 
 #, python-format
 msgid "Could not read %s"
@@ -2925,7 +2928,7 @@ msgstr "Ra_nkinio mastelio veiksena"
 msgid "A_bout"
 msgstr "A_pie"
 
-msgid "Co_mments…"
+msgid "Co_mments"
 msgstr "Ko_mentarai"
 
 msgid "Proper_ties"
@@ -3798,6 +3801,9 @@ msgstr "Su poaplankiais"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "Co_mments…"
+#~ msgstr "Ko_mentarai"
 
 #~ msgid "_Edit archive…"
 #~ msgstr "_Keisti archyvą…"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -201,6 +201,9 @@ msgstr "Pritisnite tipku…"
 # File: src/preferences.py, line: 288
 msgid "Comments"
 msgstr "Komentari"
+
+msgid "No comment files"
+msgstr "Nema datoteka komentara"
 
 #
 # File: src/comment.py, line: 53
@@ -3394,8 +3397,8 @@ msgstr "R_učno uvećanje"
 msgid "A_bout"
 msgstr "O pro_gramu"
 
-msgid "Co_mments…"
-msgstr "Ko_mentari…"
+msgid "Co_mments"
+msgstr "Ko_mentari"
 
 msgid "Proper_ties"
 msgstr "Svo_jstva"
@@ -4327,6 +4330,9 @@ msgstr "S poddirektorijima"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#~ msgid "Co_mments…"
+#~ msgstr "Ko_mentari…"
 
 #
 # File: src/ui.py, line: 117

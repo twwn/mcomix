@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -177,6 +177,9 @@ msgstr "キーを押してください…"
 
 msgid "Comments"
 msgstr "コメント"
+
+msgid "No comment files"
+msgstr "コメントファイルはありません"
 
 #, python-format
 msgid "Could not read %s"
@@ -2891,8 +2894,8 @@ msgstr "手動でズームを調整する(_A)"
 msgid "A_bout"
 msgstr "MComix について(_B)"
 
-msgid "Co_mments…"
-msgstr "コメント(_M)…"
+msgid "Co_mments"
+msgstr "コメント(_M)"
 
 msgid "Proper_ties"
 msgstr "プロパティー(_T)"
@@ -3704,6 +3707,9 @@ msgstr "サブディレクトリー含む"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid "Co_mments…"
+#~ msgstr "コメント(_M)…"
 
 #~ msgid "_Edit archive…"
 #~ msgstr "アーカイブファイルを編集(_E)"

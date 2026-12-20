@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -233,7 +233,11 @@ msgstr ""
 msgid "Comments"
 msgstr ""
 
-#: mcomix/comment_dialog.py:132 mcomix/file_handler.py:674
+#: mcomix/comment_dialog.py:60
+msgid "No comment files"
+msgstr ""
+
+#: mcomix/comment_dialog.py:143 mcomix/file_handler.py:674
 #: mcomix/file_handler.py:1274
 #, python-format
 msgid "Could not read %s"
@@ -3634,7 +3638,7 @@ msgid "A_bout"
 msgstr ""
 
 #: mcomix/ui.py:656
-msgid "Co_mments…"
+msgid "Co_mments"
 msgstr ""
 
 #: mcomix/ui.py:659

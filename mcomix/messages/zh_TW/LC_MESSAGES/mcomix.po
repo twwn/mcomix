@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -175,6 +175,9 @@ msgstr "請按鍵…"
 
 msgid "Comments"
 msgstr "註解"
+
+msgid "No comment files"
+msgstr "沒有註解檔案"
 
 #, python-format
 msgid "Could not read %s"
@@ -2796,8 +2799,8 @@ msgstr "手動縮放模式(_A)"
 msgid "A_bout"
 msgstr "關於(_B)"
 
-msgid "Co_mments…"
-msgstr "註解(_M)…"
+msgid "Co_mments"
+msgstr "註解(_M)"
 
 msgid "Proper_ties"
 msgstr "屬性(_T)"
@@ -3588,6 +3591,9 @@ msgstr "含子目錄"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#~ msgid "Co_mments…"
+#~ msgstr "註解(_M)…"
 
 #~ msgid "_Edit archive…"
 #~ msgstr "編輯壓縮檔(_E)…"

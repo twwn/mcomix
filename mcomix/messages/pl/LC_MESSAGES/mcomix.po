@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -205,6 +205,9 @@ msgstr "Naciśnij klawisz…"
 # File: src/preferences.py, line: 288
 msgid "Comments"
 msgstr "Uwagi"
+
+msgid "No comment files"
+msgstr "Brak plików z uwagami"
 
 #
 # File: src/comment.py, line: 53
@@ -3410,8 +3413,8 @@ msgstr "Tr_yb ręcznego przybliżenia"
 msgid "A_bout"
 msgstr "O _programie"
 
-msgid "Co_mments…"
-msgstr "U_wagi…"
+msgid "Co_mments"
+msgstr "U_wagi"
 
 msgid "Proper_ties"
 msgstr "Właś_ciwości"
@@ -4349,6 +4352,9 @@ msgstr "Z podkatalogami"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
+
+#~ msgid "Co_mments…"
+#~ msgstr "U_wagi…"
 
 #
 # File: src/ui.py, line: 117

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -193,6 +193,9 @@ msgstr "Druk op een toets…"
 # File: src/preferences.py, line: 288
 msgid "Comments"
 msgstr "Commentaar"
+
+msgid "No comment files"
+msgstr "Geen commentaarbestanden"
 
 #
 # File: src/comment.py, line: 53
@@ -3342,8 +3345,8 @@ msgstr "H_andmatig zoomen"
 msgid "A_bout"
 msgstr "In_fo"
 
-msgid "Co_mments…"
-msgstr "_Commentaar…"
+msgid "Co_mments"
+msgstr "_Commentaar"
 
 #
 msgid "Proper_ties"
@@ -4249,6 +4252,9 @@ msgstr "Met submappen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "Co_mments…"
+#~ msgstr "_Commentaar…"
 
 #
 # File: src/ui.py, line: 117

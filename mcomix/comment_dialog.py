@@ -55,6 +55,13 @@ class _CommentsDialog(Dialog):
         self._notebook.set_scrollable(True)
         widgets.set_border(self._notebook, 6)
         widgets.pack(self.get_content_area(), self._notebook, True, True, 0)
+        # In the notebook's place while the book has no comment file to
+        # show, or no book is open: the window was left blank.
+        self._none = Gtk.Label(label=_('No comment files'))
+        self._none.add_css_class('dim-label')
+        self._none.set_vexpand(True)
+        widgets.set_border(self._none, 24)
+        widgets.pack(self.get_content_area(), self._none, True, True, 0)
 
         self._window.filehandler.file_available += self._on_file_available
         self._window.filehandler.file_opened += self._update_comments
@@ -108,13 +115,17 @@ class _CommentsDialog(Dialog):
         self._show_notebook()
 
     def _show_notebook(self) -> None:
-        """Show the notebook if it has a comment to show.
+        """Show the notebook if it has a comment to show, and say there
+        is none where the book has none.
 
         An empty one says nothing, and a scrollable one without a page
         has GTK warn that its tab strip "reported min height -3" each
         time it is laid out.
         """
-        self._notebook.set_visible(self._notebook.get_n_pages() > 0)
+        shown = self._notebook.get_n_pages() > 0
+        self._notebook.set_visible(shown)
+        # A comment file still being extracted comes in a moment.
+        self._none.set_visible(not shown and not self._comments)
 
     def _add_comment(self, path: str, num: int) -> None:
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -175,6 +175,9 @@ msgstr "יש ללחוץ על מקש…"
 
 msgid "Comments"
 msgstr "הערות"
+
+msgid "No comment files"
+msgstr "אין קובצי הערות"
 
 # לא היה ניתן לקרוא
 # המילה ניתן יכולה להיות מופנת להווה ולעבר בו זמנית
@@ -2898,7 +2901,7 @@ msgstr "מצב זום י_דני"
 msgid "A_bout"
 msgstr "א_ודות"
 
-msgid "Co_mments…"
+msgid "Co_mments"
 msgstr "ה_ערות"
 
 msgid "Proper_ties"
@@ -3741,6 +3744,9 @@ msgstr "עם מדורי משנה"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "Co_mments…"
+#~ msgstr "ה_ערות"
 
 #~ msgid "_Edit archive…"
 #~ msgstr "ער_יכת ארכיון…"

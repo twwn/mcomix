@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -210,6 +210,9 @@ msgstr "Pulse una tecla…"
 # File: src/preferences.py, line: 288
 msgid "Comments"
 msgstr "Comentarios"
+
+msgid "No comment files"
+msgstr "Ningún archivo de comentarios"
 
 #
 # File: src/comment.py, line: 53
@@ -3397,8 +3400,8 @@ msgstr "Modo de ampliación m_anual"
 msgid "A_bout"
 msgstr "Acerca de _MComix"
 
-msgid "Co_mments…"
-msgstr "Co_mentarios…"
+msgid "Co_mments"
+msgstr "Co_mentarios"
 
 msgid "Proper_ties"
 msgstr "Propie_dades"
@@ -4307,6 +4310,9 @@ msgstr "Con subcarpetas"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
+
+#~ msgid "Co_mments…"
+#~ msgstr "Co_mentarios…"
 
 #
 # File: src/ui.py, line: 117

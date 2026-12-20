@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -192,6 +192,9 @@ msgstr "کلیدی را فشار دهید…"
 # File: src/preferences.py, line: 288
 msgid "Comments"
 msgstr "توضیحات"
+
+msgid "No comment files"
+msgstr "هیچ پرونده‌ی توضیحاتی نیست"
 
 #
 # File: src/comment.py, line: 53
@@ -3278,8 +3281,8 @@ msgstr "حا_لت بزرگ‌نمایی دستی"
 msgid "A_bout"
 msgstr "_درباره"
 
-msgid "Co_mments…"
-msgstr "تو_ضیحات…"
+msgid "Co_mments"
+msgstr "تو_ضیحات"
 
 #
 msgid "Proper_ties"
@@ -4169,6 +4172,9 @@ msgstr "همراه با زیرشاخه‌ها"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "Co_mments…"
+#~ msgstr "تو_ضیحات…"
 
 #
 # File: src/ui.py, line: 117

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -172,6 +172,9 @@ msgstr "Pressione uma tecla…"
 
 msgid "Comments"
 msgstr "Comentários"
+
+msgid "No comment files"
+msgstr "Nenhum arquivo de comentários"
 
 #, python-format
 msgid "Could not read %s"
@@ -2935,8 +2938,8 @@ msgstr "Modo de _zoom manual"
 msgid "A_bout"
 msgstr "S_obre"
 
-msgid "Co_mments…"
-msgstr "Co_mentários…"
+msgid "Co_mments"
+msgstr "Co_mentários"
 
 msgid "Proper_ties"
 msgstr "Proprie_dades"
@@ -3782,6 +3785,9 @@ msgstr "Com subdiretórios"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
+
+#~ msgid "Co_mments…"
+#~ msgstr "Co_mentários…"
 
 #~ msgid "_Edit archive…"
 #~ msgstr "Edi_tar arquivo…"

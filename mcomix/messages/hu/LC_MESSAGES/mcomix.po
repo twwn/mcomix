@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -171,6 +171,9 @@ msgstr "Nyomjon meg egy billentyűt…"
 
 msgid "Comments"
 msgstr "Megjegyzések"
+
+msgid "No comment files"
+msgstr "Nincsenek megjegyzésfájlok"
 
 #, python-format
 msgid "Could not read %s"
@@ -2944,8 +2947,8 @@ msgstr "Ké_zi nagyítás"
 msgid "A_bout"
 msgstr "_Névjegy"
 
-msgid "Co_mments…"
-msgstr "Meg_jegyzések…"
+msgid "Co_mments"
+msgstr "Meg_jegyzések"
 
 msgid "Proper_ties"
 msgstr "Tulaj_donságok"
@@ -3801,6 +3804,9 @@ msgstr "Almappákkal együtt"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "Co_mments…"
+#~ msgstr "Meg_jegyzések…"
 
 #~ msgid "_Edit archive…"
 #~ msgstr "_Arhívum szerkesztése…"

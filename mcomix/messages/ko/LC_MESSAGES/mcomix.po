@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:24+0100\n"
+"POT-Creation-Date: 2026-12-20 18:28+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -171,6 +171,9 @@ msgstr "키를 누르세요…"
 
 msgid "Comments"
 msgstr "주석"
+
+msgid "No comment files"
+msgstr "주석 파일 없음"
 
 #, python-format
 msgid "Could not read %s"
@@ -2858,8 +2861,8 @@ msgstr "수동 확대/축소 조절(_A)"
 msgid "A_bout"
 msgstr "MComix에 대하여(_B)"
 
-msgid "Co_mments…"
-msgstr "주석…(_M)"
+msgid "Co_mments"
+msgstr "주석(_M)"
 
 msgid "Proper_ties"
 msgstr "등록정보(_T)"
@@ -3664,6 +3667,9 @@ msgstr "하위 디렉토리 포함"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#~ msgid "Co_mments…"
+#~ msgstr "주석…(_M)"
 
 #~ msgid "_Edit archive…"
 #~ msgstr "압축파일 편집(_E)"
