@@ -272,11 +272,6 @@ class KeybindingEditorWindow(Gtk.Box, widgets.Releasable):
                     'action': affected.title})
             self.taken.set_visible(True)
 
-        # updating the accelerator shown against the action in the menu
-        bindings = self.keymanager.get_bindings_for_action(row.action)
-        if bindings and Gtk.accelerator_name(*bindings[0]) == new_accel:
-            self.keymanager.announce_accelerator(row.action, new_accel)
-
     def _clear_accel(self, row: column_list.Row, column: int) -> None:
         """Unbind the <column>th shortcut of <row>."""
         key = self._key_of(column)

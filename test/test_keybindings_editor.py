@@ -254,6 +254,19 @@ class KeybindingEditorTest(MComixTest):
         self.assertIn((self.ACTION, '<Control>k'),
                       self.window.uimanager.announced)
 
+    def test_the_menus_stop_showing_a_key_taken_from_another_function(self):
+        """A key given to one function came off another, and the menus
+        went on showing it against the other: View > Rotate 90 degrees
+        showed R after R was given to Delete."""
+        self.editor._rebound(1)(self._row(self.ACTION), '<Control>p')
+        self.assertIn((self.OTHER, ''), self.window.uimanager.announced)
+        self.manager.edit_accel(self.OTHER, '<Control>x', '')
+        self.manager.edit_accel(self.OTHER, '<Control>y', '')
+        self.window.uimanager.announced = []
+        self.editor._rebound(0)(self._row(self.ACTION), '<Control>x')
+        self.assertIn((self.OTHER, '<Control>y'),
+                      self.window.uimanager.announced)
+
     # -- Clearing ---------------------------------------------------------
 
     def test_clearing_unbinds_the_shortcut(self):

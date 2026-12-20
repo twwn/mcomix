@@ -398,6 +398,15 @@ class _KeybindingManager:
         else:
             self._action_to_bindings[name].append(nb)
 
+        # The menus show each action's first key: <name>'s may have
+        # changed, and the action the key came off may have lost its
+        # first one, which its menu item went on showing.
+        for changed in dict.fromkeys((name, old_action_with_nb)):
+            if changed is not None:
+                bindings = self._action_to_bindings[changed]
+                self.announce_accelerator(
+                    changed,
+                    Gtk.accelerator_name(*bindings[0]) if bindings else '')
         self.save()
         return old_action_with_nb
 
