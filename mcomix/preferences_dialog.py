@@ -601,6 +601,14 @@ class _PreferencesDialog(Dialog):
                 _('Clears all dialog choices that you have previously chosen not to be asked again.'))
             self.reset_button.set_sensitive(bool(prefs['stored dialog choices']))
 
+    def _reset_keys(self) -> None:
+        """Give every action its default keys back, and save that."""
+        km = keybindings.keybinding_manager(self._window)
+        km.clear_all()
+        self._window.event_handler.register_key_events()
+        km.save()
+        self.shortcuts.refresh_model()
+
     def _response(self, dialog: Dialog, response: int) -> None:
         if response != constants.RESPONSE_REVERT_TO_DEFAULT:
             # A number or a folder typed into a field is taken in when
@@ -614,12 +622,14 @@ class _PreferencesDialog(Dialog):
 
         elif response == constants.RESPONSE_REVERT_TO_DEFAULT:
             if self.notebook.get_nth_page(self.notebook.get_current_page()) == self.shortcuts:
-                # "Shortcuts" page is active, reset all keys to their default value
-                km = keybindings.keybinding_manager(self._window)
-                km.clear_all()
-                self._window.event_handler.register_key_events()
-                km.save()
-                self.shortcuts.refresh_model()
+                # Every key set by hand goes, and is saved gone at once,
+                # from the button that clears the dialog choices on the
+                # other tabs: so it asks.
+                message_dialog.ask_first(
+                    self, _('Reset every keyboard shortcut?'),
+                    _('Each action gets its default keys back. The keys '
+                      'given by hand are lost.'),
+                    _('_Reset keys'), self._reset_keys)
             else:
                 prefs['stored dialog choices'] = {}
                 for chooser in self._remembered_answers:

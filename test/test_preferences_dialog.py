@@ -14,8 +14,8 @@ import unittest.mock
 
 from gi.repository import GdkPixbuf, Gtk
 
-from . import (MainWindowOpenTest, NORMAL_ZIP, children, descendants, pump,
-               visible_prompts)
+from . import (MainWindowOpenTest, NORMAL_ZIP, children, descendants,
+               prompts_over, pump, visible_prompts)
 
 from mcomix import constants
 from mcomix import i18n
@@ -483,10 +483,16 @@ class PreferencesDialogTest(MainWindowOpenTest):
         self.assertEqual({self._DELETE: int(Response.OK)},
                          prefs['stored dialog choices'])
 
-    def test_reset_keys_puts_the_defaults_back_and_they_still_work(self):
-        """Reset keys empties the key manager - callbacks and all - and
-        has the window register its keys again, so a key has to reach
-        its action afterwards as well as be listed."""
+    def _answer_the_reset(self, response):
+        pump()
+        asked = prompts_over(self.dialog)
+        self.assertEqual(1, len(asked), 'Reset keys asked nothing')
+        asked[0].response(response)
+        pump()
+
+    def _reset_keys_over_one_given_by_hand(self):
+        """Give next_page Ctrl+F9, then press Reset keys on the Shortcuts
+        tab.  Returns the key manager and next_page's default keys."""
         km = keybindings.keybinding_manager(self.window)
         default = list(km.get_bindings_for_action('next_page'))
         km.edit_accel('next_page', '<Control>F9', '')
@@ -497,6 +503,24 @@ class PreferencesDialogTest(MainWindowOpenTest):
         self.dialog.notebook.set_current_page(shortcuts)
         pump()
         self.dialog.response(constants.RESPONSE_REVERT_TO_DEFAULT)
+        return km, default
+
+    def test_reset_keys_asks_and_cancel_keeps_the_keys(self):
+        """It cleared every key given by hand and saved that at once,
+        from the slot where the other tabs clear dialog choices."""
+        km = self._reset_keys_over_one_given_by_hand()[0]
+        self.assertIn(keybindings.parse_accelerator('<Control>F9'),
+                      km.get_bindings_for_action('next_page'))
+        self._answer_the_reset(Response.CANCEL)
+        self.assertIn(keybindings.parse_accelerator('<Control>F9'),
+                      km.get_bindings_for_action('next_page'))
+
+    def test_reset_keys_puts_the_defaults_back_and_they_still_work(self):
+        """Reset keys empties the key manager - callbacks and all - and
+        has the window register its keys again, so a key has to reach
+        its action afterwards as well as be listed."""
+        km, default = self._reset_keys_over_one_given_by_hand()
+        self._answer_the_reset(Response.OK)
         self.assertEqual(default, km.get_bindings_for_action('next_page'))
         reached = []
         with unittest.mock.patch.object(

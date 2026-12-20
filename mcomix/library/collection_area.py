@@ -361,14 +361,14 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         collection = self.get_current_collection()
         if collection is None or collection in constants.COLLECTIONS_BUILT_IN:
             return
-        message_dialog.ask_to_remove(
+        message_dialog.ask_first(
             self._library.window,
             _('Remove the collection "%s"?')
             % self._collection_name(collection),
             _('Its books stay in the library, and the collections in it '
               'move to the top. Which books it held, and in which order, '
               'cannot be brought back.'),
-            lambda: self._removed(collection))
+            _('_Remove'), lambda: self._removed(collection))
 
     def _removed(self, collection: int) -> None:
         self._library.backend.remove_collection(collection)
