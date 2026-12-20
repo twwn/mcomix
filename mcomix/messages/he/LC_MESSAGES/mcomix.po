@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:24+0100\n"
+"POT-Creation-Date: 2026-12-20 16:29+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -953,8 +953,8 @@ msgstr "רענון"
 msgid "Quit"
 msgstr "יציאה"
 
-msgid "Save and quit"
-msgstr "שמירה ויציאה"
+msgid "Quit and resume later"
+msgstr "יציאה והמשך מאוחר יותר"
 
 msgid "Print page"
 msgstr "הדפסת עמוד"
@@ -2667,12 +2667,11 @@ msgstr "סגירת כל הקבצים הפתוחים."
 msgid "_Quit"
 msgstr "י_ציאה"
 
-msgid "_Save and quit"
-msgstr "_שמירה ויציאה"
+msgid "Quit and r_esume later"
+msgstr "_יציאה והמשך מאוחר יותר"
 
-msgid ""
-"Quits and restores the currently opened file next time the program starts."
-msgstr "יציאה ושחזור הקובץ שפתוח כעת בפעם הבאה בה התוכנית תופעל."
+msgid "Quits, and opens this book at this page at the next start."
+msgstr "יוצא, ובהפעלה הבאה פותח את הספר הזה בעמוד הזה."
 
 msgid "_Rotate 90° clockwise"
 msgstr "סיבוב 90 מעלות _עם כיוון השעון"
@@ -3686,6 +3685,16 @@ msgstr "עם מדורי משנה"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "Save and quit"
+#~ msgstr "שמירה ויציאה"
+
+#~ msgid "_Save and quit"
+#~ msgstr "_שמירה ויציאה"
+
+#~ msgid ""
+#~ "Quits and restores the currently opened file next time the program starts."
+#~ msgstr "יציאה ושחזור הקובץ שפתוח כעת בפעם הבאה בה התוכנית תופעל."
 
 #~ msgid ""
 #~ "You have made changes to the list of external commands that have not been "

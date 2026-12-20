@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:24+0100\n"
+"POT-Creation-Date: 2026-12-20 16:29+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -935,8 +935,8 @@ msgstr "새로 고침"
 msgid "Quit"
 msgstr "종료"
 
-msgid "Save and quit"
-msgstr "저장하고 종료"
+msgid "Quit and resume later"
+msgstr "종료하고 나중에 이어 읽기"
 
 msgid "Print page"
 msgstr "페이지 인쇄"
@@ -2628,12 +2628,11 @@ msgstr "열린 파일 모두 닫기."
 msgid "_Quit"
 msgstr "종료(_Q)"
 
-msgid "_Save and quit"
-msgstr "저장하고 종료(_S)"
+msgid "Quit and r_esume later"
+msgstr "종료하고 나중에 이어 읽기(_E)"
 
-msgid ""
-"Quits and restores the currently opened file next time the program starts."
-msgstr "종료하고 다음 시작 시 현재 열린 파일 다시 열기."
+msgid "Quits, and opens this book at this page at the next start."
+msgstr "종료하고, 다음 시작 때 이 책을 이 쪽에서 엽니다."
 
 msgid "_Rotate 90° clockwise"
 msgstr "우측으로 90도 회전(_R)"
@@ -3609,6 +3608,16 @@ msgstr "하위 디렉토리 포함"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#~ msgid "Save and quit"
+#~ msgstr "저장하고 종료"
+
+#~ msgid "_Save and quit"
+#~ msgstr "저장하고 종료(_S)"
+
+#~ msgid ""
+#~ "Quits and restores the currently opened file next time the program starts."
+#~ msgstr "종료하고 다음 시작 시 현재 열린 파일 다시 열기."
 
 #~ msgid ""
 #~ "You have made changes to the list of external commands that have not been "

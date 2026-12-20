@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:24+0100\n"
+"POT-Creation-Date: 2026-12-20 16:29+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -1103,8 +1103,8 @@ msgstr "نوسازی"
 msgid "Quit"
 msgstr "خروج"
 
-msgid "Save and quit"
-msgstr "ذخیره و خروج"
+msgid "Quit and resume later"
+msgstr "خروج و ادامه بعداً"
 
 msgid "Print page"
 msgstr "چاپ صفحه"
@@ -2990,12 +2990,11 @@ msgstr "همهٔ پرونده‌های گشوده را می‌بندد."
 msgid "_Quit"
 msgstr "_خروج"
 
-msgid "_Save and quit"
-msgstr "_ذخیره و خروج"
+msgid "Quit and r_esume later"
+msgstr "خرو_ج و ادامه بعداً"
 
-msgid ""
-"Quits and restores the currently opened file next time the program starts."
-msgstr "بیرون می‌رود و در آغاز بعدی برنامه پروندهٔ گشوده را بازمی‌گرداند."
+msgid "Quits, and opens this book at this page at the next start."
+msgstr "خارج می‌شود و در اجرای بعدی این کتاب را در همین صفحه باز می‌کند."
 
 msgid "_Rotate 90° clockwise"
 msgstr "_چرخاندن ۹۰ درجه‌ای در جهت ساعت"
@@ -4116,6 +4115,16 @@ msgstr "همراه با زیرشاخه‌ها"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "Save and quit"
+#~ msgstr "ذخیره و خروج"
+
+#~ msgid "_Save and quit"
+#~ msgstr "_ذخیره و خروج"
+
+#~ msgid ""
+#~ "Quits and restores the currently opened file next time the program starts."
+#~ msgstr "بیرون می‌رود و در آغاز بعدی برنامه پروندهٔ گشوده را بازمی‌گرداند."
 
 #~ msgid ""
 #~ "You have made changes to the list of external commands that have not been "

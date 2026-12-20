@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:24+0100\n"
+"POT-Creation-Date: 2026-12-20 16:29+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -941,8 +941,8 @@ msgstr "刷新"
 msgid "Quit"
 msgstr "退出"
 
-msgid "Save and quit"
-msgstr "保存并退出"
+msgid "Quit and resume later"
+msgstr "退出并稍后继续"
 
 msgid "Print page"
 msgstr "打印页面"
@@ -2583,12 +2583,11 @@ msgstr "关闭所有打开文件。"
 msgid "_Quit"
 msgstr "退出(_Q)"
 
-msgid "_Save and quit"
-msgstr "保存并退出(_S)"
+msgid "Quit and r_esume later"
+msgstr "退出并稍后继续(_E)"
 
-msgid ""
-"Quits and restores the currently opened file next time the program starts."
-msgstr "退出并在下次打开程序时恢复当前打开的文件。"
+msgid "Quits, and opens this book at this page at the next start."
+msgstr "退出，并在下次启动时在此页打开这本书。"
 
 msgid "_Rotate 90° clockwise"
 msgstr "顺时针旋转90度(_R)"
@@ -3547,6 +3546,16 @@ msgstr "包含子目录"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "当打开收藏库时自动扫描新书(_O)"
+
+#~ msgid "Save and quit"
+#~ msgstr "保存并退出"
+
+#~ msgid "_Save and quit"
+#~ msgstr "保存并退出(_S)"
+
+#~ msgid ""
+#~ "Quits and restores the currently opened file next time the program starts."
+#~ msgstr "退出并在下次打开程序时恢复当前打开的文件。"
 
 #~ msgid ""
 #~ "You have made changes to the list of external commands that have not been "

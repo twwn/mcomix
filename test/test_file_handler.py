@@ -1882,7 +1882,7 @@ class CloseWakesWaitersTest(MComixTest):
 
 class FileInfoTest(MComixTest):
 
-    """The file and page "Save and quit" leaves behind for the next start.
+    """The file and page "Quit and resume later" leaves behind for the next start.
 
     read_fileinfo_file() has to answer for whatever is in that file,
     which is a pickle no other program writes but which any of them can

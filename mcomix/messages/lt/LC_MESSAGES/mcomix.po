@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:24+0100\n"
+"POT-Creation-Date: 2026-12-20 16:29+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -961,8 +961,8 @@ msgstr "Atnaujinti"
 msgid "Quit"
 msgstr "Išeiti"
 
-msgid "Save and quit"
-msgstr "Išsaugoti ir išeiti"
+msgid "Quit and resume later"
+msgstr "Išeiti ir tęsti vėliau"
 
 msgid "Print page"
 msgstr "Spausdinti puslapį"
@@ -2695,12 +2695,11 @@ msgstr "Užveria visus atvertus failus."
 msgid "_Quit"
 msgstr "I_šeiti"
 
-msgid "_Save and quit"
-msgstr "Išsau_goti ir išeiti"
+msgid "Quit and r_esume later"
+msgstr "Iš_eiti ir tęsti vėliau"
 
-msgid ""
-"Quits and restores the currently opened file next time the program starts."
-msgstr "Išeina ir kitą kartą paleidus programą atkuria atvertą failą."
+msgid "Quits, and opens this book at this page at the next start."
+msgstr "Išeina ir kitą kartą paleidus atveria šią knygą šiame puslapyje."
 
 msgid "_Rotate 90° clockwise"
 msgstr "_Pasukti 90° pagal laikrodžio rodyklę"
@@ -3743,6 +3742,16 @@ msgstr "Su poaplankiais"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "Save and quit"
+#~ msgstr "Išsaugoti ir išeiti"
+
+#~ msgid "_Save and quit"
+#~ msgstr "Išsau_goti ir išeiti"
+
+#~ msgid ""
+#~ "Quits and restores the currently opened file next time the program starts."
+#~ msgstr "Išeina ir kitą kartą paleidus programą atkuria atvertą failą."
 
 #~ msgid ""
 #~ "You have made changes to the list of external commands that have not been "

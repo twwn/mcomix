@@ -137,7 +137,7 @@ Dropping files on the page opens them too.
   - Hidden folders and linked folders are left out.
   - The next directory is then the one beside the folder, not one in it.
 - The title names each page from that folder down.
-- "Reopen the last book read" and "Save and quit" bring back that folder again. A bookmark opens the folder its page is in.
+- "Reopen the last book read" and "Quit and resume later" bring back that folder again. A bookmark opens the folder its page is in.
 
 ### TIFF
 

@@ -168,7 +168,7 @@ BINDING_INFO: "dict[str, dict[str, str]]" = {
     'refresh_archive': {'title': _('Refresh'), 'group': _('File')},
     'close': {'title': _('Close'), 'group': _('File')},
     'quit': {'title': _('Quit'), 'group': _('File')},
-    'save_and_quit': {'title': _('Save and quit'), 'group': _('File')},
+    'save_and_quit': {'title': _('Quit and resume later'), 'group': _('File')},
     'extract_page': {'title': _('Save page as'), 'group': _('File')},
     'print_page': {'title': _('Print page'), 'group': _('File')},
 

@@ -543,7 +543,7 @@ class MainUI:
             # which closes the dialog, is the "_Close" without a context.
             _Entry('close', 'window-close', pgettext('File menu', '_Close'), _('Closes all opened files.'), _action_lambda(window.filehandler.close_file)),
             _Entry('quit', 'application-exit', _('_Quit'), None, window.close_program),
-            _Entry('save_and_quit', 'application-exit', _('_Save and quit'), _('Quits and restores the currently opened file next time the program starts.'),
+            _Entry('save_and_quit', 'application-exit', _('Quit and r_esume later'), _('Quits, and opens this book at this page at the next start.'),
                    window.save_and_terminate_program),
             _Entry('rotate_90', 'mcomix-rotate-90', _('_Rotate 90° clockwise'), None, window.rotate_90),
             _Entry('rotate_180', 'mcomix-rotate-180', _('Rotate _180°'), None, window.rotate_180),

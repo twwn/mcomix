@@ -125,7 +125,7 @@ Edit bookmarks | CTRL+B
 Open the page's menu | RightMouse, Menu, SHIFT+F10
 Minimize window | N
 Quit program | CTRL+Q
-Save and quit | CTRL+SHIFT+Q
+Quit and resume later | CTRL+SHIFT+Q
 Execute first, second, … external command (see [External commands](external-commands.md)) | 1 to 9
 
 - Delete removes the pages picked out with CTRL+LeftMouse; with none picked out, it asks before moving the file to the trash.

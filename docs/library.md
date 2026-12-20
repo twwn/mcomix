@@ -182,7 +182,7 @@ A book opened from the library is one of the books shown.
 The next and previous archive are the next and previous of those, in the order shown, not of its folder.
 Past the last one shown there is no next.
 
-Reopened at the next start, by "Reopen the last book read" or "Save and quit", it still walks those books.
+Reopened at the next start, by "Reopen the last book read" or "Quit and resume later", it still walks those books.
 Opened any other way, a book walks its folder.
 
 To walk the folder instead:

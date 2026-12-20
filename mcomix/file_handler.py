@@ -69,7 +69,7 @@ def listed_with(path: str) -> list[str] | None:
     there led to; None otherwise.
 
     A book reopened from the last session - "auto load last file", or
-    "Save and quit" - walks the books it was being read among for Next
+    "Quit and resume later" - walks the books it was being read among for Next
     and Previous archive, as it did before the restart, rather than its
     folder.
     """

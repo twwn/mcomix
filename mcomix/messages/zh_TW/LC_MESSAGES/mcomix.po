@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:24+0100\n"
+"POT-Creation-Date: 2026-12-20 16:29+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -930,8 +930,8 @@ msgstr "重新整理"
 msgid "Quit"
 msgstr "離開"
 
-msgid "Save and quit"
-msgstr "儲存後離開"
+msgid "Quit and resume later"
+msgstr "結束並稍後繼續"
 
 msgid "Print page"
 msgstr "列印頁面"
@@ -2570,12 +2570,11 @@ msgstr "關閉所有開啟的檔案。"
 msgid "_Quit"
 msgstr "離開(_Q)"
 
-msgid "_Save and quit"
-msgstr "儲存後離開(_S)"
+msgid "Quit and r_esume later"
+msgstr "結束並稍後繼續(_E)"
 
-msgid ""
-"Quits and restores the currently opened file next time the program starts."
-msgstr "離開並在下次啟動程式時自動載入目前開啟的檔案。"
+msgid "Quits, and opens this book at this page at the next start."
+msgstr "結束，並在下次啟動時於此頁開啟這本書。"
 
 msgid "_Rotate 90° clockwise"
 msgstr "順時針旋轉 90 度(_R)"
@@ -3533,6 +3532,16 @@ msgstr "含子目錄"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#~ msgid "Save and quit"
+#~ msgstr "儲存後離開"
+
+#~ msgid "_Save and quit"
+#~ msgstr "儲存後離開(_S)"
+
+#~ msgid ""
+#~ "Quits and restores the currently opened file next time the program starts."
+#~ msgstr "離開並在下次啟動程式時自動載入目前開啟的檔案。"
 
 #~ msgid ""
 #~ "You have made changes to the list of external commands that have not been "

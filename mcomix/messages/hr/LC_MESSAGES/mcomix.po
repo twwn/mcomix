@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:24+0100\n"
+"POT-Creation-Date: 2026-12-20 16:29+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -1134,8 +1134,8 @@ msgstr "Osvježi"
 msgid "Quit"
 msgstr "Izađi"
 
-msgid "Save and quit"
-msgstr "Spremi i izađi"
+msgid "Quit and resume later"
+msgstr "Izađi i nastavi kasnije"
 
 msgid "Print page"
 msgstr "Ispis stranice"
@@ -3102,12 +3102,11 @@ msgstr "Zatvara sve otvorene datoteke."
 msgid "_Quit"
 msgstr "Iz_laz"
 
-msgid "_Save and quit"
-msgstr "_Spremi i izađi"
+msgid "Quit and r_esume later"
+msgstr "Iz_ađi i nastavi kasnije"
 
-msgid ""
-"Quits and restores the currently opened file next time the program starts."
-msgstr "Izlazi i vraća otvorenu datoteku pri sljedećem pokretanju programa."
+msgid "Quits, and opens this book at this page at the next start."
+msgstr "Izlazi i pri sljedećem pokretanju otvara ovu knjigu na ovoj stranici."
 
 msgid "_Rotate 90° clockwise"
 msgstr "_Okreni za 90 stupnjeva u smjeru kazaljke na satu"
@@ -4274,6 +4273,16 @@ msgstr "S poddirektorijima"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#~ msgid "Save and quit"
+#~ msgstr "Spremi i izađi"
+
+#~ msgid "_Save and quit"
+#~ msgstr "_Spremi i izađi"
+
+#~ msgid ""
+#~ "Quits and restores the currently opened file next time the program starts."
+#~ msgstr "Izlazi i vraća otvorenu datoteku pri sljedećem pokretanju programa."
 
 #~ msgid ""
 #~ "You have made changes to the list of external commands that have not been "

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:24+0100\n"
+"POT-Creation-Date: 2026-12-20 16:29+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1280,7 +1280,7 @@ msgid "Quit"
 msgstr ""
 
 #: mcomix/keybindings.py:171
-msgid "Save and quit"
+msgid "Quit and resume later"
 msgstr ""
 
 #: mcomix/keybindings.py:173
@@ -3327,12 +3327,11 @@ msgid "_Quit"
 msgstr ""
 
 #: mcomix/ui.py:546
-msgid "_Save and quit"
+msgid "Quit and r_esume later"
 msgstr ""
 
 #: mcomix/ui.py:546
-msgid ""
-"Quits and restores the currently opened file next time the program starts."
+msgid "Quits, and opens this book at this page at the next start."
 msgstr ""
 
 #: mcomix/ui.py:548 mcomix/ui.py:642 mcomix/ui.py:644

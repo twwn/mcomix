@@ -7337,7 +7337,7 @@ class WhatAPageCarriesThroughASaveTest(MComixTest):
 
 class ResumeAfterSaveAndQuitTest(MComixTest):
 
-    """The next start after "Save and quit" opens the book at its page.
+    """The next start after "Quit and resume later" opens the book at its page.
 
     The quit's half was tested - it sets the preference and keeps the
     window size - but nothing started a window afterwards to see what
@@ -7360,7 +7360,7 @@ class ResumeAfterSaveAndQuitTest(MComixTest):
         return page, window.imagehandler.get_page_filename(page)
 
     def _quit_and_start_again(self, path, page):
-        """Open <path> at <page>, quit as "Save and quit" leaves things,
+        """Open <path> at <page>, quit as "Quit and resume later" leaves things,
         and start a window with no file named; what that one shows."""
         window = self._window(path)
         self.assertTrue(wait_for(

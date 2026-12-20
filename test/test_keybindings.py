@@ -661,7 +661,7 @@ class DocumentedKeyBindingsTest(MComixTest):
         'Edit bookmarks': 'edit_bookmarks',
         'Minimize window': 'minimize',
         'Quit program': 'quit',
-        'Save and quit': 'save_and_quit',
+        'Quit and resume later': 'save_and_quit',
     }
 
     #: How the page writes each modifier.
