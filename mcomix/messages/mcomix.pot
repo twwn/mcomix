@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:22+0100\n"
+"POT-Creation-Date: 2026-12-21 00:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -537,7 +537,7 @@ msgstr ""
 #: mcomix/message_dialog.py:67 mcomix/message_dialog.py:69
 #: mcomix/message_dialog.py:72 mcomix/message_dialog.py:74
 #: mcomix/message_dialog.py:76 mcomix/message_dialog.py:78
-#: mcomix/message_dialog.py:314 mcomix/pageselect.py:61 mcomix/printing.py:308
+#: mcomix/message_dialog.py:317 mcomix/pageselect.py:61 mcomix/printing.py:308
 #: mcomix/save_progress.py:131 mcomix/shrink_dialog.py:166
 #: mcomix/shrink_dialog.py:356 mcomix/shrink_dialog.py:428
 #: mcomix/webp_dialog.py:156 mcomix/library/duplicates_dialog.py:329
@@ -1598,8 +1598,8 @@ msgstr ""
 msgid "Keep its bookmarks"
 msgstr ""
 
-#: mcomix/message_dialog.py:213
-msgid "Do not ask again."
+#: mcomix/message_dialog.py:216
+msgid "Do not _ask again"
 msgstr ""
 
 #: mcomix/move_menu.py:116

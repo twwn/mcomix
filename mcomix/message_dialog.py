@@ -210,7 +210,10 @@ class MessageDialog(Dialog):
         #: List of response IDs that should be remembered
         self.choices: list[int] = []
 
-        self.remember_checkbox = Gtk.CheckButton(label=_('Do not ask again.'))
+        # A label, not a sentence, so no full stop; A is free in every
+        # prompt that shows it, which test_messages checks.
+        self.remember_checkbox = Gtk.CheckButton.new_with_mnemonic(
+            _('Do not _ask again'))
         self.remember_checkbox.set_visible(False)
         self.remember_checkbox.set_can_focus(False)
         area.append(self.remember_checkbox)

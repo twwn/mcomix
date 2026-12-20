@@ -408,6 +408,15 @@ class MessageDialogTest(MComixTest):
         self.assertFalse(self._build().remember_checkbox.get_visible())
         self.assertTrue(self._remembering().remember_checkbox.get_visible())
 
+    def test_the_tick_answers_to_alt_a(self):
+        """It takes no focus, so that Tab goes from button to button;
+        its access key is how the keyboard reaches it."""
+        tick = self._remembering().remember_checkbox
+        self.assertEqual('Do not _ask again', tick.get_label())
+        self.assertTrue(tick.get_use_underline())
+        tick.mnemonic_activate(False)
+        self.assertTrue(tick.get_active())
+
     def test_an_answer_that_was_remembered_is_given_without_asking(self):
         prefs['stored dialog choices'][self._PROMPT] = int(Response.OK)
         built = self._remembering()
