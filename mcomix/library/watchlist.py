@@ -3,15 +3,16 @@
 A list of the watched directories, one row each, with the collection
 what turns up there is filed in and whether subdirectories are walked
 as well.  Both of those are edited in place and write straight to the
-watchlist table, and the Remove button follows the selection.  The
-checkbox below them is the "scan on startup" preference, and Scan now
+watchlist table, and the Remove button follows the selection.  Below
+it, the folders inside the watched ones that the scans pass over, with
+Exclude and Include.  The checkbox below them is the "scan on startup" preference, and Scan now
 starts by hand the same search that preference runs when the library
 opens, without closing the dialog - as does closing it after a change.
 It is offered only while there is a directory to scan.
 """
 
 import os
-from gi.repository import Gdk, Gio, Gtk, GLib
+from gi.repository import Gdk, Gio, Gtk, GLib, Pango
 
 from mcomix.library import backend_types
 from mcomix.dialog import Dialog
@@ -81,6 +82,42 @@ class WatchListDialog(Dialog):
         widgets.pack(main_box, button_box, False, False, 0)
         widgets.pack(self.get_content_area(), main_box, True, True, 0)
 
+        # The folders inside the watched ones that the scans pass over,
+        # laid out as the watched ones are.
+        heading = Gtk.Label(label=_('Excluded folders'), xalign=0,
+                            margin_top=8, margin_start=2)
+        heading.add_css_class('heading')
+        widgets.pack(self.get_content_area(), heading, False, False, 2)
+        self._excluded = column_list.ColumnListView()
+        # Cut in the middle: the last folders tell one from the other.
+        self._excluded.add_text_column(
+            _("Folder"), 'directory', expand=True,
+            ellipsize=Pango.EllipsizeMode.MIDDLE)
+        self.connect_while_open(self._excluded.selection, 'selection-changed',
+                                self._excluded_selected)
+        keys = Gtk.EventControllerKey()
+        keys.connect('key-pressed', self._excluded_key_pressed)
+        self._excluded.add_controller(keys)
+        exclude_button = Gtk.Button.new_with_mnemonic(_('_Exclude…'))
+        exclude_button.connect('clicked', self._exclude_cb)
+        self._include_button = Gtk.Button.new_with_mnemonic(_('_Include'))
+        self._include_button.set_sensitive(False)
+        self._include_button.connect('clicked', self._include_cb)
+        excluded_buttons = Gtk.Box.new(Gtk.Orientation.VERTICAL, 0)
+        widgets.pack(excluded_buttons, exclude_button, False, False, 0)
+        widgets.pack(excluded_buttons, self._include_button, False, False, 2)
+        # Both lists end at one edge.
+        buttons = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL)
+        buttons.add_widget(button_box)
+        buttons.add_widget(excluded_buttons)
+        excluded_box = Gtk.Box.new(Gtk.Orientation.HORIZONTAL, 0)
+        excluded_scroll = Gtk.ScrolledWindow()
+        excluded_scroll.set_child(self._excluded)
+        widgets.pack(excluded_box, excluded_scroll, True, True, 2)
+        widgets.pack(excluded_box, excluded_buttons, False, False, 0)
+        widgets.pack(self.get_content_area(), excluded_box, True, True, 0)
+        self._fill_excluded()
+
         auto_checkbox = Gtk.CheckButton(
             label=_('Automatically scan for new books when library is _opened'),
             use_underline=True)
@@ -93,7 +130,7 @@ class WatchListDialog(Dialog):
         # button that _fill_model() turns on and off with the list.
         self._fill_model()
 
-        self.set_default_size(475, 350)
+        self.set_default_size(475, 480)
         self.connect('response', self._response_cb)
         self.set_visible(True)
 
@@ -235,6 +272,65 @@ class WatchListDialog(Dialog):
         entry.remove()
         self._list.remove_row(row)
         self._update_scan_button()
+
+    def _fill_excluded(self) -> None:
+        """List the folders the scans pass over, from the database."""
+        self._excluded.set_rows(
+            column_list.Row(directory=path)
+            for path in self.library.backend.watchlist.get_left_out())
+
+    def _exclude_cb(self, button: Gtk.Button, *args: object) -> None:
+        """Ask for folders for the scans to pass over, starting in the
+        selected watched folder, or else the first: what is excluded
+        lies inside one."""
+        chooser = Gtk.FileDialog(modal=True)
+        row = self._list.get_selected_row() or self._list.get_row(0)
+        if row is not None and os.path.isdir(row.directory):
+            chooser.set_initial_folder(Gio.File.new_for_path(row.directory))
+        chooser.select_multiple_folders(self, None, self._exclusions_chosen)
+
+    def _exclusions_chosen(self, chooser: Gtk.FileDialog,
+                           result: Gio.AsyncResult) -> None:
+        """Exclude the folders the file chooser came back with."""
+        try:
+            chosen = chooser.select_multiple_folders_finish(result)
+        except GLib.Error:
+            return
+        folders = [] if chosen is None else [
+            cast(Gio.File, folder).get_path() or "" for folder in chosen]
+        excluded = False
+        for folder in folders:
+            if os.path.isdir(folder):
+                self.library.backend.watchlist.leave_out(folder)
+                excluded = True
+        if excluded:
+            self._fill_excluded()
+            # The folders watched for books arriving change too.
+            self._changed = True
+
+    def _include_cb(self, button: Gtk.Button, *args: object) -> None:
+        """Have the scans look in the selected excluded folder again."""
+        row = self._excluded.get_selected_row()
+        if row is None:
+            return
+        self.library.backend.watchlist.put_back(row.directory)
+        self._excluded.remove_row(row)
+        # Its books are found by the scan the dialog's closing starts.
+        self._changed = True
+
+    def _excluded_key_pressed(self, controller: Gtk.EventControllerKey,
+                              keyval: int, keycode: int,
+                              state: Gdk.ModifierType) -> bool:
+        if keyval in (Gdk.KEY_Delete, Gdk.KEY_KP_Delete):
+            self._include_cb(self._include_button)
+            return Gdk.EVENT_STOP
+        return Gdk.EVENT_PROPAGATE
+
+    def _excluded_selected(self, selection: Gtk.SelectionModel,
+                           *args: object) -> None:
+        """Offer Include while an excluded folder is selected."""
+        self._include_button.set_sensitive(
+            bool(self._excluded.get_selected_positions()))
 
     def _key_pressed(self, controller: Gtk.EventControllerKey,
                      keyval: int, keycode: int,

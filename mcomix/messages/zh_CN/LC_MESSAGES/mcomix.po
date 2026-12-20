@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:11+0100\n"
+"POT-Creation-Date: 2026-12-20 22:06+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -3642,6 +3642,15 @@ msgstr "立即扫描(_S)"
 
 msgid "With subfolders"
 msgstr "包含子目录"
+
+msgid "Excluded folders"
+msgstr "排除的目录"
+
+msgid "_Exclude…"
+msgstr "排除(_E)…"
+
+msgid "_Include"
+msgstr "包含(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "当打开收藏库时自动扫描新书(_O)"

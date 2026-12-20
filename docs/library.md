@@ -103,7 +103,7 @@ A folder moved or renamed outside MComix leaves its books without their files.
 
 - Every book the library holds under the old folder follows, at any depth, whichever collection it is in.
 - The books keep their collections, covers, bookmarks, the page they were left at, and the pages skipped, shown alone or turned.
-- Watched folders under the old folder follow too.
+- Watched and excluded folders under the old folder follow too.
 - Where the missing books share one folder and no book in it is left, that folder is filled in.
 - A book the library already holds at the new place stays where it was.
 
@@ -312,6 +312,8 @@ Trash folders among the subfolders are passed over.
 
 - "Add…" puts folders on the list: several selected together in the folder dialog are all added.
 - "Remove", or Delete, takes the selected folder off the list. Its books stay in the library.
+- Under "Excluded folders", "Exclude…" names folders inside the watched ones for the search to pass over, with everything under them. The folder dialog starts in the selected watched folder. "Include", or Delete, has the search look there again. Books already added from an excluded folder stay.
+- A watched folder inside an excluded one is still searched. Excluding it from the folder above, and watching it into a collection of its own, files its books there alone.
 - "Scan now" searches at once. Closing an edited list searches too.
 - A book that has been read, and so is in "Recent" alone, is filed in the folder's collection by the next search. A folder watched into no collection leaves it as it is.
 

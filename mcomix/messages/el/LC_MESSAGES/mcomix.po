@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:11+0100\n"
+"POT-Creation-Date: 2026-12-20 22:06+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -4316,6 +4316,15 @@ msgstr "_Σάρωση τώρα"
 
 msgid "With subfolders"
 msgstr "Με τους υποκαταλόγους"
+
+msgid "Excluded folders"
+msgstr "Εξαιρούμενοι κατάλογοι"
+
+msgid "_Exclude…"
+msgstr "_Εξαίρεση…"
+
+msgid "_Include"
+msgstr "Συ_μπερίληψη"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"

@@ -646,7 +646,9 @@ class ColumnListView(widgets.Selecting, widgets.DragReorderable,
                         sort_key: "Callable[[Row], tools.SupportsLessThan] | None" = None,
                         markup: bool = False,
                         width_chars: int = -1,
-                        max_width_chars: int = -1) -> Gtk.ColumnViewColumn:
+                        max_width_chars: int = -1,
+                        ellipsize: Pango.EllipsizeMode = Pango.EllipsizeMode.END
+                        ) -> Gtk.ColumnViewColumn:
         """Show <attr> of each row as text under the heading <title>.
 
         <text> reads the text off the row itself where it is not the
@@ -658,12 +660,16 @@ class ColumnListView(widgets.Selecting, widgets.DragReorderable,
         reading wants and one that only has to fit its heading does not.
         <max_width_chars> is how wide it asks to be drawn at most, which
         bounds what one long entry can take from the columns beside it.
+        <ellipsize> is where text too long for the column is cut: a
+        path, whose last folders are what tells it from the others,
+        wants it cut in the middle.
         """
         if text is None:
             def text(row: Row, attr: str = attr) -> str:
                 return str(getattr(row, attr, ''))
 
         def bind(cell: _TextCell, row: Row) -> None:
+            cell.set_ellipsize(ellipsize)
             cell.set_width_chars(width_chars)
             cell.set_max_width_chars(max_width_chars)
             if markup:

@@ -187,6 +187,51 @@ class WatchListDialogTest(MComixTest):
                          self._directories())
         self.assertTrue(self.dialog._changed)
 
+    def _excluded(self):
+        return [row.directory for row in self.dialog._excluded.each_row()]
+
+    def test_folders_excluded_are_listed_and_included_again(self):
+        """There was no keeping a subfolder of a watched folder out of
+        the scans but watching each of the others instead."""
+        folders = [os.path.join(self.watched[0], name) for name in ('a', 'b')]
+        for folder in folders:
+            os.makedirs(folder)
+        self.dialog._list.select_only(1)
+        with unittest.mock.patch.object(Gtk, 'FileDialog') as chooser:
+            self.dialog._exclude_cb(None)
+        # It starts in the selected watched folder.
+        self.assertEqual(
+            self.watched[1],
+            chooser.return_value.set_initial_folder.call_args[0][0].get_path())
+        chooser.return_value.select_multiple_folders.assert_called_once_with(
+            self.dialog, None, self.dialog._exclusions_chosen)
+        self.dialog._exclusions_chosen(FolderDialogStub(
+            folders + [os.path.join(self.tmp_dir, 'not-there')]), None)
+        self.assertEqual(folders, self._excluded())
+        self.assertEqual(folders, self.backend.watchlist.get_left_out())
+        self.assertTrue(self.dialog._changed)
+        self.dialog._changed = False
+        # Include follows the selection; Delete does as it does.
+        self.assertFalse(self.dialog._include_button.get_sensitive())
+        self.dialog._excluded.select_only(0)
+        self.assertTrue(self.dialog._include_button.get_sensitive())
+        self.dialog._include_cb(None)
+        self.assertEqual(folders[1:], self._excluded())
+        self.assertTrue(self.dialog._changed)
+        self.dialog._excluded.select_only(0)
+        for controller in self.dialog._excluded.observe_controllers():
+            if isinstance(controller, Gtk.EventControllerKey):
+                controller.emit('key-pressed', Gdk.KEY_Delete, 0, 0)
+        self.assertEqual([], self._excluded())
+        self.assertEqual([], self.backend.watchlist.get_left_out())
+
+    def test_the_excluded_folders_are_listed_when_it_opens(self):
+        folder = os.path.join(self.watched[0], 'Scans')
+        self.backend.watchlist.leave_out(folder)
+        self.dialog.destroy()
+        self.dialog = watchlist.WatchListDialog(self.library)
+        self.assertEqual([folder], self._excluded())
+
     def test_a_dismissed_chooser_or_a_path_that_is_no_folder_adds_nothing(self):
         before = self._directories()
         self.dialog._directories_chosen(FolderDialogStub(None), None)

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:11+0100\n"
+"POT-Creation-Date: 2026-12-20 22:06+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -3739,7 +3739,8 @@ msgid "_Watched folders…"
 msgstr "Directorios _vixiados…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
-msgstr "Arrastra portadas sobre o seu nome na lista, ou solta aquí os ficheiros."
+msgstr ""
+"Arrastra portadas sobre o seu nome na lista, ou solta aquí os ficheiros."
 
 msgid "_Show all books"
 msgstr "_Amosar todos os libros"
@@ -3811,6 +3812,15 @@ msgstr "E_xaminar agora"
 
 msgid "With subfolders"
 msgstr "Con subdirectorios"
+
+msgid "Excluded folders"
+msgstr "Directorios excluídos"
+
+msgid "_Exclude…"
+msgstr "_Excluír…"
+
+msgid "_Include"
+msgstr "_Incluír"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Buscar automaticamente libros novos ao _abrir a biblioteca"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:11+0100\n"
+"POT-Creation-Date: 2026-12-20 22:06+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -3635,7 +3635,8 @@ msgid "_Watched folders…"
 msgstr "감시 중인 디렉토리(_W)…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
-msgstr "커버를 목록의 모음집 이름으로 끌어다 놓거나, 파일을 여기에 끌어다 놓으세요."
+msgstr ""
+"커버를 목록의 모음집 이름으로 끌어다 놓거나, 파일을 여기에 끌어다 놓으세요."
 
 msgid "_Show all books"
 msgstr "모든 책 표시(_S)"
@@ -3706,6 +3707,15 @@ msgstr "지금 검색(_S)"
 
 msgid "With subfolders"
 msgstr "하위 디렉토리 포함"
+
+msgid "Excluded folders"
+msgstr "제외된 디렉토리"
+
+msgid "_Exclude…"
+msgstr "제외(_E)…"
+
+msgid "_Include"
+msgstr "포함(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"

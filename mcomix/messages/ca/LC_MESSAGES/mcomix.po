@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:11+0100\n"
+"POT-Creation-Date: 2026-12-20 22:06+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -4271,7 +4271,8 @@ msgid "_Watched folders…"
 msgstr "Directoris _vigilats…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
-msgstr "Arrossega cobertes sobre el seu nom a la llista, o deixa anar fitxers aquí."
+msgstr ""
+"Arrossega cobertes sobre el seu nom a la llista, o deixa anar fitxers aquí."
 
 msgid "_Show all books"
 msgstr "_Mostra tots els llibres"
@@ -4346,6 +4347,15 @@ msgstr "_Explora ara"
 
 msgid "With subfolders"
 msgstr "Amb subdirectoris"
+
+msgid "Excluded folders"
+msgstr "Directoris exclosos"
+
+msgid "_Exclude…"
+msgstr "E_xclou…"
+
+msgid "_Include"
+msgstr "_Inclou"
 
 #
 # File: src/filechooser.py, line: 195

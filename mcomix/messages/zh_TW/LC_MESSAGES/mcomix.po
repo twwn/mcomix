@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:11+0100\n"
+"POT-Creation-Date: 2026-12-20 22:06+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -3628,6 +3628,15 @@ msgstr "立即掃描(_S)"
 
 msgid "With subfolders"
 msgstr "含子目錄"
+
+msgid "Excluded folders"
+msgstr "排除的目錄"
+
+msgid "_Exclude…"
+msgstr "排除(_E)…"
+
+msgid "_Include"
+msgstr "納入(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"

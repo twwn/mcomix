@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:11+0100\n"
+"POT-Creation-Date: 2026-12-20 22:06+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -3808,7 +3808,9 @@ msgid "_Watched folders…"
 msgstr "Répertoires _surveillés…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
-msgstr "Faites glisser des couvertures sur son nom dans la liste, ou déposez des fichiers ici."
+msgstr ""
+"Faites glisser des couvertures sur son nom dans la liste, ou déposez des "
+"fichiers ici."
 
 msgid "_Show all books"
 msgstr "_Afficher tous les livres"
@@ -3883,6 +3885,15 @@ msgstr "_Rechercher maintenant"
 
 msgid "With subfolders"
 msgstr "Inclure les sous-dossiers"
+
+msgid "Excluded folders"
+msgstr "Répertoires exclus"
+
+msgid "_Exclude…"
+msgstr "E_xclure…"
+
+msgid "_Include"
+msgstr "_Inclure"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""

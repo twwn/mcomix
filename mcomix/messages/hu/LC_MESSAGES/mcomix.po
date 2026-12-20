@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:11+0100\n"
+"POT-Creation-Date: 2026-12-20 22:06+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -3772,7 +3772,8 @@ msgid "_Watched folders…"
 msgstr "_Figyelt mappák…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
-msgstr "Húzd a borítókat a gyűjtemény nevére a listában, vagy húzd ide a fájlokat."
+msgstr ""
+"Húzd a borítókat a gyűjtemény nevére a listában, vagy húzd ide a fájlokat."
 
 msgid "_Show all books"
 msgstr "_Minden könyv megjelenítése"
@@ -3844,6 +3845,15 @@ msgstr "_Keresés most"
 
 msgid "With subfolders"
 msgstr "Almappákkal együtt"
+
+msgid "Excluded folders"
+msgstr "Kizárt mappák"
+
+msgid "_Exclude…"
+msgstr "Ki_zárás…"
+
+msgid "_Include"
+msgstr "_Visszavétel"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"

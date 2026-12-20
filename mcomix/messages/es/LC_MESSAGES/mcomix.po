@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:11+0100\n"
+"POT-Creation-Date: 2026-12-20 22:06+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -4348,6 +4348,15 @@ msgstr "E_scanear ahora"
 
 msgid "With subfolders"
 msgstr "Con subcarpetas"
+
+msgid "Excluded folders"
+msgstr "Carpetas excluidas"
+
+msgid "_Exclude…"
+msgstr "E_xcluir…"
+
+msgid "_Include"
+msgstr "_Incluir"
 
 #
 # File: src/filechooser.py, line: 195

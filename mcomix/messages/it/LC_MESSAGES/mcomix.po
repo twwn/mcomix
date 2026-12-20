@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:11+0100\n"
+"POT-Creation-Date: 2026-12-20 22:06+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -3793,7 +3793,8 @@ msgid "_Watched folders…"
 msgstr "Cartelle _sorvegliate…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
-msgstr "Trascina le copertine sul suo nome nell'elenco, oppure trascina qui i file."
+msgstr ""
+"Trascina le copertine sul suo nome nell'elenco, oppure trascina qui i file."
 
 msgid "_Show all books"
 msgstr "_Mostra tutti i libri"
@@ -3866,6 +3867,15 @@ msgstr "Cerca ade_sso"
 
 msgid "With subfolders"
 msgstr "Con le sottodirectory"
+
+msgid "Excluded folders"
+msgstr "Cartelle escluse"
+
+msgid "_Exclude…"
+msgstr "_Escludi…"
+
+msgid "_Include"
+msgstr "_Includi"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"

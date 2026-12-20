@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:11+0100\n"
+"POT-Creation-Date: 2026-12-20 22:06+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -4369,6 +4369,15 @@ msgstr "_Pretraži sada"
 
 msgid "With subfolders"
 msgstr "S poddirektorijima"
+
+msgid "Excluded folders"
+msgstr "Izuzeti direktoriji"
+
+msgid "_Exclude…"
+msgstr "_Izuzmi…"
+
+msgid "_Include"
+msgstr "U_ključi"
 
 #
 # File: src/filechooser.py, line: 195

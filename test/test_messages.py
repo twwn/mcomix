@@ -419,6 +419,7 @@ class DialogMnemonicTest(MComixTest):
         'library, empty': (('library, empty', '_Open…'), '_Add…',
                            '_Watched folders…'),
         'watch list': ('_Scan now', '_Close', '_Add', '_Remove',
+                       '_Exclude…', '_Include',
                        'Automatically scan for new books when library is'
                        ' _opened'),
         'preferences, shortcuts tab': ('_Close', '_Reset keys'),
