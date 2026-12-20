@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:35+0100\n"
+"POT-Creation-Date: 2026-12-20 17:37+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -786,6 +786,13 @@ msgstr "چرخش خودکار بر پایهٔ بلندا"
 # File: src/bookmark.py, line: 229
 msgid "External commands"
 msgstr "فرمان‌های بیرونی"
+
+#. TRANSLATORS: Said under the list of keyboard shortcuts
+#. when a key was given to one function and so taken off
+#. another: the key, then the other function's name.
+#, python-format
+msgid "%(key)s was taken from \"%(action)s\"."
+msgstr "%(key)s از «%(action)s» گرفته شد."
 
 #
 # File: src/ui.py, line: 284

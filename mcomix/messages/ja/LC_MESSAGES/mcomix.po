@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:35+0100\n"
+"POT-Creation-Date: 2026-12-20 17:37+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -682,6 +682,13 @@ msgstr "高さに応じて自動回転"
 
 msgid "External commands"
 msgstr "外部コマンド"
+
+#. TRANSLATORS: Said under the list of keyboard shortcuts
+#. when a key was given to one function and so taken off
+#. another: the key, then the other function's name.
+#, python-format
+msgid "%(key)s was taken from \"%(action)s\"."
+msgstr "%(key)s を「%(action)s」から外しました。"
 
 msgid "Previous page"
 msgstr "前のページ"

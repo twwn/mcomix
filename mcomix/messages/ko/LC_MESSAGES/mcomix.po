@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:35+0100\n"
+"POT-Creation-Date: 2026-12-20 17:37+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -677,6 +677,13 @@ msgstr "세로 길이에 따라 자동 회전"
 
 msgid "External commands"
 msgstr "외부 명령"
+
+#. TRANSLATORS: Said under the list of keyboard shortcuts
+#. when a key was given to one function and so taken off
+#. another: the key, then the other function's name.
+#, python-format
+msgid "%(key)s was taken from \"%(action)s\"."
+msgstr "%(key)s 키를 \"%(action)s\"에서 가져왔습니다."
 
 msgid "Previous page"
 msgstr "이전 페이지"

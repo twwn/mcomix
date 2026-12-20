@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:35+0100\n"
+"POT-Creation-Date: 2026-12-20 17:37+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -691,6 +691,13 @@ msgstr "סיבוב אוטומטי לפי גובה"
 
 msgid "External commands"
 msgstr "פקודות חיצוניות"
+
+#. TRANSLATORS: Said under the list of keyboard shortcuts
+#. when a key was given to one function and so taken off
+#. another: the key, then the other function's name.
+#, python-format
+msgid "%(key)s was taken from \"%(action)s\"."
+msgstr "%(key)s נלקח מ„%(action)s”."
 
 msgid "Previous page"
 msgstr "עמוד קודם"

@@ -68,6 +68,12 @@ class KeybindingEditorWindow(Gtk.Box, widgets.Releasable):
         scrolled = Gtk.ScrolledWindow(child=self._list, vexpand=True)
         scrolled.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.ALWAYS)
         self.append(scrolled)
+        # A key given to one function comes off the one that had it,
+        # which may be far down the list or hidden by the search: this
+        # says which, until the next change.
+        self.taken = Gtk.Label(xalign=0, wrap=True, visible=False,
+                               css_classes=['dim-label'])
+        self.append(self.taken)
 
     def _offer_reset(self) -> None:
         """Give an action's row a menu, by a right click or the Menu
@@ -232,6 +238,7 @@ class KeybindingEditorWindow(Gtk.Box, widgets.Releasable):
             if row.action is None:
                 # A group heading has no shortcut to rebind.
                 return
+            self.taken.set_visible(False)
             if accelerator is None:
                 self._clear_accel(row, column)
             else:
@@ -256,6 +263,14 @@ class KeybindingEditorWindow(Gtk.Box, widgets.Releasable):
             affected = self.action_rows[affected_action]
             self._take_accel_from(affected, new_accel)
             affected.changed()
+            self.taken.set_text(
+                # TRANSLATORS: Said under the list of keyboard shortcuts
+                # when a key was given to one function and so taken off
+                # another: the key, then the other function's name.
+                _('%(key)s was taken from "%(action)s".') % {
+                    'key': column_list.accelerator_label(new_accel),
+                    'action': affected.title})
+            self.taken.set_visible(True)
 
         # updating the accelerator shown against the action in the menu
         bindings = self.keymanager.get_bindings_for_action(row.action)

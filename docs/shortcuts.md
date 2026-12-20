@@ -150,7 +150,7 @@ Edit | Undo all, Put back pages picked out (Escape also puts them back)
 
 - The preferences' Shortcuts tab lists every function by group, with a column per key. The groups follow the menu bar, File first, and are open. The field above the list narrows it to the functions whose name or key holds what you type.
 - Click a key and press the new combination. Backspace or Delete clears it; Escape keeps it. With SHIFT, CTRL or ALT, these keys are bound like any other.
-- A combination belongs to one function only: giving it to one takes it off any other.
+- A combination belongs to one function only: giving it to one takes it off any other, and the line under the list says which.
 - A function's right-click menu (or the Menu key) has "Reset to default keys", which gives that function its own keys back and takes them off any other. "Reset keys" under the list does it for every function, once asked.
 - The bindings live as JSON in `keybindings.conf`, in MComix' [settings folder](troubleshooting.md#settings-and-data). MComix rewrites it on every change and on quitting, so edit it by hand only while MComix is closed.
 - A file MComix cannot read is renamed `keybindings.conf.broken`, and the default keys are used.

@@ -203,6 +203,22 @@ class KeybindingEditorTest(MComixTest):
         self.assertEqual(self._row(self.ACTION).key1, '<Control>p')
         self.assertEqual(self._row(self.OTHER).key0, '')
 
+    def test_a_key_taken_from_another_function_is_said(self):
+        """A key given to one function came off another without a word,
+        and that one may be far down the list or hidden by the search:
+        the line under the list names the key and the function, until
+        the next change."""
+        self.assertFalse(self.editor.taken.get_visible())
+        self.editor._rebound(0)(self._row(self.ACTION), '<Control>p')
+        self.assertTrue(self.editor.taken.get_visible())
+        self.assertEqual(
+            '%s was taken from "%s".' % (
+                column_list.accelerator_label('<Control>p'),
+                keybindings.BINDING_INFO[self.OTHER]['title']),
+            self.editor.taken.get_text())
+        self.editor._rebound(1)(self._row(self.ACTION), '<Control>q')
+        self.assertFalse(self.editor.taken.get_visible())
+
     def test_binding_a_shortcut_the_action_already_has_elsewhere_moves_it(self):
         self.editor._rebound(1)(self._row(self.ACTION), '<Control>n')
         self.assertEqual(self._row(self.ACTION).key1, '<Control>n')
