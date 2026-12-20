@@ -597,6 +597,40 @@ class _ThumbnailViewBase(widgets.Releasable):
 
     # -- The entries themselves -------------------------------------------
 
+    def _focus_after_layout(self, item: ThumbnailItem) -> None:
+        """Give <item> the focus once the view has been laid out again.
+
+        Not from the idle queue: an idle can run before the next frame
+        lays the view out, and the cell it focuses is then one that has
+        not been moved to where it will be drawn yet - GTK scrolls a row
+        up or down to show it.  After the frame has been painted, the
+        cells are where the reader sees them.
+        """
+        clock = cast(Gtk.Widget, self).get_frame_clock()
+        if clock is None:
+            # Not on screen, so there is no layout to wait for.
+            GLib.idle_add(self._focus_entry, item)
+            return
+        handler = 0
+
+        def painted(clock: Gdk.FrameClock) -> None:
+            clock.disconnect(handler)
+            self._focus_entry(item)
+
+        handler = clock.connect('after-paint', painted)
+        clock.request_phase(Gdk.FrameClockPhase.LAYOUT)
+
+    def _focus_entry(self, item: ThumbnailItem) -> bool:
+        """Give the keyboard focus to the cell showing <item>, if one is."""
+        for cell in self._each_cell():
+            parent = cell.get_parent()
+            if (parent is not None and 0 <= cell.position
+                    < self.store.get_n_items()
+                    and self.store.get_item(cell.position) is item):
+                parent.grab_focus()
+                break
+        return GLib.SOURCE_REMOVE
+
     def set_items(self, items: Iterable[ThumbnailItem]) -> None:
         """Show <items>, replacing whatever was there.
 
@@ -615,7 +649,19 @@ class _ThumbnailViewBase(widgets.Releasable):
         # are bound from inside it, and a stopped view turns away every
         # thumbnail those cells ask for.
         self._updates_stopped = False
+        # The splice takes the focused entry out of the model, which
+        # left the focus on a list item no longer in the view: the
+        # archive editor's keys, Delete and the arrows among them, then
+        # went to the window.  As move_items() does, the focus is let go
+        # of first and given back, after the layout, to the entry now in
+        # the place it was in.
+        focused = self.focused_position()
+        root = cast(Gtk.Widget, self).get_root()
+        if focused >= 0 and root is not None:
+            root.set_focus(None)
         self.store.splice(0, self.store.get_n_items(), items)
+        if focused >= 0 and items:
+            self._focus_after_layout(items[min(focused, len(items) - 1)])
         # An entry that was on show before and is again keeps its cell,
         # and GTK does not bind it again: what it was waiting for is
         # asked for here, and its place is read anew.
@@ -1237,40 +1283,6 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         if self.reordered is not None:
             self.reordered()
         return True
-
-    def _focus_after_layout(self, item: ThumbnailItem) -> None:
-        """Give <item> the focus once the view has been laid out again.
-
-        Not from the idle queue: an idle can run before the next frame
-        lays the view out, and the cell it focuses is then one that has
-        not been moved to where it will be drawn yet - GTK scrolls a row
-        up or down to show it.  After the frame has been painted, the
-        cells are where the reader sees them.
-        """
-        clock = self.get_frame_clock()
-        if clock is None:
-            # Not on screen, so there is no layout to wait for.
-            GLib.idle_add(self._focus_entry, item)
-            return
-        handler = 0
-
-        def painted(clock: Gdk.FrameClock) -> None:
-            clock.disconnect(handler)
-            self._focus_entry(item)
-
-        handler = clock.connect('after-paint', painted)
-        clock.request_phase(Gdk.FrameClockPhase.LAYOUT)
-
-    def _focus_entry(self, item: ThumbnailItem) -> bool:
-        """Give the keyboard focus to the cell showing <item>, if one is."""
-        for cell in self._each_cell():
-            parent = cell.get_parent()
-            if (parent is not None and 0 <= cell.position
-                    < self.store.get_n_items()
-                    and self.store.get_item(cell.position) is item):
-                parent.grab_focus()
-                break
-        return GLib.SOURCE_REMOVE
 
     # -- Selection --------------------------------------------------------
 

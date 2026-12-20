@@ -1099,6 +1099,20 @@ class EditArchiveTest(MComixTest):
                         'the double click lost the change')
         self.assertEqual([], prompts_over(self.window))
 
+    def test_the_focus_stays_among_the_pages_after_a_removal(self):
+        """The page removed held the keyboard focus, which stayed on a
+        list item no longer shown: the next Delete or arrow key went to
+        the window rather than the editor."""
+        self._load()
+        area = self.panel._image_area
+        area._grid.select_and_focus(1)
+        pump()
+        self.assertEqual(1, area._grid.focused_position())
+        area._remove_pages()
+        self.assertTrue(wait_for(lambda: area._grid.focused_position() == 1))
+        self.assertTrue(self.window.panel_has_keyboard())
+        self.assertEqual([1], area._grid.get_selected_positions())
+
     def _enter_on(self, position):
         """Focus the page at <position> and press Enter on it, as the
         grid's key controller answers it; returns what it answered."""
