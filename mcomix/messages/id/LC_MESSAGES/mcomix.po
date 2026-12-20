@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:06+0100\n"
+"POT-Creation-Date: 2026-12-20 21:11+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -4215,6 +4215,18 @@ msgstr "B_uka…"
 
 msgid "_Watched folders…"
 msgstr "Direktori yang _dipantau…"
+
+msgid "Drag covers onto its name in the list, or drop files here."
+msgstr "Seret sampul ke namanya di daftar, atau seret berkas ke sini."
+
+msgid "_Show all books"
+msgstr "_Tampilkan semua buku"
+
+msgid "No books match"
+msgstr "Tidak ada buku yang cocok"
+
+msgid "No books in this collection"
+msgstr "Tidak ada buku di koleksi ini"
 
 msgctxt "reading state"
 msgid "All"

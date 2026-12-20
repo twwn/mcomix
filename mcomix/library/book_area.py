@@ -821,6 +821,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # box speaks for the books on show.
         self._library.update_info(
             self._covers.get_selected_positions())
+        # The page over an empty place says why, by the collection and
+        # the search shown, which changed with no cover in or out.
+        self._library.show_no_covers_page()
 
     def _focus_again(self) -> None:
         """Give the covers, drawn anew while they had the focus, a cover
@@ -903,6 +906,10 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         positions = self._library.backend.get_book_positions(collection)
         for item in items:
             item.position = positions.get(item.uid)
+
+    def covers_store(self) -> "Gio.ListStore[thumbnail_list.ThumbnailItem]":
+        """The model of the covers on show."""
+        return self._covers.store
 
     def stop_update(self) -> None:
         """Signal that the updating of book covers should stop."""

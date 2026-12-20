@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:06+0100\n"
+"POT-Creation-Date: 2026-12-20 21:11+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -3774,6 +3774,18 @@ msgstr "_Відкрити…"
 
 msgid "_Watched folders…"
 msgstr "Відстежувані _каталоги…"
+
+msgid "Drag covers onto its name in the list, or drop files here."
+msgstr "Перетягніть обкладинки на її назву в списку або перетягніть файли сюди."
+
+msgid "_Show all books"
+msgstr "_Показати всі книжки"
+
+msgid "No books match"
+msgstr "Немає відповідних книжок"
+
+msgid "No books in this collection"
+msgstr "У цій збірці немає книжок"
 
 msgctxt "reading state"
 msgid "All"

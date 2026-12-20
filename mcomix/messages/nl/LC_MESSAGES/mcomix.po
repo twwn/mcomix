@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:06+0100\n"
+"POT-Creation-Date: 2026-12-20 21:11+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -4220,6 +4220,18 @@ msgstr "_Openen…"
 
 msgid "_Watched folders…"
 msgstr "_Gevolgde mappen…"
+
+msgid "Drag covers onto its name in the list, or drop files here."
+msgstr "Sleep omslagen naar de naam in de lijst, of sleep bestanden hierheen."
+
+msgid "_Show all books"
+msgstr "_Alle boeken tonen"
+
+msgid "No books match"
+msgstr "Geen boeken komen overeen"
+
+msgid "No books in this collection"
+msgstr "Geen boeken in deze collectie"
 
 msgctxt "reading state"
 msgid "All"

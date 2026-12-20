@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:06+0100\n"
+"POT-Creation-Date: 2026-12-20 21:11+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -4344,6 +4344,18 @@ msgstr "_Открыть…"
 
 msgid "_Watched folders…"
 msgstr "Отслеживаемые _каталоги…"
+
+msgid "Drag covers onto its name in the list, or drop files here."
+msgstr "Перетащите обложки на её название в списке или перетащите файлы сюда."
+
+msgid "_Show all books"
+msgstr "_Показать все книги"
+
+msgid "No books match"
+msgstr "Подходящих книг нет"
+
+msgid "No books in this collection"
+msgstr "В этой коллекции нет книг"
 
 msgctxt "reading state"
 msgid "All"

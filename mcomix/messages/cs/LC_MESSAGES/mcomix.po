@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:06+0100\n"
+"POT-Creation-Date: 2026-12-20 21:11+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -4265,6 +4265,18 @@ msgstr "_Otevřít…"
 
 msgid "_Watched folders…"
 msgstr "Sledované _adresáře…"
+
+msgid "Drag covers onto its name in the list, or drop files here."
+msgstr "Přetáhněte obálky na její název v seznamu nebo sem přetáhněte soubory."
+
+msgid "_Show all books"
+msgstr "_Zobrazit všechny knihy"
+
+msgid "No books match"
+msgstr "Žádná kniha neodpovídá"
+
+msgid "No books in this collection"
+msgstr "V této sbírce nejsou žádné knihy"
 
 msgctxt "reading state"
 msgid "All"

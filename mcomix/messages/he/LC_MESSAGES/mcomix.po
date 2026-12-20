@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:06+0100\n"
+"POT-Creation-Date: 2026-12-20 21:11+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -3706,6 +3706,18 @@ msgstr "_פתיחה…"
 
 msgid "_Watched folders…"
 msgstr "מדורים _נצפים…"
+
+msgid "Drag covers onto its name in the list, or drop files here."
+msgstr "גרור כריכות אל שמו ברשימה, או שחרר קבצים כאן."
+
+msgid "_Show all books"
+msgstr "_הצג את כל החוברות"
+
+msgid "No books match"
+msgstr "אין חוברות תואמות"
+
+msgid "No books in this collection"
+msgstr "אין חוברות באוסף הזה"
 
 msgctxt "reading state"
 msgid "All"

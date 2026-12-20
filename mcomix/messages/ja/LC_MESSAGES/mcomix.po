@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:06+0100\n"
+"POT-Creation-Date: 2026-12-20 21:11+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -3670,6 +3670,18 @@ msgstr "開く(_O)"
 
 msgid "_Watched folders…"
 msgstr "監視中のディレクトリー(_W)…"
+
+msgid "Drag covers onto its name in the list, or drop files here."
+msgstr "カバーをリストのコレクション名にドラッグするか、ここにファイルをドロップしてください。"
+
+msgid "_Show all books"
+msgstr "全ての本を表示(_S)"
+
+msgid "No books match"
+msgstr "一致する本がありません"
+
+msgid "No books in this collection"
+msgstr "このコレクションに本はありません"
 
 msgctxt "reading state"
 msgid "All"

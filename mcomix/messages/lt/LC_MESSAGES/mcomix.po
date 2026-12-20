@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:06+0100\n"
+"POT-Creation-Date: 2026-12-20 21:11+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -3764,6 +3764,18 @@ msgstr "At_verti…"
 
 msgid "_Watched folders…"
 msgstr "_Stebimi aplankai…"
+
+msgid "Drag covers onto its name in the list, or drop files here."
+msgstr "Nuvilkite viršelius ant jos pavadinimo sąraše arba nuvilkite failus čia."
+
+msgid "_Show all books"
+msgstr "_Rodyti visas knygas"
+
+msgid "No books match"
+msgstr "Nėra tinkamų knygų"
+
+msgid "No books in this collection"
+msgstr "Šioje kolekcijoje nėra knygų"
 
 msgctxt "reading state"
 msgid "All"

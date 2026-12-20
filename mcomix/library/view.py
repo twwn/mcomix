@@ -14,6 +14,7 @@ is doing, is said in the main window's status bar.
 import functools
 import os
 import sqlite3
+import weakref
 from collections.abc import Iterable, Sequence
 from typing import TYPE_CHECKING
 
@@ -44,6 +45,7 @@ from mcomix.library import watchlist
 
 if TYPE_CHECKING:
     from mcomix import main
+    from mcomix import thumbnail_list
 
 _CSS_CLASS = 'mcomix-library'
 #: The class of the message over the covers.
@@ -218,6 +220,11 @@ class LibraryView(page_panel.PagePanel):
         # messages are, away from the search field, and seen in
         # fullscreen, where the status bar is hidden.  It moves nothing.
         overlay.add_overlay(self._message_bar())
+        # What stands in the place of covers when the collection or the
+        # search shows none, while the library holds books.
+        overlay.add_overlay(self._no_covers_page())
+        self.book_area.covers_store().connect(
+            'items-changed', _covers_changed, weakref.ref(self))
 
         self._paned = Gtk.Paned(start_child=self.collection_area,
                                 end_child=overlay,
@@ -358,11 +365,70 @@ class LibraryView(page_panel.PagePanel):
         face.add_controller(files)
         return face
 
+    def _no_covers_page(self) -> Gtk.Widget:
+        """The page over the covers' place while they show none: an empty
+        collection was a blank area, and so was a search that found
+        nothing, with nothing to say whether the library had failed.
+        Centred and as large as it is, so that a drop beside it reaches
+        the covers; one on it adds the files as they would."""
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12,
+                      valign=Gtk.Align.CENTER, halign=Gtk.Align.CENTER,
+                      margin_start=12, margin_end=12, visible=False)
+        self._no_covers_title = Gtk.Label(
+            wrap=True, justify=Gtk.Justification.CENTER,
+            css_classes=['title-2'])
+        box.append(self._no_covers_title)
+        self._no_covers_line = Gtk.Label(
+            label=_('Drag covers onto its name in the list, or drop files'
+                    ' here.'),
+            # One line where the place allows: at forty characters its
+            # last word stood alone on a second.
+            wrap=True, justify=Gtk.Justification.CENTER, max_width_chars=60)
+        box.append(self._no_covers_line)
+        self._show_all_button = Gtk.Button.new_with_mnemonic(
+            _('_Show all books'))
+        self._show_all_button.set_halign(Gtk.Align.CENTER)
+        self._show_all_button.connect('clicked', self._show_all_books)
+        box.append(self._show_all_button)
+        files = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
+        files.connect('drop', self._files_dropped_on_the_empty_library)
+        box.add_controller(files)
+        self._no_covers = box
+        return box
+
+    def show_no_covers_page(self) -> None:
+        """Show the page saying why no cover is shown, while the library
+        holds books and the covers show none: what the search lets
+        through, or else the collection; hide it otherwise."""
+        empty = (self.backend.has_books()
+                 and self.book_area.covers_store().get_n_items() == 0)
+        self._no_covers.set_visible(empty)
+        if not empty:
+            return
+        searching = (self.filter_string is not None
+                     or self.read_state != backend_types.ReadState.ANY)
+        self._no_covers_title.set_text(
+            _('No books match') if searching
+            else _('No books in this collection'))
+        self._show_all_button.set_visible(searching)
+        # The collections MComix keeps fill by themselves, and covers
+        # dropped on them in the list go nowhere.
+        self._no_covers_line.set_visible(
+            not searching
+            and self.collection_area.get_current_collection()
+            not in constants.COLLECTIONS_BUILT_IN)
+
+    def _show_all_books(self, button: Gtk.Button) -> None:
+        """Empty the search and pick every reading state."""
+        self._search.set_text('')
+        self._read_state_chooser.set_value(backend_types.ReadState.ANY)
+
     def _files_dropped_on_the_empty_library(
             self, target: Gtk.DropTarget, value: Gdk.FileList,
             x: float, y: float) -> bool:
         """Add the files dropped from a file manager, as a drop on the
-        covers adds them."""
+        covers adds them: on the empty library, or on the page over a
+        collection or a search that shows no cover."""
         return self.book_area._files_dropped(target, value, x, y)
 
     @staticmethod
@@ -1133,6 +1199,16 @@ class LibraryView(page_panel.PagePanel):
         self.book_area.release()
         self.collection_area.release()
         file_chooser_library_dialog.close_library_filechooser_dialog()
+
+
+def _covers_changed(store: "Gio.ListStore[thumbnail_list.ThumbnailItem]",
+                    position: int, removed: int,
+                    added: int, view: "weakref.ref[LibraryView]") -> None:
+    """Bound to the covers' items-changed: the first cover in, or the
+    last gone, shows or hides the page over their place."""
+    alive = view()
+    if alive is not None:
+        alive.show_no_covers_page()
 
 
 def toggle(action: object, window: 'main.MainWindow') -> None:

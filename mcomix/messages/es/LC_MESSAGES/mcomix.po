@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:06+0100\n"
+"POT-Creation-Date: 2026-12-20 21:11+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -4269,6 +4269,18 @@ msgstr "_Abrir…"
 
 msgid "_Watched folders…"
 msgstr "Carpetas _vigiladas…"
+
+msgid "Drag covers onto its name in the list, or drop files here."
+msgstr "Arrastra portadas sobre su nombre en la lista, o suelta archivos aquí."
+
+msgid "_Show all books"
+msgstr "_Mostrar todos los libros"
+
+msgid "No books match"
+msgstr "Ningún libro coincide"
+
+msgid "No books in this collection"
+msgstr "No hay libros en esta colección"
 
 msgctxt "reading state"
 msgid "All"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:06+0100\n"
+"POT-Creation-Date: 2026-12-20 21:11+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -4314,6 +4314,18 @@ msgstr "_Otwórz…"
 
 msgid "_Watched folders…"
 msgstr "Obserwowane _katalogi…"
+
+msgid "Drag covers onto its name in the list, or drop files here."
+msgstr "Przeciągnij okładki na jej nazwę na liście albo upuść tutaj pliki."
+
+msgid "_Show all books"
+msgstr "_Pokaż wszystkie książki"
+
+msgid "No books match"
+msgstr "Żadna książka nie pasuje"
+
+msgid "No books in this collection"
+msgstr "Brak książek w tej kolekcji"
 
 msgctxt "reading state"
 msgid "All"

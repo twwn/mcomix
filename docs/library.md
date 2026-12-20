@@ -38,6 +38,7 @@ Shown over a book, or once a book closes, it selects that book's cover where the
 - "Add…", in the covers' right-click menu, adds books to the collection on show.
 - Files dropped from a file manager onto the covers are added to the library, and to the collection shown where it is one of your own. Dropped onto a collection in the list, they are added to it. Dropped on a page, they open.
 - Under "All books", "Recent" or "Bookmarks" they join no collection.
+- An empty collection says so in place of the covers; one of your own says how books get in.
 - An empty library shows, in place of the covers, "Open…" to read a book, "Add…" and "Watched folders…". Files dropped there are added as on the covers.
 - A book is its file. A symbolic link to a book the library holds, or another name of its file (a hard link), adds no second book.
 - The path added first is kept. The book's last page read is found through either path.
@@ -125,6 +126,7 @@ While no book is open, the main window shows the library.
 - CTRL+F opens the field over the top of the covers, centred, where it moves no cover. Typing over the covers opens it too, and searches for what is typed; keys with CTRL or ALT, the function keys, Escape, Enter and the arrows keep their meaning there.
 - Over "Recent" it looks among every book, and "Recent" comes back once the search is emptied.
 - The choice beside the field shows all books, or only the unread, started or finished ones. It holds together with the search, in every collection, and stays when the field is closed. "Reading state" in the covers' right-click menu is the same choice.
+- When the search and the choice let no book through, "No books match" stands in the covers' place, with "Show all books", which empties the search and shows all books again.
 - A book left past its first page is started. One left on its last page is finished.
 
 ## Covers and what they show

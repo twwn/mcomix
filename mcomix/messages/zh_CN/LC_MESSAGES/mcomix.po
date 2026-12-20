@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:06+0100\n"
+"POT-Creation-Date: 2026-12-20 21:11+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -3571,6 +3571,18 @@ msgstr "打开(_O)…"
 
 msgid "_Watched folders…"
 msgstr "监视的目录(_W)…"
+
+msgid "Drag covers onto its name in the list, or drop files here."
+msgstr "将封面拖到列表中它的名称上，或将文件拖放到此处。"
+
+msgid "_Show all books"
+msgstr "显示所有书籍(_S)"
+
+msgid "No books match"
+msgstr "没有匹配的书籍"
+
+msgid "No books in this collection"
+msgstr "此收藏中没有书籍"
 
 msgctxt "reading state"
 msgid "All"

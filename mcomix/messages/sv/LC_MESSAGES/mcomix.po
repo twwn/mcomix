@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:06+0100\n"
+"POT-Creation-Date: 2026-12-20 21:11+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -4276,6 +4276,18 @@ msgstr "_Öppna…"
 
 msgid "_Watched folders…"
 msgstr "_Bevakade kataloger…"
+
+msgid "Drag covers onto its name in the list, or drop files here."
+msgstr "Dra omslag till dess namn i listan, eller släpp filer här."
+
+msgid "_Show all books"
+msgstr "_Visa alla böcker"
+
+msgid "No books match"
+msgstr "Inga böcker matchar"
+
+msgid "No books in this collection"
+msgstr "Inga böcker i den här samlingen"
 
 msgctxt "reading state"
 msgid "All"

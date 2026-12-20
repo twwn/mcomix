@@ -299,6 +299,58 @@ class LibraryViewTest(_ViewWindowTest):
         self.assertNotIn('Books you read are filed here, under Recent.',
                          labels)
 
+    def _no_covers(self):
+        """The page over the covers' place, if shown: its title, whether
+        its line on drops and its Show all books button show."""
+        view = self._shown()
+        if not view._no_covers.get_visible():
+            return None
+        return (view._no_covers_title.get_text(),
+                view._no_covers_line.get_visible(),
+                view._show_all_button.get_visible())
+
+    def test_an_empty_collection_says_so_and_how_books_come_in(self):
+        """An empty collection was a blank area, as was a search with no
+        result, with nothing to tell either from a library that failed."""
+        library = backend.LibraryBackend()
+        library.add_book(self.books[0])
+        shelf = library.add_collection('Shelf')
+        self._window()
+        self.assertIsNone(self._no_covers())
+        view = self._shown()
+        view.show_collection(shelf)
+        self.assertTrue(wait_for(lambda: self._no_covers() is not None))
+        self.assertEqual(('No books in this collection', True, False),
+                         self._no_covers())
+        # The collections MComix fills itself take no covers dropped.
+        view.show_collection(constants.COLLECTION_RECENT)
+        self.assertTrue(wait_for(
+            lambda: self._no_covers() == ('No books in this collection',
+                                          False, False)), self._no_covers())
+        # A book filed in it takes the page away.
+        view.show_collection(shelf)
+        self.assertTrue(wait_for(lambda: self._no_covers() is not None))
+        library.add_book_to_collection(
+            library.get_book_by_path(self.books[0]).id, shelf)
+        view.show_collection(shelf)
+        self.assertTrue(wait_for(lambda: self._no_covers() is None))
+
+    def test_a_search_with_no_result_offers_every_book_again(self):
+        backend.LibraryBackend().add_book(self.books[0])
+        self._window()
+        view = self._shown()
+        view.search()
+        view._search.set_text('no such book')
+        view._search.emit('activate')
+        self.assertTrue(wait_for(lambda: self._no_covers() is not None))
+        self.assertEqual(('No books match', False, True), self._no_covers())
+        view._read_state_chooser.set_value(backend_types.ReadState.FINISHED)
+        view._show_all_button.emit('clicked')
+        self.assertEqual('', view._search.get_text())
+        self.assertEqual(backend_types.ReadState.ANY, view.read_state)
+        self.assertTrue(wait_for(lambda: self._no_covers() is None))
+        self.assertEqual([self.books[0]], view.book_area.shown_paths())
+
     def test_files_dropped_on_the_empty_library_are_added(self):
         self._window()
         found = self._shown()

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:06+0100\n"
+"POT-Creation-Date: 2026-12-20 21:11+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -4292,6 +4292,18 @@ msgstr "O_tvori…"
 
 msgid "_Watched folders…"
 msgstr "_Praćeni direktoriji…"
+
+msgid "Drag covers onto its name in the list, or drop files here."
+msgstr "Povuci naslovnice na njezino ime na popisu ili ispusti datoteke ovdje."
+
+msgid "_Show all books"
+msgstr "_Prikaži sve knjige"
+
+msgid "No books match"
+msgstr "Nijedna knjiga ne odgovara"
+
+msgid "No books in this collection"
+msgstr "Nema knjiga u ovoj zbirci"
 
 msgctxt "reading state"
 msgid "All"

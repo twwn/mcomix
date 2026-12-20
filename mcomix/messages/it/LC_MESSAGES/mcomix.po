@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:06+0100\n"
+"POT-Creation-Date: 2026-12-20 21:11+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -3791,6 +3791,18 @@ msgstr "_Apri…"
 
 msgid "_Watched folders…"
 msgstr "Cartelle _sorvegliate…"
+
+msgid "Drag covers onto its name in the list, or drop files here."
+msgstr "Trascina le copertine sul suo nome nell'elenco, oppure trascina qui i file."
+
+msgid "_Show all books"
+msgstr "_Mostra tutti i libri"
+
+msgid "No books match"
+msgstr "Nessun libro corrisponde"
+
+msgid "No books in this collection"
+msgstr "Nessun libro in questa collezione"
 
 msgctxt "reading state"
 msgid "All"
