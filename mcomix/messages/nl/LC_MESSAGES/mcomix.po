@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -441,7 +441,7 @@ msgstr ""
 "verloren bij het sluiten."
 
 msgid "_Close without saving"
-msgstr "_Sluiten zonder opslaan"
+msgstr "Sluiten _zonder opslaan"
 
 #, python-format
 msgid "Write \"%s\" again now?"
@@ -1411,11 +1411,11 @@ msgid "Save changes to commands?"
 msgstr "Wijzigingen in de opdrachten opslaan?"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
 msgstr ""
-"Er zijn nog niet opgeslagen wijzigingen in de lijst met externe opdrachten. "
-"Druk op \"Ja\" om alles op te slaan of op \"Nee\" om het te verwerpen."
+"De lijst met externe opdrachten heeft niet-opgeslagen wijzigingen. Sluiten "
+"van de editor gooit ze weg."
 
 #
 #, python-format
@@ -4187,6 +4187,14 @@ msgstr "Met submappen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "Er zijn nog niet opgeslagen wijzigingen in de lijst met externe "
+#~ "opdrachten. Druk op \"Ja\" om alles op te slaan of op \"Nee\" om het te "
+#~ "verwerpen."
 
 #, python-format
 #~ msgid " of %s"

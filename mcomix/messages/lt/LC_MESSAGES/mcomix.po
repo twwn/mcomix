@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -1230,11 +1230,11 @@ msgid "Save changes to commands?"
 msgstr "Išsaugoti komandų pakeitimus?"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
 msgstr ""
-"Išorinių komandų sąraše yra neišsaugotų pakeitimų. Spauskite „Taip“, kad "
-"išsaugotumėte visus, arba „Ne“, kad jų atsisakytumėte."
+"Išorinių komandų sąraše yra neįrašytų pakeitimų. Uždarius redaktorių jie "
+"prarandami."
 
 #, python-format
 msgid "! Could not draw the next frame: %s"
@@ -3734,6 +3734,13 @@ msgstr "Su poaplankiais"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "Išorinių komandų sąraše yra neišsaugotų pakeitimų. Spauskite „Taip“, kad "
+#~ "išsaugotumėte visus, arba „Ne“, kad jų atsisakytumėte."
 
 #, python-format
 #~ msgid " of %s"

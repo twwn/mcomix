@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -1225,11 +1225,11 @@ msgid "Save changes to commands?"
 msgstr "Menti a parancsok módosításait?"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
 msgstr ""
-"A külső parancsok listáján még nem mentett módosítások vannak. Az „Igen” "
-"mindet menti, a „Nem” eldobja őket."
+"A külső parancsok listájában mentetlen módosítások vannak. A szerkesztő "
+"bezárásával elvesznek."
 
 #, python-format
 msgid "! Could not draw the next frame: %s"
@@ -3737,6 +3737,13 @@ msgstr "Almappákkal együtt"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "A külső parancsok listáján még nem mentett módosítások vannak. Az „Igen” "
+#~ "mindet menti, a „Nem” eldobja őket."
 
 #, python-format
 #~ msgid " of %s"

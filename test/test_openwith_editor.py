@@ -386,6 +386,34 @@ class OpenWithEditorTest(MComixTest):
         self.assertEqual(prefs['openwith commands'][0][1], 'gedit %F')
         self.assertFalse(self.editor.get_visible())
 
+    def test_go_on_editing_or_escape_keeps_the_editor_and_its_changes(self):
+        """The question had Yes and No only, so Escape, its close button
+        and Enter-less ways out threw every edit away with the editor."""
+        for answer in (Response.CANCEL, Response.DELETE_EVENT):
+            with self.subTest(answer=answer):
+                self._change_a_command()
+                self.editor.response(Response.DELETE_EVENT)
+                pump()
+                self._prompts()[0].response(answer)
+                pump()
+                self.assertTrue(self.editor.get_visible())
+                self.assertEqual([], self._prompts())
+                self.assertTrue(self.editor._changed)
+                self.assertEqual(
+                    'kate %F', self.editor._command_list.get_row(0).command)
+                self.assertEqual(prefs['openwith commands'][0][1],
+                                 'gedit %F')
+
+    def test_enter_on_the_question_saves(self):
+        self._change_a_command()
+        self.editor.response(Response.DELETE_EVENT)
+        pump()
+        prompt = self._prompts()[0]
+        self.assertIs(prompt.get_widget_for_response(Response.YES),
+                      prompt.get_default_widget())
+        prompt.response(Response.NO)
+        pump()
+
     def test_the_window_manager_cannot_take_it_away_either(self):
         """close-request is turned into a response by the base class,
         and the editor answers that; the window itself must not go with

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -1448,11 +1448,11 @@ msgid "Save changes to commands?"
 msgstr "Spremiti promjene naredbi?"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
 msgstr ""
-"U popisu vanjskih naredbi postoje nespremljene promjene. Pritisnite „Da” za "
-"spremanje svih promjena ili „Ne” za njihovo odbacivanje."
+"Popis vanjskih naredbi ima nespremljene promjene. Zatvaranjem uređivača one "
+"se gube."
 
 #
 # File: src/library.py, line: 271
@@ -4265,6 +4265,13 @@ msgstr "S poddirektorijima"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "U popisu vanjskih naredbi postoje nespremljene promjene. Pritisnite „Da” "
+#~ "za spremanje svih promjena ili „Ne” za njihovo odbacivanje."
 
 #, python-format
 #~ msgid " of %s"

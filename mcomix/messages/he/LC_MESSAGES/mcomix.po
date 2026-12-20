@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -1221,11 +1221,9 @@ msgid "Save changes to commands?"
 msgstr "לשמור את השינויים בפקודות?"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
-msgstr ""
-"ברשימת הפקודות החיצוניות יש שינויים שטרם נשמרו. לחצו \"כן\" כדי לשמור את כל "
-"השינויים, או \"לא\" כדי לוותר עליהם."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
+msgstr "ברשימת הפקודות החיצוניות יש שינויים שלא נשמרו. סגירת העורך מאבדת אותם."
 
 #, python-format
 msgid "! Could not draw the next frame: %s"
@@ -3680,6 +3678,13 @@ msgstr "עם מדורי משנה"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "ברשימת הפקודות החיצוניות יש שינויים שטרם נשמרו. לחצו \"כן\" כדי לשמור את "
+#~ "כל השינויים, או \"לא\" כדי לוותר עליהם."
 
 #, python-format
 #~ msgid " of %s"

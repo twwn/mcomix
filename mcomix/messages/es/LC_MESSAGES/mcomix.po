@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -1434,11 +1434,11 @@ msgid "Save changes to commands?"
 msgstr "¿Guardar los cambios en las órdenes?"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
 msgstr ""
-"Ha hecho cambios en la lista de órdenes externas que todavía no se han "
-"guardado. Pulse «Sí» para guardarlos todos, o «No» para descartarlos."
+"La lista de órdenes externas tiene cambios sin guardar. Al cerrar el editor "
+"se pierden."
 
 #
 # File: src/library.py, line: 271
@@ -4247,6 +4247,13 @@ msgstr "Con subcarpetas"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "Ha hecho cambios en la lista de órdenes externas que todavía no se han "
+#~ "guardado. Pulse «Sí» para guardarlos todos, o «No» para descartarlos."
 
 #, python-format
 #~ msgid " of %s"

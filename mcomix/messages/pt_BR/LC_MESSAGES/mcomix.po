@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -1226,11 +1226,11 @@ msgid "Save changes to commands?"
 msgstr "Salvar as alterações nos comandos?"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
 msgstr ""
-"Há alterações não salvas na lista de comandos externos. Pressione \"Sim\" "
-"para salvar todas elas, ou \"Não\" para descartá-las."
+"A lista de comandos externos tem alterações não salvas. Fechar o editor as "
+"descarta."
 
 #, python-format
 msgid "! Could not draw the next frame: %s"
@@ -3718,6 +3718,13 @@ msgstr "Com subdiretórios"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "Há alterações não salvas na lista de comandos externos. Pressione \"Sim\" "
+#~ "para salvar todas elas, ou \"Não\" para descartá-las."
 
 #, python-format
 #~ msgid " of %s"

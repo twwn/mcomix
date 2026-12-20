@@ -728,21 +728,44 @@ class OpenWithEditor(Dialog):
             self.save()
             self.close_editor()
         elif self._changed:
-            confirm_diag = message_dialog.MessageDialog(
-                self, modal=True, buttons=Gtk.ButtonsType.YES_NO)
-            confirm_diag.set_text(_('Save changes to commands?'),
-                                  _('You have made changes to the list of external commands that '
-                                    'have not been saved yet. Press "Yes" to save all changes, '
-                                    'or "No" to discard them.'))
-
-            def confirmed(answer: int) -> None:
-                if answer == Response.YES:
-                    self.save()
-                self.close_editor()
-
-            confirm_diag.run_async(confirmed)
+            self._ask_before_closing()
         else:
             self.close_editor()
+
+    def _ask_before_closing(self) -> None:
+        """Ask what becomes of the changes: saved, thrown away, or kept
+        in the editor, which stays open.
+
+        It had Yes and No only, so Escape and the window's close button
+        on the question threw every edit away with the editor, where
+        they mean "not now" everywhere else.  Enter saves, as on the
+        way out of a book: the reader has already said what the list
+        should be, and the answer that throws it away is the
+        destructive one.
+        """
+        prompt = message_dialog.MessageDialog(
+            self, modal=True, buttons=Gtk.ButtonsType.NONE)
+        prompt.set_text(_('Save changes to commands?'),
+                        _('The list of external commands has changes that '
+                          'are not saved. Closing the editor throws them '
+                          'away.'))
+        prompt.add_button(_('_Go on editing'), Response.CANCEL)
+        prompt.add_button(_('_Close without saving'), Response.NO)
+        prompt.add_button(_('_Save'), Response.YES)
+        prompt.set_default_response(Response.YES)
+        discards = prompt.get_widget_for_response(Response.NO)
+        if discards is not None:
+            discards.add_css_class('destructive-action')
+
+        def answered(answer: int) -> None:
+            if answer == Response.YES:
+                self.save()
+            elif answer != Response.NO:
+                # Go on editing, Escape or the question's close button.
+                return
+            self.close_editor()
+
+        prompt.run_async(answered)
 
     def close_editor(self) -> None:
         """Take the editor down, and say so.

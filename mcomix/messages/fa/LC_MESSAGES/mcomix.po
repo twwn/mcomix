@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -1399,11 +1399,11 @@ msgid "Save changes to commands?"
 msgstr "تغییرات فرمان‌ها ذخیره شود؟"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
 msgstr ""
-"در فهرست فرمان‌های بیرونی تغییراتی هست که هنوز ذخیره نشده‌اند. برای ذخیرهٔ همه "
-"«بله» و برای دور ریختن آن‌ها «خیر» را بزنید."
+"فهرست فرمان‌های بیرونی تغییرهایی دارد که ذخیره نشده‌اند. با بستن ویرایشگر از "
+"دست می‌روند."
 
 #
 #, python-format
@@ -4107,6 +4107,13 @@ msgstr "همراه با زیرشاخه‌ها"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "در فهرست فرمان‌های بیرونی تغییراتی هست که هنوز ذخیره نشده‌اند. برای ذخیرهٔ "
+#~ "همه «بله» و برای دور ریختن آن‌ها «خیر» را بزنید."
 
 #, python-format
 #~ msgid " of %s"

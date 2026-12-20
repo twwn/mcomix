@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -1457,11 +1457,11 @@ msgid "Save changes to commands?"
 msgstr "Zapisać zmiany w poleceniach?"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
 msgstr ""
-"Na liście poleceń zewnętrznych są niezapisane zmiany. Naciśnij \"Tak\", aby "
-"zapisać wszystkie zmiany, albo \"Nie\", aby je odrzucić."
+"Lista poleceń zewnętrznych ma niezapisane zmiany. Zamknięcie edytora je "
+"odrzuci."
 
 #
 # File: src/library.py, line: 271
@@ -4286,6 +4286,13 @@ msgstr "Z podkatalogami"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "Na liście poleceń zewnętrznych są niezapisane zmiany. Naciśnij \"Tak\", "
+#~ "aby zapisać wszystkie zmiany, albo \"Nie\", aby je odrzucić."
 
 #, python-format
 #~ msgid " of %s"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -1477,11 +1477,11 @@ msgid "Save changes to commands?"
 msgstr "Сохранить изменения в командах?"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
 msgstr ""
-"В списке внешних команд есть несохранённые изменения. Нажмите «Да», чтобы "
-"сохранить все изменения, или «Нет», чтобы отказаться от них."
+"В списке внешних команд есть несохранённые изменения. При закрытии редактора "
+"они пропадут."
 
 #
 # File: src/comment.py, line: 53
@@ -4319,6 +4319,13 @@ msgstr "С подкаталогами"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "В списке внешних команд есть несохранённые изменения. Нажмите «Да», чтобы "
+#~ "сохранить все изменения, или «Нет», чтобы отказаться от них."
 
 #, python-format
 #~ msgid " of %s"

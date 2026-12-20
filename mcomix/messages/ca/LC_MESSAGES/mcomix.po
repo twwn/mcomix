@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -438,7 +438,7 @@ msgid "The book has changes that no archive holds. They go with the book."
 msgstr "El llibre té canvis que cap arxiu no conté. Es perden amb el llibre."
 
 msgid "_Go on editing"
-msgstr "_Continua editant"
+msgstr "Continua _editant"
 
 msgid "_Close the book"
 msgstr "Tanca el _llibre"
@@ -1439,11 +1439,11 @@ msgid "Save changes to commands?"
 msgstr "Voleu desar els canvis a les ordres?"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
 msgstr ""
-"Hi ha canvis sense desar a la llista d'ordres externes. Premeu «Sí» per a "
-"desar-los tots, o «No» per a descartar-los."
+"La llista d'ordres externes té canvis sense desar. En tancar l'editor es "
+"perden."
 
 #
 # File: src/library.py, line: 271
@@ -4242,6 +4242,13 @@ msgstr "Amb subdirectoris"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "Hi ha canvis sense desar a la llista d'ordres externes. Premeu «Sí» per a "
+#~ "desar-los tots, o «No» per a descartar-los."
 
 #, python-format
 #~ msgid " of %s"

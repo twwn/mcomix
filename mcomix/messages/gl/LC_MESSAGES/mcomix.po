@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -1215,11 +1215,11 @@ msgid "Save changes to commands?"
 msgstr "Quere gardar os cambios nas ordes?"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
 msgstr ""
-"Hai cambios sen gardar na lista de ordes externas. Prema «Si» para gardalos "
-"todos, ou «Non» para descartalos."
+"A lista de ordes externas ten cambios sen gardar. Ao pechar o editor "
+"pérdense."
 
 #, python-format
 msgid "! Could not draw the next frame: %s"
@@ -3704,6 +3704,13 @@ msgstr "Con subdirectorios"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Buscar automaticamente libros novos ao _abrir a biblioteca"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "Hai cambios sen gardar na lista de ordes externas. Prema «Si» para "
+#~ "gardalos todos, ou «Non» para descartalos."
 
 #, python-format
 #~ msgid " of %s"

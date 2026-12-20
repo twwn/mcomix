@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -1197,11 +1197,9 @@ msgid "Save changes to commands?"
 msgstr "儲存指令變更？"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
-msgstr ""
-"你已經變更了外部指令清單而還沒有儲存，請按「是」儲存所有設定、按「否」放棄變"
-"更。"
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
+msgstr "外部命令清單有未儲存的變更。關閉編輯器會捨棄它們。"
 
 #, python-format
 msgid "! Could not draw the next frame: %s"
@@ -3528,6 +3526,13 @@ msgstr "含子目錄"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "你已經變更了外部指令清單而還沒有儲存，請按「是」儲存所有設定、按「否」放棄"
+#~ "變更。"
 
 #, python-format
 #~ msgid " of %s"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -1447,11 +1447,11 @@ msgid "Save changes to commands?"
 msgstr "Uložit změny v příkazech?"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
 msgstr ""
-"V seznamu externích příkazů jsou dosud neuložené změny. Stiskněte „Ano“ pro "
-"uložení všech změn, nebo „Ne“ pro jejich zahození."
+"Seznam externích příkazů obsahuje neuložené změny. Zavřením editoru se "
+"ztratí."
 
 #
 # File: src/library.py, line: 271
@@ -4241,6 +4241,13 @@ msgstr "S podadresáři"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "V seznamu externích příkazů jsou dosud neuložené změny. Stiskněte „Ano“ "
+#~ "pro uložení všech změn, nebo „Ne“ pro jejich zahození."
 
 #, python-format
 #~ msgid " of %s"

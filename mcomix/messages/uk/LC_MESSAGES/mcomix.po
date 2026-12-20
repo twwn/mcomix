@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -1227,11 +1227,11 @@ msgid "Save changes to commands?"
 msgstr "Зберегти зміни в командах?"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
 msgstr ""
-"У переліку зовнішніх команд є незбережені зміни. Натисніть «Так», щоб "
-"зберегти всі зміни, або «Ні», щоб відмовитися від них."
+"У списку зовнішніх команд є незбережені зміни. Після закриття редактора вони "
+"зникнуть."
 
 #, python-format
 msgid "! Could not draw the next frame: %s"
@@ -3741,6 +3741,13 @@ msgstr "З підкаталогами"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "У переліку зовнішніх команд є незбережені зміни. Натисніть «Так», щоб "
+#~ "зберегти всі зміни, або «Ні», щоб відмовитися від них."
 
 #, python-format
 #~ msgid " of %s"

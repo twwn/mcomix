@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:16+0100\n"
+"POT-Creation-Date: 2026-12-20 16:22+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -1414,11 +1414,11 @@ msgid "Save changes to commands?"
 msgstr "Αποθήκευση των αλλαγών στις εντολές;"
 
 msgid ""
-"You have made changes to the list of external commands that have not been "
-"saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+"The list of external commands has changes that are not saved. Closing the "
+"editor throws them away."
 msgstr ""
-"Υπάρχουν μη αποθηκευμένες αλλαγές στη λίστα εξωτερικών εντολών. Πατήστε "
-"«Ναι» για να τις αποθηκεύσετε όλες ή «Όχι» για να τις απορρίψετε."
+"Η λίστα των εξωτερικών εντολών έχει αλλαγές που δεν έχουν αποθηκευτεί. Αν "
+"κλείσει ο επεξεργαστής, χάνονται."
 
 #
 #, python-format
@@ -4203,6 +4203,13 @@ msgstr "Με τους υποκαταλόγους"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid ""
+#~ "You have made changes to the list of external commands that have not been "
+#~ "saved yet. Press \"Yes\" to save all changes, or \"No\" to discard them."
+#~ msgstr ""
+#~ "Υπάρχουν μη αποθηκευμένες αλλαγές στη λίστα εξωτερικών εντολών. Πατήστε "
+#~ "«Ναι» για να τις αποθηκεύσετε όλες ή «Όχι» για να τις απορρίψετε."
 
 #, python-format
 #~ msgid " of %s"
