@@ -57,6 +57,30 @@ class PreferencesDialogTest(MainWindowOpenTest):
                   if tab.compute_expand(Gtk.Orientation.VERTICAL)]
         self.assertEqual([], spread)
 
+    def test_forgetting_what_was_read_is_not_what_enter_answers(self):
+        """Turning off "Remember recently opened files" offers to delete
+        the Recent menu and every last read page.  Yes was the button
+        Enter pressed: the one answer that loses something was the one a
+        reader gave by pressing Enter."""
+        dialog = self._open()
+        asked = []
+        with unittest.mock.patch.object(
+                message_dialog.MessageDialog, 'run_async',
+                lambda question, _answered: asked.append(question)), \
+             unittest.mock.patch.object(self.window.uimanager.recent,
+                                        'count', return_value=1):
+            dialog._store_recent_changed(False)
+        question, = asked
+        try:
+            keep = question.get_widget_for_response(Response.NO)
+            delete = question.get_widget_for_response(Response.YES)
+            self.assertIs(keep, question.get_default_widget())
+            self.assertTrue(delete.has_css_class('destructive-action'))
+            self.assertEqual(['_Keep them', '_Delete'],
+                             [keep.get_label(), delete.get_label()])
+        finally:
+            question.destroy()
+
     def test_the_gap_between_two_pages_goes_up_to_the_largest_gap(self):
         """The spinner stopped at 2 pixels, too narrow a gutter to see."""
         bounds = {}

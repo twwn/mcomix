@@ -895,12 +895,15 @@ class _PreferencesDialog(Dialog):
                  or self._window.filehandler.last_read_page.count() > 0)):
 
             dialog = message_dialog.MessageDialog(
-                self, modal=True, buttons=Gtk.ButtonsType.YES_NO)
-            dialog.set_default_response(Response.YES)
+                self, modal=True, buttons=Gtk.ButtonsType.NONE)
             dialog.set_text(
                 _('Delete information about recently opened files?'),
                 _('This will remove all entries from the "Recent" menu,'
                   ' and clear information about last read pages.'))
+            # Enter keeps them: deleting is the one answer that loses
+            # something.
+            dialog.add_confirmation_buttons(_('_Keep them'), Response.NO,
+                                            _('_Delete'), Response.YES)
 
             def responded(response: int) -> None:
                 if response == Response.YES:
