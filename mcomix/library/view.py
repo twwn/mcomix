@@ -70,6 +70,9 @@ _MID_READ_GREYS = page_panel.COVERED_GREYS | frozenset((
 #: keys that turn and scroll the page on screen.
 _MID_READ_WAITS = (page_panel.COVERED_WAITS
                    | page_panel.keys_of(_MID_READ_GREYS))
+#: The window's zoom actions, which over the library step the covers'
+#: size (take_action()), and their steps.
+_ZOOM_STEPS = {'zoom_in': 1, 'zoom_out': -1, 'zoom_original': 0}
 
 
 @functools.cache
@@ -437,6 +440,8 @@ class LibraryView(page_panel.PagePanel):
     def take_action(self, action: str | None) -> bool:
         """F9, the window's key for the sidebar of thumbnails, which the
         library hides, shows and hides the list of collections instead.
+        The zoom keys, and View > Zoom, size the covers rather than the
+        pages out of sight.
         Close, CTRL+W, over a book gives the pages their place back as
         Escape does, rather than close the book out of sight under the
         covers."""
@@ -446,6 +451,9 @@ class LibraryView(page_panel.PagePanel):
             return True
         if action == 'close' and self.main_window.filehandler.file_loaded:
             self.main_window.leave_library()
+            return True
+        if action in _ZOOM_STEPS:
+            self.book_area.zoom_covers(_ZOOM_STEPS[action])
             return True
         return False
 

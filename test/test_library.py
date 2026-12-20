@@ -1358,6 +1358,45 @@ class CustomCoverSizeTest(_LibraryWindowTest):
         self.assertEqual(constants.SIZE_NORMAL, action.get_state().get_int32())
 
 
+class CoverZoomTest(_LibraryWindowTest):
+
+    def test_the_zoom_keys_and_entries_size_the_covers(self):
+        """Over the library they zoomed the pages out of sight, and the
+        cover size had no key.  They step through the sizes the Cover size
+        menu offers, a custom size to the next of them, and Normal size
+        goes back to Normal; the pages' zoom stays as it was."""
+        prefs['library cover size'] = constants.SIZE_NORMAL
+        action = self._open().book_area._popup_actions.lookup_action(
+            'cover-size')
+        control = Gdk.ModifierType.CONTROL_MASK
+        zoom_in = self.window.actiongroup.get_action('zoom_in').activate
+        with unittest.mock.patch.object(
+                self.window, 'manual_zoom_in') as zoomed, \
+                unittest.mock.patch.object(
+                    self.window, 'manual_zoom_out') as unzoomed:
+            for zoom, size in (
+                    (lambda: press_over_library(self.window, Gdk.KEY_plus),
+                     constants.SIZE_LARGE),
+                    (zoom_in, constants.SIZE_HUGE),
+                    (lambda: press_over_library(self.window, Gdk.KEY_plus),
+                     constants.SIZE_HUGE),
+                    (lambda: press_over_library(self.window, Gdk.KEY_0,
+                                                control),
+                     constants.SIZE_NORMAL),
+                    (lambda: press_over_library(self.window, Gdk.KEY_minus),
+                     constants.SIZE_SMALL)):
+                zoom()
+                pump()
+                self.assertEqual(size, prefs['library cover size'])
+                self.assertEqual(size, action.get_state().get_int32())
+            prefs['library cover size'] = 100
+            zoom_in()
+            pump()
+            self.assertEqual(constants.SIZE_SMALL, prefs['library cover size'])
+        zoomed.assert_not_called()
+        unzoomed.assert_not_called()
+
+
 class _OneBookTest(_LibraryWindowTest):
 
     """The library open on "All books", which holds one book."""

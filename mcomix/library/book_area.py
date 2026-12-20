@@ -676,13 +676,34 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         self._view_menu.remove(index)
         self._view_menu.insert_item(index, item)
 
+    #: The sizes the Cover size menu offers, smallest first.
+    _COVER_SIZES = (constants.SIZE_TINY, constants.SIZE_SMALL,
+                    constants.SIZE_NORMAL, constants.SIZE_LARGE,
+                    constants.SIZE_HUGE)
+
+    def zoom_covers(self, step: int) -> None:
+        """Draw the covers at the next size the Cover size menu offers
+        above the size they have (<step> 1), below it (-1), or at Normal
+        (0), as the window's zoom keys and View > Zoom do over the
+        library; a custom size steps to the next offered."""
+        size = prefs['library cover size']
+        if step > 0:
+            size = next((offered for offered in self._COVER_SIZES
+                         if offered > size), size)
+        elif step < 0:
+            size = next((offered for offered in reversed(self._COVER_SIZES)
+                         if offered < size), size)
+        else:
+            size = constants.SIZE_NORMAL
+        if size != prefs['library cover size']:
+            self._popup_actions.change_action_state(
+                'cover-size', GLib.Variant('i', size))
+
     @staticmethod
     def _current_cover_size() -> int:
         """The cover size as the menu states it: 0 stands for "custom"."""
         size = prefs['library cover size']
-        return size if size in (constants.SIZE_HUGE, constants.SIZE_LARGE,
-                                constants.SIZE_NORMAL, constants.SIZE_SMALL,
-                                constants.SIZE_TINY) else 0
+        return size if size in _BookArea._COVER_SIZES else 0
 
     def close(self) -> None:
         """Run clean-up tasks for the _BookArea prior to closing."""
