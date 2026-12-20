@@ -351,6 +351,27 @@ class LibraryViewTest(_ViewWindowTest):
         self.assertTrue(wait_for(lambda: self._no_covers() is None))
         self.assertEqual([self.books[0]], view.book_area.shown_paths())
 
+    def test_the_covers_side_is_never_measured_narrower_than_it_needs(self):
+        """GtkOverlay places the library over the pages at its minimum
+        width first.  The covers' side of its split could shrink, and so
+        counted for nothing in that width: it was measured at a width of
+        0, and GTK warned of it at each layout ("Trying to measure
+        GtkOverlay ... for width of 0, but it needs at least 46")."""
+        prefs['show library sidebar'] = True
+        backend.LibraryBackend().add_book(self.books[0])
+        self._window()
+        view = self._shown()
+        self.assertTrue(wait_for(lambda: view.collection_area.get_width() > 0))
+
+        def least(widget):
+            return widget.measure(Gtk.Orientation.HORIZONTAL, -1)[0]
+        covers = view._paned.get_end_child()
+        self.assertGreaterEqual(
+            least(view), least(view.collection_area) + least(covers))
+        # The empty library's page scrolls sideways rather than hold the
+        # library as wide as its row of buttons.
+        self.assertLess(least(view._empty), least(view._empty.get_child()))
+
     def test_files_dropped_on_the_empty_library_are_added(self):
         self._window()
         found = self._shown()

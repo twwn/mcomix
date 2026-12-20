@@ -226,10 +226,16 @@ class LibraryView(page_panel.PagePanel):
         self.book_area.covers_store().connect(
             'items-changed', _covers_changed, weakref.ref(self))
 
+        # Neither side is made narrower than it needs.  GtkOverlay places
+        # the library over the pages at its minimum width first, and a
+        # covers' side that may shrink counted for nothing in it: it was
+        # measured at a width of 0, and GTK warned of it at each layout
+        # ("Trying to measure GtkOverlay ... for width of 0").
         self._paned = Gtk.Paned(start_child=self.collection_area,
                                 end_child=overlay,
                                 resize_start_child=False,
-                                shrink_start_child=False)
+                                shrink_start_child=False,
+                                shrink_end_child=False)
         self._paned.set_position(prefs['library sidebar width'])
         self._paned.connect('notify::position', self._sidebar_resized)
         self.collection_area.set_visible(prefs['show library sidebar'])
@@ -356,10 +362,13 @@ class LibraryView(page_panel.PagePanel):
         box.append(buttons)
         # The whole place of the covers takes a drop, not the page alone,
         # and scrolls where the window is lower than the page, as
-        # Adw.StatusPage does, rather than draw it over the status bar.
+        # Adw.StatusPage does, rather than draw it over the status bar;
+        # and sideways where the window is narrower than its buttons,
+        # rather than hold the library wider than the window, since the
+        # covers' side of the library is never made narrower than it
+        # needs.
         face = Gtk.ScrolledWindow(
-            child=box, vexpand=True, hexpand=True,
-            hscrollbar_policy=Gtk.PolicyType.NEVER)
+            child=box, vexpand=True, hexpand=True)
         files = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
         files.connect('drop', self._files_dropped_on_the_empty_library)
         face.add_controller(files)
