@@ -64,6 +64,7 @@ from mcomix.archive import archive_base
 from mcomix.archive import password as archive_password
 from mcomix.dialog import Response
 from mcomix.library import backend, view as library_view
+from mcomix import preferences
 from mcomix.preferences import prefs
 
 
@@ -455,7 +456,7 @@ class MainWindowTest(MComixTest):
         """change_fullscreen() used to make the item insensitive and rely
         on notify::fullscreened to put it back.  Nothing else re-enables
         it - 'fullscreen' is not one of the toggle actions
-        update_toggles_sensitivity() walks - so wherever the request is
+        update_bar_ticks() walks - so wherever the request is
         not granted, the item stayed greyed out for the rest of the
         session.  Under a bare X server with no window manager, which is
         what this suite runs on, the property never changes and the
@@ -499,8 +500,14 @@ class MainWindowTest(MComixTest):
 
     _TOGGLES = ('menubar', 'scrollbar', 'statusbar', 'thumbnails', 'toolbar')
 
-    def _toggles_usable(self):
-        return {name: self.window.actiongroup.get_action(name).get_sensitive()
+    def _toggles_ticked(self):
+        """Which bars' items are ticked."""
+        return {name: self.window.actiongroup.get_action(name).get_active()
+                for name in self._TOGGLES}
+
+    def _bar_preferences(self):
+        """Which bars' items the preferences tick, the bars not hidden."""
+        return {name: bool(preferences.by_name('show ' + name))
                 for name in self._TOGGLES}
 
     def _state_changes_to(self, fullscreen):
@@ -619,18 +626,50 @@ class MainWindowTest(MComixTest):
         self._state_changes_to(False)
         self.assertFalse(leave.get_sensitive())
 
-    def test_hide_all_leaves_the_bars_it_hides_unusable(self):
-        """Hidden by "hide all", a bar's own item could not show it, so
-        each is greyed out until "hide all" is turned off again."""
+    def test_a_bar_chosen_while_hide_all_is_on_ends_it(self):
+        """Hidden by "hide all", a bar's own item was greyed until "hide
+        all" was turned off again; over the library's covers, where the
+        I key is search text and no menu offered Hide all, nothing did.
+        Each item stays usable, unticked while the bars are put away,
+        and choosing one shows its bar and ends Hide all."""
+        prefs['show menubar'] = False
+        prefs['show toolbar'] = True
+        prefs['show statusbar'] = False
         hide_all = self.window.actiongroup.get_action('hide_all')
         hide_all.set_active(True)
         self._pump()
         self.assertEqual({name: False for name in self._TOGGLES},
-                         self._toggles_usable())
-        hide_all.set_active(False)
+                         self._toggles_ticked())
+        for name in self._TOGGLES:
+            self.assertTrue(
+                self.window.actiongroup.get_action(name).get_sensitive(),
+                name)
+        self.window.actiongroup.get_action('menubar').activate()
         self._pump()
-        self.assertEqual({name: True for name in self._TOGGLES},
-                         self._toggles_usable())
+        self.assertFalse(hide_all.get_active())
+        self.assertFalse(prefs['hide all'])
+        self.assertTrue(prefs['show menubar'])
+        self.assertTrue(self.window.menubar.get_visible())
+        self.assertTrue(self.window.toolbar.get_visible())
+        self.assertFalse(self.window.statusbar.get_visible())
+        self.assertEqual(self._bar_preferences(), self._toggles_ticked())
+
+    def test_a_bar_chosen_in_fullscreen_ends_hide_all_there(self):
+        prefs['hide all in fullscreen'] = True
+        prefs['hide all'] = False
+        prefs['show statusbar'] = True
+        hide_all = self.window.actiongroup.get_action('hide_all')
+        with unittest.mock.patch.object(type(self.window), 'is_fullscreen',
+                                        return_value=True):
+            self.window.event_handler.window_state_event(self.window, None)
+            self.assertTrue(hide_all.get_active())
+            self.window.actiongroup.get_action('statusbar').activate()
+            self._pump()
+            self.assertFalse(hide_all.get_active())
+            self.assertTrue(self.window.statusbar.get_visible())
+        self.assertFalse(prefs['hide all'])
+        self.assertTrue(prefs['hide all in fullscreen'])
+        self._state_changes_to(False)
 
     def test_hide_all_in_fullscreen_shows_the_bars_until_it_is_left(self):
         """In fullscreen with "hide all in fullscreen" on, every bar's
@@ -649,20 +688,20 @@ class MainWindowTest(MComixTest):
             self.assertTrue(hide_all.get_active())
             hide_all.set_active(False)
             self._pump()
-            self.assertEqual({name: True for name in self._TOGGLES},
-                             self._toggles_usable())
+            self.assertEqual(self._bar_preferences(),
+                             self._toggles_ticked())
             self.assertTrue(self.window.menubar.get_visible())
         self.assertFalse(prefs['hide all'])
         self.assertTrue(prefs['hide all in fullscreen'])
         self._state_changes_to(False)
         self.assertFalse(hide_all.get_active())
-        self.assertEqual({name: True for name in self._TOGGLES},
-                         self._toggles_usable())
+        self.assertEqual(self._bar_preferences(),
+                         self._toggles_ticked())
         # The next fullscreen starts as the preference says.
         self._state_changes_to(True)
         self.assertTrue(hide_all.get_active())
         self.assertEqual({name: False for name in self._TOGGLES},
-                         self._toggles_usable())
+                         self._toggles_ticked())
         self._state_changes_to(False)
 
     def test_filling_the_screen_hides_all_where_that_is_asked_for(self):
@@ -671,12 +710,12 @@ class MainWindowTest(MComixTest):
             self._state_changes_to(True)
         self.assertTrue(self.window.was_fullscreen)
         self.assertEqual({name: False for name in self._TOGGLES},
-                         self._toggles_usable())
+                         self._toggles_ticked())
         drawn.assert_called_once_with()
         drawn = self._draws_on_going_back(restored=False)
         self.assertFalse(self.window.was_fullscreen)
-        self.assertEqual({name: True for name in self._TOGGLES},
-                         self._toggles_usable())
+        self.assertEqual(self._bar_preferences(),
+                         self._toggles_ticked())
         # The size it went back to is the size it had, so there is no
         # resize to redraw it.
         self.assertEqual([unittest.mock.call()], drawn)

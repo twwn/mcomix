@@ -337,10 +337,9 @@ class MainWindow(Gtk.Window):
         toggleaction = self.actiongroup.get_action('hide_all')
         toggleaction.set_active(prefs['hide all'])
 
-        # Sync each "toggle" widget active state with its preference.
-        for preference, action, widget_list in self._toggle_list:
-            self.actiongroup.get_action(action).set_active(
-                preferences.by_name(preference))
+        # Tick each bar's item as its preference and Hide all say:
+        # set_active() would run it, and a bar chosen ends Hide all.
+        self.update_bar_ticks()
 
         # Inverted colours are not one of those widgets.  The enhancer
         # reads the preference itself, and Ctrl+I toggles the action's
@@ -527,8 +526,18 @@ class MainWindow(Gtk.Window):
 
         Note: the widget visibility itself is left unchanged."""
         preferences.set_by_name(preference, toggleaction.get_active())
-        if preference == 'hide all':
-            self.update_toggles_sensitivity()
+        if preference != 'hide all' and toggleaction.get_active() \
+                and self._hides_all():
+            # A bar chosen while Hide all has them all put away: that
+            # ends Hide all, rather than the item being greyed with
+            # nothing to say why (over the library's covers, where the
+            # I key is search text, nothing else undid it).
+            if self.is_fullscreen():
+                self._hiding_in_fullscreen = False
+            else:
+                prefs['hide all'] = False
+            self.actiongroup.get_action('hide_all').show_active(False)
+        self.update_bar_ticks()
         # Since the size of the drawing area is dependent
         # on the visible "toggles", redraw the page.
         self.draw_image()
@@ -550,7 +559,7 @@ class MainWindow(Gtk.Window):
         says."""
         self._hiding_in_fullscreen = None
         self.actiongroup.get_action('hide_all').set_active(self._hides_all())
-        self.update_toggles_sensitivity()
+        self.update_bar_ticks()
 
     def _should_toggle_be_visible(self, preference: str) -> bool:
         """Return <True> if "toggle" widget for <preference> should be visible."""
@@ -564,11 +573,14 @@ class MainWindow(Gtk.Window):
             visible &= self.covering_panel() is None
         return bool(visible)
 
-    def update_toggles_sensitivity(self) -> None:
-        """Update each "toggle" widget sensitivity."""
-        sensitive = not self._hides_all()
+    def update_bar_ticks(self) -> None:
+        """Tick each bar's item as the bar is on screen: none while Hide
+        all has them put away, where choosing one shows it and ends Hide
+        all (_update_toggle_preference())."""
+        hidden = self._hides_all()
         for preference, action, widget_list in self._toggle_list:
-            self.actiongroup.get_action(action).set_sensitive(sensitive)
+            self.actiongroup.get_action(action).show_active(
+                not hidden and bool(preferences.by_name(preference)))
 
     def _update_toggles_visibility(self, *only: str) -> None:
         """Update each "toggle" widget visibility, or only that of the
@@ -2312,7 +2324,7 @@ class MainWindow(Gtk.Window):
             self._update_toggle_preference('hide all', toggleaction)
         elif toggleaction.get_active() != self._hides_all():
             self._hiding_in_fullscreen = toggleaction.get_active()
-            self.update_toggles_sensitivity()
+            self.update_bar_ticks()
             self.draw_image()
 
     def change_shuffle_books(self, toggleaction: "ui.Action") -> None:
