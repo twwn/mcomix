@@ -451,15 +451,15 @@ class LibraryViewTest(_ViewWindowTest):
 
     def test_books_are_dragged_out_and_moved_among_the_covers(self):
         """Dragged, they open where they are dropped, or move within a
-        collection kept in an order by hand; files dropped on them open
-        in the window, which has the target for that."""
+        collection kept in an order by hand; files dropped on them from
+        a file manager are added to the library."""
         backend.LibraryBackend().add_book(self.books[0])
         self._window()
         area = self._shown().book_area
         controllers = list(area._covers.observe_controllers())
         self.assertCountEqual(
             [Gdk.DragAction.COPY | Gdk.DragAction.MOVE,
-             Gdk.DragAction.MOVE],
+             Gdk.DragAction.MOVE, Gdk.DragAction.COPY],
             [controller.get_actions() for controller in controllers
              if isinstance(controller, (Gtk.DragSource,
                                         Gtk.DropTargetAsync,
@@ -526,10 +526,10 @@ class LibraryViewTest(_ViewWindowTest):
             book.path for book in
             library.get_collection_by_id(shelf_id).get_books()])
 
-    def test_files_dropped_on_the_covers_are_opened(self):
-        # GTK hands a drop to a target on the widget under the pointer
-        # or on one holding it; the covers lie over the page area, not
-        # inside it, so the window's target has to hold them too.
+    def test_files_dropped_on_the_covers_are_added_not_opened(self):
+        """Files dropped on the covers opened for reading, by the
+        window's target, which holds the covers too: the covers' own
+        target, nearer the pointer, adds them to the library."""
         backend.LibraryBackend().add_book(self.books[0])
         self._window()
         covers = self._shown().book_area._covers
@@ -541,13 +541,18 @@ class LibraryViewTest(_ViewWindowTest):
                 if isinstance(controller, Gtk.DropTarget)
                 and Gdk.FileList.__gtype__ in controller.get_gtypes()]
             widget = widget.get_parent()
-        self.assertEqual(1, len(targets))
+        # The covers' own, then the window's, which a page drop meets.
+        self.assertEqual(2, len(targets))
+        self.assertIn(targets[0], list(covers.observe_controllers()))
         dropped = Gdk.FileList.new_from_array(
             [Gio.File.new_for_path(self.books[1])])
         with unittest.mock.patch.object(
-                self.window.filehandler, 'open_file') as opened:
+                self.window.filehandler, 'open_file') as opened, \
+                unittest.mock.patch.object(self._shown(),
+                                           'add_books') as added:
             self.assertTrue(targets[0].emit('drop', dropped, 0, 0))
-        opened.assert_called_once_with(self.books[1])
+        opened.assert_not_called()
+        self.assertEqual([self.books[1]], added.call_args.args[0])
 
     def test_the_window_is_freed_with_its_covers(self):
         backend.LibraryBackend().add_book(self.books[0])

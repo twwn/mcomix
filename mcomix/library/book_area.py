@@ -395,13 +395,36 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
     def _take_drops(self) -> None:
         """Let the books dragged out come back: dropped on another
         cover, they are placed beside it in the order kept by hand.
-        Files from a file manager are not taken here: over the covers
-        they open, as anywhere over the main window, and dropped on a
-        collection in the list beside the covers they are added."""
+        Files from a file manager are books to add, to the library and
+        the collection shown; over the pages they open instead."""
         place = Gtk.DropTarget.new(str, Gdk.DragAction.MOVE)
         place.connect('accept', self._accepts_books)
         place.connect('drop', self._books_dropped)
         self._covers.add_controller(place)
+        files = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
+        files.connect('accept', self._accepts_files)
+        files.connect('drop', self._files_dropped)
+        self._covers.add_controller(files)
+
+    @staticmethod
+    def _accepts_files(target: Gtk.DropTarget, drop: Gdk.Drop) -> bool:
+        """Whether <drop> is files from outside MComix: the books dragged
+        out of these covers carry their files too, for a file manager,
+        and come back by the drop that places them."""
+        return (drop.get_drag() is None
+                and drop.get_formats().contain_gtype(Gdk.FileList))
+
+    def _files_dropped(self, target: Gtk.DropTarget | None,
+                       value: Gdk.FileList, x: float, y: float) -> bool:
+        """Add the files dropped from a file manager to the library, filed
+        in the collection shown where it is one of the reader's own:
+        add_books() files them in none for a built-in one."""
+        paths = widgets.local_paths(value)
+        if not paths:
+            return False
+        self._library.add_books(
+            paths, self._library.collection_area.get_current_collection())
+        return True
 
     def release(self) -> None:
         """Take the book popup actions out, once the window is closed.

@@ -98,8 +98,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         drop_target.connect('drop', self._drag_data_received)
         self._list.add_controller(drop_target)
         # Files from a file manager are books to add, to the collection
-        # they are dropped on: over the covers, files open as they do
-        # anywhere over the main window.
+        # they are dropped on, as over the covers to the one shown.
         files = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
         files.connect('drop', self._files_dropped)
         self._list.add_controller(files)

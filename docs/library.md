@@ -35,7 +35,7 @@ Shown over a book, or once a book closes, it selects that book's cover where the
 ### Add books
 
 - "Add…", in the covers' right-click menu, adds books to the collection on show.
-- Files dropped from a file manager onto a collection in the list are added to it. Dropped on the covers, they open, as on a page.
+- Files dropped from a file manager onto the covers are added to the library, and to the collection shown where it is one of your own. Dropped onto a collection in the list, they are added to it. Dropped on a page, they open.
 - Under "All books", "Recent" or "Bookmarks" they join no collection.
 - An empty library shows "Add…" and "Watch list…" in place of the covers.
 - A book is its file. A symbolic link to a book the library holds, or another name of its file (a hard link), adds no second book.

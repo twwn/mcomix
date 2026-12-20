@@ -2739,6 +2739,28 @@ class AddBooksTest(_LibraryWindowTest):
         book = dialog.backend.get_book_by_path(self.path)
         self.assertEqual([(comics, book.id)], self._filed(dialog))
 
+    def test_files_dropped_on_the_covers_are_added_to_the_collection_shown(self):
+        """Files from a file manager dropped on the covers opened for
+        reading, several as one book, over the library as over a page:
+        only a row of the list beside them, hidden at first, added them.
+        Dropped on the covers, they are added, to the collection shown."""
+        comics = self._open_all().backend.add_collection('Comics')
+        dialog = self._showing(comics)
+        # The covers take files themselves, before the window does.
+        self.assertTrue(any(
+            isinstance(controller, Gtk.DropTarget)
+            and Gdk.FileList.__gtype__ in (controller.get_gtypes() or [])
+            for controller in dialog.book_area._covers.observe_controllers()))
+        files = types.SimpleNamespace(
+            get_files=lambda: [Gio.File.new_for_path(self.path)])
+        with unittest.mock.patch.object(dialog.main_window.event_handler,
+                                        '_open_dropped') as opened:
+            self.assertTrue(dialog.book_area._files_dropped(None, files, 0, 0))
+        opened.assert_not_called()
+        self._wait_for_book(dialog)
+        book = dialog.backend.get_book_by_path(self.path)
+        self.assertEqual([(comics, book.id)], self._filed(dialog))
+
     def test_a_watched_directory_with_no_collection_files_in_none(self):
         comics = self._open_all().backend.add_collection('Comics')
         dialog = self._showing(comics)
