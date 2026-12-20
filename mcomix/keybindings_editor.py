@@ -10,7 +10,7 @@ from mcomix import widgets
 from collections.abc import Callable
 
 
-class KeybindingEditorWindow(Gtk.ScrolledWindow):
+class KeybindingEditorWindow(Gtk.Box):
 
     #: How much of the name of an action is always shown, in characters.
     _NAME_WIDTH = 16
@@ -24,11 +24,13 @@ class KeybindingEditorWindow(Gtk.ScrolledWindow):
         does not change afterwards, so filling the last column gives no
         further one until the dialog is opened again.
         """
-        super().__init__()
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=5)
         widgets.set_border(self, 5)
-        self.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.ALWAYS)
 
         self.keymanager = keymanager
+        #: What the search field holds, folded for comparing: an action
+        #: is listed when its name or one of its keys holds it.
+        self._wanted = ''
 
         accel_column_num = max(
             len(self.keymanager.get_bindings_for_action(action))
@@ -56,7 +58,15 @@ class KeybindingEditorWindow(Gtk.ScrolledWindow):
 
         self.refresh_model()
 
-        self.set_child(self._list)
+        # Two hundred actions are found by name or key rather than read
+        # down for: the list narrows to those that hold what is typed.
+        self.search = Gtk.SearchEntry(
+            placeholder_text=_('Search actions and keys'))
+        self.search.connect('search-changed', self._search_changed)
+        self.append(self.search)
+        scrolled = Gtk.ScrolledWindow(child=self._list, vexpand=True)
+        scrolled.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.ALWAYS)
+        self.append(scrolled)
 
     @staticmethod
     def _takes_a_shortcut(row: column_list.Row) -> bool:
@@ -84,18 +94,8 @@ class KeybindingEditorWindow(Gtk.ScrolledWindow):
 
     def refresh_model(self) -> None:
         """Fill the list from the keybinding manager: the groups in the
-        menu bar's order, open, each with its actions by title."""
-        section_order = self._group_order()
-        sections = {}
-        rows = []
-        for section_name in section_order:
-            # A group heading is a row with no action behind it, which
-            # is what its empty accelerators and its name say.
-            section = column_list.Row(title=section_name, action=None,
-                                      children=[])
-            sections[section_name] = section
-            rows.append(section)
-
+        menu bar's order, open, each with its actions by title, as far
+        as the search lets them through."""
         action_rows: dict[str, column_list.Row] = {}
         self.action_rows = action_rows
         # Sort actions by action name
@@ -109,13 +109,43 @@ class KeybindingEditorWindow(Gtk.ScrolledWindow):
                 setattr(row, self._key_of(index),
                         Gtk.accelerator_name(*old_bindings[index])
                         if len(old_bindings) > index else '')
-            sections[action_data['group']].children.append(row)
             action_rows[action_name] = row
+        self._show_rows()
 
+    def _show_rows(self) -> None:
+        """List the actions the search lets through under their groups;
+        a group none of whose actions is let through is left out."""
+        rows = []
+        for group in self._group_order():
+            # A group heading is a row with no action behind it, which
+            # is what its empty accelerators and its name say.  Every
+            # action has its row in action_rows all the same, so that a
+            # key taken from one not listed still comes off it.
+            children = [row for action, row in self.action_rows.items()
+                        if keybindings.BINDING_INFO[action]['group'] == group
+                        and self._lets_through(row)]
+            if children:
+                rows.append(column_list.Row(title=group, action=None,
+                                            children=children))
         self._list.set_rows(rows)
         # Two hundred actions in a dozen groups: open, they can be read
         # down and searched by eye, where closed ones hid every name.
         self._list.expand_all()
+
+    def _lets_through(self, row: column_list.Row) -> bool:
+        """Whether the search lets <row>'s action through: its name, or
+        the name of one of its keys, holds what was typed."""
+        if not self._wanted:
+            return True
+        names = [row.title] + [
+            column_list.accelerator_label(getattr(row, self._key_of(index)))
+            for index in range(self.accel_column_num)]
+        return any(self._wanted in name.casefold() for name in names)
+
+    def _search_changed(self, entry: Gtk.SearchEntry) -> None:
+        """List again the actions the search field's text lets through."""
+        self._wanted = entry.get_text().strip().casefold()
+        self._show_rows()
 
     def _rebound(self,
                  column: int) -> "Callable[[column_list.Row, str | None], None]":

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -728,13 +728,66 @@ msgstr "نوع پروندهٔ ناشناخته"
 msgid "Key %d"
 msgstr "کلید %d"
 
+msgid "Search actions and keys"
+msgstr "جست‌وجوی کنش‌ها و کلیدها"
+
+#
+# File: src/ui.py, line: 67
+msgid "File"
+msgstr "پرونده"
+
+msgid "Edit"
+msgstr "ویرایش"
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "View mode"
+msgstr "حالت نما"
+
+#
+# File: src/ui.py, line: 42
+msgid "Zoom"
+msgstr "بزرگ‌نمایی"
+
+msgid "User interface"
+msgstr "واسط کاربری"
+
+msgid "Navigation"
+msgstr "ناوبری"
+
+#
+# File: src/preferences.py, line: 167
+msgid "Scroll"
+msgstr "لغزش"
+
+#
+# File: src/ui.py, line: 64
+msgid "Bookmarks"
+msgstr "نشانک‌ها"
+
+#
+# File: src/properties.py, line: 169
+msgid "Image"
+msgstr "تصویر"
+
+#
+msgid "Autorotate by width"
+msgstr "چرخش خودکار بر پایهٔ پهنا"
+
+#
+msgid "Autorotate by height"
+msgstr "چرخش خودکار بر پایهٔ بلندا"
+
+#
+# File: src/bookmark.py, line: 229
+msgid "External commands"
+msgstr "فرمان‌های بیرونی"
+
 #
 # File: src/ui.py, line: 284
 msgid "Previous page"
 msgstr "صفحهٔ قبل"
-
-msgid "Navigation"
-msgstr "ناوبری"
 
 #
 # File: src/ui.py, line: 285
@@ -831,11 +884,6 @@ msgstr "شاخهٔ پیشین"
 msgid "Align bottom left"
 msgstr "تراز پایین چپ"
 
-#
-# File: src/preferences.py, line: 167
-msgid "Scroll"
-msgstr "لغزش"
-
 msgid "Align bottom center"
 msgstr "تراز پایین وسط"
 
@@ -881,11 +929,6 @@ msgstr "لغزش هوشمند به پایین"
 msgid "Zoom in"
 msgstr "بزرگ‌نمایی"
 
-#
-# File: src/ui.py, line: 42
-msgid "Zoom"
-msgstr "بزرگ‌نمایی"
-
 msgid "Zoom out"
 msgstr "کوچک‌نمایی"
 
@@ -896,11 +939,6 @@ msgstr "اندازهٔ عادی"
 # File: src/ui.py, line: 93
 msgid "Keep transformation"
 msgstr "نگه‌داشتن دگرگونی"
-
-#
-# File: src/properties.py, line: 169
-msgid "Image"
-msgstr "تصویر"
 
 msgid "Rotate 90° clockwise"
 msgstr "چرخش ۹۰ درجه ساعت‌گرد"
@@ -927,24 +965,10 @@ msgid "Never autorotate"
 msgstr "هرگز به‌طور خودکار نچرخان"
 
 #
-msgid "Autorotate by width"
-msgstr "چرخش خودکار بر پایهٔ پهنا"
-
-#
-msgid "Autorotate by height"
-msgstr "چرخش خودکار بر پایهٔ بلندا"
-
-#
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
 msgid "Double page mode"
 msgstr "حالت دو صفحه‌ای"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "View mode"
-msgstr "حالت نما"
 
 msgid "Title page alone"
 msgstr "صفحهٔ عنوان جدا"
@@ -1003,9 +1027,6 @@ msgstr "حالت زوم دستی"
 
 msgid "Leave fullscreen"
 msgstr "خروج از تمام‌صفحه"
-
-msgid "User interface"
-msgstr "واسط کاربری"
 
 msgid "OSD panel"
 msgstr "تابلوی روی صفحه"
@@ -1070,11 +1091,6 @@ msgstr "پخش کندتر پویانمایی"
 msgid "Delete"
 msgstr "حذف"
 
-#
-# File: src/ui.py, line: 67
-msgid "File"
-msgstr "پرونده"
-
 msgid "Delete permanently"
 msgstr "حذف همیشگی"
 
@@ -1095,9 +1111,6 @@ msgstr "بسته‌بندی دوباره به صورت ZIP"
 
 msgid "Undo"
 msgstr "واگرد"
-
-msgid "Edit"
-msgstr "ویرایش"
 
 msgid "Redo"
 msgstr "ازنو"
@@ -1166,11 +1179,6 @@ msgstr "وارونه کردن رنگ‌های تصویر"
 msgid "Add bookmark"
 msgstr "افزودن نشانک"
 
-#
-# File: src/ui.py, line: 64
-msgid "Bookmarks"
-msgstr "نشانک‌ها"
-
 msgid "Edit bookmarks"
 msgstr "ویرایش نشانک‌ها"
 
@@ -1198,11 +1206,6 @@ msgstr "لغو گزینش صفحه‌ها"
 #
 msgid "Command"
 msgstr "فرمان"
-
-#
-# File: src/bookmark.py, line: 229
-msgid "External commands"
-msgstr "فرمان‌های بیرونی"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

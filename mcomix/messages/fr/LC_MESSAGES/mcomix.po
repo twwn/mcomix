@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -665,11 +665,47 @@ msgstr "Type de fichier inconnu"
 msgid "Key %d"
 msgstr "Touche %d"
 
-msgid "Previous page"
-msgstr "Page précédente"
+msgid "Search actions and keys"
+msgstr "Rechercher des actions et des touches"
+
+msgid "File"
+msgstr "Fichier"
+
+msgid "Edit"
+msgstr "Édition"
+
+msgid "View mode"
+msgstr "Modes d'affichage"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "User interface"
+msgstr "Interface utilisateur"
 
 msgid "Navigation"
 msgstr "Navigation"
+
+msgid "Scroll"
+msgstr "Défilement"
+
+msgid "Bookmarks"
+msgstr "Signets"
+
+msgid "Image"
+msgstr "Image"
+
+msgid "Autorotate by width"
+msgstr "Rotation automatique basée sur la largeur"
+
+msgid "Autorotate by height"
+msgstr "Rotation automatique basée sur la hauteur"
+
+msgid "External commands"
+msgstr "Commandes externes"
+
+msgid "Previous page"
+msgstr "Page précédente"
 
 msgid "Next page"
 msgstr "Page suivante"
@@ -750,9 +786,6 @@ msgstr "Répertoire précédent"
 msgid "Align bottom left"
 msgstr "Aller dans le coin inférieur gauche"
 
-msgid "Scroll"
-msgstr "Défilement"
-
 msgid "Align bottom center"
 msgstr "Aller au centre du bas de l'image"
 
@@ -798,9 +831,6 @@ msgstr "Défilement intelligent vers le bas"
 msgid "Zoom in"
 msgstr "Zoomer"
 
-msgid "Zoom"
-msgstr "Zoom"
-
 msgid "Zoom out"
 msgstr "Dézoomer"
 
@@ -809,9 +839,6 @@ msgstr "Taille normale"
 
 msgid "Keep transformation"
 msgstr "Mémoriser la transformation"
-
-msgid "Image"
-msgstr "Image"
 
 msgid "Rotate 90° clockwise"
 msgstr "Rotation de 90 degrés sens horaire"
@@ -831,17 +858,8 @@ msgstr "Miroir vertical"
 msgid "Never autorotate"
 msgstr "Désactiver les rotations automatiques"
 
-msgid "Autorotate by width"
-msgstr "Rotation automatique basée sur la largeur"
-
-msgid "Autorotate by height"
-msgstr "Rotation automatique basée sur la hauteur"
-
 msgid "Double page mode"
 msgstr "Mode double page"
-
-msgid "View mode"
-msgstr "Modes d'affichage"
 
 msgid "Title page alone"
 msgstr "Page titre seule"
@@ -881,9 +899,6 @@ msgstr "Zoom manuel"
 
 msgid "Leave fullscreen"
 msgstr "Quitter le mode plein écran"
-
-msgid "User interface"
-msgstr "Interface utilisateur"
 
 msgid "OSD panel"
 msgstr "Afficher le panneau OSD"
@@ -937,9 +952,6 @@ msgstr "Lire l'animation plus lentement"
 msgid "Delete"
 msgstr "Supprimer"
 
-msgid "File"
-msgstr "Fichier"
-
 msgid "Delete permanently"
 msgstr "Supprimer définitivement"
 
@@ -960,9 +972,6 @@ msgstr "Réempaqueter en ZIP"
 
 msgid "Undo"
 msgstr "Annuler"
-
-msgid "Edit"
-msgstr "Édition"
 
 msgid "Redo"
 msgstr "Rétablir"
@@ -1015,9 +1024,6 @@ msgstr "Inverser les couleurs de l'image"
 msgid "Add bookmark"
 msgstr "Ajouter un signet"
 
-msgid "Bookmarks"
-msgstr "Signets"
-
 msgid "Edit bookmarks"
 msgstr "Éditer les signets"
 
@@ -1044,9 +1050,6 @@ msgstr "Désélectionner les pages"
 
 msgid "Command"
 msgstr "Commande"
-
-msgid "External commands"
-msgstr "Commandes externes"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

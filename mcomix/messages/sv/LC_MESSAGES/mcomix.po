@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -774,13 +774,64 @@ msgstr "Okänd filtyp"
 msgid "Key %d"
 msgstr "Tangent %d"
 
+msgid "Search actions and keys"
+msgstr "Sök åtgärder och tangenter"
+
+#
+# File: src/preferences.py, line: 196
+msgid "File"
+msgstr "Fil"
+
+msgid "Edit"
+msgstr "Redigera"
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "View mode"
+msgstr "Visningsläge"
+
+#
+# File: src/ui.py, line: 42
+msgid "Zoom"
+msgstr "Zooma"
+
+msgid "User interface"
+msgstr "Användargränssnitt"
+
+msgid "Navigation"
+msgstr "Navigering"
+
+#
+# File: src/preferences.py, line: 167
+msgid "Scroll"
+msgstr "Scrollning"
+
+#
+# File: src/ui.py, line: 64
+msgid "Bookmarks"
+msgstr "Bokmärken"
+
+#
+# File: src/properties.py, line: 169
+msgid "Image"
+msgstr "Bild"
+
+msgid "Autorotate by width"
+msgstr "Rotera automatiskt efter bredd"
+
+msgid "Autorotate by height"
+msgstr "Rotera automatiskt efter höjd"
+
+#
+# File: src/bookmark.py, line: 229
+msgid "External commands"
+msgstr "Externa kommandon"
+
 #
 # File: src/ui.py, line: 284
 msgid "Previous page"
 msgstr "Föregående sida"
-
-msgid "Navigation"
-msgstr "Navigering"
 
 #
 # File: src/ui.py, line: 285
@@ -878,11 +929,6 @@ msgstr "Föregående katalog"
 msgid "Align bottom left"
 msgstr "Rulla till nedre vänstra"
 
-#
-# File: src/preferences.py, line: 167
-msgid "Scroll"
-msgstr "Scrollning"
-
 msgid "Align bottom center"
 msgstr "Rulla till botten centrum"
 
@@ -928,11 +974,6 @@ msgstr "Smart rulla nedåt"
 msgid "Zoom in"
 msgstr "Zooma in"
 
-#
-# File: src/ui.py, line: 42
-msgid "Zoom"
-msgstr "Zooma"
-
 msgid "Zoom out"
 msgstr "Zooma ut"
 
@@ -943,11 +984,6 @@ msgstr "Normal storlek"
 # File: src/ui.py, line: 93
 msgid "Keep transformation"
 msgstr "Behåll transformation"
-
-#
-# File: src/properties.py, line: 169
-msgid "Image"
-msgstr "Bild"
 
 msgid "Rotate 90° clockwise"
 msgstr "Rotera 90 grader medurs"
@@ -973,23 +1009,11 @@ msgstr "Spegelvänd vertikalt"
 msgid "Never autorotate"
 msgstr "Rotera aldrig automatiskt"
 
-msgid "Autorotate by width"
-msgstr "Rotera automatiskt efter bredd"
-
-msgid "Autorotate by height"
-msgstr "Rotera automatiskt efter höjd"
-
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
 msgid "Double page mode"
 msgstr "Dubbelsidesläge"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "View mode"
-msgstr "Visningsläge"
 
 msgid "Title page alone"
 msgstr "Titelsida ensam"
@@ -1047,9 +1071,6 @@ msgstr "Manuellt zoomläge"
 
 msgid "Leave fullscreen"
 msgstr "Avsluta fullskärm"
-
-msgid "User interface"
-msgstr "Användargränssnitt"
 
 msgid "OSD panel"
 msgstr "Visa OSD-panelen"
@@ -1114,11 +1135,6 @@ msgstr "Spela animeringen långsammare"
 msgid "Delete"
 msgstr "Ta bort"
 
-#
-# File: src/preferences.py, line: 196
-msgid "File"
-msgstr "Fil"
-
 msgid "Delete permanently"
 msgstr "Ta bort permanent"
 
@@ -1139,9 +1155,6 @@ msgstr "Packa om som ZIP"
 
 msgid "Undo"
 msgstr "Ångra"
-
-msgid "Edit"
-msgstr "Redigera"
 
 msgid "Redo"
 msgstr "Gör om"
@@ -1212,11 +1225,6 @@ msgstr "Invertera bildfärger"
 msgid "Add bookmark"
 msgstr "Lägg till bokmärke"
 
-#
-# File: src/ui.py, line: 64
-msgid "Bookmarks"
-msgstr "Bokmärken"
-
 msgid "Edit bookmarks"
 msgstr "Redigera bokmärken"
 
@@ -1246,11 +1254,6 @@ msgstr "Avmarkera valda sidor"
 # File: src/preferences.py, line: 288
 msgid "Command"
 msgstr "Kommando"
-
-#
-# File: src/bookmark.py, line: 229
-msgid "External commands"
-msgstr "Externa kommandon"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -762,13 +762,57 @@ msgstr "Tipo de archivo desconocido"
 msgid "Key %d"
 msgstr "Tecla %d"
 
+msgid "Search actions and keys"
+msgstr "Buscar acciones y teclas"
+
+#
+# File: src/preferences.py, line: 196
+msgid "File"
+msgstr "Archivo"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "View mode"
+msgstr "Modo de visualización"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "User interface"
+msgstr "Interfaz de usuario"
+
+msgid "Navigation"
+msgstr "Navegación"
+
+#
+# File: src/preferences.py, line: 167
+msgid "Scroll"
+msgstr "Desplazamiento"
+
+#
+# File: src/ui.py, line: 64
+msgid "Bookmarks"
+msgstr "Marcadores"
+
+#
+# File: src/properties.py, line: 169
+msgid "Image"
+msgstr "Imagen"
+
+msgid "Autorotate by width"
+msgstr "Rotación automática por anchura"
+
+msgid "Autorotate by height"
+msgstr "Rotación automática por altura"
+
+msgid "External commands"
+msgstr "Órdenes externas"
+
 #
 # File: src/ui.py, line: 284
 msgid "Previous page"
 msgstr "Página anterior"
-
-msgid "Navigation"
-msgstr "Navegación"
 
 #
 # File: src/ui.py, line: 285
@@ -863,11 +907,6 @@ msgstr "Carpeta anterior"
 msgid "Align bottom left"
 msgstr "Desplazarse a la esquina inferior izquierda"
 
-#
-# File: src/preferences.py, line: 167
-msgid "Scroll"
-msgstr "Desplazamiento"
-
 msgid "Align bottom center"
 msgstr "Desplazarse al punto central inferior"
 
@@ -913,9 +952,6 @@ msgstr "Desplazamiento inteligente hacia abajo"
 msgid "Zoom in"
 msgstr "Ampliar zoom"
 
-msgid "Zoom"
-msgstr "Zoom"
-
 msgid "Zoom out"
 msgstr "Reducir zoom\""
 
@@ -926,11 +962,6 @@ msgstr "Tamaño normal"
 # File: src/ui.py, line: 93
 msgid "Keep transformation"
 msgstr "Mantener transformación"
-
-#
-# File: src/properties.py, line: 169
-msgid "Image"
-msgstr "Imagen"
 
 msgid "Rotate 90° clockwise"
 msgstr "Rotar 90 grados en sentido horario"
@@ -956,20 +987,11 @@ msgstr "Voltear verticalmente"
 msgid "Never autorotate"
 msgstr "No rotar nunca automáticamente"
 
-msgid "Autorotate by width"
-msgstr "Rotación automática por anchura"
-
-msgid "Autorotate by height"
-msgstr "Rotación automática por altura"
-
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
 msgid "Double page mode"
 msgstr "Modo a doble página"
-
-msgid "View mode"
-msgstr "Modo de visualización"
 
 msgid "Title page alone"
 msgstr "Página de título sola"
@@ -1027,9 +1049,6 @@ msgstr "Modo de ampliación manual"
 
 msgid "Leave fullscreen"
 msgstr "Salir de pantalla completa"
-
-msgid "User interface"
-msgstr "Interfaz de usuario"
 
 msgid "OSD panel"
 msgstr "Mostrar el panel OSD en pantalla"
@@ -1094,11 +1113,6 @@ msgstr "Reproducir la animación más despacio"
 msgid "Delete"
 msgstr "Eliminar"
 
-#
-# File: src/preferences.py, line: 196
-msgid "File"
-msgstr "Archivo"
-
 msgid "Delete permanently"
 msgstr "Eliminar permanentemente"
 
@@ -1119,9 +1133,6 @@ msgstr "Reempaquetar como ZIP"
 
 msgid "Undo"
 msgstr "Deshacer"
-
-msgid "Edit"
-msgstr "Editar"
 
 msgid "Redo"
 msgstr "Rehacer"
@@ -1190,11 +1201,6 @@ msgstr "Invertir los colores de la imagen"
 msgid "Add bookmark"
 msgstr "Añadir marcador"
 
-#
-# File: src/ui.py, line: 64
-msgid "Bookmarks"
-msgstr "Marcadores"
-
 msgid "Edit bookmarks"
 msgstr "Editar marcadores"
 
@@ -1224,9 +1230,6 @@ msgstr "Soltar las páginas elegidas"
 # File: src/preferences.py, line: 288
 msgid "Command"
 msgstr "Orden"
-
-msgid "External commands"
-msgstr "Órdenes externas"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

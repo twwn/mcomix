@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -631,11 +631,47 @@ msgstr "不明的檔案類型"
 msgid "Key %d"
 msgstr "按鍵 %d"
 
-msgid "Previous page"
-msgstr "上一頁"
+msgid "Search actions and keys"
+msgstr "搜尋動作與按鍵"
+
+msgid "File"
+msgstr "檔案"
+
+msgid "Edit"
+msgstr "編輯"
+
+msgid "View mode"
+msgstr "檢視模式"
+
+msgid "Zoom"
+msgstr "縮放"
+
+msgid "User interface"
+msgstr "使用者介面"
 
 msgid "Navigation"
 msgstr "導覽"
+
+msgid "Scroll"
+msgstr "捲動"
+
+msgid "Bookmarks"
+msgstr "書籤"
+
+msgid "Image"
+msgstr "圖片"
+
+msgid "Autorotate by width"
+msgstr "依據寬度自動旋轉"
+
+msgid "Autorotate by height"
+msgstr "依據高度自動旋轉"
+
+msgid "External commands"
+msgstr "外部指令"
+
+msgid "Previous page"
+msgstr "上一頁"
 
 msgid "Next page"
 msgstr "下一頁"
@@ -716,9 +752,6 @@ msgstr "上一個目錄"
 msgid "Align bottom left"
 msgstr "捲動到底部左側"
 
-msgid "Scroll"
-msgstr "捲動"
-
 msgid "Align bottom center"
 msgstr "捲動到底部中央"
 
@@ -764,9 +797,6 @@ msgstr "智慧型向下捲"
 msgid "Zoom in"
 msgstr "放大"
 
-msgid "Zoom"
-msgstr "縮放"
-
 msgid "Zoom out"
 msgstr "縮小"
 
@@ -775,9 +805,6 @@ msgstr "正常大小"
 
 msgid "Keep transformation"
 msgstr "保持形變設定"
-
-msgid "Image"
-msgstr "圖片"
 
 msgid "Rotate 90° clockwise"
 msgstr "順時針旋轉 90 度"
@@ -797,17 +824,8 @@ msgstr "垂直翻轉"
 msgid "Never autorotate"
 msgstr "永遠不自動旋轉"
 
-msgid "Autorotate by width"
-msgstr "依據寬度自動旋轉"
-
-msgid "Autorotate by height"
-msgstr "依據高度自動旋轉"
-
 msgid "Double page mode"
 msgstr "雙頁模式"
-
-msgid "View mode"
-msgstr "檢視模式"
 
 msgid "Title page alone"
 msgstr "第一頁單獨顯示"
@@ -847,9 +865,6 @@ msgstr "手動縮放模式"
 
 msgid "Leave fullscreen"
 msgstr "離開全螢幕模式"
-
-msgid "User interface"
-msgstr "使用者介面"
 
 msgid "OSD panel"
 msgstr "顯示嵌入訊息面板"
@@ -902,9 +917,6 @@ msgstr "減慢動畫播放"
 msgid "Delete"
 msgstr "刪除"
 
-msgid "File"
-msgstr "檔案"
-
 msgid "Delete permanently"
 msgstr "永久刪除"
 
@@ -925,9 +937,6 @@ msgstr "重新打包為 ZIP"
 
 msgid "Undo"
 msgstr "復原"
-
-msgid "Edit"
-msgstr "編輯"
 
 msgid "Redo"
 msgstr "重做"
@@ -980,9 +989,6 @@ msgstr "反轉圖片色彩"
 msgid "Add bookmark"
 msgstr "新增書籤"
 
-msgid "Bookmarks"
-msgstr "書籤"
-
 msgid "Edit bookmarks"
 msgstr "編輯書籤"
 
@@ -1009,9 +1015,6 @@ msgstr "取消選取頁面"
 
 msgid "Command"
 msgstr "指令"
-
-msgid "External commands"
-msgstr "外部指令"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

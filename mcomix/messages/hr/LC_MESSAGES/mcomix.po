@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -759,13 +759,64 @@ msgstr "Nepoznat tip datoteke"
 msgid "Key %d"
 msgstr "Tipka %d"
 
+msgid "Search actions and keys"
+msgstr "Pretraži radnje i tipke"
+
+#
+# File: src/preferences.py, line: 196
+msgid "File"
+msgstr "Datoteka"
+
+msgid "Edit"
+msgstr "Uređivanje"
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "View mode"
+msgstr "Način prikaza"
+
+#
+# File: src/ui.py, line: 42
+msgid "Zoom"
+msgstr "Uvećanje"
+
+msgid "User interface"
+msgstr "Korisničko sučelje"
+
+msgid "Navigation"
+msgstr "Navigacija"
+
+#
+# File: src/preferences.py, line: 167
+msgid "Scroll"
+msgstr "Pomicanje"
+
+#
+# File: src/ui.py, line: 64
+msgid "Bookmarks"
+msgstr "Oznake"
+
+#
+# File: src/properties.py, line: 169
+msgid "Image"
+msgstr "Slika"
+
+msgid "Autorotate by width"
+msgstr "Automatska rotacija prema širini"
+
+msgid "Autorotate by height"
+msgstr "Automatska rotacija prema visini"
+
+#
+# File: src/bookmark.py, line: 229
+msgid "External commands"
+msgstr "Vanjske naredbe"
+
 #
 # File: src/ui.py, line: 284
 msgid "Previous page"
 msgstr "Prethodna stranica"
-
-msgid "Navigation"
-msgstr "Navigacija"
 
 #
 # File: src/ui.py, line: 285
@@ -864,11 +915,6 @@ msgstr "Prethodni direktorij"
 msgid "Align bottom left"
 msgstr "Poravnaj dolje lijevo"
 
-#
-# File: src/preferences.py, line: 167
-msgid "Scroll"
-msgstr "Pomicanje"
-
 msgid "Align bottom center"
 msgstr "Poravnaj dolje po sredini"
 
@@ -914,11 +960,6 @@ msgstr "Pametno pomicanje dolje"
 msgid "Zoom in"
 msgstr "Uvećaj"
 
-#
-# File: src/ui.py, line: 42
-msgid "Zoom"
-msgstr "Uvećanje"
-
 msgid "Zoom out"
 msgstr "Umanji"
 
@@ -929,11 +970,6 @@ msgstr "Uobičajena veličina"
 # File: src/ui.py, line: 93
 msgid "Keep transformation"
 msgstr "Zadržavanje transformacije"
-
-#
-# File: src/properties.py, line: 169
-msgid "Image"
-msgstr "Slika"
 
 msgid "Rotate 90° clockwise"
 msgstr "Rotiraj 90° u smjeru kazaljke na satu"
@@ -959,23 +995,11 @@ msgstr "Zrcali okomito"
 msgid "Never autorotate"
 msgstr "Nikad ne rotiraj automatski"
 
-msgid "Autorotate by width"
-msgstr "Automatska rotacija prema širini"
-
-msgid "Autorotate by height"
-msgstr "Automatska rotacija prema visini"
-
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
 msgid "Double page mode"
 msgstr "Prikaz dvostrukih stranica"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "View mode"
-msgstr "Način prikaza"
 
 msgid "Title page alone"
 msgstr "Naslovnica zasebno"
@@ -1033,9 +1057,6 @@ msgstr "Ručno uvećanje"
 
 msgid "Leave fullscreen"
 msgstr "Izađi iz cijelog zaslona"
-
-msgid "User interface"
-msgstr "Korisničko sučelje"
 
 msgid "OSD panel"
 msgstr "Zaslonska ploča"
@@ -1100,11 +1121,6 @@ msgstr "Sporije reproduciraj animaciju"
 msgid "Delete"
 msgstr "Obriši"
 
-#
-# File: src/preferences.py, line: 196
-msgid "File"
-msgstr "Datoteka"
-
 msgid "Delete permanently"
 msgstr "Obriši trajno"
 
@@ -1125,9 +1141,6 @@ msgstr "Ponovno pakiraj u format ZIP"
 
 msgid "Undo"
 msgstr "Poništi"
-
-msgid "Edit"
-msgstr "Uređivanje"
 
 msgid "Redo"
 msgstr "Ponovi"
@@ -1198,11 +1211,6 @@ msgstr "Invertiranje boja slike"
 msgid "Add bookmark"
 msgstr "Dodaj oznaku"
 
-#
-# File: src/ui.py, line: 64
-msgid "Bookmarks"
-msgstr "Oznake"
-
 msgid "Edit bookmarks"
 msgstr "Uređivanje oznaka"
 
@@ -1232,11 +1240,6 @@ msgstr "Poništi odabir stranica"
 # File: src/preferences.py, line: 288
 msgid "Command"
 msgstr "Naredba"
-
-#
-# File: src/bookmark.py, line: 229
-msgid "External commands"
-msgstr "Vanjske naredbe"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

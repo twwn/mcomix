@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -767,13 +767,64 @@ msgstr "Nieznany typ pliku"
 msgid "Key %d"
 msgstr "Klawisz %d"
 
+msgid "Search actions and keys"
+msgstr "Wyszukaj działania i klawisze"
+
+#
+# File: src/preferences.py, line: 196
+msgid "File"
+msgstr "Plik"
+
+msgid "Edit"
+msgstr "Edycja"
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "View mode"
+msgstr "Tryb widoku"
+
+#
+# File: src/ui.py, line: 42
+msgid "Zoom"
+msgstr "Powiększenie"
+
+msgid "User interface"
+msgstr "Interfejs użytkownika"
+
+msgid "Navigation"
+msgstr "Nawigacja"
+
+#
+# File: src/preferences.py, line: 167
+msgid "Scroll"
+msgstr "Przewiń"
+
+#
+# File: src/ui.py, line: 64
+msgid "Bookmarks"
+msgstr "Zakładki"
+
+#
+# File: src/properties.py, line: 169
+msgid "Image"
+msgstr "Obraz"
+
+msgid "Autorotate by width"
+msgstr "Obracaj automatycznie według szerokości"
+
+msgid "Autorotate by height"
+msgstr "Obracaj automatycznie według wysokości"
+
+#
+# File: src/bookmark.py, line: 229
+msgid "External commands"
+msgstr "Polecenia zewnętrzne"
+
 #
 # File: src/ui.py, line: 284
 msgid "Previous page"
 msgstr "Poprzednia strona"
-
-msgid "Navigation"
-msgstr "Nawigacja"
 
 #
 # File: src/ui.py, line: 285
@@ -872,11 +923,6 @@ msgstr "Poprzedni katalog"
 msgid "Align bottom left"
 msgstr "Wyrównaj do lewego dolnego rogu"
 
-#
-# File: src/preferences.py, line: 167
-msgid "Scroll"
-msgstr "Przewiń"
-
 msgid "Align bottom center"
 msgstr "Wyrównaj do dołu, na środku"
 
@@ -922,11 +968,6 @@ msgstr "Inteligentne przewijanie w dół"
 msgid "Zoom in"
 msgstr "Powiększ"
 
-#
-# File: src/ui.py, line: 42
-msgid "Zoom"
-msgstr "Powiększenie"
-
 msgid "Zoom out"
 msgstr "Pomniejsz"
 
@@ -937,11 +978,6 @@ msgstr "Rozmiar zwykły"
 # File: src/ui.py, line: 93
 msgid "Keep transformation"
 msgstr "Zachowanie przekształcenia"
-
-#
-# File: src/properties.py, line: 169
-msgid "Image"
-msgstr "Obraz"
 
 msgid "Rotate 90° clockwise"
 msgstr "Obróć o 90° w prawo"
@@ -967,23 +1003,11 @@ msgstr "Odbij w pionie"
 msgid "Never autorotate"
 msgstr "Nigdy nie obracaj automatycznie"
 
-msgid "Autorotate by width"
-msgstr "Obracaj automatycznie według szerokości"
-
-msgid "Autorotate by height"
-msgstr "Obracaj automatycznie według wysokości"
-
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
 msgid "Double page mode"
 msgstr "Tryb dwóch stron"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "View mode"
-msgstr "Tryb widoku"
 
 msgid "Title page alone"
 msgstr "Strona tytułowa osobno"
@@ -1041,9 +1065,6 @@ msgstr "Ręczny tryb zoomu"
 
 msgid "Leave fullscreen"
 msgstr "Opuść tryb pełnoekranowy"
-
-msgid "User interface"
-msgstr "Interfejs użytkownika"
 
 msgid "OSD panel"
 msgstr "Panel OSD"
@@ -1108,11 +1129,6 @@ msgstr "Odtwarzaj animację wolniej"
 msgid "Delete"
 msgstr "Usuń"
 
-#
-# File: src/preferences.py, line: 196
-msgid "File"
-msgstr "Plik"
-
 msgid "Delete permanently"
 msgstr "Usuń trwale"
 
@@ -1133,9 +1149,6 @@ msgstr "Przepakuj do formatu ZIP"
 
 msgid "Undo"
 msgstr "Cofnij"
-
-msgid "Edit"
-msgstr "Edycja"
 
 msgid "Redo"
 msgstr "Ponów"
@@ -1206,11 +1219,6 @@ msgstr "Odwrócenie kolorów obrazu"
 msgid "Add bookmark"
 msgstr "Dodaj zakładkę"
 
-#
-# File: src/ui.py, line: 64
-msgid "Bookmarks"
-msgstr "Zakładki"
-
 msgid "Edit bookmarks"
 msgstr "Edycja zakładek"
 
@@ -1240,11 +1248,6 @@ msgstr "Odznacz wybrane strony"
 # File: src/preferences.py, line: 288
 msgid "Command"
 msgstr "Polecenie"
-
-#
-# File: src/bookmark.py, line: 229
-msgid "External commands"
-msgstr "Polecenia zewnętrzne"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

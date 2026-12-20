@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -784,13 +784,64 @@ msgstr "Неизвестный тип файла"
 msgid "Key %d"
 msgstr "Клавиша %d"
 
+msgid "Search actions and keys"
+msgstr "Поиск действий и клавиш"
+
+#
+# File: src/preferences.py, line: 196
+msgid "File"
+msgstr "Файл"
+
+msgid "Edit"
+msgstr "Правка"
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "View mode"
+msgstr "Режим просмотра"
+
+#
+# File: src/ui.py, line: 42
+msgid "Zoom"
+msgstr "Масштаб"
+
+msgid "User interface"
+msgstr "Пользовательский интерфейс"
+
+msgid "Navigation"
+msgstr "Навигация"
+
+#
+# File: src/preferences.py, line: 167
+msgid "Scroll"
+msgstr "Прокрутка"
+
+#
+# File: src/ui.py, line: 64
+msgid "Bookmarks"
+msgstr "Закладки"
+
+#
+# File: src/properties.py, line: 169
+msgid "Image"
+msgstr "Изображение"
+
+msgid "Autorotate by width"
+msgstr "Автоповорот по ширине"
+
+msgid "Autorotate by height"
+msgstr "Автоповорот по высоте"
+
+#
+# File: src/bookmark.py, line: 229
+msgid "External commands"
+msgstr "Внешние команды"
+
 #
 # File: src/ui.py, line: 284
 msgid "Previous page"
 msgstr "Предыдущая страница"
-
-msgid "Navigation"
-msgstr "Навигация"
 
 #
 # File: src/ui.py, line: 285
@@ -888,11 +939,6 @@ msgstr "Предыдущий каталог"
 msgid "Align bottom left"
 msgstr "Выровнять по левому нижнему углу"
 
-#
-# File: src/preferences.py, line: 167
-msgid "Scroll"
-msgstr "Прокрутка"
-
 msgid "Align bottom center"
 msgstr "Выровнять по центру снизу"
 
@@ -938,11 +984,6 @@ msgstr "Умная прокрутка вниз"
 msgid "Zoom in"
 msgstr "Увеличить масштаб"
 
-#
-# File: src/ui.py, line: 42
-msgid "Zoom"
-msgstr "Масштаб"
-
 msgid "Zoom out"
 msgstr "Уменьшить масштаб"
 
@@ -953,11 +994,6 @@ msgstr "Нормальный размер"
 # File: src/ui.py, line: 93
 msgid "Keep transformation"
 msgstr "Сохранить преобразования"
-
-#
-# File: src/properties.py, line: 169
-msgid "Image"
-msgstr "Изображение"
 
 msgid "Rotate 90° clockwise"
 msgstr "Повернуть на 90 градусов по _часовой стрелке"
@@ -983,23 +1019,11 @@ msgstr "Отразить по _вертикали"
 msgid "Never autorotate"
 msgstr "Никогда не разворачивать автоматически"
 
-msgid "Autorotate by width"
-msgstr "Автоповорот по ширине"
-
-msgid "Autorotate by height"
-msgstr "Автоповорот по высоте"
-
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
 msgid "Double page mode"
 msgstr "Двухстраничный режим"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "View mode"
-msgstr "Режим просмотра"
 
 msgid "Title page alone"
 msgstr "Титульная страница отдельно"
@@ -1057,9 +1081,6 @@ msgstr "Ручное масштабирование"
 
 msgid "Leave fullscreen"
 msgstr "Выйти из полноэкранного режима"
-
-msgid "User interface"
-msgstr "Пользовательский интерфейс"
 
 msgid "OSD panel"
 msgstr "Экранная панель"
@@ -1124,11 +1145,6 @@ msgstr "Воспроизводить анимацию медленнее"
 msgid "Delete"
 msgstr "Удалить"
 
-#
-# File: src/preferences.py, line: 196
-msgid "File"
-msgstr "Файл"
-
 msgid "Delete permanently"
 msgstr "Удалить безвозвратно"
 
@@ -1149,9 +1165,6 @@ msgstr "Переупаковать в ZIP"
 
 msgid "Undo"
 msgstr "Отменить"
-
-msgid "Edit"
-msgstr "Правка"
 
 msgid "Redo"
 msgstr "Вернуть"
@@ -1222,11 +1235,6 @@ msgstr "Инвертировать цвета изображения"
 msgid "Add bookmark"
 msgstr "Добавить закладку"
 
-#
-# File: src/ui.py, line: 64
-msgid "Bookmarks"
-msgstr "Закладки"
-
 msgid "Edit bookmarks"
 msgstr "Редактировать закладки"
 
@@ -1256,11 +1264,6 @@ msgstr "Снять выбор страниц"
 # File: src/preferences.py, line: 288
 msgid "Command"
 msgstr "Команда"
-
-#
-# File: src/bookmark.py, line: 229
-msgid "External commands"
-msgstr "Внешние команды"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

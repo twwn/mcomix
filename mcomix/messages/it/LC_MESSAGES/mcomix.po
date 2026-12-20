@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -663,11 +663,47 @@ msgstr "Tipo di file sconosciuto"
 msgid "Key %d"
 msgstr "Tasto %d"
 
-msgid "Previous page"
-msgstr "Pagina precedente"
+msgid "Search actions and keys"
+msgstr "Cerca azioni e tasti"
+
+msgid "File"
+msgstr "File"
+
+msgid "Edit"
+msgstr "Modifica"
+
+msgid "View mode"
+msgstr "Modalità di visualizzazione"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "User interface"
+msgstr "Interfaccia utente"
 
 msgid "Navigation"
 msgstr "Navigazione"
+
+msgid "Scroll"
+msgstr "Scorrimento"
+
+msgid "Bookmarks"
+msgstr "Segnalibri"
+
+msgid "Image"
+msgstr "Immagine"
+
+msgid "Autorotate by width"
+msgstr "Rotazione automatica in base alla larghezza"
+
+msgid "Autorotate by height"
+msgstr "Rotazione automatica in base all'altezza"
+
+msgid "External commands"
+msgstr "Comandi esterni"
+
+msgid "Previous page"
+msgstr "Pagina precedente"
 
 msgid "Next page"
 msgstr "Pagina successiva"
@@ -748,9 +784,6 @@ msgstr "Cartella precedente"
 msgid "Align bottom left"
 msgstr "Scorri in basso a sinistra"
 
-msgid "Scroll"
-msgstr "Scorrimento"
-
 msgid "Align bottom center"
 msgstr "Scorri in basso e centra"
 
@@ -796,9 +829,6 @@ msgstr "Scorrimento intelligente verso il basso"
 msgid "Zoom in"
 msgstr "Zoom avanti"
 
-msgid "Zoom"
-msgstr "Zoom"
-
 msgid "Zoom out"
 msgstr "Zoom indietro"
 
@@ -807,9 +837,6 @@ msgstr "Dimensione reale"
 
 msgid "Keep transformation"
 msgstr "Mantieni trasformazione"
-
-msgid "Image"
-msgstr "Immagine"
 
 msgid "Rotate 90° clockwise"
 msgstr "Ruota di 90 gradi in senso orario"
@@ -829,17 +856,8 @@ msgstr "Rifletti verticalmente"
 msgid "Never autorotate"
 msgstr "Non ruotare mai automaticamente"
 
-msgid "Autorotate by width"
-msgstr "Rotazione automatica in base alla larghezza"
-
-msgid "Autorotate by height"
-msgstr "Rotazione automatica in base all'altezza"
-
 msgid "Double page mode"
 msgstr "Modalità pagina doppia"
-
-msgid "View mode"
-msgstr "Modalità di visualizzazione"
 
 msgid "Title page alone"
 msgstr "Pagina del titolo da sola"
@@ -879,9 +897,6 @@ msgstr "Modalità di ingrandimento manuale"
 
 msgid "Leave fullscreen"
 msgstr "Esci dalla modalità a schermo intero"
-
-msgid "User interface"
-msgstr "Interfaccia utente"
 
 msgid "OSD panel"
 msgstr "Mostra il pannello OSD"
@@ -934,9 +949,6 @@ msgstr "Riproduci l'animazione più lentamente"
 msgid "Delete"
 msgstr "Elimina"
 
-msgid "File"
-msgstr "File"
-
 msgid "Delete permanently"
 msgstr "Elimina definitivamente"
 
@@ -957,9 +969,6 @@ msgstr "Reimpacchetta come ZIP"
 
 msgid "Undo"
 msgstr "Annulla"
-
-msgid "Edit"
-msgstr "Modifica"
 
 msgid "Redo"
 msgstr "Ripeti"
@@ -1012,9 +1021,6 @@ msgstr "Inverti i colori dell'immagine"
 msgid "Add bookmark"
 msgstr "Aggiungi un segnalibro"
 
-msgid "Bookmarks"
-msgstr "Segnalibri"
-
 msgid "Edit bookmarks"
 msgstr "Modifica i segnalibri"
 
@@ -1041,9 +1047,6 @@ msgstr "Rilascia le pagine scelte"
 
 msgid "Command"
 msgstr "Comando"
-
-msgid "External commands"
-msgstr "Comandi esterni"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

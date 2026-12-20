@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -750,13 +750,64 @@ msgstr "Tipus de fitxer desconegut"
 msgid "Key %d"
 msgstr "Tecla %d"
 
+msgid "Search actions and keys"
+msgstr "Cerca accions i tecles"
+
+#
+# File: src/preferences.py, line: 196
+msgid "File"
+msgstr "Fitxer"
+
+msgid "Edit"
+msgstr "Edició"
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "View mode"
+msgstr "Mode de visualització"
+
+#
+# File: src/ui.py, line: 42
+msgid "Zoom"
+msgstr "Ampliació"
+
+msgid "User interface"
+msgstr "Interfície d'usuari"
+
+msgid "Navigation"
+msgstr "Navegació"
+
+#
+# File: src/preferences.py, line: 167
+msgid "Scroll"
+msgstr "Desplaçament"
+
+#
+# File: src/ui.py, line: 64
+msgid "Bookmarks"
+msgstr "Marcadors"
+
+#
+# File: src/properties.py, line: 169
+msgid "Image"
+msgstr "Imatge"
+
+msgid "Autorotate by width"
+msgstr "Gir automàtic per amplada"
+
+msgid "Autorotate by height"
+msgstr "Gir automàtic per alçada"
+
+#
+# File: src/bookmark.py, line: 229
+msgid "External commands"
+msgstr "Ordres externes"
+
 #
 # File: src/ui.py, line: 284
 msgid "Previous page"
 msgstr "Pàgina anterior"
-
-msgid "Navigation"
-msgstr "Navegació"
 
 #
 # File: src/ui.py, line: 285
@@ -855,11 +906,6 @@ msgstr "Directori anterior"
 msgid "Align bottom left"
 msgstr "Alinea a baix a l'esquerra"
 
-#
-# File: src/preferences.py, line: 167
-msgid "Scroll"
-msgstr "Desplaçament"
-
 msgid "Align bottom center"
 msgstr "Alinea a baix al centre"
 
@@ -905,11 +951,6 @@ msgstr "Desplaçament intel·ligent avall"
 msgid "Zoom in"
 msgstr "Amplia"
 
-#
-# File: src/ui.py, line: 42
-msgid "Zoom"
-msgstr "Ampliació"
-
 msgid "Zoom out"
 msgstr "Redueix"
 
@@ -920,11 +961,6 @@ msgstr "Mida normal"
 # File: src/ui.py, line: 93
 msgid "Keep transformation"
 msgstr "Conservació de la transformació"
-
-#
-# File: src/properties.py, line: 169
-msgid "Image"
-msgstr "Imatge"
 
 msgid "Rotate 90° clockwise"
 msgstr "Gira 90° en sentit horari"
@@ -950,23 +986,11 @@ msgstr "Capgira verticalment"
 msgid "Never autorotate"
 msgstr "No giris mai automàticament"
 
-msgid "Autorotate by width"
-msgstr "Gir automàtic per amplada"
-
-msgid "Autorotate by height"
-msgstr "Gir automàtic per alçada"
-
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
 msgid "Double page mode"
 msgstr "Mode de doble pàgina"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "View mode"
-msgstr "Mode de visualització"
 
 msgid "Title page alone"
 msgstr "Pàgina de títol sola"
@@ -1024,9 +1048,6 @@ msgstr "Zoom manual"
 
 msgid "Leave fullscreen"
 msgstr "Surt de la pantalla completa"
-
-msgid "User interface"
-msgstr "Interfície d'usuari"
 
 msgid "OSD panel"
 msgstr "Plafó en pantalla"
@@ -1091,11 +1112,6 @@ msgstr "Reprodueix l'animació més a poc a poc"
 msgid "Delete"
 msgstr "Suprimeix"
 
-#
-# File: src/preferences.py, line: 196
-msgid "File"
-msgstr "Fitxer"
-
 msgid "Delete permanently"
 msgstr "Suprimeix definitivament"
 
@@ -1116,9 +1132,6 @@ msgstr "Torna a empaquetar com a ZIP"
 
 msgid "Undo"
 msgstr "Desfés"
-
-msgid "Edit"
-msgstr "Edició"
 
 msgid "Redo"
 msgstr "Refés"
@@ -1189,11 +1202,6 @@ msgstr "Inversió dels colors de la imatge"
 msgid "Add bookmark"
 msgstr "Afegeix un marcador"
 
-#
-# File: src/ui.py, line: 64
-msgid "Bookmarks"
-msgstr "Marcadors"
-
 msgid "Edit bookmarks"
 msgstr "Edició dels marcadors"
 
@@ -1223,11 +1231,6 @@ msgstr "Allibera les pàgines triades"
 # File: src/preferences.py, line: 288
 msgid "Command"
 msgstr "Ordre"
-
-#
-# File: src/bookmark.py, line: 229
-msgid "External commands"
-msgstr "Ordres externes"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

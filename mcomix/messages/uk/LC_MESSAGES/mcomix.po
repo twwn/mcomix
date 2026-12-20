@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -658,11 +658,47 @@ msgstr "Невідомий тип файлу"
 msgid "Key %d"
 msgstr "Клавіша %d"
 
-msgid "Previous page"
-msgstr "Попередня сторінка"
+msgid "Search actions and keys"
+msgstr "Пошук дій і клавіш"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Edit"
+msgstr "Зміни"
+
+msgid "View mode"
+msgstr "Режим перегляду"
+
+msgid "Zoom"
+msgstr "Масштаб"
+
+msgid "User interface"
+msgstr "Інтерфейс користувача"
 
 msgid "Navigation"
 msgstr "Навігація"
+
+msgid "Scroll"
+msgstr "Прокручування"
+
+msgid "Bookmarks"
+msgstr "Закладки"
+
+msgid "Image"
+msgstr "Зображення"
+
+msgid "Autorotate by width"
+msgstr "Автообертання за шириною"
+
+msgid "Autorotate by height"
+msgstr "Автообертання за висотою"
+
+msgid "External commands"
+msgstr "Зовнішні команди"
+
+msgid "Previous page"
+msgstr "Попередня сторінка"
 
 msgid "Next page"
 msgstr "Наступна сторінка"
@@ -743,9 +779,6 @@ msgstr "Попередній каталог"
 msgid "Align bottom left"
 msgstr "Вирівняти по лівому нижньому куту"
 
-msgid "Scroll"
-msgstr "Прокручування"
-
 msgid "Align bottom center"
 msgstr "Вирівняти донизу по центру"
 
@@ -791,9 +824,6 @@ msgstr "Розумне прокручування вниз"
 msgid "Zoom in"
 msgstr "Збільшити"
 
-msgid "Zoom"
-msgstr "Масштаб"
-
 msgid "Zoom out"
 msgstr "Зменшити"
 
@@ -802,9 +832,6 @@ msgstr "Звичайний розмір"
 
 msgid "Keep transformation"
 msgstr "Збереження перетворення"
-
-msgid "Image"
-msgstr "Зображення"
 
 msgid "Rotate 90° clockwise"
 msgstr "Обернути на 90° за годинниковою стрілкою"
@@ -824,17 +851,8 @@ msgstr "Віддзеркалити вертикально"
 msgid "Never autorotate"
 msgstr "Ніколи не обертати автоматично"
 
-msgid "Autorotate by width"
-msgstr "Автообертання за шириною"
-
-msgid "Autorotate by height"
-msgstr "Автообертання за висотою"
-
 msgid "Double page mode"
 msgstr "Двосторінковий режим"
-
-msgid "View mode"
-msgstr "Режим перегляду"
 
 msgid "Title page alone"
 msgstr "Титульна сторінка окремо"
@@ -874,9 +892,6 @@ msgstr "Ручне масштабування"
 
 msgid "Leave fullscreen"
 msgstr "Вийти з повноекранного режиму"
-
-msgid "User interface"
-msgstr "Інтерфейс користувача"
 
 msgid "OSD panel"
 msgstr "Екранна панель"
@@ -929,9 +944,6 @@ msgstr "Відтворювати анімацію повільніше"
 msgid "Delete"
 msgstr "Вилучити"
 
-msgid "File"
-msgstr "Файл"
-
 msgid "Delete permanently"
 msgstr "Вилучити остаточно"
 
@@ -952,9 +964,6 @@ msgstr "Перепакувати в ZIP"
 
 msgid "Undo"
 msgstr "Скасувати"
-
-msgid "Edit"
-msgstr "Зміни"
 
 msgid "Redo"
 msgstr "Повторити"
@@ -1007,9 +1016,6 @@ msgstr "Інвертування кольорів зображення"
 msgid "Add bookmark"
 msgstr "Додати закладку"
 
-msgid "Bookmarks"
-msgstr "Закладки"
-
 msgid "Edit bookmarks"
 msgstr "Редагування закладок"
 
@@ -1036,9 +1042,6 @@ msgstr "Зняти вибір сторінок"
 
 msgid "Command"
 msgstr "Команда"
-
-msgid "External commands"
-msgstr "Зовнішні команди"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

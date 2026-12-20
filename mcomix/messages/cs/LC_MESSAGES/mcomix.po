@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -758,13 +758,64 @@ msgstr "Neznámý typ souboru"
 msgid "Key %d"
 msgstr "Klávesa %d"
 
+msgid "Search actions and keys"
+msgstr "Hledat akce a klávesy"
+
+#
+# File: src/preferences.py, line: 196
+msgid "File"
+msgstr "Soubor"
+
+msgid "Edit"
+msgstr "Úpravy"
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "View mode"
+msgstr "Režim zobrazení"
+
+#
+# File: src/ui.py, line: 42
+msgid "Zoom"
+msgstr "Přiblížení"
+
+msgid "User interface"
+msgstr "Uživatelské rozhraní"
+
+msgid "Navigation"
+msgstr "Navigace"
+
+#
+# File: src/preferences.py, line: 167
+msgid "Scroll"
+msgstr "Posun"
+
+#
+# File: src/ui.py, line: 64
+msgid "Bookmarks"
+msgstr "Záložky"
+
+#
+# File: src/properties.py, line: 169
+msgid "Image"
+msgstr "Obrázek"
+
+msgid "Autorotate by width"
+msgstr "Automatické otočení podle šířky"
+
+msgid "Autorotate by height"
+msgstr "Automatické otočení podle výšky"
+
+#
+# File: src/bookmark.py, line: 229
+msgid "External commands"
+msgstr "Externí příkazy"
+
 #
 # File: src/ui.py, line: 284
 msgid "Previous page"
 msgstr "Předchozí strana"
-
-msgid "Navigation"
-msgstr "Navigace"
 
 #
 # File: src/ui.py, line: 285
@@ -863,11 +914,6 @@ msgstr "Předchozí adresář"
 msgid "Align bottom left"
 msgstr "Zarovnat vlevo dolů"
 
-#
-# File: src/preferences.py, line: 167
-msgid "Scroll"
-msgstr "Posun"
-
 msgid "Align bottom center"
 msgstr "Zarovnat na střed dolů"
 
@@ -913,11 +959,6 @@ msgstr "Chytré posouvání dolů"
 msgid "Zoom in"
 msgstr "Přiblížit"
 
-#
-# File: src/ui.py, line: 42
-msgid "Zoom"
-msgstr "Přiblížení"
-
 msgid "Zoom out"
 msgstr "Oddálit"
 
@@ -928,11 +969,6 @@ msgstr "Normální velikost"
 # File: src/ui.py, line: 93
 msgid "Keep transformation"
 msgstr "Zachování transformace"
-
-#
-# File: src/properties.py, line: 169
-msgid "Image"
-msgstr "Obrázek"
 
 msgid "Rotate 90° clockwise"
 msgstr "Otočit o 90° po směru hodinových ručiček"
@@ -958,23 +994,11 @@ msgstr "Převrátit svisle"
 msgid "Never autorotate"
 msgstr "Nikdy neotáčet automaticky"
 
-msgid "Autorotate by width"
-msgstr "Automatické otočení podle šířky"
-
-msgid "Autorotate by height"
-msgstr "Automatické otočení podle výšky"
-
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
 msgid "Double page mode"
 msgstr "Dvoustránkový režim"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "View mode"
-msgstr "Režim zobrazení"
 
 msgid "Title page alone"
 msgstr "Titulní strana zvlášť"
@@ -1032,9 +1056,6 @@ msgstr "Ruční přiblížení"
 
 msgid "Leave fullscreen"
 msgstr "Opustit celou obrazovku"
-
-msgid "User interface"
-msgstr "Uživatelské rozhraní"
 
 msgid "OSD panel"
 msgstr "Panel OSD"
@@ -1099,11 +1120,6 @@ msgstr "Přehrávat animaci pomaleji"
 msgid "Delete"
 msgstr "Smazat"
 
-#
-# File: src/preferences.py, line: 196
-msgid "File"
-msgstr "Soubor"
-
 msgid "Delete permanently"
 msgstr "Smazat trvale"
 
@@ -1124,9 +1140,6 @@ msgstr "Přebalit do formátu ZIP"
 
 msgid "Undo"
 msgstr "Zpět"
-
-msgid "Edit"
-msgstr "Úpravy"
 
 msgid "Redo"
 msgstr "Znovu"
@@ -1197,11 +1210,6 @@ msgstr "Inverze barev obrázku"
 msgid "Add bookmark"
 msgstr "Přidat záložku"
 
-#
-# File: src/ui.py, line: 64
-msgid "Bookmarks"
-msgstr "Záložky"
-
 msgid "Edit bookmarks"
 msgstr "Úprava záložek"
 
@@ -1231,11 +1239,6 @@ msgstr "Zrušit výběr stránek"
 # File: src/preferences.py, line: 288
 msgid "Command"
 msgstr "Příkaz"
-
-#
-# File: src/bookmark.py, line: 229
-msgid "External commands"
-msgstr "Externí příkazy"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

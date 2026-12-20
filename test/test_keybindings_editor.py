@@ -13,6 +13,7 @@ from gi.repository import Gtk
 
 from . import MComixTest, pump
 
+from mcomix import column_list
 from mcomix import constants
 from mcomix import keybindings
 from mcomix import keybindings_editor
@@ -97,6 +98,43 @@ class KeybindingEditorTest(MComixTest):
                         for info in keybindings.BINDING_INFO.values()))
         self.assertEqual(len(groups) + len(keybindings.BINDING_INFO),
                          len(rows), 'a group was left closed')
+
+    def test_the_search_lists_the_actions_whose_name_or_key_holds_it(self):
+        """Two hundred actions were found only by reading down the list:
+        the field above it narrows the list to the actions whose name or
+        key holds what is typed, under their groups, and empty shows
+        them all again."""
+        everything = self._shown()
+        title = keybindings.BINDING_INFO[self.ACTION]['title']
+        group = keybindings.BINDING_INFO[self.ACTION]['group']
+        self.editor.search.set_text(title.upper())
+        self.editor.search.emit('search-changed')
+        shown = self._shown()
+        self.assertIn(title, shown)
+        self.assertLess(shown.index(group), shown.index(title))
+        self.assertTrue(all(title.casefold() in name.casefold()
+                            for name in shown
+                            if name not in self._groups()))
+
+        # By the key as the list spells it.
+        label = column_list.accelerator_label('<Control>p')
+        self.editor.search.set_text(label)
+        self.editor.search.emit('search-changed')
+        self.assertIn(keybindings.BINDING_INFO[self.OTHER]['title'],
+                      self._shown())
+        self.assertNotIn(title, self._shown())
+
+        # A key taken by an action listed comes off the one not listed.
+        self.editor._rebound(0)(self._row(self.ACTION), '<Control>p')
+        self.assertEqual('', self._row(self.OTHER).key0)
+
+        self.editor.search.set_text('')
+        self.editor.search.emit('search-changed')
+        self.assertEqual(everything, self._shown())
+
+    @staticmethod
+    def _groups():
+        return {info['group'] for info in keybindings.BINDING_INFO.values()}
 
     def test_the_actions_of_a_group_are_under_it(self):
         group = keybindings.BINDING_INFO[self.ACTION]['group']

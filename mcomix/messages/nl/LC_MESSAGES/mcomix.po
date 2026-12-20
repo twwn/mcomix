@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -736,13 +736,65 @@ msgstr "Onbekend bestandstype"
 msgid "Key %d"
 msgstr "Toets %d"
 
+msgid "Search actions and keys"
+msgstr "Acties en toetsen zoeken"
+
+#
+# File: src/ui.py, line: 67
+msgid "File"
+msgstr "Bestand"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "View mode"
+msgstr "Weergavemodus"
+
+#
+msgid "Zoom"
+msgstr "Zoomen"
+
+msgid "User interface"
+msgstr "Gebruikersinterface"
+
+msgid "Navigation"
+msgstr "Navigatie"
+
+#
+# File: src/preferences.py, line: 167
+msgid "Scroll"
+msgstr "Scroll"
+
+#
+# File: src/ui.py, line: 64
+msgid "Bookmarks"
+msgstr "Bladwijzers"
+
+#
+# File: src/properties.py, line: 169
+msgid "Image"
+msgstr "Afbeelding"
+
+#
+msgid "Autorotate by width"
+msgstr "Automatisch draaien op breedte"
+
+#
+msgid "Autorotate by height"
+msgstr "Automatisch draaien op hoogte"
+
+#
+# File: src/bookmark.py, line: 229
+msgid "External commands"
+msgstr "Externe opdrachten"
+
 #
 # File: src/ui.py, line: 284
 msgid "Previous page"
 msgstr "Vorige pagina"
-
-msgid "Navigation"
-msgstr "Navigatie"
 
 #
 # File: src/ui.py, line: 285
@@ -839,11 +891,6 @@ msgstr "Vorige map"
 msgid "Align bottom left"
 msgstr "Links onder uitlijnen"
 
-#
-# File: src/preferences.py, line: 167
-msgid "Scroll"
-msgstr "Scroll"
-
 msgid "Align bottom center"
 msgstr "Midden onder uitlijnen"
 
@@ -889,10 +936,6 @@ msgstr "Slim omlaag scrollen"
 msgid "Zoom in"
 msgstr "Inzoomen"
 
-#
-msgid "Zoom"
-msgstr "Zoomen"
-
 msgid "Zoom out"
 msgstr "Uitzoomen"
 
@@ -903,11 +946,6 @@ msgstr "Normale grootte"
 # File: src/ui.py, line: 93
 msgid "Keep transformation"
 msgstr "Transformatie behouden"
-
-#
-# File: src/properties.py, line: 169
-msgid "Image"
-msgstr "Afbeelding"
 
 msgid "Rotate 90° clockwise"
 msgstr "90° met de klok mee draaien"
@@ -934,24 +972,10 @@ msgid "Never autorotate"
 msgstr "Nooit automatisch draaien"
 
 #
-msgid "Autorotate by width"
-msgstr "Automatisch draaien op breedte"
-
-#
-msgid "Autorotate by height"
-msgstr "Automatisch draaien op hoogte"
-
-#
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
 msgid "Double page mode"
 msgstr "Dubbele pagina modus"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "View mode"
-msgstr "Weergavemodus"
 
 msgid "Title page alone"
 msgstr "Titelpagina apart"
@@ -1010,9 +1034,6 @@ msgstr "Handmatige zoom modus"
 
 msgid "Leave fullscreen"
 msgstr "Volledig scherm verlaten"
-
-msgid "User interface"
-msgstr "Gebruikersinterface"
 
 msgid "OSD panel"
 msgstr "Schermpaneel"
@@ -1077,11 +1098,6 @@ msgstr "Animatie langzamer afspelen"
 msgid "Delete"
 msgstr "Verwijderen"
 
-#
-# File: src/ui.py, line: 67
-msgid "File"
-msgstr "Bestand"
-
 msgid "Delete permanently"
 msgstr "Definitief verwijderen"
 
@@ -1102,9 +1118,6 @@ msgstr "Opnieuw inpakken als ZIP"
 
 msgid "Undo"
 msgstr "Ongedaan maken"
-
-msgid "Edit"
-msgstr "Bewerken"
 
 msgid "Redo"
 msgstr "Opnieuw"
@@ -1173,11 +1186,6 @@ msgstr "Afbeeldingskleuren omkeren"
 msgid "Add bookmark"
 msgstr "Bladwijzer toevoegen"
 
-#
-# File: src/ui.py, line: 64
-msgid "Bookmarks"
-msgstr "Bladwijzers"
-
 msgid "Edit bookmarks"
 msgstr "Bladwijzers bewerken"
 
@@ -1205,11 +1213,6 @@ msgstr "Paginaselectie opheffen"
 #
 msgid "Command"
 msgstr "Opdracht"
-
-#
-# File: src/bookmark.py, line: 229
-msgid "External commands"
-msgstr "Externe opdrachten"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

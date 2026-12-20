@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -748,13 +748,64 @@ msgstr "Tipe berkas tak diketahui"
 msgid "Key %d"
 msgstr "Tombol %d"
 
+msgid "Search actions and keys"
+msgstr "Cari aksi dan tombol"
+
+#
+# File: src/preferences.py, line: 196
+msgid "File"
+msgstr "Berkas"
+
+msgid "Edit"
+msgstr "Sunting"
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "View mode"
+msgstr "Mode tampilan"
+
+#
+# File: src/ui.py, line: 42
+msgid "Zoom"
+msgstr "Perbesaran"
+
+msgid "User interface"
+msgstr "Antarmuka pengguna"
+
+msgid "Navigation"
+msgstr "Navigasi"
+
+#
+# File: src/preferences.py, line: 167
+msgid "Scroll"
+msgstr "Gulung"
+
+#
+# File: src/ui.py, line: 64
+msgid "Bookmarks"
+msgstr "Bookmark"
+
+#
+# File: src/properties.py, line: 169
+msgid "Image"
+msgstr "Gambar"
+
+msgid "Autorotate by width"
+msgstr "Putar otomatis menurut lebar"
+
+msgid "Autorotate by height"
+msgstr "Putar otomatis menurut tinggi"
+
+#
+# File: src/bookmark.py, line: 229
+msgid "External commands"
+msgstr "Perintah luar"
+
 #
 # File: src/ui.py, line: 284
 msgid "Previous page"
 msgstr "Halaman sebelumnya"
-
-msgid "Navigation"
-msgstr "Navigasi"
 
 #
 # File: src/ui.py, line: 285
@@ -853,11 +904,6 @@ msgstr "Direktori sebelumnya"
 msgid "Align bottom left"
 msgstr "Ratakan ke kiri bawah"
 
-#
-# File: src/preferences.py, line: 167
-msgid "Scroll"
-msgstr "Gulung"
-
 msgid "Align bottom center"
 msgstr "Ratakan ke tengah bawah"
 
@@ -903,11 +949,6 @@ msgstr "Gulir cerdas ke bawah"
 msgid "Zoom in"
 msgstr "Perbesar"
 
-#
-# File: src/ui.py, line: 42
-msgid "Zoom"
-msgstr "Perbesaran"
-
 msgid "Zoom out"
 msgstr "Perkecil"
 
@@ -918,11 +959,6 @@ msgstr "Ukuran normal"
 # File: src/ui.py, line: 93
 msgid "Keep transformation"
 msgstr "Pertahankan transformasi"
-
-#
-# File: src/properties.py, line: 169
-msgid "Image"
-msgstr "Gambar"
 
 msgid "Rotate 90° clockwise"
 msgstr "Putar 90° searah jarum jam"
@@ -948,23 +984,11 @@ msgstr "Balik tegak"
 msgid "Never autorotate"
 msgstr "Jangan pernah memutar otomatis"
 
-msgid "Autorotate by width"
-msgstr "Putar otomatis menurut lebar"
-
-msgid "Autorotate by height"
-msgstr "Putar otomatis menurut tinggi"
-
 #
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
 msgid "Double page mode"
 msgstr "Mode halaman ganda"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "View mode"
-msgstr "Mode tampilan"
 
 msgid "Title page alone"
 msgstr "Halaman judul tersendiri"
@@ -1022,9 +1046,6 @@ msgstr "Mode pembesaran manual"
 
 msgid "Leave fullscreen"
 msgstr "Keluar dari layar penuh"
-
-msgid "User interface"
-msgstr "Antarmuka pengguna"
 
 msgid "OSD panel"
 msgstr "Panel layar"
@@ -1089,11 +1110,6 @@ msgstr "Putar animasi lebih lambat"
 msgid "Delete"
 msgstr "Hapus"
 
-#
-# File: src/preferences.py, line: 196
-msgid "File"
-msgstr "Berkas"
-
 msgid "Delete permanently"
 msgstr "Hapus permanen"
 
@@ -1114,9 +1130,6 @@ msgstr "Kemas ulang sebagai ZIP"
 
 msgid "Undo"
 msgstr "Tak jadi"
-
-msgid "Edit"
-msgstr "Sunting"
 
 msgid "Redo"
 msgstr "Jadi lagi"
@@ -1187,11 +1200,6 @@ msgstr "Pembalikan warna gambar"
 msgid "Add bookmark"
 msgstr "Tambah bookmark"
 
-#
-# File: src/ui.py, line: 64
-msgid "Bookmarks"
-msgstr "Bookmark"
-
 msgid "Edit bookmarks"
 msgstr "Sunting bookmark"
 
@@ -1221,11 +1229,6 @@ msgstr "Lepaskan halaman yang dipilih"
 # File: src/preferences.py, line: 288
 msgid "Command"
 msgstr "Perintah"
-
-#
-# File: src/bookmark.py, line: 229
-msgid "External commands"
-msgstr "Perintah luar"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

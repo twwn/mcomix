@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -656,11 +656,47 @@ msgstr "Tipo de arquivo desconhecido"
 msgid "Key %d"
 msgstr "Tecla %d"
 
-msgid "Previous page"
-msgstr "Página anterior"
+msgid "Search actions and keys"
+msgstr "Pesquisar ações e teclas"
+
+msgid "File"
+msgstr "Arquivo"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "View mode"
+msgstr "Modo de exibição"
+
+msgid "Zoom"
+msgstr "Ampliação"
+
+msgid "User interface"
+msgstr "Interface do usuário"
 
 msgid "Navigation"
 msgstr "Navegação"
+
+msgid "Scroll"
+msgstr "Rolagem"
+
+msgid "Bookmarks"
+msgstr "Favoritos"
+
+msgid "Image"
+msgstr "Imagem"
+
+msgid "Autorotate by width"
+msgstr "Giro automático pela largura"
+
+msgid "Autorotate by height"
+msgstr "Giro automático pela altura"
+
+msgid "External commands"
+msgstr "Comandos externos"
+
+msgid "Previous page"
+msgstr "Página anterior"
 
 msgid "Next page"
 msgstr "Próxima página"
@@ -741,9 +777,6 @@ msgstr "Diretório anterior"
 msgid "Align bottom left"
 msgstr "Alinhar embaixo à esquerda"
 
-msgid "Scroll"
-msgstr "Rolagem"
-
 msgid "Align bottom center"
 msgstr "Alinhar embaixo ao centro"
 
@@ -789,9 +822,6 @@ msgstr "Rolagem inteligente para baixo"
 msgid "Zoom in"
 msgstr "Ampliar"
 
-msgid "Zoom"
-msgstr "Ampliação"
-
 msgid "Zoom out"
 msgstr "Reduzir"
 
@@ -800,9 +830,6 @@ msgstr "Tamanho normal"
 
 msgid "Keep transformation"
 msgstr "Manutenção da transformação"
-
-msgid "Image"
-msgstr "Imagem"
 
 msgid "Rotate 90° clockwise"
 msgstr "Girar 90° no sentido horário"
@@ -822,17 +849,8 @@ msgstr "Espelhar verticalmente"
 msgid "Never autorotate"
 msgstr "Nunca girar automaticamente"
 
-msgid "Autorotate by width"
-msgstr "Giro automático pela largura"
-
-msgid "Autorotate by height"
-msgstr "Giro automático pela altura"
-
 msgid "Double page mode"
 msgstr "Modo de página dupla"
-
-msgid "View mode"
-msgstr "Modo de exibição"
 
 msgid "Title page alone"
 msgstr "Página de rosto sozinha"
@@ -872,9 +890,6 @@ msgstr "Modo de zoom manual"
 
 msgid "Leave fullscreen"
 msgstr "Sair da tela cheia"
-
-msgid "User interface"
-msgstr "Interface do usuário"
 
 msgid "OSD panel"
 msgstr "Painel na tela"
@@ -927,9 +942,6 @@ msgstr "Reproduzir a animação mais devagar"
 msgid "Delete"
 msgstr "Excluir"
 
-msgid "File"
-msgstr "Arquivo"
-
 msgid "Delete permanently"
 msgstr "Excluir permanentemente"
 
@@ -950,9 +962,6 @@ msgstr "Reempacotar em arquivo ZIP"
 
 msgid "Undo"
 msgstr "Desfazer"
-
-msgid "Edit"
-msgstr "Editar"
 
 msgid "Redo"
 msgstr "Refazer"
@@ -1005,9 +1014,6 @@ msgstr "Inversão das cores da imagem"
 msgid "Add bookmark"
 msgstr "Adicionar favorito"
 
-msgid "Bookmarks"
-msgstr "Favoritos"
-
 msgid "Edit bookmarks"
 msgstr "Editar favoritos"
 
@@ -1034,9 +1040,6 @@ msgstr "Liberar as páginas escolhidas"
 
 msgid "Command"
 msgstr "Comando"
-
-msgid "External commands"
-msgstr "Comandos externos"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

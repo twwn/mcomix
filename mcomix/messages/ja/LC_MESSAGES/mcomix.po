@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -641,11 +641,47 @@ msgstr "不明なファイル形式です"
 msgid "Key %d"
 msgstr "キー %d"
 
-msgid "Previous page"
-msgstr "前のページ"
+msgid "Search actions and keys"
+msgstr "操作とキーを検索"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "View mode"
+msgstr "表示モード"
+
+msgid "Zoom"
+msgstr "ズーム"
+
+msgid "User interface"
+msgstr "ユーザーインターフェース"
 
 msgid "Navigation"
 msgstr "ナビゲーション"
+
+msgid "Scroll"
+msgstr "スクロール"
+
+msgid "Bookmarks"
+msgstr "ブックマーク"
+
+msgid "Image"
+msgstr "画像"
+
+msgid "Autorotate by width"
+msgstr "幅に応じて自動回転"
+
+msgid "Autorotate by height"
+msgstr "高さに応じて自動回転"
+
+msgid "External commands"
+msgstr "外部コマンド"
+
+msgid "Previous page"
+msgstr "前のページ"
 
 msgid "Next page"
 msgstr "次のページ"
@@ -726,9 +762,6 @@ msgstr "前のディレクトリー"
 msgid "Align bottom left"
 msgstr "左下に配置"
 
-msgid "Scroll"
-msgstr "スクロール"
-
 msgid "Align bottom center"
 msgstr "中央下に配置"
 
@@ -774,9 +807,6 @@ msgstr "下にスマートスクロール"
 msgid "Zoom in"
 msgstr "拡大"
 
-msgid "Zoom"
-msgstr "ズーム"
-
 msgid "Zoom out"
 msgstr "縮小"
 
@@ -785,9 +815,6 @@ msgstr "通常サイズ"
 
 msgid "Keep transformation"
 msgstr "回転の状態を維持する"
-
-msgid "Image"
-msgstr "画像"
 
 msgid "Rotate 90° clockwise"
 msgstr "右回りに90度回転"
@@ -807,17 +834,8 @@ msgstr "上下をフリップ"
 msgid "Never autorotate"
 msgstr "自動回転しない"
 
-msgid "Autorotate by width"
-msgstr "幅に応じて自動回転"
-
-msgid "Autorotate by height"
-msgstr "高さに応じて自動回転"
-
 msgid "Double page mode"
 msgstr "見開き表示"
-
-msgid "View mode"
-msgstr "表示モード"
 
 msgid "Title page alone"
 msgstr "タイトルページを単独で表示"
@@ -857,9 +875,6 @@ msgstr "手動でズームを調整する"
 
 msgid "Leave fullscreen"
 msgstr "全画面表示から退出"
-
-msgid "User interface"
-msgstr "ユーザーインターフェース"
 
 msgid "OSD panel"
 msgstr "OSD パネルを表示"
@@ -912,9 +927,6 @@ msgstr "アニメーションを遅く再生"
 msgid "Delete"
 msgstr "削除"
 
-msgid "File"
-msgstr "ファイル"
-
 msgid "Delete permanently"
 msgstr "完全に削除"
 
@@ -935,9 +947,6 @@ msgstr "ZIP に詰め直す"
 
 msgid "Undo"
 msgstr "元に戻す"
-
-msgid "Edit"
-msgstr "編集"
 
 msgid "Redo"
 msgstr "やり直す"
@@ -990,9 +999,6 @@ msgstr "画像の色を反転"
 msgid "Add bookmark"
 msgstr "ブックマークに追加"
 
-msgid "Bookmarks"
-msgstr "ブックマーク"
-
 msgid "Edit bookmarks"
 msgstr "ブックマークの編集"
 
@@ -1019,9 +1025,6 @@ msgstr "ページの選択を解除"
 
 msgid "Command"
 msgstr "コマンド"
-
-msgid "External commands"
-msgstr "外部コマンド"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

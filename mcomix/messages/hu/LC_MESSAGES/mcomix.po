@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -653,11 +653,47 @@ msgstr "Ismeretlen fájltípus"
 msgid "Key %d"
 msgstr "%d. billentyű"
 
-msgid "Previous page"
-msgstr "Előző oldal"
+msgid "Search actions and keys"
+msgstr "Műveletek és billentyűk keresése"
+
+msgid "File"
+msgstr "Fájl"
+
+msgid "Edit"
+msgstr "Szerkesztés"
+
+msgid "View mode"
+msgstr "Nézetmód"
+
+msgid "Zoom"
+msgstr "Nagyítás"
+
+msgid "User interface"
+msgstr "Felhasználói felület"
 
 msgid "Navigation"
 msgstr "Navigáció"
+
+msgid "Scroll"
+msgstr "Gördítés"
+
+msgid "Bookmarks"
+msgstr "Könyvjelzők"
+
+msgid "Image"
+msgstr "Kép"
+
+msgid "Autorotate by width"
+msgstr "Automatikus forgatás szélesség szerint"
+
+msgid "Autorotate by height"
+msgstr "Automatikus forgatás magasság szerint"
+
+msgid "External commands"
+msgstr "Külső parancsok"
+
+msgid "Previous page"
+msgstr "Előző oldal"
 
 msgid "Next page"
 msgstr "Következő oldal"
@@ -738,9 +774,6 @@ msgstr "Előző mappa"
 msgid "Align bottom left"
 msgstr "Igazítás balra lentre"
 
-msgid "Scroll"
-msgstr "Gördítés"
-
 msgid "Align bottom center"
 msgstr "Igazítás középre lentre"
 
@@ -786,9 +819,6 @@ msgstr "Intelligens görgetés lefelé"
 msgid "Zoom in"
 msgstr "Nagyítás"
 
-msgid "Zoom"
-msgstr "Nagyítás"
-
 msgid "Zoom out"
 msgstr "Kicsinyítés"
 
@@ -797,9 +827,6 @@ msgstr "Normál méret"
 
 msgid "Keep transformation"
 msgstr "Az átalakítás megtartása"
-
-msgid "Image"
-msgstr "Kép"
 
 msgid "Rotate 90° clockwise"
 msgstr "Forgatás 90°-kal az óramutató járásával egyezően"
@@ -819,17 +846,8 @@ msgstr "Tükrözés függőlegesen"
 msgid "Never autorotate"
 msgstr "Soha ne forgassa automatikusan"
 
-msgid "Autorotate by width"
-msgstr "Automatikus forgatás szélesség szerint"
-
-msgid "Autorotate by height"
-msgstr "Automatikus forgatás magasság szerint"
-
 msgid "Double page mode"
 msgstr "Dupla lapos mód"
-
-msgid "View mode"
-msgstr "Nézetmód"
 
 msgid "Title page alone"
 msgstr "Címoldal külön"
@@ -869,9 +887,6 @@ msgstr "Kézi nagyítás"
 
 msgid "Leave fullscreen"
 msgstr "Kilépés a teljes képernyőből"
-
-msgid "User interface"
-msgstr "Felhasználói felület"
 
 msgid "OSD panel"
 msgstr "Képernyőpanel"
@@ -924,9 +939,6 @@ msgstr "Animáció lassabb lejátszása"
 msgid "Delete"
 msgstr "Törlés"
 
-msgid "File"
-msgstr "Fájl"
-
 msgid "Delete permanently"
 msgstr "Végleges törlés"
 
@@ -947,9 +959,6 @@ msgstr "Újracsomagolás ZIP-ként"
 
 msgid "Undo"
 msgstr "Visszavonás"
-
-msgid "Edit"
-msgstr "Szerkesztés"
 
 msgid "Redo"
 msgstr "Újra"
@@ -1002,9 +1011,6 @@ msgstr "A kép színeinek invertálása"
 msgid "Add bookmark"
 msgstr "Könyvjelző hozzáadása"
 
-msgid "Bookmarks"
-msgstr "Könyvjelzők"
-
 msgid "Edit bookmarks"
 msgstr "Könyvjelzők szerkesztése"
 
@@ -1031,9 +1037,6 @@ msgstr "Oldalak kijelölésének megszüntetése"
 
 msgid "Command"
 msgstr "Parancs"
-
-msgid "External commands"
-msgstr "Külső parancsok"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

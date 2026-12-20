@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -662,11 +662,47 @@ msgstr "Nežinomas failo tipas"
 msgid "Key %d"
 msgstr "Raktas %d"
 
-msgid "Previous page"
-msgstr "Ankstesnis puslapis"
+msgid "Search actions and keys"
+msgstr "Ieškoti veiksmų ir klavišų"
+
+msgid "File"
+msgstr "Failas"
+
+msgid "Edit"
+msgstr "Taisa"
+
+msgid "View mode"
+msgstr "Rodymo veiksena"
+
+msgid "Zoom"
+msgstr "Mastelis"
+
+msgid "User interface"
+msgstr "Naudotojo sąsaja"
 
 msgid "Navigation"
 msgstr "Navigacija"
+
+msgid "Scroll"
+msgstr "Slinkimas"
+
+msgid "Bookmarks"
+msgstr "Žymelės"
+
+msgid "Image"
+msgstr "Vaizdas"
+
+msgid "Autorotate by width"
+msgstr "Automatinis pasukimas pagal plotį"
+
+msgid "Autorotate by height"
+msgstr "Automatinis pasukimas pagal aukštį"
+
+msgid "External commands"
+msgstr "Išorinės komandos"
+
+msgid "Previous page"
+msgstr "Ankstesnis puslapis"
 
 msgid "Next page"
 msgstr "Kitas puslapis"
@@ -747,9 +783,6 @@ msgstr "Buvusi direktorija"
 msgid "Align bottom left"
 msgstr "Lygiuoti apačioje kairėje"
 
-msgid "Scroll"
-msgstr "Slinkimas"
-
 msgid "Align bottom center"
 msgstr "Lygiuoti apačioje per vidurį"
 
@@ -795,9 +828,6 @@ msgstr "Sumanus slinkimas žemyn"
 msgid "Zoom in"
 msgstr "Priartinti"
 
-msgid "Zoom"
-msgstr "Mastelis"
-
 msgid "Zoom out"
 msgstr "Atitolinti"
 
@@ -806,9 +836,6 @@ msgstr "Normalusis dydis"
 
 msgid "Keep transformation"
 msgstr "Palikti transformaciją"
-
-msgid "Image"
-msgstr "Vaizdas"
 
 msgid "Rotate 90° clockwise"
 msgstr "Pasukti 90° pagal laikrodžio rodyklę"
@@ -828,17 +855,8 @@ msgstr "Apsukti vertikaliai"
 msgid "Never autorotate"
 msgstr "Niekada nesukti automatiškai"
 
-msgid "Autorotate by width"
-msgstr "Automatinis pasukimas pagal plotį"
-
-msgid "Autorotate by height"
-msgstr "Automatinis pasukimas pagal aukštį"
-
 msgid "Double page mode"
 msgstr "Dviejų puslapių veiksena"
-
-msgid "View mode"
-msgstr "Rodymo veiksena"
 
 msgid "Title page alone"
 msgstr "Antraštinis puslapis atskirai"
@@ -878,9 +896,6 @@ msgstr "Rankinio mastelio veiksena"
 
 msgid "Leave fullscreen"
 msgstr "Išeiti iš viso ekrano"
-
-msgid "User interface"
-msgstr "Naudotojo sąsaja"
 
 msgid "OSD panel"
 msgstr "Ekrano skydelis"
@@ -933,9 +948,6 @@ msgstr "Leisti animaciją lėčiau"
 msgid "Delete"
 msgstr "Ištrinti"
 
-msgid "File"
-msgstr "Failas"
-
 msgid "Delete permanently"
 msgstr "Ištrinti negrįžtamai"
 
@@ -956,9 +968,6 @@ msgstr "Perpakuoti kaip ZIP"
 
 msgid "Undo"
 msgstr "Atšaukti"
-
-msgid "Edit"
-msgstr "Taisa"
 
 msgid "Redo"
 msgstr "Atstatyti"
@@ -1011,9 +1020,6 @@ msgstr "Paveikslėlio spalvų invertavimas"
 msgid "Add bookmark"
 msgstr "Pridėti žymelę"
 
-msgid "Bookmarks"
-msgstr "Žymelės"
-
 msgid "Edit bookmarks"
 msgstr "Žymelių keitimas"
 
@@ -1040,9 +1046,6 @@ msgstr "Atšaukti puslapių pasirinkimą"
 
 msgid "Command"
 msgstr "Komanda"
-
-msgid "External commands"
-msgstr "Išorinės komandos"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."

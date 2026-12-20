@@ -147,7 +147,8 @@ class _PreferencesDialog(Dialog):
             container.set_child(page)
             notebook.append_page(container, Gtk.Label(label=title))
 
-        # Shortcuts is already a ScrolledWindow
+        # The Shortcuts tab scrolls its list itself, below its search
+        # field, which stays in sight.
         self.shortcuts = self._init_shortcuts_tab()
         notebook.append_page(
             self.shortcuts, Gtk.Label(label=_('Shortcuts')))

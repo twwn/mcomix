@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:18+0100\n"
+"POT-Creation-Date: 2026-12-20 17:26+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -741,13 +741,65 @@ msgstr "Άγνωστος τύπος αρχείου"
 msgid "Key %d"
 msgstr "Πλήκτρο %d"
 
+msgid "Search actions and keys"
+msgstr "Αναζήτηση ενεργειών και πλήκτρων"
+
+#
+# File: src/ui.py, line: 67
+msgid "File"
+msgstr "Αρχείο"
+
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+msgid "View mode"
+msgstr "Λειτουργία προβολής"
+
+#
+msgid "Zoom"
+msgstr "Ζουμ"
+
+msgid "User interface"
+msgstr "Περιβάλλον χρήστη"
+
+msgid "Navigation"
+msgstr "Πλοήγηση"
+
+#
+# File: src/preferences.py, line: 167
+msgid "Scroll"
+msgstr "Κύλιση"
+
+#
+# File: src/ui.py, line: 64
+msgid "Bookmarks"
+msgstr "Σελιδοδείκτες"
+
+#
+# File: src/properties.py, line: 169
+msgid "Image"
+msgstr "Εικόνα"
+
+#
+msgid "Autorotate by width"
+msgstr "Αυτόματη περιστροφή κατά πλάτος"
+
+#
+msgid "Autorotate by height"
+msgstr "Αυτόματη περιστροφή καθ’ ύψος"
+
+#
+# File: src/bookmark.py, line: 229
+msgid "External commands"
+msgstr "Εξωτερικές εντολές"
+
 #
 # File: src/ui.py, line: 284
 msgid "Previous page"
 msgstr "Προηγούμενη σελίδα"
-
-msgid "Navigation"
-msgstr "Πλοήγηση"
 
 #
 # File: src/ui.py, line: 285
@@ -844,11 +896,6 @@ msgstr "Προηγούμενος κατάλογος"
 msgid "Align bottom left"
 msgstr "Στοίχιση κάτω αριστερά"
 
-#
-# File: src/preferences.py, line: 167
-msgid "Scroll"
-msgstr "Κύλιση"
-
 msgid "Align bottom center"
 msgstr "Στοίχιση κάτω στο κέντρο"
 
@@ -894,10 +941,6 @@ msgstr "Έξυπνη κύλιση προς τα κάτω"
 msgid "Zoom in"
 msgstr "Μεγέθυνση"
 
-#
-msgid "Zoom"
-msgstr "Ζουμ"
-
 msgid "Zoom out"
 msgstr "Σμίκρυνση"
 
@@ -908,11 +951,6 @@ msgstr "Κανονικό μέγεθος"
 # File: src/ui.py, line: 93
 msgid "Keep transformation"
 msgstr "Διατήρηση μετασχηματισμού"
-
-#
-# File: src/properties.py, line: 169
-msgid "Image"
-msgstr "Εικόνα"
 
 msgid "Rotate 90° clockwise"
 msgstr "Περιστροφή 90° δεξιόστροφα"
@@ -939,24 +977,10 @@ msgid "Never autorotate"
 msgstr "Ποτέ αυτόματη περιστροφή"
 
 #
-msgid "Autorotate by width"
-msgstr "Αυτόματη περιστροφή κατά πλάτος"
-
-#
-msgid "Autorotate by height"
-msgstr "Αυτόματη περιστροφή καθ’ ύψος"
-
-#
 # File: src/preferences.py, line: 177
 # File: src/ui.py, line: 296
 msgid "Double page mode"
 msgstr "Προβολή διπλής σελίδας"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "View mode"
-msgstr "Λειτουργία προβολής"
 
 msgid "Title page alone"
 msgstr "Σελίδα τίτλου μόνη"
@@ -1015,9 +1039,6 @@ msgstr "Χειροκίνητη προβολή ζουμ"
 
 msgid "Leave fullscreen"
 msgstr "Έξοδος από την πλήρη οθόνη"
-
-msgid "User interface"
-msgstr "Περιβάλλον χρήστη"
 
 msgid "OSD panel"
 msgstr "Πίνακας οθόνης"
@@ -1082,11 +1103,6 @@ msgstr "Βραδύτερη αναπαραγωγή κινούμενης εικό�
 msgid "Delete"
 msgstr "Διαγραφή"
 
-#
-# File: src/ui.py, line: 67
-msgid "File"
-msgstr "Αρχείο"
-
 msgid "Delete permanently"
 msgstr "Οριστική διαγραφή"
 
@@ -1107,9 +1123,6 @@ msgstr "Νέα συσκευασία ως ZIP"
 
 msgid "Undo"
 msgstr "Αναίρεση"
-
-msgid "Edit"
-msgstr "Επεξεργασία"
 
 msgid "Redo"
 msgstr "Επανάληψη"
@@ -1178,11 +1191,6 @@ msgstr "Αντιστροφή χρωμάτων εικόνας"
 msgid "Add bookmark"
 msgstr "Προσθήκη σελιδοδείκτη"
 
-#
-# File: src/ui.py, line: 64
-msgid "Bookmarks"
-msgstr "Σελιδοδείκτες"
-
 msgid "Edit bookmarks"
 msgstr "Επεξεργασία σελιδοδεικτών"
 
@@ -1210,11 +1218,6 @@ msgstr "Ακύρωση επιλογής σελίδων"
 #
 msgid "Command"
 msgstr "Εντολή"
-
-#
-# File: src/bookmark.py, line: 229
-msgid "External commands"
-msgstr "Εξωτερικές εντολές"
 
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."
