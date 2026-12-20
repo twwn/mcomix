@@ -85,13 +85,18 @@ _MID_READ_GREYS = frozenset((
 
 @functools.cache
 def _paint_ground(display: Gdk.Display) -> None:
-    """Give <display> the rule that paints the view as the covers'
-    ground, in the colour scheme's colours of a view, once: the provider
-    stays with the display."""
+    """Give <display> the rules that paint the view as the covers'
+    ground, in the colour scheme's colours of a view, and the search
+    field as lying on the covers - a solid ground, rounded below, with a
+    shadow, and room inside its revealer for that shadow - once: the
+    provider stays with the display."""
     provider = Gtk.CssProvider()
     provider.load_from_string(
         '.%s { background-color: @view_bg_color; color: @view_fg_color; }'
-        % _CSS_CLASS)
+        '.%s searchbar > revealer > box { margin: 0 0 8px 8px;'
+        ' border-radius: 0 0 8px 8px;'
+        ' box-shadow: 0 2px 6px alpha(black, 0.35); }'
+        % (_CSS_CLASS, _CSS_CLASS))
     Gtk.StyleContext.add_provider_for_display(
         display, provider, theme.VIEW_COLOUR_PRIORITY)
 
@@ -197,13 +202,19 @@ class LibraryView(page_panel.PagePanel):
         # covers' menu.
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
                           vexpand=True, hexpand=True)
-        content.append(self._search_bar())
         content.append(self.book_area)
         self._empty = self._empty_library()
         content.append(self._empty)
+        # The search field lies on the covers and moves none of them.
+        # It is as wide as what it holds and sits at the covers' end:
+        # they fill each row from the start, so the best matches are
+        # first, and a search that narrows them leaves the end of the
+        # first row empty.
+        overlay = Gtk.Overlay(child=content, vexpand=True, hexpand=True)
+        overlay.add_overlay(self._search_bar())
 
         self._paned = Gtk.Paned(start_child=self.collection_area,
-                                end_child=content,
+                                end_child=overlay,
                                 resize_start_child=False,
                                 shrink_start_child=False)
         self._paned.set_position(prefs['library sidebar width'])
@@ -314,8 +325,8 @@ class LibraryView(page_panel.PagePanel):
                 (_('Finished'), backend_types.ReadState.FINISHED)]
 
     def _search_bar(self) -> Gtk.SearchBar:
-        """The search field and the reading state beside it, in a bar above
-        the covers: shown by CTRL+F, or by typing over the covers, which
+        """The search field and the reading state beside it, over the top
+        end of the covers: shown by CTRL+F, or by typing over the covers, which
         starts the search with what is typed; gone with Escape.  Keys
         with Ctrl or Alt, the function keys, Escape, Enter and the arrows
         keep their meaning over the covers."""
@@ -336,6 +347,8 @@ class LibraryView(page_panel.PagePanel):
         box.append(self._search)
         box.append(self._read_state_chooser)
         self._search_box = Gtk.SearchBar(child=box, show_close_button=True,
+                                         halign=Gtk.Align.END,
+                                         valign=Gtk.Align.START,
                                          key_capture_widget=self.book_area)
         self._search_box.connect_entry(self._search)
         self._search_box.connect('notify::search-mode-enabled',

@@ -842,19 +842,25 @@ class ViewSearchTest(_ViewWindowTest):
         self.assertTrue(wait_for(revealer.get_child_revealed))
         self.assertTrue(wait_for(lambda: self.view._search.get_width() > 0))
 
-    def test_the_bar_moves_the_covers_down_and_hides_none(self):
-        """The field lay over the top of the covers, and hid the top of
-        the first row's middle covers, the best matches: it is a bar of
-        its own above them, which pushes them down by its height."""
-        def top():
-            return self.view.book_area.compute_bounds(self.window)[1].get_y()
+    def test_the_field_lies_on_the_covers_end_and_moves_none(self):
+        """A bar across the whole view pushed every cover down as it
+        opened and up as it closed; centred over the covers, the field
+        hid the first row's middle covers, the best matches.  It lies on
+        the covers as wide as what it holds, at the end of the first
+        row, which a narrowed search leaves empty, and moves none."""
+        def covers():
+            return self.view.book_area.compute_bounds(self.window)[1]
         self.assertTrue(wait_for(lambda: self.view.book_area.get_height() > 0))
-        before = top()
+        before = covers().get_y()
         self._reveal_the_field()
         self.assertTrue(wait_frames(self.window))
-        field = self.view._search.compute_bounds(self.window)[1]
-        self.assertGreaterEqual(top(), field.get_y() + field.get_height())
-        self.assertGreater(top(), before)
+        self.assertEqual(before, covers().get_y())
+        bar = self.view._search_box.compute_bounds(self.window)[1]
+        area = covers()
+        self.assertLess(bar.get_width(), area.get_width() / 2)
+        self.assertLess(abs((bar.get_x() + bar.get_width())
+                            - (area.get_x() + area.get_width())), 2)
+        self.assertLess(abs(bar.get_y() - area.get_y()), 2)
 
     def test_typing_over_the_covers_starts_the_search(self):
         """A letter typed over the covers opened nothing: CTRL+F was the
@@ -865,24 +871,13 @@ class ViewSearchTest(_ViewWindowTest):
                       self.view._search_box.get_key_capture_widget())
         self.assertTrue(self.view._search.get_placeholder_text())
 
-    def test_the_covers_start_at_the_top_and_the_field_is_centred(self):
+    def test_the_covers_start_at_the_top(self):
         """A heading line, "Recent" or "All books", was a bar across the
-        top of the window whenever no book was open, and the field sat
-        in the corner at its end."""
+        top of the window whenever no book was open."""
         self.assertTrue(wait_for(lambda: self.view.book_area.get_height() > 0))
         self.assertEqual(
             self.view.compute_bounds(self.window)[1].get_y(),
             self.view.book_area.compute_bounds(self.window)[1].get_y())
-        self._reveal_the_field()
-        area = self.view.compute_bounds(self.window)[1]
-        # The field with the reading state beside it.
-        field = self.view._search.get_parent().compute_bounds(
-            self.window)[1]
-        middle = field.get_x() + field.get_width() / 2
-        self.assertLess(abs(middle - (area.get_x() + area.get_width() / 2)),
-                        # The close button beside the field.
-                        40)
-        self.assertLess(field.get_y() - area.get_y(), 20)
 
     def test_the_covers_menu_searches_and_picks_the_reading_state(self):
         """The search and the choice beside it were reached by CTRL+F
