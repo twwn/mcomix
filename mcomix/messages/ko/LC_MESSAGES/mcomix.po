@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:26+0100\n"
+"POT-Creation-Date: 2026-12-20 17:29+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -638,6 +638,9 @@ msgstr "키 %d"
 
 msgid "Search actions and keys"
 msgstr "동작 및 키 검색"
+
+msgid "Reset to default keys"
+msgstr "기본 키로 재설정"
 
 msgid "File"
 msgstr "파일"

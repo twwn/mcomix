@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:26+0100\n"
+"POT-Creation-Date: 2026-12-20 17:29+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -633,6 +633,9 @@ msgstr "按鍵 %d"
 
 msgid "Search actions and keys"
 msgstr "搜尋動作與按鍵"
+
+msgid "Reset to default keys"
+msgstr "還原預設按鍵"
 
 msgid "File"
 msgstr "檔案"

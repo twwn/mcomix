@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:26+0100\n"
+"POT-Creation-Date: 2026-12-20 17:29+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -652,6 +652,9 @@ msgstr "מקש %d"
 
 msgid "Search actions and keys"
 msgstr "חיפוש פעולות ומקשים"
+
+msgid "Reset to default keys"
+msgstr "איפוס למקשי ברירת המחדל"
 
 msgid "File"
 msgstr "קובץ"

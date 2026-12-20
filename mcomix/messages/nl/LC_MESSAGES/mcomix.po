@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:26+0100\n"
+"POT-Creation-Date: 2026-12-20 17:29+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -738,6 +738,9 @@ msgstr "Toets %d"
 
 msgid "Search actions and keys"
 msgstr "Acties en toetsen zoeken"
+
+msgid "Reset to default keys"
+msgstr "Standaardtoetsen herstellen"
 
 #
 # File: src/ui.py, line: 67

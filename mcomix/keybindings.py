@@ -247,6 +247,9 @@ class _KeybindingManager:
         self._action_to_bindings: dict[str, list[Binding]] = defaultdict(list)
         #: accelerator => action name
         self._binding_to_action: dict[Binding, str] = {}
+        #: action name => the accelerators it was registered with, which
+        #: reset_action() gives back
+        self._defaults: dict[str, list[str]] = {}
 
         self._initialize()
 
@@ -271,6 +274,7 @@ class _KeybindingManager:
         same key the one registered first keeps it.
         """
         assert name in BINDING_INFO, "'%s' isn't a valid keyboard action." % name
+        self._defaults[name] = list(bindings)
 
         if callback is None:
             callback = self._window.actiongroup.get_action(name).activate
@@ -406,6 +410,36 @@ class _KeybindingManager:
         self._binding_to_action.pop(ob)
 
         self.save()
+
+    def reset_action(self, name: str) -> list[str]:
+        """Give the action <name> back the keys it was registered with,
+        taking each off whichever action holds it now, and save that.
+
+        Returns the actions whose keys changed: <name>, then those a key
+        was taken from.
+        """
+        assert name in BINDING_INFO, "'%s' isn't a valid keyboard action." % name
+        changed = [name]
+        for binding in self._action_to_bindings[name]:
+            self._binding_to_action.pop(binding, None)
+        self._action_to_bindings[name] = []
+        for accelerator in self._defaults.get(name, []):
+            binding = parse_accelerator(accelerator)
+            holder = self._binding_to_action.get(binding)
+            if holder is not None:
+                self._action_to_bindings[holder].remove(binding)
+                remaining = self._action_to_bindings[holder]
+                self.announce_accelerator(
+                    holder, Gtk.accelerator_name(*remaining[0])
+                    if remaining else '')
+                changed.append(holder)
+            self._binding_to_action[binding] = name
+            self._action_to_bindings[name].append(binding)
+        bindings = self._action_to_bindings[name]
+        self.announce_accelerator(
+            name, Gtk.accelerator_name(*bindings[0]) if bindings else '')
+        self.save()
+        return changed
 
     def clear_all(self) -> None:
         """ Removes all keybindings. The changes are only persisted if

@@ -1,6 +1,6 @@
 """ Configuration list for the preferences dialog to edit keybindings. """
 
-from gi.repository import Gtk
+from gi.repository import Gdk, Gio, GLib, Gtk
 
 from mcomix import column_list
 from mcomix import keybindings
@@ -10,7 +10,7 @@ from mcomix import widgets
 from collections.abc import Callable
 
 
-class KeybindingEditorWindow(Gtk.Box):
+class KeybindingEditorWindow(Gtk.Box, widgets.Releasable):
 
     #: How much of the name of an action is always shown, in characters.
     _NAME_WIDTH = 16
@@ -57,6 +57,7 @@ class KeybindingEditorWindow(Gtk.Box):
                 self._rebound(index), bindable=self._takes_a_shortcut)
 
         self.refresh_model()
+        self._offer_reset()
 
         # Two hundred actions are found by name or key rather than read
         # down for: the list narrows to those that hold what is typed.
@@ -67,6 +68,79 @@ class KeybindingEditorWindow(Gtk.Box):
         scrolled = Gtk.ScrolledWindow(child=self._list, vexpand=True)
         scrolled.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.ALWAYS)
         self.append(scrolled)
+
+    def _offer_reset(self) -> None:
+        """Give an action's row a menu, by a right click or the Menu
+        key, that gives that action its default keys back: Reset keys
+        under the list gives every action its own."""
+        actions = Gio.SimpleActionGroup()
+        reset = Gio.SimpleAction.new('reset', GLib.VariantType.new('s'))
+        reset.connect('activate', lambda _action, name:
+                      self.reset_action(name.get_string()))
+        actions.add_action(reset)
+        self._actions = actions
+        self._list.insert_action_group('keys', actions)
+        self._menu = Gtk.PopoverMenu(has_arrow=False)
+        click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
+        click.connect('pressed', self._right_clicked)
+        self._list.add_controller(click)
+        keys = Gtk.EventControllerKey()
+        keys.connect('key-pressed', self._menu_key_pressed)
+        self._list.add_controller(keys)
+
+    def _right_clicked(self, gesture: Gtk.GestureClick, presses: int,
+                       x: float, y: float) -> None:
+        """Offer the reset of the action whose row was clicked."""
+        widget = self._list.pick(x, y, Gtk.PickFlags.DEFAULT)
+        while widget is not None and getattr(widget, 'row', None) is None:
+            widget = widget.get_parent()
+        row = getattr(widget, 'row', None) if widget is not None else None
+        if row is None or row.action is None:
+            return
+        self._list.select_row(row)
+        self._pop_up_for(row, x, y)
+
+    def _menu_key_pressed(self, controller: Gtk.EventControllerKey,
+                          keyval: int, keycode: int,
+                          state: Gdk.ModifierType) -> bool:
+        """The Menu key, or SHIFT+F10, offers the reset of the action
+        selected."""
+        shift_f10 = (keyval == Gdk.KEY_F10
+                     and state & Gdk.ModifierType.SHIFT_MASK)
+        if keyval != Gdk.KEY_Menu and not shift_f10:
+            return False
+        row = self._list.get_selected_row()
+        if row is None or row.action is None:
+            return False
+        self._pop_up_for(row, 0, 0)
+        return True
+
+    def _pop_up_for(self, row: column_list.Row, x: float, y: float) -> None:
+        """Show the reset of <row>'s action at <x>, <y> on the list."""
+        menu = Gio.Menu()
+        menu.append_item(widgets.menu_item(
+            _('Reset to default keys'), 'keys.reset',
+            target=GLib.Variant('s', row.action)))
+        self._menu.set_menu_model(menu)
+        widgets.popup_at(self._menu, self._list, x, y)
+
+    def release(self) -> None:
+        """Take the reset action out, once the dialog is closed.
+
+        GTK holds an inserted action group, and the action holds a
+        handler that closes over this editor: a cycle through C that
+        Python's collector cannot see.
+        """
+        self._list.insert_action_group('keys', None)
+        widgets.empty_action_group(self._actions)
+
+    def reset_action(self, name: str) -> None:
+        """Give the action <name> its default keys back, taking them off
+        whichever actions hold them, and show what changed."""
+        for action in self.keymanager.reset_action(name):
+            row = self.action_rows[action]
+            self._fill_keys(row)
+            row.changed()
 
     @staticmethod
     def _takes_a_shortcut(row: column_list.Row) -> bool:
@@ -102,15 +176,19 @@ class KeybindingEditorWindow(Gtk.Box):
         actions = sorted(keybindings.BINDING_INFO.items(),
                          key=lambda item: item[1]['title'])
         for action_name, action_data in actions:
-            old_bindings = self.keymanager.get_bindings_for_action(action_name)
             row = column_list.Row(title=action_data['title'],
                                   action=action_name)
-            for index in range(0, self.accel_column_num):
-                setattr(row, self._key_of(index),
-                        Gtk.accelerator_name(*old_bindings[index])
-                        if len(old_bindings) > index else '')
+            self._fill_keys(row)
             action_rows[action_name] = row
         self._show_rows()
+
+    def _fill_keys(self, row: column_list.Row) -> None:
+        """Put the keys <row>'s action has now into its key columns."""
+        bindings = self.keymanager.get_bindings_for_action(row.action)
+        for index in range(0, self.accel_column_num):
+            setattr(row, self._key_of(index),
+                    Gtk.accelerator_name(*bindings[index])
+                    if len(bindings) > index else '')
 
     def _show_rows(self) -> None:
         """List the actions the search lets through under their groups;

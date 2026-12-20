@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:26+0100\n"
+"POT-Creation-Date: 2026-12-20 17:29+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -752,6 +752,9 @@ msgstr "Tecla %d"
 
 msgid "Search actions and keys"
 msgstr "Cerca accions i tecles"
+
+msgid "Reset to default keys"
+msgstr "Restableix les tecles per defecte"
 
 #
 # File: src/preferences.py, line: 196

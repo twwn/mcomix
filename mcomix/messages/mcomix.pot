@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:26+0100\n"
+"POT-Creation-Date: 2026-12-20 17:29+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -832,11 +832,15 @@ msgstr ""
 msgid "Key %d"
 msgstr ""
 
-#: mcomix/keybindings_editor.py:64
+#: mcomix/keybindings_editor.py:65
 msgid "Search actions and keys"
 msgstr ""
 
-#: mcomix/keybindings_editor.py:87 mcomix/keybindings.py:154
+#: mcomix/keybindings_editor.py:123
+msgid "Reset to default keys"
+msgstr ""
+
+#: mcomix/keybindings_editor.py:152 mcomix/keybindings.py:154
 #: mcomix/keybindings.py:156 mcomix/keybindings.py:157
 #: mcomix/keybindings.py:158 mcomix/keybindings.py:160
 #: mcomix/keybindings.py:162 mcomix/keybindings.py:163
@@ -850,7 +854,7 @@ msgstr ""
 msgid "File"
 msgstr ""
 
-#: mcomix/keybindings_editor.py:87 mcomix/keybindings.py:164
+#: mcomix/keybindings_editor.py:152 mcomix/keybindings.py:164
 #: mcomix/keybindings.py:165 mcomix/keybindings.py:166
 #: mcomix/keybindings.py:167 mcomix/keybindings.py:178
 #: mcomix/keybindings.py:180 mcomix/keybindings.py:200
@@ -858,7 +862,7 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: mcomix/keybindings_editor.py:87 mcomix/keybindings.py:112
+#: mcomix/keybindings_editor.py:152 mcomix/keybindings.py:112
 #: mcomix/keybindings.py:113 mcomix/keybindings.py:114
 #: mcomix/keybindings.py:115 mcomix/keybindings.py:118
 #: mcomix/keybindings.py:119 mcomix/keybindings.py:120
@@ -868,13 +872,13 @@ msgstr ""
 msgid "View mode"
 msgstr ""
 
-#: mcomix/keybindings_editor.py:87 mcomix/keybindings.py:95
+#: mcomix/keybindings_editor.py:152 mcomix/keybindings.py:95
 #: mcomix/keybindings.py:96 mcomix/keybindings.py:97
 #: mcomix/preferences_dialog.py:494
 msgid "Zoom"
 msgstr ""
 
-#: mcomix/keybindings_editor.py:88 mcomix/keybindings.py:129
+#: mcomix/keybindings_editor.py:153 mcomix/keybindings.py:129
 #: mcomix/keybindings.py:131 mcomix/keybindings.py:132
 #: mcomix/keybindings.py:133 mcomix/keybindings.py:135
 #: mcomix/keybindings.py:136 mcomix/keybindings.py:137
@@ -887,7 +891,7 @@ msgstr ""
 msgid "User interface"
 msgstr ""
 
-#: mcomix/keybindings_editor.py:88 mcomix/keybindings.py:44
+#: mcomix/keybindings_editor.py:153 mcomix/keybindings.py:44
 #: mcomix/keybindings.py:45 mcomix/keybindings.py:46 mcomix/keybindings.py:47
 #: mcomix/keybindings.py:48 mcomix/keybindings.py:49 mcomix/keybindings.py:50
 #: mcomix/keybindings.py:51 mcomix/keybindings.py:52 mcomix/keybindings.py:53
@@ -900,7 +904,7 @@ msgstr ""
 msgid "Navigation"
 msgstr ""
 
-#: mcomix/keybindings_editor.py:88 mcomix/keybindings.py:74
+#: mcomix/keybindings_editor.py:153 mcomix/keybindings.py:74
 #: mcomix/keybindings.py:75 mcomix/keybindings.py:76 mcomix/keybindings.py:78
 #: mcomix/keybindings.py:79 mcomix/keybindings.py:80 mcomix/keybindings.py:82
 #: mcomix/keybindings.py:83 mcomix/keybindings.py:84 mcomix/keybindings.py:86
@@ -910,14 +914,14 @@ msgstr ""
 msgid "Scroll"
 msgstr ""
 
-#: mcomix/keybindings_editor.py:89 mcomix/keybindings.py:189
+#: mcomix/keybindings_editor.py:154 mcomix/keybindings.py:189
 #: mcomix/keybindings.py:190 mcomix/keybindings.py:192
 #: mcomix/library/backend.py:722 mcomix/library/backend_types.py:512
 #: mcomix/library/collection_area.py:711
 msgid "Bookmarks"
 msgstr ""
 
-#: mcomix/keybindings_editor.py:89 mcomix/keybindings.py:99
+#: mcomix/keybindings_editor.py:154 mcomix/keybindings.py:99
 #: mcomix/keybindings.py:100 mcomix/keybindings.py:101
 #: mcomix/keybindings.py:102 mcomix/keybindings.py:103
 #: mcomix/keybindings.py:104 mcomix/keybindings.py:105
@@ -928,17 +932,17 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
-#: mcomix/keybindings_editor.py:89 mcomix/keybindings.py:107
+#: mcomix/keybindings_editor.py:154 mcomix/keybindings.py:107
 #: mcomix/keybindings.py:108
 msgid "Autorotate by width"
 msgstr ""
 
-#: mcomix/keybindings_editor.py:90 mcomix/keybindings.py:109
+#: mcomix/keybindings_editor.py:155 mcomix/keybindings.py:109
 #: mcomix/keybindings.py:110
 msgid "Autorotate by height"
 msgstr ""
 
-#: mcomix/keybindings_editor.py:90 mcomix/keybindings.py:211
+#: mcomix/keybindings_editor.py:155 mcomix/keybindings.py:211
 msgid "External commands"
 msgstr ""
 
@@ -1407,12 +1411,12 @@ msgstr ""
 msgid "Command"
 msgstr ""
 
-#: mcomix/keybindings.py:294
+#: mcomix/keybindings.py:298
 #, python-format
 msgid "Keybinding for \"%(action)s\" overrides hotkey for another action."
 msgstr ""
 
-#: mcomix/keybindings.py:491 mcomix/keybindings.py:503
+#: mcomix/keybindings.py:525 mcomix/keybindings.py:537
 #, python-format
 msgid "Couldn't load keybindings: %s"
 msgstr ""

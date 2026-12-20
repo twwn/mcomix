@@ -8,8 +8,9 @@ backspace, and taking a shortcut away from wherever it was bound before
 """
 
 import os
+import unittest.mock
 
-from gi.repository import Gtk
+from gi.repository import Gdk, GLib, Gtk
 
 from . import MComixTest, pump
 
@@ -135,6 +136,37 @@ class KeybindingEditorTest(MComixTest):
     @staticmethod
     def _groups():
         return {info['group'] for info in keybindings.BINDING_INFO.values()}
+
+    def test_an_action_s_menu_gives_it_its_default_keys_back(self):
+        """Only Reset keys, which resets every action, gave defaults
+        back: an action's right-click menu gives that one its own, taken
+        off whichever action holds them now, and saves."""
+        self.editor._rebound(0)(self._row(self.ACTION), '<Control>m')
+        self.editor._rebound(0)(self._row(self.OTHER), '<Control>n')
+        self.assertEqual('<Control>m', self._row(self.ACTION).key0)
+        # The Menu key offers it for the action selected.
+        self.editor._list.select_row(self._row(self.ACTION))
+        with unittest.mock.patch('mcomix.widgets.popup_at') as popped:
+            self.assertTrue(self.editor._menu_key_pressed(
+                None, Gdk.KEY_Menu, 0, Gdk.ModifierType(0)))
+        menu = popped.call_args.args[0].get_menu_model()
+        self.assertEqual('Reset to default keys',
+                         menu.get_item_attribute_value(
+                             0, 'label', None).get_string())
+        self.editor._list.activate_action(
+            'keys.reset', GLib.Variant('s', self.ACTION))
+        self.assertEqual('<Control>n', self._row(self.ACTION).key0)
+        self.assertEqual('', self._row(self.ACTION).key1)
+        self.assertEqual('', self._row(self.OTHER).key0)
+        self.assertEqual(self.ACTION, self.manager.action_for(
+            keybindings.parse_accelerator('<Control>n')))
+        self.assertIsNone(self.manager.action_for(
+            keybindings.parse_accelerator('<Control>m')))
+        self.assertIn((self.ACTION, '<Control>n'),
+                      self.window.uimanager.announced)
+        self.assertIn((self.OTHER, ''), self.window.uimanager.announced)
+        with open(constants.KEYBINDINGS_CONF_PATH) as stored:
+            self.assertIn('<Control>n', stored.read())
 
     def test_the_actions_of_a_group_are_under_it(self):
         group = keybindings.BINDING_INFO[self.ACTION]['group']

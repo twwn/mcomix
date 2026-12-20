@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:26+0100\n"
+"POT-Creation-Date: 2026-12-20 17:29+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -650,6 +650,9 @@ msgstr "Tecla %d"
 
 msgid "Search actions and keys"
 msgstr "Buscar accións e teclas"
+
+msgid "Reset to default keys"
+msgstr "Restabelecer as teclas predeterminadas"
 
 msgid "File"
 msgstr "Ficheiro"

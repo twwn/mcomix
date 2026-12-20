@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:26+0100\n"
+"POT-Creation-Date: 2026-12-20 17:29+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -769,6 +769,9 @@ msgstr "Klawisz %d"
 
 msgid "Search actions and keys"
 msgstr "Wyszukaj działania i klawisze"
+
+msgid "Reset to default keys"
+msgstr "Przywróć domyślne klawisze"
 
 #
 # File: src/preferences.py, line: 196

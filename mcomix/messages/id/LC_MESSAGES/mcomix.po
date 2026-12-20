@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:26+0100\n"
+"POT-Creation-Date: 2026-12-20 17:29+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -750,6 +750,9 @@ msgstr "Tombol %d"
 
 msgid "Search actions and keys"
 msgstr "Cari aksi dan tombol"
+
+msgid "Reset to default keys"
+msgstr "Kembalikan tombol bawaan"
 
 #
 # File: src/preferences.py, line: 196
