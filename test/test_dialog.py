@@ -218,6 +218,31 @@ class DialogTest(MComixTest):
         has_selection, _start, _end = label.get_selection_bounds()
         self.assertFalse(has_selection)
 
+    def test_enter_answers_the_default_button_rather_than_the_first(self):
+        """The first focus went to the first button, whatever the
+        default: Enter on "Continue reading from page N?", whose default
+        is Yes, pressed No and opened the first page.  A Gtk.Dialog gave
+        the focus to the default button where it would have landed on
+        one of the others."""
+        self.dialog.add_button('_No', Response.NO)
+        yes = self.dialog.add_button('_Yes', Response.YES)
+        self.dialog.set_default_response(Response.YES)
+        self.dialog.present()
+        self.assertTrue(wait_for(lambda: self.dialog.get_mapped()))
+        pump()
+        self.assertIs(yes, self.dialog.get_focus())
+
+    def test_a_field_before_the_buttons_keeps_the_first_focus(self):
+        entry = Gtk.Entry()
+        self.dialog.get_content_area().append(entry)
+        self.dialog.add_button('_Cancel', Response.CANCEL)
+        self.dialog.add_button('_OK', Response.OK)
+        self.dialog.set_default_response(Response.OK)
+        self.dialog.present()
+        self.assertTrue(wait_for(lambda: self.dialog.get_mapped()))
+        pump()
+        self.assertIs(entry.get_delegate(), self.dialog.get_focus())
+
     def test_what_was_focused_before_it_was_shown_keeps_the_focus(self):
         label = Gtk.Label(label='First.cbz')
         label.set_selectable(True)

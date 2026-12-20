@@ -237,9 +237,13 @@ class Dialog(Gtk.Window):
         name at the top of Properties - takes it by selecting the whole
         of its text, as if the reader had dragged over it.  A
         Gtk.Dialog moved the focus itself and let go of that selection;
-        the focus stays where it is, for the keys.  Here rather than
-        after the window is shown, which is where GTK moves the focus
-        of a window that has none: by then it is too late to undo.
+        the focus stays where it is, for the keys.  Where the first
+        focus would land on one of the answer buttons, the default one
+        takes it, as in a Gtk.Dialog: Enter presses the focused button,
+        so it gives the answer the dialog defaults to and not the first
+        one.  Here rather than after the window is shown, which is where
+        GTK moves the focus of a window that has none: by then it is too
+        late to undo.
         """
         Gtk.Window.do_map(self)
         if self.get_focus() is not None:
@@ -249,6 +253,11 @@ class Dialog(Gtk.Window):
         # (has one, start, end): a label answers whether it has one.
         if isinstance(focus, Gtk.Label) and focus.get_selection_bounds()[0]:
             focus.select_region(0, 0)
+        default = self.get_default_widget()
+        if (default is not None and focus is not default
+                and (focus is None
+                     or focus in self._response_buttons.values())):
+            default.grab_focus()
 
     def _release(self) -> None:
         """Let go of everything that would keep the closed dialog alive."""
