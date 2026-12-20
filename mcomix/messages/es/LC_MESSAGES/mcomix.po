@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:58+0100\n"
+"POT-Creation-Date: 2026-12-20 20:49+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -244,15 +244,6 @@ msgstr "Renombrar arc_hivo…"
 msgid "Remove from archive"
 msgstr "Quitar del archivador"
 
-msgid "_Undo"
-msgstr "_Deshacer"
-
-msgid "Undo a_ll"
-msgstr "De_shacer todo"
-
-msgid "_Redo"
-msgstr "_Rehacer"
-
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
 msgstr "Otro archivo del archivador ya se llama «%s»."
@@ -286,6 +277,15 @@ msgstr "Importar…"
 
 msgid "Select _All"
 msgstr "Seleccionar _todo"
+
+msgid "_Undo"
+msgstr "_Deshacer"
+
+msgid "Undo a_ll"
+msgstr "De_shacer todo"
+
+msgid "_Redo"
+msgstr "_Rehacer"
 
 msgctxt "archive editor"
 msgid "_Import…"

@@ -97,6 +97,8 @@ class CommentAreaTest(MComixTest):
         self.book = _StubBook(self.paths)
         self.main_window = unittest.mock.MagicMock()
         self.main_window.file_actions = self.book
+        # The keys the window's commands have, which the menu shows.
+        self.main_window.uimanager.menu_key.return_value = None
         self.file_available = _Event()
         self.main_window.filehandler.file_available = self.file_available
         self.area = edit_comment_area._CommentArea(self.main_window)

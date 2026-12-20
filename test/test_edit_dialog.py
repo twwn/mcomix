@@ -12,6 +12,7 @@ import shutil
 import tarfile
 import threading
 import unittest.mock
+import weakref
 import zipfile
 
 from gi.repository import Gdk, Gio, GObject, Gtk
@@ -19,7 +20,7 @@ from gi.repository import Gdk, Gio, GObject, Gtk
 from . import (MComixTest, MainWindowLaterTest, children, closing_offers,
                descendants, label_texts, get_testfile_path, hold_open, prompts_over, pump,
                file_dialog_standing, key_typed, take_activation_from,
-               drawn_page, wait_for, windows_refusal)
+               drawn_page, menu_keys, wait_for, windows_refusal)
 from .test_key_press import _Controller, bindings_recorded
 
 from mcomix import archive_packer
@@ -1917,6 +1918,93 @@ class EditArchiveTest(MComixTest):
             asked.assert_not_called()
             self._press('F6')
         asked.assert_called_once_with()
+
+    def _rebind(self, name, new, old):
+        """Give the window's <name> the key <new> in place of <old>, and
+        tell the menus, as Preferences > Keyboard shortcuts does."""
+        manager = keybindings.keybinding_manager(self.window)
+        manager.edit_accel(name, new, old)
+        first = manager.get_bindings_for_action(name)[0]
+        manager.announce_accelerator(name, Gtk.accelerator_name(*first))
+        pump()
+
+    def _menu_keys_shown(self):
+        """The keys the page list's, the comment list's and the Undo
+        arrow's menus show as they open, by action."""
+        area = self.panel._image_area
+        comments = self.panel._comment_area
+        shown = {}
+        for menu, opened in (
+                (area._popup_menu,
+                 lambda: area._button_press(None, 1, 10.0, 10.0)),
+                # As the menu key opens it, the book having no comment
+                # file to click on.
+                (comments._popup_menu, comments._popup),
+                (self.panel._history_button.get_popover(),
+                 self.panel._history_button.popup)):
+            if menu is not None:
+                hold_open(menu)
+            with unittest.mock.patch.object(area._grid, 'position_at',
+                                            return_value=0):
+                opened()
+            pump()
+            menu = (menu or self.panel._history_button.get_popover())
+            try:
+                for action, key in menu_keys(menu.get_menu_model()).items():
+                    shown.setdefault(action, set()).add(key)
+            finally:
+                menu.popdown()
+                pump()
+        return shown
+
+    def test_the_editor_s_menus_show_the_keys_it_answers(self):
+        """The editor's menus showed no key for its commands but
+        Ctrl+Z's, Ctrl+Y's and F2's in the documentation, and then
+        neither the keys the preferences gave them.  They show the keys
+        the window's commands have, as they open."""
+        self._load()
+        shown = self._menu_keys_shown()
+        self.assertEqual({'imagearea.rename': {'F2'},
+                          'imagearea.save': {'<Shift><Control>s'},
+                          'imagearea.copy': {'<Control>c'},
+                          'imagearea.paste': {'<Control>v'},
+                          'imagearea.remove': {'Delete'},
+                          'imagearea.select-all': {'<Control>a'},
+                          'commentarea.rename': {'F2'},
+                          'commentarea.remove': {'Delete'},
+                          'editor.undo': {'<Control>z'},
+                          'editor.redo': {'<Control>y'}},
+                         {action: {Gtk.accelerator_name(
+                             *Gtk.accelerator_parse(key)[1:])
+                             for key in keys}
+                          for action, keys in shown.items()})
+        self._rebind('delete', 'r', 'Delete')
+        self._rebind('redo', '<Control>u', '<Control>y')
+        self._rebind('undo_all', '<Control><Alt>z', '')
+        shown = self._menu_keys_shown()
+        self.assertEqual({'r'}, shown['imagearea.remove'])
+        self.assertEqual({'r'}, shown['commentarea.remove'])
+        self.assertEqual({'<Control>u'}, shown['editor.redo'])
+        self.assertEqual({'<Control><Alt>z'}, shown['editor.undo-all'])
+
+    def test_the_undo_button_s_tooltip_names_the_undo_key(self):
+        # PyGObject makes no Gtk.Tooltip to hand the signal: the handler
+        # is asked as the signal would ask it.
+        tooltip = unittest.mock.Mock()
+        button = self.panel._undo_button
+        self.assertTrue(button.get_has_tooltip())
+
+        def asked():
+            return edit_panel._undo_key_tooltip(
+                button, 1, 1, False, tooltip, weakref.ref(self.window))
+        self.assertTrue(asked())
+        tooltip.set_text.assert_called_once_with(
+            Gtk.accelerator_get_label(Gdk.KEY_z, Gdk.ModifierType.CONTROL_MASK))
+        self._rebind('undo', '<Control>u', '<Control>z')
+        tooltip.reset_mock()
+        asked()
+        tooltip.set_text.assert_called_once_with(
+            Gtk.accelerator_get_label(Gdk.KEY_u, Gdk.ModifierType.CONTROL_MASK))
 
     def test_with_nothing_or_two_selected_there_is_nothing_to_act_on(self):
         """Removing needs a page picked out, and renaming exactly one."""

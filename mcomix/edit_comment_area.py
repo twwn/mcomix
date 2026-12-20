@@ -4,6 +4,7 @@ import os
 from collections.abc import Sequence
 from gi.repository import GLib, Gdk, Gio, Gtk
 from mcomix import column_list
+from mcomix import edit_menus
 from mcomix import rename_dialog
 from mcomix import widgets
 from mcomix.dialog import Response
@@ -81,8 +82,9 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
     def _create_popup_menu(self) -> Gtk.PopoverMenu:
         """Build the right-click menu for the comment list.
 
-        Undo and redo are the editor's own Ctrl+Z and Ctrl+Y, and its
-        actions (EditPanel); this menu is one of the places it names them.
+        Undo and redo are the window's Ctrl+Z and Ctrl+Y, and the
+        editor's actions (EditPanel); this menu is one of the places it
+        names them.
         """
         actions = Gio.SimpleActionGroup()
         for name, activated in (('rename', self._rename_file),
@@ -93,17 +95,21 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         self._actions = actions
         self.insert_action_group('commentarea', actions)
 
-        model = Gio.Menu()
+        return widgets.context_menu(self._menu_model())
+
+    def _menu_model(self) -> Gio.Menu:
+        """The comment list's menu, with the keys its entries have now,
+        built again each time it opens."""
+        window = self._window
         removal = Gio.Menu()
-        removal.append(_('Re_name file…'), 'commentarea.rename')
-        removal.append(_('Remove from archive'), 'commentarea.remove')
+        removal.append_item(edit_menus.item(
+            window, _('Re_name file…'), 'commentarea.rename', 'rename_page'))
+        removal.append_item(edit_menus.item(
+            window, _('Remove from archive'), 'commentarea.remove', 'delete'))
+        model = Gio.Menu()
         model.append_section(None, removal)
-        history = Gio.Menu()
-        history.append(_('_Undo'), 'editor.undo')
-        history.append(_('Undo a_ll'), 'editor.undo-all')
-        history.append(_('_Redo'), 'editor.redo')
-        model.append_section(None, history)
-        return widgets.context_menu(model)
+        model.append_section(None, edit_menus.history(window))
+        return model
 
     def fetch_comments(self) -> None:
         """Show the comment files the book holds, in its order, each under
@@ -252,6 +258,7 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         picked = len(self._list.get_selected_rows())
         widgets.simple_action(self._actions, 'rename').set_enabled(picked == 1)
         widgets.simple_action(self._actions, 'remove').set_enabled(picked > 0)
+        self._popup_menu.set_menu_model(self._menu_model())
         widgets.popup_at(self._popup_menu, self._list, x, y)
 
     def _key_press(self, controller: Gtk.EventControllerKey, keyval: int,

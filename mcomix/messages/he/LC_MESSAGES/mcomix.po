@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:58+0100\n"
+"POT-Creation-Date: 2026-12-20 20:49+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -202,15 +202,6 @@ msgstr "_שינוי שם קובץ…"
 msgid "Remove from archive"
 msgstr "הסר מן ארכיון"
 
-msgid "_Undo"
-msgstr "_ביטול"
-
-msgid "Undo a_ll"
-msgstr "בט_ל הכול"
-
-msgid "_Redo"
-msgstr "בי_צוע חוזר"
-
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
 msgstr "קובץ אחר בארכיון כבר נקרא „%s”."
@@ -242,6 +233,15 @@ msgstr "ייבוא…"
 
 msgid "Select _All"
 msgstr "בחירת ה_כול"
+
+msgid "_Undo"
+msgstr "_ביטול"
+
+msgid "Undo a_ll"
+msgstr "בט_ל הכול"
+
+msgid "_Redo"
+msgstr "בי_צוע חוזר"
 
 msgctxt "archive editor"
 msgid "_Import…"

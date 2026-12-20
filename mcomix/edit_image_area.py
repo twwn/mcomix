@@ -3,6 +3,7 @@
 import os
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk
 
+from mcomix import edit_menus
 from mcomix import log
 from mcomix import widgets
 from mcomix.preferences import prefs
@@ -167,7 +168,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
 
         Selecting every page, undoing and redoing were the keyboard's
         alone - Ctrl+A is Gtk.GridView's own binding and Ctrl+Z and
-        Ctrl+Y the editor's - and this menu is the only place the editor
+        Ctrl+Y the window's - and this menu is the only place the editor
         has to name them, so nothing said they were there.  Import and
         the history are the editor's own actions (EditPanel).
         """
@@ -184,24 +185,32 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         self._actions = actions
         self.insert_action_group('imagearea', actions)
 
-        model = Gio.Menu()
+        return widgets.context_menu(self._menu_model())
+
+    def _menu_model(self) -> Gio.Menu:
+        """The page list's menu, with the keys its entries have now:
+        built again each time it opens, after a key may have been given
+        another command in the preferences."""
+        window = self._window
         pages = Gio.Menu()
-        pages.append(_('Re_name page…'), 'imagearea.rename')
-        pages.append(_('_Save page as…'), 'imagearea.save')
-        pages.append(_('_Copy pages'), 'imagearea.copy')
-        pages.append(_('_Paste'), 'imagearea.paste')
-        # What the Import button does, as a dialog's entry: its mnemonic would
-        # have to be free beside Paste's in every language, and none is.
-        pages.append(_('Import…'), 'editor.import')
-        pages.append(_('Remove from archive'), 'imagearea.remove')
-        pages.append(_('Select _All'), 'imagearea.select-all')
+        for label, action, key_of, key in (
+                (_('Re_name page…'), 'imagearea.rename', 'rename_page', None),
+                (_('_Save page as…'), 'imagearea.save', 'extract_page', None),
+                (_('_Copy pages'), 'imagearea.copy', 'copy_page', None),
+                (_('_Paste'), 'imagearea.paste', None, edit_menus.PASTE_KEY),
+                # What the Import button does, as a dialog's entry: its
+                # mnemonic would have to be free beside Paste's in every
+                # language, and none is.
+                (_('Import…'), 'editor.import', None, None),
+                (_('Remove from archive'), 'imagearea.remove', 'delete', None),
+                (_('Select _All'), 'imagearea.select-all', None,
+                 edit_menus.SELECT_ALL_KEY)):
+            pages.append_item(edit_menus.item(window, label, action, key_of,
+                                              key))
+        model = Gio.Menu()
         model.append_section(None, pages)
-        history = Gio.Menu()
-        history.append(_('_Undo'), 'editor.undo')
-        history.append(_('Undo a_ll'), 'editor.undo-all')
-        history.append(_('_Redo'), 'editor.redo')
-        model.append_section(None, history)
-        return widgets.context_menu(model)
+        model.append_section(None, edit_menus.history(window))
+        return model
 
     def _save_page(self, *args: object) -> None:
         """Ask where to save a copy of the page that is selected, as
@@ -605,6 +614,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
                 ('copy', bool(items)),
                 ('remove', bool(items))):
             widgets.simple_action(self._actions, name).set_enabled(enabled)
+        self._popup_menu.set_menu_model(self._menu_model())
         widgets.popup_at(self._popup_menu, self._grid, x, y)
 
     def _key_press(self, controller: Gtk.EventControllerKey, keyval: int,

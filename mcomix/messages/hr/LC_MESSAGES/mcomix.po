@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:58+0100\n"
+"POT-Creation-Date: 2026-12-20 20:49+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -234,15 +234,6 @@ msgstr "Pr_eimenuj datoteku…"
 msgid "Remove from archive"
 msgstr "Ukloni iz arhive"
 
-msgid "_Undo"
-msgstr "_Poništi"
-
-msgid "Undo a_ll"
-msgstr "Po_ništi sve"
-
-msgid "_Redo"
-msgstr "P_onovi"
-
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
 msgstr "Druga datoteka u arhivi već se zove „%s“."
@@ -276,6 +267,15 @@ msgstr "Uvezi…"
 
 msgid "Select _All"
 msgstr "Odaberi _sve"
+
+msgid "_Undo"
+msgstr "_Poništi"
+
+msgid "Undo a_ll"
+msgstr "Po_ništi sve"
+
+msgid "_Redo"
+msgstr "P_onovi"
 
 msgctxt "archive editor"
 msgid "_Import…"

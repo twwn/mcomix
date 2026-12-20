@@ -231,6 +231,14 @@ class MnemonicTest(MComixTest):
         'mcomix/printing.py',
     )
 
+    #: The modules whose labels go into the menus of a module above as
+    #: well: the archive editor's two lists end their menus with the
+    #: same Undo, Undo all and Redo, which edit_menus.py builds.
+    MENU_PARTS = {
+        'mcomix/edit_image_area.py': ('mcomix/edit_menus.py',),
+        'mcomix/edit_comment_area.py': ('mcomix/edit_menus.py',),
+    }
+
     @classmethod
     def _module_menus(cls):
         """The menus built outside ui.py, by the module that builds one.
@@ -242,19 +250,21 @@ class MnemonicTest(MComixTest):
         """
         found = {}
         for relative in cls.MENU_MODULES:
-            path = os.path.join(constants.BASE_PATH, relative)
             labels = []
-            for node in ast.walk(ast.parse(
-                    open(path, encoding='utf-8').read())):
-                if not (isinstance(node, ast.Call)
-                        and isinstance(node.func, ast.Name)
-                        and node.func.id == '_' and node.args
-                        and isinstance(node.args[0], ast.Constant)
-                        and isinstance(node.args[0].value, str)):
-                    continue
-                label = node.args[0].value
-                if cls._mnemonic(label) is not None and label not in labels:
-                    labels.append(label)
+            for part in (relative,) + cls.MENU_PARTS.get(relative, ()):
+                path = os.path.join(constants.BASE_PATH, part)
+                for node in ast.walk(ast.parse(
+                        open(path, encoding='utf-8').read())):
+                    if not (isinstance(node, ast.Call)
+                            and isinstance(node.func, ast.Name)
+                            and node.func.id == '_' and node.args
+                            and isinstance(node.args[0], ast.Constant)
+                            and isinstance(node.args[0].value, str)):
+                        continue
+                    label = node.args[0].value
+                    if (cls._mnemonic(label) is not None
+                            and label not in labels):
+                        labels.append(label)
             found[relative] = labels
         return found
 
@@ -298,6 +308,7 @@ class MnemonicTest(MComixTest):
         self.assertTrue(all(menus.values()))
         # And the menus the modules build themselves.
         self.assertIn('_Undo', menus['mcomix/edit_image_area.py'])
+        self.assertIn('_Undo', menus['mcomix/edit_comment_area.py'])
         self.assertIn('_Open', menus['mcomix/library/book_area.py'])
         self.assertEqual(sorted(self.MENU_MODULES),
                          sorted(self._module_menus()))

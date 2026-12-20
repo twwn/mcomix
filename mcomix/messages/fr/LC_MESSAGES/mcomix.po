@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:58+0100\n"
+"POT-Creation-Date: 2026-12-20 20:49+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -200,15 +200,6 @@ msgstr "Reno_mmer le fichier…"
 msgid "Remove from archive"
 msgstr "Effacer de l'archive"
 
-msgid "_Undo"
-msgstr "Ann_uler"
-
-msgid "Undo a_ll"
-msgstr "Tout _annuler"
-
-msgid "_Redo"
-msgstr "_Rétablir"
-
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
 msgstr "Un autre fichier de l’archive s’appelle déjà « %s »."
@@ -240,6 +231,15 @@ msgstr "Importer…"
 
 msgid "Select _All"
 msgstr "_Tout sélectionner"
+
+msgid "_Undo"
+msgstr "Ann_uler"
+
+msgid "Undo a_ll"
+msgstr "Tout _annuler"
+
+msgid "_Redo"
+msgstr "_Rétablir"
 
 msgctxt "archive editor"
 msgid "_Import…"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:58+0100\n"
+"POT-Creation-Date: 2026-12-20 20:49+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -195,15 +195,6 @@ msgstr "파일 이름 변경(_N)…"
 msgid "Remove from archive"
 msgstr "압축파일에서 제거"
 
-msgid "_Undo"
-msgstr "실행 취소(_U)"
-
-msgid "Undo a_ll"
-msgstr "모두 실행 취소(_L)"
-
-msgid "_Redo"
-msgstr "다시 실행(_R)"
-
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
 msgstr "압축 파일 안의 다른 파일 이름이 이미 \"%s\"입니다."
@@ -235,6 +226,15 @@ msgstr "가져오기…"
 
 msgid "Select _All"
 msgstr "모두 선택(_A)"
+
+msgid "_Undo"
+msgstr "실행 취소(_U)"
+
+msgid "Undo a_ll"
+msgstr "모두 실행 취소(_L)"
+
+msgid "_Redo"
+msgstr "다시 실행(_R)"
 
 msgctxt "archive editor"
 msgid "_Import…"

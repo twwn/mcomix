@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:58+0100\n"
+"POT-Creation-Date: 2026-12-20 20:49+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -223,15 +223,6 @@ msgstr "ت_غییر نام پرونده…"
 msgid "Remove from archive"
 msgstr "برداشتن از بایگانی"
 
-msgid "_Undo"
-msgstr "_واگرد"
-
-msgid "Undo a_ll"
-msgstr "_بازگردانی همه"
-
-msgid "_Redo"
-msgstr "_ازنو"
-
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
 msgstr "پروندهٔ دیگری در بایگانی از پیش «%s» نام دارد."
@@ -263,6 +254,15 @@ msgstr "درون‌ریزی…"
 
 msgid "Select _All"
 msgstr "انتخاب _همه"
+
+msgid "_Undo"
+msgstr "_واگرد"
+
+msgid "Undo a_ll"
+msgstr "_بازگردانی همه"
+
+msgid "_Redo"
+msgstr "_ازنو"
 
 msgctxt "archive editor"
 msgid "_Import…"

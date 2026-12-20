@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:58+0100\n"
+"POT-Creation-Date: 2026-12-20 20:49+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -245,15 +245,6 @@ msgstr "Переименовать _файл…"
 msgid "Remove from archive"
 msgstr "Удалить из архива"
 
-msgid "_Undo"
-msgstr "_Отменить"
-
-msgid "Undo a_ll"
-msgstr "О_тменить всё"
-
-msgid "_Redo"
-msgstr "Ве_рнуть"
-
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
 msgstr "Другой файл в архиве уже называется «%s»."
@@ -287,6 +278,15 @@ msgstr "Импортировать…"
 
 msgid "Select _All"
 msgstr "Выделить вс_ё"
+
+msgid "_Undo"
+msgstr "_Отменить"
+
+msgid "Undo a_ll"
+msgstr "О_тменить всё"
+
+msgid "_Redo"
+msgstr "Ве_рнуть"
 
 msgctxt "archive editor"
 msgid "_Import…"

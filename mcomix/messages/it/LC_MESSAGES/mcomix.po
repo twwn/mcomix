@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:58+0100\n"
+"POT-Creation-Date: 2026-12-20 20:49+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -204,15 +204,6 @@ msgstr "Cam_bia nome file…"
 msgid "Remove from archive"
 msgstr "Rimuovi dall'archivio"
 
-msgid "_Undo"
-msgstr "_Annulla"
-
-msgid "Undo a_ll"
-msgstr "A_nnulla tutto"
-
-msgid "_Redo"
-msgstr "_Ripeti"
-
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
 msgstr "Un altro file nell’archivio si chiama già «%s»."
@@ -244,6 +235,15 @@ msgstr "Importa…"
 
 msgid "Select _All"
 msgstr "_Seleziona tutto"
+
+msgid "_Undo"
+msgstr "_Annulla"
+
+msgid "Undo a_ll"
+msgstr "A_nnulla tutto"
+
+msgid "_Redo"
+msgstr "_Ripeti"
 
 msgctxt "archive editor"
 msgid "_Import…"

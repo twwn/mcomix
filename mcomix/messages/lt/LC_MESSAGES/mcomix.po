@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:58+0100\n"
+"POT-Creation-Date: 2026-12-20 20:49+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -200,15 +200,6 @@ msgstr "Pervad_inti failą…"
 msgid "Remove from archive"
 msgstr "Pašalinti iš archyvo"
 
-msgid "_Undo"
-msgstr "_Atšaukti"
-
-msgid "Undo a_ll"
-msgstr "Atšaukti _viską"
-
-msgid "_Redo"
-msgstr "A_tstatyti"
-
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
 msgstr "Kitas failas archyve jau vadinasi „%s“."
@@ -240,6 +231,15 @@ msgstr "Importuoti…"
 
 msgid "Select _All"
 msgstr "_Pažymėti viską"
+
+msgid "_Undo"
+msgstr "_Atšaukti"
+
+msgid "Undo a_ll"
+msgstr "Atšaukti _viską"
+
+msgid "_Redo"
+msgstr "A_tstatyti"
 
 msgctxt "archive editor"
 msgid "_Import…"

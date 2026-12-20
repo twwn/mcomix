@@ -8,6 +8,7 @@ page_panel.PagePanel."""
 import os
 from gi.repository import Gio, GLib, Gtk
 import re
+import weakref
 
 from mcomix.preferences import prefs
 from mcomix import archive_packer
@@ -16,6 +17,8 @@ from mcomix import image_tools
 from mcomix import log
 from mcomix import edit_image_area
 from mcomix import edit_comment_area
+from mcomix import edit_menus
+from mcomix import column_list
 from mcomix import page_panel
 from mcomix import tools
 from mcomix import widgets
@@ -31,6 +34,33 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from mcomix import main
+
+def _undo_key_tooltip(_button: Gtk.Button, _x: int, _y: int, _keyboard: bool,
+                      tooltip: Gtk.Tooltip,
+                      window: "weakref.ref[main.MainWindow]") -> bool:
+    """Name the key Undo has now, as the Undo button's tooltip; no
+    tooltip while it has none."""
+    alive = window()
+    key = column_list.accelerator_label(
+        (alive.uimanager.menu_key('undo') if alive is not None else None)
+        or '')
+    if not key:
+        return False
+    tooltip.set_text(key)
+    return True
+
+
+def _history_menu(button: Gtk.MenuButton,
+                  window: "weakref.ref[main.MainWindow]") -> None:
+    """Build the Undo arrow's menu as it opens, with the keys Undo all
+    and Redo have now."""
+    alive = window()
+    popover = button.get_popover()
+    # The popover the button made of its first model takes the new one:
+    # Gtk.MenuButton.set_menu_model() would make a popover each time.
+    if alive is not None and isinstance(popover, Gtk.PopoverMenu):
+        popover.set_menu_model(edit_menus.history(alive, undo=False))
+
 
 class EditPanel(page_panel.PagePanel):
 
@@ -119,17 +149,22 @@ class EditPanel(page_panel.PagePanel):
         self._write_button.set_action_name('editor.save')
         # Undo, Undo all and Redo: the page list and the comment list name
         # them in their menus, but the editor showed no control that did.
-        # Their keys, Ctrl+Z and Ctrl+Y, are the same actions.  A split
-        # button: its face undoes at one click, as Ctrl+Z does, and the
-        # arrow joined to it holds the other two.
+        # Their keys are the window's Undo, Undo all and Redo.  A split
+        # button: its face undoes at one click, as the Undo key does, and
+        # the arrow joined to it holds the other two.  The face's tooltip
+        # and the arrow's menu show the keys the commands have when they
+        # are asked for, after the preferences may have changed them.
         self._undo_button = Gtk.Button.new_with_mnemonic(
             pgettext('archive editor', '_Undo'))
         self._undo_button.set_action_name('editor.undo')
-        history = Gio.Menu()
-        history.append(_('Undo a_ll'), 'editor.undo-all')
-        history.append(_('_Redo'), 'editor.redo')
+        self._undo_button.set_has_tooltip(True)
+        self._undo_button.connect('query-tooltip', _undo_key_tooltip,
+                                  weakref.ref(window))
         self._history_button = Gtk.MenuButton(
-            icon_name='pan-down-symbolic', menu_model=history)
+            icon_name='pan-down-symbolic',
+            menu_model=edit_menus.history(window, undo=False))
+        self._history_button.set_create_popup_func(_history_menu,
+                                                   weakref.ref(window))
         split = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         split.add_css_class('linked')
         split.append(self._undo_button)

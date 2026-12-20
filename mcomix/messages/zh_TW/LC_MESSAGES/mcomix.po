@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:58+0100\n"
+"POT-Creation-Date: 2026-12-20 20:49+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -198,15 +198,6 @@ msgstr "重新命名檔案(_N)…"
 msgid "Remove from archive"
 msgstr "從壓縮檔移除"
 
-msgid "_Undo"
-msgstr "復原(_U)"
-
-msgid "Undo a_ll"
-msgstr "全部復原(_L)"
-
-msgid "_Redo"
-msgstr "重做(_R)"
-
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
 msgstr "壓縮檔中的另一個檔案已經叫「%s」。"
@@ -238,6 +229,15 @@ msgstr "匯入…"
 
 msgid "Select _All"
 msgstr "全選(_A)"
+
+msgid "_Undo"
+msgstr "復原(_U)"
+
+msgid "Undo a_ll"
+msgstr "全部復原(_L)"
+
+msgid "_Redo"
+msgstr "重做(_R)"
 
 msgctxt "archive editor"
 msgid "_Import…"

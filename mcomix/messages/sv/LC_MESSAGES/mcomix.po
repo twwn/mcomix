@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:58+0100\n"
+"POT-Creation-Date: 2026-12-20 20:49+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -242,15 +242,6 @@ msgstr "Dö_p om filen…"
 msgid "Remove from archive"
 msgstr "Ta bort från arkiv"
 
-msgid "_Undo"
-msgstr "Å_ngra"
-
-msgid "Undo a_ll"
-msgstr "_Ångra allt"
-
-msgid "_Redo"
-msgstr "_Gör om"
-
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
 msgstr "En annan fil i arkivet heter redan \"%s\"."
@@ -284,6 +275,15 @@ msgstr "Importera…"
 
 msgid "Select _All"
 msgstr "Markera _allt"
+
+msgid "_Undo"
+msgstr "Å_ngra"
+
+msgid "Undo a_ll"
+msgstr "_Ångra allt"
+
+msgid "_Redo"
+msgstr "_Gör om"
 
 msgctxt "archive editor"
 msgid "_Import…"
