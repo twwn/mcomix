@@ -10,9 +10,9 @@ edited.
 import os
 import unittest.mock
 
-from gi.repository import Gdk, Gtk
+from gi.repository import Gdk, Gtk, Pango
 
-from . import FolderDialogStub, MComixTest, pump
+from . import FolderDialogStub, MComixTest, descendants, pump, wait_for
 
 from mcomix import constants
 from mcomix.dialog import Response
@@ -224,6 +224,17 @@ class WatchListDialogTest(MComixTest):
                 controller.emit('key-pressed', Gdk.KEY_Delete, 0, 0)
         self.assertEqual([], self._excluded())
         self.assertEqual([], self.backend.watchlist.get_left_out())
+
+    def test_a_long_folder_shows_its_own_name(self):
+        """Cut at the end, every row of the default-sized dialog read
+        "/tmp/mcomix…", whatever folder it was."""
+        self.assertTrue(wait_for(lambda: any(
+            isinstance(cell, Gtk.Label) and cell.get_text() == self.watched[0]
+            for cell in descendants(self.dialog._list))))
+        for cell in descendants(self.dialog._list):
+            if isinstance(cell, Gtk.Label) and cell.get_text() in self.watched:
+                self.assertEqual(Pango.EllipsizeMode.MIDDLE,
+                                 cell.get_ellipsize())
 
     def test_the_excluded_folders_are_listed_when_it_opens(self):
         folder = os.path.join(self.watched[0], 'Scans')

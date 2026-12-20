@@ -50,7 +50,11 @@ class WatchListDialog(Dialog):
 
         # Initialize the list control showing existing watch directories
         self._list = column_list.ColumnListView()
-        self._list.add_text_column(_("Folder"), 'directory', expand=True)
+        # Cut in the middle, as the excluded folders below are: cut at
+        # the end, every row read "/home/…" beside the two columns after
+        # it, which hid the folder's own name.
+        self._list.add_text_column(_("Folder"), 'directory', expand=True,
+                                   ellipsize=Pango.EllipsizeMode.MIDDLE)
         self._list.add_choice_column(_("Collection"), 'collection_id',
                                      self._collection_names,
                                      self._collection_chosen,
@@ -130,7 +134,7 @@ class WatchListDialog(Dialog):
         # button that _fill_model() turns on and off with the list.
         self._fill_model()
 
-        self.set_default_size(475, 480)
+        self.set_default_size(600, 480)
         self.connect('response', self._response_cb)
         self.set_visible(True)
 
