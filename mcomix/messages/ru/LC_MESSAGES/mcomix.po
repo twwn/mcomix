@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -4218,8 +4218,16 @@ msgstr "Теперь они в:"
 msgid "Select a Folder"
 msgstr "Выбрать каталог"
 
-msgid "Show sidebar"
-msgstr "Показать боковую панель"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "В каталоге «%s» новых книг не найдено."
+
+msgid "No new books found in the watched folders."
+msgstr "В отслеживаемых каталогах новых книг не найдено."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "Не удалось прочитать каталог «%s»."
 
 msgid "The library holds no books yet."
 msgstr "В библиотеке пока нет книг."
@@ -4245,6 +4253,9 @@ msgstr "Начато"
 msgid "Finished"
 msgstr "Дочитано"
 
+msgid "Show sidebar"
+msgstr "Показать боковую панель"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Дочитано %(date)s в %(time)s"
@@ -4266,10 +4277,6 @@ msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "Добавлено новых книг: %(count)d из каталога «%(directory)s»."
 msgstr[1] "Добавлено новых книг: %(count)d из каталога «%(directory)s»."
 msgstr[2] "Добавлено новых книг: %(count)d из каталога «%(directory)s»."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "В каталоге «%s» новых книг не найдено."
 
 msgid "Library watch list"
 msgstr "Список наблюдения библиотеки"

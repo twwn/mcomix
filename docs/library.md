@@ -308,7 +308,7 @@ Trash folders among the subfolders are passed over.
 
 ### What a search does
 
-- The status bar says how many books were added, and names those that could not be, such as a damaged archive.
+- Once every folder has been searched, the status bar says in one message how many books were added from each folder, and names those that could not be added, such as a damaged archive, and the folders that could not be read.
 - Later searches pass over those until the file changes or MComix starts again.
 - It follows a book moved or renamed within the folder, or moved into it from elsewhere, found by its name and size. The book keeps its collections, cover, bookmarks and the page it was left at.
 - It removes a book deleted from the folder.

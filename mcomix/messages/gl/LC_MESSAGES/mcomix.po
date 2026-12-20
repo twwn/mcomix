@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -3609,8 +3609,16 @@ msgstr "Agora están en:"
 msgid "Select a Folder"
 msgstr "Seleccione un directorio"
 
-msgid "Show sidebar"
-msgstr "Mostrar barra lateral"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Non se atopou ningún libro novo no directorio «%s»."
+
+msgid "No new books found in the watched folders."
+msgstr "Non se atopou ningún libro novo nos directorios vixiados."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "Non se puido ler o directorio «%s»."
 
 msgid "The library holds no books yet."
 msgstr "A biblioteca aínda non ten libros."
@@ -3634,6 +3642,9 @@ msgstr "Comezados"
 msgid "Finished"
 msgstr "Rematados"
 
+msgid "Show sidebar"
+msgstr "Mostrar barra lateral"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Rematouse de ler o %(date)s ás %(time)s"
@@ -3654,10 +3665,6 @@ msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "Engadíronse %(count)d libros novos do directorio «%(directory)s»."
 msgstr[1] "Engadíronse %(count)d libros novos do directorio «%(directory)s»."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Non se atopou ningún libro novo no directorio «%s»."
 
 msgid "Library watch list"
 msgstr "Lista de vixilancia da biblioteca"

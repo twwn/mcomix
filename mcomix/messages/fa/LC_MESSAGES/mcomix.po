@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -4010,8 +4010,16 @@ msgstr "اکنون این‌جا هستند:"
 msgid "Select a Folder"
 msgstr "شاخه‌ای را برگزنید"
 
-msgid "Show sidebar"
-msgstr "نمایش نوار کناری"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "هیچ کتاب تازه‌ای در شاخهٔ «%s» یافت نشد."
+
+msgid "No new books found in the watched folders."
+msgstr "هیچ کتاب تازه‌ای در شاخه‌های زیر نظر یافت نشد."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "شاخهٔ «%s» خوانده نشد."
 
 msgid "The library holds no books yet."
 msgstr "کتاب‌خانه هنوز کتابی ندارد."
@@ -4037,6 +4045,9 @@ msgstr "آغازشده"
 msgid "Finished"
 msgstr "پایان‌یافته"
 
+msgid "Show sidebar"
+msgstr "نمایش نوار کناری"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "خواندن در %(date)s، %(time)s به پایان رسید"
@@ -4057,10 +4068,6 @@ msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "%(count)d کتاب تازه از شاخهٔ «%(directory)s» افزوده شد."
 msgstr[1] "%(count)d کتاب تازه از شاخهٔ «%(directory)s» افزوده شد."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "هیچ کتاب تازه‌ای در شاخهٔ «%s» یافت نشد."
 
 msgid "Library watch list"
 msgstr "فهرست پایش کتاب‌خانه"

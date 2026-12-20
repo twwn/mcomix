@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -3638,8 +3638,16 @@ msgstr "Dabar jos yra aplanke:"
 msgid "Select a Folder"
 msgstr "Pasirinkite aplanką"
 
-msgid "Show sidebar"
-msgstr "Rodyti šoninę juostą"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Aplanke '%s' nebuvo rasta naujų knygų."
+
+msgid "No new books found in the watched folders."
+msgstr "Stebimuose aplankuose nebuvo rasta naujų knygų."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "Nepavyko perskaityti aplanko '%s'."
 
 msgid "The library holds no books yet."
 msgstr "Bibliotekoje dar nėra knygų."
@@ -3663,6 +3671,9 @@ msgstr "Pradėta"
 msgid "Finished"
 msgstr "Perskaityta"
 
+msgid "Show sidebar"
+msgstr "Rodyti šoninę juostą"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Perskaityta %(date)s %(time)s"
@@ -3684,10 +3695,6 @@ msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "Pridėta naujų knygų: %(count)d iš aplanko „%(directory)s“."
 msgstr[1] "Pridėta naujų knygų: %(count)d iš aplanko „%(directory)s“."
 msgstr[2] "Pridėta naujų knygų: %(count)d iš aplanko „%(directory)s“."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Aplanke '%s' nebuvo rasta naujų knygų."
 
 msgid "Library watch list"
 msgstr "Bibliotekos stebimų sąrašas"

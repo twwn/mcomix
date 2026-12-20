@@ -901,15 +901,49 @@ class FolderWatchTest(_LibraryWindowTest):
         dialog.backend.watchlist.add_directory(folder)
         entry = dialog.backend.watchlist.get_watchlist_entry(folder)
         dialog._new_files_found([damaged, good], entry)
+        dialog._scan_finished()
         pump()
         self.assertEqual(
             "Added new book 'good.cbz' from folder '%s'. Could not add 1 "
             "book to the library: bad.cbz" % folder,
             self._status().strip())
         dialog._new_files_found([damaged], entry)
+        dialog._scan_finished()
         pump()
         self.assertEqual('Could not add 1 book to the library: bad.cbz',
                          self._status().strip())
+
+    def test_a_scan_of_two_folders_says_what_both_found_at_once(self):
+        """Each folder walked was told in turn, each message replacing the
+        one before: after books were added from the first, the status bar
+        said the second held nothing new.  A folder that could not be
+        listed was only logged."""
+        first, second, third = (self._watched(name)
+                                for name in ('first', 'second', 'third'))
+        dialog = self._open()
+        # The scan the library starts with, over no folders yet.
+        self.assertTrue(wait_for(lambda: not dialog._scans_running,
+                                 seconds=20))
+        for folder in (first, second, third):
+            dialog.backend.watchlist.add_directory(folder)
+        self._arrive(first)
+        real = backend_types._WatchListEntry.get_new_files
+
+        def unlisted(entry, filelist, stop=None):
+            if entry.directory == third:
+                raise PermissionError(13, 'Permission denied', third)
+            return real(entry, filelist, stop)
+
+        dialog.set_status_message('')
+        with unittest.mock.patch.object(
+                backend_types._WatchListEntry, 'get_new_files', unlisted), \
+                self.assertLogs('mcomix', 'ERROR'):
+            dialog.scan_for_new_files()
+            self.assertTrue(wait_for(lambda: not dialog._scans_running,
+                                     seconds=20))
+        self.assertEqual(
+            "Added new book 'new.cbz' from folder '%s'. Could not read "
+            "folder '%s'." % (first, third), self._status().strip())
 
     def test_a_book_that_cannot_be_added_is_passed_over_until_it_changes(self):
         folder = self._watched()
@@ -1115,7 +1149,8 @@ class LibraryScanCursorTest(_LibraryWindowTest):
         dialog = self._open()
         self._watching(dialog)
         finished = []
-        dialog.backend.watchlist.scan_finished += lambda: finished.append(True)
+        dialog.backend.watchlist.scan_finished += \
+            lambda unread=(): finished.append(True)
         failing = unittest.mock.patch.object(
             dialog.backend, 'get_paths_of_books_outside_recent',
             side_effect=OSError('the database went away'))
@@ -1354,6 +1389,7 @@ class ReadOnlyLibraryTest(_OneBookTest):
                 side_effect=sqlite3.OperationalError(
                     'attempt to write a readonly database')):
             self.dialog._new_files_found([self.path], entry)
+        self.dialog._scan_finished()
         self.assertIn('readonly database', self._status())
 
     def test_books_with_errors_not_collected_says_so(self):
@@ -2749,6 +2785,7 @@ class NewBooksMessageTest(MComixTest):
     def _message(self, count):
         class _Library:
             backend = unittest.mock.Mock()
+            _scan_report = library_view._ScanReport()
 
             def add_books(self, paths, collection):
                 return len(paths), []
@@ -2761,9 +2798,9 @@ class NewBooksMessageTest(MComixTest):
 
         library = _Library()
         entry = types.SimpleNamespace(collection=None, directory='/comics')
-        library_view.LibraryView._new_files_found(
+        library_view.LibraryView._take_found(
             library, ['/comics/%d.cbz' % n for n in range(count)], entry)
-        return library.message
+        return library._scan_report.message()
 
     def test_polish_counts_two_books_and_five_books_differently(self):
         polish = gettext.GNUTranslations(io.BytesIO(

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -3687,8 +3687,16 @@ msgstr "Sie sind jetzt in:"
 msgid "Select a Folder"
 msgstr "Ein Verzeichnis auswählen"
 
-msgid "Show sidebar"
-msgstr "Seitenleiste anzeigen"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Keine neuen Bücher im Verzeichnis '%s' gefunden."
+
+msgid "No new books found in the watched folders."
+msgstr "Keine neuen Bücher in den überwachten Verzeichnissen gefunden."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "Verzeichnis '%s' konnte nicht gelesen werden."
 
 msgid "The library holds no books yet."
 msgstr "Die Bibliothek enthält noch keine Bücher."
@@ -3712,6 +3720,9 @@ msgstr "Begonnen"
 
 msgid "Finished"
 msgstr "Beendet"
+
+msgid "Show sidebar"
+msgstr "Seitenleiste anzeigen"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
@@ -3739,10 +3750,6 @@ msgstr[0] ""
 msgstr[1] ""
 "Es wurden %(count)d neue Bücher aus dem Verzeichnis '%(directory)s' "
 "hinzugefügt."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Keine neuen Bücher im Verzeichnis '%s' gefunden."
 
 msgid "Library watch list"
 msgstr "Überwachte Verzeichnisse"

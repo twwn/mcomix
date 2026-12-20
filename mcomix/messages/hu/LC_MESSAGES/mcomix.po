@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -3641,8 +3641,16 @@ msgstr "Most itt vannak:"
 msgid "Select a Folder"
 msgstr "Egy mappa kiválasztása"
 
-msgid "Show sidebar"
-msgstr "Oldalsáv megjelenítése"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Nem található új könyv a(z) „%s” mappában."
+
+msgid "No new books found in the watched folders."
+msgstr "Nem található új könyv a figyelt mappákban."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "A(z) „%s” mappa nem olvasható."
 
 msgid "The library holds no books yet."
 msgstr "A könyvtárban még nincsenek könyvek."
@@ -3666,6 +3674,9 @@ msgstr "Elkezdve"
 msgid "Finished"
 msgstr "Befejezve"
 
+msgid "Show sidebar"
+msgstr "Oldalsáv megjelenítése"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Elolvasva ekkor: %(date)s, %(time)s"
@@ -3686,10 +3697,6 @@ msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "%(count)d új könyv hozzáadva a(z) „%(directory)s” mappából."
 msgstr[1] "%(count)d új könyv hozzáadva a(z) „%(directory)s” mappából."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Nem található új könyv a(z) „%s” mappában."
 
 msgid "Library watch list"
 msgstr "A könyvtár figyelt mappái"

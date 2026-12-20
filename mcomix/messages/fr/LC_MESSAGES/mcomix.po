@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -3672,8 +3672,16 @@ msgstr "Ils sont maintenant dans :"
 msgid "Select a Folder"
 msgstr "Choisir un répertoire"
 
-msgid "Show sidebar"
-msgstr "Afficher le panneau latéral"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Pas de nouveau livre trouvé dans le répertoire '%s'."
+
+msgid "No new books found in the watched folders."
+msgstr "Pas de nouveau livre trouvé dans les répertoires surveillés."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "Impossible de lire le répertoire '%s'."
 
 msgid "The library holds no books yet."
 msgstr "La bibliothèque ne contient encore aucun livre."
@@ -3696,6 +3704,9 @@ msgstr "Commencés"
 
 msgid "Finished"
 msgstr "Terminés"
+
+msgid "Show sidebar"
+msgstr "Afficher le panneau latéral"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
@@ -3720,10 +3731,6 @@ msgstr[0] ""
 "%(count)d nouveaux livres ajoutés depuis le répertoire '%(directory)s'."
 msgstr[1] ""
 "%(count)d nouveaux livres ajoutés depuis le répertoire '%(directory)s'."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Pas de nouveau livre trouvé dans le répertoire '%s'."
 
 msgid "Library watch list"
 msgstr "Liste de suivi de la bibliothèque"

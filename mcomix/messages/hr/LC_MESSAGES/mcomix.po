@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -4165,8 +4165,16 @@ msgstr "Sada su u:"
 msgid "Select a Folder"
 msgstr "Odaberi direktorij"
 
-msgid "Show sidebar"
-msgstr "Prikaži bočnu traku"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "U direktoriju „%s” nije pronađena nijedna nova knjiga."
+
+msgid "No new books found in the watched folders."
+msgstr "U praćenim direktorijima nije pronađena nijedna nova knjiga."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "Direktorij „%s” nije moguće pročitati."
 
 msgid "The library holds no books yet."
 msgstr "Biblioteka još nema knjiga."
@@ -4192,6 +4200,9 @@ msgstr "Započeto"
 msgid "Finished"
 msgstr "Pročitano"
 
+msgid "Show sidebar"
+msgstr "Prikaži bočnu traku"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Pročitano %(date)s u %(time)s"
@@ -4213,10 +4224,6 @@ msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
 msgstr[1] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
 msgstr[2] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "U direktoriju „%s” nije pronađena nijedna nova knjiga."
 
 msgid "Library watch list"
 msgstr "Popis praćenja biblioteke"

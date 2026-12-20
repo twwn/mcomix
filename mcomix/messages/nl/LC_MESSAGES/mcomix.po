@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -4088,8 +4088,16 @@ msgstr "Ze staan nu in:"
 msgid "Select a Folder"
 msgstr "Map selecteren"
 
-msgid "Show sidebar"
-msgstr "Zijbalk tonen"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Geen nieuwe boeken gevonden in map \"%s\"."
+
+msgid "No new books found in the watched folders."
+msgstr "Geen nieuwe boeken gevonden in de gevolgde mappen."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "Kon map \"%s\" niet lezen."
 
 msgid "The library holds no books yet."
 msgstr "De bibliotheek bevat nog geen boeken."
@@ -4115,6 +4123,9 @@ msgstr "Begonnen"
 msgid "Finished"
 msgstr "Uitgelezen"
 
+msgid "Show sidebar"
+msgstr "Zijbalk tonen"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Uitgelezen op %(date)s, %(time)s"
@@ -4135,10 +4146,6 @@ msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "%(count)d nieuwe boeken toegevoegd uit map \"%(directory)s\"."
 msgstr[1] "%(count)d nieuwe boeken toegevoegd uit map \"%(directory)s\"."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Geen nieuwe boeken gevonden in map \"%s\"."
 
 msgid "Library watch list"
 msgstr "Volglijst van de bibliotheek"

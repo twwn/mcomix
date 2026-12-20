@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -4090,8 +4090,16 @@ msgstr "Sekarang berada di:"
 msgid "Select a Folder"
 msgstr "Pilih direktori"
 
-msgid "Show sidebar"
-msgstr "Tampilkan bilah sisi"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Tidak ditemukan buku baru di direktori \"%s\"."
+
+msgid "No new books found in the watched folders."
+msgstr "Tidak ditemukan buku baru di direktori yang dipantau."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "Tidak dapat membaca direktori \"%s\"."
 
 msgid "The library holds no books yet."
 msgstr "Perpustakaan belum berisi buku."
@@ -4117,6 +4125,9 @@ msgstr "Dimulai"
 msgid "Finished"
 msgstr "Selesai"
 
+msgid "Show sidebar"
+msgstr "Tampilkan bilah sisi"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Selesai dibaca pada %(date)s, %(time)s"
@@ -4137,10 +4148,6 @@ msgstr ""
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "%(count)d buku baru ditambahkan dari direktori \"%(directory)s\"."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Tidak ditemukan buku baru di direktori \"%s\"."
 
 msgid "Library watch list"
 msgstr "Daftar pantauan perpustakaan"

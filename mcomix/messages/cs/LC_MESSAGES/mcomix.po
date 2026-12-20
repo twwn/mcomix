@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -4141,8 +4141,16 @@ msgstr "Nyní jsou ve složce:"
 msgid "Select a Folder"
 msgstr "Výběr složky"
 
-msgid "Show sidebar"
-msgstr "Zobrazit postranní panel"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "V adresáři „%s“ nebyly nalezeny žádné nové knihy."
+
+msgid "No new books found in the watched folders."
+msgstr "Ve sledovaných adresářích nebyly nalezeny žádné nové knihy."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "Adresář „%s“ nelze přečíst."
 
 msgid "The library holds no books yet."
 msgstr "Knihovna zatím neobsahuje žádné knihy."
@@ -4168,6 +4176,9 @@ msgstr "Rozečtené"
 msgid "Finished"
 msgstr "Dočtené"
 
+msgid "Show sidebar"
+msgstr "Zobrazit postranní panel"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Dočteno %(date)s v %(time)s"
@@ -4189,10 +4200,6 @@ msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "Přidána %(count)d nová kniha z adresáře „%(directory)s“."
 msgstr[1] "Přidány %(count)d nové knihy z adresáře „%(directory)s“."
 msgstr[2] "Přidáno %(count)d nových knih z adresáře „%(directory)s“."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "V adresáři „%s“ nebyly nalezeny žádné nové knihy."
 
 msgid "Library watch list"
 msgstr "Sledované adresáře knihovny"

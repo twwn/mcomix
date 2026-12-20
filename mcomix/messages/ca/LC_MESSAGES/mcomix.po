@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -4141,8 +4141,16 @@ msgstr "Ara són a:"
 msgid "Select a Folder"
 msgstr "Selecciona una carpeta"
 
-msgid "Show sidebar"
-msgstr "Mostra la barra lateral"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "No s'ha trobat cap llibre nou al directori «%s»."
+
+msgid "No new books found in the watched folders."
+msgstr "No s'ha trobat cap llibre nou als directoris vigilats."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "No s'ha pogut llegir el directori «%s»."
 
 msgid "The library holds no books yet."
 msgstr "La biblioteca encara no té cap llibre."
@@ -4168,6 +4176,9 @@ msgstr "Començats"
 msgid "Finished"
 msgstr "Acabats"
 
+msgid "Show sidebar"
+msgstr "Mostra la barra lateral"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Llegit del tot el %(date)s a les %(time)s"
@@ -4189,10 +4200,6 @@ msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "S'han afegit %(count)d llibres nous del directori «%(directory)s»."
 msgstr[1] "S'han afegit %(count)d llibres nous del directori «%(directory)s»."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "No s'ha trobat cap llibre nou al directori «%s»."
 
 msgid "Library watch list"
 msgstr "Llista de vigilància de la biblioteca"

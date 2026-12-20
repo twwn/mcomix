@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -4154,8 +4154,16 @@ msgstr "De ligger nu i:"
 msgid "Select a Folder"
 msgstr "Välj en katalog"
 
-msgid "Show sidebar"
-msgstr "Visa sidopanel"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Inga nya böcker hittades i katalogen '%s'."
+
+msgid "No new books found in the watched folders."
+msgstr "Inga nya böcker hittades i de bevakade katalogerna."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "Det gick inte att läsa katalogen '%s'."
 
 msgid "The library holds no books yet."
 msgstr "Biblioteket innehåller inga böcker än."
@@ -4181,6 +4189,9 @@ msgstr "Påbörjade"
 msgid "Finished"
 msgstr "Utlästa"
 
+msgid "Show sidebar"
+msgstr "Visa sidopanel"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Avslutade läsning den %(date)s, %(time)s"
@@ -4201,10 +4212,6 @@ msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "Lade till %(count)d nya böcker från katalogen '%(directory)s'."
 msgstr[1] "Lade till %(count)d nya böcker från katalogen '%(directory)s'."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Inga nya böcker hittades i katalogen '%s'."
 
 msgid "Library watch list"
 msgstr "Bevakningslista för bibliotek"

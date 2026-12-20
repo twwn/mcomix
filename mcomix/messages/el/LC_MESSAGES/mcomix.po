@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -4104,8 +4104,16 @@ msgstr "Τώρα είναι στο:"
 msgid "Select a Folder"
 msgstr "Επιλογή καταλόγου"
 
-msgid "Show sidebar"
-msgstr "Εμφάνιση πλευρικής στήλης"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Δεν βρέθηκαν νέα βιβλία στον κατάλογο «%s»."
+
+msgid "No new books found in the watched folders."
+msgstr "Δεν βρέθηκαν νέα βιβλία στους παρακολουθούμενους καταλόγους."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "Δεν ήταν δυνατή η ανάγνωση του καταλόγου «%s»."
 
 msgid "The library holds no books yet."
 msgstr "Η βιβλιοθήκη δεν έχει ακόμη βιβλία."
@@ -4131,6 +4139,9 @@ msgstr "Ξεκινημένα"
 msgid "Finished"
 msgstr "Ολοκληρωμένα"
 
+msgid "Show sidebar"
+msgstr "Εμφάνιση πλευρικής στήλης"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Ολοκληρώθηκε η ανάγνωση στις %(date)s, %(time)s"
@@ -4152,10 +4163,6 @@ msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "Προστέθηκαν %(count)d νέα βιβλία από τον κατάλογο «%(directory)s»."
 msgstr[1] "Προστέθηκαν %(count)d νέα βιβλία από τον κατάλογο «%(directory)s»."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Δεν βρέθηκαν νέα βιβλία στον κατάλογο «%s»."
 
 msgid "Library watch list"
 msgstr "Λίστα παρακολούθησης της βιβλιοθήκης"

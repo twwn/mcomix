@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -4185,8 +4185,16 @@ msgstr "Teraz są w:"
 msgid "Select a Folder"
 msgstr "Wybór katalogu"
 
-msgid "Show sidebar"
-msgstr "Wyświetl panel boczny"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Nie znaleziono nowych książek w katalogu \"%s\"."
+
+msgid "No new books found in the watched folders."
+msgstr "Nie znaleziono nowych książek w obserwowanych katalogach."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "Nie można odczytać katalogu \"%s\"."
 
 msgid "The library holds no books yet."
 msgstr "Biblioteka nie zawiera jeszcze książek."
@@ -4212,6 +4220,9 @@ msgstr "Rozpoczęte"
 msgid "Finished"
 msgstr "Przeczytane"
 
+msgid "Show sidebar"
+msgstr "Wyświetl panel boczny"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Przeczytano %(date)s o %(time)s"
@@ -4233,10 +4244,6 @@ msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "Dodano %(count)d nową książkę z katalogu \"%(directory)s\"."
 msgstr[1] "Dodano %(count)d nowe książki z katalogu \"%(directory)s\"."
 msgstr[2] "Dodano %(count)d nowych książek z katalogu \"%(directory)s\"."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Nie znaleziono nowych książek w katalogu \"%s\"."
 
 msgid "Library watch list"
 msgstr "Lista obserwowanych biblioteki"

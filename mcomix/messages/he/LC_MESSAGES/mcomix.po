@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -3584,8 +3584,16 @@ msgstr "כעת הן במדור:"
 msgid "Select a Folder"
 msgstr "בחירת מדור"
 
-msgid "Show sidebar"
-msgstr "הצגת סרגל הצד"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "לא נמצאו חוברות חדשות במדור '%s'."
+
+msgid "No new books found in the watched folders."
+msgstr "לא נמצאו חוברות חדשות במדורים הנצפים."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "לא ניתן לקרוא את המדור '%s'."
 
 msgid "The library holds no books yet."
 msgstr "הספרייה עדיין ריקה מספרים."
@@ -3610,6 +3618,9 @@ msgstr "נפתחו"
 msgid "Finished"
 msgstr "הושלמו"
 
+msgid "Show sidebar"
+msgstr "הצגת סרגל הצד"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "הקריאה הסתיימה ב־%(date)s, %(time)s"
@@ -3630,10 +3641,6 @@ msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "התווספו %(count)d חוברות חדשות מן המדור '%(directory)s'."
 msgstr[1] "התווספו %(count)d חוברות חדשות מן המדור '%(directory)s'."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "לא נמצאו חוברות חדשות במדור '%s'."
 
 msgid "Library watch list"
 msgstr "רשימת צפיה"

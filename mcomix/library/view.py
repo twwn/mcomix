@@ -108,6 +108,47 @@ def _paint_ground(display: Gdk.Display) -> None:
         display, provider, theme.VIEW_COLOUR_PRIORITY)
 
 
+class _ScanReport:
+
+    """What the scans running have found, for the one message the
+    status bar shows once the last of them is over."""
+
+    def __init__(self) -> None:
+        #: One sentence for each folder books were added from.
+        self.added: list[str] = []
+        #: The books that could not be added, from every folder.
+        self.not_added: list[str] = []
+        #: How many books were removed, gone from their folders.
+        self.removed = 0
+        #: Every folder walked, and those that could not be listed.
+        self.folders: list[str] = []
+        self.unread: list[str] = []
+        #: Why the library could not be changed, where it could not.
+        self.failed: str | None = None
+
+    def message(self) -> str:
+        """The message, empty where no scan walked anything."""
+        if self.failed is not None:
+            return self.failed
+        parts = list(self.added)
+        if self.not_added:
+            parts.append(library_add_progress_dialog.not_added_message(
+                self.not_added))
+        if not parts and len(self.folders) == 1:
+            parts.append(_("No new books found in folder '%s'.")
+                         % self.folders[0])
+        elif not parts and self.folders:
+            parts.append(_('No new books found in the watched folders.'))
+        if self.removed:
+            parts.append(i18n.get_translation().ngettext(
+                'Removed %d book from the library.',
+                'Removed %d books from the library.',
+                self.removed) % self.removed)
+        parts.extend(_("Could not read folder '%s'.") % directory
+                     for directory in self.unread)
+        return ' '.join(parts)
+
+
 class LibraryView(page_panel.PagePanel):
 
     """The library in the place of the pages: a panel over them
@@ -210,6 +251,12 @@ class LibraryView(page_panel.PagePanel):
         #: started with is still running, and the pointer goes back to
         #: normal when the last of them is over, not the first.
         self._scans_running = 0
+        #: What the scans running have found so far, told in one message
+        #: once the last of them is over.
+        self._scan_report = _ScanReport()
+        #: How many folders' books are being added: adding runs the main
+        #: loop, which can deliver the finish of the scan meanwhile.
+        self._scan_adding = 0
         #: Watches the watched folders, once the library has been shown.
         self._watcher = folder_watcher.FolderWatcher(self.scan_for_new_files)
 
@@ -691,25 +738,54 @@ class LibraryView(page_panel.PagePanel):
         else:
             self._watcher.stop()
 
-    def _scan_finished(self) -> None:
-        """Bound to the watch list's scan_finished: a walk is over.
+    def _scan_finished(self, unread: Sequence[str] = ()) -> None:
+        """Bound to the watch list's scan_finished: a walk is over, and
+        could not list the folders <unread>.
 
-        Whether it found anything is _new_files_found()'s business; this
-        is only about the pointer, which has been saying the library is
-        working since the scan started and may not stop while a second
-        scan is still going.
+        The pointer has been saying the library is working since the scan
+        started, and may not stop while a second scan is still going.
+        Once the last is over, the status bar says what they found, in
+        one message: each folder reported in turn replaced the one before,
+        so after books were added from one folder the next said it held
+        nothing new.
         """
+        self._scan_report.unread.extend(unread)
         self._scans_running = max(0, self._scans_running - 1)
         if not self._scans_running:
             self.set_busy(False)
+        self._report_scan()
+
+    def _report_scan(self) -> None:
+        """Say what the scans found, once the last of them is over and
+        no book they found is still being added."""
+        if self._scans_running or self._scan_adding:
+            return
+        report, self._scan_report = self._scan_report, _ScanReport()
+        message = report.message()
+        if message:
+            self.set_status_message(message)
 
     def _new_files_found(self, filelist: Sequence[str],
                          watchentry: "backend_types._WatchListEntry") -> None:
         """Called when the scan has walked <watchentry>'s folder, with
         the books found there that the library lacks.  Brings the
         library up to the folder as it stands: what moved within it is
-        followed, what was deleted from it removed, what is new added.
+        followed, what was deleted from it removed, what is new added;
+        the status bar says what came of it once the scans are over.
         """
+        self._scan_adding += 1
+        try:
+            self._take_found(filelist, watchentry)
+        finally:
+            self._scan_adding -= 1
+        self._report_scan()
+
+    def _take_found(self, filelist: Sequence[str],
+                    watchentry: "backend_types._WatchListEntry") -> None:
+        """The body of _new_files_found(), which tells what it did in
+        the scans' report."""
+        report = self._scan_report
+        report.folders.append(watchentry.directory)
         try:
             filelist, removed = self._follow_and_remove(filelist,
                                                         watchentry)
@@ -717,10 +793,8 @@ class LibraryView(page_panel.PagePanel):
             # A library SQLite may only read (a read-only file or share):
             # what a scan would add could not be added either.
             log.error('Could not change the library: %s', error)
-            self.set_status_message(
-                _('Could not change the library: %s') % error)
+            report.failed = _('Could not change the library: %s') % error
             return
-        parts = []
         if filelist:
             # A watch list entry that has been removed keeps its
             # directory but no longer names a collection, and one that
@@ -748,21 +822,11 @@ class LibraryView(page_panel.PagePanel):
                     "Added %(count)d new book from folder '%(directory)s'.",
                     "Added %(count)d new books from folder '%(directory)s'.",
                     added)
-            parts.append(message % {
+            report.added.append(message % {
                 'directory': watchentry.directory, 'count': added,
                 'bookname': os.path.basename(filelist[0])})
-        if not_added:
-            parts.append(library_add_progress_dialog.not_added_message(
-                not_added))
-        if not parts:
-            parts.append(_("No new books found in folder '%s'.")
-                         % watchentry.directory)
-        if removed:
-            parts.append(i18n.get_translation().ngettext(
-                'Removed %d book from the library.',
-                'Removed %d books from the library.',
-                removed) % removed)
-        self.set_status_message(' '.join(parts))
+        report.not_added.extend(not_added)
+        report.removed += removed
 
     def _follow_moved(self, filelist: Sequence[str]) -> None:
         """Follow the books moved to <filelist>, the files a scan found

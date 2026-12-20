@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -3547,8 +3547,16 @@ msgstr "現在の場所:"
 msgid "Select a Folder"
 msgstr "ディレクトリーを選択"
 
-msgid "Show sidebar"
-msgstr "サイドバーを表示"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "ディレクトリー '%s' に新しい本はありません。"
+
+msgid "No new books found in the watched folders."
+msgstr "監視中のディレクトリーに新しい本はありません。"
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "ディレクトリー '%s' を読み込めませんでした。"
 
 msgid "The library holds no books yet."
 msgstr "ライブラリーにはまだ本がありません。"
@@ -3572,6 +3580,9 @@ msgstr "読み始め"
 msgid "Finished"
 msgstr "読了"
 
+msgid "Show sidebar"
+msgstr "サイドバーを表示"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "%(date)s 、%(time)s に閲覧終了"
@@ -3594,10 +3605,6 @@ msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] ""
 "%(count)d 個の新しい本が ディレクトリー '%(directory)s' から追加されました。"
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "ディレクトリー '%s' に新しい本はありません。"
 
 msgid "Library watch list"
 msgstr "ライブラリーウォッチリスト"

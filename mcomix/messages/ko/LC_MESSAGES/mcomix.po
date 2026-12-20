@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -3508,8 +3508,16 @@ msgstr "지금 있는 곳:"
 msgid "Select a Folder"
 msgstr "디렉토리 선택"
 
-msgid "Show sidebar"
-msgstr "가장자리 창 표시"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "디렉토리 '%s'에서 새 책을 찾지 못했습니다."
+
+msgid "No new books found in the watched folders."
+msgstr "감시 중인 디렉토리에서 새 책을 찾지 못했습니다."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "디렉토리 '%s'을(를) 읽을 수 없습니다."
 
 msgid "The library holds no books yet."
 msgstr "라이브러리에 아직 책이 없습니다."
@@ -3533,6 +3541,9 @@ msgstr "시작함"
 msgid "Finished"
 msgstr "다 읽음"
 
+msgid "Show sidebar"
+msgstr "가장자리 창 표시"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "%(date)s, %(time)s 에 읽기를 마쳤습니다"
@@ -3552,10 +3563,6 @@ msgstr "새 책 '%(bookname)s'을 디렉토리 '%(directory)s'에서 추가했�
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "새 책 %(count)d 권을 디렉토리 '%(directory)s'에서 추가했습니다."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "디렉토리 '%s'에서 새 책을 찾지 못했습니다."
 
 msgid "Library watch list"
 msgstr "라이브러리 와치 리스트"

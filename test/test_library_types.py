@@ -609,14 +609,16 @@ class WatchListTest(OpenLibraryTest):
         finished = []
         self.library.watchlist.new_files_found += \
             lambda paths, entry: found.append(entry.directory)
-        self.library.watchlist.scan_finished += lambda: finished.append(True)
+        self.library.watchlist.scan_finished += \
+            lambda unread=(): finished.append(list(unread))
         with mock.patch.object(backend_types._WatchListEntry,
                                'get_new_files', refused), \
                 self.assertLogs('mcomix', 'ERROR') as logs:
             self.library.watchlist._scan_for_new_files_thread()
         self.assertEqual([path for path in (self.watched, other)
                           if path != first], found)
-        self.assertEqual([True], finished)
+        # Named to the library, whose status bar says it could not.
+        self.assertEqual([[first]], finished)
         self.assertEqual(1, len(logs.output))
         self.assertIn('Permission denied', logs.output[0])
 

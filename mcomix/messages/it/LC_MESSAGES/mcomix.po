@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 15:27+0100\n"
+"POT-Creation-Date: 2026-12-20 15:55+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -3664,8 +3664,16 @@ msgstr "Ora sono in:"
 msgid "Select a Folder"
 msgstr "Seleziona una cartella"
 
-msgid "Show sidebar"
-msgstr "Mostra barra laterale"
+#, python-format
+msgid "No new books found in folder '%s'."
+msgstr "Non ci sono nuovi libri nella directory '%s'."
+
+msgid "No new books found in the watched folders."
+msgstr "Non ci sono nuovi libri nelle directory sorvegliate."
+
+#, python-format
+msgid "Could not read folder '%s'."
+msgstr "Impossibile leggere la directory '%s'."
 
 msgid "The library holds no books yet."
 msgstr "La libreria non contiene ancora libri."
@@ -3689,6 +3697,9 @@ msgstr "Iniziati"
 msgid "Finished"
 msgstr "Finiti"
 
+msgid "Show sidebar"
+msgstr "Mostra barra laterale"
+
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr "Lettura terminata il %(date)s, %(time)s"
@@ -3710,10 +3721,6 @@ msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "Aggiunti %(count)d nuovi libri dalla directory '%(directory)s'."
 msgstr[1] "Aggiunti %(count)d nuovi libri dalla directory '%(directory)s'."
-
-#, python-format
-msgid "No new books found in folder '%s'."
-msgstr "Non ci sono nuovi libri nella directory '%s'."
 
 msgid "Library watch list"
 msgstr "Lista delle collezioni da guardare"

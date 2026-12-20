@@ -636,7 +636,7 @@ class _WatchList:
         Once every watched directory has been walked, the new files of
         all of them are reported through files_found(), then those of
         each directory through new_files_found(), and scan_finished()
-        says the scan is over.
+        says the scan is over, with the directories it could not list.
         """
         stop = threading.Event()
         with _scans_lock:
@@ -652,6 +652,7 @@ class _WatchList:
         set (stop_scans())."""
         if stop is None:
             stop = threading.Event()
+        unread: list[str] = []
         try:
             # A book that is in no collection but "Recent" is in the
             # library only because it was read once, so it still counts
@@ -687,6 +688,7 @@ class _WatchList:
                                  and not self._held_already(path, held)]
                 except OSError as error:
                     log.error(_('! Could not scan for new books: %s'), error)
+                    unread.append(entry.directory)
                     continue
                 if stop.is_set():
                     break
@@ -705,7 +707,7 @@ class _WatchList:
                 _scans.discard(stop)
             # Whatever went wrong walking a directory, the scan is over
             # and whoever is showing that it is running has to be told.
-            self.scan_finished()
+            self.scan_finished(unread)
 
     def _result_row_to_watchlist_entry(  # type: ignore[explicit-any]  # a row holds whatever the query selected
             self, row: Sequence[Any]) -> '_WatchListEntry':
@@ -757,8 +759,9 @@ class _WatchList:
         pass
 
     @callback.Callback
-    def scan_finished(self) -> None:
-        """Called when the last watched directory has been walked.
+    def scan_finished(self, unread: Sequence[str] = ()) -> None:
+        """Called when the last watched directory has been walked, with
+        the directories that could not be listed.
 
         The listeners run in the main thread, after those of every
         new_files_found() the scan made: both are handed to the main
