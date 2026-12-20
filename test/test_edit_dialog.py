@@ -640,10 +640,30 @@ class EditArchiveTest(MComixTest):
         self.assertEqual(handler.get_number_of_pages(), kept)
         self.assertIn('/ %d]' % kept, self.window.get_title(),
                       'the title still counts the pages that were removed')
-        # The reader stays where the page taken out was, which is the last
-        # page now, as the window's own removal leaves it.
+        # The reader stays on the page shown, the first, which the
+        # removal of the last did not touch.
         self.assertEqual(self.window.statusbar.get_page_number(),
-                         '%d / %d' % (kept, kept))
+                         '1 / %d' % kept)
+
+    def test_a_removal_keeps_the_page_on_screen_or_the_one_after_it(self):
+        """A removal in the editor sent the window to the place of the
+        first page taken out, wherever the reader was.  It stays on the
+        picture it showed; where that went, on the page after it."""
+        self._editing_from_page_3()
+        listing = self._three_pages_or_more()
+        self.assertGreater(len(listing), 3, 'the fixture has too few pages')
+        handler = self.window.imagehandler
+        area = self.panel._image_area
+        area._grid.select_positions([0])
+        area._remove_pages()
+        self.assertEqual(2, handler.get_current_page(),
+                         'the window left the picture it showed')
+        self.assertEqual(listing[2], handler.get_image_files()[1])
+        area._grid.select_positions([1])
+        area._remove_pages()
+        self.assertEqual(listing[3], handler.get_image_files()[
+            handler.get_current_page() - 1],
+            'the shown page went, and the window is not on the one after')
 
     def test_an_applied_change_is_written_when_the_book_is_left(self):
         """Apply hands the window the editor's listing, and the window

@@ -797,11 +797,21 @@ class FileActions:
         return True
 
     def remove_pages(self, numbers: "Iterable[int]") -> bool:
-        """Take the pages at <numbers> out, and say whether any went."""
+        """Take the pages at <numbers> out, and say whether any went.
+
+        The window stays on the page it showed, at the number it has
+        once the pages before it are gone; where that page went too, on
+        the first page after it that stays, or the last."""
         listing = self._window.imagehandler.get_image_files()
         going = {number for number in numbers if 1 <= number <= len(listing)}
         if not going or len(listing) <= len(going):
             return False
+        shown = self._window.imagehandler.get_current_page()
+        staying = [number for number in range(max(1, shown),
+                                              len(listing) + 1)
+                   if number not in going]
+        page = staying[0] - sum(1 for gone in going if gone < staying[0]) \
+            if staying else len(listing) - len(going)
         self._record(listing)
         # Highest first: removing one moves every page after it up, so
         # taking them in the other order would take the wrong ones.
@@ -812,7 +822,7 @@ class FileActions:
         self._window.selected_pages = {
             number - sum(1 for gone in going if gone < number)
             for number in self._window.selected_pages - going}
-        self._show_pages(listing, min(*going, len(listing)))
+        self._show_pages(listing, page)
         return True
 
     def swap_pages(self, first: int, second: int) -> bool:
