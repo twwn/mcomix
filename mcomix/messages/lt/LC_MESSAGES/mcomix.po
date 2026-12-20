@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -29,14 +29,6 @@ msgid ""
 msgstr ""
 "Ji skaito ZIP, RAR, 7z, tar ir LHA archyvus, PDF, DjVu, EPUB, AZW3 ir KFX "
 "failus bei paprastus paveikslėlių failus."
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr "%s platinama pagal GNU bendrosios viešosios licencijos sąlygas."
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "Šios licencijos kopiją galima gauti iš %s"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -110,11 +102,11 @@ msgstr "Visos išsaugotos žymelės bus pašalintos. Ar tikrai norite tęsti?"
 msgid "Edit bookmarks"
 msgstr "Žymelių keitimas"
 
-msgid "C_lear bookmarks…"
-msgstr "Iš_valyti žymeles…"
-
 msgid "_Remove"
 msgstr "Pa_šalinti"
+
+msgid "C_lear bookmarks…"
+msgstr "Iš_valyti žymeles…"
 
 msgid "_Close"
 msgstr "Už_daryti"
@@ -3927,6 +3919,14 @@ msgstr "Įt_raukti"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr "%s platinama pagal GNU bendrosios viešosios licencijos sąlygas."
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "Šios licencijos kopiją galima gauti iš %s"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "_Perkelti į šiukšlinę"

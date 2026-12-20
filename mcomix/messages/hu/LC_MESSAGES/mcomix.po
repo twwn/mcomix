@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -22,14 +22,6 @@ msgid ""
 msgstr ""
 "A program a szokásos képfájlok mellett megnyitja a ZIP, RAR, 7z, tar és LHA "
 "archívumokat, valamint a PDF, DjVu, EPUB, AZW3 és KFX fájlokat is."
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr "A %s a GNU General Public License feltételei szerint terjeszthető."
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "A licenc egy példánya beszerezhető innen: %s"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -105,11 +97,11 @@ msgstr ""
 msgid "Edit bookmarks"
 msgstr "Könyvjelzők szerkesztése"
 
-msgid "C_lear bookmarks…"
-msgstr "Könyvjelzők _törlése…"
-
 msgid "_Remove"
 msgstr "_Eltávolítás"
+
+msgid "C_lear bookmarks…"
+msgstr "Könyvjelzők _törlése…"
 
 msgid "_Close"
 msgstr "_Bezárás"
@@ -3929,6 +3921,14 @@ msgstr "_Visszavétel"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr "A %s a GNU General Public License feltételei szerint terjeszthető."
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "A licenc egy példánya beszerezhető innen: %s"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "Á_thelyezés a Kukába"

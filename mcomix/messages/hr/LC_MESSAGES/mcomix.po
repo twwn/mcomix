@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -27,14 +27,6 @@ msgid ""
 msgstr ""
 "Čita ZIP, RAR, 7z, tar i LHA arhive, PDF, DjVu, EPUB, AZW3 i KFX datoteke, "
 "kao i obične grafičke datoteke."
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr "%s se distribuira pod uvjetima GNU Opće javne licence."
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "Primjerak ove licence možete dobiti na %s"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -114,13 +106,13 @@ msgstr "Sve spremljene oznake će biti uklonjene. Sigurno želite nastaviti?"
 msgid "Edit bookmarks"
 msgstr "Uređivanje oznaka"
 
+msgid "_Remove"
+msgstr "_Ukloni"
+
 #
 # File: src/bookmark.py, line: 31
 msgid "C_lear bookmarks…"
 msgstr "_Očisti oznake…"
-
-msgid "_Remove"
-msgstr "_Ukloni"
 
 #
 # File: src/ui.py, line: 48
@@ -4444,6 +4436,14 @@ msgstr "U_ključi"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr "%s se distribuira pod uvjetima GNU Opće javne licence."
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "Primjerak ove licence možete dobiti na %s"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "_Premjesti u smeće"

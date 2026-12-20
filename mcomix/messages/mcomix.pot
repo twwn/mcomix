@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,16 +27,6 @@ msgstr ""
 msgid ""
 "It reads ZIP, RAR, 7z, tar and LHA archives, PDF, DjVu, EPUB, AZW3 and KFX "
 "files, as well as plain image files."
-msgstr ""
-
-#: mcomix/about_dialog.py:43
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr ""
-
-#: mcomix/about_dialog.py:45
-#, python-format
-msgid "A copy of this license can be obtained from %s"
 msgstr ""
 
 #: mcomix/archive_extractor.py:407
@@ -128,15 +118,15 @@ msgstr ""
 msgid "Edit bookmarks"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:32 mcomix/bookmark_menu.py:44
-msgid "C_lear bookmarks…"
-msgstr ""
-
-#: mcomix/bookmark_dialog.py:33 mcomix/main.py:1844 mcomix/message_dialog.py:64
+#: mcomix/bookmark_dialog.py:32 mcomix/main.py:1844 mcomix/message_dialog.py:64
 #: mcomix/message_dialog.py:66 mcomix/openwith.py:429
 #: mcomix/library/collection_area.py:156 mcomix/library/collection_area.py:373
 #: mcomix/library/duplicates_dialog.py:330 mcomix/library/watchlist.py:74
 msgid "_Remove"
+msgstr ""
+
+#: mcomix/bookmark_dialog.py:33 mcomix/bookmark_menu.py:44
+msgid "C_lear bookmarks…"
 msgstr ""
 
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
@@ -148,33 +138,33 @@ msgstr ""
 msgid "_Close"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:59 mcomix/file_browser.py:1512
+#: mcomix/bookmark_dialog.py:69 mcomix/file_browser.py:1512
 msgid "Type"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:62 mcomix/edit_comment_area.py:38
+#: mcomix/bookmark_dialog.py:72 mcomix/edit_comment_area.py:38
 #: mcomix/file_browser.py:1505 mcomix/keybindings_editor.py:53
 msgid "Name"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:65 mcomix/pageselect.py:76 mcomix/ui.py:760
+#: mcomix/bookmark_dialog.py:75 mcomix/pageselect.py:76 mcomix/ui.py:760
 msgid "Page"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:68 mcomix/properties_dialog.py:282
+#: mcomix/bookmark_dialog.py:78 mcomix/properties_dialog.py:282
 #: mcomix/library/book_properties.py:174
 msgid "Location"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:71
+#: mcomix/bookmark_dialog.py:81
 msgid "Added"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:73 mcomix/bookmark_dialog.py:91
+#: mcomix/bookmark_dialog.py:83 mcomix/bookmark_dialog.py:101
 msgid "Note"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:86
+#: mcomix/bookmark_dialog.py:96
 msgid "A note on the selected bookmark"
 msgstr ""
 

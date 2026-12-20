@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -27,15 +27,6 @@ msgid ""
 msgstr ""
 "Llegeix arxius ZIP, RAR, 7z, tar i LHA, fitxers PDF, DjVu, EPUB, AZW3 i KFX, "
 "així com fitxers d'imatge."
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr ""
-"%s es distribueix sota els termes de la Llicència Pública General de GNU."
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "Podeu obtenir una còpia d'aquesta llicència a %s"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -115,13 +106,13 @@ msgstr ""
 msgid "Edit bookmarks"
 msgstr "Edició dels marcadors"
 
+msgid "_Remove"
+msgstr "E_limina"
+
 #
 # File: src/bookmark.py, line: 31
 msgid "C_lear bookmarks…"
 msgstr "Esborra _tots els marcadors…"
-
-msgid "_Remove"
-msgstr "E_limina"
 
 #
 # File: src/ui.py, line: 48
@@ -4425,6 +4416,15 @@ msgstr "_Inclou"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr ""
+#~ "%s es distribueix sota els termes de la Llicència Pública General de GNU."
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "Podeu obtenir una còpia d'aquesta llicència a %s"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "_Mou a la paperera"

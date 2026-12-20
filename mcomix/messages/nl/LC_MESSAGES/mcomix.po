@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -25,15 +25,6 @@ msgid ""
 msgstr ""
 "Het leest ZIP-, RAR-, 7z-, tar- en LHA-archieven, PDF-, DjVu-, EPUB-, AZW3- "
 "en KFX-bestanden en gewone afbeeldingsbestanden."
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr ""
-"%s wordt verspreid onder de voorwaarden van de GNU General Public License."
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "Een kopie van deze licentie is te vinden op %s"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -110,13 +101,13 @@ msgstr ""
 msgid "Edit bookmarks"
 msgstr "Bladwijzers bewerken"
 
+msgid "_Remove"
+msgstr "_Verwijderen"
+
 #
 # File: src/bookmark.py, line: 29
 msgid "C_lear bookmarks…"
 msgstr "Bladwij_zers wissen…"
-
-msgid "_Remove"
-msgstr "_Verwijderen"
 
 #
 # File: src/ui.py, line: 48
@@ -4374,6 +4365,15 @@ msgstr "Op_nemen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr ""
+#~ "%s wordt verspreid onder de voorwaarden van de GNU General Public License."
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "Een kopie van deze licentie is te vinden op %s"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "Naar prullenbak _verplaatsen"

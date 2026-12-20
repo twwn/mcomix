@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -29,14 +29,6 @@ msgid ""
 msgstr ""
 "ביכולתו לקרוא ארכיוני ZIP, RAR, 7z, tar ו־LHA, קבצי PDF, DjVu, EPUB, AZW3 "
 "ו־KFX, וכמו כן גם קבצי תמונה רגילים."
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr "‏%s רשוי תחת הרישיון הציבורי הכללי של GNU."
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "ניתן להשיג עותק של רישיון זה בכתובת %s"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -108,11 +100,11 @@ msgstr "כל הסימניות השמורות יוסרו. האם עדיין בר�
 msgid "Edit bookmarks"
 msgstr "עריכת סימניות"
 
-msgid "C_lear bookmarks…"
-msgstr "_ניקוי סימניות…"
-
 msgid "_Remove"
 msgstr "הס_רה"
+
+msgid "C_lear bookmarks…"
+msgstr "_ניקוי סימניות…"
 
 msgid "_Close"
 msgstr "ס_גירה"
@@ -3861,6 +3853,14 @@ msgstr "_כלול"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr "‏%s רשוי תחת הרישיון הציבורי הכללי של GNU."
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "ניתן להשיג עותק של רישיון זה בכתובת %s"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "ה_עברה לאשפה"

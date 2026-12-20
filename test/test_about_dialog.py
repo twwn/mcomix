@@ -1,14 +1,17 @@
-"""The About dialog's sentence on what MComix reads."""
+"""The About dialog's sentence on what MComix reads, and its license."""
 
 import ast
 import os
 import unittest
 from unittest import mock
 
+from gi.repository import Gtk
+
 from mcomix import about_dialog
 from mcomix import archive_tools
 from mcomix import constants
 
+from . import MComixTest
 from .test_messages import load_catalogue
 
 MESSAGES_PATH = os.path.join(constants.BASE_PATH, 'mcomix', 'messages')
@@ -40,6 +43,19 @@ def formats():
     with mock.patch.multiple(archive_tools, **available):
         return [SPELLINGS.get(name, name)
                 for name in archive_tools.get_supported_formats()]
+
+
+class LicenseTest(MComixTest):
+
+    def test_the_license_is_gtks_gpl_2_0_or_later(self):
+        """pyproject.toml says GPL-2.0-or-later, which is what GTK's
+        GPL_2_0 shows, with its link; GPL_2_0_ONLY would be version 2
+        alone."""
+        dialog = about_dialog._AboutDialog(None)
+        try:
+            self.assertEqual(Gtk.License.GPL_2_0, dialog.get_license_type())
+        finally:
+            dialog.destroy()
 
 
 class FormatsTest(unittest.TestCase):

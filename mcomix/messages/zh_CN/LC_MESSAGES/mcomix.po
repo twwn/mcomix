@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -32,14 +32,6 @@ msgid ""
 msgstr ""
 "它可以读取ZIP、RAR、7z、tar和LHA文件包、PDF、DjVu、EPUB、AZW3和KFX文件，以及"
 "普通的图片文件。"
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr "%s 采用 GNU/GPL 授权协议"
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "该协议的副本可从 %s 获得"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -113,13 +105,13 @@ msgstr "所有保存的书签将会被删除。您确定要这么做吗？"
 msgid "Edit bookmarks"
 msgstr "编辑书签"
 
+msgid "_Remove"
+msgstr "删除(_R)"
+
 #
 # File: src/bookmark.py, line: 31
 msgid "C_lear bookmarks…"
 msgstr "清空书签(_L)…"
-
-msgid "_Remove"
-msgstr "删除(_R)"
 
 msgid "_Close"
 msgstr "关闭(_C)"
@@ -3726,6 +3718,14 @@ msgstr "包含(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "当打开收藏库时自动扫描新书(_O)"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr "%s 采用 GNU/GPL 授权协议"
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "该协议的副本可从 %s 获得"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "移动到回收站(_M)"

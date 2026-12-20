@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -29,14 +29,6 @@ msgid ""
 msgstr ""
 "ZIP, RAR, 7z, tar, LHA 形式のアーカイブファイル、PDF、DjVu、EPUB、AZW3 と "
 "KFX のファイル、そして普通の画像ファイルを読むことができます。"
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr "%s は GNU General Public License の下でライセンスされています。"
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "このライセンスの複製は %s から入手できます"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -109,11 +101,11 @@ msgstr "保存されている全てのブックマークが削除されます。
 msgid "Edit bookmarks"
 msgstr "ブックマークの編集"
 
-msgid "C_lear bookmarks…"
-msgstr "ブックマークの消去(_L)…"
-
 msgid "_Remove"
 msgstr "削除(_R)"
+
+msgid "C_lear bookmarks…"
+msgstr "ブックマークの消去(_L)…"
 
 msgid "_Close"
 msgstr "閉じる(_C)"
@@ -3835,6 +3827,14 @@ msgstr "含める(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr "%s は GNU General Public License の下でライセンスされています。"
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "このライセンスの複製は %s から入手できます"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "ゴミ箱へ移動する(_M)"

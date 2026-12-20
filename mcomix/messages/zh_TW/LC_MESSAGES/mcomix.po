@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -34,14 +34,6 @@ msgid ""
 msgstr ""
 "可以讀取 ZIP、RAR、7z、TAR、LHA 壓縮檔，PDF、DjVu、EPUB、AZW3、KFX 檔案，以及"
 "一般圖片檔。"
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr "%s 依據 GNU 的 GPL 相關條款提供授權。"
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "可以在 %s 取得授權協定的複製本"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -109,11 +101,11 @@ msgstr "所有保存的書籤都會被移除，你確定要這樣做嗎？"
 msgid "Edit bookmarks"
 msgstr "編輯書籤"
 
-msgid "C_lear bookmarks…"
-msgstr "清除書籤…(_L)"
-
 msgid "_Remove"
 msgstr "移除(_R)"
+
+msgid "C_lear bookmarks…"
+msgstr "清除書籤…(_L)"
 
 msgid "_Close"
 msgstr "關閉(_C)"
@@ -3713,6 +3705,14 @@ msgstr "納入(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr "%s 依據 GNU 的 GPL 相關條款提供授權。"
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "可以在 %s 取得授權協定的複製本"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "丟進垃圾桶(_M)"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -22,14 +22,6 @@ msgid ""
 msgstr ""
 "Le arquivos ZIP, RAR, 7z, tar e LHA, ficheiros PDF, DjVu, EPUB, AZW3 e KFX, "
 "así como imaxes normais."
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr "%s distribúese baixo os termos da Licenza Pública Xeral de GNU."
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "Pode obterse unha copia desta licenza en %s"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -104,11 +96,11 @@ msgstr ""
 msgid "Edit bookmarks"
 msgstr "Edición dos favoritos"
 
-msgid "C_lear bookmarks…"
-msgstr "_Limpar favoritos…"
-
 msgid "_Remove"
 msgstr "Eli_minar"
+
+msgid "C_lear bookmarks…"
+msgstr "_Limpar favoritos…"
 
 msgid "_Close"
 msgstr "_Fechar"
@@ -3897,6 +3889,14 @@ msgstr "_Incluír"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Buscar automaticamente libros novos ao _abrir a biblioteca"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr "%s distribúese baixo os termos da Licenza Pública Xeral de GNU."
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "Pode obterse unha copia desta licenza en %s"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "_Mover ao lixo"

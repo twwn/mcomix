@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -29,14 +29,6 @@ msgid ""
 msgstr ""
 "Program ini membaca arsip ZIP, RAR, 7z, tar, dan LHA, berkas PDF, DjVu, "
 "EPUB, AZW3 dan KFX, begitu pula dengan berkas citra biasa."
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr "%s dilisensikan menurut ketentuan GNU General Public License."
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "Salinan lisensi ini dapat diperoleh dari %s"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -114,13 +106,13 @@ msgstr "Semua bookmark tersimpan akan dihapus. Anda yakin ingin melanjutkan?"
 msgid "Edit bookmarks"
 msgstr "Sunting bookmark"
 
+msgid "_Remove"
+msgstr "_Hapus"
+
 #
 # File: src/bookmark.py, line: 31
 msgid "C_lear bookmarks…"
 msgstr "Ha_pus bookmark…"
-
-msgid "_Remove"
-msgstr "_Hapus"
 
 #
 # File: src/ui.py, line: 48
@@ -4365,6 +4357,14 @@ msgstr "_Sertakan"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr "%s dilisensikan menurut ketentuan GNU General Public License."
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "Salinan lisensi ini dapat diperoleh dari %s"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "Pindahkan ke Tong Sa_mpah"

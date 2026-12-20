@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -30,14 +30,6 @@ msgid ""
 msgstr ""
 "Она читает архивы ZIP, RAR, 7z, tar и LHA, файлы PDF, DjVu, EPUB, AZW3 и "
 "KFX, а также обычные файлы изображений."
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr "%s распространяется на условиях GNU General Public License."
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "Копию этой лицензии можно получить на %s"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -123,13 +115,13 @@ msgstr ""
 msgid "Edit bookmarks"
 msgstr "Редактировать закладки"
 
+msgid "_Remove"
+msgstr "_Удалить"
+
 #
 # File: src/bookmark.py, line: 77
 msgid "C_lear bookmarks…"
 msgstr "_Очистить закладки…"
-
-msgid "_Remove"
-msgstr "_Удалить"
 
 #
 # File: src/ui.py, line: 48
@@ -4497,6 +4489,14 @@ msgstr "_Включить"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr "%s распространяется на условиях GNU General Public License."
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "Копию этой лицензии можно получить на %s"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "_Переместить в Корзину"

@@ -39,13 +39,11 @@ class _AboutDialog(Gtk.AboutDialog):
             _('It reads ZIP, RAR, 7z, tar and LHA archives, PDF, DjVu, EPUB, AZW3 and KFX files, as well as plain image files.')
         self.set_comments(comment)
 
-        license = \
-            _('%s is licensed under the terms of the GNU General Public License.') % constants.APPNAME + \
-            ' ' + \
-            _('A copy of this license can be obtained from %s') % \
-            'http://www.gnu.org/licenses/gpl-2.0.html'
-        self.set_wrap_license(True)
-        self.set_license(license)
+        # GTK's own words and link for GPL-2.0-or-later, as pyproject.toml
+        # names it, translated by GTK's catalogue: the sentence written
+        # here said only "the GNU General Public License", linked to
+        # version 2 alone, over plain http.
+        self.set_license_type(Gtk.License.GPL_2_0)
 
         authors = ['%s: %s' % (name, description) for name, description in strings.AUTHORS]
         self.set_authors(authors)

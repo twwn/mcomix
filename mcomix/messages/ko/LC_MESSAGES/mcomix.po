@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -24,14 +24,6 @@ msgid ""
 msgstr ""
 "ZIP, RAR, 7z, tar, LHA 압축 파일과 PDF, DjVu, EPUB, AZW3, KFX 파일, 일반 이미"
 "지 파일을 읽습니다."
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr "%s는 GNU General Public License를 따릅니다."
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "라이센스의 전문은 %s 에서 볼 수 있습니다"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -104,11 +96,11 @@ msgstr "저장된 책갈피가 모두 제거됩니다. 계속하시겠습니까?
 msgid "Edit bookmarks"
 msgstr "책갈피 편집"
 
-msgid "C_lear bookmarks…"
-msgstr "책갈피 모두 지우기…(_L)"
-
 msgid "_Remove"
 msgstr "제거(_R)"
+
+msgid "C_lear bookmarks…"
+msgstr "책갈피 모두 지우기…(_L)"
 
 msgid "_Close"
 msgstr "닫기(_C)"
@@ -3798,6 +3790,14 @@ msgstr "포함(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr "%s는 GNU General Public License를 따릅니다."
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "라이센스의 전문은 %s 에서 볼 수 있습니다"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "휴지통으로 옮기기(_M)"

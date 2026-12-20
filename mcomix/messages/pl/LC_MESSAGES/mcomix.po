@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -28,15 +28,6 @@ msgid ""
 msgstr ""
 "Program czyta archiwa ZIP, RAR, 7z, tar i LHA, pliki PDF, DjVu, EPUB, AZW3 i "
 "KFX, jak również zwykłe obrazy."
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr ""
-"%s jest rozpowszechniany na warunkach Powszechnej Licencji Publicznej GNU."
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "Kopię tej licencji można uzyskać pod adresem %s"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -118,13 +109,13 @@ msgstr ""
 msgid "Edit bookmarks"
 msgstr "Edycja zakładek"
 
+msgid "_Remove"
+msgstr "_Usuń"
+
 #
 # File: src/bookmark.py, line: 31
 msgid "C_lear bookmarks…"
 msgstr "Usuń za_kładki…"
-
-msgid "_Remove"
-msgstr "_Usuń"
 
 #
 # File: src/ui.py, line: 48
@@ -4469,6 +4460,15 @@ msgstr "_Włącz"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr ""
+#~ "%s jest rozpowszechniany na warunkach Powszechnej Licencji Publicznej GNU."
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "Kopię tej licencji można uzyskać pod adresem %s"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "_Przenieś do kosza"

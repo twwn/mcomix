@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -26,14 +26,6 @@ msgid ""
 msgstr ""
 "Den läser ZIP-, RAR-, 7z-, tar- och LHA-arkiv, PDF-, DjVu-, EPUB-, AZW3- och "
 "KFX-filer samt vanliga bildfiler."
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr "% s är licensierad enligt villkoren i GNU General Public License."
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "En kopia av denna licens kan erhållas från %s"
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -120,13 +112,13 @@ msgstr ""
 msgid "Edit bookmarks"
 msgstr "Redigera bokmärken"
 
+msgid "_Remove"
+msgstr "_Ta bort"
+
 #
 # File: src/bookmark.py, line: 77
 msgid "C_lear bookmarks…"
 msgstr "Tö_m alla bokmärken…"
-
-msgid "_Remove"
-msgstr "_Ta bort"
 
 #
 # File: src/ui.py, line: 48
@@ -4424,6 +4416,14 @@ msgstr "_Inkludera"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr "% s är licensierad enligt villkoren i GNU General Public License."
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "En kopia av denna licens kan erhållas från %s"
 
 #~ msgid "_Move to Trash"
 #~ msgstr "_Flytta till papperskorgen"

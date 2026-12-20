@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:36+0100\n"
+"POT-Creation-Date: 2026-12-21 00:48+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -27,14 +27,6 @@ msgid ""
 msgstr ""
 "بایگانی‌های ZIP، RAR، 7z، tar و LHA، پرونده‌های PDF، DjVu، EPUB، AZW3 و KFX و "
 "نیز پرونده‌های تصویری ساده را می‌خواند."
-
-#, python-format
-msgid "%s is licensed under the terms of the GNU General Public License."
-msgstr "%s تحت شرایط پروانهٔ عمومی همگانی گنو منتشر می‌شود."
-
-#, python-format
-msgid "A copy of this license can be obtained from %s"
-msgstr "نسخه‌ای از این پروانه را می‌توان از %s گرفت."
 
 #, python-format
 msgid "! Extraction error: %s"
@@ -110,13 +102,13 @@ msgstr ""
 msgid "Edit bookmarks"
 msgstr "ویرایش نشانک‌ها"
 
+msgid "_Remove"
+msgstr "_برداشتن"
+
 #
 # File: src/bookmark.py, line: 29
 msgid "C_lear bookmarks…"
 msgstr "_پاک کردن نشانک‌ها…"
-
-msgid "_Remove"
-msgstr "_برداشتن"
 
 #
 # File: src/ui.py, line: 48
@@ -4286,6 +4278,14 @@ msgstr "شامل _کردن"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#, python-format
+#~ msgid "%s is licensed under the terms of the GNU General Public License."
+#~ msgstr "%s تحت شرایط پروانهٔ عمومی همگانی گنو منتشر می‌شود."
+
+#, python-format
+#~ msgid "A copy of this license can be obtained from %s"
+#~ msgstr "نسخه‌ای از این پروانه را می‌توان از %s گرفت."
 
 #~ msgid "_Move to Trash"
 #~ msgstr "انتقال به _زباله‌دان"
