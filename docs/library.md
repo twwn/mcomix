@@ -115,7 +115,7 @@ While no book is open, the main window shows the library.
 [Preferences](preferences.md) turns this off; CTRL+L then shows it.
 
 - The cover of the book last closed is picked out, else the first. The arrow and page keys move among them.
-- The list of collections stays hidden until F9 asks for it, as over a book.
+- The list of collections stays hidden until F9 asks for it, as over a book. The window's title names the collection on show, as "Recent – Library".
 
 ## Find a book
 

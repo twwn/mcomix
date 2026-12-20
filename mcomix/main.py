@@ -1320,6 +1320,7 @@ class MainWindow(Gtk.Window):
         panel.opened()
         panel.set_visible(True)
         panel.take_keyboard()
+        self.update_title()
         self._update_thumbnails_visibility()
         if panel.covers_pages:
             # The pages' scrollbars, beside it, would scroll what it
@@ -1356,8 +1357,9 @@ class MainWindow(Gtk.Window):
         panel.closed()
         if isinstance(panel, library_view.LibraryView):
             # Hidden by whatever took its place, the library is no
-            # longer asked for.
+            # longer asked for, and the title names the book again.
             self._library_asked = False
+            self.update_title()
 
     def editor_shown(self) -> bool:
         """Whether the archive editor's panel has the pages' place."""
@@ -2768,7 +2770,18 @@ class MainWindow(Gtk.Window):
         self.page_area.set_cursor(mode)
 
     def update_title(self) -> None:
-        """Set the title according to current state."""
+        """Set the title according to current state: while the library
+        is shown, the collection on show and the library, since the book
+        under it is out of sight; otherwise the book and its page."""
+        covers = self.panel_shown(library_view.LibraryView)
+        if covers is not None:
+            # TRANSLATORS: The window's title while it shows the library;
+            # %s is the name of the collection whose covers are shown.
+            self.set_title(_('%s – Library') % covers.shown_collection_name)
+            return
+        if not self.filehandler.file_loaded:
+            self.set_title(constants.APPNAME)
+            return
         title = '[%s]  %s' % (
             status.format_page_number(self.pages_read(),
                                       self.imagehandler.get_number_of_pages()),

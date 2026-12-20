@@ -883,6 +883,18 @@ class ViewSearchTest(_ViewWindowTest):
                         40)
         self.assertLess(field.get_y() - area.get_y(), 20)
 
+    def test_the_title_names_the_collection_on_show(self):
+        """While the library was shown the window's title named the book
+        hidden under it, or nothing, and with the list of collections
+        hidden (the default) nothing on screen said which collection the
+        covers were."""
+        self.assertEqual('Recent – Library', self.window.get_title())
+        self.view.search()
+        self._search_for('tar')
+        self.assertEqual('All books – Library', self.window.get_title())
+        self.window.hide_panel(library_view.LibraryView)
+        self.assertEqual(constants.APPNAME, self.window.get_title())
+
     def test_a_search_looks_among_every_book(self):
         self.view.search()
         self._search_for('tar')

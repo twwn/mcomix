@@ -176,6 +176,10 @@ class LibraryView(page_panel.PagePanel):
         #: Set while a search looks among every book because it was
         #: typed over "Recent", which it goes back to once it is over.
         self._searched_recent = False
+        #: The name of the collection whose covers are drawn, for the
+        #: window's title.
+        self.shown_collection_name = ''
+
         # Whatever colour the pages' ground has, and whatever the theme
         # writes in.
         self.add_css_class(_CSS_CLASS)
@@ -312,6 +316,13 @@ class LibraryView(page_panel.PagePanel):
         self._search_box.connect('notify::search-mode-enabled',
                                  self._search_mode_changed)
         return self._search_box
+
+    def collection_drawn(self, name: str) -> None:
+        """The covers of the collection <name> are drawn: the window's
+        title names it while the library is shown."""
+        self.shown_collection_name = name
+        if self._showing:
+            self.main_window.update_title()
 
     # The view as a panel of the window.
 

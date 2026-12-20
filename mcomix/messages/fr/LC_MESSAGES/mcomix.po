@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:07+0100\n"
+"POT-Creation-Date: 2026-12-20 17:10+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -1079,6 +1079,12 @@ msgstr ""
 #, python-format
 msgid "Animation speed: %s"
 msgstr "Vitesse de l'animation : %s"
+
+#. TRANSLATORS: The window's title while it shows the library;
+#. %s is the name of the collection whose covers are shown.
+#, python-format
+msgid "%s – Library"
+msgstr "%s – Bibliothèque"
 
 msgid "SLIDESHOW"
 msgstr "DIAPORAMA"

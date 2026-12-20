@@ -712,6 +712,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             # drawn, which the idle this runs from leaves room for.
             self._covers.set_items(())
             return
+        self._library.collection_drawn(collection.name)
         books = collection.get_books(self._library.filter_string,
                                      self._library.read_state)
         # A book on show already keeps its entry, and the entry its cell
