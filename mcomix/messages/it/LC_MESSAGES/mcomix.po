@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:28+0100\n"
+"POT-Creation-Date: 2026-12-20 18:33+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -3791,6 +3791,9 @@ msgstr "Ricerca…"
 
 msgid "Show sidebar"
 msgstr "Mostra barra laterale"
+
+msgid "Back to the book"
+msgstr "Torna al libro"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"

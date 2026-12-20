@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:28+0100\n"
+"POT-Creation-Date: 2026-12-20 18:33+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -3767,6 +3767,9 @@ msgstr "Ieškoti…"
 
 msgid "Show sidebar"
 msgstr "Rodyti šoninę juostą"
+
+msgid "Back to the book"
+msgstr "Atgal į knygą"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"

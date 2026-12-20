@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:28+0100\n"
+"POT-Creation-Date: 2026-12-20 18:33+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -3635,6 +3635,9 @@ msgstr "검색…"
 
 msgid "Show sidebar"
 msgstr "가장자리 창 표시"
+
+msgid "Back to the book"
+msgstr "책으로 돌아가기"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"

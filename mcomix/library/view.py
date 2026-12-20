@@ -236,9 +236,14 @@ class LibraryView(page_panel.PagePanel):
             GLib.Variant('s', self.read_state.value))
         self._read_state_action.connect('change-state',
                                         self._read_state_picked)
+        # Escape's and CTRL+L's work over a book, for the mouse: in
+        # fullscreen there is no menu bar or toolbar to give it.
+        back = Gio.SimpleAction.new('back', None)
+        back.connect('activate',
+                     lambda _action, _param: self.main_window.leave_library())
         actions = Gio.SimpleActionGroup()
         for action in (self._pick, self._sidebar, search,
-                       self._read_state_action):
+                       self._read_state_action, back):
             actions.add_action(action)
         self.insert_action_group('library', actions)
         self._collections = Gio.Menu()
@@ -499,7 +504,12 @@ class LibraryView(page_panel.PagePanel):
     def _list_collections(self) -> None:
         """Offer every collection the library has now, the one shown
         ticked, and Search… and Show sidebar with the keys they have
-        now."""
+        now; and, while a book lies under the library, the way back to
+        it first."""
+        self.book_area.offer_first(
+            widgets.menu_item(_('Back to the book'), 'library.back',
+                              'Escape')
+            if self.main_window.filehandler.file_loaded else None)
         self.book_area.replace_view_item(0, self._search_item())
         self.book_area.replace_view_item(1, self._sidebar_item())
         self._collections.remove_all()

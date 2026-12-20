@@ -558,7 +558,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                                          target=GLib.Variant('i', value))
                 menu.append_item(item)
 
-        # The heading is the label of the first section, which a GTK 4
+        # The heading is the label of the books' section, which a GTK 4
         # popover draws as a title over it.
         model = Gio.Menu()
         self._add_to_collection = Gio.Menu()
@@ -589,6 +589,10 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                 menu.append_section(heading, section)
                 heading = None
 
+        # What the library offers first for itself, such as the way back
+        # to a book under it (offer_first()).
+        self._first_section = Gio.Menu()
+        model.append_section(None, self._first_section)
         sections(model, '', _('Library books'))
         # Five ways to take books out, and four commands that go through
         # many books to make them smaller, each in a submenu: listed
@@ -669,6 +673,13 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         for item in reversed(items):
             self._view_menu.prepend_item(item)
         self._before_popup = before_popup
+
+    def offer_first(self, item: Gio.MenuItem | None) -> None:
+        """Offer <item> at the top of the right-click menu, over the
+        books' commands, or nothing there for None."""
+        self._first_section.remove_all()
+        if item is not None:
+            self._first_section.append_item(item)
 
     def replace_view_item(self, index: int, item: Gio.MenuItem) -> None:
         """Put <item> in the place of the item add_view_items() offered

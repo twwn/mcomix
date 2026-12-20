@@ -2623,8 +2623,13 @@ class MenuHeadingTest(_OneBookTest):
     separator; a GTK 4 popover draws it as a title."""
 
     def _heading(self, menu):
+        """The label of the first section that shows: an empty one draws
+        nothing."""
         model = menu.get_menu_model()
-        label = model.get_item_attribute_value(0, 'label', None)
+        index = next(
+            index for index in range(model.get_n_items())
+            if model.get_item_link(index, 'section').get_n_items())
+        label = model.get_item_attribute_value(index, 'label', None)
         return label.get_string() if label is not None else None
 
     def test_each_menu_is_headed_by_its_first_section_s_label(self):
@@ -2639,6 +2644,32 @@ class MenuHeadingTest(_OneBookTest):
         self.assertIsNone(self.dialog.collection_area._popup_actions
                           .lookup_action('title'))
 
+
+class BackToTheBookTest(_OneBookTest):
+
+    """The way back from the covers to the book under them, which only
+    Escape, CTRL+L and the menu bar's Library gave: in fullscreen, with
+    neither menu bar nor toolbar, the mouse had none."""
+
+    def _first_items(self):
+        area = self.dialog.book_area
+        with unittest.mock.patch.object(widgets, 'popup_at'):
+            area._popup_book_menu()
+        first = area._book_menu.get_menu_model().get_item_link(0, 'section')
+        return [first.get_item_attribute_value(index, 'label', None)
+                .get_string() for index in range(first.get_n_items())]
+
+    def test_the_covers_menu_offers_it_first_while_a_book_lies_under(self):
+        self.assertEqual(['Back to the book'], self._first_items())
+        self.dialog.book_area.activate_action('library.back', None)
+        pump()
+        self.assertFalse(self.window.library_shown())
+
+    def test_it_is_not_offered_without_a_book(self):
+        self.window.filehandler.close_file()
+        pump()
+        self.assertTrue(self.window.library_shown())
+        self.assertEqual([], self._first_items())
 
 class ShowInFolderTest(_OneBookTest):
 
