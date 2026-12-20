@@ -2714,6 +2714,39 @@ class BackToTheBookTest(_OneBookTest):
         self.assertTrue(self.window.library_shown())
         self.assertEqual([], self._first_items())
 
+    def test_fullscreen_and_hide_all_are_offered_a_way_out(self):
+        """In fullscreen with the bars put away, the F and I keys are
+        search text over the covers, and the menu offered neither way
+        out: with no book under the library, the mouse had nothing."""
+        self.window.filehandler.close_file()
+        prefs['hide all in fullscreen'] = True
+        hide_all = self.window.actiongroup.get_action('hide_all')
+        fullscreen = self.window.actiongroup.get_action('fullscreen')
+        with unittest.mock.patch.object(type(self.window), 'is_fullscreen',
+                                        return_value=True):
+            self.window.event_handler.window_state_event(self.window, None)
+            fullscreen.show_active(True)
+            self.assertTrue(hide_all.get_active())
+            self.assertEqual(['Leave fullscreen', 'Hide all'],
+                             self._first_items())
+            self.assertTrue(self.dialog.book_area.activate_action(
+                'win.hide-all', None))
+            pump()
+            self.assertFalse(hide_all.get_active())
+            self.assertEqual(['Leave fullscreen'], self._first_items())
+            with unittest.mock.patch.object(self.window,
+                                            'unfullscreen') as left:
+                self.dialog.book_area.activate_action(
+                    'win.leave-fullscreen', None)
+            left.assert_called_once_with()
+        self.window.event_handler.window_state_event(self.window, None)
+
+    def test_hide_all_in_a_window_is_offered_a_way_out(self):
+        self.window.actiongroup.get_action('hide_all').set_active(True)
+        pump()
+        self.assertEqual(['Back to the book', 'Hide all'],
+                         self._first_items())
+
 class ShowInFolderTest(_OneBookTest):
 
     """"Open containing folder" in the menu over the covers, which the

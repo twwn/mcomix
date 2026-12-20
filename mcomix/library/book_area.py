@@ -590,8 +590,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                 menu.append_section(heading, section)
                 heading = None
 
-        # What the library offers first for itself, such as the way back
-        # to a book under it (offer_first()).
+        # What the library offers first for itself: the ways back to a
+        # book under it, out of fullscreen and out of Hide all, while
+        # each applies (offer_first()).
         self._first_section = Gio.Menu()
         model.append_section(None, self._first_section)
         sections(model, '', _('Library books'))
@@ -675,11 +676,11 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             self._view_menu.prepend_item(item)
         self._before_popup = before_popup
 
-    def offer_first(self, item: Gio.MenuItem | None) -> None:
-        """Offer <item> at the top of the right-click menu, over the
-        books' commands, or nothing there for None."""
+    def offer_first(self, items: Sequence[Gio.MenuItem]) -> None:
+        """Offer <items> at the top of the right-click menu, over the
+        books' commands, in place of those offered there before."""
         self._first_section.remove_all()
-        if item is not None:
+        for item in items:
             self._first_section.append_item(item)
 
     def replace_view_item(self, index: int, item: Gio.MenuItem) -> None:

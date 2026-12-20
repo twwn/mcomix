@@ -538,15 +538,34 @@ class LibraryView(page_panel.PagePanel):
             _('Show sidebar'), 'library.sidebar',
             self.main_window.uimanager.accelerator('thumbnails'))
 
+    def _ways_out(self) -> list[Gio.MenuItem]:
+        """The way back to the book under the library, out of fullscreen
+        and out of Hide all, while each applies.  Over the covers a letter
+        is search text, so the F and I keys do neither, and in fullscreen
+        with the bars put away the mouse had no other way.  Hide all is
+        the window's toggle, ticked, without the I key beside it or the
+        letter of its menu item, which Open in a new window has here."""
+        window = self.main_window
+        actions = window.uimanager.actions
+        items = []
+        if window.filehandler.file_loaded:
+            items.append(widgets.menu_item(_('Back to the book'),
+                                           'library.back', 'Escape'))
+        if window.is_fullscreen():
+            items.append(widgets.menu_item(
+                actions.label('leave_fullscreen'),
+                actions.detailed('leave_fullscreen')[0]))
+        if window.actiongroup.get_action('hide_all').get_active():
+            items.append(widgets.menu_item(
+                _('Hide all'), actions.detailed('hide_all')[0]))
+        return items
+
     def _list_collections(self) -> None:
         """Offer every collection the library has now, the one shown
         ticked, and Search… and Show sidebar with the keys they have
-        now; and, while a book lies under the library, the way back to
-        it first."""
-        self.book_area.offer_first(
-            widgets.menu_item(_('Back to the book'), 'library.back',
-                              'Escape')
-            if self.main_window.filehandler.file_loaded else None)
+        now; and first the ways out the page menu has, while each
+        applies (_ways_out())."""
+        self.book_area.offer_first(self._ways_out())
         self.book_area.replace_view_item(0, self._search_item())
         self.book_area.replace_view_item(1, self._sidebar_item())
         self._collections.remove_all()
