@@ -188,11 +188,14 @@ def apply_layout_direction() -> None:
         Gtk.Widget.set_default_direction(Gtk.TextDirection.RTL)
 
 
-def shows_library(opts: argparse.Namespace) -> bool:
+def shows_library(opts: argparse.Namespace, args: list[str]) -> bool:
     """Whether the library opens at start: -l asks for it, and so does
-    "Open the library on startup" (upstream feature request 100), for a
-    reader who picks the next book there."""
-    return bool(opts.library or preferences.prefs['open library on startup'])
+    "Show the library at start" (upstream feature request 100), for a
+    reader who picks the next book there - though not over a book named
+    in <args>, the command line, which is how a file manager opens the
+    book double-clicked in it."""
+    return bool(opts.library or (preferences.prefs['open library on startup']
+                                 and not args))
 
 
 def program_name() -> str:
@@ -409,7 +412,7 @@ def run() -> None:
     log.debug('Building the main window (%.1f s of CPU so far)', time.process_time())
     from mcomix import main
     window = main.MainWindow(fullscreen=opts.fullscreen, is_slideshow=opts.slideshow,
-                             show_library=shows_library(opts),
+                             show_library=shows_library(opts, args),
                              manga_mode=opts.manga,
                              double_page=opts.doublepage, zoom_mode=opts.zoommode,
                              open_path=open_path, open_page=open_page,

@@ -299,13 +299,19 @@ class MakeDirectoriesTest(MComixTest):
         self.assertTrue(os.path.isdir(constants.CONFIG_DIR))
 
     def test_the_library_opens_at_start_when_asked_for(self):
-        """-l asks for it once; the preference asks every time."""
-        opts, _args = run.parse_arguments([])
-        self.assertFalse(run.shows_library(opts))
-        opts, _args = run.parse_arguments(['-l'])
-        self.assertTrue(run.shows_library(opts))
+        """-l asks for it once; the preference asks every time, except
+        over a book named on the command line: a file manager's
+        double-click opened the book under the library."""
+        opts, args = run.parse_arguments([])
+        self.assertFalse(run.shows_library(opts, args))
+        opts, args = run.parse_arguments(['-l'])
+        self.assertTrue(run.shows_library(opts, args))
         prefs['open library on startup'] = True
-        opts, _args = run.parse_arguments([])
-        self.assertTrue(run.shows_library(opts))
+        opts, args = run.parse_arguments([])
+        self.assertTrue(run.shows_library(opts, args))
+        opts, args = run.parse_arguments(['book.cbz'])
+        self.assertFalse(run.shows_library(opts, args))
+        opts, args = run.parse_arguments(['-l', 'book.cbz'])
+        self.assertTrue(run.shows_library(opts, args))
 
 # vim: expandtab:sw=4:ts=4

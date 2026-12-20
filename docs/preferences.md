@@ -37,7 +37,7 @@ What opens at start, and how books are remembered and saved.
 Option | Explanation
 -------|------------
 Reopen the last book read | Started without a file, reopen the one open last, at the picture that was shown.
-Open the library on startup | As `-l` does: the library takes the place of the pages at start, to pick the book there.
+Show the library at start | As `-l` does: the library takes the place of the pages at start, also over the book reopened, to pick the book there. A book named on the command line, such as one opened from a file manager, is shown instead.
 Show the library while no book is open | The window shows the library's covers where the pages would be, until a book opens. On by default; see [Library](library.md).
 Open files in the window that is already open | A book opened from a file manager or command line goes to the running MComix. Off by default. Read at start; needs a D-Bus session bus.
 Remember recently opened files | Keeps File → Recent and each book's last page, stored two seconds after the last page turn. On by default. Turning it off offers to clear both.

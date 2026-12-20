@@ -285,8 +285,9 @@ class _PreferencesDialog(Dialog):
             _('Automatically open, on startup, the file that was open when MComix was last closed.')))
 
         page.add_row(self._create_pref_check_button(
-            _('Open the library on startup'),
-            'open library on startup', None))
+            _('Show the library at start'),
+            'open library on startup',
+            _('Also over the book reopened from the last session. A book named on the command line, such as one opened from a file manager, is shown instead, unless -l asks for the library.')))
 
         page.add_row(self._create_pref_check_button(
             _('Show the library while no book is open'),
