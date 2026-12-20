@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:49+0100\n"
+"POT-Creation-Date: 2026-12-20 17:07+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -3717,6 +3717,9 @@ msgstr "A könyvtárban még nincsenek könyvek."
 
 msgid "_Watch list…"
 msgstr "_Figyelt mappák…"
+
+msgid "Search the library"
+msgstr "Keresés a könyvtárban"
 
 msgid ""
 "Display only those books that have the specified text string in their full "

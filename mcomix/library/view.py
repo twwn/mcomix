@@ -87,24 +87,11 @@ _MID_READ_GREYS = frozenset((
 def _paint_ground(display: Gdk.Display) -> None:
     """Give <display> the rule that paints the view as the covers'
     ground, in the colour scheme's colours of a view, once: the provider
-    stays with the display.
-
-    The search field floats over the top of the covers: the bar a
-    search field is put in otherwise would lay a strip of the theme's
-    colour across them.  The field itself is drawn solid, in the colours
-    of a list or a text view (libadwaita names them as plain GTK does):
-    libadwaita draws an entry as a tenth of the writing's colour laid
-    over whatever is behind it, which over the covers was white writing
-    on black and on the covers' tops."""
+    stays with the display."""
     provider = Gtk.CssProvider()
     provider.load_from_string(
         '.%s { background-color: @view_bg_color; color: @view_fg_color; }'
-        '.%s searchbar > revealer > box { background: none;'
-        ' border-style: none; box-shadow: none; }'
-        '.%s searchbar .close { color: inherit; }'
-        '.%s searchbar entry { background-color: @theme_base_color;'
-        ' color: @theme_text_color; }'
-        % (_CSS_CLASS, _CSS_CLASS, _CSS_CLASS, _CSS_CLASS))
+        % _CSS_CLASS)
     Gtk.StyleContext.add_provider_for_display(
         display, provider, theme.VIEW_COLOUR_PRIORITY)
 
@@ -199,19 +186,20 @@ class LibraryView(page_panel.PagePanel):
         self.book_area.set_hexpand(True)
         self.collection_area = library_collection_area._CollectionArea(self)
 
-        # The search field lies over the covers, so that opening it
-        # moves nothing under it.  No line above them says which
-        # collection they are: the list beside them does, where it is
-        # shown, and so does the covers' menu.
-        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        # The search field is a bar above the covers, which moves them
+        # down while it is open, so that it hides none of them.  No line
+        # above them says which collection they are: the list beside
+        # them does, where it is shown, the window's title, and the
+        # covers' menu.
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
+                          vexpand=True, hexpand=True)
+        content.append(self._search_bar())
         content.append(self.book_area)
         self._empty = self._empty_library()
         content.append(self._empty)
-        overlay = Gtk.Overlay(child=content, vexpand=True, hexpand=True)
-        overlay.add_overlay(self._search_bar())
 
         self._paned = Gtk.Paned(start_child=self.collection_area,
-                                end_child=overlay,
+                                end_child=content,
                                 resize_start_child=False,
                                 shrink_start_child=False)
         self._paned.set_position(prefs['library sidebar width'])
@@ -293,10 +281,14 @@ class LibraryView(page_panel.PagePanel):
         return box
 
     def _search_bar(self) -> Gtk.SearchBar:
-        """The search field and the reading state beside it, centred over
-        the top of the covers: shown by CTRL+F, and gone with Escape.  A
-        letter typed over the covers stays the window's shortcut."""
-        self._search = Gtk.SearchEntry(search_delay=SEARCH_DELAY_MS)
+        """The search field and the reading state beside it, in a bar above
+        the covers: shown by CTRL+F, or by typing over the covers, which
+        starts the search with what is typed; gone with Escape.  Keys
+        with Ctrl or Alt, the function keys, Escape, Enter and the arrows
+        keep their meaning over the covers."""
+        self._search = Gtk.SearchEntry(
+            search_delay=SEARCH_DELAY_MS,
+            placeholder_text=_('Search the library'))
         self._search.set_tooltip_text(
             _('Display only those books that have the specified text string '
               'in their full path. The search is not case sensitive.'))
@@ -315,8 +307,7 @@ class LibraryView(page_panel.PagePanel):
         box.append(self._search)
         box.append(self._read_state_chooser)
         self._search_box = Gtk.SearchBar(child=box, show_close_button=True,
-                                         halign=Gtk.Align.CENTER,
-                                         valign=Gtk.Align.START)
+                                         key_capture_widget=self.book_area)
         self._search_box.connect_entry(self._search)
         self._search_box.connect('notify::search-mode-enabled',
                                  self._search_mode_changed)

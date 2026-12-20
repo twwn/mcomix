@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:49+0100\n"
+"POT-Creation-Date: 2026-12-20 17:07+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -3581,6 +3581,9 @@ msgstr "라이브러리에 아직 책이 없습니다."
 
 msgid "_Watch list…"
 msgstr "와치 리스트(_W)…"
+
+msgid "Search the library"
+msgstr "라이브러리 검색"
 
 msgid ""
 "Display only those books that have the specified text string in their full "

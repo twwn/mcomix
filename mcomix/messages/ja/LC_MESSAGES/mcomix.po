@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:49+0100\n"
+"POT-Creation-Date: 2026-12-20 17:07+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -3618,6 +3618,9 @@ msgstr "ライブラリーにはまだ本がありません。"
 
 msgid "_Watch list…"
 msgstr "ウォッチリスト(_W)…"
+
+msgid "Search the library"
+msgstr "ライブラリーを検索"
 
 msgid ""
 "Display only those books that have the specified text string in their full "

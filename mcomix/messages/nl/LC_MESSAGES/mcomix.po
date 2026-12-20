@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:49+0100\n"
+"POT-Creation-Date: 2026-12-20 17:07+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -4166,6 +4166,9 @@ msgstr "De bibliotheek bevat nog geen boeken."
 
 msgid "_Watch list…"
 msgstr "_Volglijst…"
+
+msgid "Search the library"
+msgstr "Zoeken in de bibliotheek"
 
 #
 # File: src/library.py, line: 774

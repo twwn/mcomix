@@ -7,7 +7,7 @@ import shutil
 import unittest.mock
 import weakref
 
-from gi.repository import Gdk, Gio, GLib, Graphene, Gtk
+from gi.repository import Gdk, Gio, GLib, Gtk
 
 from . import (MainWindowLaterTest, collect_garbage, descendants,
                get_testfile_path, key_typed, menu_keys, pump, visible_prompts,
@@ -796,8 +796,8 @@ class ViewSearchTest(_ViewWindowTest):
 
     """There was no way to find a book on the covers the window shows
     while no book is open by its name: the library's own window, gone
-    since, searched, and every letter typed here is a shortcut.  CTRL+F opens a search
-    field over them, which looks among every book."""
+    since, searched.  CTRL+F, or typing over the covers, opens a search
+    bar above them, which looks among every book."""
 
     def setUp(self):
         super().setUp()
@@ -841,19 +841,28 @@ class ViewSearchTest(_ViewWindowTest):
         self.assertTrue(wait_for(revealer.get_child_revealed))
         self.assertTrue(wait_for(lambda: self.view._search.get_width() > 0))
 
-    def test_the_field_moves_no_cover(self):
-        """It lies over the top of the covers: in a bar of its own above
-        them, it pushed every cover down by its height."""
+    def test_the_bar_moves_the_covers_down_and_hides_none(self):
+        """The field lay over the top of the covers, and hid the top of
+        the first row's middle covers, the best matches: it is a bar of
+        its own above them, which pushes them down by its height."""
         def top():
             return self.view.book_area.compute_bounds(self.window)[1].get_y()
         self.assertTrue(wait_for(lambda: self.view.book_area.get_height() > 0))
         before = top()
-        self.view.search()
-        revealer = self.view._search_box.get_first_child()
-        self.assertTrue(wait_for(revealer.get_child_revealed))
-        # Laid out with the field shown.
+        self._reveal_the_field()
         self.assertTrue(wait_frames(self.window))
-        self.assertEqual(before, top())
+        field = self.view._search.compute_bounds(self.window)[1]
+        self.assertGreaterEqual(top(), field.get_y() + field.get_height())
+        self.assertGreater(top(), before)
+
+    def test_typing_over_the_covers_starts_the_search(self):
+        """A letter typed over the covers opened nothing: CTRL+F was the
+        one way to the field.  GTK's search bar takes what is typed over
+        the covers, keys with Ctrl or Alt, the arrows, Enter and Escape
+        aside, and starts the search with it."""
+        self.assertIs(self.view.book_area,
+                      self.view._search_box.get_key_capture_widget())
+        self.assertTrue(self.view._search.get_placeholder_text())
 
     def test_the_covers_start_at_the_top_and_the_field_is_centred(self):
         """A heading line, "Recent" or "All books", was a bar across the
@@ -873,33 +882,6 @@ class ViewSearchTest(_ViewWindowTest):
                         # The close button beside the field.
                         40)
         self.assertLess(field.get_y() - area.get_y(), 20)
-
-    def test_the_field_is_drawn_solid_over_the_covers(self):
-        """libadwaita draws an entry as a tenth of its writing's colour
-        over whatever lies behind it: over the library, white writing on
-        black and on the covers' tops, barely to be read."""
-        translucent = Gtk.CssProvider()
-        translucent.load_from_string(
-            'entry { background-color: alpha(currentColor, 0.1); }')
-        display = self.window.get_display()
-        Gtk.StyleContext.add_provider_for_display(
-            display, translucent, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
-        self.addCleanup(Gtk.StyleContext.remove_provider_for_display,
-                        display, translucent)
-        self._reveal_the_field()
-        field = self.view._search
-        width, height = field.get_width(), field.get_height()
-        snapshot = Gtk.Snapshot()
-        Gtk.WidgetPaintable(widget=field).snapshot(snapshot, width, height)
-        node = snapshot.to_node()
-        texture = self.window.get_renderer().render_texture(
-            node, Graphene.Rect().init(0, 0, width, height))
-        downloader = Gdk.TextureDownloader.new(texture)
-        downloader.set_format(Gdk.MemoryFormat.R8G8B8A8)
-        pixels, stride = downloader.download_bytes()
-        # Its middle, among the letters of no text.
-        middle = height // 2 * stride + width // 2 * 4
-        self.assertEqual(255, pixels.get_data()[middle + 3])
 
     def test_a_search_looks_among_every_book(self):
         self.view.search()

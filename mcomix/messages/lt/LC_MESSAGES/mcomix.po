@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:49+0100\n"
+"POT-Creation-Date: 2026-12-20 17:07+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -3713,6 +3713,9 @@ msgstr "Bibliotekoje dar nėra knygų."
 
 msgid "_Watch list…"
 msgstr "_Stebimų sąrašas…"
+
+msgid "Search the library"
+msgstr "Ieškoti bibliotekoje"
 
 msgid ""
 "Display only those books that have the specified text string in their full "

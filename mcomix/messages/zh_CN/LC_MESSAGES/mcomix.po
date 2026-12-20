@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:49+0100\n"
+"POT-Creation-Date: 2026-12-20 17:07+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -3521,6 +3521,9 @@ msgstr "收藏库中还没有书。"
 
 msgid "_Watch list…"
 msgstr "观看清单(_W)…"
+
+msgid "Search the library"
+msgstr "搜索收藏库"
 
 msgid ""
 "Display only those books that have the specified text string in their full "

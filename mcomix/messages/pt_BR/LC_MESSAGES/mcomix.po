@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:49+0100\n"
+"POT-Creation-Date: 2026-12-20 17:07+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -3698,6 +3698,9 @@ msgstr "A biblioteca ainda não tem livros."
 
 msgid "_Watch list…"
 msgstr "Lista de _monitoramento…"
+
+msgid "Search the library"
+msgstr "Pesquisar na biblioteca"
 
 msgid ""
 "Display only those books that have the specified text string in their full "
