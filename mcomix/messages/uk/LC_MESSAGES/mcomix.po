@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -104,7 +104,7 @@ msgid ""
 msgstr ""
 "Усі збережені закладки будуть видалені. Ви впевнені, що бажаєте продовжити?"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "Редагування закладок"
 
 msgid "C_lear bookmarks…"
@@ -212,7 +212,7 @@ msgstr "Вст_авити"
 msgid "Import…"
 msgstr "Імпортувати…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "Виді_лити все"
 
 msgid "_Undo"
@@ -233,7 +233,7 @@ msgid "_Close"
 msgstr "З_акрити"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "Зберегти _як…"
 
 msgctxt "archive editor"
@@ -463,7 +463,7 @@ msgstr "Видалити «%s»?"
 msgid "The file is moved to the trash."
 msgstr "Файл буде пересунуто у смітник."
 
-msgid "_Move to Trash"
+msgid "Move to _trash"
 msgstr "Пере_містити у смітник"
 
 msgid "It does not go to the trash and cannot be restored."
@@ -490,7 +490,7 @@ msgstr[0] "Вилучити його остаточно? Відновити йо
 msgstr[1] "Вилучити їх остаточно? Відновити їх буде неможливо."
 msgstr[2] "Вилучити їх остаточно? Відновити їх буде неможливо."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "В_илучити остаточно"
 
 #, python-format
@@ -1014,9 +1014,6 @@ msgstr "Інвертування кольорів зображення"
 msgid "Add bookmark"
 msgstr "Додати закладку"
 
-msgid "Edit bookmarks"
-msgstr "Редагування закладок"
-
 msgid "Remove bookmark"
 msgstr "Вилучити закладку"
 
@@ -1115,9 +1112,6 @@ msgstr "С_творити"
 
 msgid "_Unlock"
 msgstr "_Розблокувати"
-
-msgid "Move to _trash"
-msgstr "Пере_містити у смітник"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Під час відкриття недочитаної книжки:"
@@ -1893,7 +1887,7 @@ msgstr ""
 "Відповідь, яку MComix дає на це питання замість того, щоб його ставити. Її "
 "встановлює позначка «Більше не питати.» у самому питанні."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "Визначати автоматично (типово)"
 
 msgid "Follow the system"
@@ -2063,7 +2057,7 @@ msgstr ""
 "назад, права — вперед; середня третина вмикає чи вимикає повноекранний "
 "режим. У режимі манґи ліва й права сторони міняються місцями."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "ZIP, якщо це ZIP; інші через «Зберегти як»"
 
 msgid "The format it was opened in"
@@ -2289,7 +2283,7 @@ msgstr "Власник"
 msgid "No entries found"
 msgstr "Записів не знайдено"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "О_чистити список"
 
 msgid "S_wap the names"
@@ -2415,7 +2409,7 @@ msgstr "Найменша _економія, щоб позначити книгу
 msgid "Also make the other pages smaller without loss"
 msgstr "Також зменшити решту сторінок без втрат"
 
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "_Знайти книги"
 
 #, python-format
@@ -2496,7 +2490,7 @@ msgstr ""
 "спорожнять. Якщо вилучити їх остаточно, місце звільняється з записом кожної "
 "книги."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "В_илучити оригінали остаточно"
 
 msgid "Stop slideshow"
@@ -3162,7 +3156,7 @@ msgstr ""
 "— як WebP без втрат, а кожна сторінка JPEG оптимізується без втрат. Деякі "
 "інші програми для читання коміксів не вміють показувати сторінки WebP."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "_Зменшити"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3256,10 +3250,10 @@ msgstr[0] "Лишилося близько %d хвилини"
 msgstr[1] "Лишилося близько %d хвилин"
 msgstr[2] "Лишилося близько %d хвилин"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "З_берегти журнал…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "Зібрати книжки з _помилками"
 
 msgid "Save the log as"
@@ -3593,7 +3587,7 @@ msgstr[0] "Не вдалося перевірити %d книжку: див. ж�
 msgstr[1] "Не вдалося перевірити %d книжки: див. журнал."
 msgstr[2] "Не вдалося перевірити %d книжок: див. журнал."
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "_Вибрати в бібліотеці"
 
 #, python-format
@@ -3753,7 +3747,7 @@ msgstr "Їхні файли залишаються на місці."
 msgid "Stopped before all the books were compared."
 msgstr "Зупинено до того, як усі книжки було порівняно."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "Помістити все в колекцію"
 
 msgid "No copies found."
@@ -3766,7 +3760,7 @@ msgstr[0] "Знайдено %d групу копій."
 msgstr[1] "Знайдено %d групи копій."
 msgstr[2] "Знайдено %d груп копій."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "Позначити _рекомендовані"
 
 msgid ""
@@ -3776,7 +3770,7 @@ msgstr ""
 "Позначає кожну копію, крім тієї, яку слід залишити. Група, позначки якої "
 "змінено вручну, отримує назад дані їй позначки."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "_Зняти всі позначки"
 
 msgid "the copy to keep"
@@ -3826,7 +3820,7 @@ msgstr "Книжки були в:"
 msgid "They are now in:"
 msgstr "Тепер вони в:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "Вибір каталогу"
 
 #, python-format
@@ -3946,6 +3940,9 @@ msgstr "_Урахувати"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "Пере_містити у смітник"
 
 #~ msgid "Do not ask again."
 #~ msgstr "Більше не питати."

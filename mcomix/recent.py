@@ -181,7 +181,7 @@ class RecentFilesMenu:
         # only to be picked while there is something to clear.
         self._clear_action.set_enabled(bool(items))
         clear = Gio.Menu()
-        clear.append(_('_Clear List'),
+        clear.append(_('_Clear list'),
                      '%s.%s' % (self.ACTION_PREFIX, self.CLEAR_ACTION))
         self.model.append_section(None, clear)
 

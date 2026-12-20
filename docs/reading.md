@@ -326,7 +326,7 @@ The "Image" menu, which the right-click menu has too:
 - A bookmark finds its page by the page's file, wherever sorting the archive has put it.
 - Books of the same name in different folders are listed with as much of their folder as tells them apart: "Series A/chapter_01.cbz".
 - A middle click on an entry starts a second MComix on it, at the bookmark's page.
-- "Clear List", at the bottom of "File → Recent", empties it. Other programs' recent files stay.
+- "Clear list", at the bottom of "File → Recent", empties it. Other programs' recent files stay.
 - CTRL+D adds a bookmark; CTRL+B edits them.
 - In "Edit bookmarks", the "Note" field under the list takes a few words on the selected bookmark. The menu shows them after the page.
 - A bookmarked page has an orange ribbon on its thumbnail in the sidebar.

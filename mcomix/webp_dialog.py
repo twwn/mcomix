@@ -141,7 +141,7 @@ def offer(parent: Gtk.Window, books: Sequence[str],
               'is smaller as a lossless WebP and every JPEG page optimised '
               'without loss. Some other comic readers cannot show WebP '
               'pages.'))
-        do = _('_Make Smaller')
+        do = _('_Make smaller')
     # Left alone by default: the archive written over, or removed for its
     # ZIP, would take with it what can still be got out of the file.
     without_damaged = Gtk.CheckButton(
@@ -595,9 +595,9 @@ class _ProgressDialog(WorkDialog):
             stop.set_label(_('_Close'))
             stop.set_use_underline(True)
             # Before Close, which stays the button at the end.
-            self.add_button(_('_Save Log…'), _SAVE_LOG, before=stop)
+            self.add_button(_('_Save log…'), _SAVE_LOG, before=stop)
             if self._select is not None and self.faulty():
-                self.add_button(_('Collect Books with _Errors'), _SELECT,
+                self.add_button(_('Collect books with _errors'), _SELECT,
                                 before=stop)
         self.set_response_sensitive(Response.CANCEL, True)
         self._finished_with()

@@ -224,7 +224,7 @@ class ManualTest(unittest.TestCase):
     #: in.  A label short enough to be part of another word, such as "OK",
     #: could not be looked for on the page, so it is not listed.
     QUOTED_DIALOG_LABELS = {
-        edit_panel: ('Save As', 'Close', 'Import', 'Images',
+        edit_panel: ('Save as', 'Close', 'Import', 'Images',
                      'Comment files'),
         file_actions: ('Go on editing', 'Close the book'),
         edit_image_area: ('Remove from archive',),

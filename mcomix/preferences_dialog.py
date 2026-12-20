@@ -719,7 +719,7 @@ class _PreferencesDialog(Dialog):
         """ Creates and returns the combobox for language selection. """
         # Source: http://en.wikipedia.org/wiki/List_of_ISO_639-1_codes
         languages = [
-            (_('Auto-detect (Default)'), 'auto'),
+            (_('Auto-detect (default)'), 'auto'),
             ('Català', 'ca'),  # Catalan
             ('čeština', 'cs'),  # Czech
             ('Deutsch', 'de'),  # German
@@ -1010,7 +1010,7 @@ class _PreferencesDialog(Dialog):
     def _create_save_format_combobox(self) -> "widgets.Chooser[int]":
         """The format an edited archive is saved in."""
         items = (
-                (_('A ZIP, where it is one; others through Save As'),
+                (_('A ZIP, where it is one; others through Save as'),
                  constants.SAVE_ZIP_ONLY),
                 (_('The format it was opened in'),
                  constants.SAVE_KEEP_FORMAT),

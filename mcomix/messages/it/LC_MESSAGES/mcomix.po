@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -109,7 +109,7 @@ msgstr ""
 "Tutti i segnalibri memorizzati saranno rimossi. Sei sicuro di voler "
 "continuare?"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "Modifica i segnalibri"
 
 msgid "C_lear bookmarks…"
@@ -217,7 +217,7 @@ msgstr "_Incolla"
 msgid "Import…"
 msgstr "Importa…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "_Seleziona tutto"
 
 msgid "_Undo"
@@ -238,7 +238,7 @@ msgid "_Close"
 msgstr "_Chiudi"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "Salva co_me…"
 
 msgctxt "archive editor"
@@ -468,7 +468,7 @@ msgstr "Vuoi eliminare \"%s\"?"
 msgid "The file is moved to the trash."
 msgstr "Il file viene spostato nel cestino."
 
-msgid "_Move to Trash"
+msgid "Move to _trash"
 msgstr "_Sposta nel cestino"
 
 msgid "It does not go to the trash and cannot be restored."
@@ -493,7 +493,7 @@ msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "Eliminarlo definitivamente? Non potrà essere ripristinato."
 msgstr[1] "Eliminarli definitivamente? Non potranno essere ripristinati."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "Elimina _definitivamente"
 
 #, python-format
@@ -1016,9 +1016,6 @@ msgstr "Inverti i colori dell'immagine"
 msgid "Add bookmark"
 msgstr "Aggiungi un segnalibro"
 
-msgid "Edit bookmarks"
-msgstr "Modifica i segnalibri"
-
 msgid "Remove bookmark"
 msgstr "Rimuovi il segnalibro"
 
@@ -1118,9 +1115,6 @@ msgstr "_Crea"
 
 msgid "_Unlock"
 msgstr "_Sblocca"
-
-msgid "Move to _trash"
-msgstr "_Sposta nel cestino"
 
 msgid "Opening a book that was left part-read:"
 msgstr "All'apertura di un libro lasciato a metà:"
@@ -1911,7 +1905,7 @@ msgstr ""
 "Ciò che MComix risponde a questa domanda invece di porla. È quanto imposta "
 "la casella \"Non chiedere di nuovo\" della domanda."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "Rileva automaticamente (default)"
 
 msgid "Follow the system"
@@ -2083,7 +2077,7 @@ msgstr ""
 "pagina torna indietro e il destro va avanti; il terzo centrale entra o esce "
 "dallo schermo intero. In modalità manga sinistra e destra si scambiano."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "ZIP, dove lo è già; gli altri con Salva come"
 
 msgid "The format it was opened in"
@@ -2310,7 +2304,7 @@ msgstr "Proprietario"
 msgid "No entries found"
 msgstr "Nessuna voce trovata"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "_Pulisci elenco"
 
 msgid "S_wap the names"
@@ -2446,7 +2440,7 @@ msgstr "Ri_sparmio minimo per spuntare un libro, in percentuale:"
 msgid "Also make the other pages smaller without loss"
 msgstr "Riduci anche le altre pagine senza perdita"
 
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "_Trova libri"
 
 #, python-format
@@ -2520,7 +2514,7 @@ msgstr ""
 "viene svuotato. Eliminarli definitivamente ne libera lo spazio man mano che "
 "ogni libro viene scritto."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "Elimina gli originali _definitivamente"
 
 msgid "Stop slideshow"
@@ -3189,7 +3183,7 @@ msgstr ""
 "come WebP senza perdita, e ogni pagina JPEG ottimizzata senza perdita. "
 "Alcuni altri lettori di fumetti non sanno mostrare le pagine WebP."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "_Riduci"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3274,10 +3268,10 @@ msgid_plural "About %d minutes left"
 msgstr[0] "Circa %d minuto rimanente"
 msgstr[1] "Circa %d minuti rimanenti"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "_Salva il registro…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "Raccogli i libri con _errori"
 
 msgid "Save the log as"
@@ -3609,7 +3603,7 @@ msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "Non è stato possibile controllare %d libro: vedere il registro."
 msgstr[1] "Non è stato possibile controllare %d libri: vedere il registro."
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "_Seleziona nella libreria"
 
 #, python-format
@@ -3767,7 +3761,7 @@ msgstr "I loro file restano dove sono."
 msgid "Stopped before all the books were compared."
 msgstr "Fermato prima che tutti i libri fossero confrontati."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "Metti tutto in una raccolta"
 
 msgid "No copies found."
@@ -3779,7 +3773,7 @@ msgid_plural "%d groups of copies found."
 msgstr[0] "Trovato %d gruppo di copie."
 msgstr[1] "Trovati %d gruppi di copie."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "Spunta i _raccomandati"
 
 msgid ""
@@ -3789,7 +3783,7 @@ msgstr ""
 "Spunta ogni copia tranne quella da tenere. Un gruppo le cui spunte sono "
 "state cambiate a mano riavrà le spunte che gli erano state date."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "_Togli tutte le spunte"
 
 msgid "the copy to keep"
@@ -3836,7 +3830,7 @@ msgstr "I libri erano in:"
 msgid "They are now in:"
 msgstr "Ora sono in:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "Seleziona una cartella"
 
 #, python-format
@@ -3956,6 +3950,9 @@ msgstr "_Includi"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "_Sposta nel cestino"
 
 #~ msgid "Do not ask again."
 #~ msgstr "Non chiedere di nuovo."

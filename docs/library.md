@@ -274,7 +274,7 @@ It lists the books that cannot be read:
 - in a format nothing installed here reads
 
 Stop lists what was found so far.
-"Select in Library" selects them, to move, repair or remove together.
+"Select in library" selects them, to move, repair or remove together.
 The files are unpacked into the system's temporary folder, or the unpack folder the preferences name.
 Each is deleted again as it comes out, and nothing is written in the library.
 

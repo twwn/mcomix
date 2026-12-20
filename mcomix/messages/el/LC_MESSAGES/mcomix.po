@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -111,7 +111,7 @@ msgstr ""
 "Όλοι οι αποθηκευμένοι σελιδοδείκτες θα αφαιρεθούν. Σίγουρα θέλετε να "
 "συνεχίσετε;"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "Επεξεργασία σελιδοδεικτών"
 
 #
@@ -241,7 +241,7 @@ msgstr "_Επικόλληση"
 msgid "Import…"
 msgstr "Εισαγωγή…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "Επιλογή ό_λων"
 
 msgid "_Undo"
@@ -262,7 +262,7 @@ msgid "_Close"
 msgstr "_Κλείσιμο"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "Αποθήκευση _ως…"
 
 msgctxt "archive editor"
@@ -519,8 +519,8 @@ msgstr "Διαγραφή του «%s»;"
 msgid "The file is moved to the trash."
 msgstr "Το αρχείο μετακινείται στα απορρίμματα."
 
-msgid "_Move to Trash"
-msgstr "_Μετακίνηση στα Απορρίμματα"
+msgid "Move to _trash"
+msgstr "_Μετακίνηση στα απορρίμματα"
 
 msgid "It does not go to the trash and cannot be restored."
 msgstr "Δεν μετακινείται στα απορρίμματα και δεν θα μπορεί να ανακτηθεί."
@@ -544,7 +544,7 @@ msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "Να διαγραφεί οριστικά; Δεν θα μπορεί να ανακτηθεί."
 msgstr[1] "Να διαγραφούν οριστικά; Δεν θα μπορούν να ανακτηθούν."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "Οριστική _διαγραφή"
 
 #, python-format
@@ -1186,9 +1186,6 @@ msgstr "Αντιστροφή χρωμάτων εικόνας"
 msgid "Add bookmark"
 msgstr "Προσθήκη σελιδοδείκτη"
 
-msgid "Edit bookmarks"
-msgstr "Επεξεργασία σελιδοδεικτών"
-
 msgid "Remove bookmark"
 msgstr "Αφαίρεση σελιδοδείκτη"
 
@@ -1290,9 +1287,6 @@ msgstr "_Δημιουργία"
 
 msgid "_Unlock"
 msgstr "_Ξεκλείδωμα"
-
-msgid "Move to _trash"
-msgstr "_Μετακίνηση στα απορρίμματα"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Κατά το άνοιγμα μισοδιαβασμένου βιβλίου:"
@@ -2129,7 +2123,7 @@ msgstr ""
 "Η απάντηση που δίνει το MComix σε αυτή την ερώτηση αντί να τη θέσει. Αυτό "
 "ορίζει το πλαίσιο «Να μην ερωτηθώ ξανά.» της ίδιας της ερώτησης."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "Αυτόματος εντοπισμός (προεπιλογή)"
 
 msgid "Follow the system"
@@ -2310,7 +2304,7 @@ msgstr ""
 "σελίδας γυρίζει πίσω και το δεξί μπροστά· το μεσαίο τρίτο μπαίνει ή βγαίνει "
 "από την πλήρη οθόνη. Σε λειτουργία manga αριστερά και δεξιά αλλάζουν θέση."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "ZIP, όπου είναι ήδη· τα άλλα με Αποθήκευση ως"
 
 msgid "The format it was opened in"
@@ -2551,7 +2545,7 @@ msgstr "Ιδιοκτήτης"
 msgid "No entries found"
 msgstr "Δεν βρέθηκαν καταχωρίσεις"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "_Εκκαθάριση λίστας"
 
 msgid "S_wap the names"
@@ -2686,7 +2680,7 @@ msgstr "Επίσης σμίκρυνση των υπόλοιπων σελίδων
 
 #
 # File: src/library.py, line: 910
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "_Εύρεση βιβλίων"
 
 #, python-format
@@ -2761,7 +2755,7 @@ msgstr ""
 "τους μέχρι να αδειάσει. Η οριστική διαγραφή τους ελευθερώνει τον χώρο καθώς "
 "γράφεται κάθε βιβλίο."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "Οριστική _διαγραφή των πρωτοτύπων"
 
 #
@@ -3570,7 +3564,7 @@ msgstr ""
 "απώλειες. Ορισμένα άλλα προγράμματα ανάγνωσης κόμικ δεν μπορούν να "
 "εμφανίσουν σελίδες WebP."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "_Σμίκρυνση"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3655,10 +3649,10 @@ msgid_plural "About %d minutes left"
 msgstr[0] "Απομένει περίπου %d λεπτό"
 msgstr[1] "Απομένουν περίπου %d λεπτά"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "Απ_οθήκευση καταγραφής…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "Συλλογή βιβλίων με σ_φάλματα"
 
 msgid "Save the log as"
@@ -4014,7 +4008,7 @@ msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "%d βιβλίο δεν ήταν δυνατό να ελεγχθεί: δείτε το αρχείο καταγραφής."
 msgstr[1] "%d βιβλία δεν ήταν δυνατό να ελεγχθούν: δείτε το αρχείο καταγραφής."
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "_Επιλογή στη βιβλιοθήκη"
 
 #, python-format
@@ -4206,7 +4200,7 @@ msgstr "Τα αρχεία τους μένουν εκεί που είναι."
 msgid "Stopped before all the books were compared."
 msgstr "Διακόπηκε πριν συγκριθούν όλα τα βιβλία."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "Τοποθέτηση όλων σε συλλογή"
 
 msgid "No copies found."
@@ -4218,7 +4212,7 @@ msgid_plural "%d groups of copies found."
 msgstr[0] "Βρέθηκε %d ομάδα αντιγράφων."
 msgstr[1] "Βρέθηκαν %d ομάδες αντιγράφων."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "Σήμανση _προτεινόμενων"
 
 msgid ""
@@ -4228,7 +4222,7 @@ msgstr ""
 "Σημαίνει κάθε αντίγραφο εκτός από αυτό που θα κρατηθεί. Μια ομάδα της οποίας "
 "οι σημάνσεις άλλαξαν με το χέρι παίρνει πίσω τις σημάνσεις που της δόθηκαν."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "_Αποσήμανση όλων"
 
 msgid "the copy to keep"
@@ -4275,7 +4269,7 @@ msgstr "Τα βιβλία ήταν στο:"
 msgid "They are now in:"
 msgstr "Τώρα είναι στο:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "Επιλογή καταλόγου"
 
 #, python-format
@@ -4396,6 +4390,9 @@ msgstr "Συ_μπερίληψη"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "_Μετακίνηση στα Απορρίμματα"
 
 #~ msgid "Do not ask again."
 #~ msgstr "Να μην ερωτηθώ ξανά."

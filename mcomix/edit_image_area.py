@@ -203,7 +203,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
                 # language, and none is.
                 (_('Import…'), 'editor.import', None, None),
                 (_('Remove from archive'), 'imagearea.remove', 'delete', None),
-                (_('Select _All'), 'imagearea.select-all', None,
+                (_('Select _all'), 'imagearea.select-all', None,
                  edit_menus.SELECT_ALL_KEY)):
             pages.append_item(edit_menus.item(window, label, action, key_of,
                                               key))

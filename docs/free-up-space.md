@@ -47,7 +47,7 @@ The summary counts the books left as they were, by reason:
 
 It names up to ten books that could not be written, one to a line.
 
-"Save Log…" writes a text file that lists every book under what became of it:
+"Save log…" writes a text file that lists every book under what became of it:
 
 - stored, or stored without damaged files
 - left as it was, and why
@@ -56,7 +56,7 @@ It names up to ten books that could not be written, one to a line.
 
 Find the books it left alone there, to repack by hand.
 
-"Collect Books with Errors" is offered where there are any.
+"Collect books with errors" is offered where there are any.
 It closes the summary and puts the books that could not be written, were written without damaged files, or could not be read at all into the collection "Books with errors".
 The collection is made where there is none.
 The library shows it with those books selected, to move or remove them together.
@@ -86,9 +86,9 @@ A long strip, far higher than wide, is judged by its width alone.
 It is narrowed to two thirds of the limit where it is wider than that, and never cut down by its height.
 A spread, wider than high, is judged by its height like any other page.
 
-### Step 2: "Find Books"
+### Step 2: "Find books"
 
-"Find Books" reads each book, with Stop.
+"Find books" reads each book, with Stop.
 It lists the books with a page over the limit, those that save the largest share first, and for each:
 
 - how many such pages it has
@@ -215,6 +215,6 @@ A long run therefore takes more of the disk the further it goes.
 
 - Before writing, "Shrink" adds up what the books ticked will take once shrunk.
 - Where a disk has less room free, it asks first.
-- "Delete Originals Permanently" then replaces each book in place instead of trashing the original. Cancel is the default.
+- "Delete originals permanently" then replaces each book in place instead of trashing the original. Cancel is the default.
 - Once a book cannot be written for want of room, the run stops there, and the summary says the disk is full.
 - Shrink the books not yet looked at again once the trash is emptied.

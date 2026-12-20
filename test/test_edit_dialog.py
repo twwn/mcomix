@@ -85,7 +85,7 @@ class EditArchiveTest(MComixTest):
         ends = notebook.get_action_widget(Gtk.PackType.END)
         labels = [child.get_label() for child in children(ends)
                   if isinstance(child, Gtk.Button)]
-        self.assertEqual(['_Close', 'Save _As…', '_Save'], labels)
+        self.assertEqual(['_Close', 'Save _as…', '_Save'], labels)
         self.assertFalse(hasattr(self.panel, '_apply_button'))
 
     def test_a_popup_menu_closes_with_the_editor(self):

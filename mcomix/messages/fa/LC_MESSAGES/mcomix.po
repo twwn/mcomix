@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -107,7 +107,7 @@ msgid ""
 msgstr ""
 "همهٔ نشانک‌های ذخیره‌شده برداشته می‌شوند. آیا مطمئنید که می‌خواهید ادامه دهید؟"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "ویرایش نشانک‌ها"
 
 #
@@ -237,7 +237,7 @@ msgstr "_چسباندن"
 msgid "Import…"
 msgstr "درون‌ریزی…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "انتخاب _همه"
 
 msgid "_Undo"
@@ -258,7 +258,7 @@ msgid "_Close"
 msgstr "ب_ستن"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "ذخ_یره با نام…"
 
 msgctxt "archive editor"
@@ -511,7 +511,7 @@ msgstr "«%s» حذف شود؟"
 msgid "The file is moved to the trash."
 msgstr "پرونده به زباله‌دان منتقل می‌شود."
 
-msgid "_Move to Trash"
+msgid "Move to _trash"
 msgstr "انتقال به _زباله‌دان"
 
 msgid "It does not go to the trash and cannot be restored."
@@ -536,7 +536,7 @@ msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "به‌جای آن برای همیشه حذف شود؟ دیگر بازیابی نمی‌شود."
 msgstr[1] "به‌جای آن برای همیشه حذف شوند؟ دیگر بازیابی نمی‌شوند."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "_حذف همیشگی"
 
 #, python-format
@@ -1176,9 +1176,6 @@ msgstr "وارونه کردن رنگ‌های تصویر"
 msgid "Add bookmark"
 msgstr "افزودن نشانک"
 
-msgid "Edit bookmarks"
-msgstr "ویرایش نشانک‌ها"
-
 msgid "Remove bookmark"
 msgstr "حذف نشانک"
 
@@ -1279,9 +1276,6 @@ msgstr "ای_جاد"
 
 msgid "_Unlock"
 msgstr "_بازکردن قفل"
-
-msgid "Move to _trash"
-msgstr "انتقال به _زباله‌دان"
 
 msgid "Opening a book that was left part-read:"
 msgstr "هنگام گشودن کتابی که نیمه‌خوانده رها شده:"
@@ -2090,7 +2084,7 @@ msgstr ""
 "پاسخی که MComix به جای پرسیدن به این پرسش می‌دهد. همان چیزی است که کادر «دیگر "
 "نپرس.» در خود پرسش تعیین می‌کند."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "تشخیص خودکار (پیش‌فرض)"
 
 msgid "Follow the system"
@@ -2268,7 +2262,7 @@ msgstr ""
 "می‌برد؛ سوم میانی تمام‌صفحه را روشن یا خاموش می‌کند. در حالت مانگا چپ و راست "
 "جابه‌جا می‌شوند."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "ZIP، اگر ZIP باشد؛ بقیه با «ذخیره به نام»"
 
 msgid "The format it was opened in"
@@ -2503,7 +2497,7 @@ msgstr "مالک"
 msgid "No entries found"
 msgstr "هیچ مدخلی یافت نشد"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "_پاک کردن فهرست"
 
 msgid "S_wap the names"
@@ -2631,7 +2625,7 @@ msgstr "صفحه‌های دیگر را هم بدون اتلاف کوچک‌تر
 
 #
 # File: src/library.py, line: 910
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "_یافتن کتاب‌ها"
 
 #, python-format
@@ -2700,7 +2694,7 @@ msgstr ""
 "کتاب‌ها به شکل پیشین در زباله‌دان می‌مانند و تا خالی شدن آن جایشان را نگه "
 "می‌دارند. حذف همیشگی آن‌ها جایشان را با نوشته شدن هر کتاب آزاد می‌کند."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "_حذف همیشگی اصل‌ها"
 
 #
@@ -3495,7 +3489,7 @@ msgstr ""
 "بدون افت، و هر صفحهٔ JPEG بهینه‌شده بدون افت. برخی دیگر از نمایشگرهای کمیک "
 "صفحه‌های WebP را نشان نمی‌دهند."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "_کوچک‌کردن"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3580,10 +3574,10 @@ msgid_plural "About %d minutes left"
 msgstr[0] "حدود %d دقیقه مانده"
 msgstr[1] "حدود %d دقیقه مانده"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "_ذخیرهٔ گزارش…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "گردآوری کتاب‌های دارای _خطا"
 
 msgid "Save the log as"
@@ -3918,7 +3912,7 @@ msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "%d کتاب بررسی نشد: گزارش را ببینید."
 msgstr[1] "%d کتاب بررسی نشدند: گزارش را ببینید."
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "_گزینش در کتاب‌خانه"
 
 #, python-format
@@ -4104,7 +4098,7 @@ msgstr "پرونده‌هایشان سر جایشان می‌مانند."
 msgid "Stopped before all the books were compared."
 msgstr "پیش از مقایسهٔ همهٔ کتاب‌ها متوقف شد."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "همه را در یک مجموعه بگذار"
 
 msgid "No copies found."
@@ -4116,7 +4110,7 @@ msgid_plural "%d groups of copies found."
 msgstr[0] "%d گروه نسخهٔ تکراری پیدا شد."
 msgstr[1] "%d گروه نسخهٔ تکراری پیدا شد."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "علامت‌زدن _پیشنهادی‌ها"
 
 msgid ""
@@ -4126,7 +4120,7 @@ msgstr ""
 "همهٔ نسخه‌ها را جز نسخه‌ای که باید نگه داشته شود علامت می‌زند. گروهی که "
 "علامت‌هایش با دست تغییر کرده، علامت‌هایی را که به آن داده شده بود پس می‌گیرد."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "_برداشتن همهٔ علامت‌ها"
 
 msgid "the copy to keep"
@@ -4172,7 +4166,7 @@ msgstr "کتاب‌ها این‌جا بودند:"
 msgid "They are now in:"
 msgstr "اکنون این‌جا هستند:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "شاخه‌ای را برگزنید"
 
 #, python-format
@@ -4292,6 +4286,9 @@ msgstr "شامل _کردن"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "انتقال به _زباله‌دان"
 
 #~ msgid "Do not ask again."
 #~ msgstr "دیگر نپرس."

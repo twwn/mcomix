@@ -27,7 +27,7 @@ class _BookmarksDialog(Dialog):
     def __init__(self, window: "main.MainWindow",
                  bookmarks_store: "bookmark_backend._BookmarksStore") -> None:
         super().__init__(
-            title=_('Edit Bookmarks'), transient_for=window,
+            title=_('Edit bookmarks'), transient_for=window,
             destroy_with_parent=True)
         self.add_buttons(_('C_lear bookmarks…'), constants.RESPONSE_CLEAR,
                          _('_Remove'), constants.RESPONSE_REMOVE,

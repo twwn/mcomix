@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -102,7 +102,7 @@ msgid ""
 msgstr ""
 "Az összes eltárolt könyvjelző eltávolítására készül. Biztosan folytatja?"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "Könyvjelzők szerkesztése"
 
 msgid "C_lear bookmarks…"
@@ -210,7 +210,7 @@ msgstr "_Beillesztés"
 msgid "Import…"
 msgstr "Importálás…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "Ö_sszes kijelölése"
 
 msgid "_Undo"
@@ -231,7 +231,7 @@ msgid "_Close"
 msgstr "_Bezárás"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "Men_tés másként…"
 
 msgctxt "archive editor"
@@ -461,7 +461,7 @@ msgstr "Törli ezt: „%s”?"
 msgid "The file is moved to the trash."
 msgstr "A fájl a Kukába kerül."
 
-msgid "_Move to Trash"
+msgid "Move to _trash"
 msgstr "Á_thelyezés a Kukába"
 
 msgid "It does not go to the trash and cannot be restored."
@@ -486,7 +486,7 @@ msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "Inkább véglegesen törli? Nem lehet visszaállítani."
 msgstr[1] "Inkább véglegesen törli őket? Nem lehet visszaállítani őket."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "_Végleges törlés"
 
 #, python-format
@@ -1008,9 +1008,6 @@ msgstr "A kép színeinek invertálása"
 msgid "Add bookmark"
 msgstr "Könyvjelző hozzáadása"
 
-msgid "Edit bookmarks"
-msgstr "Könyvjelzők szerkesztése"
-
 msgid "Remove bookmark"
 msgstr "Könyvjelző eltávolítása"
 
@@ -1111,9 +1108,6 @@ msgstr "_Létrehozás"
 
 msgid "_Unlock"
 msgstr "_Feloldás"
-
-msgid "Move to _trash"
-msgstr "Á_thelyezés a Kukába"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Félbehagyott könyv megnyitásakor:"
@@ -1893,7 +1887,7 @@ msgstr ""
 "Amit az MComix erre a kérdésre válaszol ahelyett, hogy feltenné. Ezt állítja "
 "be a kérdés „Ne kérdezze újra.” jelölőnégyzete."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "Automatikus felismerés (alapértelmezett)"
 
 msgid "Follow the system"
@@ -2063,7 +2057,7 @@ msgstr ""
 "visszalapoz, a jobb előre; a középső harmad be- vagy kikapcsolja a teljes "
 "képernyőt. Manga módban a bal és a jobb helyet cserél."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "ZIP, ahol az; a többi a Mentés másként paranccsal"
 
 msgid "The format it was opened in"
@@ -2289,7 +2283,7 @@ msgstr "Tulajdonos"
 msgid "No entries found"
 msgstr "Nincs találat"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "_Lista törlése"
 
 msgid "S_wap the names"
@@ -2420,7 +2414,7 @@ msgstr "Kijelöléshez szükséges legkisebb megtakarítás, _százalékban:"
 msgid "Also make the other pages smaller without loss"
 msgstr "A többi oldal veszteségmentes kicsinyítése is"
 
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "Könyvek k_eresése"
 
 #, python-format
@@ -2494,7 +2488,7 @@ msgstr ""
 "foglalják a helyüket. Végleges törlésük minden könyv megírásakor "
 "felszabadítja a helyüket."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "Az eredetik _végleges törlése"
 
 msgid "Stop slideshow"
@@ -3164,7 +3158,7 @@ msgstr ""
 "optimalizálva. Néhány más képregényolvasó nem tudja megjeleníteni a WebP-"
 "oldalakat."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "_Kicsinyítés"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3249,10 +3243,10 @@ msgid_plural "About %d minutes left"
 msgstr[0] "Kb. %d perc van hátra"
 msgstr[1] "Kb. %d perc van hátra"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "Napló m_entése…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "_Hibás könyvek gyűjtése"
 
 msgid "Save the log as"
@@ -3585,7 +3579,7 @@ msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "%d könyvet nem sikerült ellenőrizni: lásd a naplót."
 msgstr[1] "%d könyvet nem sikerült ellenőrizni: lásd a naplót."
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "_Kijelölés a könyvtárban"
 
 #, python-format
@@ -3747,7 +3741,7 @@ msgstr "A fájljaik a helyükön maradnak."
 msgid "Stopped before all the books were compared."
 msgstr "Leállítva, mielőtt minden könyv össze lett volna hasonlítva."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "Mind egy gyűjteménybe"
 
 msgid "No copies found."
@@ -3759,7 +3753,7 @@ msgid_plural "%d groups of copies found."
 msgstr[0] "%d másolatcsoport található."
 msgstr[1] "%d másolatcsoport található."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "_Ajánlottak bejelölése"
 
 msgid ""
@@ -3769,7 +3763,7 @@ msgstr ""
 "Bejelöl minden példányt, kivéve a megtartandót. Az a csoport, amelynek "
 "jelöléseit kézzel módosították, visszakapja a neki adott jelöléseket."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "_Minden jelölés törlése"
 
 msgid "the copy to keep"
@@ -3816,7 +3810,7 @@ msgstr "A könyvek itt voltak:"
 msgid "They are now in:"
 msgstr "Most itt vannak:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "Egy mappa kiválasztása"
 
 #, python-format
@@ -3935,6 +3929,9 @@ msgstr "_Visszavétel"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "Á_thelyezés a Kukába"
 
 #~ msgid "Do not ask again."
 #~ msgstr "Ne kérdezze újra."

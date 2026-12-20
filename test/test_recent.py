@@ -350,7 +350,7 @@ class RecentFilesMenuTest(MComixTest):
         self._add('book.cbz')
         menu = recent.RecentFilesMenu(self.window)
         label, action = self._clear_entry(menu)
-        self.assertEqual('_Clear List', label)
+        self.assertEqual('_Clear list', label)
         self.assertEqual('recent.clear', action)
         clear = menu._actions.lookup_action(recent.RecentFilesMenu.CLEAR_ACTION)
         self.assertTrue(clear.get_enabled())

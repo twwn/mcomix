@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -112,7 +112,7 @@ msgstr ""
 "Alle gespeicherten Lesezeichen werden entfernt. Sind Sie sicher, dass Sie "
 "fortfahren möchten?"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "Lesezeichen bearbeiten"
 
 msgid "C_lear bookmarks…"
@@ -220,7 +220,7 @@ msgstr "E_infügen"
 msgid "Import…"
 msgstr "Importieren…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "A_lles markieren"
 
 msgid "_Undo"
@@ -241,7 +241,7 @@ msgid "_Close"
 msgstr "Schl_ießen"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "Speichern _unter…"
 
 msgctxt "archive editor"
@@ -475,7 +475,7 @@ msgstr "\"%s\" löschen?"
 msgid "The file is moved to the trash."
 msgstr "Die Datei wird in den Papierkorb verschoben."
 
-msgid "_Move to Trash"
+msgid "Move to _trash"
 msgstr "In den _Papierkorb verschieben"
 
 msgid "It does not go to the trash and cannot be restored."
@@ -505,7 +505,7 @@ msgstr[1] ""
 "Stattdessen dauerhaft löschen? Die Dateien lassen sich nicht "
 "wiederherstellen."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "_Dauerhaft löschen"
 
 #, python-format
@@ -1029,9 +1029,6 @@ msgstr "Farben invertieren"
 msgid "Add bookmark"
 msgstr "Lesezeichen hinzufügen"
 
-msgid "Edit bookmarks"
-msgstr "Lesezeichen bearbeiten"
-
 msgid "Remove bookmark"
 msgstr "Lesezeichen entfernen"
 
@@ -1130,9 +1127,6 @@ msgstr "_Erstellen"
 
 msgid "_Unlock"
 msgstr "_Entsperren"
-
-msgid "Move to _trash"
-msgstr "In den _Papierkorb verschieben"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Beim Öffnen eines teilweise gelesenen Buches:"
@@ -1923,7 +1917,7 @@ msgstr ""
 "Womit MComix diese Nachfrage beantwortet, statt zu fragen. Das ist es, was "
 "das Kästchen »Nicht noch einmal fragen« der Nachfrage setzt."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "Automatisch (Voreinstellung)"
 
 msgid "Follow the system"
@@ -2097,7 +2091,7 @@ msgstr ""
 "Seite blättert zurück, die rechte vor; das mittlere Drittel schaltet das "
 "Vollbild ein oder aus. Im Manga-Modus tauschen links und rechts."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "ZIP, wo es eines ist; andere über Speichern unter"
 
 msgid "The format it was opened in"
@@ -2324,7 +2318,7 @@ msgstr "Eigentümer"
 msgid "No entries found"
 msgstr "Keine Einträge gefunden"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "_Liste leeren"
 
 msgid "S_wap the names"
@@ -2457,7 +2451,7 @@ msgstr "_Mindestersparnis zum Ankreuzen eines Buchs, in Prozent:"
 msgid "Also make the other pages smaller without loss"
 msgstr "Auch die übrigen Seiten verlustfrei verkleinern"
 
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "Bücher _suchen"
 
 #, python-format
@@ -2530,7 +2524,7 @@ msgstr ""
 "belegen ihren Platz, bis er geleert wird. Sie stattdessen dauerhaft zu "
 "löschen, gibt ihren Platz frei, sobald jedes Buch geschrieben ist."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "Originale _dauerhaft löschen"
 
 msgid "Stop slideshow"
@@ -3203,7 +3197,7 @@ msgstr ""
 "kleiner wird, als verlustfreies WebP und jede JPEG-Seite verlustfrei "
 "optimiert. Manche anderen Comic-Leser können keine WebP-Seiten anzeigen."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "_Verkleinern"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3288,10 +3282,10 @@ msgid_plural "About %d minutes left"
 msgstr[0] "Noch etwa %d Minute"
 msgstr[1] "Noch etwa %d Minuten"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "Protokoll _speichern…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "Bücher mit _Fehlern sammeln"
 
 msgid "Save the log as"
@@ -3632,7 +3626,7 @@ msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "%d Buch konnte nicht geprüft werden: siehe Protokoll."
 msgstr[1] "%d Bücher konnten nicht geprüft werden: siehe Protokoll."
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "In Bibliothek _auswählen"
 
 #, python-format
@@ -3794,7 +3788,7 @@ msgstr "Die Dateien bleiben, wo sie sind."
 msgid "Stopped before all the books were compared."
 msgstr "Angehalten, bevor alle Bücher verglichen waren."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "Alle in eine Sammlung legen"
 
 msgid "No copies found."
@@ -3806,7 +3800,7 @@ msgid_plural "%d groups of copies found."
 msgstr[0] "%d Gruppe von Kopien gefunden."
 msgstr[1] "%d Gruppen von Kopien gefunden."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "_Empfohlene ankreuzen"
 
 msgid ""
@@ -3816,7 +3810,7 @@ msgstr ""
 "Kreuzt jede Kopie außer der zu behaltenden an. Eine Gruppe, deren Kreuze von "
 "Hand geändert wurden, erhält die ihr gegebenen Kreuze zurück."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "_Keines ankreuzen"
 
 msgid "the copy to keep"
@@ -3863,7 +3857,7 @@ msgstr "Die Bücher waren in:"
 msgid "They are now in:"
 msgstr "Sie sind jetzt in:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "Ein Verzeichnis auswählen"
 
 #, python-format
@@ -3989,6 +3983,9 @@ msgstr "Ein_beziehen"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Aut_omatisch nach Büchern suchen, wenn Bibliothek geöffnet wird"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "In den _Papierkorb verschieben"
 
 #~ msgid "Do not ask again."
 #~ msgstr "Nicht noch einmal fragen."

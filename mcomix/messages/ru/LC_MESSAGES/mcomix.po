@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -120,7 +120,7 @@ msgid ""
 msgstr ""
 "Все сохранённые закладки будут удалены. Вы уверены, что хотите продолжить?"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "Редактировать закладки"
 
 #
@@ -256,7 +256,7 @@ msgstr "_Вставить"
 msgid "Import…"
 msgstr "Импортировать…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "Выделить вс_ё"
 
 msgid "_Undo"
@@ -277,7 +277,7 @@ msgid "_Close"
 msgstr "З_акрыть"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "Сохранить _как…"
 
 msgctxt "archive editor"
@@ -550,8 +550,8 @@ msgstr "Удалить \"%s\"?"
 msgid "The file is moved to the trash."
 msgstr "Файл будет перемещён в корзину."
 
-msgid "_Move to Trash"
-msgstr "_Переместить в Корзину"
+msgid "Move to _trash"
+msgstr "_Переместить в корзину"
 
 msgid "It does not go to the trash and cannot be restored."
 msgstr "Файл не будет перемещён в корзину, и восстановить его будет нельзя."
@@ -577,7 +577,7 @@ msgstr[0] "Удалить его безвозвратно? Восстанови�
 msgstr[1] "Удалить их безвозвратно? Восстановить их будет нельзя."
 msgstr[2] "Удалить их безвозвратно? Восстановить их будет нельзя."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "_Удалить безвозвратно"
 
 #, python-format
@@ -1229,9 +1229,6 @@ msgstr "Инвертировать цвета изображения"
 msgid "Add bookmark"
 msgstr "Добавить закладку"
 
-msgid "Edit bookmarks"
-msgstr "Редактировать закладки"
-
 msgid "Remove bookmark"
 msgstr "Удалить закладку"
 
@@ -1338,9 +1335,6 @@ msgstr "_Создать"
 
 msgid "_Unlock"
 msgstr "_Разблокировать"
-
-msgid "Move to _trash"
-msgstr "_Переместить в корзину"
 
 msgid "Opening a book that was left part-read:"
 msgstr "При открытии недочитанной книги:"
@@ -2201,7 +2195,7 @@ msgstr ""
 "Что MComix отвечает на этот вопрос вместо того, чтобы задавать его. Это же "
 "устанавливает флажок «Больше не спрашивать» в самом вопросе."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "Авто-определение (По умолчанию)"
 
 msgid "Follow the system"
@@ -2380,7 +2374,7 @@ msgstr ""
 "листает назад, правая — вперёд; средняя треть включает или выключает "
 "полноэкранный режим. В режиме манги левая и правая стороны меняются местами."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "ZIP, если это ZIP; остальные через «Сохранить как»"
 
 #
@@ -2622,7 +2616,7 @@ msgstr "Владелец"
 msgid "No entries found"
 msgstr "Записей не найдено"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "_Очистить список"
 
 msgid "S_wap the names"
@@ -2756,7 +2750,7 @@ msgstr "Также уменьшить остальные страницы без
 
 #
 # File: src/library.py, line: 910
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "_Найти книги"
 
 #, python-format
@@ -2837,7 +2831,7 @@ msgstr ""
 "очистят. Если удалить их безвозвратно, место освобождается по мере записи "
 "каждой книги."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "_Удалить оригиналы безвозвратно"
 
 #
@@ -3647,7 +3641,7 @@ msgstr ""
 "потерь. Некоторые другие программы для чтения комиксов не умеют показывать "
 "страницы WebP."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "_Уменьшить"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3741,10 +3735,10 @@ msgstr[0] "Осталось около %d минуты"
 msgstr[1] "Осталось около %d минут"
 msgstr[2] "Осталось около %d минут"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "_Сохранить журнал…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "Собрать книги с _ошибками"
 
 msgid "Save the log as"
@@ -4117,7 +4111,7 @@ msgstr[2] "Не удалось проверить %d книг: см. журна�
 
 #
 # File: src/library.py, line: 495
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "_Выделить в библиотеке"
 
 #, python-format
@@ -4307,7 +4301,7 @@ msgstr "Их файлы останутся на месте."
 msgid "Stopped before all the books were compared."
 msgstr "Остановлено до того, как все книги были сравнены."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "Поместить все в коллекцию"
 
 msgid "No copies found."
@@ -4320,7 +4314,7 @@ msgstr[0] "Найдена %d группа копий."
 msgstr[1] "Найдены %d группы копий."
 msgstr[2] "Найдено %d групп копий."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "Отметить _рекомендуемые"
 
 msgid ""
@@ -4330,7 +4324,7 @@ msgstr ""
 "Отмечает каждую копию, кроме той, что нужно оставить. Группа, отметки "
 "которой изменены вручную, получает обратно данные ей отметки."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "_Снять все отметки"
 
 msgid "the copy to keep"
@@ -4380,7 +4374,7 @@ msgstr "Книги были в:"
 msgid "They are now in:"
 msgstr "Теперь они в:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "Выбрать каталог"
 
 #, python-format
@@ -4503,6 +4497,9 @@ msgstr "_Включить"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "_Переместить в Корзину"
 
 #~ msgid "Do not ask again."
 #~ msgstr "Не спрашивать снова."

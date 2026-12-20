@@ -13,7 +13,7 @@ Language, colours, thumbnails and fullscreen.
 
 Option | Explanation
 -------|------------
-Language (needs restart) | "Auto-detect (Default)" follows the system.
+Language (needs restart) | "Auto-detect (default)" follows the system.
 Theme | "Follow the system", "Light", "Dark", or "Pitch black", dark with black backgrounds, for OLED screens. The library's covers are shown on the scheme's ground.
 Hide the pointer after (in seconds) | Once the mouse rests over the page in fullscreen; in a window it stays. The Leave fullscreen button goes with it. 2 by default; 0 keeps both.
 Use this colour as background | The colour behind the page.
@@ -40,7 +40,7 @@ Show the library while no book is open | The window shows the library's covers w
 Open files in the window that is already open | A book opened from a file manager or command line goes to the running MComix. Off by default. Read at start; needs a D-Bus session bus.
 Remember recently opened files | Keeps File → Recent and each book's last page, stored two seconds after the last page turn. On by default. Turning it off offers to clear both.
 Open "Save page as…" in the folder last saved into | Otherwise it opens in the home folder.
-Save an edited archive as | "A ZIP, where it is one; others through Save As" (the default), "The format it was opened in", or "Always a ZIP, replacing other formats"; see [The format a save is written in](editing.md#the-format-a-save-is-written-in).
+Save an edited archive as | "A ZIP, where it is one; others through Save as" (the default), "The format it was opened in", or "Always a ZIP, replacing other formats"; see [The format a save is written in](editing.md#the-format-a-save-is-written-in).
 Make pages smaller without loss when saving an archive | PNG and GIF pages are written as WebP where every pixel is kept; see [Make pages smaller without loss](editing.md#make-pages-smaller-without-loss). Off by default.
 Keep the original dates when saving an archive | The saved file keeps the dates of the archive it was made from; see [Keep the original dates](editing.md#keep-the-original-dates). Off by default.
 Keep empty folders and comments when repacking as ZIP | "Repack as ZIP…" carries over a ZIP's empty folders and comments; see [Repack as ZIP…](free-up-space.md#repack-as-zip). On by default.

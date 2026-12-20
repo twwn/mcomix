@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -112,7 +112,7 @@ msgstr ""
 "Všechny uložené záložky budou tímto odstraněny. Jste si jisti, že chcete "
 "pokračovat?"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "Úprava záložek"
 
 #
@@ -248,7 +248,7 @@ msgstr "V_ložit"
 msgid "Import…"
 msgstr "Importovat…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "V_ybrat vše"
 
 msgid "_Undo"
@@ -269,7 +269,7 @@ msgid "_Close"
 msgstr "Zavř_ít"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "Uložit _jako…"
 
 msgctxt "archive editor"
@@ -531,8 +531,8 @@ msgstr "Smazat „%s“?"
 msgid "The file is moved to the trash."
 msgstr "Soubor bude přesunut do koše."
 
-msgid "_Move to Trash"
-msgstr "Pře_sunout do koše"
+msgid "Move to _trash"
+msgstr "Přesunout do _koše"
 
 msgid "It does not go to the trash and cannot be restored."
 msgstr "Nepřesune se do koše a nepůjde obnovit."
@@ -558,7 +558,7 @@ msgstr[0] "Smazat jej místo toho trvale? Nepůjde jej obnovit."
 msgstr[1] "Smazat je místo toho trvale? Nepůjde je obnovit."
 msgstr[2] "Smazat je místo toho trvale? Nepůjde je obnovit."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "_Smazat trvale"
 
 #, python-format
@@ -1206,9 +1206,6 @@ msgstr "Inverze barev obrázku"
 msgid "Add bookmark"
 msgstr "Přidat záložku"
 
-msgid "Edit bookmarks"
-msgstr "Úprava záložek"
-
 msgid "Remove bookmark"
 msgstr "Odebrat záložku"
 
@@ -1312,9 +1309,6 @@ msgstr "_Vytvořit"
 
 msgid "_Unlock"
 msgstr "_Odemknout"
-
-msgid "Move to _trash"
-msgstr "Přesunout do _koše"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Při otevírání rozečtené knihy:"
@@ -2169,7 +2163,7 @@ msgstr ""
 "Odpověď, kterou MComix na tento dotaz dá místo toho, aby jej položil. "
 "Nastavuje ji políčko „Příště se neptat.“ v samotném dotazu."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "Zjistit automaticky (výchozí)"
 
 msgid "Follow the system"
@@ -2348,7 +2342,7 @@ msgstr ""
 "otáčí zpět a pravá vpřed; prostřední třetina přepíná celou obrazovku. V "
 "režimu manga se levá a pravá strana prohodí."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "ZIP, pokud jím je; ostatní přes Uložit jako"
 
 #
@@ -2585,7 +2579,7 @@ msgstr "Vlastník"
 msgid "No entries found"
 msgstr "Nenalezeny žádné položky"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "Vy_mazat seznam"
 
 msgid "S_wap the names"
@@ -2716,7 +2710,7 @@ msgstr "Také zmenšit ostatní stránky bez ztráty"
 
 #
 # File: src/library.py, line: 910
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "_Najít knihy"
 
 #, python-format
@@ -2789,7 +2783,7 @@ msgstr ""
 "v původní podobě zůstávají v koši a zabírají místo, dokud se nevysype. "
 "Jejich trvalé smazání uvolní místo při zápisu každé knihy."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "_Smazat originály trvale"
 
 #
@@ -3589,7 +3583,7 @@ msgstr ""
 "jako bezeztrátové WebP a každá stránka JPEG bezeztrátově optimalizovaná. "
 "Některé jiné čtečky komiksů stránky WebP zobrazit neumí."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "_Zmenšit"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3683,10 +3677,10 @@ msgstr[0] "Zbývá asi %d minuta"
 msgstr[1] "Zbývají asi %d minuty"
 msgstr[2] "Zbývá asi %d minut"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "_Uložit záznam…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "Shromáždit knihy s _chybami"
 
 msgid "Save the log as"
@@ -4039,7 +4033,7 @@ msgstr[0] "%d knihu nebylo možné zkontrolovat: viz protokol."
 msgstr[1] "%d knihy nebylo možné zkontrolovat: viz protokol."
 msgstr[2] "%d knih nebylo možné zkontrolovat: viz protokol."
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "_Vybrat v knihovně"
 
 #
@@ -4232,7 +4226,7 @@ msgstr "Jejich soubory zůstanou, kde jsou."
 msgid "Stopped before all the books were compared."
 msgstr "Zastaveno dříve, než byly porovnány všechny knihy."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "Vložit vše do sbírky"
 
 msgid "No copies found."
@@ -4245,7 +4239,7 @@ msgstr[0] "Nalezena %d skupina kopií."
 msgstr[1] "Nalezeny %d skupiny kopií."
 msgstr[2] "Nalezeno %d skupin kopií."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "Zaškrtnout _doporučené"
 
 msgid ""
@@ -4255,7 +4249,7 @@ msgstr ""
 "Zaškrtne všechny kopie kromě té, která se má ponechat. Skupina, jejíž "
 "zaškrtnutí byla změněna ručně, dostane zpět zaškrtnutí, která jí byla dána."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "_Odškrtnout vše"
 
 msgid "the copy to keep"
@@ -4305,7 +4299,7 @@ msgstr "Knihy byly ve složce:"
 msgid "They are now in:"
 msgstr "Nyní jsou ve složce:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "Výběr složky"
 
 #, python-format
@@ -4428,6 +4422,9 @@ msgstr "_Zahrnout"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "Pře_sunout do koše"
 
 #~ msgid "Do not ask again."
 #~ msgstr "Příště se neptat."

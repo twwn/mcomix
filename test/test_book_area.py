@@ -1256,7 +1256,7 @@ class DeleteFromDiskTest(MComixTest):
                          dialog._secondary.get_text())
         keeps = dialog.get_widget_for_response(Response.CANCEL)
         deletes = dialog.get_widget_for_response(Response.OK)
-        self.assertEqual(('_Cancel', '_Delete Permanently'),
+        self.assertEqual(('_Cancel', '_Delete permanently'),
                          (keeps.get_label(), deletes.get_label()))
         self.assertIs(dialog.get_default_widget(), keeps,
                       'Enter would delete the books')

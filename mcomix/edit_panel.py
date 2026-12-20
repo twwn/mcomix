@@ -118,7 +118,7 @@ class EditPanel(page_panel.PagePanel):
         self._close_button = Gtk.Button.new_with_mnemonic(
             pgettext('archive editor', '_Close'))
         self._save_button = Gtk.Button.new_with_mnemonic(
-            pgettext('archive editor', 'Save _As…'))
+            pgettext('archive editor', 'Save _as…'))
         # Writes the book as File > Save does, over its own archive: the
         # editor's edits are in the book at once, and this is what keeps
         # them.  Greyed while there is nothing to write.

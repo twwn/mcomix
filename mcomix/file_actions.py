@@ -1835,7 +1835,7 @@ class FileActions:
                 _('Delete "%s"?') % os.path.basename(current_file),
                 _('The file is moved to the trash.'))
         dialog.add_button(_('_Cancel'), Response.CANCEL)
-        dialog.add_button(_('_Move to Trash'), Response.OK)
+        dialog.add_button(_('Move to _trash'), Response.OK)
         # Enter must not delete a file, so a confirmation defaults to
         # the answer that changes nothing.  What can be taken back out
         # of the trash is drawn as the suggested action, apart from the
@@ -2020,7 +2020,7 @@ class FileActions:
             dialog: message_dialog.MessageDialog) -> None:
         """Cancel, the default, and the destructive Delete Permanently."""
         dialog.add_confirmation_buttons(_('_Cancel'), Response.CANCEL,
-                                        _('_Delete Permanently'), Response.OK)
+                                        _('_Delete permanently'), Response.OK)
 
     def delete_files_permanently(self, paths: "Iterable[str]",
                                  parent: "Gtk.Window | None" = None

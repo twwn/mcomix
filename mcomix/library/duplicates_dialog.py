@@ -61,7 +61,7 @@ _SELECT = Response.ACCEPT
 #: What answers "Remove from Library".
 _REMOVE = Response.REJECT
 
-#: What answers "Put All in a Collection".
+#: What answers "Put all in a collection".
 _COLLECT = Response.APPLY
 
 #: What answers "Remove and move to the trash", and "Delete
@@ -428,9 +428,9 @@ class DuplicatesDialog(WorkDialog):
             stop.set_use_underline(True)
             self.set_response_sensitive(Response.CANCEL, True)
             if result.with_covers:
-                select = self.add_button(_('_Select in Library'), _SELECT,
+                select = self.add_button(_('_Select in library'), _SELECT,
                                          before=stop)
-                self.add_button(_('Put All in a Collection'), _COLLECT,
+                self.add_button(_('Put all in a collection'), _COLLECT,
                                 before=select)
                 self._removing = self._removal_button()
                 self.put_in_button_row(self._removing, before=select)
@@ -482,13 +482,13 @@ class DuplicatesDialog(WorkDialog):
     def _tick_buttons(self) -> Gtk.Widget:
         """"Tick Recommended" and "Untick All", over the groups."""
         box = Gtk.Box(spacing=6)
-        recommended = Gtk.Button.new_with_mnemonic(_('Tick _Recommended'))
+        recommended = Gtk.Button.new_with_mnemonic(_('Tick _recommended'))
         recommended.set_tooltip_text(_(
             'Tick every copy but the one to keep. A group whose ticks '
             'were changed by hand gets back the ticks given it.'))
         recommended.connect('clicked', lambda button: self.tick_recommended())
         box.append(recommended)
-        none = Gtk.Button.new_with_mnemonic(_('_Untick All'))
+        none = Gtk.Button.new_with_mnemonic(_('_Untick all'))
         none.connect('clicked', lambda button: self.untick_all())
         box.append(none)
         return box

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -111,7 +111,7 @@ msgid ""
 "All stored bookmarks will be removed. Are you sure that you want to continue?"
 msgstr "Semua bookmark tersimpan akan dihapus. Anda yakin ingin melanjutkan?"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "Sunting bookmark"
 
 #
@@ -247,7 +247,7 @@ msgstr "Tem_pel"
 msgid "Import…"
 msgstr "Impor…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "Pilih Semu_a"
 
 msgid "_Undo"
@@ -268,7 +268,7 @@ msgid "_Close"
 msgstr "T_utup"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "Simp_an Sebagai…"
 
 msgctxt "archive editor"
@@ -530,8 +530,8 @@ msgstr "Hapus \"%s\"?"
 msgid "The file is moved to the trash."
 msgstr "Berkas dipindahkan ke Tong Sampah."
 
-msgid "_Move to Trash"
-msgstr "Pindahkan ke Tong Sa_mpah"
+msgid "Move to _trash"
+msgstr "Pindahkan ke tong sa_mpah"
 
 msgid "It does not go to the trash and cannot be restored."
 msgstr "Berkas tidak dipindahkan ke Tong Sampah dan tidak dapat dipulihkan."
@@ -553,7 +553,7 @@ msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "Hapus secara permanen saja? Tidak dapat dipulihkan."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "_Hapus Permanen"
 
 #, python-format
@@ -1196,9 +1196,6 @@ msgstr "Pembalikan warna gambar"
 msgid "Add bookmark"
 msgstr "Tambah bookmark"
 
-msgid "Edit bookmarks"
-msgstr "Sunting bookmark"
-
 msgid "Remove bookmark"
 msgstr "Hapus bookmark"
 
@@ -1300,9 +1297,6 @@ msgstr "_Buat"
 
 msgid "_Unlock"
 msgstr "_Buka kunci"
-
-msgid "Move to _trash"
-msgstr "Pindahkan ke tong sa_mpah"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Saat membuka buku yang belum selesai dibaca:"
@@ -2170,7 +2164,7 @@ msgstr ""
 "Inilah yang diatur oleh kotak \"Jangan tanya lagi.\" pada pertanyaan itu "
 "sendiri."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "Deteksi otomatis (bawaan)"
 
 msgid "Follow the system"
@@ -2349,7 +2343,7 @@ msgstr ""
 "halaman mundur dan yang kanan maju; sepertiga tengah masuk atau keluar layar "
 "penuh. Dalam mode manga kiri dan kanan bertukar."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "ZIP, bila memang ZIP; lainnya lewat Simpan Sebagai"
 
 #
@@ -2587,7 +2581,7 @@ msgstr "Pemilik"
 msgid "No entries found"
 msgstr "Tidak ada entri yang ditemukan"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "_Kosongkan Daftar"
 
 msgid "S_wap the names"
@@ -2720,7 +2714,7 @@ msgstr "Juga perkecil halaman lainnya tanpa kehilangan"
 
 #
 # File: src/library.py, line: 910
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "_Cari buku"
 
 #, python-format
@@ -2787,7 +2781,7 @@ msgstr ""
 "ruangnya sampai dikosongkan. Menghapusnya secara permanen membebaskan "
 "ruangnya setiap kali sebuah buku ditulis."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "_Hapus Aslinya Secara Permanen"
 
 #
@@ -3587,7 +3581,7 @@ msgstr ""
 "tanpa kehilangan. Beberapa pembaca komik lain tidak dapat menampilkan "
 "halaman WebP."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "_Perkecil"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3663,10 +3657,10 @@ msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "Sekitar %d menit lagi"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "_Simpan log…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "Kumpulkan buku yang _galat"
 
 msgid "Save the log as"
@@ -4004,7 +3998,7 @@ msgid "%d book could not be checked: see the log."
 msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "%d buku tidak bisa diperiksa: lihat log."
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "_Pilih di Perpustakaan"
 
 #
@@ -4185,7 +4179,7 @@ msgstr "Berkasnya tetap di tempatnya."
 msgid "Stopped before all the books were compared."
 msgstr "Dihentikan sebelum semua buku dibandingkan."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "Masukkan semua ke koleksi"
 
 msgid "No copies found."
@@ -4196,7 +4190,7 @@ msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
 msgstr[0] "%d kelompok salinan ditemukan."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "Centang yang _Disarankan"
 
 msgid ""
@@ -4207,7 +4201,7 @@ msgstr ""
 "centangnya diubah dengan tangan mendapatkan kembali centang yang diberikan "
 "padanya."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "_Hapus Semua Centang"
 
 msgid "the copy to keep"
@@ -4249,7 +4243,7 @@ msgstr "Buku-buku tadinya di:"
 msgid "They are now in:"
 msgstr "Sekarang berada di:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "Pilih direktori"
 
 #, python-format
@@ -4371,6 +4365,9 @@ msgstr "_Sertakan"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "Pindahkan ke Tong Sa_mpah"
 
 #~ msgid "Do not ask again."
 #~ msgstr "Jangan tanya lagi."

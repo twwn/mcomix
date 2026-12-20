@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -107,7 +107,7 @@ msgstr ""
 "Alle opgeslagen bladwijzers worden verwijderd. Weet u zeker dat u wilt "
 "doorgaan?"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "Bladwijzers bewerken"
 
 #
@@ -237,7 +237,7 @@ msgstr "_Plakken"
 msgid "Import…"
 msgstr "Importeren…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "_Alles selecteren"
 
 msgid "_Undo"
@@ -258,7 +258,7 @@ msgid "_Close"
 msgstr "_Sluiten"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "Opslaan _als…"
 
 msgctxt "archive editor"
@@ -513,7 +513,7 @@ msgstr "\"%s\" verwijderen?"
 msgid "The file is moved to the trash."
 msgstr "Het bestand wordt naar de prullenbak verplaatst."
 
-msgid "_Move to Trash"
+msgid "Move to _trash"
 msgstr "Naar prullenbak _verplaatsen"
 
 msgid "It does not go to the trash and cannot be restored."
@@ -540,7 +540,7 @@ msgstr[0] ""
 msgstr[1] ""
 "In plaats daarvan definitief verwijderen? Ze kunnen niet worden hersteld."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "_Definitief verwijderen"
 
 #, python-format
@@ -1181,9 +1181,6 @@ msgstr "Afbeeldingskleuren omkeren"
 msgid "Add bookmark"
 msgstr "Bladwijzer toevoegen"
 
-msgid "Edit bookmarks"
-msgstr "Bladwijzers bewerken"
-
 msgid "Remove bookmark"
 msgstr "Bladwijzer verwijderen"
 
@@ -1286,9 +1283,6 @@ msgstr "_Aanmaken"
 
 msgid "_Unlock"
 msgstr "_Ontgrendelen"
-
-msgid "Move to _trash"
-msgstr "Naar prullenbak _verplaatsen"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Bij het openen van een half gelezen boek:"
@@ -2125,7 +2119,7 @@ msgstr ""
 "Het antwoord dat MComix op deze vraag geeft in plaats van hem te stellen. "
 "Dit is wat het vakje \"Niet meer vragen.\" bij de vraag instelt."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "Automatisch bepalen (standaard)"
 
 msgid "Follow the system"
@@ -2304,7 +2298,7 @@ msgstr ""
 "van de pagina gaat terug en de rechter vooruit; het middelste derde schakelt "
 "volledig scherm in of uit. In mangamodus wisselen links en rechts."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "Een ZIP, waar het er een is; andere via Opslaan als"
 
 msgid "The format it was opened in"
@@ -2545,7 +2539,7 @@ msgstr "Eigenaar"
 msgid "No entries found"
 msgstr "Geen items gevonden"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "Lijst _wissen"
 
 msgid "S_wap the names"
@@ -2679,7 +2673,7 @@ msgstr "Ook de overige pagina's verliesloos verkleinen"
 
 #
 # File: src/library.py, line: 910
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "Boeken _zoeken"
 
 #, python-format
@@ -2754,7 +2748,7 @@ msgstr ""
 "ruimte bezet tot hij wordt geleegd. Ze in plaats daarvan definitief "
 "verwijderen maakt hun ruimte vrij zodra elk boek geschreven is."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "Originelen _definitief verwijderen"
 
 #
@@ -3560,7 +3554,7 @@ msgstr ""
 "wordt als verliesloze WebP, en elke JPEG-pagina verliesloos geoptimaliseerd. "
 "Sommige andere stripboeklezers kunnen geen WebP-pagina's tonen."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "_Verkleinen"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3645,10 +3639,10 @@ msgid_plural "About %d minutes left"
 msgstr[0] "Nog ongeveer %d minuut"
 msgstr[1] "Nog ongeveer %d minuten"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "Logboek _opslaan…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "Boeken met _fouten verzamelen"
 
 msgid "Save the log as"
@@ -3998,7 +3992,7 @@ msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "%d boek kon niet worden gecontroleerd: zie het logboek."
 msgstr[1] "%d boeken konden niet worden gecontroleerd: zie het logboek."
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "_In bibliotheek selecteren"
 
 #, python-format
@@ -4190,7 +4184,7 @@ msgstr "Hun bestanden blijven waar ze zijn."
 msgid "Stopped before all the books were compared."
 msgstr "Gestopt voordat alle boeken vergeleken waren."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "Alles in een collectie plaatsen"
 
 msgid "No copies found."
@@ -4202,7 +4196,7 @@ msgid_plural "%d groups of copies found."
 msgstr[0] "%d groep kopieën gevonden."
 msgstr[1] "%d groepen kopieën gevonden."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "_Aanbevolen aanvinken"
 
 msgid ""
@@ -4212,7 +4206,7 @@ msgstr ""
 "Vinkt elke kopie aan behalve die te houden is. Een groep waarvan de vinkjes "
 "met de hand zijn veranderd, krijgt de vinkjes terug die hem gegeven zijn."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "Alles _uitvinken"
 
 msgid "the copy to keep"
@@ -4259,7 +4253,7 @@ msgstr "De boeken stonden in:"
 msgid "They are now in:"
 msgstr "Ze staan nu in:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "Map selecteren"
 
 #, python-format
@@ -4380,6 +4374,9 @@ msgstr "Op_nemen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "Naar prullenbak _verplaatsen"
 
 #~ msgid "Do not ask again."
 #~ msgstr "Niet meer vragen."

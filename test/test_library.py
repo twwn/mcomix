@@ -3832,7 +3832,7 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         self.assertIn('1 book stored without its damaged files',
                       progress._status.get_text())
         save = progress.get_widget_for_response(webp_dialog._SAVE_LOG)
-        self.assertEqual('_Save Log…', save.get_label())
+        self.assertEqual('_Save log…', save.get_label())
         log_path = os.path.join(self.tmp_dir, 'webp.txt')
         progress.save_log(log_path)
         with open(log_path, encoding='utf-8') as log_file:
@@ -3913,7 +3913,7 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         self.assertEqual(sorted([failing, damaged, unreadable]),
                          sorted(progress.faulty()))
         select = progress.get_widget_for_response(webp_dialog._SELECT)
-        self.assertEqual('Collect Books with _Errors', select.get_label())
+        self.assertEqual('Collect books with _errors', select.get_label())
         self.assertEqual(
             [progress.get_widget_for_response(webp_dialog._SAVE_LOG), select,
              progress.get_widget_for_response(Response.CANCEL)],

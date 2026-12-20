@@ -156,6 +156,33 @@ class TemplateTest(MComixTest):
             if re.search(r'\bcolors?\b', msgid, re.IGNORECASE))
         self.assertEqual([], american)
 
+    #: Words a label capitalizes past its first word: proper names, the
+    #: names of keys, and the names MComix gives its own places.
+    PROPER_NAMES = frozenset((
+        'MComix', 'Comix', 'GLib', 'GObject', 'GTK', 'Pillow', 'Python',
+        'Imaging', 'Library', 'Fork', 'Kindle', 'Nautilus', 'Recent',
+        'Chinese', 'Portuguese', 'Exif', 'WebP', 'DjVu', 'ComicRack',
+        'Windows', 'Flatpak', 'Page', 'Up', 'Down', 'Home', 'End',
+        'Save'))
+
+    def test_labels_are_in_sentence_case(self):
+        """A label MComix writes capitalizes its first word and proper
+        names only: "Collect Books with Errors" and "Untick All" stood
+        among hundreds of labels such as "Keep both" and "Add
+        bookmark".  A label here is a msgid of a few words that is not a
+        sentence; words in capitals only, such as ZIP, are names."""
+        title_case = []
+        for msgid in read_msgids(TEMPLATE_PATH):
+            text = msgid.replace('_', '').rstrip('…:')
+            words = re.findall(r"[A-Za-z][A-Za-z'-]*", text)
+            if len(words) < 2 or len(words) > 8 or text.endswith(('.', '?')):
+                continue
+            if any(word[0].isupper() and not word.isupper()
+                   and word not in self.PROPER_NAMES
+                   for word in words[1:]):
+                title_case.append(msgid)
+        self.assertEqual([], sorted(title_case))
+
 
 class MnemonicTest(MComixTest):
 
@@ -418,7 +445,7 @@ class DialogMnemonicTest(MComixTest):
         'archive editor': (('archive editor', '_Import…'),
                            ('archive editor', '_Undo'),
                            ('archive editor', '_Close'),
-                           ('archive editor', 'Save _As…'),
+                           ('archive editor', 'Save _as…'),
                            ('archive editor', '_Save')),
         'enhance dialog': ('R_eset', '_Revert', '_Save', '_OK', '_Brightness:',
                            '_Contrast:', 'Sat_uration:', 'S_harpness:',
@@ -460,17 +487,17 @@ class DialogMnemonicTest(MComixTest):
                                     'Do not _ask again'),
         'write before closing': ('_Go on editing', '_Close the book',
                                  'Do not _ask again'),
-        'delete the opened file': ('_Cancel', '_Move to Trash',
+        'delete the opened file': ('_Cancel', 'Move to _trash',
                                    'Do not _ask again'),
         'remove picked-out pages': ('_Keep them', '_Remove',
                                     'Do not _ask again'),
         'join books': ('_Cancel', '_Join'),
         'bookmark menu': ('Add _bookmark', '_Edit bookmarks…',
                           'C_lear bookmarks…'),
-        'WebP summary': ('_Save Log…', 'Collect Books with _Errors',
+        'WebP summary': ('_Save log…', 'Collect books with _errors',
                          '_Close'),
-        'duplicates window': ('Tick _Recommended', '_Untick All',
-                              '_Select in Library', '_Close'),
+        'duplicates window': ('Tick _recommended', '_Untick all',
+                              '_Select in library', '_Close'),
     }
 
     @classmethod

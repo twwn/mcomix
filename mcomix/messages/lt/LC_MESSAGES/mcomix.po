@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -107,7 +107,7 @@ msgid ""
 "All stored bookmarks will be removed. Are you sure that you want to continue?"
 msgstr "Visos išsaugotos žymelės bus pašalintos. Ar tikrai norite tęsti?"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "Žymelių keitimas"
 
 msgid "C_lear bookmarks…"
@@ -215,7 +215,7 @@ msgstr "Į_dėti"
 msgid "Import…"
 msgstr "Importuoti…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "_Pažymėti viską"
 
 msgid "_Undo"
@@ -236,7 +236,7 @@ msgid "_Close"
 msgstr "Už_daryti"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "Įrašyti _kaip…"
 
 msgctxt "archive editor"
@@ -467,7 +467,7 @@ msgstr "Ištrinti „%s“?"
 msgid "The file is moved to the trash."
 msgstr "Failas perkeliamas į šiukšlinę."
 
-msgid "_Move to Trash"
+msgid "Move to _trash"
 msgstr "_Perkelti į šiukšlinę"
 
 msgid "It does not go to the trash and cannot be restored."
@@ -494,7 +494,7 @@ msgstr[0] "Vietoj to ištrinti negrįžtamai? Jo nebus galima atkurti."
 msgstr[1] "Vietoj to ištrinti negrįžtamai? Jų nebus galima atkurti."
 msgstr[2] "Vietoj to ištrinti negrįžtamai? Jų nebus galima atkurti."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "_Ištrinti negrįžtamai"
 
 #, python-format
@@ -1018,9 +1018,6 @@ msgstr "Paveikslėlio spalvų invertavimas"
 msgid "Add bookmark"
 msgstr "Pridėti žymelę"
 
-msgid "Edit bookmarks"
-msgstr "Žymelių keitimas"
-
 msgid "Remove bookmark"
 msgstr "Pašalinti žymelę"
 
@@ -1119,9 +1116,6 @@ msgstr "_Sukurti"
 
 msgid "_Unlock"
 msgstr "_Atrakinti"
-
-msgid "Move to _trash"
-msgstr "_Perkelti į šiukšlinę"
 
 msgid "Opening a book that was left part-read:"
 msgstr "Atveriant neperskaitytą iki galo knygą:"
@@ -1891,7 +1885,7 @@ msgstr ""
 "Atsakymas, kurį MComix pateikia į šį klausimą, užuot jį uždavęs. Būtent tai "
 "nustato paties klausimo langelis „Daugiau neklausti.“."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "Nustatyti automatiškai (numatytoji)"
 
 msgid "Follow the system"
@@ -2061,7 +2055,7 @@ msgstr ""
 "trečdalis verčia atgal, dešinioji – pirmyn; vidurinis trečdalis įjungia ar "
 "išjungia viso ekrano veikseną. Mangos veiksenoje kairė ir dešinė susikeičia."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "ZIP, jei jis toks; kitus per Įrašyti kaip"
 
 msgid "The format it was opened in"
@@ -2287,7 +2281,7 @@ msgstr "Savininkas"
 msgid "No entries found"
 msgstr "Įrašų nerasta"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "Iš_valyti sąrašą"
 
 msgid "S_wap the names"
@@ -2414,7 +2408,7 @@ msgstr "_Mažiausias sutaupymas knygai pažymėti, procentais:"
 msgid "Also make the other pages smaller without loss"
 msgstr "Taip pat sumažinti kitus puslapius be nuostolių"
 
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "_Ieškoti knygų"
 
 #, python-format
@@ -2488,7 +2482,7 @@ msgstr ""
 "kokios buvo, lieka šiukšlinėje ir užima vietą, kol ji bus ištuštinta. "
 "Ištrynus jas negrįžtamai, vieta atsilaisvina rašant kiekvieną knygą."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "_Ištrinti originalus negrįžtamai"
 
 msgid "Stop slideshow"
@@ -3150,7 +3144,7 @@ msgstr ""
 "be nuostolių. Kai kurios kitos komiksų skaityklės negali rodyti WebP "
 "puslapių."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "_Sumažinti"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3244,10 +3238,10 @@ msgstr[0] "Liko apie %d minutę"
 msgstr[1] "Liko apie %d minutes"
 msgstr[2] "Liko apie %d minučių"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "Į_rašyti žurnalą…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "Surinkti knygas su _klaidomis"
 
 msgid "Save the log as"
@@ -3581,7 +3575,7 @@ msgstr[0] "%d knygos nepavyko patikrinti: žr. žurnalą."
 msgstr[1] "%d knygų nepavyko patikrinti: žr. žurnalą."
 msgstr[2] "%d knygų nepavyko patikrinti: žr. žurnalą."
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "_Pažymėti bibliotekoje"
 
 #, python-format
@@ -3740,7 +3734,7 @@ msgstr "Jų failai lieka, kur yra."
 msgid "Stopped before all the books were compared."
 msgstr "Sustabdyta, kol dar ne visos knygos buvo palygintos."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "Įdėti visas į kolekciją"
 
 msgid "No copies found."
@@ -3753,7 +3747,7 @@ msgstr[0] "Rasta %d kopijų grupė."
 msgstr[1] "Rastos %d kopijų grupės."
 msgstr[2] "Rasta %d kopijų grupių."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "Pažymėti _rekomenduojamus"
 
 msgid ""
@@ -3763,7 +3757,7 @@ msgstr ""
 "Pažymi kiekvieną kopiją, išskyrus tą, kurią reikia palikti. Grupė, kurios "
 "žymės pakeistos ranka, atgauna jai duotas žymes."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "_Atžymėti visus"
 
 msgid "the copy to keep"
@@ -3813,7 +3807,7 @@ msgstr "Knygos buvo aplanke:"
 msgid "They are now in:"
 msgstr "Dabar jos yra aplanke:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "Pasirinkite aplanką"
 
 #, python-format
@@ -3933,6 +3927,9 @@ msgstr "Įt_raukti"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "_Perkelti į šiukšlinę"
 
 #~ msgid "Do not ask again."
 #~ msgstr "Daugiau nebeklausti."

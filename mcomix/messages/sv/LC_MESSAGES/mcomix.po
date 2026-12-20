@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -117,7 +117,7 @@ msgstr ""
 "Alla lagrade bokmärken kommer att tas bort. Är du säker på att du vill "
 "fortsätta?"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "Redigera bokmärken"
 
 #
@@ -253,7 +253,7 @@ msgstr "Klistra _in"
 msgid "Import…"
 msgstr "Importera…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "Markera _allt"
 
 msgid "_Undo"
@@ -274,7 +274,7 @@ msgid "_Close"
 msgstr "St_äng"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "Spara s_om…"
 
 msgctxt "archive editor"
@@ -543,7 +543,7 @@ msgstr "Ta bort \"%s\"?"
 msgid "The file is moved to the trash."
 msgstr "Filen flyttas till papperskorgen."
 
-msgid "_Move to Trash"
+msgid "Move to _trash"
 msgstr "_Flytta till papperskorgen"
 
 msgid "It does not go to the trash and cannot be restored."
@@ -568,7 +568,7 @@ msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "Ta bort den permanent i stället? Den kan inte återställas."
 msgstr[1] "Ta bort dem permanent i stället? De kan inte återställas."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "_Ta bort permanent"
 
 #, python-format
@@ -1217,9 +1217,6 @@ msgstr "Invertera bildfärger"
 msgid "Add bookmark"
 msgstr "Lägg till bokmärke"
 
-msgid "Edit bookmarks"
-msgstr "Redigera bokmärken"
-
 msgid "Remove bookmark"
 msgstr "Ta bort bokmärket"
 
@@ -1326,9 +1323,6 @@ msgstr "_Skapa"
 
 msgid "_Unlock"
 msgstr "_Lås upp"
-
-msgid "Move to _trash"
-msgstr "_Flytta till papperskorgen"
 
 msgid "Opening a book that was left part-read:"
 msgstr "När en delvis läst bok öppnas:"
@@ -2179,7 +2173,7 @@ msgstr ""
 "Vad MComix svarar på den här frågan i stället för att ställa den. Det är "
 "detta som frågans ruta \"Fråga inte igen\" ställer in."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "Automatisk detektering (standard)"
 
 msgid "Follow the system"
@@ -2358,7 +2352,7 @@ msgstr ""
 "bläddrar bakåt och den högra framåt; den mittersta tredjedelen växlar "
 "helskärmsläge. I mangaläge byter vänster och höger plats."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "En ZIP, där det är en; andra genom Spara som"
 
 #
@@ -2596,7 +2590,7 @@ msgstr "Ägare"
 msgid "No entries found"
 msgstr "Inga poster hittades"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "_Töm lista"
 
 msgid "S_wap the names"
@@ -2730,7 +2724,7 @@ msgstr "Gör även de övriga sidorna mindre utan förlust"
 
 #
 # File: src/library.py, line: 910
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "_Hitta böcker"
 
 #, python-format
@@ -2800,7 +2794,7 @@ msgstr ""
 "utrymme tills den töms. Att ta bort dem permanent frigör deras utrymme "
 "allteftersom varje bok skrivs."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "_Ta bort originalen permanent"
 
 #
@@ -3605,7 +3599,7 @@ msgstr ""
 "förlustfri WebP, och varje JPEG-sida optimerad utan förlust. Vissa andra "
 "serieläsare kan inte visa WebP-sidor."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "_Gör mindre"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3690,10 +3684,10 @@ msgid_plural "About %d minutes left"
 msgstr[0] "Ungefär %d minut kvar"
 msgstr[1] "Ungefär %d minuter kvar"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "_Spara loggen…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "Samla böcker med _fel"
 
 msgid "Save the log as"
@@ -4054,7 +4048,7 @@ msgstr[1] "%d böcker kunde inte kontrolleras: se loggen."
 
 #
 # File: src/library.py, line: 495
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "_Markera i biblioteket"
 
 #, python-format
@@ -4240,7 +4234,7 @@ msgstr "Deras filer stannar där de är."
 msgid "Stopped before all the books were compared."
 msgstr "Stoppad innan alla böcker jämförts."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "Lägg alla i en samling"
 
 msgid "No copies found."
@@ -4252,7 +4246,7 @@ msgid_plural "%d groups of copies found."
 msgstr[0] "%d grupp av kopior hittades."
 msgstr[1] "%d grupper av kopior hittades."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "Kryssa i _rekommenderade"
 
 msgid ""
@@ -4262,7 +4256,7 @@ msgstr ""
 "Kryssar i varje kopia utom den som ska behållas. En grupp vars kryss ändrats "
 "för hand får tillbaka de kryss den fick."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "Kryssa _ur alla"
 
 msgid "the copy to keep"
@@ -4308,7 +4302,7 @@ msgstr "Böckerna låg i:"
 msgid "They are now in:"
 msgstr "De ligger nu i:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "Välj en katalog"
 
 #, python-format
@@ -4430,6 +4424,9 @@ msgstr "_Inkludera"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "_Flytta till papperskorgen"
 
 #~ msgid "Do not ask again."
 #~ msgstr "Fråga inte igen."

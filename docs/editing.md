@@ -52,12 +52,12 @@ The archive on disk is untouched until the changes are written.
 - "Undo" in the editor's row takes back the last change at one click, as CTRL+Z does; the arrow beside it holds "Undo all" and "Redo", the second the same as CTRL+Y and CTRL+SHIFT+Z. The two lists' right-click menus have all three. "Undo all" takes back every change to the book that can be undone; Redo makes them again. When changes made before the editor opened, in the main window or in the editor open before, would go too, it asks first, and says how many there are. Undo and "Undo all" are greyed while there is nothing to take back, Redo while nothing taken back can be made again, here and in the main window's Edit menu.
 - A change made in the editor is a change to the book, as one made in the main window is: nothing is written until it is saved, Undo in the main window takes it back ("Edit → Undo all" takes back every change to the pages at once), and leaving the book offers to write it. After a reordering or a removal the main window stays on the page it showed, at its new place, or, where that page was removed, on the page after it; the pages picked out there stay picked out.
 - "Save", at the end of the row, writes the changes over the book's own archive, as "File → Save" does; it is greyed while there is nothing to write.
-- "Save As…" writes pages and comment files as a new archive. The book it was made from stays, except under "Always a ZIP" (below). Saved over the book itself, it is what the main window shows from then on, with no page picked out, and a change the window had not written is not offered again.
+- "Save as…" writes pages and comment files as a new archive. The book it was made from stays, except under "Always a ZIP" (below). Saved over the book itself, it is what the main window shows from then on, with no page picked out, and a change the window had not written is not offered again.
 - "Close" and Escape leave the editor without a question: nothing is written, and the book keeps the changes made in it.
 - While the editor is open, what would act on the page under it waits, in the menus and by its key: turning, scrolling, rotating and flipping it, Back and Forward, its right-click menu, "Copy", "Save page as…", "Print…", "Delete", "Move to", the lens, zoom and "Invert image colours". So do "Rename archive…" and "Free up space", which would rename or rewrite the archive under the editor's changes. The book's "Properties", comments, "Open with" and "Open containing folder" stay, and the main window's other keys work as usual, such as F11 or CTRL+Q. "Edit → Undo", "Undo all" and "Redo" are the editor's own, and "Undo all" asks first as the editor's does.
 - The editor's keys for undoing, renaming (F2), removing (Delete), copying (CTRL+C) and saving a page (CTRL+SHIFT+S) are the main window's keys for "Undo", "Redo", "Rename page…", "Delete", "Copy page" and "Save page as…": a key given one of those in Preferences works in the editor too, and the editor's menus show it.
 - A double-click on a page, with the left button and no CTRL, SHIFT or ALT held, shows that page in the main window and leaves the editor as "Close" does. Enter does the same to the page with the keyboard focus, with no CTRL, SHIFT or ALT held. A drag from a page leaves the editor where it is.
-- The editor closes with its book. A book holding changes that no archive holds is asked about first: a ZIP's write offer, under "Writing the changes", or for a folder, "Close the book with changes that are not saved?", where "Go on editing" keeps the book open and "Close the book" lets it go with its changes. A folder is not asked about once its pages are as they were opened, or as "Save As" last wrote them.
+- The editor closes with its book. A book holding changes that no archive holds is asked about first: a ZIP's write offer, under "Writing the changes", or for a folder, "Close the book with changes that are not saved?", where "Go on editing" keeps the book open and "Close the book" lets it go with its changes. A folder is not asked about once its pages are as they were opened, or as "Save as" last wrote them.
 
 ## Writing the changes
 
@@ -114,7 +114,7 @@ Other formats | Left as they are.
 
 With "Keep the original dates when saving an archive", the saved file gets the modification and access dates of the archive it was made from, instead of the time of saving.
 
-- This also holds for "Save As" in the archive editor and for the library's commands that write books again.
+- This also holds for "Save as" in the archive editor and for the library's commands that write books again.
 - A book made from a folder of images has no original archive, and gets the time of saving.
 - The date a file was created is not kept.
 - Backup and sync programs that look only at a file's size and date may miss a book saved this way.
@@ -126,7 +126,7 @@ With "Keep the original dates when saving an archive", the saved file gets the m
 
 "Save an edited archive as" | A book other than a ZIP is saved as
 ----------------------------|-------------------------------------
-"A ZIP, where it is one; others through Save As" (the default) | A new file through "Save As". Only a ZIP is written over itself.
+"A ZIP, where it is one; others through Save as" (the default) | A new file through "Save as". Only a ZIP is written over itself.
 "The format it was opened in" | Its own format where MComix can: ZIP and tar always, 7z with the `7z` program, RAR with `rar`. `unrar` cannot write RAR, and a PDF is never written; those are saved as a ZIP.
 "Always a ZIP, replacing other formats" | A ZIP that takes its place.
 
@@ -143,9 +143,9 @@ A RAR, 7z, tar or LHA book is written as a ZIP when its changes are saved: Book.
 - A book whose new name another file holds is not saved, and MComix says so.
 - A RAR in volumes, and a book reached through a symbolic link, are saved as before.
 
-### Save As in the archive editor
+### Save as in the archive editor
 
-- "Save As" writes a ZIP and offers the name it takes as one: a ZIP keeps its own name, Book.cbr is offered as Book.cbz, Book.rar as Book.zip.
+- "Save as" writes a ZIP and offers the name it takes as one: a ZIP keeps its own name, Book.cbr is offered as Book.cbz, Book.rar as Book.zip.
 - Saved under that name, where no file has it, the ZIP replaces the book, as a save from the window does.
 - Under any other name the book stays.
 - The library's "Repack as ZIP…" does the same for books without changes: see [Repack as ZIP…](free-up-space.md#repack-as-zip).

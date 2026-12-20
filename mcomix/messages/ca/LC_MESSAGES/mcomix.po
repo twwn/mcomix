@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -112,7 +112,7 @@ msgid ""
 msgstr ""
 "S'esborraran tots els marcadors desats. Esteu segur que voleu continuar?"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "Edició dels marcadors"
 
 #
@@ -248,7 +248,7 @@ msgstr "_Enganxa"
 msgid "Import…"
 msgstr "Importa…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "Seleccion_a-ho tot"
 
 msgid "_Undo"
@@ -269,7 +269,7 @@ msgid "_Close"
 msgstr "Tan_ca"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "_Anomena i desa…"
 
 msgctxt "archive editor"
@@ -528,7 +528,7 @@ msgstr "Voleu suprimir «%s»?"
 msgid "The file is moved to the trash."
 msgstr "El fitxer es mou a la paperera."
 
-msgid "_Move to Trash"
+msgid "Move to _trash"
 msgstr "_Mou a la paperera"
 
 msgid "It does not go to the trash and cannot be restored."
@@ -553,7 +553,7 @@ msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "Voleu suprimir-lo definitivament? No es podrà recuperar."
 msgstr[1] "Voleu suprimir-los definitivament? No es podran recuperar."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "_Suprimeix definitivament"
 
 #, python-format
@@ -1198,9 +1198,6 @@ msgstr "Inversió dels colors de la imatge"
 msgid "Add bookmark"
 msgstr "Afegeix un marcador"
 
-msgid "Edit bookmarks"
-msgstr "Edició dels marcadors"
-
 msgid "Remove bookmark"
 msgstr "Suprimeix el marcador"
 
@@ -1303,9 +1300,6 @@ msgstr "C_rea"
 
 msgid "_Unlock"
 msgstr "_Desbloqueja"
-
-msgid "Move to _trash"
-msgstr "_Mou a la paperera"
 
 msgid "Opening a book that was left part-read:"
 msgstr "En obrir un llibre llegit a mitges:"
@@ -2173,7 +2167,7 @@ msgstr ""
 "el que estableix la casella «No ho tornis a preguntar.» de la pregunta "
 "mateixa."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "Detecta automàticament (predeterminat)"
 
 msgid "Follow the system"
@@ -2353,7 +2347,7 @@ msgstr ""
 "de la pàgina tira enrere i el dret endavant; el terç del mig entra o surt de "
 "la pantalla completa. En mode manga, l'esquerra i la dreta s'intercanvien."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "Un ZIP, si ja ho és; els altres amb Desa com a"
 
 #
@@ -2595,7 +2589,7 @@ msgstr "Propietari"
 msgid "No entries found"
 msgstr "No s'ha trobat cap entrada"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "_Neteja la llista"
 
 msgid "S_wap the names"
@@ -2728,7 +2722,7 @@ msgstr "Fes també les altres pàgines més petites sense pèrdua"
 
 #
 # File: src/library.py, line: 910
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "_Troba llibres"
 
 #, python-format
@@ -2802,7 +2796,7 @@ msgstr ""
 "es buidi. Suprimir-los definitivament allibera el seu espai a mesura que "
 "s'escriu cada llibre."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "_Suprimeix els originals definitivament"
 
 #
@@ -3605,7 +3599,7 @@ msgstr ""
 "com a WebP sense pèrdua, i cada pàgina JPEG, optimitzada sense pèrdua. "
 "Alguns altres lectors de còmics no poden mostrar pàgines WebP."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "_Fes-les més petites"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3690,10 +3684,10 @@ msgid_plural "About %d minutes left"
 msgstr[0] "Queda %d minut aproximadament"
 msgstr[1] "Queden %d minuts aproximadament"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "_Desa el registre…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "Recull els llibres amb _errors"
 
 msgid "Save the log as"
@@ -4047,7 +4041,7 @@ msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "No s'ha pogut comprovar %d llibre: vegeu el registre."
 msgstr[1] "No s'han pogut comprovar %d llibres: vegeu el registre."
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "_Selecciona a la biblioteca"
 
 #
@@ -4238,7 +4232,7 @@ msgstr "Els fitxers es queden on són."
 msgid "Stopped before all the books were compared."
 msgstr "S'ha aturat abans de comparar tots els llibres."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "Posa-ho tot en una col·lecció"
 
 msgid "No copies found."
@@ -4250,7 +4244,7 @@ msgid_plural "%d groups of copies found."
 msgstr[0] "S'ha trobat %d grup de còpies."
 msgstr[1] "S'han trobat %d grups de còpies."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "Marca els _recomanats"
 
 msgid ""
@@ -4260,7 +4254,7 @@ msgstr ""
 "Marca totes les còpies excepte la que cal conservar. Un grup amb marques "
 "canviades a mà recupera les marques que se li van donar."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "_Desmarca-ho tot"
 
 msgid "the copy to keep"
@@ -4307,7 +4301,7 @@ msgstr "Els llibres eren a:"
 msgid "They are now in:"
 msgstr "Ara són a:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "Selecciona una carpeta"
 
 #, python-format
@@ -4431,6 +4425,9 @@ msgstr "_Inclou"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "_Mou a la paperera"
 
 #~ msgid "Do not ask again."
 #~ msgstr "No ho tornis a preguntar."

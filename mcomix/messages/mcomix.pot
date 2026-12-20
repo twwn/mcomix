@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -124,8 +124,8 @@ msgid ""
 "All stored bookmarks will be removed. Are you sure that you want to continue?"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:30
-msgid "Edit Bookmarks"
+#: mcomix/bookmark_dialog.py:30 mcomix/keybindings.py:190
+msgid "Edit bookmarks"
 msgstr ""
 
 #: mcomix/bookmark_dialog.py:32 mcomix/bookmark_menu.py:44
@@ -276,7 +276,7 @@ msgid "Import…"
 msgstr ""
 
 #: mcomix/edit_image_area.py:206
-msgid "Select _All"
+msgid "Select _all"
 msgstr ""
 
 #: mcomix/edit_menus.py:36 mcomix/ui.py:677
@@ -303,7 +303,7 @@ msgstr ""
 
 #: mcomix/edit_panel.py:121
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr ""
 
 #: mcomix/edit_panel.py:126
@@ -590,8 +590,8 @@ msgstr ""
 msgid "The file is moved to the trash."
 msgstr ""
 
-#: mcomix/file_actions.py:1838
-msgid "_Move to Trash"
+#: mcomix/file_actions.py:1838 mcomix/message_dialog.py:79
+msgid "Move to _trash"
 msgstr ""
 
 #: mcomix/file_actions.py:1868 mcomix/library/book_area.py:1709
@@ -622,7 +622,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: mcomix/file_actions.py:2023
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr ""
 
 #: mcomix/file_actions.py:2046
@@ -1378,10 +1378,6 @@ msgstr ""
 msgid "Add bookmark"
 msgstr ""
 
-#: mcomix/keybindings.py:190
-msgid "Edit bookmarks"
-msgstr ""
-
 #: mcomix/keybindings.py:191
 msgid "Remove bookmark"
 msgstr ""
@@ -1504,10 +1500,6 @@ msgstr ""
 
 #: mcomix/message_dialog.py:77
 msgid "_Unlock"
-msgstr ""
-
-#: mcomix/message_dialog.py:79
-msgid "Move to _trash"
 msgstr ""
 
 #: mcomix/message_dialog.py:122
@@ -2381,7 +2373,7 @@ msgid ""
 msgstr ""
 
 #: mcomix/preferences_dialog.py:722
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr ""
 
 #: mcomix/preferences_dialog.py:764
@@ -2572,7 +2564,7 @@ msgid ""
 msgstr ""
 
 #: mcomix/preferences_dialog.py:1013
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr ""
 
 #: mcomix/preferences_dialog.py:1015
@@ -2837,7 +2829,7 @@ msgid "No entries found"
 msgstr ""
 
 #: mcomix/recent.py:184
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr ""
 
 #: mcomix/rename_dialog.py:124
@@ -2994,7 +2986,7 @@ msgid "Also make the other pages smaller without loss"
 msgstr ""
 
 #: mcomix/shrink_dialog.py:167
-msgid "_Find Books"
+msgid "_Find books"
 msgstr ""
 
 #: mcomix/shrink_dialog.py:183
@@ -3072,7 +3064,7 @@ msgid ""
 msgstr ""
 
 #: mcomix/shrink_dialog.py:429
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr ""
 
 #: mcomix/slideshow.py:90
@@ -3916,7 +3908,7 @@ msgid ""
 msgstr ""
 
 #: mcomix/webp_dialog.py:144
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr ""
 
 #: mcomix/webp_dialog.py:148
@@ -4017,11 +4009,11 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: mcomix/webp_dialog.py:598
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr ""
 
 #: mcomix/webp_dialog.py:600
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr ""
 
 #: mcomix/webp_dialog.py:646
@@ -4433,7 +4425,7 @@ msgstr[1] ""
 
 #: mcomix/library/book_check_dialog.py:170
 #: mcomix/library/duplicates_dialog.py:431
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr ""
 
 #: mcomix/library/book_check_dialog.py:181
@@ -4621,7 +4613,7 @@ msgid "Stopped before all the books were compared."
 msgstr ""
 
 #: mcomix/library/duplicates_dialog.py:433
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr ""
 
 #: mcomix/library/duplicates_dialog.py:453
@@ -4636,7 +4628,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: mcomix/library/duplicates_dialog.py:485
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr ""
 
 #: mcomix/library/duplicates_dialog.py:487
@@ -4646,7 +4638,7 @@ msgid ""
 msgstr ""
 
 #: mcomix/library/duplicates_dialog.py:491
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr ""
 
 #: mcomix/library/duplicates_dialog.py:563
@@ -4694,7 +4686,7 @@ msgstr ""
 
 #: mcomix/library/relocate_dialog.py:76 mcomix/library/relocate_dialog.py:77
 #: mcomix/library/relocate_dialog.py:120
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr ""
 
 #: mcomix/library/view.py:130

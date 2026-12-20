@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -105,7 +105,7 @@ msgid ""
 "All stored bookmarks will be removed. Are you sure that you want to continue?"
 msgstr "כל הסימניות השמורות יוסרו. האם עדיין ברצונך להמשיך?"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "עריכת סימניות"
 
 msgid "C_lear bookmarks…"
@@ -216,7 +216,7 @@ msgstr "ה_דבקה"
 msgid "Import…"
 msgstr "ייבוא…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "בחירת ה_כול"
 
 msgid "_Undo"
@@ -237,7 +237,7 @@ msgid "_Close"
 msgstr "ס_גירה"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "ש_מירה בשם…"
 
 msgctxt "archive editor"
@@ -456,7 +456,7 @@ msgstr "למחוק את \"%s\"?"
 msgid "The file is moved to the trash."
 msgstr "הקובץ יועבר לאשפה."
 
-msgid "_Move to Trash"
+msgid "Move to _trash"
 msgstr "ה_עברה לאשפה"
 
 msgid "It does not go to the trash and cannot be restored."
@@ -481,7 +481,7 @@ msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "למחוק אותו לצמיתות במקום זאת? לא ניתן יהיה לשחזר אותו."
 msgstr[1] "למחוק אותם לצמיתות במקום זאת? לא ניתן יהיה לשחזר אותם."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "מחיקה _לצמיתות"
 
 #, python-format
@@ -1008,9 +1008,6 @@ msgstr "היפוך צבעי התמונה"
 msgid "Add bookmark"
 msgstr "הוסף סימנייה"
 
-msgid "Edit bookmarks"
-msgstr "עריכת סימניות"
-
 msgid "Remove bookmark"
 msgstr "הסרת הסימנייה"
 
@@ -1108,9 +1105,6 @@ msgstr "_יצירה"
 
 msgid "_Unlock"
 msgstr "_שחרור נעילה"
-
-msgid "Move to _trash"
-msgstr "ה_עברה לאשפה"
 
 msgid "Opening a book that was left part-read:"
 msgstr "בעת פתיחת חוברת שנקראה למחצה:"
@@ -1867,7 +1861,7 @@ msgstr ""
 "מה ש־MComix עונה על שאלה זו במקום לשאול אותה. זה מה שתיבת הסימון \"אל תשאל "
 "אותי שנית.\" שבשאלה קובעת."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "איתור אוטומטי (משתמט)"
 
 msgid "Follow the system"
@@ -2037,7 +2031,7 @@ msgstr ""
 "והימני מתקדם; השליש האמצעי נכנס למסך מלא או יוצא ממנו. במצב מנגה שמאל וימין "
 "מתחלפים."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "ZIP, כשהוא כזה; האחרים דרך שמירה בשם"
 
 msgid "The format it was opened in"
@@ -2262,7 +2256,7 @@ msgstr "בעלים"
 msgid "No entries found"
 msgstr "לא נמצאו רשומות"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "_פינוי הרשימה"
 
 msgid "S_wap the names"
@@ -2387,7 +2381,7 @@ msgstr "חיסכון מזערי ל_סימון ספר, באחוזים:"
 msgid "Also make the other pages smaller without loss"
 msgstr "גם להקטין את שאר הדפים ללא אובדן"
 
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "_חיפוש ספרים"
 
 #, python-format
@@ -2453,7 +2447,7 @@ msgstr ""
 "שהיו נשארים באשפה ותופסים את מקומם עד שתרוקן. מחיקתם לצמיתות משחררת את מקומם "
 "עם כתיבת כל ספר."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "מחיקת המקוריים _לצמיתות"
 
 msgid "Stop slideshow"
@@ -3112,7 +3106,7 @@ msgstr ""
 "עמוד JPEG ממוטב ללא אובדן. חלק מקוראי הקומיקס האחרים אינם יכולים להציג עמודי "
 "WebP."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "_הקטנה"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3195,10 +3189,10 @@ msgid_plural "About %d minutes left"
 msgstr[0] "נותרה כ־%d דקה"
 msgstr[1] "נותרו כ־%d דקות"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "_שמירת היומן…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "_איסוף חוברות עם שגיאות"
 
 msgid "Save the log as"
@@ -3523,7 +3517,7 @@ msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "לא ניתן היה לבדוק ספר %d: ראו ביומן."
 msgstr[1] "לא ניתן היה לבדוק %d ספרים: ראו ביומן."
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "_בחירה בספרייה"
 
 #, python-format
@@ -3682,7 +3676,7 @@ msgstr "הקבצים שלהם נשארים במקומם."
 msgid "Stopped before all the books were compared."
 msgstr "נעצר לפני שכל הספרים הושוו."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "הכנס הכול לאוסף"
 
 msgid "No copies found."
@@ -3694,7 +3688,7 @@ msgid_plural "%d groups of copies found."
 msgstr[0] "נמצאה קבוצת עותקים %d."
 msgstr[1] "נמצאו %d קבוצות עותקים."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "סימון ה_מומלצים"
 
 msgid ""
@@ -3704,7 +3698,7 @@ msgstr ""
 "מסמן כל עותק מלבד זה שיש לשמור. קבוצה שסימוניה שונו ביד מקבלת בחזרה את "
 "הסימונים שניתנו לה."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "ה_סרת כל הסימונים"
 
 msgid "the copy to keep"
@@ -3748,7 +3742,7 @@ msgstr "החוברות היו במדור:"
 msgid "They are now in:"
 msgstr "כעת הן במדור:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "בחירת מדור"
 
 #, python-format
@@ -3867,6 +3861,9 @@ msgstr "_כלול"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "ה_עברה לאשפה"
 
 #~ msgid "Do not ask again."
 #~ msgstr "אל תשאל אותי שנית."

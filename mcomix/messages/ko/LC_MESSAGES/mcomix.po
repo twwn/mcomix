@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -101,7 +101,7 @@ msgid ""
 "All stored bookmarks will be removed. Are you sure that you want to continue?"
 msgstr "저장된 책갈피가 모두 제거됩니다. 계속하시겠습니까?"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "책갈피 편집"
 
 msgid "C_lear bookmarks…"
@@ -209,7 +209,7 @@ msgstr "붙여넣기(_P)"
 msgid "Import…"
 msgstr "가져오기…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "모두 선택(_A)"
 
 msgid "_Undo"
@@ -230,7 +230,7 @@ msgid "_Close"
 msgstr "닫기(_C)"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "다른 이름으로 저장(_A)…"
 
 msgctxt "archive editor"
@@ -448,7 +448,7 @@ msgstr "\"%s\"을(를) 삭제합니까?"
 msgid "The file is moved to the trash."
 msgstr "파일을 휴지통으로 옮깁니다."
 
-msgid "_Move to Trash"
+msgid "Move to _trash"
 msgstr "휴지통으로 옮기기(_M)"
 
 msgid "It does not go to the trash and cannot be restored."
@@ -471,7 +471,7 @@ msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "대신 영구히 삭제합니까? 복원할 수 없습니다."
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "영구히 삭제(_D)"
 
 #, python-format
@@ -989,9 +989,6 @@ msgstr "이미지 색 반전"
 msgid "Add bookmark"
 msgstr "책갈피 추가"
 
-msgid "Edit bookmarks"
-msgstr "책갈피 편집"
-
 msgid "Remove bookmark"
 msgstr "책갈피 제거"
 
@@ -1088,9 +1085,6 @@ msgstr "만들기(_N)"
 
 msgid "_Unlock"
 msgstr "잠금 해제(_U)"
-
-msgid "Move to _trash"
-msgstr "휴지통으로 옮기기(_M)"
 
 msgid "Opening a book that was left part-read:"
 msgstr "읽다 만 책을 열 때:"
@@ -1846,7 +1840,7 @@ msgstr ""
 "MComix가 묻는 대신 이 질문에 대신 내놓는 답입니다. 질문 창의 \"더 이상 묻지 "
 "않음\" 체크 상자가 설정하는 값입니다."
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "자동 감지(디폴트)"
 
 msgid "Follow the system"
@@ -2019,7 +2013,7 @@ msgstr ""
 "은 뒤로, 오른쪽은 앞으로 넘기고, 가운데 삼분의 일은 전체화면을 켜거나 끕니"
 "다. 만화 모드에서는 왼쪽과 오른쪽이 바뀝니다."
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "ZIP이면 ZIP으로, 나머지는 다른 이름으로 저장으로"
 
 msgid "The format it was opened in"
@@ -2237,7 +2231,7 @@ msgstr "소유자"
 msgid "No entries found"
 msgstr "항목이 없습니다"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "목록 지우기(_C)"
 
 msgid "S_wap the names"
@@ -2364,7 +2358,7 @@ msgstr "책을 선택할 최소 절감률(퍼센트)(_L):"
 msgid "Also make the other pages smaller without loss"
 msgstr "다른 페이지도 무손실로 줄이기"
 
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "책 찾기(_F)"
 
 #, python-format
@@ -2426,7 +2420,7 @@ msgstr ""
 "원래 책은 휴지통에 남아 비울 때까지 공간을 차지합니다. 대신 영구히 삭제하면 "
 "책을 쓸 때마다 그 공간이 비워집니다."
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "원본을 영구히 삭제(_D)"
 
 msgid "Stop slideshow"
@@ -3081,7 +3075,7 @@ msgstr ""
 "이지는 손실 없이 최적화됩니다. 일부 다른 만화 뷰어는 WebP 페이지를 표시하지 "
 "못합니다."
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "줄이기(_S)"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3157,10 +3151,10 @@ msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "약 %d분 남음"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "로그 저장(_S)…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "오류가 있는 책 모으기(_E)"
 
 msgid "Save the log as"
@@ -3476,7 +3470,7 @@ msgid "%d book could not be checked: see the log."
 msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "책 %d권을 확인할 수 없었습니다: 로그를 보십시오."
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "라이브러리에서 선택(_S)"
 
 #, python-format
@@ -3624,7 +3618,7 @@ msgstr "파일은 그대로 남습니다."
 msgid "Stopped before all the books were compared."
 msgstr "모든 책을 비교하기 전에 중지되었습니다."
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "모두 모음집에 넣기"
 
 msgid "No copies found."
@@ -3635,7 +3629,7 @@ msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
 msgstr[0] "사본 묶음 %d개를 찾았습니다."
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "권장 항목 체크(_R)"
 
 msgid ""
@@ -3645,7 +3639,7 @@ msgstr ""
 "남길 사본을 제외한 모든 사본을 체크합니다. 손으로 체크를 바꾼 그룹은 그때 준 "
 "체크를 되돌려 받습니다."
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "모두 체크 해제(_U)"
 
 msgid "the copy to keep"
@@ -3686,7 +3680,7 @@ msgstr "책이 있던 곳:"
 msgid "They are now in:"
 msgstr "지금 있는 곳:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "디렉토리 선택"
 
 #, python-format
@@ -3804,6 +3798,9 @@ msgstr "포함(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "휴지통으로 옮기기(_M)"
 
 #~ msgid "Do not ask again."
 #~ msgstr "더 이상 묻지 않음."

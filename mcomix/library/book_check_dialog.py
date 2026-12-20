@@ -167,7 +167,7 @@ class BookCheckDialog(WorkDialog):
             stop.set_use_underline(True)
             self.set_response_sensitive(Response.CANCEL, True)
             if self.found:
-                self.add_button(_('_Select in Library'), _SELECT, before=stop)
+                self.add_button(_('_Select in library'), _SELECT, before=stop)
         return GLib.SOURCE_REMOVE
 
     @staticmethod

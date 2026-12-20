@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -110,7 +110,7 @@ msgid ""
 "All stored bookmarks will be removed. Are you sure that you want to continue?"
 msgstr "所有保存的书签将会被删除。您确定要这么做吗？"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "编辑书签"
 
 #
@@ -222,7 +222,7 @@ msgstr "粘贴(_P)"
 msgid "Import…"
 msgstr "导入…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "全选(_A)"
 
 msgid "_Undo"
@@ -243,7 +243,7 @@ msgid "_Close"
 msgstr "关闭(_C)"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "另存为(_A)…"
 
 msgctxt "archive editor"
@@ -458,7 +458,7 @@ msgstr "确定删除 %s ？"
 msgid "The file is moved to the trash."
 msgstr "文件将被移动到回收站。"
 
-msgid "_Move to Trash"
+msgid "Move to _trash"
 msgstr "移动到回收站(_M)"
 
 msgid "It does not go to the trash and cannot be restored."
@@ -481,7 +481,7 @@ msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "改为永久删除吗？删除后无法恢复。"
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "永久删除(_D)"
 
 #, python-format
@@ -999,9 +999,6 @@ msgstr "反转图像颜色"
 msgid "Add bookmark"
 msgstr "添加书签"
 
-msgid "Edit bookmarks"
-msgstr "编辑书签"
-
 msgid "Remove bookmark"
 msgstr "删除书签"
 
@@ -1098,9 +1095,6 @@ msgstr "创建(_N)"
 
 msgid "_Unlock"
 msgstr "解锁(_U)"
-
-msgid "Move to _trash"
-msgstr "移动到回收站(_M)"
 
 msgid "Opening a book that was left part-read:"
 msgstr "打开一本读了一半的书时："
@@ -1817,7 +1811,7 @@ msgid ""
 msgstr ""
 "MComix 用来代替询问的回答。这正是提问上的“不再询问”复选框所设置的内容。"
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "自动侦测(默认)"
 
 msgid "Follow the system"
@@ -1974,7 +1968,7 @@ msgstr ""
 "配合“左键单击翻页”：页面左半或左三分之一后退，右侧前进；中间三分之一进入或退"
 "出全屏。漫画模式下左右互换。"
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "原本是 ZIP 则存为 ZIP；其他格式通过“另存为”"
 
 msgid "The format it was opened in"
@@ -2190,7 +2184,7 @@ msgstr "拥有者"
 msgid "No entries found"
 msgstr "未找到条目"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "清除列表(_C)"
 
 msgid "S_wap the names"
@@ -2314,7 +2308,7 @@ msgstr "勾选书籍所需的最低节省比例（百分比）(_L)："
 msgid "Also make the other pages smaller without loss"
 msgstr "同时无损缩小其他页面"
 
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "查找书籍(_F)"
 
 #, python-format
@@ -2374,7 +2368,7 @@ msgstr ""
 "缩小后的书在磁盘上约占 %(needed)s，而可用空间为 %(free)s：原来的书留在回收站"
 "中，清空之前仍占用空间。改为永久删除则每写入一本书就释放其空间。"
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "永久删除原书(_D)"
 
 msgid "Stop slideshow"
@@ -3023,7 +3017,7 @@ msgstr ""
 "每本书都会重新写入：更小的 PNG 或 GIF 页面存为无损 WebP，JPEG 页面无损优化。"
 "有些其他漫画阅读器无法显示 WebP 页面。"
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "缩小(_S)"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3097,10 +3091,10 @@ msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "大约还剩 %d 分钟"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "保存日志(_S)…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "收集有错误的书籍(_E)"
 
 msgid "Save the log as"
@@ -3413,7 +3407,7 @@ msgid "%d book could not be checked: see the log."
 msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "%d 本书无法检查：请查看日志。"
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "在收藏库中选择(_S)"
 
 #, python-format
@@ -3556,7 +3550,7 @@ msgstr "文件仍保留在原处。"
 msgid "Stopped before all the books were compared."
 msgstr "在比较完所有书之前已停止。"
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "全部放入一个收藏"
 
 msgid "No copies found."
@@ -3567,7 +3561,7 @@ msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
 msgstr[0] "找到 %d 组副本。"
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "勾选推荐项(_R)"
 
 msgid ""
@@ -3576,7 +3570,7 @@ msgid ""
 msgstr ""
 "勾选除要保留的副本以外的所有副本。勾选被手动更改过的组会恢复手动给出的勾选。"
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "全部取消勾选(_U)"
 
 msgid "the copy to keep"
@@ -3617,7 +3611,7 @@ msgstr "这些书原来位于："
 msgid "They are now in:"
 msgstr "现在位于："
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "选择目录"
 
 #, python-format
@@ -3732,6 +3726,9 @@ msgstr "包含(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "当打开收藏库时自动扫描新书(_O)"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "移动到回收站(_M)"
 
 #~ msgid "Do not ask again."
 #~ msgstr "不再询问。"

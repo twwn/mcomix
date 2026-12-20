@@ -164,7 +164,7 @@ class ShrinkDialog(WorkDialog):
         widgets.pack(self.get_content_area(), box, True, True, 0)
 
         self.add_buttons(_('_Cancel'), Response.CANCEL,
-                         _('_Find Books'), _FIND)
+                         _('_Find books'), _FIND)
         self.set_default_response(_FIND)
         self.set_visible(True)
 
@@ -426,7 +426,7 @@ class ShrinkDialog(WorkDialog):
                              'free': GLib.format_size(free)})
         dialog.add_confirmation_buttons(
             _('_Cancel'), Response.CANCEL,
-            _('_Delete Originals Permanently'), Response.OK)
+            _('_Delete originals permanently'), Response.OK)
 
         def answered(response: int) -> None:
             if response == Response.OK:

@@ -53,13 +53,13 @@ The ticks can be changed.
 
 | Button | Does |
 |---|---|
-| "Untick All" | Clears every tick |
-| "Tick Recommended" | Ticks every copy but the one to keep again. A group whose ticks were changed by hand gets back the ticks given it, even after "Untick All". |
-| "Select in Library" | Closes the window, shows the library and selects the books ticked, to move them with the commands in [Library](library.md) |
-| "Put All in a Collection" | Puts every book listed, ticked or not, into the collection "Duplicates", made if there is none, to go through later |
+| "Untick all" | Clears every tick |
+| "Tick recommended" | Ticks every copy but the one to keep again. A group whose ticks were changed by hand gets back the ticks given it, even after "Untick all". |
+| "Select in library" | Closes the window, shows the library and selects the books ticked, to move them with the commands in [Library](library.md) |
+| "Put all in a collection" | Puts every book listed, ticked or not, into the collection "Duplicates", made if there is none, to go through later |
 | "Remove" | Opens a menu of removals for the books ticked, each asked first |
 
-Activating a book's row opens it in the window in the library's place, and the list stays open; "Select in Library" shows the library again.
+Activating a book's row opens it in the window in the library's place, and the list stays open; "Select in library" shows the library again.
 
 ### Remove the copies
 

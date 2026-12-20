@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:31+0100\n"
+"POT-Creation-Date: 2026-12-21 00:36+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -106,7 +106,7 @@ msgid ""
 "All stored bookmarks will be removed. Are you sure that you want to continue?"
 msgstr "保存されている全てのブックマークが削除されます。よろしいですか?"
 
-msgid "Edit Bookmarks"
+msgid "Edit bookmarks"
 msgstr "ブックマークの編集"
 
 msgid "C_lear bookmarks…"
@@ -214,7 +214,7 @@ msgstr "貼り付け(_P)"
 msgid "Import…"
 msgstr "インポート…"
 
-msgid "Select _All"
+msgid "Select _all"
 msgstr "すべて選択(_A)"
 
 msgid "_Undo"
@@ -235,7 +235,7 @@ msgid "_Close"
 msgstr "閉じる(_C)"
 
 msgctxt "archive editor"
-msgid "Save _As…"
+msgid "Save _as…"
 msgstr "別名で保存(_A)…"
 
 msgctxt "archive editor"
@@ -452,7 +452,7 @@ msgstr "\"%s\" を消去しますか?"
 msgid "The file is moved to the trash."
 msgstr "ファイルはゴミ箱へ移動されます。"
 
-msgid "_Move to Trash"
+msgid "Move to _trash"
 msgstr "ゴミ箱へ移動する(_M)"
 
 msgid "It does not go to the trash and cannot be restored."
@@ -475,7 +475,7 @@ msgid "Delete it permanently instead? It cannot be restored."
 msgid_plural "Delete them permanently instead? They cannot be restored."
 msgstr[0] "代わりに完全に削除しますか? 元に戻すことはできません。"
 
-msgid "_Delete Permanently"
+msgid "_Delete permanently"
 msgstr "完全に削除(_D)"
 
 #, python-format
@@ -993,9 +993,6 @@ msgstr "画像の色を反転"
 msgid "Add bookmark"
 msgstr "ブックマークに追加"
 
-msgid "Edit bookmarks"
-msgstr "ブックマークの編集"
-
 msgid "Remove bookmark"
 msgstr "ブックマークを削除"
 
@@ -1094,9 +1091,6 @@ msgstr "作成(_E)"
 
 msgid "_Unlock"
 msgstr "ロック解除(_U)"
-
-msgid "Move to _trash"
-msgstr "ゴミ箱へ移動する(_M)"
 
 msgid "Opening a book that was left part-read:"
 msgstr "読みかけの本を開くとき:"
@@ -1864,7 +1858,7 @@ msgstr ""
 "MComix がたずねる代わりにこの問い合わせに返す答えです。問い合わせの「再度聞か"
 "ない。」のチェックボックスが設定するものと同じです。"
 
-msgid "Auto-detect (Default)"
+msgid "Auto-detect (default)"
 msgstr "自動判別（デフォルト）"
 
 msgid "Follow the system"
@@ -2032,7 +2026,7 @@ msgstr ""
 "3 分の 1 で戻り、右側で進みます。中央の 3 分の 1 は全画面表示を切り替えます。"
 "漫画モードでは左右が入れ替わります。"
 
-msgid "A ZIP, where it is one; others through Save As"
+msgid "A ZIP, where it is one; others through Save as"
 msgstr "ZIP なら ZIP、それ以外は「名前を付けて保存」で"
 
 msgid "The format it was opened in"
@@ -2253,7 +2247,7 @@ msgstr "所有者"
 msgid "No entries found"
 msgstr "項目が見つかりません"
 
-msgid "_Clear List"
+msgid "_Clear list"
 msgstr "一覧のクリア(_C)"
 
 msgid "S_wap the names"
@@ -2388,7 +2382,7 @@ msgstr "書籍にチェックを付ける最小の削減率 (パーセント)(_L
 msgid "Also make the other pages smaller without loss"
 msgstr "ほかのページも劣化なしで小さくする"
 
-msgid "_Find Books"
+msgid "_Find books"
 msgstr "書籍を検索(_F)"
 
 #, python-format
@@ -2452,7 +2446,7 @@ msgstr ""
 "本はゴミ箱に残り、空にするまでその容量を使います。代わりに完全に削除すると、"
 "本を書き出すたびにその容量が空きます。"
 
-msgid "_Delete Originals Permanently"
+msgid "_Delete originals permanently"
 msgstr "元の本を完全に削除(_D)"
 
 msgid "Stop slideshow"
@@ -3109,7 +3103,7 @@ msgstr ""
 "各本を書き直します。小さくなる PNG・GIF ページは可逆 WebP に、JPEG ページは劣"
 "化なしで最適化されます。WebP ページを表示できないコミックリーダーもあります。"
 
-msgid "_Make Smaller"
+msgid "_Make smaller"
 msgstr "縮小(_S)"
 
 msgid "Also write books that have damaged files, leaving those files out"
@@ -3185,10 +3179,10 @@ msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] "残り約 %d 分"
 
-msgid "_Save Log…"
+msgid "_Save log…"
 msgstr "ログを保存(_S)…"
 
-msgid "Collect Books with _Errors"
+msgid "Collect books with _errors"
 msgstr "エラーのある本を集める(_E)"
 
 msgid "Save the log as"
@@ -3505,7 +3499,7 @@ msgid "%d book could not be checked: see the log."
 msgid_plural "%d books could not be checked: see the log."
 msgstr[0] "%d 冊の本を確認できませんでした。ログを参照してください。"
 
-msgid "_Select in Library"
+msgid "_Select in library"
 msgstr "ライブラリーで選択(_S)"
 
 #, python-format
@@ -3656,7 +3650,7 @@ msgstr "ファイルはそのまま残ります。"
 msgid "Stopped before all the books were compared."
 msgstr "すべての本を比較する前に停止しました。"
 
-msgid "Put All in a Collection"
+msgid "Put all in a collection"
 msgstr "すべてをコレクションに入れる"
 
 msgid "No copies found."
@@ -3667,7 +3661,7 @@ msgid "%d group of copies found."
 msgid_plural "%d groups of copies found."
 msgstr[0] "%d 組のコピーが見つかりました。"
 
-msgid "Tick _Recommended"
+msgid "Tick _recommended"
 msgstr "推奨をチェック(_R)"
 
 msgid ""
@@ -3677,7 +3671,7 @@ msgstr ""
 "残すコピー以外のすべてのコピーにチェックを付けます。手でチェックを変えたグ"
 "ループには、そのとき付けたチェックが戻ります。"
 
-msgid "_Untick All"
+msgid "_Untick all"
 msgstr "すべてのチェックを外す(_U)"
 
 msgid "the copy to keep"
@@ -3719,7 +3713,7 @@ msgstr "本の元の場所:"
 msgid "They are now in:"
 msgstr "現在の場所:"
 
-msgid "Select a Folder"
+msgid "Select a folder"
 msgstr "ディレクトリーを選択"
 
 #, python-format
@@ -3841,6 +3835,9 @@ msgstr "含める(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "ゴミ箱へ移動する(_M)"
 
 #~ msgid "Do not ask again."
 #~ msgstr "再度聞かない。"

@@ -73,8 +73,8 @@ class RelocateDialog(message_dialog.MessageDialog):
         self._old = self._folder_entry(grid, 0, _('The books were in:'))
         self._new = self._folder_entry(grid, 1, _('They are now in:'))
         browse = Gtk.Button.new_from_icon_name('folder-open-symbolic')
-        browse.set_tooltip_text(_('Select a Folder'))
-        widgets.name_for_screen_reader(browse, _('Select a Folder'))
+        browse.set_tooltip_text(_('Select a folder'))
+        widgets.name_for_screen_reader(browse, _('Select a folder'))
         browse.connect('clicked', self._browse)
         grid.attach(browse, 2, 1, 1, 1)
         self.get_content_area().append(grid)
@@ -117,7 +117,7 @@ class RelocateDialog(message_dialog.MessageDialog):
 
     def _browse(self, *args: object) -> None:
         """Pick the folder the books are in now from a file chooser."""
-        chooser = Gtk.FileDialog(modal=True, title=_('Select a Folder'))
+        chooser = Gtk.FileDialog(modal=True, title=_('Select a folder'))
         new = self.folders()[1]
         if os.path.isdir(new):
             chooser.set_initial_folder(Gio.File.new_for_path(new))
