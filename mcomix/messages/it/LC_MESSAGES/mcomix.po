@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -3356,8 +3356,8 @@ msgstr "Segna come _non letto"
 msgid "_Add…"
 msgstr "A_ggiungi…"
 
-msgid "Watch list…"
-msgstr "Watch list…"
+msgid "Watched folders…"
+msgstr "Cartelle sorvegliate…"
 
 msgid "R_ename"
 msgstr "Rino_mina"
@@ -3785,8 +3785,12 @@ msgstr "I libri che leggi vengono archiviati qui, in Recente."
 msgid "Add books and folders, or drop them here."
 msgstr "Aggiungi libri e cartelle, oppure trascinali qui."
 
-msgid "_Watch list…"
-msgstr "_Watch list…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "_Apri…"
+
+msgid "_Watched folders…"
+msgstr "Cartelle _sorvegliate…"
 
 msgctxt "reading state"
 msgid "All"
@@ -3842,8 +3846,8 @@ msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "Aggiunti %(count)d nuovi libri dalla directory '%(directory)s'."
 msgstr[1] "Aggiunti %(count)d nuovi libri dalla directory '%(directory)s'."
 
-msgid "Library watch list"
-msgstr "Lista delle collezioni da guardare"
+msgid "Watched folders"
+msgstr "Cartelle sorvegliate"
 
 msgid "_Scan now"
 msgstr "Cerca ade_sso"
@@ -3853,6 +3857,15 @@ msgstr "Con le sottodirectory"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"
+
+#~ msgid "Watch list…"
+#~ msgstr "Watch list…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "_Watch list…"
+
+#~ msgid "Library watch list"
+#~ msgstr "Lista delle collezioni da guardare"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "La libreria non contiene ancora libri."

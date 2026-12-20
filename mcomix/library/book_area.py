@@ -469,7 +469,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             ('add', _('_Add…'),
              lambda *args: file_chooser_library_dialog.open_library_filechooser_dialog(
                  self._library)),
-            ('watch-list', _('Watch list…'), self._open_watch_list),
+            ('watch-list', _('Watched folders…'), self._open_watch_list),
         ), (
             ('copy-to-clipboard', _('_Copy'), self._copy_selected),
             ('open-containing-folder', _('Open containing folder'),

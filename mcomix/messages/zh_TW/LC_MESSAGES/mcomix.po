@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -3155,8 +3155,8 @@ msgstr "標記為未讀(_N)"
 msgid "_Add…"
 msgstr "加入(_A)…"
 
-msgid "Watch list…"
-msgstr "觀看清單…"
+msgid "Watched folders…"
+msgstr "監視的目錄…"
 
 msgid "R_ename"
 msgstr "重新命名(_E)"
@@ -3551,8 +3551,12 @@ msgstr "讀過的書會存放在這裡，歸入最近開啟過的。"
 msgid "Add books and folders, or drop them here."
 msgstr "新增書籍和資料夾，或將它們拖放到此處。"
 
-msgid "_Watch list…"
-msgstr "觀看清單(_W)…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "開啟(_O)…"
+
+msgid "_Watched folders…"
+msgstr "監視的目錄(_W)…"
 
 msgctxt "reading state"
 msgid "All"
@@ -3604,8 +3608,8 @@ msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "已經從 %(directory)s 目錄新增 %(count)d 本新書了。"
 
-msgid "Library watch list"
-msgstr "書庫觀看清單"
+msgid "Watched folders"
+msgstr "監視的目錄"
 
 msgid "_Scan now"
 msgstr "立即掃描(_S)"
@@ -3615,6 +3619,15 @@ msgstr "含子目錄"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#~ msgid "Watch list…"
+#~ msgstr "觀看清單…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "觀看清單(_W)…"
+
+#~ msgid "Library watch list"
+#~ msgstr "書庫觀看清單"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "書庫中還沒有書。"

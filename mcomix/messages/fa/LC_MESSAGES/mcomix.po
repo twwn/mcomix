@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -3669,8 +3669,8 @@ msgstr "علامت‌گذاری به‌عنوان _نخوانده"
 msgid "_Add…"
 msgstr "_افزودن…"
 
-msgid "Watch list…"
-msgstr "فهرست پایش…"
+msgid "Watched folders…"
+msgstr "شاخه‌های زیر نظر…"
 
 msgid "R_ename"
 msgstr "_تغییر نام"
@@ -4127,8 +4127,12 @@ msgstr "کتاب‌هایی که می‌خوانید اینجا، در موار�
 msgid "Add books and folders, or drop them here."
 msgstr "کتاب‌ها و پوشه‌ها را بیفزایید یا اینجا رها کنید."
 
-msgid "_Watch list…"
-msgstr "فهرست _پایش…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "_باز کردن…"
+
+msgid "_Watched folders…"
+msgstr "شاخه‌های _زیر نظر…"
 
 msgctxt "reading state"
 msgid "All"
@@ -4185,8 +4189,8 @@ msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "%(count)d کتاب تازه از شاخهٔ «%(directory)s» افزوده شد."
 msgstr[1] "%(count)d کتاب تازه از شاخهٔ «%(directory)s» افزوده شد."
 
-msgid "Library watch list"
-msgstr "فهرست پایش کتاب‌خانه"
+msgid "Watched folders"
+msgstr "شاخه‌های زیر نظر"
 
 msgid "_Scan now"
 msgstr "_پویش کن"
@@ -4196,6 +4200,15 @@ msgstr "همراه با زیرشاخه‌ها"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "Watch list…"
+#~ msgstr "فهرست پایش…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "فهرست _پایش…"
+
+#~ msgid "Library watch list"
+#~ msgstr "فهرست پایش کتاب‌خانه"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "کتاب‌خانه هنوز کتابی ندارد."

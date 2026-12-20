@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -3765,8 +3765,8 @@ msgstr "Σήμα_νση ως μη αναγνωσμένο"
 msgid "_Add…"
 msgstr "_Προσθήκη…"
 
-msgid "Watch list…"
-msgstr "Λίστα παρακολούθησης…"
+msgid "Watched folders…"
+msgstr "Παρακολουθούμενοι κατάλογοι…"
 
 msgid "R_ename"
 msgstr "Μ_ετονομασία"
@@ -4233,8 +4233,12 @@ msgstr "Τα βιβλία που διαβάζετε τοποθετούνται �
 msgid "Add books and folders, or drop them here."
 msgstr "Προσθέστε βιβλία και φακέλους ή σύρετέ τα εδώ."
 
-msgid "_Watch list…"
-msgstr "_Λίστα παρακολούθησης…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "_Άνοιγμα…"
+
+msgid "_Watched folders…"
+msgstr "Παρακολουθούμενοι _κατάλογοι…"
 
 msgctxt "reading state"
 msgid "All"
@@ -4292,8 +4296,8 @@ msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "Προστέθηκαν %(count)d νέα βιβλία από τον κατάλογο «%(directory)s»."
 msgstr[1] "Προστέθηκαν %(count)d νέα βιβλία από τον κατάλογο «%(directory)s»."
 
-msgid "Library watch list"
-msgstr "Λίστα παρακολούθησης της βιβλιοθήκης"
+msgid "Watched folders"
+msgstr "Παρακολουθούμενοι κατάλογοι"
 
 msgid "_Scan now"
 msgstr "_Σάρωση τώρα"
@@ -4303,6 +4307,15 @@ msgstr "Με τους υποκαταλόγους"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid "Watch list…"
+#~ msgstr "Λίστα παρακολούθησης…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "_Λίστα παρακολούθησης…"
+
+#~ msgid "Library watch list"
+#~ msgstr "Λίστα παρακολούθησης της βιβλιοθήκης"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "Η βιβλιοθήκη δεν έχει ακόμη βιβλία."

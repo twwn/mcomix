@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -3379,8 +3379,8 @@ msgstr "Als u_ngelesen markieren"
 msgid "_Add…"
 msgstr "_Hinzufügen…"
 
-msgid "Watch list…"
-msgstr "Verzeichnisse…"
+msgid "Watched folders…"
+msgstr "Überwachte Verzeichnisse…"
 
 msgid "R_ename"
 msgstr "_Umbenennen"
@@ -3813,8 +3813,12 @@ msgstr "Gelesene Bücher werden hier unter Zuletzt geöffnet abgelegt."
 msgid "Add books and folders, or drop them here."
 msgstr "Bücher und Ordner hinzufügen oder hier ablegen."
 
-msgid "_Watch list…"
-msgstr "_Verzeichnisse…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "Ö_ffnen …"
+
+msgid "_Watched folders…"
+msgstr "Überwachte _Verzeichnisse…"
 
 msgctxt "reading state"
 msgid "All"
@@ -3876,7 +3880,7 @@ msgstr[1] ""
 "Es wurden %(count)d neue Bücher aus dem Verzeichnis '%(directory)s' "
 "hinzugefügt."
 
-msgid "Library watch list"
+msgid "Watched folders"
 msgstr "Überwachte Verzeichnisse"
 
 msgid "_Scan now"
@@ -3887,6 +3891,15 @@ msgstr "Mit Unterverzeichnissen"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Aut_omatisch nach Büchern suchen, wenn Bibliothek geöffnet wird"
+
+#~ msgid "Watch list…"
+#~ msgstr "Verzeichnisse…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "_Verzeichnisse…"
+
+#~ msgid "Library watch list"
+#~ msgstr "Überwachte Verzeichnisse"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "Die Bibliothek enthält noch keine Bücher."

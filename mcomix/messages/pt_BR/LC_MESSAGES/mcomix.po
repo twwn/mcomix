@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -3318,8 +3318,8 @@ msgstr "Definir como _não lido"
 msgid "_Add…"
 msgstr "_Adicionar…"
 
-msgid "Watch list…"
-msgstr "Lista de monitoramento…"
+msgid "Watched folders…"
+msgstr "Diretórios observados…"
 
 msgid "R_ename"
 msgstr "M_udar o nome"
@@ -3747,8 +3747,12 @@ msgstr "Os livros que você lê são guardados aqui, em Recentes."
 msgid "Add books and folders, or drop them here."
 msgstr "Adicione livros e pastas, ou solte-os aqui."
 
-msgid "_Watch list…"
-msgstr "Lista de _monitoramento…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "Abrir arq_uivo…"
+
+msgid "_Watched folders…"
+msgstr "_Diretórios observados…"
 
 msgctxt "reading state"
 msgid "All"
@@ -3803,8 +3807,8 @@ msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "%(count)d novos livros adicionados do diretório \"%(directory)s\"."
 msgstr[1] "%(count)d novos livros adicionados do diretório \"%(directory)s\"."
 
-msgid "Library watch list"
-msgstr "Lista de monitoramento da biblioteca"
+msgid "Watched folders"
+msgstr "Diretórios observados"
 
 msgid "_Scan now"
 msgstr "_Verificar agora"
@@ -3814,6 +3818,15 @@ msgstr "Com subdiretórios"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
+
+#~ msgid "Watch list…"
+#~ msgstr "Lista de monitoramento…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "Lista de _monitoramento…"
+
+#~ msgid "Library watch list"
+#~ msgstr "Lista de monitoramento da biblioteca"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "A biblioteca ainda não tem livros."

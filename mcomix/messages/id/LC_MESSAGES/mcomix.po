@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -3762,8 +3762,8 @@ msgstr "_Tandai belum dibaca"
 msgid "_Add…"
 msgstr "Tam_bah…"
 
-msgid "Watch list…"
-msgstr "Daftar pantauan…"
+msgid "Watched folders…"
+msgstr "Direktori yang dipantau…"
 
 msgid "R_ename"
 msgstr "_Ganti nama"
@@ -4209,8 +4209,12 @@ msgstr "Buku yang Anda baca disimpan di sini, di Baru-baru Ini Dipakai."
 msgid "Add books and folders, or drop them here."
 msgstr "Tambah buku dan folder, atau seret ke sini."
 
-msgid "_Watch list…"
-msgstr "Daftar _pantauan…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "B_uka…"
+
+msgid "_Watched folders…"
+msgstr "Direktori yang _dipantau…"
 
 msgctxt "reading state"
 msgid "All"
@@ -4267,8 +4271,8 @@ msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "%(count)d buku baru ditambahkan dari direktori \"%(directory)s\"."
 
-msgid "Library watch list"
-msgstr "Daftar pantauan perpustakaan"
+msgid "Watched folders"
+msgstr "Direktori yang dipantau"
 
 msgid "_Scan now"
 msgstr "_Pindai sekarang"
@@ -4280,6 +4284,15 @@ msgstr "Dengan subdirektori"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "Watch list…"
+#~ msgstr "Daftar pantauan…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "Daftar _pantauan…"
+
+#~ msgid "Library watch list"
+#~ msgstr "Daftar pantauan perpustakaan"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "Perpustakaan belum berisi buku."

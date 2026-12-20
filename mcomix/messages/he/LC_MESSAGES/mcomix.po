@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -3272,8 +3272,8 @@ msgstr "ס_ימון כלא נקרא"
 msgid "_Add…"
 msgstr "ה_וספה…"
 
-msgid "Watch list…"
-msgstr "רשימת צפיה…"
+msgid "Watched folders…"
+msgstr "מדורים נצפים…"
 
 msgid "R_ename"
 msgstr "_שינוי שם"
@@ -3700,8 +3700,12 @@ msgstr "חוברות שקראת מסודרות כאן, תחת קבצים אחר�
 msgid "Add books and folders, or drop them here."
 msgstr "הוסף חוברות ותיקיות, או גרור אותן לכאן."
 
-msgid "_Watch list…"
-msgstr "רשימת _צפיה…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "_פתיחה…"
+
+msgid "_Watched folders…"
+msgstr "מדורים _נצפים…"
 
 msgctxt "reading state"
 msgid "All"
@@ -3757,8 +3761,8 @@ msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "התווספו %(count)d חוברות חדשות מן המדור '%(directory)s'."
 msgstr[1] "התווספו %(count)d חוברות חדשות מן המדור '%(directory)s'."
 
-msgid "Library watch list"
-msgstr "רשימת צפיה"
+msgid "Watched folders"
+msgstr "מדורים נצפים"
 
 msgid "_Scan now"
 msgstr "_סרוק עכשיו"
@@ -3768,6 +3772,15 @@ msgstr "עם מדורי משנה"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "Watch list…"
+#~ msgstr "רשימת צפיה…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "רשימת _צפיה…"
+
+#~ msgid "Library watch list"
+#~ msgstr "רשימת צפיה"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "הספרייה עדיין ריקה מספרים."

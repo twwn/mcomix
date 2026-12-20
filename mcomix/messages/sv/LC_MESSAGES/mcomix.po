@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -3803,8 +3803,8 @@ msgstr "M_arkera som oläst"
 msgid "_Add…"
 msgstr "_Lägg till…"
 
-msgid "Watch list…"
-msgstr "Bevakningslista…"
+msgid "Watched folders…"
+msgstr "Bevakade kataloger…"
 
 msgid "R_ename"
 msgstr "_Döpa om"
@@ -4270,8 +4270,12 @@ msgstr "Böcker du läser sparas här, under Senaste."
 msgid "Add books and folders, or drop them here."
 msgstr "Lägg till böcker och mappar, eller släpp dem här."
 
-msgid "_Watch list…"
-msgstr "_Bevakningslista…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "_Öppna…"
+
+msgid "_Watched folders…"
+msgstr "_Bevakade kataloger…"
 
 msgctxt "reading state"
 msgid "All"
@@ -4328,8 +4332,8 @@ msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "Lade till %(count)d nya böcker från katalogen '%(directory)s'."
 msgstr[1] "Lade till %(count)d nya böcker från katalogen '%(directory)s'."
 
-msgid "Library watch list"
-msgstr "Bevakningslista för bibliotek"
+msgid "Watched folders"
+msgstr "Bevakade kataloger"
 
 msgid "_Scan now"
 msgstr "_Skanna nu"
@@ -4341,6 +4345,15 @@ msgstr "Med underkataloger"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "Watch list…"
+#~ msgstr "Bevakningslista…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "_Bevakningslista…"
+
+#~ msgid "Library watch list"
+#~ msgstr "Bevakningslista för bibliotek"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "Biblioteket innehåller inga böcker än."

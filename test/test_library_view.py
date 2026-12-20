@@ -286,7 +286,8 @@ class LibraryViewTest(_ViewWindowTest):
                           'Books you read are filed here, under Recent.',
                           'Add books and folders, or drop them here.'],
                          labels)
-        self.assertEqual(['_Open…', '_Add…', '_Watch list…'], list(buttons))
+        self.assertEqual(['_Open…', '_Add…', '_Watched folders…'],
+                         list(buttons))
         opening = buttons['_Open…']
         self.assertEqual('win.open', opening.get_action_name())
         self.assertTrue(opening.has_css_class('suggested-action'))

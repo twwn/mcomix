@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -3225,8 +3225,8 @@ msgstr "읽지 않음으로 표시(_N)"
 msgid "_Add…"
 msgstr "추가(_A)"
 
-msgid "Watch list…"
-msgstr "와치 리스트…"
+msgid "Watched folders…"
+msgstr "감시 중인 디렉토리…"
 
 msgid "R_ename"
 msgstr "이름 변경(_E)"
@@ -3627,8 +3627,12 @@ msgstr "읽은 책은 여기, 최근 파일에 보관됩니다."
 msgid "Add books and folders, or drop them here."
 msgstr "책과 폴더를 추가하거나 여기에 끌어다 놓으세요."
 
-msgid "_Watch list…"
-msgstr "와치 리스트(_W)…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "열기(_O)"
+
+msgid "_Watched folders…"
+msgstr "감시 중인 디렉토리(_W)…"
 
 msgctxt "reading state"
 msgid "All"
@@ -3682,8 +3686,8 @@ msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "새 책 %(count)d 권을 디렉토리 '%(directory)s'에서 추가했습니다."
 
-msgid "Library watch list"
-msgstr "라이브러리 와치 리스트"
+msgid "Watched folders"
+msgstr "감시 중인 디렉토리"
 
 msgid "_Scan now"
 msgstr "지금 검색(_S)"
@@ -3693,6 +3697,15 @@ msgstr "하위 디렉토리 포함"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#~ msgid "Watch list…"
+#~ msgstr "와치 리스트…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "와치 리스트(_W)…"
+
+#~ msgid "Library watch list"
+#~ msgstr "라이브러리 와치 리스트"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "라이브러리에 아직 책이 없습니다."

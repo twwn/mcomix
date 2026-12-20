@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -377,7 +377,7 @@ msgid "Enhance image"
 msgstr ""
 
 #: mcomix/enhance_panel.py:101 mcomix/keybindings.py:170
-#: mcomix/library/view.py:387 mcomix/library/view.py:428
+#: mcomix/library/view.py:391 mcomix/library/view.py:432
 msgid "Close"
 msgstr ""
 
@@ -725,7 +725,7 @@ msgstr ""
 #: mcomix/file_chooser_base_dialog.py:68 mcomix/file_chooser_base_dialog.py:601
 #: mcomix/properties_dialog.py:136 mcomix/library/backend_types.py:201
 #: mcomix/library/book_properties.py:115
-#: mcomix/library/duplicates_dialog.py:557 mcomix/library/view.py:764
+#: mcomix/library/duplicates_dialog.py:557 mcomix/library/view.py:768
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -1262,7 +1262,7 @@ msgstr ""
 msgid "Thumbnails"
 msgstr ""
 
-#: mcomix/keybindings.py:144 mcomix/library/view.py:598
+#: mcomix/keybindings.py:144 mcomix/library/view.py:602
 msgid "Hide all"
 msgstr ""
 
@@ -3650,7 +3650,7 @@ msgstr ""
 msgid "_Keyboard shortcuts"
 msgstr ""
 
-#: mcomix/ui.py:683 mcomix/library/view.py:333
+#: mcomix/ui.py:683
 msgid "_Open…"
 msgstr ""
 
@@ -4087,12 +4087,12 @@ msgid "Mark as u_nread"
 msgstr ""
 
 #: mcomix/library/book_area.py:469 mcomix/library/collection_area.py:146
-#: mcomix/library/view.py:337
+#: mcomix/library/view.py:341
 msgid "_Add…"
 msgstr ""
 
 #: mcomix/library/book_area.py:472
-msgid "Watch list…"
+msgid "Watched folders…"
 msgstr ""
 
 #: mcomix/library/book_area.py:478
@@ -4339,8 +4339,8 @@ msgstr ""
 msgid "Collection"
 msgstr ""
 
-#: mcomix/library/book_properties.py:162 mcomix/library/view.py:743
-#: mcomix/library/view.py:751
+#: mcomix/library/book_properties.py:162 mcomix/library/view.py:747
+#: mcomix/library/view.py:755
 #, python-format
 msgid "%d book"
 msgid_plural "%d books"
@@ -4609,69 +4609,74 @@ msgstr ""
 msgid "Add books and folders, or drop them here."
 msgstr ""
 
-#: mcomix/library/view.py:341
-msgid "_Watch list…"
+#: mcomix/library/view.py:337
+msgctxt "library, empty"
+msgid "_Open…"
 msgstr ""
 
-#: mcomix/library/view.py:370
+#: mcomix/library/view.py:345
+msgid "_Watched folders…"
+msgstr ""
+
+#: mcomix/library/view.py:374
 msgctxt "reading state"
 msgid "All"
 msgstr ""
 
-#: mcomix/library/view.py:372
+#: mcomix/library/view.py:376
 msgid "Unread"
 msgstr ""
 
-#: mcomix/library/view.py:373
+#: mcomix/library/view.py:377
 msgid "Started"
 msgstr ""
 
-#: mcomix/library/view.py:374
+#: mcomix/library/view.py:378
 msgid "Finished"
 msgstr ""
 
-#: mcomix/library/view.py:411
+#: mcomix/library/view.py:415
 msgid "Search the library"
 msgstr ""
 
-#: mcomix/library/view.py:413
+#: mcomix/library/view.py:417
 msgid ""
 "Display only those books that have the specified text string in their full "
 "path. The search is not case sensitive."
 msgstr ""
 
-#: mcomix/library/view.py:568
+#: mcomix/library/view.py:572
 msgid "Search…"
 msgstr ""
 
-#: mcomix/library/view.py:576
+#: mcomix/library/view.py:580
 msgid "Show sidebar"
 msgstr ""
 
-#: mcomix/library/view.py:590
+#: mcomix/library/view.py:594
 msgid "Back to the book"
 msgstr ""
 
-#: mcomix/library/view.py:769
+#: mcomix/library/view.py:773
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr ""
 
-#: mcomix/library/view.py:919
+#: mcomix/library/view.py:923
 #, python-format
 msgid "Books relocated: %d"
 msgstr ""
 
-#: mcomix/library/view.py:930
+#: mcomix/library/view.py:934
 msgid "Scanning for new books…"
 msgstr ""
 
-#: mcomix/library/view.py:1024
+#: mcomix/library/view.py:1028
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
 msgstr ""
 
-#: mcomix/library/view.py:1031
+#: mcomix/library/view.py:1035
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
@@ -4679,7 +4684,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: mcomix/library/watchlist.py:38
-msgid "Library watch list"
+msgid "Watched folders"
 msgstr ""
 
 #: mcomix/library/watchlist.py:40

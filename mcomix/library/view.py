@@ -330,7 +330,11 @@ class LibraryView(page_panel.PagePanel):
             label=_('Add books and folders, or drop them here.'),
             wrap=True, justify=Gtk.Justification.CENTER, max_width_chars=40))
         buttons = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER, margin_top=12)
-        open_ = Gtk.Button.new_with_mnemonic(_('_Open…'))
+        # A context of its own: its access key has to be free beside Add
+        # and Watched folders, which the File menu's Open is not in every
+        # language.
+        open_ = Gtk.Button.new_with_mnemonic(
+            pgettext('library, empty', '_Open…'))
         open_.set_action_name('win.open')
         open_.add_css_class('suggested-action')
         buttons.append(open_)
@@ -338,7 +342,7 @@ class LibraryView(page_panel.PagePanel):
         add.connect('clicked', lambda *args: file_chooser_library_dialog
                     .open_library_filechooser_dialog(self))
         buttons.append(add)
-        watch = Gtk.Button.new_with_mnemonic(_('_Watch list…'))
+        watch = Gtk.Button.new_with_mnemonic(_('_Watched folders…'))
         watch.connect('clicked',
                       lambda *args: watchlist.WatchListDialog(self))
         buttons.append(watch)

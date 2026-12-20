@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -3331,7 +3331,7 @@ msgstr "Megjelölés olvasatla_nként"
 msgid "_Add…"
 msgstr "Hozzá_adás…"
 
-msgid "Watch list…"
+msgid "Watched folders…"
 msgstr "Figyelt mappák…"
 
 msgid "R_ename"
@@ -3764,7 +3764,11 @@ msgstr "Az elolvasott könyvek ide kerülnek, a Legutóbbi gyűjteménybe."
 msgid "Add books and folders, or drop them here."
 msgstr "Adj hozzá könyveket és mappákat, vagy húzd ide őket."
 
-msgid "_Watch list…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "_Megnyitás…"
+
+msgid "_Watched folders…"
 msgstr "_Figyelt mappák…"
 
 msgctxt "reading state"
@@ -3820,8 +3824,8 @@ msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "%(count)d új könyv hozzáadva a(z) „%(directory)s” mappából."
 msgstr[1] "%(count)d új könyv hozzáadva a(z) „%(directory)s” mappából."
 
-msgid "Library watch list"
-msgstr "A könyvtár figyelt mappái"
+msgid "Watched folders"
+msgstr "Figyelt mappák"
 
 msgid "_Scan now"
 msgstr "_Keresés most"
@@ -3831,6 +3835,15 @@ msgstr "Almappákkal együtt"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "Watch list…"
+#~ msgstr "Figyelt mappák…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "_Figyelt mappák…"
+
+#~ msgid "Library watch list"
+#~ msgstr "A könyvtár figyelt mappái"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "A könyvtárban még nincsenek könyvek."

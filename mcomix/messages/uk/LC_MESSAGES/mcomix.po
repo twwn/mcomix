@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -3327,8 +3327,8 @@ msgstr "Позначити як _непрочитане"
 msgid "_Add…"
 msgstr "_Додати…"
 
-msgid "Watch list…"
-msgstr "Список спостереження…"
+msgid "Watched folders…"
+msgstr "Відстежувані каталоги…"
 
 msgid "R_ename"
 msgstr "Пере_йменувати"
@@ -3768,8 +3768,12 @@ msgstr "Книжки, які ви читаєте, зберігаються ту�
 msgid "Add books and folders, or drop them here."
 msgstr "Додайте книжки й теки або перетягніть їх сюди."
 
-msgid "_Watch list…"
-msgstr "_Список спостереження…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "_Відкрити…"
+
+msgid "_Watched folders…"
+msgstr "Відстежувані _каталоги…"
 
 msgctxt "reading state"
 msgid "All"
@@ -3825,8 +3829,8 @@ msgstr[0] "Додано нових книжок: %(count)d з каталогу �
 msgstr[1] "Додано нових книжок: %(count)d з каталогу «%(directory)s»."
 msgstr[2] "Додано нових книжок: %(count)d з каталогу «%(directory)s»."
 
-msgid "Library watch list"
-msgstr "Список спостереження бібліотеки"
+msgid "Watched folders"
+msgstr "Відстежувані каталоги"
 
 msgid "_Scan now"
 msgstr "_Шукати зараз"
@@ -3836,6 +3840,15 @@ msgstr "З підкаталогами"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#~ msgid "Watch list…"
+#~ msgstr "Список спостереження…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "_Список спостереження…"
+
+#~ msgid "Library watch list"
+#~ msgstr "Список спостереження бібліотеки"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "У бібліотеці ще немає книг."

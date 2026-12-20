@@ -35,7 +35,7 @@ class WatchListDialog(Dialog):
 
     def __init__(self, library: "view.LibraryView") -> None:
         super().__init__(
-            title=_("Library watch list"), transient_for=library.window,
+            title=_("Watched folders"), transient_for=library.window,
             destroy_with_parent=True, modal=True)
         self.add_buttons(_('_Scan now'), WatchListDialog.RESPONSE_SCANNOW,
                          _('_Close'), Response.CLOSE)

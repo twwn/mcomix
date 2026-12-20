@@ -38,7 +38,7 @@ Shown over a book, or once a book closes, it selects that book's cover where the
 - "Add…", in the covers' right-click menu, adds books to the collection on show.
 - Files dropped from a file manager onto the covers are added to the library, and to the collection shown where it is one of your own. Dropped onto a collection in the list, they are added to it. Dropped on a page, they open.
 - Under "All books", "Recent" or "Bookmarks" they join no collection.
-- An empty library shows, in place of the covers, "Open…" to read a book, "Add…" and "Watch list…". Files dropped there are added as on the covers.
+- An empty library shows, in place of the covers, "Open…" to read a book, "Add…" and "Watched folders…". Files dropped there are added as on the covers.
 - A book is its file. A symbolic link to a book the library holds, or another name of its file (a hard link), adds no second book.
 - The path added first is kept. The book's last page read is found through either path.
 - A book that cannot be read, or one with no picture in it (an archive of videos, say), is not added. A message over the covers names it.
@@ -206,7 +206,7 @@ Right-click the books for these entries:
 | "Open" | Opens the selected books |
 | "Mark as read", "Mark as unread" | See above |
 | "Add…", "Add to collection", "Move to collection" | See above |
-| "Watch list…" | Names folders to look in for new books: see below |
+| "Watched folders…" | Names folders to look in for new books: see below |
 | "Copy" (CTRL+C) | Puts the books on the clipboard, for a file manager to paste, with their paths; one book's cover too |
 | "Open containing folder" | Shows a single book in the file manager |
 | "Rename" (F2 or SHIFT+F2) | Renames a single book's file: see below |
@@ -304,7 +304,7 @@ A collection is a reading list once its books are put in order by hand.
 
 ## Watched folders
 
-"Watch list…", in the covers' right-click menu or in place of the covers while the library is empty, names folders to look in for new books.
+"Watched folders…", in the covers' right-click menu or in place of the covers while the library is empty, names folders to look in for new books.
 Each has its collection and whether subfolders are searched.
 Trash folders among the subfolders are passed over.
 

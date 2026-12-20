@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -3853,8 +3853,8 @@ msgstr "От_метить как непрочитанное"
 msgid "_Add…"
 msgstr "_Добавить…"
 
-msgid "Watch list…"
-msgstr "Список наблюдения…"
+msgid "Watched folders…"
+msgstr "Отслеживаемые каталоги…"
 
 msgid "R_ename"
 msgstr "Пере_именовать"
@@ -4338,8 +4338,12 @@ msgstr "Прочитанные книги помещаются сюда, в ра
 msgid "Add books and folders, or drop them here."
 msgstr "Добавьте книги и папки или перетащите их сюда."
 
-msgid "_Watch list…"
-msgstr "_Список наблюдения…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "_Открыть…"
+
+msgid "_Watched folders…"
+msgstr "Отслеживаемые _каталоги…"
 
 msgctxt "reading state"
 msgid "All"
@@ -4397,8 +4401,8 @@ msgstr[0] "Добавлено новых книг: %(count)d из каталог
 msgstr[1] "Добавлено новых книг: %(count)d из каталога «%(directory)s»."
 msgstr[2] "Добавлено новых книг: %(count)d из каталога «%(directory)s»."
 
-msgid "Library watch list"
-msgstr "Список наблюдения библиотеки"
+msgid "Watched folders"
+msgstr "Отслеживаемые каталоги"
 
 msgid "_Scan now"
 msgstr "_Искать сейчас"
@@ -4410,6 +4414,15 @@ msgstr "С подкаталогами"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#~ msgid "Watch list…"
+#~ msgstr "Список наблюдения…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "_Список наблюдения…"
+
+#~ msgid "Library watch list"
+#~ msgstr "Список наблюдения библиотеки"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "В библиотеке пока нет книг."

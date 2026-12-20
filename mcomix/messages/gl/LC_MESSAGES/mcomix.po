@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -3304,8 +3304,8 @@ msgstr "Marcar como non l_ido"
 msgid "_Add…"
 msgstr "Enga_dir…"
 
-msgid "Watch list…"
-msgstr "Lista de vixilancia…"
+msgid "Watched folders…"
+msgstr "Directorios vixiados…"
 
 msgid "R_ename"
 msgstr "R_enomear"
@@ -3731,8 +3731,12 @@ msgstr "Os libros que len arquívanse aquí, en Recentes."
 msgid "Add books and folders, or drop them here."
 msgstr "Engade libros e cartafoles, ou solta-os aquí."
 
-msgid "_Watch list…"
-msgstr "Lista de _vixilancia…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "_Abrir…"
+
+msgid "_Watched folders…"
+msgstr "Directorios _vixiados…"
 
 msgctxt "reading state"
 msgid "All"
@@ -3787,8 +3791,8 @@ msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] "Engadíronse %(count)d libros novos do directorio «%(directory)s»."
 msgstr[1] "Engadíronse %(count)d libros novos do directorio «%(directory)s»."
 
-msgid "Library watch list"
-msgstr "Lista de vixilancia da biblioteca"
+msgid "Watched folders"
+msgstr "Directorios vixiados"
 
 msgid "_Scan now"
 msgstr "E_xaminar agora"
@@ -3798,6 +3802,15 @@ msgstr "Con subdirectorios"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Buscar automaticamente libros novos ao _abrir a biblioteca"
+
+#~ msgid "Watch list…"
+#~ msgstr "Lista de vixilancia…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "Lista de _vixilancia…"
+
+#~ msgid "Library watch list"
+#~ msgstr "Lista de vixilancia da biblioteca"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "A biblioteca aínda non ten libros."

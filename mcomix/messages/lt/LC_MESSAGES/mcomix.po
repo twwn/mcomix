@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -3317,8 +3317,8 @@ msgstr "Ž_ymėti kaip neperskaitytą"
 msgid "_Add…"
 msgstr "_Pridėti…"
 
-msgid "Watch list…"
-msgstr "Stebimų sąrašas…"
+msgid "Watched folders…"
+msgstr "Stebimi aplankai…"
 
 msgid "R_ename"
 msgstr "P_ervadinti"
@@ -3758,8 +3758,12 @@ msgstr "Perskaitytos knygos laikomos čia, skiltyje Naujausios."
 msgid "Add books and folders, or drop them here."
 msgstr "Pridėkite knygų ir aplankų arba nuvilkite juos čia."
 
-msgid "_Watch list…"
-msgstr "_Stebimų sąrašas…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "At_verti…"
+
+msgid "_Watched folders…"
+msgstr "_Stebimi aplankai…"
 
 msgctxt "reading state"
 msgid "All"
@@ -3815,8 +3819,8 @@ msgstr[0] "Pridėta naujų knygų: %(count)d iš aplanko „%(directory)s“."
 msgstr[1] "Pridėta naujų knygų: %(count)d iš aplanko „%(directory)s“."
 msgstr[2] "Pridėta naujų knygų: %(count)d iš aplanko „%(directory)s“."
 
-msgid "Library watch list"
-msgstr "Bibliotekos stebimų sąrašas"
+msgid "Watched folders"
+msgstr "Stebimi aplankai"
 
 msgid "_Scan now"
 msgstr "_Nuskaityti dabar"
@@ -3826,6 +3830,15 @@ msgstr "Su poaplankiais"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "Watch list…"
+#~ msgstr "Stebimų sąrašas…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "_Stebimų sąrašas…"
+
+#~ msgid "Library watch list"
+#~ msgstr "Bibliotekos stebimų sąrašas"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "Bibliotekoje dar nėra knygų."

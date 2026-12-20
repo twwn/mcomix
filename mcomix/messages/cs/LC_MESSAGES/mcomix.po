@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 21:00+0100\n"
+"POT-Creation-Date: 2026-12-20 21:06+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -3777,7 +3777,7 @@ msgstr "Označit jako _nepřečtené"
 msgid "_Add…"
 msgstr "_Přidat…"
 
-msgid "Watch list…"
+msgid "Watched folders…"
 msgstr "Sledované adresáře…"
 
 msgid "R_ename"
@@ -4259,7 +4259,11 @@ msgstr "Přečtené knihy se ukládají sem, do sbírky Naposledy použité."
 msgid "Add books and folders, or drop them here."
 msgstr "Přidejte knihy a složky, nebo je sem přetáhněte."
 
-msgid "_Watch list…"
+msgctxt "library, empty"
+msgid "_Open…"
+msgstr "_Otevřít…"
+
+msgid "_Watched folders…"
 msgstr "Sledované _adresáře…"
 
 msgctxt "reading state"
@@ -4318,8 +4322,8 @@ msgstr[0] "Přidána %(count)d nová kniha z adresáře „%(directory)s“."
 msgstr[1] "Přidány %(count)d nové knihy z adresáře „%(directory)s“."
 msgstr[2] "Přidáno %(count)d nových knih z adresáře „%(directory)s“."
 
-msgid "Library watch list"
-msgstr "Sledované adresáře knihovny"
+msgid "Watched folders"
+msgstr "Sledované adresáře"
 
 msgid "_Scan now"
 msgstr "_Prohledat nyní"
@@ -4331,6 +4335,15 @@ msgstr "S podadresáři"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "Watch list…"
+#~ msgstr "Sledované adresáře…"
+
+#~ msgid "_Watch list…"
+#~ msgstr "Sledované _adresáře…"
+
+#~ msgid "Library watch list"
+#~ msgstr "Sledované adresáře knihovny"
 
 #~ msgid "The library holds no books yet."
 #~ msgstr "Knihovna zatím neobsahuje žádné knihy."
