@@ -241,6 +241,18 @@ class _ThumbnailCell(Gtk.Box):
         return widgets.list_item_position(self.list_item)
 
 
+def _renumber(list_item: Gtk.ListItem, _spec: GObject.ParamSpec,
+              view: "weakref.ref[_ThumbnailViewBase]",
+              cell: _ThumbnailCell) -> None:
+    """Write the number of the entry in <cell> again, now that its place
+    has changed.  The view is held weakly: GTK holds this handler out of
+    sight of the collector."""
+    shown = view()
+    item = list_item.get_item()
+    if (shown is not None and shown._labels_numbered
+            and isinstance(item, ThumbnailItem)):
+        shown._show_text(cell, item)
+
 class _ThumbnailViewBase(widgets.Releasable):
 
     """What a thumbnail view is made of, whatever shape it has.
@@ -303,6 +315,9 @@ class _ThumbnailViewBase(widgets.Releasable):
         self._label_width = 0
         #: Whether each label is kept within the width of its thumbnail.
         self._labels_fit = False
+        # Each label starts with its entry's number, its place counted
+        # from 1; see set_labels_numbered().
+        self._labels_numbered = False
         #: The items whose cells are on screen right now.
         self._bound: dict[ThumbnailItem, int] = {}
         # The entry waiting for the keyboard focus until the view has
@@ -353,6 +368,10 @@ class _ThumbnailViewBase(widgets.Releasable):
         cover = _CoverPicture() if self.covers_marked else None
         cell = _ThumbnailCell(self.CELL_ORIENTATION, cover)
         cell.list_item = list_item
+        # A numbered label follows its entry's place, which changes
+        # without a bind as entries are moved or removed before it.
+        list_item.connect('notify::position', _renumber, weakref.ref(self),
+                          cell)
         if cover is not None:
             cover.list_item = list_item
             # GTK changes the list item's state, not the picture's, and
@@ -518,24 +537,35 @@ class _ThumbnailViewBase(widgets.Releasable):
             # character width gets wrong for a name in wide letters.
             cell.label.set_halign(Gtk.Align.CENTER)
 
-    def _fit_text(self, label: Gtk.Label, text: str) -> str:
-        """<text> as <label> draws it within the thumbnail's width: the
-        longest start of it, ending in an ellipsis, that fits; all of it
-        when it fits already."""
-        layout = label.create_pango_layout(text)
+    def _fit_text(self, label: Gtk.Label, text: str, prefix: str = '') -> str:
+        """<text> as <label> draws it after <prefix> within the
+        thumbnail's width: cut in the middle to the most of its start and
+        end that fit around an ellipsis, twice as much of the end as of
+        the start; all of it when it fits already.
+
+        Not at the end: the pages of a book are as often as not named
+        alike but for a number at the end, and every page of one read
+        "en_Pepper-and-…".  The start, which they share, says least.
+        """
+        layout = label.create_pango_layout(prefix + text)
         if layout.get_pixel_size()[0] <= self._thumbnail_width:
             return text
+
+        def cut(kept: int) -> str:
+            start = kept // 3
+            return text[:start] + '…' + text[len(text) - (kept - start):]
+
         # The width of a cut is not in step with its length, so the longest
         # cut that fits is found by a search, not by counting characters.
-        low, high = 0, len(text)
+        low, high = 0, len(text) - 1
         while low < high:
             middle = (low + high + 1) // 2
-            layout.set_text(text[:middle] + '…', -1)
+            layout.set_text(prefix + cut(middle), -1)
             if layout.get_pixel_size()[0] <= self._thumbnail_width:
                 low = middle
             else:
                 high = middle - 1
-        return text[:low] + '…'
+        return cut(low)
 
     def _each_cell(self) -> Iterator[_ThumbnailCell]:
         """The cell widget of every list item that has one right now."""
@@ -576,6 +606,17 @@ class _ThumbnailViewBase(widgets.Releasable):
         self._labels_fit = fit
         for cell in self._each_cell():
             self._size_cell(cell)
+
+    def set_labels_numbered(self, numbered: bool) -> None:
+        """Start each label with its entry's place, counted from 1: the
+        archive editor's page numbers.  The tooltip, which holds the
+        whole name, starts with it too."""
+        self._labels_numbered = numbered
+        for cell in self._each_cell():
+            if cell.list_item is not None:
+                item = cell.list_item.get_item()
+                if isinstance(item, ThumbnailItem):
+                    self._show_text(cell, item)
 
     def set_background(self, colour: Sequence[float],
                        text_colour: Gdk.RGBA) -> None:
@@ -852,11 +893,16 @@ class _ThumbnailViewBase(widgets.Releasable):
 
     def _show_text(self, cell: _ThumbnailCell, item: ThumbnailItem) -> None:
         """Write <item>'s label and tooltip on <cell>."""
+        number = ''
+        if self._labels_numbered and cell.position >= 0:
+            # An en space: wider than the spaces a name may hold.
+            number = '%d\u2002' % (cell.position + 1)
         text = item.label
         if self._labels_fit:
-            text = self._fit_text(cell.label, text)
-        cell.label.set_text(text)
-        cell.set_tooltip_text(item.tooltip or None)
+            text = self._fit_text(cell.label, text, number)
+        cell.label.set_text(number + text)
+        tooltip = item.tooltip
+        cell.set_tooltip_text(number + tooltip if tooltip else None)
 
     def redraw_item(self, item: ThumbnailItem) -> None:
         """Make <item>'s thumbnail again, after something drawn on it

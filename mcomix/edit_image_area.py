@@ -65,6 +65,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         self._grid.generate_thumbnail = self._generate_thumbnail
         # The name under each thumbnail, cut to the thumbnail's width.
         self._grid.set_labels_visible(True, fit=True)
+        self._grid.set_labels_numbered(True)
         self._grid.set_reorderable(True)
         self._grid.reordered = self._reordered
         # Pages dragged to another MComix's editor, or a file manager,

@@ -1360,15 +1360,54 @@ class EditArchiveTest(MComixTest):
                  and cell.list_item.get_item() is renamed]
         self.assertEqual(len(cells), 1, 'the renamed page is not on screen')
         shown = cells[0].label.get_text()
-        self.assertTrue(shown.endswith('…'),
-                        'a name too long for its thumbnail is not cut: '
-                        + repr(shown))
-        self.assertTrue(long_name.startswith(shown[:-1]),
-                        'the cut name is not the start of the name')
+        number, _space, name = shown.partition('\u2002')
+        self.assertEqual('1', number, 'the page has no number: ' + repr(shown))
+        # Cut in the middle: pages named alike but for a number at the
+        # end all read the same where the end was cut.
+        start, ellipsis, end = name.partition('…')
+        self.assertEqual('…', ellipsis,
+                         'a name too long for its thumbnail is not cut: '
+                         + repr(shown))
+        self.assertTrue(start and long_name.startswith(start), repr(shown))
+        self.assertTrue(end and long_name.endswith(end), repr(shown))
+        self.assertIn('0001.png', end, 'the end of the name was cut')
         self.assertLessEqual(cells[0].label.get_width(),
                              image_area._thumbnail_size,
                              'the name runs past its thumbnail')
         self.assertEqual(renamed.tooltip, long_name)
+        self.assertEqual('1\u2002' + long_name,
+                         cells[0].get_tooltip_text())
+
+    def test_the_page_numbers_follow_a_move(self):
+        """Each page's label starts with its number in the book, which
+        changes as pages before it are moved: the cells that stay on
+        screen are not bound again."""
+        self._load()
+        grid = self.panel._image_area._grid
+        for _ in range(10):
+            pump()
+
+        def numbers():
+            shown = {}
+            for cell in grid._each_cell():
+                if cell.list_item is not None and cell.position >= 0:
+                    item = cell.list_item.get_item()
+                    shown[item.label] = cell.label.get_text().partition(
+                        '\u2002')[0]
+            return shown
+
+        names = [item.label for item in grid.each_item()]
+        self.assertEqual({name: str(number)
+                          for number, name in enumerate(names, 1)},
+                         numbers())
+        grid.select_only(0)
+        self.assertTrue(grid.move_items([0], len(names) - 1, after=True,
+                                        focused=-1))
+        pump()
+        moved = names[1:] + names[:1]
+        self.assertEqual({name: str(number)
+                          for number, name in enumerate(moved, 1)},
+                         numbers())
 
     def test_a_page_is_saved_from_the_page_menu(self):
         """The editor's menu had no Save page as, which the main
