@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -948,6 +948,9 @@ msgstr "Oldal másolása"
 
 msgid "Refresh"
 msgstr "Frissítés"
+
+msgid "Save"
+msgstr "Mentés"
 
 msgid "Quit"
 msgstr "Kilépés"
@@ -2729,6 +2732,13 @@ msgstr "Tükrözés _vízszintesen"
 msgid "Flip _vertically"
 msgstr "Tükrözés _függőlegesen"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "M_entés"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "Az oldalak módosításait beírja az archívumba."
+
 msgid "Save page _as…"
 msgstr "Oldal men_tése másként…"
 
@@ -3911,9 +3921,6 @@ msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
 
 #~ msgid "Grid View"
 #~ msgstr "Rácsnézet"
-
-#~ msgid "Save"
-#~ msgstr "Mentés"
 
 #, python-format
 #~ msgid "A file named '%s' already exists. Do you want to replace it?"

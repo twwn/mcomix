@@ -1169,6 +1169,13 @@ class FileActions:
         if response == Response.YES:
             self.save_archive_asking(lambda saved: None)
 
+    def save_book(self, *args: object) -> None:
+        """File > Save: write the changes to the pages into the archive,
+        as Save in the offer made after a change does.  Nothing to write
+        is nothing to do: the key works while the menu item is greyed."""
+        if self.has_unsaved_changes():
+            self.save_archive_asking(lambda saved: None)
+
     def save_archive_asking(self, then: "Callable[[bool], None]") -> None:
         """save_archive(), after asking first where another program has
         written the archive since it was opened: the book as it stands
@@ -1376,6 +1383,7 @@ class FileActions:
         # change to the book as written, turns and all.
         self._turns_written.clear()
         self._window.filehandler.archive_written()
+        self._window.unwritten_changes_moved()
 
     def pages_written(self, path: str, written: "Mapping[str, str]") -> None:
         """Follow the pages of the archive at <path> to the names it

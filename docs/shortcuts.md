@@ -71,7 +71,7 @@ Leave fullscreen mode | Escape
 Toggle double page mode | D
 Toggle manga mode | M
 Toggle continuous mode | V
-Toggle slideshow mode | CTRL+S
+Toggle slideshow mode | F5
 Pause or resume an animated page | P
 Play an animated page faster | ]
 Play an animated page slower | [
@@ -107,8 +107,9 @@ Keyboard shortcuts | CTRL+?
 Archive comments | C
 Properties | ALT+Return, ALT+KeyPadEnter
 Enhance image | E
+Write the changes to the pages into the archive | CTRL+S
 Save currently opened image | CTRL+SHIFT+S
-Reload currently opened directory or archive | CTRL+SHIFT+R, F5
+Reload currently opened directory or archive | CTRL+R, CTRL+SHIFT+R
 Pick a page out, or put it back | CTRL+LeftMouse
 Mark a page to swap, or swap it with the marked one | CTRL+SHIFT+LeftMouse
 Swap two pages side by side | CTRL+SHIFT+LeftMouse dragged onto the other page

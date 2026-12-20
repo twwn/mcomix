@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -926,6 +926,9 @@ msgstr "複製頁面"
 
 msgid "Refresh"
 msgstr "重新整理"
+
+msgid "Save"
+msgstr "儲存"
 
 msgid "Quit"
 msgstr "離開"
@@ -2591,6 +2594,13 @@ msgstr "水平翻轉(_P)"
 msgid "Flip _vertically"
 msgstr "垂直翻轉(_V)"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "儲存(_S)"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "將對頁面的變更寫入壓縮檔。"
+
 msgid "Save page _as…"
 msgstr "頁面另存為(_A)…"
 
@@ -3691,9 +3701,6 @@ msgstr "書庫開啟時自動搜尋新書(_O)"
 
 #~ msgid "Grid View"
 #~ msgstr "圖示檢視"
-
-#~ msgid "Save"
-#~ msgstr "儲存"
 
 #, python-format
 #~ msgid "A file named '%s' already exists. Do you want to replace it?"

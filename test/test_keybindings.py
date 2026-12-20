@@ -208,6 +208,29 @@ class StoredKeybindingsTest(MComixTest):
                  *keybindings.parse_accelerator('<Control>Q'))},
             self.window.uimanager.accelerators)
 
+    def test_an_old_key_file_gives_ctrl_s_to_save_and_f5_to_the_slideshow(
+            self):
+        """File > Save came on CTRL+S, which the slideshow had; the
+        slideshow took F5 from Refresh, which took CTRL+R.  The moves are
+        those a preferences file from before format 15 queues."""
+        self.addCleanup(preferences.keybinding_moves.clear)
+        preferences.keybinding_moves.clear()
+        preferences._migrate_preferences(
+            {preferences._FORMAT_VERSION_KEY: 14})
+        moves = list(preferences.keybinding_moves)
+        manager = self._stored_manager(
+            {'slideshow': ['<Control>S'],
+             'refresh_archive': ['<Control><Shift>R', 'F5']},
+            (('save_book', '<Control>S'), ('slideshow', 'F5'),
+             ('refresh_archive', '<Control>R')), moves)
+        expected = {'save_book': ['<Control>S'], 'slideshow': ['F5'],
+                    'refresh_archive': ['<Control><Shift>R', '<Control>R']}
+        for name, accelerators in expected.items():
+            self.assertEqual(
+                [keybindings.parse_accelerator(accelerator)
+                 for accelerator in accelerators],
+                manager.get_bindings_for_action(name), name)
+
     def test_the_menus_show_what_a_moved_key_leaves_its_holder(self):
         """A key moved off an action changes the key its menu shows: the
         next it holds, or none."""
@@ -653,6 +676,7 @@ class DocumentedKeyBindingsTest(MComixTest):
         'Enhance image': 'enhance_image',
         'Save currently opened image': 'extract_page',
         'Reload currently opened directory or archive': 'refresh_archive',
+        'Write the changes to the pages into the archive': 'save_book',
         'Delete the page or the file': 'delete',
         'Undo': 'undo',
         'Redo': 'redo',

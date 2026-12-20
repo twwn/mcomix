@@ -1242,6 +1242,12 @@ class MainWindow(Gtk.Window):
         panel = self.panel_shown(edit_panel.EditPanel)
         if panel is not None:
             panel.book_changed()
+        self.unwritten_changes_moved()
+
+    def unwritten_changes_moved(self) -> None:
+        """The changes the archive does not hold have changed: one made
+        or taken back, or the book written.  File > Save follows."""
+        self.uimanager.update_save()
 
     def undo_all(self, *args: object) -> None:
         """Undo all, from the menu or its key: the archive editor's while

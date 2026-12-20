@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -1152,6 +1152,11 @@ msgstr "Копировать страницу"
 # File: src/edit.py, line: 51
 msgid "Refresh"
 msgstr "Обновить"
+
+#
+# File: src/filechooser.py, line: 39
+msgid "Save"
+msgstr "Сохранить"
 
 #
 # File: src/ui.py, line: 50
@@ -3162,6 +3167,13 @@ msgstr "Отразить по _горизонтали"
 msgid "Flip _vertically"
 msgstr "Отразить по _вертикали"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "_Сохранить"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "Записывает изменения страниц в архив."
+
 msgid "Save page _as…"
 msgstr "Сохранить страницу _как…"
 
@@ -4507,11 +4519,6 @@ msgstr "Автоматически искать новые книги при _о
 
 #~ msgid "Grid View"
 #~ msgstr "Табличное представление"
-
-#
-# File: src/filechooser.py, line: 39
-#~ msgid "Save"
-#~ msgstr "Сохранить"
 
 #
 # File: src/filechooser.py, line: 125

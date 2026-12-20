@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -961,6 +961,9 @@ msgstr "Copier la page"
 
 msgid "Refresh"
 msgstr "Actualiser"
+
+msgid "Save"
+msgstr "Enregistrer"
 
 msgid "Quit"
 msgstr "Quitter"
@@ -2759,6 +2762,13 @@ msgstr "Miroir h_orizontal"
 msgid "Flip _vertically"
 msgstr "Miroir _vertical"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "Enre_gistrer"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "Écrit dans l'archive les modifications apportées aux pages."
+
 msgid "Save page _as…"
 msgstr "_Enregistrer la page sous…"
 
@@ -3949,9 +3959,6 @@ msgstr ""
 
 #~ msgid "Grid View"
 #~ msgstr "Vue en grille"
-
-#~ msgid "Save"
-#~ msgstr "Enregistrer"
 
 #, python-format
 #~ msgid "A file named '%s' already exists. Do you want to replace it?"

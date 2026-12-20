@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -1109,6 +1109,11 @@ msgstr "Αντιγραφή σελίδας"
 #
 msgid "Refresh"
 msgstr "Ανανέωση"
+
+#
+# File: src/filechooser.py, line: 39
+msgid "Save"
+msgstr "Αποθήκευση"
 
 #
 # File: src/ui.py, line: 50
@@ -3086,6 +3091,13 @@ msgstr "_Οριζόντια αναστροφή"
 msgid "Flip _vertically"
 msgstr "_Κάθετη αναστροφή"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "Απ_οθήκευση"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "Γράφει τις αλλαγές των σελίδων στο αρχείο."
+
 msgid "Save page _as…"
 msgstr "Αποθήκευση σελίδας _ως…"
 
@@ -4389,11 +4401,6 @@ msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά τ�
 
 #~ msgid "Grid View"
 #~ msgstr "Προβολή πλέγματος"
-
-#
-# File: src/filechooser.py, line: 39
-#~ msgid "Save"
-#~ msgstr "Αποθήκευση"
 
 #
 # File: src/filechooser.py, line: 125

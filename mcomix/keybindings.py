@@ -166,6 +166,7 @@ BINDING_INFO: "dict[str, dict[str, str]]" = {
     'undo_all': {'title': _('Undo all'), 'group': _('Edit')},
     'copy_page': {'title': _('Copy page'), 'group': _('Edit')},
     'refresh_archive': {'title': _('Refresh'), 'group': _('File')},
+    'save_book': {'title': _('Save'), 'group': _('File')},
     'close': {'title': _('Close'), 'group': _('File')},
     'quit': {'title': _('Quit'), 'group': _('File')},
     'save_and_quit': {'title': _('Quit and resume later'), 'group': _('File')},

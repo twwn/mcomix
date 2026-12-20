@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -953,6 +953,9 @@ msgstr "Копіювати сторінку"
 
 msgid "Refresh"
 msgstr "Оновити"
+
+msgid "Save"
+msgstr "Зберезти"
 
 msgid "Quit"
 msgstr "Вийти"
@@ -2723,6 +2726,13 @@ msgstr "Віддзеркалити _горизонтально"
 msgid "Flip _vertically"
 msgstr "Віддзеркалити _вертикально"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "_Зберегти"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "Записує зміни сторінок до архіву."
+
 msgid "Save page _as…"
 msgstr "Зберегти сторінку _як…"
 
@@ -3915,9 +3925,6 @@ msgstr "Автоматично шукати нові книжки при _від
 
 #~ msgid "Grid View"
 #~ msgstr "Перегляд ґраткою"
-
-#~ msgid "Save"
-#~ msgstr "Зберезти"
 
 #, python-format
 #~ msgid "A file named '%s' already exists. Do you want to replace it?"

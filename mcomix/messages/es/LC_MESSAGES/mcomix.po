@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -1120,6 +1120,11 @@ msgstr "Copiar página"
 
 msgid "Refresh"
 msgstr "Refrescar"
+
+#
+# File: src/filechooser.py, line: 39
+msgid "Save"
+msgstr "Guardar"
 
 #
 # File: src/ui.py, line: 50
@@ -3130,6 +3135,13 @@ msgstr "Voltear _horizontalmente"
 msgid "Flip _vertically"
 msgstr "Voltear _verticalmente"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "_Guardar"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "Escribe en el archivo los cambios hechos a las páginas."
+
 msgid "Save page _as…"
 msgstr "Guardar página _como…"
 
@@ -4432,11 +4444,6 @@ msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
 
 #~ msgid "Grid View"
 #~ msgstr "Vista de rejilla"
-
-#
-# File: src/filechooser.py, line: 39
-#~ msgid "Save"
-#~ msgstr "Guardar"
 
 #
 # File: src/filechooser.py, line: 125

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -1097,6 +1097,11 @@ msgstr "رونوشت صفحه"
 #
 msgid "Refresh"
 msgstr "نوسازی"
+
+#
+# File: src/filechooser.py, line: 39
+msgid "Save"
+msgstr "ذخیره"
 
 #
 # File: src/ui.py, line: 50
@@ -3017,6 +3022,13 @@ msgstr "_پشت و رو کردن افقی"
 msgid "Flip _vertically"
 msgstr "پشت و رو کردن _عمودی"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "_ذخیره"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "تغییرهای صفحه‌ها را در بایگانی می‌نویسد."
+
 msgid "Save page _as…"
 msgstr "ذخ_یره صفحه با نام…"
 
@@ -4289,11 +4301,6 @@ msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن 
 
 #~ msgid "Grid View"
 #~ msgstr "نمای شبکه‌ای"
-
-#
-# File: src/filechooser.py, line: 39
-#~ msgid "Save"
-#~ msgstr "ذخیره"
 
 #
 # File: src/filechooser.py, line: 125

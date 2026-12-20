@@ -3319,6 +3319,31 @@ class MainWindowTest(MComixTest):
         self.assertEqual(os.stat(source).st_mode, mode,
                          'the archive came back with different permissions')
 
+    def test_file_save_writes_the_changes_and_is_greyed_without_them(self):
+        """File > Save, on CTRL+S, writes the book as the offer's Save
+        does, and is greyed while there is nothing to write.  Once the
+        offer was turned down, nothing but closing the book asked
+        again."""
+        source = self._open_a_copy()
+        save = self.window.actiongroup.get_action('save_book')
+        self.assertFalse(save.get_sensitive(), 'Save with nothing to write')
+        before = self.window.imagehandler.get_number_of_pages()
+        self._remove_first_page_quietly()
+        self.assertTrue(save.get_sensitive(), 'a change left Save greyed')
+        keybindings.keybinding_manager(self.window).execute(
+            keybindings.parse_accelerator('<Control>S'))
+        self._pump()
+        with zipfile.ZipFile(source) as written:
+            pages = [name for name in written.namelist()
+                     if image_tools.is_image_file(name)]
+        self.assertEqual(before - 1, len(pages), 'CTRL+S wrote nothing')
+        self.assertFalse(save.get_sensitive(), 'Save stayed up once saved')
+        with self._quietly():
+            self.assertTrue(self.window.file_actions.undo())
+        self._pump()
+        self.assertTrue(save.get_sensitive(),
+                        'an undo after the save left Save greyed')
+
     def test_a_book_just_saved_has_nothing_left_to_save(self):
         """The archive on disk holds the book as it stands once it is
         written, so closing it has nothing to offer: it asked "Write

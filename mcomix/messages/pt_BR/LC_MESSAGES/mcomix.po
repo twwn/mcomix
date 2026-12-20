@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -951,6 +951,9 @@ msgstr "Copiar página"
 
 msgid "Refresh"
 msgstr "Atualizar"
+
+msgid "Save"
+msgstr "Salvar"
 
 msgid "Quit"
 msgstr "Sair"
@@ -2722,6 +2725,13 @@ msgstr "Inverter _horizontalmente"
 msgid "Flip _vertically"
 msgstr "Inverter _verticalmente"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "Sa_lvar"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "Grava no arquivo as alterações feitas nas páginas."
+
 msgid "Save page _as…"
 msgstr "Salvar página _como…"
 
@@ -3892,9 +3902,6 @@ msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
 
 #~ msgid "Grid View"
 #~ msgstr "Exibição em grade"
-
-#~ msgid "Save"
-#~ msgstr "Salvar"
 
 #, python-format
 #~ msgid "A file named '%s' already exists. Do you want to replace it?"

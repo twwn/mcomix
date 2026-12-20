@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1104,6 +1104,11 @@ msgstr "Pagina kopiëren"
 #
 msgid "Refresh"
 msgstr "Vernieuwen"
+
+#
+# File: src/filechooser.py, line: 39
+msgid "Save"
+msgstr "Opslaan"
 
 #
 # File: src/ui.py, line: 50
@@ -3075,6 +3080,13 @@ msgstr "_Horizontaal spiegelen"
 msgid "Flip _vertically"
 msgstr "_Verticaal spiegelen"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "Opslaa_n"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "Schrijft de wijzigingen aan de pagina's naar het archief."
+
 msgid "Save page _as…"
 msgstr "Pagina opslaan _als…"
 
@@ -4372,11 +4384,6 @@ msgstr ""
 
 #~ msgid "Grid View"
 #~ msgstr "Rasterweergave"
-
-#
-# File: src/filechooser.py, line: 39
-#~ msgid "Save"
-#~ msgstr "Opslaan"
 
 #
 # File: src/filechooser.py, line: 125

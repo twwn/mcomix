@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -1136,6 +1136,11 @@ msgstr "Skopiuj stronę"
 # File: src/edit.py, line: 51
 msgid "Refresh"
 msgstr "Odśwież"
+
+#
+# File: src/filechooser.py, line: 39
+msgid "Save"
+msgstr "Zapisz"
 
 #
 # File: src/ui.py, line: 50
@@ -3144,6 +3149,13 @@ msgstr "_Przewróć w poziomie"
 msgid "Flip _vertically"
 msgstr "Pr_zewróć w pionie"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "_Zapisz"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "Zapisuje zmiany stron w archiwum."
+
 msgid "Save page _as…"
 msgstr "Zapi_sz stronę jako…"
 
@@ -4475,11 +4487,6 @@ msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
 
 #~ msgid "Grid View"
 #~ msgstr "Widok siatki"
-
-#
-# File: src/filechooser.py, line: 39
-#~ msgid "Save"
-#~ msgstr "Zapisz"
 
 #
 # File: src/filechooser.py, line: 125

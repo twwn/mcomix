@@ -181,12 +181,17 @@ class KeyPressTest(_BindingsRecordedTest):
                                action, other))
         self.assertEqual([], sorted(unlike))
 
-    def test_f5_refreshes_as_in_file_managers(self):
+    def test_f5_starts_the_slideshow_as_in_gnome_s_image_viewer(self):
+        """And CTRL+R reloads the book, CTRL+S being File > Save's."""
         manager = keybindings.keybinding_manager(self.window)
         self._press(Gdk.KEY_F5)
         self.assertEqual([(Gdk.KEY_F5, 0)], self.executed)
         self.assertIn((Gdk.KEY_F5, 0),
-                      manager.get_bindings_for_action('refresh_archive'))
+                      manager.get_bindings_for_action('slideshow'))
+        for action, accelerator in (('refresh_archive', '<Control>R'),
+                                    ('save_book', '<Control>S')):
+            self.assertIn(keybindings.parse_accelerator(accelerator),
+                          manager.get_bindings_for_action(action))
 
     def test_other_keys_go_on_to_the_focused_widget(self):
         self.assertEqual(Gdk.EVENT_PROPAGATE, self._press(Gdk.KEY_n))

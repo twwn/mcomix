@@ -37,7 +37,7 @@ from mcomix import tools
 #:      where the reader has not bound those keys elsewhere.
 #:  11: F5 refreshes, as in file managers and browsers, where the
 #:      reader has not bound it elsewhere.
-CONFIG_FORMAT_VERSION = 14
+CONFIG_FORMAT_VERSION = 15
 
 #: Keys a step of _migrate_preferences() has given to another action, as
 #: (action, accelerator, holder): the key bindings are read after the
@@ -672,6 +672,16 @@ def _migrate_preferences(saved_prefs: dict[str, object]) -> None:
         if 'shelf collection' in saved_prefs:
             saved_prefs['last library collection'] = saved_prefs.pop(
                 'shelf collection')
+
+    if version < 15:
+        # File > Save came on CTRL+S, which the slideshow had; the
+        # slideshow went to F5, as in GNOME's image viewer, and Refresh,
+        # which had F5, to CTRL+R.  Each key moves only off the action
+        # that had it by default, so a key given by hand stays.
+        keybinding_moves.extend((
+            ('save_book', '<Control>S', 'slideshow'),
+            ('slideshow', 'F5', 'refresh_archive'),
+            ('refresh_archive', '<Control>R', '')))
 
     saved_prefs[_FORMAT_VERSION_KEY] = CONFIG_FORMAT_VERSION
 

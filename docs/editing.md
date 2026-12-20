@@ -59,6 +59,7 @@ The archive on disk is untouched until the changes are written.
 
 ## Writing the changes
 
+- "File → Save" (CTRL+S) writes the changes to the archive at any time. It is greyed while there is nothing to write, or the book cannot be written back.
 - MComix offers to write the archive after any change made to the pages in the main window, and when a book with pages picked out is left.
 - A change not yet written, one made in the archive editor too, is offered on the way out: closing the book, opening another (also by turning past the last page), and quitting.
 - Each offer can be answered for good. The question on the way out has an answer of its own, so "Not now" for good after a change still asks before a change is lost. Take either back under "Prompts answered for good" in the preferences.

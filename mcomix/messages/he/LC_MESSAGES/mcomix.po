@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -949,6 +949,9 @@ msgstr "העתקת עמוד"
 
 msgid "Refresh"
 msgstr "רענון"
+
+msgid "Save"
+msgstr "שמר"
 
 msgid "Quit"
 msgstr "יציאה"
@@ -2688,6 +2691,13 @@ msgstr "היפוך במאו_זן"
 msgid "Flip _vertically"
 msgstr "_היפוך במאונך"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "_שמירה"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "כותב לארכיון את השינויים בעמודים."
+
 msgid "Save page _as…"
 msgstr "שמירת העמוד _בשם…"
 
@@ -3844,9 +3854,6 @@ msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה 
 
 #~ msgid "Grid View"
 #~ msgstr "תצוגת רשת"
-
-#~ msgid "Save"
-#~ msgstr "שמר"
 
 #, python-format
 #~ msgid "A file named '%s' already exists. Do you want to replace it?"

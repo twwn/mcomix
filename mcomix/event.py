@@ -419,6 +419,10 @@ class EventHandler:
                          [],
                          self._window.file_actions.repack_book)
 
+        manager.register('save_book',
+                         ['<Control>S'],
+                         self._window.file_actions.save_book)
+
         manager.register('undo',
                          ['<Control>z'],
                          self._window.file_actions.undo)
@@ -446,7 +450,7 @@ class EventHandler:
                          self._window.printer.print_page)
 
         manager.register('refresh_archive',
-                         ['<control><shift>R', 'F5'],
+                         ['<Control>R', '<control><shift>R'],
                          self._window.filehandler.refresh_file)
 
         manager.register('next_archive',
@@ -558,7 +562,7 @@ class EventHandler:
         manager.register('scrollbar', [])
         manager.register('thumbnails', ['F9'])
         manager.register('hide_all', ['i'])
-        manager.register('slideshow', ['<Control>S'])
+        manager.register('slideshow', ['F5'])
 
         manager.register('pause_animation',
                          ['p'],

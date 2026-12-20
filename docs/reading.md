@@ -200,7 +200,7 @@ Page turns past either end of a book do too.
 
 ### Reload and kept pages
 
-- CTRL+SHIFT+R or F5 reloads the book.
+- CTRL+R or CTRL+SHIFT+R reloads the book.
 - If its file has been deleted, the next one in its folder opens instead, or the last one.
 - The unpacked pages of the two books closed last are kept until MComix closes, so going back to one does not unpack it again.
 - They are dropped sooner where they would take more than half the free room in the folder books are unpacked in.
@@ -281,7 +281,7 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 
 ## Slideshow
 
-- CTRL+S starts it. It scrolls down the page at intervals, and turns to the next page where the page ends.
+- F5 starts it, as in GNOME's image viewer. It scrolls down the page at intervals, and turns to the next page where the page ends.
 - By default it scrolls 50 pixels every three seconds.
 - A delay of 0.05 seconds with a step of 1 pixel scrolls smoothly. Both are preferences.
 - While it runs, MComix asks the desktop to keep the screen on: on Windows, and on Linux through the desktop portal, in the Flatpak too.

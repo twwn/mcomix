@@ -326,7 +326,7 @@ class MigratePreferencesTest(MComixTest):
         self._read_for_its_key_moves({_FORMAT_VERSION_KEY: 5, 'escape quits': True})
         self.assertEqual(['previous_page_ff_dynamic', 'next_page_ff_dynamic'],
                          [move[0] for move in preferences.keybinding_moves
-                          if move[2] != ''])
+                          if move[2] != ''][:2])
 
     def test_a_file_before_format_10_gives_the_zoom_keys_ctrl(
             self) -> None:
@@ -339,12 +339,24 @@ class MigratePreferencesTest(MComixTest):
              ('zoom_out', '<Control>minus', ''),
              ('zoom_out', '<Control>KP_Subtract', ''),
              ('refresh_archive', 'F5', '')],
-            preferences.keybinding_moves)
+            preferences.keybinding_moves[:6])
 
     def test_a_file_at_format_10_gives_f5_to_refresh(self) -> None:
         self._read_for_its_key_moves({_FORMAT_VERSION_KEY: 10})
         self.assertEqual([('refresh_archive', 'F5', '')],
-                         preferences.keybinding_moves)
+                         preferences.keybinding_moves[:1])
+
+    def test_a_file_at_format_11_to_14_moves_ctrl_s_to_save_and_f5_on(
+            self) -> None:
+        """Each key only off the action that had it by default: a key
+        given by hand to another stays."""
+        for version in (11, 14):
+            with self.subTest(version=version):
+                self._read_for_its_key_moves({_FORMAT_VERSION_KEY: version})
+                self.assertEqual([('save_book', '<Control>S', 'slideshow'),
+                                  ('slideshow', 'F5', 'refresh_archive'),
+                                  ('refresh_archive', '<Control>R', '')],
+                                 preferences.keybinding_moves)
 
     def test_the_ten_page_turns_move_to_the_ones_that_follow_manga_mode(
             self) -> None:
@@ -357,11 +369,9 @@ class MigratePreferencesTest(MComixTest):
             [('previous_page_ff_dynamic', '<Shift><Alt>Left',
               'previous_page_ff'),
              ('next_page_ff_dynamic', '<Shift><Alt>Right', 'next_page_ff')],
-            [move for move in preferences.keybinding_moves if move[2] != ''])
+            [move for move in preferences.keybinding_moves
+             if move[2] != ''][:2])
 
-    def test_a_file_at_format_11_moves_no_key(self) -> None:
-        self._read_for_its_key_moves({_FORMAT_VERSION_KEY: 11})
-        self.assertEqual([], preferences.keybinding_moves)
 
     def test_the_two_page_counter_buttons_become_one_choice(self) -> None:
         """"Show the page number in fullscreen" and the check button

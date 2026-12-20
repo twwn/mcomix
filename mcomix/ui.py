@@ -384,7 +384,7 @@ _PAGE = ('copy_page_popup', 'extract_page_popup',
 #: The menu bar.  None is a separator, and a pair is a submenu.
 _MENUBAR = (
     ('menu_file', ('open', 'menu_recent', 'library', None,
-                   'extract_page', 'print_page', 'properties', 'comments',
+                   'save_book', 'extract_page', 'print_page', 'properties', 'comments',
                    None,
                    'menu_open_with', 'open_containing_folder', None,
                    'refresh_archive', None,
@@ -550,6 +550,9 @@ class MainUI:
             _Entry('rotate_270', 'mcomix-rotate-270', _('Rotat_e 90° anticlockwise'), None, window.rotate_270),
             _Entry('flip_horiz', 'mcomix-flip-horizontal', _('Fli_p horizontally'), None, window.flip_horizontally),
             _Entry('flip_vert', 'mcomix-flip-vertical', _('Flip _vertically'), None, window.flip_vertically),
+            _Entry('save_book', 'document-save', pgettext('File menu', '_Save'),
+                   _('Writes the changes to the pages into the archive.'),
+                   window.file_actions.save_book),
             _Entry('extract_page', 'document-save-as', _('Save page _as…'), None, window.file_actions.extract_page),
             _Entry('print_page', 'document-print', _('_Print…'), None, window.printer.print_page),
             _Entry('extract_page_popup', 'document-save-as', _('Save page _as…'), _('Saves the page the menu was opened over.'),
@@ -946,6 +949,14 @@ class MainUI:
                 self.slideshow_button = button
         return toolbar
 
+    def update_save(self) -> None:
+        """Grey File > Save unless the open book has changes its
+        archive does not hold and can be written back to take them."""
+        self._actions.get_action('save_book').set_sensitive(
+            self._window.filehandler.file_loaded
+            and 'save_book' not in self._window.panels_grey()
+            and self._window.file_actions.has_unsaved_changes())
+
     def set_sensitivities(self) -> None:
         """Sets the main UI's widget's sensitivities appropriately."""
         general = ('properties',
@@ -1009,6 +1020,7 @@ class MainUI:
             self._actions.get_action(name).set_sensitive(sensitive)
             any_applies = any_applies or sensitive
         self._actions.get_action('menu_free_space').set_sensitive(any_applies)
+        self.update_save()
 
         # Only a book picked from the library can walk its books.
         library_order = self._actions.get_action('library_order')

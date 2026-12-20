@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -1142,6 +1142,11 @@ msgstr "Kopiera sidan"
 # File: src/edit.py, line: 51
 msgid "Refresh"
 msgstr "Uppdatera"
+
+#
+# File: src/filechooser.py, line: 39
+msgid "Save"
+msgstr "Spara"
 
 #
 # File: src/ui.py, line: 50
@@ -3128,6 +3133,13 @@ msgstr "S_pegelvänd horisontellt"
 msgid "Flip _vertically"
 msgstr "Spegelvänd _vertikalt"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "S_para"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "Skriver ändringarna av sidorna till arkivet."
+
 msgid "Save page _as…"
 msgstr "Spara sidan _som…"
 
@@ -4442,11 +4454,6 @@ msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
 
 #~ msgid "Grid View"
 #~ msgstr "Rutnätsvy"
-
-#
-# File: src/filechooser.py, line: 39
-#~ msgid "Save"
-#~ msgstr "Spara"
 
 #
 # File: src/filechooser.py, line: 125

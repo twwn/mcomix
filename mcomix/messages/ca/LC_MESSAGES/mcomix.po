@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -1119,6 +1119,11 @@ msgstr "Copia la pàgina"
 # File: src/edit.py, line: 51
 msgid "Refresh"
 msgstr "Actualitza"
+
+#
+# File: src/filechooser.py, line: 39
+msgid "Save"
+msgstr "Desa"
 
 #
 # File: src/ui.py, line: 50
@@ -3123,6 +3128,13 @@ msgstr "Inverteix _horitzontalment"
 msgid "Flip _vertically"
 msgstr "Inverteix _verticalment"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "_Desa"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "Escriu a l'arxiu els canvis fets a les pàgines."
+
 msgid "Save page _as…"
 msgstr "_Anomena i desa la pàgina…"
 
@@ -4430,11 +4442,6 @@ msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
 
 #~ msgid "Grid View"
 #~ msgstr "Vista de graella"
-
-#
-# File: src/filechooser.py, line: 39
-#~ msgid "Save"
-#~ msgstr "Desa"
 
 #
 # File: src/filechooser.py, line: 125

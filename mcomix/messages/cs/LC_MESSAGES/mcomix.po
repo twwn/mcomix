@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -1127,6 +1127,11 @@ msgstr "Kopírovat stránku"
 # File: src/edit.py, line: 51
 msgid "Refresh"
 msgstr "Obnovit"
+
+#
+# File: src/filechooser.py, line: 39
+msgid "Save"
+msgstr "Uložit"
 
 #
 # File: src/ui.py, line: 50
@@ -3108,6 +3113,13 @@ msgstr "P_řevrátit vodorovně"
 msgid "Flip _vertically"
 msgstr "Převrátit _svisle"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "_Uložit"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "Zapíše změny stránek do archivu."
+
 msgid "Save page _as…"
 msgstr "Uložit stránku _jako…"
 
@@ -4425,11 +4437,6 @@ msgstr "Automaticky hledat nové knihy při _otevření knihovny"
 
 #~ msgid "Grid View"
 #~ msgstr "Zobrazení v mřížce"
-
-#
-# File: src/filechooser.py, line: 39
-#~ msgid "Save"
-#~ msgstr "Uložit"
 
 #
 # File: src/filechooser.py, line: 125

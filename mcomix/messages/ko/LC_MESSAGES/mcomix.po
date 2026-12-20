@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -931,6 +931,9 @@ msgstr "쪽 복사"
 
 msgid "Refresh"
 msgstr "새로 고침"
+
+msgid "Save"
+msgstr "저장"
 
 msgid "Quit"
 msgstr "종료"
@@ -2649,6 +2652,13 @@ msgstr "좌우 뒤집기(_P)"
 msgid "Flip _vertically"
 msgstr "상하 뒤집기(_V)"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "저장(_S)"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "쪽에 대한 변경을 압축 파일에 씁니다."
+
 msgid "Save page _as…"
 msgstr "페이지를 다른 이름으로 저장(_A)…"
 
@@ -3771,9 +3781,6 @@ msgstr "새 책을 모음집에 자동으로 추가(_O)"
 
 #~ msgid "Grid View"
 #~ msgstr "그리드 보기"
-
-#~ msgid "Save"
-#~ msgstr "저장"
 
 #, python-format
 #~ msgid "A file named '%s' already exists. Do you want to replace it?"

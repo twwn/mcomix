@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -971,6 +971,9 @@ msgstr "Seite kopieren"
 
 msgid "Refresh"
 msgstr "Aktualisieren"
+
+msgid "Save"
+msgstr "Speichern"
 
 msgid "Quit"
 msgstr "Beenden"
@@ -2767,6 +2770,13 @@ msgstr "_Horizontal spiegeln"
 msgid "Flip _vertically"
 msgstr "_Vertikal spiegeln"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "_Speichern"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "Schreibt die Änderungen an den Seiten in das Archiv."
+
 msgid "Save page _as…"
 msgstr "Seite speichern _unter…"
 
@@ -3963,9 +3973,6 @@ msgstr "Aut_omatisch nach Büchern suchen, wenn Bibliothek geöffnet wird"
 
 #~ msgid "Grid View"
 #~ msgstr "Rasteransicht"
-
-#~ msgid "Save"
-#~ msgstr "Speichern"
 
 #, python-format
 #~ msgid "A file named '%s' already exists. Do you want to replace it?"

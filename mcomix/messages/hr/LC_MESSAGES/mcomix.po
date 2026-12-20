@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:29+0100\n"
+"POT-Creation-Date: 2026-12-20 16:35+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -1128,6 +1128,11 @@ msgstr "Kopiraj stranicu"
 # File: src/edit.py, line: 51
 msgid "Refresh"
 msgstr "Osvježi"
+
+#
+# File: src/filechooser.py, line: 39
+msgid "Save"
+msgstr "Spremi"
 
 #
 # File: src/ui.py, line: 50
@@ -3129,6 +3134,13 @@ msgstr "Okreni _vodoravno"
 msgid "Flip _vertically"
 msgstr "O_kreni okomito"
 
+msgctxt "File menu"
+msgid "_Save"
+msgstr "_Spremi"
+
+msgid "Writes the changes to the pages into the archive."
+msgstr "Zapisuje promjene stranica u arhiv."
+
 msgid "Save page _as…"
 msgstr "Spremi stranicu _kao…"
 
@@ -4450,11 +4462,6 @@ msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
 
 #~ msgid "Grid View"
 #~ msgstr "Prikaz mreže"
-
-#
-# File: src/filechooser.py, line: 39
-#~ msgid "Save"
-#~ msgstr "Spremi"
 
 #
 # File: src/filechooser.py, line: 125
