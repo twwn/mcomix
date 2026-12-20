@@ -849,10 +849,12 @@ class FileActions:
         The editor's grid is a view of the book, so a reordering in it
         is made here: one change, which undo takes back, and nothing
         is offered for saving, since the editor that made it is still
-        open and Save As there is how the book is written.  The pages
-        picked out in the window stay picked out, found by their files
-        in the new order.  A listing with no pages, or none that changes
-        the order, is no change.
+        open and its Save and Save As are how the book is written.  The
+        pages picked out in the window stay picked out, found by their
+        files in the new order, and the window stays on the page it
+        showed, found by its file at its new place; where that page is
+        gone, on the page now at its place, or the last.  A listing with
+        no pages, or none that changes the order, is no change.
         """
         current = self._window.imagehandler.get_image_files()
         if not listing or listing == current:
@@ -860,8 +862,13 @@ class FileActions:
         picked = {current[number - 1]
                   for number in self._window.selected_pages
                   if 0 < number <= len(current)}
+        shown = self._window.imagehandler.get_current_page()
+        try:
+            page = listing.index(current[shown - 1]) + 1
+        except (IndexError, ValueError):
+            page = max(1, min(shown, len(listing)))
         self._record(current)
-        self._show_pages(list(listing), 1)
+        self._show_pages(list(listing), page)
         self._window.selected_pages = {
             number for number, path in enumerate(listing, 1)
             if path in picked}

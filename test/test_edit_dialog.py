@@ -577,10 +577,12 @@ class EditArchiveTest(MComixTest):
 
     # -- Applying the edited listing --------------------------------------
 
-    def test_reordering_shows_the_page_that_is_first_in_the_new_order(self):
+    def test_a_reordered_book_is_not_drawn_from_the_pixbufs_read_before(
+            self):
         """The pixbufs the handler is holding stand against the page
         numbers of the listing that was there before, so a book whose
-        pages have been reordered must not be drawn from them."""
+        pages have been reordered must not be drawn from them.  The
+        window stays on the picture it showed, at its new place."""
         self._load()
         listing = list(self.panel._image_area.get_file_listing())
         self.assertGreater(len(listing), 1, 'the fixture has too few pages')
@@ -594,10 +596,30 @@ class EditArchiveTest(MComixTest):
         self._apply(reordered)
 
         self.assertEqual(handler._image_files, reordered)
-        self.assertEqual(handler.get_current_page(), 1)
+        self.assertEqual(handler.get_current_page(), len(listing))
         self.assertIsNot(handler._get_pixbuf(0), stale,
                          'page 1 was drawn from the pixbuf read for the '
                          'page that used to be first')
+
+    def test_a_reorder_keeps_the_page_the_window_showed_on_screen(self):
+        """A move in the editor sent the window back to page 1 whatever it
+        showed, so a reader who opened the editor at page 3 to move one
+        page lost their place.  The window keeps its picture, at the
+        number the move gave it."""
+        self._editing_from_page_3()
+        listing = self._three_pages_or_more()
+        handler = self.window.imagehandler
+        self.assertEqual(3, handler.get_current_page())
+        moved = [listing[2]] + listing[:2] + listing[3:]
+        self._apply(moved)
+        self.assertEqual(handler.get_image_files(), moved)
+        self.assertEqual(1, handler.get_current_page(),
+                         'the window left the picture it showed')
+        others = [moved[1], moved[0]] + moved[2:]
+        self._apply(others)
+        self.assertEqual(2, handler.get_current_page(),
+                         'a move of other pages that shifts the shown one '
+                         'did not follow it')
 
     def test_a_removal_in_the_editor_redraws_the_book_it_shortened(self):
         """Removing went through set_page(1), which returns early when
