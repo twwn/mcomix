@@ -782,7 +782,7 @@ class EditArchiveTest(MComixTest):
              'imagearea.select-all', 'editor.undo', 'editor.undo-all',
              'editor.redo'])
 
-    def _move_by_key(self, keyval, state=Gdk.ModifierType.CONTROL_MASK):
+    def _move_by_key(self, keyval, state=Gdk.ModifierType.ALT_MASK):
         """Press <keyval> with <state> on the page grid, as its keyboard
         would, and return the order of the pages after it."""
         area = self.panel._image_area
@@ -790,7 +790,7 @@ class EditArchiveTest(MComixTest):
         pump()
         return [item.uid for item in area._grid.each_item()]
 
-    def test_ctrl_left_and_right_move_the_selected_page_one_place(self):
+    def test_alt_left_and_right_move_the_selected_page_one_place(self):
         self._load()
         grid = self.panel._image_area._grid
         before = [item.uid for item in grid.each_item()]
@@ -802,12 +802,12 @@ class EditArchiveTest(MComixTest):
         self.assertEqual(
             self._move_by_key(Gdk.KEY_Left),
             before,
-            'Ctrl+Left does not put the page back where it was')
+            'Alt+Left does not put the page back where it was')
         self.assertEqual(
             self.window.imagehandler.get_image_files(), before,
             'the book does not take the order the grid has')
 
-    def test_ctrl_down_and_up_move_the_selected_page_one_row(self):
+    def test_alt_down_and_up_move_the_selected_page_one_row(self):
         """A row of the grid holds as many pages as its width has room
         for: Down moves the page that many places along the book, Up back
         that many, and neither goes past the first or the last place."""
@@ -825,7 +825,7 @@ class EditArchiveTest(MComixTest):
             self.assertEqual(down.index(before[0]), columns)
             self.assertEqual(
                 self._move_by_key(Gdk.KEY_Up), before,
-                'Ctrl+Up does not put the page back where it was')
+                'Alt+Up does not put the page back where it was')
             grid.select_only(len(before) - 1)
             self.assertEqual(self._move_by_key(Gdk.KEY_Down), before,
                              'a move past the last page changes nothing')
@@ -837,7 +837,7 @@ class EditArchiveTest(MComixTest):
                 self.window.imagehandler.get_image_files(), up,
                 'the book does not take the order the grid has')
 
-    def test_ctrl_up_from_the_first_row_changes_nothing(self):
+    def test_alt_up_from_the_first_place_changes_nothing(self):
         self._load()
         area = self.panel._image_area
         before = [item.uid for item in area._grid.each_item()]
@@ -846,7 +846,7 @@ class EditArchiveTest(MComixTest):
                                         return_value=2):
             self.assertEqual(self._move_by_key(Gdk.KEY_Up), before)
 
-    def test_ctrl_home_and_end_move_the_selected_page_to_the_ends(self):
+    def test_alt_home_and_end_move_the_selected_page_to_the_ends(self):
         self._load()
         grid = self.panel._image_area._grid
         before = [item.uid for item in grid.each_item()]
@@ -855,6 +855,38 @@ class EditArchiveTest(MComixTest):
                          [before[0]] + before[2:] + [before[1]])
         self.assertEqual(self._move_by_key(Gdk.KEY_Home),
                          [before[1], before[0]] + before[2:])
+
+    def test_ctrl_with_the_arrows_is_left_to_the_grid(self):
+        """Ctrl with the arrows moved the selected pages, which took from
+        the grid its own use of them: moving the focus without changing
+        the selection, so that Ctrl+Space can gather pages far apart.
+        Alt moves pages, as it moves covers in the library."""
+        self._load()
+        area = self.panel._image_area
+        area._grid.select_only(1)
+        before = [item.uid for item in area._grid.each_item()]
+        for keyval in (Gdk.KEY_Left, Gdk.KEY_Right, Gdk.KEY_Up,
+                       Gdk.KEY_Down, Gdk.KEY_Home, Gdk.KEY_End):
+            with self.subTest(key=Gdk.keyval_name(keyval)):
+                self.assertFalse(area._move_key(
+                    None, keyval, 0, Gdk.ModifierType.CONTROL_MASK))
+        self.assertEqual(before, [item.uid for item in area._grid.each_item()])
+
+    def test_alt_left_moves_later_where_rows_start_on_the_right(self):
+        """In a language written from right to left the grid's rows
+        start on the right, and Alt+Left goes towards their end, as it
+        does among the library's covers."""
+        self._load()
+        grid = self.panel._image_area._grid
+        before = [item.uid for item in grid.each_item()]
+        grid.select_only(1)
+        grid.set_direction(Gtk.TextDirection.RTL)
+        try:
+            self.assertEqual(
+                self._move_by_key(Gdk.KEY_KP_Left),
+                [before[0], before[2], before[1]] + before[3:])
+        finally:
+            grid.set_direction(Gtk.TextDirection.NONE)
 
     def test_a_move_past_an_end_changes_nothing(self):
         self._load()

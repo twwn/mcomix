@@ -624,23 +624,36 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
             return Gdk.EVENT_STOP
         return Gdk.EVENT_PROPAGATE
 
-    def _move_key(self, controller: Gtk.EventControllerKey, keyval: int,
-                  keycode: int, state: Gdk.ModifierType) -> bool:
-        """Move the selected pages with Ctrl: Left and Right one place
-        along the book, Up and Down one row of the grid, Home to the first
-        place and End to the last.  The same moves as a drag, and the book
-        takes them."""
-        if not state & Gdk.ModifierType.CONTROL_MASK or state & (
-                Gdk.ModifierType.SHIFT_MASK | Gdk.ModifierType.ALT_MASK):
+    def _move_key(self, controller: Gtk.EventControllerKey | None,
+                  keyval: int, keycode: int,
+                  state: Gdk.ModifierType) -> bool:
+        """Move the selected pages with Alt, as covers move in the
+        library: Left and Right one place along the book, Up and Down one
+        row of the grid, Home to the first place and End to the last.  The
+        same moves as a drag, and the book takes them.  Ctrl with the
+        arrows is the grid's own: it moves the focus and leaves the
+        selection, for Ctrl+Space to add the focused page to it."""
+        if not state & Gdk.ModifierType.ALT_MASK or state & (
+                Gdk.ModifierType.SHIFT_MASK | Gdk.ModifierType.CONTROL_MASK):
             return Gdk.EVENT_PROPAGATE
-        if keyval in (Gdk.KEY_Home, Gdk.KEY_End):
+        # The keypad's keys move pages as the others do.
+        key = {Gdk.KEY_KP_Left: Gdk.KEY_Left, Gdk.KEY_KP_Right: Gdk.KEY_Right,
+               Gdk.KEY_KP_Up: Gdk.KEY_Up, Gdk.KEY_KP_Down: Gdk.KEY_Down,
+               Gdk.KEY_KP_Home: Gdk.KEY_Home,
+               Gdk.KEY_KP_End: Gdk.KEY_End}.get(keyval, keyval)
+        if key in (Gdk.KEY_Home, Gdk.KEY_End):
             pages = self._grid.store.get_n_items()
-            self._move_by(-pages if keyval == Gdk.KEY_Home else pages)
-        elif keyval in (Gdk.KEY_Left, Gdk.KEY_Right):
-            self._move_by(-1 if keyval == Gdk.KEY_Left else 1)
-        elif keyval in (Gdk.KEY_Up, Gdk.KEY_Down):
+            self._move_by(-pages if key == Gdk.KEY_Home else pages)
+        elif key in (Gdk.KEY_Left, Gdk.KEY_Right):
+            # Towards the start of the row is earlier, whichever side a
+            # row starts on.
+            earlier = Gdk.KEY_Right \
+                if self._grid.get_direction() == Gtk.TextDirection.RTL \
+                else Gdk.KEY_Left
+            self._move_by(-1 if key == earlier else 1)
+        elif key in (Gdk.KEY_Up, Gdk.KEY_Down):
             row = self._row_length()
-            self._move_by(-row if keyval == Gdk.KEY_Up else row)
+            self._move_by(-row if key == Gdk.KEY_Up else row)
         else:
             return Gdk.EVENT_PROPAGATE
         return Gdk.EVENT_STOP
