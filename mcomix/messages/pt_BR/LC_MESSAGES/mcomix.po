@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:35+0100\n"
+"POT-Creation-Date: 2026-12-20 16:45+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -234,11 +234,21 @@ msgstr "Importar…"
 msgid "Select _All"
 msgstr "_Selecionar tudo"
 
-msgid "_Import"
-msgstr "_Importar"
+msgctxt "archive editor"
+msgid "_Import…"
+msgstr "_Importar…"
 
-msgid "Save _As"
-msgstr "Salvar _como"
+msgctxt "archive editor"
+msgid "_Close"
+msgstr "_Fechar"
+
+msgctxt "archive editor"
+msgid "Save _As…"
+msgstr "Salvar _como…"
+
+msgctxt "archive editor"
+msgid "_Undo"
+msgstr "Desfa_zer"
 
 msgid "Images"
 msgstr "Imagens"
@@ -3736,6 +3746,12 @@ msgstr "Com subdiretórios"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
+
+#~ msgid "_Import"
+#~ msgstr "_Importar"
+
+#~ msgid "Save _As"
+#~ msgstr "Salvar _como"
 
 #~ msgid "Save and quit"
 #~ msgstr "Salvar e sair"

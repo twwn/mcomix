@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:35+0100\n"
+"POT-Creation-Date: 2026-12-20 16:45+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -236,11 +236,21 @@ msgstr "匯入…"
 msgid "Select _All"
 msgstr "全選(_A)"
 
-msgid "_Import"
-msgstr "匯入(_I)"
+msgctxt "archive editor"
+msgid "_Import…"
+msgstr "匯入(_I)…"
 
-msgid "Save _As"
-msgstr "另存為(_A)"
+msgctxt "archive editor"
+msgid "_Close"
+msgstr "關閉(_C)"
+
+msgctxt "archive editor"
+msgid "Save _As…"
+msgstr "另存為(_A)…"
+
+msgctxt "archive editor"
+msgid "_Undo"
+msgstr "復原(_U)"
 
 msgid "Images"
 msgstr "圖片"
@@ -3542,6 +3552,12 @@ msgstr "含子目錄"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#~ msgid "_Import"
+#~ msgstr "匯入(_I)"
+
+#~ msgid "Save _As"
+#~ msgstr "另存為(_A)"
 
 #~ msgid "Save and quit"
 #~ msgstr "儲存後離開"

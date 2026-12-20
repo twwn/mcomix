@@ -23,7 +23,7 @@ from mcomix import constants
 from mcomix import message_dialog
 from mcomix import webp_books
 from mcomix import i18n
-from mcomix.i18n import _
+from mcomix.i18n import _, pgettext
 
 from mcomix.dialog import Response
 
@@ -93,11 +93,17 @@ class EditPanel(page_panel.PagePanel):
 
         # The buttons share the tab row: Import, which adds to the book and
         # closes nothing, at its start; Close, which only leaves the editor,
-        # and Save As at its end.
-        self._import_button = Gtk.Button.new_with_mnemonic(_('_Import'))
+        # and Save As at its end.  The row is on screen at once, so its
+        # labels have a context of their own: each language picks letters
+        # none of the others in the row takes.  Import and Save As open a
+        # dialog first, and say so with an ellipsis.
+        self._import_button = Gtk.Button.new_with_mnemonic(
+            pgettext('archive editor', '_Import…'))
         self._import_button.set_margin_start(6)
-        self._close_button = Gtk.Button.new_with_mnemonic(_('_Close'))
-        self._save_button = Gtk.Button.new_with_mnemonic(_('Save _As'))
+        self._close_button = Gtk.Button.new_with_mnemonic(
+            pgettext('archive editor', '_Close'))
+        self._save_button = Gtk.Button.new_with_mnemonic(
+            pgettext('archive editor', 'Save _As…'))
         ends = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         ends.set_margin_end(6)
         # What the editor does as a whole, for its buttons, its keys and
@@ -125,8 +131,8 @@ class EditPanel(page_panel.PagePanel):
         history.append(_('_Undo'), 'editor.undo')
         history.append(_('Undo a_ll'), 'editor.undo-all')
         history.append(_('_Redo'), 'editor.redo')
-        self._history_button = Gtk.MenuButton(label=_('_Undo'),
-                                              use_underline=True)
+        self._history_button = Gtk.MenuButton(
+            label=pgettext('archive editor', '_Undo'), use_underline=True)
         self._history_button.set_menu_model(history)
         widgets.pack(ends, self._history_button, False, False, 0)
         widgets.pack(ends, self._close_button, False, False, 0)

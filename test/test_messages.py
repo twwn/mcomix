@@ -393,7 +393,10 @@ class DialogMnemonicTest(MComixTest):
     #: in a failure.
     SCOPES = {
         'bookmark dialog': ('C_lear bookmarks…', '_Remove', '_Close'),
-        'archive editor': ('_Cancel', 'Save _As', '_Import'),
+        'archive editor': (('archive editor', '_Import…'),
+                           ('archive editor', '_Undo'),
+                           ('archive editor', '_Close'),
+                           ('archive editor', 'Save _As…')),
         'enhance dialog': ('R_eset', '_Revert', '_Save', '_OK', '_Brightness:',
                            '_Contrast:', 'Sat_uration:', 'S_harpness:',
                            '_Automatically adjust contrast',
@@ -425,7 +428,9 @@ class DialogMnemonicTest(MComixTest):
         for scope, msgids in cls.SCOPES.items():
             taken = {}
             for msgid in msgids:
-                label = translate(msgid)
+                # A label with a context of its own is (context, msgid).
+                label = translate(*msgid) if isinstance(msgid, tuple) \
+                    else translate(msgid)
                 key = MnemonicTest._mnemonic(label)
                 if key is None:
                     continue
@@ -441,14 +446,17 @@ class DialogMnemonicTest(MComixTest):
         scope silently, and the scope would go on being checked with one
         label fewer."""
         template = set(read_msgids(TEMPLATE_PATH))
-        missing = sorted({msgid for msgids in self.SCOPES.values()
+        missing = sorted({msgid[1] if isinstance(msgid, tuple) else msgid
+                          for msgids in self.SCOPES.values()
                           for msgid in msgids} - template)
         self.assertEqual([], missing)
 
     def test_every_label_a_scope_names_carries_a_mnemonic(self):
         without = sorted({msgid for msgids in self.SCOPES.values()
                           for msgid in msgids
-                          if MnemonicTest._mnemonic(msgid) is None})
+                          if MnemonicTest._mnemonic(
+                              msgid[1] if isinstance(msgid, tuple)
+                              else msgid) is None})
         self.assertEqual([], without)
 
     def test_no_dialog_has_two_labels_on_one_key_in_english(self):
@@ -456,7 +464,8 @@ class DialogMnemonicTest(MComixTest):
         translator's to decide: Clear bookmarks shared Alt+C with Close,
         Apply shared Alt+A with Save As, and Saturation shared it with
         Automatically adjust contrast."""
-        self.assertEqual({}, self._clashing_scopes(lambda msgid: msgid))
+        self.assertEqual({}, self._clashing_scopes(
+            lambda *msgid: msgid[-1]))
 
     def test_no_dialog_has_two_labels_on_one_key_in_any_translation(self):
         """Seventy-one of these were left when the test was written, in
@@ -470,7 +479,9 @@ class DialogMnemonicTest(MComixTest):
         for language in languages():
             catalogue = load_catalogue(language)
             for scope, clashes in self._clashing_scopes(
-                    catalogue.gettext).items():
+                    lambda *msgid: catalogue.pgettext(*msgid)
+                    if len(msgid) == 2
+                    else catalogue.gettext(*msgid)).items():
                 found[(language, scope)] = clashes
         self.assertEqual({}, found, 'a dialog has two labels on one key')
 

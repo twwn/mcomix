@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:35+0100\n"
+"POT-Creation-Date: 2026-12-20 16:45+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -240,11 +240,21 @@ msgstr "ייבוא…"
 msgid "Select _All"
 msgstr "בחירת ה_כול"
 
-msgid "_Import"
-msgstr "_ייבוא"
+msgctxt "archive editor"
+msgid "_Import…"
+msgstr "_ייבוא…"
 
-msgid "Save _As"
-msgstr "שמירה _בשם"
+msgctxt "archive editor"
+msgid "_Close"
+msgstr "ס_גירה"
+
+msgctxt "archive editor"
+msgid "Save _As…"
+msgstr "ש_מירה בשם…"
+
+msgctxt "archive editor"
+msgid "_Undo"
+msgstr "_ביטול"
 
 msgid "Images"
 msgstr "תמונות"
@@ -3695,6 +3705,12 @@ msgstr "עם מדורי משנה"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "_Import"
+#~ msgstr "_ייבוא"
+
+#~ msgid "Save _As"
+#~ msgstr "שמירה _בשם"
 
 #~ msgid "Save and quit"
 #~ msgstr "שמירה ויציאה"

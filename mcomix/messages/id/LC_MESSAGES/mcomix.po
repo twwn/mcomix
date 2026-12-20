@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:35+0100\n"
+"POT-Creation-Date: 2026-12-20 16:45+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -274,11 +274,21 @@ msgstr "Impor…"
 msgid "Select _All"
 msgstr "Pilih Semu_a"
 
-msgid "_Import"
-msgstr "_Impor"
+msgctxt "archive editor"
+msgid "_Import…"
+msgstr "_Impor…"
 
-msgid "Save _As"
-msgstr "Simp_an Sebagai"
+msgctxt "archive editor"
+msgid "_Close"
+msgstr "T_utup"
+
+msgctxt "archive editor"
+msgid "Save _As…"
+msgstr "Simp_an Sebagai…"
+
+msgctxt "archive editor"
+msgid "_Undo"
+msgstr "_Tak jadi"
 
 #
 # File: src/edit.py, line: 50
@@ -4209,6 +4219,12 @@ msgstr "Dengan subdirektori"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "_Import"
+#~ msgstr "_Impor"
+
+#~ msgid "Save _As"
+#~ msgstr "Simp_an Sebagai"
 
 #~ msgid "Save and quit"
 #~ msgstr "Simpan dan keluar"

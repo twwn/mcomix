@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:35+0100\n"
+"POT-Creation-Date: 2026-12-20 16:45+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -233,11 +233,21 @@ msgstr "Importálás…"
 msgid "Select _All"
 msgstr "Ö_sszes kijelölése"
 
-msgid "_Import"
-msgstr "_Importálás"
+msgctxt "archive editor"
+msgid "_Import…"
+msgstr "_Importálás…"
 
-msgid "Save _As"
-msgstr "Men_tés másként"
+msgctxt "archive editor"
+msgid "_Close"
+msgstr "_Bezárás"
+
+msgctxt "archive editor"
+msgid "Save _As…"
+msgstr "Men_tés másként…"
+
+msgctxt "archive editor"
+msgid "_Undo"
+msgstr "_Visszavonás"
 
 msgid "Images"
 msgstr "Képek"
@@ -3755,6 +3765,12 @@ msgstr "Almappákkal együtt"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "_Import"
+#~ msgstr "_Importálás"
+
+#~ msgid "Save _As"
+#~ msgstr "Men_tés másként"
 
 #~ msgid "Save and quit"
 #~ msgstr "Mentés és kilépés"

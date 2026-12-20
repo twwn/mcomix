@@ -51,11 +51,14 @@ def parse_module(module):
 
 
 def translated(node):
-    """The string inside a _('...') call, or None for anything else."""
-    if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
-            and node.func.id == '_' and node.args
-            and isinstance(node.args[0], ast.Constant)):
-        return node.args[0].value
+    """The string inside a _('...') call, or a pgettext('context', '...')
+    one, or None for anything else."""
+    if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)):
+        return None
+    index = {'_': 0, 'pgettext': 1}.get(node.func.id)
+    if (index is not None and len(node.args) > index
+            and isinstance(node.args[index], ast.Constant)):
+        return node.args[index].value
     return None
 
 
@@ -299,7 +302,7 @@ class ManualTest(unittest.TestCase):
         source as a whole would also match a tooltip that repeats the
         words, as the one for "Automatically adjust contrast" does."""
         for module, labels in self.QUOTED_DIALOG_LABELS.items():
-            strings = {text.replace('_', '').rstrip(':.')
+            strings = {text.replace('_', '').rstrip(':.…')
                        for text in map(translated,
                                        ast.walk(parse_module(module)))
                        if text is not None}

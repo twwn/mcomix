@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:35+0100\n"
+"POT-Creation-Date: 2026-12-20 16:45+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -245,11 +245,21 @@ msgstr "Importieren…"
 msgid "Select _All"
 msgstr "A_lles markieren"
 
-msgid "_Import"
-msgstr "_Importieren"
+msgctxt "archive editor"
+msgid "_Import…"
+msgstr "Im_portieren…"
 
-msgid "Save _As"
-msgstr "Speichern _unter"
+msgctxt "archive editor"
+msgid "_Close"
+msgstr "Schl_ießen"
+
+msgctxt "archive editor"
+msgid "Save _As…"
+msgstr "Speichern _unter…"
+
+msgctxt "archive editor"
+msgid "_Undo"
+msgstr "_Rückgängig"
 
 msgid "Images"
 msgstr "Bilder"
@@ -3805,6 +3815,12 @@ msgstr "Mit Unterverzeichnissen"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Aut_omatisch nach Büchern suchen, wenn Bibliothek geöffnet wird"
+
+#~ msgid "_Import"
+#~ msgstr "_Importieren"
+
+#~ msgid "Save _As"
+#~ msgstr "Speichern _unter"
 
 #~ msgid "Save and quit"
 #~ msgstr "Speichern und beenden"

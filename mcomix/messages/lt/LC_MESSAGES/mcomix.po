@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:35+0100\n"
+"POT-Creation-Date: 2026-12-20 16:45+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -238,11 +238,21 @@ msgstr "Importuoti…"
 msgid "Select _All"
 msgstr "_Pažymėti viską"
 
-msgid "_Import"
-msgstr "_Importuoti"
+msgctxt "archive editor"
+msgid "_Import…"
+msgstr "_Importuoti…"
 
-msgid "Save _As"
-msgstr "Įrašyti t_aip"
+msgctxt "archive editor"
+msgid "_Close"
+msgstr "Už_daryti"
+
+msgctxt "archive editor"
+msgid "Save _As…"
+msgstr "Įrašyti _kaip…"
+
+msgctxt "archive editor"
+msgid "_Undo"
+msgstr "_Atšaukti"
 
 msgid "Images"
 msgstr "Vaizdai"
@@ -3752,6 +3762,12 @@ msgstr "Su poaplankiais"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "_Import"
+#~ msgstr "_Importuoti"
+
+#~ msgid "Save _As"
+#~ msgstr "Įrašyti t_aip"
 
 #~ msgid "Save and quit"
 #~ msgstr "Išsaugoti ir išeiti"
