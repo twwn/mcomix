@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -4219,11 +4219,23 @@ msgstr "No s'ha trobat cap llibre nou als directoris vigilats."
 msgid "Could not read folder '%s'."
 msgstr "No s'ha pogut llegir el directori «%s»."
 
+msgid "Reading state"
+msgstr "Estat de lectura"
+
 msgid "The library holds no books yet."
 msgstr "La biblioteca encara no té cap llibre."
 
 msgid "_Watch list…"
 msgstr "Llista de _vigilància…"
+
+msgid "Unread"
+msgstr "No llegits"
+
+msgid "Started"
+msgstr "Començats"
+
+msgid "Finished"
+msgstr "Acabats"
 
 msgid "Search the library"
 msgstr "Cerca a la biblioteca"
@@ -4237,14 +4249,8 @@ msgstr ""
 "Mostra només els llibres que tenen la cadena de text especificada en el nom "
 "complet. Les majúscules i minúscules no es tindran en compte."
 
-msgid "Unread"
-msgstr "No llegits"
-
-msgid "Started"
-msgstr "Començats"
-
-msgid "Finished"
-msgstr "Acabats"
+msgid "Search…"
+msgstr "Cerca…"
 
 msgid "Show sidebar"
 msgstr "Mostra la barra lateral"

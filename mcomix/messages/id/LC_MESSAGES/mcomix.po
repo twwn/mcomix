@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -4168,11 +4168,23 @@ msgstr "Tidak ditemukan buku baru di direktori yang dipantau."
 msgid "Could not read folder '%s'."
 msgstr "Tidak dapat membaca direktori \"%s\"."
 
+msgid "Reading state"
+msgstr "Status baca"
+
 msgid "The library holds no books yet."
 msgstr "Perpustakaan belum berisi buku."
 
 msgid "_Watch list…"
 msgstr "Daftar _pantauan…"
+
+msgid "Unread"
+msgstr "Belum dibaca"
+
+msgid "Started"
+msgstr "Dimulai"
+
+msgid "Finished"
+msgstr "Selesai"
 
 msgid "Search the library"
 msgstr "Cari di perpustakaan"
@@ -4186,14 +4198,8 @@ msgstr ""
 "Hanya tampilkan buku yang mempunyai benang teks di alamat penuh mereka. "
 "Pencarian tidak sensitif huruf."
 
-msgid "Unread"
-msgstr "Belum dibaca"
-
-msgid "Started"
-msgstr "Dimulai"
-
-msgid "Finished"
-msgstr "Selesai"
+msgid "Search…"
+msgstr "Cari…"
 
 msgid "Show sidebar"
 msgstr "Tampilkan bilah sisi"

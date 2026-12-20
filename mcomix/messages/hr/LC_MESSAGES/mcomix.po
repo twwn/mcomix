@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -4243,11 +4243,23 @@ msgstr "U praćenim direktorijima nije pronađena nijedna nova knjiga."
 msgid "Could not read folder '%s'."
 msgstr "Direktorij „%s” nije moguće pročitati."
 
+msgid "Reading state"
+msgstr "Stanje čitanja"
+
 msgid "The library holds no books yet."
 msgstr "Biblioteka još nema knjiga."
 
 msgid "_Watch list…"
 msgstr "Popis _praćenja…"
+
+msgid "Unread"
+msgstr "Nepročitano"
+
+msgid "Started"
+msgstr "Započeto"
+
+msgid "Finished"
+msgstr "Pročitano"
 
 msgid "Search the library"
 msgstr "Pretraži biblioteku"
@@ -4261,14 +4273,8 @@ msgstr ""
 "Prikaži samo one knjige koje imaju naznačeni tekst u njihovoj punoj putanji. "
 "Pretraga nije osjetljiva na velika i mala slova."
 
-msgid "Unread"
-msgstr "Nepročitano"
-
-msgid "Started"
-msgstr "Započeto"
-
-msgid "Finished"
-msgstr "Pročitano"
+msgid "Search…"
+msgstr "Pretraži…"
 
 msgid "Show sidebar"
 msgstr "Prikaži bočnu traku"

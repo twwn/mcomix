@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -4088,14 +4088,26 @@ msgstr "هیچ کتاب تازه‌ای در شاخه‌های زیر نظر ی�
 msgid "Could not read folder '%s'."
 msgstr "شاخهٔ «%s» خوانده نشد."
 
+msgid "Reading state"
+msgstr "وضعیت خواندن"
+
 msgid "The library holds no books yet."
 msgstr "کتاب‌خانه هنوز کتابی ندارد."
 
 msgid "_Watch list…"
 msgstr "فهرست _پایش…"
 
+msgid "Unread"
+msgstr "نخوانده"
+
+msgid "Started"
+msgstr "آغازشده"
+
+msgid "Finished"
+msgstr "پایان‌یافته"
+
 msgid "Search the library"
-msgstr "جستجو در کتاب‌خانه"
+msgstr "جست‌وجو در کتاب‌خانه"
 
 #
 # File: src/library.py, line: 774
@@ -4106,14 +4118,8 @@ msgstr ""
 "تنها کتاب‌هایی را نشان می‌دهد که متن داده‌شده در مسیر کاملشان باشد. جست‌وجو به "
 "بزرگی و کوچکی حروف حساس نیست."
 
-msgid "Unread"
-msgstr "نخوانده"
-
-msgid "Started"
-msgstr "آغازشده"
-
-msgid "Finished"
-msgstr "پایان‌یافته"
+msgid "Search…"
+msgstr "جست‌وجو…"
 
 msgid "Show sidebar"
 msgstr "نمایش نوار کناری"

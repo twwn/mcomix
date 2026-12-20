@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -3522,19 +3522,14 @@ msgstr "在监视的目录下没有找到新书。"
 msgid "Could not read folder '%s'."
 msgstr "无法读取目录 %s。"
 
+msgid "Reading state"
+msgstr "阅读状态"
+
 msgid "The library holds no books yet."
 msgstr "收藏库中还没有书。"
 
 msgid "_Watch list…"
 msgstr "观看清单(_W)…"
-
-msgid "Search the library"
-msgstr "搜索收藏库"
-
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr "只显示在完整路径名中包含指定字符串的书。搜索不区分字母大小写。"
 
 msgid "Unread"
 msgstr "未读"
@@ -3544,6 +3539,17 @@ msgstr "已开始"
 
 msgid "Finished"
 msgstr "已读完"
+
+msgid "Search the library"
+msgstr "搜索收藏库"
+
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
+msgstr "只显示在完整路径名中包含指定字符串的书。搜索不区分字母大小写。"
+
+msgid "Search…"
+msgstr "搜索…"
 
 msgid "Show sidebar"
 msgstr "显示侧边栏"

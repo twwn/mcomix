@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -3684,11 +3684,23 @@ msgstr "Non se atopou ningún libro novo nos directorios vixiados."
 msgid "Could not read folder '%s'."
 msgstr "Non se puido ler o directorio «%s»."
 
+msgid "Reading state"
+msgstr "Estado de lectura"
+
 msgid "The library holds no books yet."
 msgstr "A biblioteca aínda non ten libros."
 
 msgid "_Watch list…"
 msgstr "Lista de _vixilancia…"
+
+msgid "Unread"
+msgstr "Non lidos"
+
+msgid "Started"
+msgstr "Comezados"
+
+msgid "Finished"
+msgstr "Rematados"
 
 msgid "Search the library"
 msgstr "Buscar na biblioteca"
@@ -3700,14 +3712,8 @@ msgstr ""
 "Mostrar só os libros que teñan o texto especificado no seu roteiro completo. "
 "A busca non diferencia entre letras maiúsculas e minúsculas."
 
-msgid "Unread"
-msgstr "Non lidos"
-
-msgid "Started"
-msgstr "Comezados"
-
-msgid "Finished"
-msgstr "Rematados"
+msgid "Search…"
+msgstr "Buscar…"
 
 msgid "Show sidebar"
 msgstr "Mostrar barra lateral"

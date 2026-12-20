@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -4185,11 +4185,23 @@ msgstr "Δεν βρέθηκαν νέα βιβλία στους παρακολο�
 msgid "Could not read folder '%s'."
 msgstr "Δεν ήταν δυνατή η ανάγνωση του καταλόγου «%s»."
 
+msgid "Reading state"
+msgstr "Κατάσταση ανάγνωσης"
+
 msgid "The library holds no books yet."
 msgstr "Η βιβλιοθήκη δεν έχει ακόμη βιβλία."
 
 msgid "_Watch list…"
 msgstr "_Λίστα παρακολούθησης…"
+
+msgid "Unread"
+msgstr "Μη αναγνωσμένα"
+
+msgid "Started"
+msgstr "Ξεκινημένα"
+
+msgid "Finished"
+msgstr "Ολοκληρωμένα"
 
 msgid "Search the library"
 msgstr "Αναζήτηση στη βιβλιοθήκη"
@@ -4203,14 +4215,8 @@ msgstr ""
 "Εμφανίζει μόνο τα βιβλία που έχουν το δοθέν κείμενο στην πλήρη διαδρομή "
 "τους. Η αναζήτηση δεν διακρίνει πεζά από κεφαλαία."
 
-msgid "Unread"
-msgstr "Μη αναγνωσμένα"
-
-msgid "Started"
-msgstr "Ξεκινημένα"
-
-msgid "Finished"
-msgstr "Ολοκληρωμένα"
+msgid "Search…"
+msgstr "Αναζήτηση…"
 
 msgid "Show sidebar"
 msgstr "Εμφάνιση πλευρικής στήλης"

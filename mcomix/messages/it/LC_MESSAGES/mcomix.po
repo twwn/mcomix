@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -3738,11 +3738,23 @@ msgstr "Non ci sono nuovi libri nelle directory sorvegliate."
 msgid "Could not read folder '%s'."
 msgstr "Impossibile leggere la directory '%s'."
 
+msgid "Reading state"
+msgstr "Stato di lettura"
+
 msgid "The library holds no books yet."
 msgstr "La libreria non contiene ancora libri."
 
 msgid "_Watch list…"
 msgstr "_Watch list…"
+
+msgid "Unread"
+msgstr "Non letti"
+
+msgid "Started"
+msgstr "Iniziati"
+
+msgid "Finished"
+msgstr "Finiti"
 
 msgid "Search the library"
 msgstr "Cerca nella libreria"
@@ -3754,14 +3766,8 @@ msgstr ""
 "Visualizza solo quei libri che hanno la stringa di testo specificata nel "
 "loro percorso completo. La ricerca non è case sensitive."
 
-msgid "Unread"
-msgstr "Non letti"
-
-msgid "Started"
-msgstr "Iniziati"
-
-msgid "Finished"
-msgstr "Finiti"
+msgid "Search…"
+msgstr "Ricerca…"
 
 msgid "Show sidebar"
 msgstr "Mostra barra laterale"

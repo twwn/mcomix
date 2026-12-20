@@ -221,14 +221,31 @@ class LibraryView(page_panel.PagePanel):
             'sidebar', None,
             GLib.Variant('b', prefs['show library sidebar']))
         self._sidebar.connect('change-state', self._sidebar_toggled)
+        # The search and the reading state, which the bar above the
+        # covers holds while it is open, are in the covers' menu too: the
+        # reading state stays when the bar closes, and the menu shows it.
+        search = Gio.SimpleAction.new('search', None)
+        search.connect('activate', lambda _action, _param: self.search())
+        self._read_state_action = Gio.SimpleAction.new_stateful(
+            'read-state', GLib.VariantType.new('s'),
+            GLib.Variant('s', self.read_state.value))
+        self._read_state_action.connect('change-state',
+                                        self._read_state_picked)
         actions = Gio.SimpleActionGroup()
-        actions.add_action(self._pick)
-        actions.add_action(self._sidebar)
+        for action in (self._pick, self._sidebar, search,
+                       self._read_state_action):
+            actions.add_action(action)
         self.insert_action_group('library', actions)
         self._collections = Gio.Menu()
+        states = Gio.Menu()
+        for label, state in self._read_states():
+            states.append_item(widgets.menu_item(
+                label, 'library.read-state',
+                target=GLib.Variant('s', state.value)))
         self.book_area.add_view_items(
-            [self._sidebar_item(),
-             Gio.MenuItem.new_submenu(_('Collection'), self._collections)],
+            [self._search_item(), self._sidebar_item(),
+             Gio.MenuItem.new_submenu(_('Collection'), self._collections),
+             Gio.MenuItem.new_submenu(_('Reading state'), states)],
             self._list_collections)
 
         self.backend.watchlist.files_found += self._follow_moved
@@ -284,6 +301,16 @@ class LibraryView(page_panel.PagePanel):
         box.append(buttons)
         return box
 
+    @staticmethod
+    def _read_states() -> list[tuple[str, backend_types.ReadState]]:
+        """The reading states the covers can be narrowed to, under the
+        names the choice beside the search field and the covers' menu
+        give them."""
+        return [(_('All books'), backend_types.ReadState.ANY),
+                (_('Unread'), backend_types.ReadState.UNREAD),
+                (_('Started'), backend_types.ReadState.STARTED),
+                (_('Finished'), backend_types.ReadState.FINISHED)]
+
     def _search_bar(self) -> Gtk.SearchBar:
         """The search field and the reading state beside it, in a bar above
         the covers: shown by CTRL+F, or by typing over the covers, which
@@ -300,12 +327,8 @@ class LibraryView(page_panel.PagePanel):
         self._search.connect('activate', self._search_changed)
         #: Which books the covers show by how far they were read; it
         #: holds together with the search and across collections.
-        self._read_state_chooser = widgets.Chooser([
-            (_('All books'), backend_types.ReadState.ANY),
-            (_('Unread'), backend_types.ReadState.UNREAD),
-            (_('Started'), backend_types.ReadState.STARTED),
-            (_('Finished'), backend_types.ReadState.FINISHED),
-        ], backend_types.ReadState.ANY)
+        self._read_state_chooser = widgets.Chooser(
+            self._read_states(), backend_types.ReadState.ANY)
         self._read_state_chooser.connect_changed(self._read_state_chosen)
         box = Gtk.Box(spacing=6)
         box.append(self._search)
@@ -434,6 +457,12 @@ class LibraryView(page_panel.PagePanel):
         if self.collection_area.get_visible() and paned.get_position() > 0:
             prefs['library sidebar width'] = paned.get_position()
 
+    def _search_item(self) -> Gio.MenuItem:
+        """Search…, with the window's key for it beside it."""
+        return widgets.menu_item(
+            _('Search…'), 'library.search',
+            self.main_window.uimanager.accelerator('search_library'))
+
     def _sidebar_item(self) -> Gio.MenuItem:
         """Show sidebar, with the window's key for its thumbnails
         beside it, which the library takes for the sidebar
@@ -444,8 +473,10 @@ class LibraryView(page_panel.PagePanel):
 
     def _list_collections(self) -> None:
         """Offer every collection the library has now, the one shown
-        ticked, and Show sidebar with the key it has now."""
-        self.book_area.replace_view_item(0, self._sidebar_item())
+        ticked, and Search… and Show sidebar with the keys they have
+        now."""
+        self.book_area.replace_view_item(0, self._search_item())
+        self.book_area.replace_view_item(1, self._sidebar_item())
         self._collections.remove_all()
         entries = list(library_collection_area.built_in_collections())
         for collection in self.backend.get_all_collections():
@@ -507,7 +538,16 @@ class LibraryView(page_panel.PagePanel):
         if chooser.get_value() == self.read_state:
             return
         self.read_state = chooser.get_value()
+        self._read_state_action.set_state(
+            GLib.Variant('s', self.read_state.value))
         self._filter_books()
+
+    def _read_state_picked(self, action: Gio.SimpleAction,
+                           value: GLib.Variant) -> None:
+        """A reading state picked in the covers' menu: the choice beside
+        the search field takes it, and the covers follow."""
+        self._read_state_chooser.set_value(
+            backend_types.ReadState(value.get_string()))
 
     def _filter_books(self) -> None:
         """Show the books of the collection whose name or path holds the

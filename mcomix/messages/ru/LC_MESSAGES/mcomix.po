@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -4298,11 +4298,23 @@ msgstr "В отслеживаемых каталогах новых книг н�
 msgid "Could not read folder '%s'."
 msgstr "Не удалось прочитать каталог «%s»."
 
+msgid "Reading state"
+msgstr "Состояние чтения"
+
 msgid "The library holds no books yet."
 msgstr "В библиотеке пока нет книг."
 
 msgid "_Watch list…"
 msgstr "_Список наблюдения…"
+
+msgid "Unread"
+msgstr "Непрочитано"
+
+msgid "Started"
+msgstr "Начато"
+
+msgid "Finished"
+msgstr "Дочитано"
 
 msgid "Search the library"
 msgstr "Поиск в библиотеке"
@@ -4316,14 +4328,8 @@ msgstr ""
 "Показывать только те книги, в полном пути которых есть указанная строка. "
 "Поиск нечувствителен к регистру."
 
-msgid "Unread"
-msgstr "Непрочитано"
-
-msgid "Started"
-msgstr "Начато"
-
-msgid "Finished"
-msgstr "Дочитано"
+msgid "Search…"
+msgstr "Поиск…"
 
 msgid "Show sidebar"
 msgstr "Показать боковую панель"

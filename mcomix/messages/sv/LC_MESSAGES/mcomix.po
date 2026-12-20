@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -4231,11 +4231,23 @@ msgstr "Inga nya böcker hittades i de bevakade katalogerna."
 msgid "Could not read folder '%s'."
 msgstr "Det gick inte att läsa katalogen '%s'."
 
+msgid "Reading state"
+msgstr "Lässtatus"
+
 msgid "The library holds no books yet."
 msgstr "Biblioteket innehåller inga böcker än."
 
 msgid "_Watch list…"
 msgstr "_Bevakningslista…"
+
+msgid "Unread"
+msgstr "Olästa"
+
+msgid "Started"
+msgstr "Påbörjade"
+
+msgid "Finished"
+msgstr "Utlästa"
 
 msgid "Search the library"
 msgstr "Sök i biblioteket"
@@ -4249,14 +4261,8 @@ msgstr ""
 "Visa endast de böcker där den angivna textsträngen förekommer i deras "
 "sökväg. Sökningen är oberoende av gemener och versaler."
 
-msgid "Unread"
-msgstr "Olästa"
-
-msgid "Started"
-msgstr "Påbörjade"
-
-msgid "Finished"
-msgstr "Utlästa"
+msgid "Search…"
+msgstr "Sök…"
 
 msgid "Show sidebar"
 msgstr "Visa sidopanel"

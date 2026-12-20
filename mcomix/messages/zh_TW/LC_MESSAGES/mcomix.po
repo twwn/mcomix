@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -3508,19 +3508,14 @@ msgstr "在監視的目錄裏沒有找到新書。"
 msgid "Could not read folder '%s'."
 msgstr "無法讀取目錄 %s。"
 
+msgid "Reading state"
+msgstr "閱讀狀態"
+
 msgid "The library holds no books yet."
 msgstr "書庫中還沒有書。"
 
 msgid "_Watch list…"
 msgstr "觀看清單(_W)…"
-
-msgid "Search the library"
-msgstr "搜尋書庫"
-
-msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr "只顯示完整路徑中有指定關鍵字的書籍，搜尋時不區分大小寫。"
 
 msgid "Unread"
 msgstr "未讀"
@@ -3530,6 +3525,17 @@ msgstr "已開始"
 
 msgid "Finished"
 msgstr "已讀完"
+
+msgid "Search the library"
+msgstr "搜尋書庫"
+
+msgid ""
+"Display only those books that have the specified text string in their full "
+"path. The search is not case sensitive."
+msgstr "只顯示完整路徑中有指定關鍵字的書籍，搜尋時不區分大小寫。"
+
+msgid "Search…"
+msgstr "搜尋…"
 
 msgid "Show sidebar"
 msgstr "顯示側邊欄"

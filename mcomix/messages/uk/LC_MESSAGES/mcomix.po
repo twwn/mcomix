@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -3723,11 +3723,23 @@ msgstr "У відстежуваних каталогах нових книжок
 msgid "Could not read folder '%s'."
 msgstr "Не вдалося прочитати каталог «%s»."
 
+msgid "Reading state"
+msgstr "Стан читання"
+
 msgid "The library holds no books yet."
 msgstr "У бібліотеці ще немає книг."
 
 msgid "_Watch list…"
 msgstr "_Список спостереження…"
+
+msgid "Unread"
+msgstr "Непрочитано"
+
+msgid "Started"
+msgstr "Розпочато"
+
+msgid "Finished"
+msgstr "Дочитано"
 
 msgid "Search the library"
 msgstr "Пошук у бібліотеці"
@@ -3739,14 +3751,8 @@ msgstr ""
 "Показувати лише ті книжки, в повному шляху яких є вказаний текст. Пошук не "
 "враховує  регістр."
 
-msgid "Unread"
-msgstr "Непрочитано"
-
-msgid "Started"
-msgstr "Розпочато"
-
-msgid "Finished"
-msgstr "Дочитано"
+msgid "Search…"
+msgstr "Пошук…"
 
 msgid "Show sidebar"
 msgstr "Показати бічну панель"

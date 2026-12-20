@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -723,7 +723,7 @@ msgstr ""
 #: mcomix/file_chooser_base_dialog.py:68 mcomix/file_chooser_base_dialog.py:601
 #: mcomix/properties_dialog.py:136 mcomix/library/backend_types.py:201
 #: mcomix/library/book_properties.py:115
-#: mcomix/library/duplicates_dialog.py:557 mcomix/library/view.py:595
+#: mcomix/library/duplicates_dialog.py:557 mcomix/library/view.py:636
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -4007,7 +4007,7 @@ msgid "last read on %(date)s, %(time)s"
 msgstr ""
 
 #: mcomix/library/backend_types.py:445 mcomix/library/book_area.py:621
-#: mcomix/library/collection_area.py:709 mcomix/library/view.py:310
+#: mcomix/library/collection_area.py:709 mcomix/library/view.py:309
 msgid "All books"
 msgstr ""
 
@@ -4033,7 +4033,7 @@ msgid "Mark as u_nread"
 msgstr ""
 
 #: mcomix/library/book_area.py:445 mcomix/library/collection_area.py:147
-#: mcomix/library/view.py:282
+#: mcomix/library/view.py:293
 msgid "_Add…"
 msgstr ""
 
@@ -4181,7 +4181,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: mcomix/library/book_area.py:1521 mcomix/library/duplicates_dialog.py:314
-#: mcomix/library/view.py:798
+#: mcomix/library/view.py:839
 #, python-format
 msgid "Could not change the library: %s"
 msgstr ""
@@ -4286,13 +4286,13 @@ msgstr[1] ""
 msgid "damaged"
 msgstr ""
 
-#: mcomix/library/book_properties.py:132 mcomix/library/view.py:237
+#: mcomix/library/book_properties.py:132 mcomix/library/view.py:247
 #: mcomix/library/watchlist.py:53
 msgid "Collection"
 msgstr ""
 
-#: mcomix/library/book_properties.py:162 mcomix/library/view.py:574
-#: mcomix/library/view.py:582
+#: mcomix/library/book_properties.py:162 mcomix/library/view.py:615
+#: mcomix/library/view.py:623
 #, python-format
 msgid "%d book"
 msgid_plural "%d books"
@@ -4545,60 +4545,68 @@ msgstr ""
 msgid "Could not read folder '%s'."
 msgstr ""
 
-#: mcomix/library/view.py:279
+#: mcomix/library/view.py:248
+msgid "Reading state"
+msgstr ""
+
+#: mcomix/library/view.py:290
 msgid "The library holds no books yet."
 msgstr ""
 
-#: mcomix/library/view.py:286
+#: mcomix/library/view.py:297
 msgid "_Watch list…"
 msgstr ""
 
-#: mcomix/library/view.py:301
+#: mcomix/library/view.py:310
+msgid "Unread"
+msgstr ""
+
+#: mcomix/library/view.py:311
+msgid "Started"
+msgstr ""
+
+#: mcomix/library/view.py:312
+msgid "Finished"
+msgstr ""
+
+#: mcomix/library/view.py:322
 msgid "Search the library"
 msgstr ""
 
-#: mcomix/library/view.py:303
+#: mcomix/library/view.py:324
 msgid ""
 "Display only those books that have the specified text string in their full "
 "path. The search is not case sensitive."
 msgstr ""
 
-#: mcomix/library/view.py:311
-msgid "Unread"
+#: mcomix/library/view.py:463
+msgid "Search…"
 msgstr ""
 
-#: mcomix/library/view.py:312
-msgid "Started"
-msgstr ""
-
-#: mcomix/library/view.py:313
-msgid "Finished"
-msgstr ""
-
-#: mcomix/library/view.py:441
+#: mcomix/library/view.py:471
 msgid "Show sidebar"
 msgstr ""
 
-#: mcomix/library/view.py:600
+#: mcomix/library/view.py:641
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr ""
 
-#: mcomix/library/view.py:715
+#: mcomix/library/view.py:756
 #, python-format
 msgid "Books relocated: %d"
 msgstr ""
 
-#: mcomix/library/view.py:726
+#: mcomix/library/view.py:767
 msgid "Scanning for new books…"
 msgstr ""
 
-#: mcomix/library/view.py:817
+#: mcomix/library/view.py:858
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
 msgstr ""
 
-#: mcomix/library/view.py:824
+#: mcomix/library/view.py:865
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."

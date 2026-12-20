@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -3718,11 +3718,23 @@ msgstr "Nem található új könyv a figyelt mappákban."
 msgid "Could not read folder '%s'."
 msgstr "A(z) „%s” mappa nem olvasható."
 
+msgid "Reading state"
+msgstr "Olvasottság"
+
 msgid "The library holds no books yet."
 msgstr "A könyvtárban még nincsenek könyvek."
 
 msgid "_Watch list…"
 msgstr "_Figyelt mappák…"
+
+msgid "Unread"
+msgstr "Olvasatlan"
+
+msgid "Started"
+msgstr "Elkezdve"
+
+msgid "Finished"
+msgstr "Befejezve"
 
 msgid "Search the library"
 msgstr "Keresés a könyvtárban"
@@ -3734,14 +3746,8 @@ msgstr ""
 "Csak azokat a könyveket jeleníti meg, melyek a teljes elérési útvonalukban "
 "tartalmazzák a megadott szövegrészt. A keresés nem kisbetű/nagybetű érzékeny."
 
-msgid "Unread"
-msgstr "Olvasatlan"
-
-msgid "Started"
-msgstr "Elkezdve"
-
-msgid "Finished"
-msgstr "Befejezve"
+msgid "Search…"
+msgstr "Keresés…"
 
 msgid "Show sidebar"
 msgstr "Oldalsáv megjelenítése"

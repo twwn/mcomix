@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -4221,11 +4221,23 @@ msgstr "No se encontraron nuevos libros en las carpetas vigiladas."
 msgid "Could not read folder '%s'."
 msgstr "No se pudo leer la carpeta '%s'."
 
+msgid "Reading state"
+msgstr "Estado de lectura"
+
 msgid "The library holds no books yet."
 msgstr "La biblioteca aún no tiene libros."
 
 msgid "_Watch list…"
 msgstr "Lista de _seguimiento…"
+
+msgid "Unread"
+msgstr "No leídos"
+
+msgid "Started"
+msgstr "Empezados"
+
+msgid "Finished"
+msgstr "Terminados"
 
 msgid "Search the library"
 msgstr "Buscar en la biblioteca"
@@ -4239,14 +4251,8 @@ msgstr ""
 "Mostrar únicamente aquellos libros que tengan el texto especificado en su "
 "ruta completa. La búsqueda no distingue mayúsculas de minúsculas."
 
-msgid "Unread"
-msgstr "No leídos"
-
-msgid "Started"
-msgstr "Empezados"
-
-msgid "Finished"
-msgstr "Terminados"
+msgid "Search…"
+msgstr "Buscar…"
 
 msgid "Show sidebar"
 msgstr "Mostrar barra lateral"

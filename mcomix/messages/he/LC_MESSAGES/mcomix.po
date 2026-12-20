@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -3657,11 +3657,23 @@ msgstr "לא נמצאו חוברות חדשות במדורים הנצפים."
 msgid "Could not read folder '%s'."
 msgstr "לא ניתן לקרוא את המדור '%s'."
 
+msgid "Reading state"
+msgstr "מצב קריאה"
+
 msgid "The library holds no books yet."
 msgstr "הספרייה עדיין ריקה מספרים."
 
 msgid "_Watch list…"
 msgstr "רשימת _צפיה…"
+
+msgid "Unread"
+msgstr "לא נקראו"
+
+msgid "Started"
+msgstr "נפתחו"
+
+msgid "Finished"
+msgstr "הושלמו"
 
 msgid "Search the library"
 msgstr "חיפוש בספרייה"
@@ -3674,14 +3686,8 @@ msgstr ""
 "הצגה של חוברות שלהן מחרוזת התמליל שמצוינת בנתיב המלא שלהן, בלבד. החיפוש אינו "
 "תלוי רישיות."
 
-msgid "Unread"
-msgstr "לא נקראו"
-
-msgid "Started"
-msgstr "נפתחו"
-
-msgid "Finished"
-msgstr "הושלמו"
+msgid "Search…"
+msgstr "חיפוש…"
 
 msgid "Show sidebar"
 msgstr "הצגת סרגל הצד"

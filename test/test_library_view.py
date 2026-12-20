@@ -19,6 +19,7 @@ from mcomix import bookmark_backend
 from mcomix import constants
 from mcomix import keybindings
 from mcomix.library import backend
+from mcomix.library import backend_types
 from mcomix.library import book_area
 from mcomix.library import view as library_view
 from mcomix.preferences import prefs
@@ -882,6 +883,35 @@ class ViewSearchTest(_ViewWindowTest):
                         # The close button beside the field.
                         40)
         self.assertLess(field.get_y() - area.get_y(), 20)
+
+    def test_the_covers_menu_searches_and_picks_the_reading_state(self):
+        """The search and the choice beside it were reached by CTRL+F
+        alone, and no menu named either: the covers' menu has Search…
+        with its key, and the reading states, kept in step with the
+        choice beside the field."""
+        with unittest.mock.patch('mcomix.widgets.popup_at'):
+            self.view.book_area._popup_book_menu()
+        menu = self.view.book_area._view_menu
+        labels = [menu.get_item_attribute_value(index, 'label', None)
+                  .get_string() for index in range(menu.get_n_items())]
+        self.assertEqual(['Search…', 'Show sidebar', 'Collection',
+                          'Reading state'], labels[:4])
+        self.assertEqual('<Control>f', menu.get_item_attribute_value(
+            0, 'accel', None).get_string())
+        self.view.activate_action('library.search', None)
+        self.assertTrue(self.view._search_box.get_search_mode())
+
+        states = menu.get_item_link(3, Gio.MENU_LINK_SUBMENU)
+        self.assertEqual(4, states.get_n_items())
+        self.view.activate_action('library.read-state',
+                                  GLib.Variant('s', 'unread'))
+        self.assertEqual(backend_types.ReadState.UNREAD,
+                         self.view._read_state_chooser.get_value())
+        self.assertEqual(backend_types.ReadState.UNREAD, self.view.read_state)
+        self.view._read_state_chooser.set_value(
+            backend_types.ReadState.FINISHED)
+        self.assertEqual('finished',
+                         self.view._read_state_action.get_state().get_string())
 
     def test_the_title_names_the_collection_on_show(self):
         """While the library was shown the window's title named the book

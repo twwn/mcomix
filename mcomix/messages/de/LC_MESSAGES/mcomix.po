@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -3761,11 +3761,23 @@ msgstr "Keine neuen Bücher in den überwachten Verzeichnissen gefunden."
 msgid "Could not read folder '%s'."
 msgstr "Verzeichnis '%s' konnte nicht gelesen werden."
 
+msgid "Reading state"
+msgstr "Lesestand"
+
 msgid "The library holds no books yet."
 msgstr "Die Bibliothek enthält noch keine Bücher."
 
 msgid "_Watch list…"
 msgstr "_Verzeichnisse…"
+
+msgid "Unread"
+msgstr "Ungelesen"
+
+msgid "Started"
+msgstr "Begonnen"
+
+msgid "Finished"
+msgstr "Beendet"
 
 msgid "Search the library"
 msgstr "In der Bibliothek suchen"
@@ -3778,14 +3790,8 @@ msgstr ""
 "vollständigen Pfad haben. Die Suche ist unabhängig von Groß- und "
 "Kleinschreibung."
 
-msgid "Unread"
-msgstr "Ungelesen"
-
-msgid "Started"
-msgstr "Begonnen"
-
-msgid "Finished"
-msgstr "Beendet"
+msgid "Search…"
+msgstr "Suchen…"
 
 msgid "Show sidebar"
 msgstr "Seitenleiste anzeigen"

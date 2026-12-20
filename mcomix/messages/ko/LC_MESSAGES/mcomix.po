@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -3582,11 +3582,23 @@ msgstr "감시 중인 디렉토리에서 새 책을 찾지 못했습니다."
 msgid "Could not read folder '%s'."
 msgstr "디렉토리 '%s'을(를) 읽을 수 없습니다."
 
+msgid "Reading state"
+msgstr "읽기 상태"
+
 msgid "The library holds no books yet."
 msgstr "라이브러리에 아직 책이 없습니다."
 
 msgid "_Watch list…"
 msgstr "와치 리스트(_W)…"
+
+msgid "Unread"
+msgstr "읽지 않음"
+
+msgid "Started"
+msgstr "시작함"
+
+msgid "Finished"
+msgstr "다 읽음"
 
 msgid "Search the library"
 msgstr "라이브러리 검색"
@@ -3598,14 +3610,8 @@ msgstr ""
 "전체 경로에 지정된 문자열이 책을 표시합니다. 검색은 대소문자를 구분하지 않습"
 "니다."
 
-msgid "Unread"
-msgstr "읽지 않음"
-
-msgid "Started"
-msgstr "시작함"
-
-msgid "Finished"
-msgstr "다 읽음"
+msgid "Search…"
+msgstr "검색…"
 
 msgid "Show sidebar"
 msgstr "가장자리 창 표시"

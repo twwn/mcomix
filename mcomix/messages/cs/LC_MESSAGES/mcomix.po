@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -4219,11 +4219,23 @@ msgstr "Ve sledovaných adresářích nebyly nalezeny žádné nové knihy."
 msgid "Could not read folder '%s'."
 msgstr "Adresář „%s“ nelze přečíst."
 
+msgid "Reading state"
+msgstr "Stav čtení"
+
 msgid "The library holds no books yet."
 msgstr "Knihovna zatím neobsahuje žádné knihy."
 
 msgid "_Watch list…"
 msgstr "Sledované _adresáře…"
+
+msgid "Unread"
+msgstr "Nepřečtené"
+
+msgid "Started"
+msgstr "Rozečtené"
+
+msgid "Finished"
+msgstr "Dočtené"
 
 msgid "Search the library"
 msgstr "Hledat v knihovně"
@@ -4237,14 +4249,8 @@ msgstr ""
 "Zobrazit pouze ty knihy, jejichž celá cesta obsahuje daný výraz. Vyhledávání "
 "nerozlišuje velká a malá písmena."
 
-msgid "Unread"
-msgstr "Nepřečtené"
-
-msgid "Started"
-msgstr "Rozečtené"
-
-msgid "Finished"
-msgstr "Dočtené"
+msgid "Search…"
+msgstr "Hledat…"
 
 msgid "Show sidebar"
 msgstr "Zobrazit postranní panel"

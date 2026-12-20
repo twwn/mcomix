@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -3714,11 +3714,23 @@ msgstr "Stebimuose aplankuose nebuvo rasta naujų knygų."
 msgid "Could not read folder '%s'."
 msgstr "Nepavyko perskaityti aplanko '%s'."
 
+msgid "Reading state"
+msgstr "Skaitymo būsena"
+
 msgid "The library holds no books yet."
 msgstr "Bibliotekoje dar nėra knygų."
 
 msgid "_Watch list…"
 msgstr "_Stebimų sąrašas…"
+
+msgid "Unread"
+msgstr "Neperskaityta"
+
+msgid "Started"
+msgstr "Pradėta"
+
+msgid "Finished"
+msgstr "Perskaityta"
 
 msgid "Search the library"
 msgstr "Ieškoti bibliotekoje"
@@ -3730,14 +3742,8 @@ msgstr ""
 "Rodyti tik tas knygas, kurių visame kelyje yra nurodyta teksto eilutė. "
 "Paieška neskiria didžiųjų ir mažųjų raidžių."
 
-msgid "Unread"
-msgstr "Neperskaityta"
-
-msgid "Started"
-msgstr "Pradėta"
-
-msgid "Finished"
-msgstr "Perskaityta"
+msgid "Search…"
+msgstr "Ieškoti…"
 
 msgid "Show sidebar"
 msgstr "Rodyti šoninę juostą"

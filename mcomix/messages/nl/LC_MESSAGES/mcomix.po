@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 17:10+0100\n"
+"POT-Creation-Date: 2026-12-20 17:15+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -4167,11 +4167,23 @@ msgstr "Geen nieuwe boeken gevonden in de gevolgde mappen."
 msgid "Could not read folder '%s'."
 msgstr "Kon map \"%s\" niet lezen."
 
+msgid "Reading state"
+msgstr "Leesstatus"
+
 msgid "The library holds no books yet."
 msgstr "De bibliotheek bevat nog geen boeken."
 
 msgid "_Watch list…"
 msgstr "_Volglijst…"
+
+msgid "Unread"
+msgstr "Ongelezen"
+
+msgid "Started"
+msgstr "Begonnen"
+
+msgid "Finished"
+msgstr "Uitgelezen"
 
 msgid "Search the library"
 msgstr "Zoeken in de bibliotheek"
@@ -4185,14 +4197,8 @@ msgstr ""
 "Toont alleen de boeken met de opgegeven tekst in hun volledige pad. Bij het "
 "zoeken wordt geen onderscheid gemaakt tussen hoofd- en kleine letters."
 
-msgid "Unread"
-msgstr "Ongelezen"
-
-msgid "Started"
-msgstr "Begonnen"
-
-msgid "Finished"
-msgstr "Uitgelezen"
+msgid "Search…"
+msgstr "Zoeken…"
 
 msgid "Show sidebar"
 msgstr "Zijbalk tonen"
