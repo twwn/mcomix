@@ -289,7 +289,7 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 
 ## Enhancing the image
 
-"Image → Enhance image…", the E key, sets brightness, contrast, saturation, sharpness and gamma, beside a histogram of the page as enhanced. They are in a card over the top right corner of the pages, which still turn under it; in fullscreen it stands below the button that leaves fullscreen. Dragging its title moves it, and it opens where it was left until MComix closes. E again, Escape or its close button hides it. Its arrow keys move the slider that has the keyboard; the window's other keys still work.
+"Image → Enhance image…", the E key, sets brightness, contrast, saturation, sharpness and gamma, beside a histogram of the page as enhanced. They are in a card over the top right corner of the pages, which still turn under it; in fullscreen it stands below the button that leaves fullscreen. Dragging its title moves it, and it opens where it was left until MComix closes. E again, Escape, wherever the keyboard is, or its close button hides it. Its arrow keys move the slider that has the keyboard; the window's other keys still work, Page Up and Down, Home and End among them.
 
 - Gamma runs from 0.5 to 2. Above 1 it lightens the middle tones, below 1 it darkens them. Black and white stay as they are.
 - "Automatically adjust contrast" stretches each colour band to the page.

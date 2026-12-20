@@ -6,7 +6,8 @@ from unittest import mock
 from PIL import Image
 from gi.repository import Gdk, Graphene, Gtk
 
-from . import MComixTest, descendants, pump, wait_for
+from . import MComixTest, descendants, key_typed, pump, wait_for
+from .test_key_press import _Controller, bindings_recorded
 
 from mcomix import enhance_panel
 from mcomix import histogram
@@ -69,6 +70,37 @@ class EnhancePanelTest(MComixTest):
         self.assertEqual(Gdk.EVENT_STOP, panel._key_pressed(
             None, Gdk.KEY_Escape, 0, Gdk.ModifierType(0)))
         self.assertIsNone(self.window.panel_shown(enhance_panel.EnhancePanel))
+
+    def test_escape_on_the_pages_closes_it_before_it_leaves_fullscreen(self):
+        """Escape closed the card only while the keyboard was in it;
+        after a click on the page it left fullscreen, or quit where it
+        is bound to Quit, with the card still up."""
+        self._opened()
+        self.window.set_focus(None)
+        executed = bindings_recorded(self, self.window)
+        keycode, typed = key_typed(self.window, Gdk.KEY_Escape)
+        self.window.event_handler.key_press_event(
+            _Controller(), typed, keycode, Gdk.ModifierType(0))
+        self.assertIsNone(self.window.panel_shown(enhance_panel.EnhancePanel))
+        self.assertEqual([], executed)
+
+    def test_the_page_keys_in_the_card_are_the_window_s(self):
+        """The card puts the keyboard on a slider, and a slider takes
+        Page Up and Down, Home and End itself: Page Down moved the
+        brightness, and Home set it to the end that blacks out the page,
+        where the manual promised the window's keys."""
+        panel = self._opened()
+        executed = bindings_recorded(self, self.window)
+        brightness = panel._brightness_scale.get_value()
+        self.assertEqual(Gtk.PropagationPhase.CAPTURE,
+                         panel._keys.get_propagation_phase())
+        for keyval in (Gdk.KEY_Page_Down, Gdk.KEY_Home):
+            keycode, typed = key_typed(self.window, keyval)
+            self.assertEqual(Gdk.EVENT_STOP, panel._key_pressed(
+                _Controller(), typed, keycode, Gdk.ModifierType(0)))
+        self.assertEqual([(Gdk.KEY_Page_Down, Gdk.ModifierType(0)),
+                          (Gdk.KEY_Home, Gdk.ModifierType(0))], executed)
+        self.assertEqual(brightness, panel._brightness_scale.get_value())
 
     def test_the_card_goes_under_the_archive_editor(self):
         panel = self._opened()

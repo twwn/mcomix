@@ -87,6 +87,12 @@ class PagePanel(Gtk.Box, widgets.Releasable):
         (MainWindow.panels_take())."""
         return False
 
+    def answer_escape(self) -> bool:
+        """Whether the panel, shown, answered Escape pressed with the
+        keyboard outside it, before the window does what Escape is bound
+        to; and has."""
+        return False
+
     def opened(self) -> None:
         """The window is about to show the panel."""
 

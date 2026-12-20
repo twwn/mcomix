@@ -83,10 +83,12 @@ class EnhancePanel(page_panel.PagePanel):
         self.append(frame)
         # Escape closes the card while the keyboard is in it, before the
         # panel hands what is left to the window, whose Escape leaves
-        # fullscreen.
-        escape = Gtk.EventControllerKey()
-        escape.connect('key-pressed', self._key_pressed)
-        frame.add_controller(escape)
+        # fullscreen; and the keys a slider would take for itself go to
+        # the window first, so they are heard before the slider.
+        self._keys = Gtk.EventControllerKey()
+        self._keys.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        self._keys.connect('key-pressed', self._key_pressed)
+        frame.add_controller(self._keys)
 
         title_row = Gtk.Box.new(Gtk.Orientation.HORIZONTAL, 6)
         title = Gtk.Label(label=_('Enhance image'), xalign=0, hexpand=True)
@@ -230,6 +232,14 @@ class EnhancePanel(page_panel.PagePanel):
         then move."""
         self._brightness_scale.grab_focus()
 
+    #: The keys a slider takes for itself besides the arrows: Page Down
+    #: moved the brightness and Home blacked out the page, where the
+    #: window turns its pages.
+    _WINDOW_KEYS = frozenset((
+        Gdk.KEY_Page_Up, Gdk.KEY_Page_Down, Gdk.KEY_Home, Gdk.KEY_End,
+        Gdk.KEY_KP_Page_Up, Gdk.KEY_KP_Page_Down, Gdk.KEY_KP_Home,
+        Gdk.KEY_KP_End))
+
     def _key_pressed(self, controller: Gtk.EventControllerKey, keyval: int,
                      keycode: int, state: Gdk.ModifierType) -> bool:
         if keyval == Gdk.KEY_Escape and not state & (
@@ -237,7 +247,16 @@ class EnhancePanel(page_panel.PagePanel):
                 | Gdk.ModifierType.ALT_MASK):
             self._close()
             return Gdk.EVENT_STOP
+        if keyval in self._WINDOW_KEYS:
+            self._key_left(controller, keyval, keycode, state)
+            return Gdk.EVENT_STOP
         return Gdk.EVENT_PROPAGATE
+
+    def answer_escape(self) -> bool:
+        """Escape, pressed with the keyboard on the pages, closes the
+        card before it does what it is bound to."""
+        self._close()
+        return True
 
     def _close(self, *args: object) -> None:
         self._window.hide_panel(EnhancePanel)

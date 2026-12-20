@@ -95,7 +95,7 @@ Hide/show all UI elements | I
 
 Over the library, F9 and "View → Thumbnails" show and hide the list of collections instead of the thumbnails, and Escape gives the pages back; so do CTRL+W and "File → Close" over a book, which stays open.
 
-To quit with Escape, give it to Quit in the editor below. While pages are picked out, Escape first puts them all back, whatever it is bound to.
+To quit with Escape, give it to Quit in the editor below. While pages are picked out, Escape first puts them all back, whatever it is bound to; then, while the Enhance image card is up, it closes the card.
 
 ## Other functions
 

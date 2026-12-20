@@ -1383,6 +1383,11 @@ class MainWindow(Gtk.Window):
         return any(panel.take_action(action)
                    for panel in self._shown_panels())
 
+    def panels_answer_escape(self) -> bool:
+        """Whether a panel shown answered Escape itself
+        (PagePanel.answer_escape())."""
+        return any(panel.answer_escape() for panel in self._shown_panels())
+
     def library_shown(self) -> bool:
         """Whether the library has the place of the pages."""
         return self.panel_shown(library_view.LibraryView) is not None

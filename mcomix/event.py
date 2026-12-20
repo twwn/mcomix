@@ -646,6 +646,11 @@ class EventHandler:
                 # what it is bound to, as it lets go of a selection
                 # anywhere else: leaving fullscreen, or quitting.
                 self._window.clear_selection()
+            elif (accel_keyval == Gdk.KEY_Escape and not modifiers
+                    and self._window.panels_answer_escape()):
+                # Then it closes a card over the pages, such as Enhance
+                # image's.
+                pass
             else:
                 action = manager.action_for((accel_keyval, modifiers))
                 if (action not in self._window.panels_wait()
