@@ -11,7 +11,7 @@ batch, which adds, follows and removes books as it does.
 
 import os
 import threading
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 
 from gi.repository import Gio, GLib
 
@@ -58,6 +58,8 @@ class FolderWatcher:
         self._monitors: dict[str, Gio.FileMonitor] = {}
         #: The folders watched with their subfolders.
         self._recursive: list[str] = []
+        #: The folders the scans pass over, which are not watched.
+        self._left_out: frozenset[str] = frozenset()
         #: The wait before what has arrived is scanned for.
         self._pending = widgets.Timer(self._due)
         #: Bumped by stop(), so that the folders a walk started before it
@@ -69,16 +71,20 @@ class FolderWatcher:
         """The folders being watched."""
         return sorted(self._monitors)
 
-    def start(self, entries: Sequence[tuple[str, bool]]) -> None:
+    def start(self, entries: Sequence[tuple[str, bool]],
+              left_out: Iterable[str] = ()) -> None:
         """Watch the folders of <entries>, (folder, with subfolders)
-        each, in place of whatever was watched before.  The subfolders
-        are found on a thread of their own, since a deep tree on a
-        network share takes long to walk; the monitors are made on the
-        main thread, which delivers their signals."""
+        each, in place of whatever was watched before, but the folders
+        under them that are <left_out> and what is under those.  The subfolders are found on
+        a thread of their own, since a deep tree on a network share
+        takes long to walk; the monitors are made on the main thread,
+        which delivers their signals."""
         self.stop()
         generation = self._generation
         self._recursive = [os.path.normpath(folder) for folder, recursive
                            in entries if recursive]
+        self._left_out = frozenset(os.path.normpath(folder)
+                                   for folder in left_out)
         thread = threading.Thread(target=self._find_folders,
                                   args=(list(entries), generation), daemon=True)
         thread.name += '-watch_folders'
@@ -101,7 +107,8 @@ class FolderWatcher:
             if not recursive:
                 folders.append(folder)
                 continue
-            for path, _subfolders, _files in tools.walk_outside_trash(folder):
+            for path, _subfolders, _files in tools.walk_outside_trash(
+                    folder, self._left_out):
                 folders.append(path)
                 if len(folders) >= LIMIT:
                     break
@@ -137,7 +144,10 @@ class FolderWatcher:
             # An archive being written again comes and goes under a
             # name of its own, and arrives under its own name after.
             return
-        if tools.is_trash(path):
+        # A folder arriving in one watched is left out only by its own
+        # path: what is under one left out is not watched, and neither
+        # sends anything.
+        if tools.is_trash(path) or os.path.normpath(path) in self._left_out:
             return
         if event in _APPEARED and os.path.isdir(path):
             # join(root, '') ends in one separator, also where the root
@@ -145,7 +155,8 @@ class FolderWatcher:
             # os.sep never matched.
             if any(path == root or path.startswith(os.path.join(root, ''))
                    for root in self._recursive):
-                for subfolder, _subfolders, _files in tools.walk_outside_trash(path):
+                for subfolder, _subfolders, _files in \
+                        tools.walk_outside_trash(path, self._left_out):
                     self._watch(subfolder)
                 # What was moved in with the folder is new as well.
                 self._later()

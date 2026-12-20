@@ -18,8 +18,8 @@ import tempfile
 import time
 import types
 import urllib.parse
-from collections.abc import (Callable, Collection, Iterable, Iterator,
-                             Mapping, Sequence)
+from collections.abc import (Callable, Collection, Container, Iterable,
+                             Iterator, Mapping, Sequence)
 from typing import Any, IO, Protocol, TypeVar
 
 from gi.repository import Gio, GLib
@@ -320,20 +320,23 @@ def is_finder_file(name: str) -> bool:
     return '__MACOSX' in parts or parts[-1].startswith('._')
 
 
-def walk_outside_trash(folder: str) -> Iterator[
-        tuple[str, list[str], list[str]]]:
+def walk_outside_trash(folder: str, left_out: Container[str] = ()
+                       ) -> Iterator[tuple[str, list[str], list[str]]]:
     """os.walk() over <folder>, passing over any trash below it: a book
     thrown away is an archive like any other, and a scan for new books
     found it again.  Nor does it list what macOS writes beside each
     file, which is named like the book it describes.  Nor does it go
     into a Windows junction, which os.walk() follows as it does not a
     symbolic link: one to a folder above would be walked again and
-    again."""
+    again.  Nor into a folder below <folder> whose path, as
+    os.path.normpath() spells it, is in <left_out>."""
     for path, folders, files in os.walk(folder):
         folders[:] = [name for name in folders
                       if not is_trash(os.path.join(path, name))
                       and not is_finder_file(name)
-                      and not os.path.isjunction(os.path.join(path, name))]
+                      and not os.path.isjunction(os.path.join(path, name))
+                      and os.path.normpath(os.path.join(path, name))
+                      not in left_out]
         yield path, folders, [name for name in files
                               if not is_finder_file(name)]
 

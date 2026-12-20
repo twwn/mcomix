@@ -1018,8 +1018,10 @@ class LibraryView(page_panel.PagePanel):
         library is watching is then added as the scan at its start
         would have added it."""
         if prefs['scan for new books on library startup']:
-            self._watcher.start([(entry.directory, entry.recursive) for entry
-                                 in self.backend.watchlist.get_watchlist()])
+            watchlist = self.backend.watchlist
+            self._watcher.start([(entry.directory, entry.recursive)
+                                 for entry in watchlist.get_watchlist()],
+                                watchlist.get_left_out())
         else:
             self._watcher.stop()
 

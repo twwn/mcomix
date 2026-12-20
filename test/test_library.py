@@ -203,7 +203,7 @@ class LibraryDialogTest(_LibraryWindowTest):
         started = threading.Event()
         walked = []
 
-        def slow_walk(folder):
+        def slow_walk(folder, left_out=()):
             started.set()
             for number in range(100):
                 walked.append(number)
@@ -853,6 +853,28 @@ class FolderWatchTest(_LibraryWindowTest):
         self.assertTrue(wait_for(
             lambda: dialog.backend.get_book_by_path(path) is not None, seconds=20))
 
+    def test_a_folder_left_out_is_not_watched_nor_what_is_under_it(self):
+        folder = self._watched()
+        scans = os.path.join(folder, 'Scans')
+        os.makedirs(os.path.join(scans, 'Raw'))
+        os.makedirs(os.path.join(folder, 'Series'))
+        self._open().backend.watchlist.leave_out(scans)
+        dialog = self._open_watching((folder, True))
+        self.assertTrue(wait_for(lambda: os.path.join(folder, 'Series')
+                                 in dialog._watcher.folders, seconds=10))
+        self.assertEqual([folder, os.path.join(folder, 'Series')],
+                         sorted(dialog._watcher.folders))
+        # Nor once it is made again, while a folder made after it is.
+        shutil.rmtree(scans)
+        os.makedirs(os.path.join(scans, 'Raw'))
+        new = os.path.join(folder, 'New')
+        os.makedirs(new)
+        self.assertTrue(wait_for(lambda: new in dialog._watcher.folders,
+                                 seconds=10))
+        pump()
+        self.assertEqual([folder, new, os.path.join(folder, 'Series')],
+                         sorted(dialog._watcher.folders))
+
     def test_a_subfolder_is_not_watched_where_subfolders_are_not(self):
         folder = self._watched()
         dialog = self._open_watching((folder, False))
@@ -1044,10 +1066,10 @@ class FolderWatchTest(_LibraryWindowTest):
         self._arrive(first)
         real = backend_types._WatchListEntry.get_new_files
 
-        def unlisted(entry, filelist, stop=None):
+        def unlisted(entry, filelist, stop=None, left_out=()):
             if entry.directory == third:
                 raise PermissionError(13, 'Permission denied', third)
-            return real(entry, filelist, stop)
+            return real(entry, filelist, stop, left_out)
 
         dialog._end_message()
         with unittest.mock.patch.object(

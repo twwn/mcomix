@@ -205,7 +205,7 @@ class _LibraryBackend:
 
     #: Current version of the library database structure.
     # See method _upgrade_database() for changes between versions.
-    DB_VERSION = 15
+    DB_VERSION = 16
 
     def __init__(self) -> None:
         #: Held from running a statement to closing its cursor.  Threads
@@ -1107,6 +1107,15 @@ class _LibraryBackend:
                 self.execute(
                     '''update or ignore watchlist set path = ?
                     where path = ?''', (new[:-1] or new, old[:-1] or old))
+                # The folders left out under it follow as well.
+                self.execute(
+                    '''update or ignore watchlist_exclusion
+                    set path = ? || substr(path, ?)
+                    where path >= ? and path < ?''',
+                    (new, len(old) + 1, old, end))
+                self.execute(
+                    '''update or ignore watchlist_exclusion set path = ?
+                    where path = ?''', (new[:-1] or new, old[:-1] or old))
         except dbapi2.Error:
             log.error(_('! Could not move book "%s" in the library'),
                       old_folder)
@@ -1783,6 +1792,7 @@ class _LibraryBackend:
             self._create_table_contain()
             self._create_table_info()
             self._create_table_watchlist()
+            self._create_table_watchlist_exclusion()
             self._create_table_recent()
             self._create_table_fingerprint()
 
@@ -1961,6 +1971,12 @@ class _LibraryBackend:
             if 14 in upgrades:
                 self._create_index_book_size()
 
+            if 15 in upgrades:
+                # The folders under a watched folder that are left out.
+                # An older MComix leaves the table alone, and this step
+                # runs again, harmless, once this one opens the file.
+                self._create_table_watchlist_exclusion()
+
             self._con.execute('''update info set value = ? where key = 'version' ''',
                               (str(_LibraryBackend.DB_VERSION),))
 
@@ -2051,6 +2067,12 @@ class _LibraryBackend:
             path text primary key,
             collection integer references collection (id) on delete set null,
             recursive boolean not null)''')
+
+    def _create_table_watchlist_exclusion(self) -> None:
+        """The folders a scan of the watched folders passes over, with
+        everything under them, by path."""
+        self._con.execute('''create table if not exists watchlist_exclusion (
+            path text primary key)''')
 
     def _create_table_fingerprint(self) -> None:
         """What was read of each book to find its copies; see

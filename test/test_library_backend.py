@@ -129,6 +129,9 @@ class LibraryDatabaseTest(unittest.TestCase):
                         else '')))
         if version >= 13:
             connection.execute('create index book_volume on book (volume)')
+        # Version 15 added the index on book (size).
+        if version >= 15:
+            connection.execute('create index book_size on book (size)')
         # Version 14 added what was read of each book to find its copies.
         if version >= 14:
             connection.execute(
@@ -821,7 +824,8 @@ class UpgradeFromEveryVersionTest(LibraryDatabaseTest):
             with self.subTest(version=version):
                 library = self._upgraded(version)
                 for table in ('book', 'collection', 'contain', 'info',
-                              'watchlist', 'recent', 'fingerprint'):
+                              'watchlist', 'recent', 'fingerprint',
+                              'watchlist_exclusion'):
                     self.assertTrue(library._table_exists(table),
                                     '%s is missing' % table)
                 plan = self._plan(library._con,
@@ -2456,6 +2460,16 @@ class RelocatedShelfTest(OpenLibraryTest):
                     os.path.join(self.tmp_dir, 'shelf-old')]),
             sorted(self.library._con.execute(
                 'select path from watchlist').fetchall()))
+
+    def test_the_folders_left_out_follow_too(self):
+        for path in (self.old, os.path.join(self.old, 'sub'),
+                     os.path.join(self.tmp_dir, 'shelf-old')):
+            self.library.watchlist.leave_out(path)
+        self.library.relocate(self.old, self.new)
+        self.assertEqual(
+            sorted([self.new, os.path.join(self.new, 'sub'),
+                    os.path.join(self.tmp_dir, 'shelf-old')]),
+            self.library.watchlist.get_left_out())
 
     def _draw_covers(self):
         """Something stored as the cover of every book, saying whose."""

@@ -600,10 +600,10 @@ class WatchListTest(OpenLibraryTest):
         first = self.library.watchlist.get_watchlist()[0].directory
         real = backend_types._WatchListEntry.get_new_files
 
-        def refused(entry, filelist, stop=None):
+        def refused(entry, filelist, stop=None, left_out=()):
             if entry.directory == first:
                 raise PermissionError(13, 'Permission denied', first)
-            return real(entry, filelist, stop)
+            return real(entry, filelist, stop, left_out)
 
         found = []
         finished = []
@@ -648,6 +648,49 @@ class WatchListTest(OpenLibraryTest):
     def test_a_directory_that_is_not_watched_is_an_error(self):
         with self.assertRaises(ValueError):
             self.library.watchlist.get_watchlist_entry(self.tmpdir)
+
+    def _books(self, *paths):
+        """Empty books at <paths> under the watched directory."""
+        books = []
+        for path in paths:
+            book = os.path.join(self.watched, *path.split('/'))
+            os.makedirs(os.path.dirname(book), exist_ok=True)
+            open(book, 'wb').close()
+            books.append(book)
+        return books
+
+    def test_a_folder_left_out_is_passed_over_with_what_is_under_it(self):
+        """A folder watched with its subfolders took in the books of
+        every one of them: there was no keeping one out but watching
+        each of the others instead."""
+        self.library.watchlist.get_watchlist_entry(
+            self.watched).set_recursive(True)
+        kept, = self._books('Series/kept.cbz', 'Scans/out.cbz',
+                            'Scans/Raw/out.cbz')[:1]
+        scans = os.path.join(self.watched, 'Scans')
+        self.library.watchlist.leave_out(scans)
+        self.assertEqual([scans], self.library.watchlist.get_left_out())
+        self.assertEqual([kept], self._scanned())
+        self.library.watchlist.put_back(scans + os.sep)
+        self.assertEqual([], self.library.watchlist.get_left_out())
+        self.assertEqual(3, len(self._scanned()))
+
+    def test_a_watched_folder_left_out_of_the_one_above_is_still_scanned(self):
+        """Watched apart from the folder above it, for a collection of
+        its own, it is left out of that one's scan and found by its
+        own."""
+        self.library.watchlist.get_watchlist_entry(
+            self.watched).set_recursive(True)
+        manga = os.path.join(self.watched, 'Manga')
+        book, = self._books('Manga/book.cbz')
+        self.library.watchlist.add_directory(manga)
+        self.library.watchlist.leave_out(manga)
+        found = []
+        self.library.watchlist.new_files_found += \
+            lambda paths, entry: found.append((entry.directory, paths))
+        self.library.watchlist._scan_for_new_files_thread()
+        self.assertIn((manga, [book]), found)
+        self.assertNotIn((self.watched, [book]), found)
 
 
 class CollectionBooksPlanTest(OpenLibraryTest):

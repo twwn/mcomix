@@ -27,7 +27,7 @@ from mcomix.i18n import _
 
 from gi.repository import GLib
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Collection, Iterable, Sequence
 from typing import Any, NamedTuple, TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -587,6 +587,28 @@ class _WatchList:
                  VALUES (?, ?, ?)"""
         self.backend.execute(sql, [directory, collection.id, recursive])
 
+    def get_left_out(self) -> list[str]:
+        """The folders a scan of the watched folders passes over, with
+        everything under them, in the order of their paths."""
+        paths: list[str] = self.backend.fetchall(
+            'SELECT path FROM watchlist_exclusion ORDER BY path')
+        return paths
+
+    def leave_out(self, path: str) -> None:
+        """Have the scans pass over the folder <path> and what is under
+        it.  The books already added from there stay in the library."""
+        folder = os.path.normpath(os.path.abspath(path))
+        if storable(folder):
+            self.backend.execute(
+                'INSERT OR IGNORE INTO watchlist_exclusion (path) VALUES (?)',
+                [folder])
+
+    def put_back(self, path: str) -> None:
+        """Have the scans look in the folder <path> again."""
+        self.backend.execute(
+            'DELETE FROM watchlist_exclusion WHERE path = ?',
+            [os.path.normpath(os.path.abspath(path))])
+
     def get_watchlist(self) -> list['_WatchListEntry']:
         """Every watched directory.
 
@@ -665,6 +687,7 @@ class _WatchList:
             # and new in the second, and can be followed only by whoever
             # knows both (files_found()).
             walked: list[tuple[list[str], _WatchListEntry]] = []
+            left_out = frozenset(self.get_left_out())
             for entry in self.get_watchlist():
                 if stop.is_set():
                     break
@@ -683,7 +706,8 @@ class _WatchList:
                 # the directories after it unscanned.
                 try:
                     new_files = [path for path in
-                                 entry.get_new_files(known, stop)
+                                 entry.get_new_files(known, stop,
+                                                     left_out)
                                  if not self._still_refused(path)
                                  and not self._held_already(path, held)]
                 except OSError as error:
@@ -793,13 +817,18 @@ class _WatchListEntry(_BackendObject):
         self.collection: '_Collection | None' = collection
 
     def get_new_files(self, filelist: Sequence[str],
-                      stop: "threading.Event | None" = None) -> list[str]:
+                      stop: "threading.Event | None" = None,
+                      left_out: Collection[str] = ()) -> list[str]:
         """The archives in the watched directory that are not in
-        <filelist>.
+        <filelist>, outside the folders under it that are <left_out>.
 
         A directory that has gone away holds nothing new, rather than
         being an error.  Once <stop> is set, the walk of its folders
-        ends and nothing is new.
+        ends and nothing is new.  The watched directory itself is looked
+        in even where it is left out, or lies in a folder left out: it
+        is then watched apart from a folder above it, most likely for a
+        collection of its own, which leaving it out of the folder above
+        is how to have.
         """
 
         if not self.is_valid():
@@ -818,7 +847,7 @@ class _WatchListEntry(_BackendObject):
             # to append(), and a frozenset does not.
             found = []
             for dirpath, dirnames, filenames in tools.walk_outside_trash(
-                    self.directory):
+                    self.directory, left_out):
                 if stop is not None and stop.is_set():
                     return []
                 for filename in filter(archive_tools.is_archive_file, filenames):
