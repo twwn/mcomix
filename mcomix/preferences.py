@@ -695,6 +695,8 @@ def _migrate_preferences(saved_prefs: dict[str, object]) -> None:
         # pressed by mistake.  Off Minimize only, so a key given by hand
         # to another action stays.
         keybinding_moves.append(('', 'n', 'minimize'))
+        # CTRL+comma, GNOME's key for Preferences, joined F12 where free.
+        keybinding_moves.append(('preferences', '<Control>comma', ''))
 
     saved_prefs[_FORMAT_VERSION_KEY] = CONFIG_FORMAT_VERSION
 

@@ -100,7 +100,7 @@ To quit with Escape, give it to Quit in the editor below. While pages are picked
 
 Function | Binding
 ---------|--------
-Preferences | F12
+Preferences | F12, CTRL+comma
 Manual | F1
 Keyboard shortcuts | CTRL+?
 Archive comments | C

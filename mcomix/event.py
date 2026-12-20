@@ -478,7 +478,8 @@ class EventHandler:
 
         manager.register('comments', ['c'])
         manager.register('properties', ['<Alt>Return', '<Alt>KP_Enter'])
-        manager.register('preferences', ['F12'])
+        # CTRL+comma is GNOME's key for Preferences.
+        manager.register('preferences', ['F12', '<Control>comma'])
         manager.register('manual', ['F1'])
         manager.register('shortcuts', ['<Control>question'])
         manager.register('edit_archive', ['<Control>E'])

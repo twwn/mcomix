@@ -367,9 +367,11 @@ class MigratePreferencesTest(MComixTest):
                          preferences.keybinding_moves[:2])
 
     def test_a_file_at_format_16_takes_n_off_minimize(self) -> None:
-        """Off Minimize only: a key given by hand to another stays."""
+        """Off Minimize only: a key given by hand to another stays.
+        CTRL+comma goes to Preferences where no action has it."""
         self._read_for_its_key_moves({_FORMAT_VERSION_KEY: 16})
-        self.assertEqual([('', 'n', 'minimize')],
+        self.assertEqual([('', 'n', 'minimize'),
+                          ('preferences', '<Control>comma', '')],
                          preferences.keybinding_moves)
 
     def test_the_ten_page_turns_move_to_the_ones_that_follow_manga_mode(
