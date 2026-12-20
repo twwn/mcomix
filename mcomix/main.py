@@ -1246,9 +1246,11 @@ class MainWindow(Gtk.Window):
 
     def unwritten_changes_moved(self) -> None:
         """The changes the archive does not hold have changed: one made
-        or taken back, or the book written.  File > Save, the title and
-        the archive editor's Save follow."""
+        or taken back, or the book written.  File > Save, Undo, Undo all
+        and Redo, the title and the archive editor's Save and Undo
+        follow."""
         self.uimanager.update_save()
+        self.uimanager.update_undo()
         if self.filehandler.file_loaded:
             self.update_title()
         editor = self.built_panel(edit_panel.EditPanel)

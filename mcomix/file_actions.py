@@ -1609,6 +1609,7 @@ class FileActions:
         return True
 
     def can_undo(self) -> bool:
+        """Whether a change to the book can be taken back."""
         return bool(self._undone)
 
     def undo_count(self) -> int:
@@ -1616,6 +1617,7 @@ class FileActions:
         return len(self._undone)
 
     def can_redo(self) -> bool:
+        """Whether a change taken back can be made again."""
         return bool(self._redone)
 
     def extract_page(self, *args: object) -> None:

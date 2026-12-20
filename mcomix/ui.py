@@ -955,6 +955,17 @@ class MainUI:
                 self.slideshow_button = button
         return toolbar
 
+    def update_undo(self) -> None:
+        """Grey Undo and Undo all while nothing can be taken back, and
+        Redo while nothing taken back can be made again."""
+        live = (self._window.filehandler.file_loaded
+                and 'undo' not in self._window.panels_grey())
+        files = self._window.file_actions
+        for name, possible in (('undo', files.can_undo()),
+                               ('undo_all', files.can_undo()),
+                               ('redo', files.can_redo())):
+            self._actions.get_action(name).set_sensitive(live and possible)
+
     def update_save(self) -> None:
         """Grey File > Save unless the open book has changes its
         archive does not hold and can be written back to take them."""
@@ -1053,6 +1064,7 @@ class MainUI:
             any_applies = any_applies or sensitive
         self._actions.get_action('menu_free_space').set_sensitive(any_applies)
         self.update_save()
+        self.update_undo()
 
         # Only a book picked from the library can walk its books.
         library_order = self._actions.get_action('library_order')

@@ -127,9 +127,11 @@ class EditorModeTest(_EditorBookTest):
                          [self._sensitive(name) for name in waiting])
         self.assertTrue(self._sensitive('close'),
                         'the book must still be closable from the editor')
-        # The editor's changes are the book's, on the one undo stack.
-        self.assertEqual([True] * 3, [self._sensitive(name) for name in
-                                      ('undo', 'undo_all', 'redo')])
+        # The editor's changes are the book's, on the one undo stack: the
+        # editor greys none of the three (the stack greys them while it
+        # has nothing to take back or make again).
+        self.assertFalse({'undo', 'undo_all', 'redo'}
+                         & self.window.panels_grey())
 
         self.window.hide_editor()
         self.assertEqual([True] * len(waiting),

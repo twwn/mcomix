@@ -811,6 +811,30 @@ class EditArchiveTest(MComixTest):
         self.panel._undo_button.emit('clicked')
         self.assertEqual(self._pages(), before)
 
+    def test_undo_and_redo_are_greyed_while_they_would_do_nothing(self):
+        """Undo, Undo all and Redo were never greyed, in the editor's
+        row and menus or in the window's Edit menu: each offered to take
+        back or make again what was not there."""
+        self._load()
+        window_action = self.window.uimanager.actions.get_action
+
+        def live():
+            return {name: (self.panel._actions.lookup_action(name)
+                           .get_enabled(),
+                           window_action(name.replace('-', '_'))
+                           .get_sensitive())
+                    for name in ('undo', 'undo-all', 'redo')}
+        self.assertEqual({'undo': (False, False), 'undo-all': (False, False),
+                          'redo': (False, False)}, live())
+        grid = self.panel._image_area._grid
+        grid.select_only(0)
+        self.panel._image_area._remove_pages()
+        self.assertEqual({'undo': (True, True), 'undo-all': (True, True),
+                          'redo': (False, False)}, live())
+        self._press('<Control>z')
+        self.assertEqual({'undo': (False, False), 'undo-all': (False, False),
+                          'redo': (True, True)}, live())
+
     def test_control_y_makes_an_undone_removal_again(self):
         before = self._first_page_removed()
         self._press('<Control>z')

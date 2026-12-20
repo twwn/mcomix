@@ -183,10 +183,17 @@ class EditPanel(page_panel.PagePanel):
 
     def unwritten_changed(self) -> None:
         """Grey Save unless the book has changes its archive does not
-        hold and can be written back to take them."""
-        action = self._actions.lookup_action('save')
-        assert isinstance(action, Gio.SimpleAction)
-        action.set_enabled(self._window.file_actions.has_unsaved_changes())
+        hold and can be written back to take them; and Undo and Undo all
+        while nothing can be taken back, Redo while nothing taken back
+        can be made again."""
+        files = self._window.file_actions
+        for name, enabled in (('save', files.has_unsaved_changes()),
+                              ('undo', files.can_undo()),
+                              ('undo-all', files.can_undo()),
+                              ('redo', files.can_redo())):
+            action = self._actions.lookup_action(name)
+            assert isinstance(action, Gio.SimpleAction)
+            action.set_enabled(enabled)
 
     def take_keyboard(self) -> None:
         """Put the keyboard on the page list as the editor opens.  The
