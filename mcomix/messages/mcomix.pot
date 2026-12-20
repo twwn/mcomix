@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 16:49+0100\n"
+"POT-Creation-Date: 2026-12-20 16:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -46,7 +46,7 @@ msgstr ""
 
 #: mcomix/archive_extractor.py:452 mcomix/archive_tools.py:255
 #: mcomix/book_store.py:66 mcomix/book_store.py:71
-#: mcomix/edit_image_area.py:374 mcomix/edit_panel.py:403
+#: mcomix/edit_image_area.py:374 mcomix/edit_panel.py:410
 #: mcomix/image_tools.py:521
 #, python-format
 msgid "! Could not read %s"
@@ -259,17 +259,17 @@ msgid "Remove from archive"
 msgstr ""
 
 #: mcomix/edit_comment_area.py:102 mcomix/edit_image_area.py:199
-#: mcomix/edit_panel.py:139 mcomix/ui.py:511
+#: mcomix/ui.py:511
 msgid "_Undo"
 msgstr ""
 
 #: mcomix/edit_comment_area.py:103 mcomix/edit_image_area.py:200
-#: mcomix/edit_panel.py:140 mcomix/edit_panel.py:348 mcomix/ui.py:514
+#: mcomix/edit_panel.py:144 mcomix/edit_panel.py:355 mcomix/ui.py:514
 msgid "Undo a_ll"
 msgstr ""
 
 #: mcomix/edit_comment_area.py:104 mcomix/edit_image_area.py:201
-#: mcomix/edit_panel.py:141 mcomix/ui.py:517
+#: mcomix/edit_panel.py:145 mcomix/ui.py:517
 msgid "_Redo"
 msgstr ""
 
@@ -335,24 +335,24 @@ msgctxt "archive editor"
 msgid "_Save"
 msgstr ""
 
-#: mcomix/edit_panel.py:143
+#: mcomix/edit_panel.py:141
 msgctxt "archive editor"
 msgid "_Undo"
 msgstr ""
 
-#: mcomix/edit_panel.py:152 mcomix/preferences_dialog.py:501
+#: mcomix/edit_panel.py:159 mcomix/preferences_dialog.py:501
 msgid "Images"
 msgstr ""
 
-#: mcomix/edit_panel.py:153 mcomix/edit_panel.py:413
+#: mcomix/edit_panel.py:160 mcomix/edit_panel.py:420
 msgid "Comment files"
 msgstr ""
 
-#: mcomix/edit_panel.py:341
+#: mcomix/edit_panel.py:348
 msgid "Undo earlier changes too?"
 msgstr ""
 
-#: mcomix/edit_panel.py:343
+#: mcomix/edit_panel.py:350
 #, python-format
 msgid ""
 "Undo all also takes back %d change made to the book before the editor opened."
@@ -362,12 +362,12 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/edit_panel.py:347 mcomix/main.py:1817
+#: mcomix/edit_panel.py:354 mcomix/main.py:1817
 #: mcomix/preferences_dialog.py:915
 msgid "_Keep them"
 msgstr ""
 
-#: mcomix/edit_panel.py:446
+#: mcomix/edit_panel.py:453
 msgid "Save as a ZIP archive"
 msgstr ""
 

@@ -717,11 +717,16 @@ class EditArchiveTest(MComixTest):
     def test_the_editor_shows_an_undo_menu_that_takes_back_and_makes_again(self):
         """Undo all was named only in the page list's and the comment
         list's menus, which the editor's tab row did not show: the row has
-        an Undo menu with Undo, Undo all and Redo, which do what Ctrl+Z,
-        Ctrl+Y and the page menu's entries do."""
+        an Undo split button, whose face undoes at one click and whose
+        arrow holds Undo all and Redo, which do what Ctrl+Z, Ctrl+Y and
+        the page menu's entries do."""
         self._load()
         before = self._pages()
-        self.assertEqual(['editor.undo', 'editor.undo-all', 'editor.redo'],
+        self.assertEqual('editor.undo',
+                         self.panel._undo_button.get_action_name())
+        self.assertIs(self.panel._undo_button.get_parent(),
+                      self.panel._history_button.get_parent())
+        self.assertEqual(['editor.undo-all', 'editor.redo'],
                          self._popup_actions(
                              self.panel._history_button.get_menu_model()))
         grid = self.panel._image_area._grid
@@ -735,6 +740,9 @@ class EditArchiveTest(MComixTest):
 
         self.panel.activate_action('editor.redo', None)
         self.assertEqual(self._pages(), before[1:])
+
+        self.panel._undo_button.emit('clicked')
+        self.assertEqual(self._pages(), before)
 
     def test_control_y_makes_an_undone_removal_again(self):
         before = self._first_page_removed()

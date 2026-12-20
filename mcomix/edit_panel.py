@@ -134,15 +134,22 @@ class EditPanel(page_panel.PagePanel):
         self._write_button.set_action_name('editor.save')
         # Undo, Undo all and Redo: the page list and the comment list name
         # them in their menus, but the editor showed no control that did.
-        # Their keys, Ctrl+Z and Ctrl+Y, are the same actions.
+        # Their keys, Ctrl+Z and Ctrl+Y, are the same actions.  A split
+        # button: its face undoes at one click, as Ctrl+Z does, and the
+        # arrow joined to it holds the other two.
+        self._undo_button = Gtk.Button.new_with_mnemonic(
+            pgettext('archive editor', '_Undo'))
+        self._undo_button.set_action_name('editor.undo')
         history = Gio.Menu()
-        history.append(_('_Undo'), 'editor.undo')
         history.append(_('Undo a_ll'), 'editor.undo-all')
         history.append(_('_Redo'), 'editor.redo')
         self._history_button = Gtk.MenuButton(
-            label=pgettext('archive editor', '_Undo'), use_underline=True)
-        self._history_button.set_menu_model(history)
-        widgets.pack(ends, self._history_button, False, False, 0)
+            icon_name='pan-down-symbolic', menu_model=history)
+        split = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        split.add_css_class('linked')
+        split.append(self._undo_button)
+        split.append(self._history_button)
+        widgets.pack(ends, split, False, False, 0)
         widgets.pack(ends, self._close_button, False, False, 0)
         widgets.pack(ends, self._save_button, False, False, 0)
         widgets.pack(ends, self._write_button, False, False, 0)
