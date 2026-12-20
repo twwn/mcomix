@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:32+0100\n"
+"POT-Creation-Date: 2026-12-20 22:54+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -2575,6 +2575,18 @@ msgstr "隨機頁面(_A)"
 
 msgid "Page _information"
 msgstr "頁面資訊(_I)"
+
+msgid "_Animation"
+msgstr "動畫(_A)"
+
+msgid "_Pause or resume"
+msgstr "暫停/繼續(_P)"
+
+msgid "_Faster"
+msgstr "加快(_F)"
+
+msgid "_Slower"
+msgstr "減慢(_S)"
 
 msgid "Random boo_k"
 msgstr "隨機書籍(_K)"

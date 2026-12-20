@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:32+0100\n"
+"POT-Creation-Date: 2026-12-20 22:54+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -2705,6 +2705,18 @@ msgstr "_Випадкова сторінка"
 
 msgid "Page _information"
 msgstr "_Інформація про сторінку"
+
+msgid "_Animation"
+msgstr "Ані_мація"
+
+msgid "_Pause or resume"
+msgstr "_Пауза або продовження"
+
+msgid "_Faster"
+msgstr "_Швидше"
+
+msgid "_Slower"
+msgstr "По_вільніше"
 
 msgid "Random boo_k"
 msgstr "Вип_адкова книжка"

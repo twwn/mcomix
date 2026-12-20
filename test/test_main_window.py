@@ -6956,10 +6956,10 @@ class MainWindowTest(MComixTest):
             if action is not None:
                 self.assertEqual('action-disabled', hidden, action)
         # A submenu keeps every item in its place, greyed or not: Go,
-        # after Page.
+        # after Page and Animation.
         model = _popup_model(self.window)
         go = model.get_item_link(1, Gio.MENU_LINK_SECTION).get_item_link(
-            1, Gio.MENU_LINK_SUBMENU)
+            2, Gio.MENU_LINK_SUBMENU)
         self.assertEqual('win.next-page',
                          go.get_item_link(0, Gio.MENU_LINK_SECTION)
                          .get_item_attribute_value(
@@ -7014,6 +7014,26 @@ class MainWindowTest(MComixTest):
         self.assertFalse(still.is_animating())
         manager.execute(keybindings.parse_accelerator('p'))
         self.assertFalse(image.is_paused())
+
+    def test_the_right_click_menu_offers_the_animation_over_one(self):
+        """P, ] and [ pause and speed up an animated page, and no menu
+        said so.  The right-click menu has an Animation submenu after
+        Page, there only while an animated page is on screen."""
+        self.assertIn(('win.menu-animation-popup', 'action-disabled'),
+                      self._popup_top_level())
+        animation = self.window.actiongroup.get_action('menu_animation_popup')
+        image, _still = self.window.images
+        self.addCleanup(image.clear)
+        self.window._ready_page_menu(None)
+        self.assertFalse(animation.get_sensitive())
+        image.show_pixbuf(image_tools.load_pixbuf(
+            get_testfile_path('images', 'animated.gif')))
+        self.window._ready_page_menu(None)
+        self.assertTrue(animation.get_sensitive())
+        self.window.activate_action('win.pause-animation', None)
+        self.assertTrue(image.is_paused())
+        self.window.activate_action('win.faster-animation', None)
+        self.assertEqual(2.0, self.window.animation_speed)
 
     def test_quitting_does_not_wait_for_the_page_that_is_animating(self):
         """An animated page is decoded by a daemon thread which runs

@@ -44,6 +44,7 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 - It leads with "Page": what can be done to the page it was opened on.
 - The menu and that submenu leave out what cannot be done there.
 - "Delete page" stands apart, below the rest.
+- Over an animated page, "Animation" follows: Pause or resume (P), Faster (]) and Slower ([).
 - Right-clicking a thumbnail in the sidebar opens the menu for its page.
 
 ## Go to a page

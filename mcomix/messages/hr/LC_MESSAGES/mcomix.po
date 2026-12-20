@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:32+0100\n"
+"POT-Creation-Date: 2026-12-20 22:54+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -3105,6 +3105,18 @@ msgstr "Nasu_mična stranica"
 
 msgid "Page _information"
 msgstr "Podac_i o stranici"
+
+msgid "_Animation"
+msgstr "_Animacija"
+
+msgid "_Pause or resume"
+msgstr "_Pauziraj ili nastavi"
+
+msgid "_Faster"
+msgstr "_Brže"
+
+msgid "_Slower"
+msgstr "_Sporije"
 
 msgid "Random boo_k"
 msgstr "Nasumična knji_ga"

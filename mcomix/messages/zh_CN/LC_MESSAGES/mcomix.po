@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:32+0100\n"
+"POT-Creation-Date: 2026-12-20 22:54+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -2586,6 +2586,18 @@ msgstr "随机页面(_A)"
 
 msgid "Page _information"
 msgstr "页面信息(_I)"
+
+msgid "_Animation"
+msgstr "动画(_A)"
+
+msgid "_Pause or resume"
+msgstr "暂停/继续(_P)"
+
+msgid "_Faster"
+msgstr "加快(_F)"
+
+msgid "_Slower"
+msgstr "减慢(_S)"
 
 msgid "Random boo_k"
 msgstr "随机书籍(_K)"

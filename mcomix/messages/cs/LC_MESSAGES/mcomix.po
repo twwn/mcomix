@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:32+0100\n"
+"POT-Creation-Date: 2026-12-20 22:54+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -3083,6 +3083,18 @@ msgstr "Ná_hodná strana"
 
 msgid "Page _information"
 msgstr "_Informace o straně"
+
+msgid "_Animation"
+msgstr "Ani_mace"
+
+msgid "_Pause or resume"
+msgstr "_Pozastavit nebo pokračovat"
+
+msgid "_Faster"
+msgstr "_Rychleji"
+
+msgid "_Slower"
+msgstr "Poma_leji"
 
 msgid "Random boo_k"
 msgstr "Náhodná kn_iha"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:32+0100\n"
+"POT-Creation-Date: 2026-12-20 22:54+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -3049,6 +3049,18 @@ msgstr "W_illekeurige pagina"
 
 msgid "Page _information"
 msgstr "Pagina-_informatie"
+
+msgid "_Animation"
+msgstr "_Animatie"
+
+msgid "_Pause or resume"
+msgstr "_Pauzeren of hervatten"
+
+msgid "_Faster"
+msgstr "_Sneller"
+
+msgid "_Slower"
+msgstr "_Langzamer"
 
 msgid "Random boo_k"
 msgstr "Willekeurig boe_k"

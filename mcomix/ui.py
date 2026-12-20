@@ -423,6 +423,10 @@ _POPUP = (
     # (upstream feature requests 98 and 105), in a submenu of its own
     # that keeps the top level short.
     ('menu_page_popup', _PAGE),
+    # Only while an animated page is on screen (MainWindow
+    # ._ready_page_menu()): its keys, P, ] and [, were in no menu.
+    ('menu_animation_popup', ('pause_animation', 'faster_animation',
+                              'slower_animation')),
     ('menu_go_popup', _GO),
     ('menu_view_popup', _VIEW),
     ('menu_image_popup', _IMAGE),
@@ -539,6 +543,10 @@ class MainUI:
             _Entry('last_page', 'go-last-symbolic', _('_Last page'), _('Last page'), _action_lambda(window.last_page)),
             _Entry('random_page', None, _('R_andom page'), None, _action_lambda(window.random_page)),
             _Entry('osd_panel', None, _('Page _information'), None, _action_lambda(window.show_info_panel)),
+            _Entry('menu_animation_popup', None, _('_Animation')),
+            _Entry('pause_animation', None, _('_Pause or resume'), None, window.toggle_animation),
+            _Entry('faster_animation', None, _('_Faster'), None, window.faster_animation),
+            _Entry('slower_animation', None, _('_Slower'), None, window.slower_animation),
             _Entry('random_archive', None, _('Random boo_k'), None, _action_lambda(window.filehandler.open_random_archive)),
             _Entry('go_to', 'go-jump-symbolic', _('_Go to page…'), _('Go to page…'), window.page_select),
             # TRANSLATORS: Go back to the page a jump (Home, End, Go to
@@ -700,6 +708,9 @@ class MainUI:
                    self._panel_toggle(library_view.toggle))])
 
         self._window.insert_action_group(Actions.PREFIX, self._actions.group)
+        # Enabled while an animated page is on screen, as the right-click
+        # menu opens (MainWindow._ready_page_menu()).
+        self._actions.get_action('menu_animation_popup').set_sensitive(False)
         # The status bar's own, for its fields' submenu in the menus here.
         self._window.insert_action_group(
             'statusbar', window.statusbar.field_actions)
@@ -863,7 +874,10 @@ class MainUI:
     #: has no page to make smaller (FileActions.can_store_pages_as_webp()
     #: and its twins).
     _HIDDEN_WHILE_DISABLED = ('store_webp', 'shrink_pages', 'repack_book',
-                              'menu_free_space')
+                              'menu_free_space',
+                              # The right-click menu's, while no page on
+                              # screen is animated.
+                              'menu_animation_popup')
 
     def _dynamic(self, name: str) -> "Gio.Menu | None":
         """The model of a submenu that is rebuilt as the program runs."""
@@ -928,7 +942,7 @@ class MainUI:
                                 and name in self._HIDES_DISABLED))
                 if hide_disabled:
                     self._hide_without_a_book(submenu, name)
-                elif name in self._HIDDEN_WHILE_DISABLED:
+                if name in self._HIDDEN_WHILE_DISABLED:
                     self._hide_while_disabled(submenu, name)
                 section.append_item(submenu)
                 continue

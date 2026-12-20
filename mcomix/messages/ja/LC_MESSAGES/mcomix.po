@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:32+0100\n"
+"POT-Creation-Date: 2026-12-20 22:54+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -2663,6 +2663,18 @@ msgstr "ランダムなページ(_A)"
 
 msgid "Page _information"
 msgstr "ページ情報(_I)"
+
+msgid "_Animation"
+msgstr "アニメーション(_A)"
+
+msgid "_Pause or resume"
+msgstr "一時停止/再開(_P)"
+
+msgid "_Faster"
+msgstr "速く(_F)"
+
+msgid "_Slower"
+msgstr "遅く(_S)"
 
 msgid "Random boo_k"
 msgstr "ランダムな本(_K)"

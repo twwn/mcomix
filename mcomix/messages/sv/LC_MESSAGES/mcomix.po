@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:32+0100\n"
+"POT-Creation-Date: 2026-12-20 22:54+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -3104,6 +3104,18 @@ msgstr "S_lumpmässig sida"
 
 msgid "Page _information"
 msgstr "S_idinformation"
+
+msgid "_Animation"
+msgstr "A_nimering"
+
+msgid "_Pause or resume"
+msgstr "_Pausa eller fortsätt"
+
+msgid "_Faster"
+msgstr "_Snabbare"
+
+msgid "_Slower"
+msgstr "_Långsammare"
 
 msgid "Random boo_k"
 msgstr "Slu_mpmässig bok"

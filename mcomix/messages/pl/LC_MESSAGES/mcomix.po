@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:32+0100\n"
+"POT-Creation-Date: 2026-12-20 22:54+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -3118,6 +3118,18 @@ msgstr "Losowa s_trona"
 
 msgid "Page _information"
 msgstr "_Informacje o stronie"
+
+msgid "_Animation"
+msgstr "Ani_macja"
+
+msgid "_Pause or resume"
+msgstr "_Wstrzymaj lub wznów"
+
+msgid "_Faster"
+msgstr "_Szybciej"
+
+msgid "_Slower"
+msgstr "W_olniej"
 
 msgid "Random boo_k"
 msgstr "Losowa ks_iążka"

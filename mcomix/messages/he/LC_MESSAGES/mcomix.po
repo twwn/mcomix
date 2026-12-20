@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:32+0100\n"
+"POT-Creation-Date: 2026-12-20 22:54+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -2672,6 +2672,18 @@ msgstr "עמו_ד אקראי"
 
 msgid "Page _information"
 msgstr "מ_ידע על העמוד"
+
+msgid "_Animation"
+msgstr "הנפ_שה"
+
+msgid "_Pause or resume"
+msgstr "_השהיה או המשך"
+
+msgid "_Faster"
+msgstr "_מהר יותר"
+
+msgid "_Slower"
+msgstr "_לאט יותר"
 
 msgid "Random boo_k"
 msgstr "חובר_ת אקראית"

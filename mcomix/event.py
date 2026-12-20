@@ -568,17 +568,11 @@ class EventHandler:
         manager.register('hide_all', ['i', '<Control>M'])
         manager.register('slideshow', ['F5'])
 
-        manager.register('pause_animation',
-                         ['p'],
-                         self._window.toggle_animation)
+        manager.register('pause_animation', ['p'])
 
-        manager.register('faster_animation',
-                         ['bracketright'],
-                         self._window.faster_animation)
+        manager.register('faster_animation', ['bracketright'])
 
-        manager.register('slower_animation',
-                         ['bracketleft'],
-                         self._window.slower_animation)
+        manager.register('slower_animation', ['bracketleft'])
 
         # Execute external command. Bind keys from 1 to 9 to commands 1 to 9.
         for i in range(1, 10):

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:32+0100\n"
+"POT-Creation-Date: 2026-12-20 22:54+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -2743,6 +2743,18 @@ msgstr "Page au _hasard"
 
 msgid "Page _information"
 msgstr "I_nformations sur la page"
+
+msgid "_Animation"
+msgstr "An_imation"
+
+msgid "_Pause or resume"
+msgstr "_Pause ou reprise"
+
+msgid "_Faster"
+msgstr "Plus _rapide"
+
+msgid "_Slower"
+msgstr "Plus _lent"
 
 msgid "Random boo_k"
 msgstr "L_ivre au hasard"

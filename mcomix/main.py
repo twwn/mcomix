@@ -3127,6 +3127,8 @@ class MainWindow(Gtk.Window):
         """Set the right-click menu's items for <page>, None where it is
         opened over no page: which of them apply, and which are on."""
         self.popup_page = page
+        self.actiongroup.get_action('menu_animation_popup').set_sensitive(
+            any(image.is_animating() for image in self.images))
         meant = page if page is not None \
             else self.imagehandler.get_current_page()
         self.actiongroup.get_action('skip_page_popup').show_active(

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:32+0100\n"
+"POT-Creation-Date: 2026-12-20 22:54+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -3088,6 +3088,18 @@ msgstr "_Halaman acak"
 
 msgid "Page _information"
 msgstr "_Informasi halaman"
+
+msgid "_Animation"
+msgstr "Ani_masi"
+
+msgid "_Pause or resume"
+msgstr "_Jeda atau lanjutkan"
+
+msgid "_Faster"
+msgstr "Le_bih cepat"
+
+msgid "_Slower"
+msgstr "Lebih _lambat"
 
 msgid "Random boo_k"
 msgstr "Buku a_cak"

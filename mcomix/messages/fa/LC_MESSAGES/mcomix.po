@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:32+0100\n"
+"POT-Creation-Date: 2026-12-20 22:54+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -2991,6 +2991,18 @@ msgstr "صفحهٔ تصا_دفی"
 
 msgid "Page _information"
 msgstr "ا_طلاعات صفحه"
+
+msgid "_Animation"
+msgstr "_پویانمایی"
+
+msgid "_Pause or resume"
+msgstr "_مکث یا ادامه"
+
+msgid "_Faster"
+msgstr "_سریع‌تر"
+
+msgid "_Slower"
+msgstr "_کندتر"
 
 msgid "Random boo_k"
 msgstr "کتاب ت_صادفی"

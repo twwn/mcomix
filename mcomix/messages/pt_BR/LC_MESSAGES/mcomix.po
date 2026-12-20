@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:32+0100\n"
+"POT-Creation-Date: 2026-12-20 22:54+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -2706,6 +2706,18 @@ msgstr "Página _aleatória"
 
 msgid "Page _information"
 msgstr "_Informações da página"
+
+msgid "_Animation"
+msgstr "A_nimação"
+
+msgid "_Pause or resume"
+msgstr "_Pausar ou retomar"
+
+msgid "_Faster"
+msgstr "Mais _rápido"
+
+msgid "_Slower"
+msgstr "Mais _lento"
 
 msgid "Random boo_k"
 msgstr "Livr_o aleatório"
