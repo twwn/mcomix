@@ -84,12 +84,19 @@ class KeybindingEditorTest(MComixTest):
 
     # -- What it lists ----------------------------------------------------
 
-    def test_only_the_groups_are_shown_until_one_is_opened(self):
-        """A Gtk.TreeView showed a tree collapsed, and this one is a
-        list of eleven groups rather than of two hundred actions."""
-        groups = sorted(set(info['group']
-                            for info in keybindings.BINDING_INFO.values()))
-        self.assertEqual(self._shown(), groups)
+    def test_the_groups_open_in_the_menu_bar_s_order(self):
+        """The groups came sorted by name and closed, so the list read
+        "Autorotate by height" first and showed no action until a group
+        was opened: they follow the menu bar, File first, and are open."""
+        rows = list(self.editor._list.each_row())
+        groups = [row.title for row in rows if row.action is None]
+        self.assertEqual(['File', 'Edit', 'View mode', 'Zoom'], groups[:4])
+        self.assertEqual('External commands', groups[-1])
+        self.assertCountEqual(
+            groups, set(info['group']
+                        for info in keybindings.BINDING_INFO.values()))
+        self.assertEqual(len(groups) + len(keybindings.BINDING_INFO),
+                         len(rows), 'a group was left closed')
 
     def test_the_actions_of_a_group_are_under_it(self):
         group = keybindings.BINDING_INFO[self.ACTION]['group']

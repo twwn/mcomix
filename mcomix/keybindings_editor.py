@@ -68,11 +68,24 @@ class KeybindingEditorWindow(Gtk.ScrolledWindow):
         """The attribute a row keeps its <index>th shortcut under."""
         return 'key%d' % index
 
+    @staticmethod
+    def _group_order() -> list[str]:
+        """The groups in the order of the menu bar their actions are
+        found in: File, Edit, View, Go, Bookmarks, Image; the external
+        commands, which have no menu of their own, last, and any group
+        not named here after them, by name."""
+        ordered = [_('File'), _('Edit'), _('View mode'), _('Zoom'),
+                   _('User interface'), _('Navigation'), _('Scroll'),
+                   _('Bookmarks'), _('Image'), _('Autorotate by width'),
+                   _('Autorotate by height'), _('External commands')]
+        groups = {info['group'] for info in keybindings.BINDING_INFO.values()}
+        return ([group for group in ordered if group in groups]
+                + sorted(groups - set(ordered)))
+
     def refresh_model(self) -> None:
-        """ Initializes the model from data provided by the keybinding
-        manager. """
-        section_order = sorted({d['group']
-                                for d in keybindings.BINDING_INFO.values()})
+        """Fill the list from the keybinding manager: the groups in the
+        menu bar's order, open, each with its actions by title."""
+        section_order = self._group_order()
         sections = {}
         rows = []
         for section_name in section_order:
@@ -100,6 +113,9 @@ class KeybindingEditorWindow(Gtk.ScrolledWindow):
             action_rows[action_name] = row
 
         self._list.set_rows(rows)
+        # Two hundred actions in a dozen groups: open, they can be read
+        # down and searched by eye, where closed ones hid every name.
+        self._list.expand_all()
 
     def _rebound(self,
                  column: int) -> "Callable[[column_list.Row, str | None], None]":
