@@ -1379,13 +1379,18 @@ class MainWindow(Gtk.Window):
         anyway, the covers take the keyboard instead."""
         covers = self.panel_shown(library_view.LibraryView)
         if covers is None:
-            self._library_asked = True
-            self.update_library()
+            self.show_library()
         elif (self.filehandler.file_loaded
               or not prefs['show library without book']):
             self.leave_library()
         else:
             covers.take_keyboard()
+
+    def show_library(self) -> None:
+        """Show the library in the place of the pages, as Library…
+        does, if it is not shown."""
+        self._library_asked = True
+        self.update_library()
 
     def leave_library(self) -> None:
         """Give the pages their place back, from a library Library…

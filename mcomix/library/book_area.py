@@ -2240,7 +2240,11 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
     def _select_paths(self, paths: list[str]) -> None:
         """Select the books on show at <paths>, and nothing else, and
         scroll to the first: among thousands of covers, the books
-        selected were otherwise out of sight."""
+        selected were otherwise out of sight.  The library is shown
+        first: the window could have given the pages their place back
+        while a list of books stood open, and the covers selected out of
+        sight came back unselected."""
+        self._library.main_window.show_library()
         wanted = {os.path.abspath(path) for path in paths}
         positions = [position for position, item
                      in enumerate(self._each_item())

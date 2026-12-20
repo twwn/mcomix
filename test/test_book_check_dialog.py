@@ -85,6 +85,22 @@ class BookCheckDialogTest(_LibraryWindowTest):
             sorted(item.path for item in
                    self.library.book_area._selected_items()))
 
+    def test_they_are_selected_in_the_library_shown_again(self):
+        """The pages can be given their place back while the list is
+        up.  "Select in Library" then selected covers out of sight, and
+        the library showed them unselected when it came back."""
+        found = self._checked(self.sound, self.damaged, self.encrypted)
+        self.window.leave_library()
+        pump()
+        self.assertIsNone(self._shown())
+        found.response(book_check_dialog._SELECT)
+        pump()
+        self.assertIs(self.library, self._shown())
+        self.assertEqual(
+            sorted([self.damaged, self.encrypted]),
+            sorted(item.path for item in
+                   self.library.book_area._selected_items()))
+
     def test_every_book_sound(self):
         found = self._checked(self.sound)
         self.assertEqual({}, found.found)
