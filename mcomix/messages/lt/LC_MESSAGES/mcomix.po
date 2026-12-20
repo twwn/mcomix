@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -3263,6 +3263,26 @@ msgstr "Nepavyko nustatyti bibliotekos duomenų bazės versijos!"
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Bibliotekos duomenų bazės versija atnaujinama iš %(from)d į %(to)d."
 
+msgid "Could not change the library: its file can only be read."
+msgstr "Bibliotekos pakeisti nepavyko: jos failą galima tik skaityti."
+
+msgid "Could not change the library: another program is using its file."
+msgstr "Bibliotekos pakeisti nepavyko: jos failą naudoja kita programa."
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr "Bibliotekos pakeisti nepavyko: diskas, kuriame ji yra, pilnas."
+
+msgid "Could not change the library: its file is damaged."
+msgstr "Bibliotekos pakeisti nepavyko: jos failas sugadintas."
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr ""
+"Bibliotekos pakeisti nepavyko: jos failo nepavyko perskaityti ar įrašyti."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Bibliotekos pakeisti nepavyko: %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Pradėta: %(started)d, perskaityta: %(finished)d"
@@ -3406,10 +3426,6 @@ msgid_plural "Removed %d books from the library."
 msgstr[0] "Iš bibliotekos pašalinta %d knyga."
 msgstr[1] "Iš bibliotekos pašalintos %d knygos."
 msgstr[2] "Iš bibliotekos pašalinta %d knygų."
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "Bibliotekos pakeisti nepavyko: %s"
 
 msgid "Remove books from the library?"
 msgstr "Pašalinti knygas iš bibliotekos?"

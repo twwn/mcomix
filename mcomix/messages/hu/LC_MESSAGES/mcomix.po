@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -3275,6 +3275,28 @@ msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr ""
 "A könyvtár adatbázisának frissítése %(from)d verzióról %(to)d verzióra."
 
+msgid "Could not change the library: its file can only be read."
+msgstr "A könyvtárat nem sikerült módosítani: a fájlja csak olvasható."
+
+msgid "Could not change the library: another program is using its file."
+msgstr ""
+"A könyvtárat nem sikerült módosítani: egy másik program használja a fájlját."
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr "A könyvtárat nem sikerült módosítani: a lemez, amelyen van, megtelt."
+
+msgid "Could not change the library: its file is damaged."
+msgstr "A könyvtárat nem sikerült módosítani: a fájlja sérült."
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr ""
+"A könyvtárat nem sikerült módosítani: a fájlját nem sikerült olvasni vagy "
+"írni."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "A könyvtárat nem sikerült módosítani: %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Elkezdve: %(started)d, befejezve: %(finished)d"
@@ -3416,10 +3438,6 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "%d könyv eltávolítva a könyvtárból."
 msgstr[1] "%d könyv eltávolítva a könyvtárból."
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "A könyvtárat nem sikerült módosítani: %s"
 
 msgid "Remove books from the library?"
 msgstr "Eltávolítja a könyveket a könyvtárból?"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -3219,6 +3219,25 @@ msgstr "לא ניתן היה לקבוע את גרסת מסד הנתונים של
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "שדרוג גרסת מסד הנתונים של הספרייה מ־%(from)d ל־%(to)d."
 
+msgid "Could not change the library: its file can only be read."
+msgstr "לא ניתן לשנות את הספרייה: ניתן רק לקרוא את הקובץ שלה."
+
+msgid "Could not change the library: another program is using its file."
+msgstr "לא ניתן לשנות את הספרייה: תכנית אחרת משתמשת בקובץ שלה."
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr "לא ניתן לשנות את הספרייה: הכונן שעליו היא נמצאת מלא."
+
+msgid "Could not change the library: its file is damaged."
+msgstr "לא ניתן לשנות את הספרייה: הקובץ שלה פגום."
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr "לא ניתן לשנות את הספרייה: לא ניתן היה לקרוא או לכתוב את הקובץ שלה."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "לא ניתן לשנות את הספרייה: %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "נפתחו: %(started)d, הושלמו: %(finished)d"
@@ -3362,10 +3381,6 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "הוסרה חוברת %d מן הספרייה."
 msgstr[1] "הוסרו %d חוברות מן הספרייה."
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "לא ניתן לשנות את הספרייה: %s"
 
 msgid "Remove books from the library?"
 msgstr "להסיר חוברות מן הספרייה?"

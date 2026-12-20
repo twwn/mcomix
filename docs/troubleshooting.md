@@ -97,6 +97,7 @@ Preferences from an older version are copied to `preferences.conf.v<N>` before t
 
 A library MComix cannot read (`library.db`) is renamed `library.db.broken`, and an empty one is started.
 One it cannot open at all is left alone; the library then lasts until MComix quits.
+A change the library's file refuses is said over the covers, with the reason where it is one to act on: the file can only be read (give it write permission, or move the data folder off a read-only share), another program is using it (close the other MComix), the disk is full, the file is damaged, or it could not be read or written.
 
 A damaged bookmarks file (`bookmarks.pickle`) is renamed `bookmarks.pickle.broken`.
 The bookmarks read before the damage are kept.

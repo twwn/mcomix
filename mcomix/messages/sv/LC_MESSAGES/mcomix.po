@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -3746,6 +3746,27 @@ msgstr "Kunde inte bestämma biblioteksdatabasversionen!"
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Uppgradering av biblioteksdatabasversionen från %(from)d till %(to)d."
 
+msgid "Could not change the library: its file can only be read."
+msgstr "Det gick inte att ändra biblioteket: dess fil kan bara läsas."
+
+msgid "Could not change the library: another program is using its file."
+msgstr ""
+"Det gick inte att ändra biblioteket: ett annat program använder dess fil."
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr "Det gick inte att ändra biblioteket: disken det ligger på är full."
+
+msgid "Could not change the library: its file is damaged."
+msgstr "Det gick inte att ändra biblioteket: dess fil är skadad."
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr ""
+"Det gick inte att ändra biblioteket: dess fil kunde inte läsas eller skrivas."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Det gick inte att ändra biblioteket: %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Påbörjade: %(started)d, utlästa: %(finished)d"
@@ -3895,10 +3916,6 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "Tog bort %d bok från biblioteket."
 msgstr[1] "Tog bort %d böcker från biblioteket."
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "Det gick inte att ändra biblioteket: %s"
 
 #
 # File: src/library.py, line: 597

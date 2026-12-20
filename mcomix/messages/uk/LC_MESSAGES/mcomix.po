@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -3272,6 +3272,27 @@ msgstr "Не вдалося визначити версію бази даних 
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Оновлення версії бази даних бібліотеки з %(from)d до %(to)d."
 
+msgid "Could not change the library: its file can only be read."
+msgstr "Не вдалося змінити бібліотеку: її файл можна лише читати."
+
+msgid "Could not change the library: another program is using its file."
+msgstr "Не вдалося змінити бібліотеку: її файл використовує інша програма."
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr ""
+"Не вдалося змінити бібліотеку: диск, на якому вона розташована, заповнений."
+
+msgid "Could not change the library: its file is damaged."
+msgstr "Не вдалося змінити бібліотеку: її файл пошкоджено."
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr ""
+"Не вдалося змінити бібліотеку: не вдалося прочитати або записати її файл."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Не вдалося змінити бібліотеку: %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Розпочато: %(started)d, дочитано: %(finished)d"
@@ -3415,10 +3436,6 @@ msgid_plural "Removed %d books from the library."
 msgstr[0] "З бібліотеки вилучено %d книжку."
 msgstr[1] "З бібліотеки вилучено %d книжки."
 msgstr[2] "З бібліотеки вилучено %d книжок."
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "Не вдалося змінити бібліотеку: %s"
 
 msgid "Remove books from the library?"
 msgstr "Видалити книжки з колекції?"

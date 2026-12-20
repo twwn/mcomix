@@ -3230,3 +3230,48 @@ class FingerprintUpgradeTest(LibraryDatabaseTest):
                                  "where key = 'version'"))
         finally:
             library.close()
+
+
+class WriteFailureTest(unittest.TestCase):
+
+    """A write the library's file refused was said in SQLite's own
+    English, such as "attempt to write a readonly database", which names
+    neither the library nor what to do."""
+
+    def _refused(self, code):
+        error = dbapi2.OperationalError('SQLite says no')
+        error.sqlite_errorcode = code
+        return backend.write_failure(error)
+
+    def test_a_read_only_file_is_said_in_words(self):
+        connection = dbapi2.connect(':memory:')
+        self.addCleanup(connection.close)
+        connection.execute('CREATE TABLE t (a)')
+        connection.execute('PRAGMA query_only = 1')
+        with self.assertRaises(dbapi2.Error) as refused:
+            connection.execute('INSERT INTO t VALUES (1)')
+        self.assertEqual(
+            'Could not change the library: its file can only be read.',
+            backend.write_failure(refused.exception))
+
+    def test_each_reason_a_reader_can_act_on_has_words(self):
+        for code, words in ((5, 'another program is using its file'),
+                            (6, 'another program is using its file'),
+                            (13, 'the disk it is on is full'),
+                            (11, 'its file is damaged'),
+                            (26, 'its file is damaged'),
+                            (10, 'its file could not be read or written'),
+                            (14, 'its file could not be read or written'),
+                            # SQLITE_READONLY_DBMOVED, an extended code.
+                            (1032, 'its file can only be read')):
+            with self.subTest(code=code):
+                self.assertEqual(
+                    'Could not change the library: %s.' % words,
+                    self._refused(code))
+
+    def test_any_other_keeps_sqlite_s_text(self):
+        self.assertEqual('Could not change the library: SQLite says no',
+                         self._refused(1))
+        self.assertEqual(
+            'Could not change the library: no code',
+            backend.write_failure(dbapi2.OperationalError('no code')))

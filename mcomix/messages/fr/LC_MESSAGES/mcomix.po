@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -3306,6 +3306,32 @@ msgstr ""
 "Mise à jour de la version de la base de données de la bibliothèque de "
 "%(from)d vers %(to)d."
 
+msgid "Could not change the library: its file can only be read."
+msgstr ""
+"Impossible de modifier la bibliothèque : son fichier est en lecture seule."
+
+msgid "Could not change the library: another program is using its file."
+msgstr ""
+"Impossible de modifier la bibliothèque : un autre programme utilise son "
+"fichier."
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr ""
+"Impossible de modifier la bibliothèque : le disque où elle se trouve est "
+"plein."
+
+msgid "Could not change the library: its file is damaged."
+msgstr "Impossible de modifier la bibliothèque : son fichier est endommagé."
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr ""
+"Impossible de modifier la bibliothèque : son fichier n'a pas pu être lu ou "
+"écrit."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Impossible de modifier la bibliothèque : %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Commencés : %(started)d, terminés : %(finished)d"
@@ -3447,10 +3473,6 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "Suppression du livre %d de la bibliothèque."
 msgstr[1] "Suppression des livres %d de la bibliothèque."
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "Impossible de modifier la bibliothèque : %s"
 
 msgid "Remove books from the library?"
 msgstr "Effacer le livre de la bibliothèque ?"

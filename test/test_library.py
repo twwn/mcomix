@@ -1508,13 +1508,24 @@ class ReadOnlyLibraryTest(_OneBookTest):
     """A library SQLite may only read: a read-only file, or a share.
 
     Removing a book or filing it in a collection raised out of the
-    menu's handler, and the window said nothing at all."""
+    menu's handler, and the window said nothing at all.  Then it said
+    SQLite's "attempt to write a readonly database", in English, which
+    names neither the library nor what to do; it says so in words."""
+
+    #: What the window says for it.
+    SAID = 'Could not change the library: its file can only be read.'
+
+    @staticmethod
+    def _readonly():
+        """The error SQLite raises for a write to a read-only file."""
+        error = sqlite3.OperationalError(
+            'attempt to write a readonly database')
+        error.sqlite_errorcode = sqlite3.SQLITE_READONLY
+        return error
 
     def _refused(self, method):
         return unittest.mock.patch.object(
-            self.dialog.backend, method,
-            side_effect=sqlite3.OperationalError(
-                'attempt to write a readonly database'))
+            self.dialog.backend, method, side_effect=self._readonly())
 
     def _status(self):
         return self._told()
@@ -1523,7 +1534,7 @@ class ReadOnlyLibraryTest(_OneBookTest):
         book = self._item().uid
         with self._refused('remove_book'):
             self.dialog.book_area.remove_from_library([book])
-        self.assertIn('readonly database', self._status())
+        self.assertEqual(self.SAID, self._status())
         self.assertEqual([book], [item.uid for item in
                                   self.dialog.book_area._covers.each_item()])
 
@@ -1532,7 +1543,7 @@ class ReadOnlyLibraryTest(_OneBookTest):
         with self._refused('add_book_to_collection'):
             self.dialog.book_area.file_books([self._item().uid],
                                              collection, False)
-        self.assertIn('readonly database', self._status())
+        self.assertEqual(self.SAID, self._status())
 
     def test_a_scan_that_cannot_remove_says_so(self):
         entry = types.SimpleNamespace(
@@ -1540,11 +1551,10 @@ class ReadOnlyLibraryTest(_OneBookTest):
             recursive=False)
         with unittest.mock.patch.object(
                 self.dialog, '_follow_and_remove',
-                side_effect=sqlite3.OperationalError(
-                    'attempt to write a readonly database')):
+                side_effect=self._readonly()):
             self.dialog._new_files_found([self.path], entry)
         self.dialog._scan_finished()
-        self.assertIn('readonly database', self._status())
+        self.assertEqual(self.SAID, self._status())
 
     def test_books_with_errors_not_collected_says_so(self):
         with unittest.mock.patch.object(self.dialog.backend,
@@ -1553,7 +1563,7 @@ class ReadOnlyLibraryTest(_OneBookTest):
         self.assertIn('Books with errors', self._status())
         with self._refused('add_book_to_collection'):
             self.dialog.book_area._collect_faulty([self.path])
-        self.assertIn('readonly database', self._status())
+        self.assertEqual(self.SAID, self._status())
 
     def test_duplicates_not_collected_say_so(self):
         status = Gtk.Label()
@@ -1566,7 +1576,7 @@ class ReadOnlyLibraryTest(_OneBookTest):
         self.assertIn('Duplicates', status.get_text())
         with self._refused('add_book_to_collection'):
             duplicates_dialog.DuplicatesDialog._collect(stand_in)
-        self.assertIn('readonly database', status.get_text())
+        self.assertEqual(self.SAID, status.get_text())
 
 
 class SortKeysKeptTest(_OneBookTest):

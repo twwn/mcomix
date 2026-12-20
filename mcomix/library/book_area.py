@@ -45,6 +45,7 @@ from mcomix import sorting
 from mcomix import thumbnail_tools
 from mcomix import webp_books
 from mcomix import webp_dialog
+from mcomix.library import backend as library_backend
 from mcomix.library import backend_types
 from mcomix.library import book_properties
 from mcomix.library import book_check_dialog
@@ -1572,8 +1573,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         a menu's or a drop's handler showed nowhere but in the log.
         """
         log.error('Could not change the library: %s', error)
-        self._library.tell(
-            _('Could not change the library: %s') % error, error=True)
+        self._library.tell_error(library_backend.write_failure(error))
 
     def drop_books(self, book_ids: Collection[int]) -> None:
         """Take the covers of the books with <book_ids>, gone from the

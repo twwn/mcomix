@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -3317,6 +3317,34 @@ msgstr "Konnte Bibliothek-Datenbankversion nicht bestimmen!"
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Aktualisiere Bibliothek-Datenbankversion von %(from)d auf %(to)d."
 
+msgid "Could not change the library: its file can only be read."
+msgstr ""
+"Die Bibliothek konnte nicht geändert werden: Ihre Datei kann nur gelesen "
+"werden."
+
+msgid "Could not change the library: another program is using its file."
+msgstr ""
+"Die Bibliothek konnte nicht geändert werden: Ein anderes Programm verwendet "
+"ihre Datei."
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr ""
+"Die Bibliothek konnte nicht geändert werden: Der Datenträger, auf dem sie "
+"liegt, ist voll."
+
+msgid "Could not change the library: its file is damaged."
+msgstr ""
+"Die Bibliothek konnte nicht geändert werden: Ihre Datei ist beschädigt."
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr ""
+"Die Bibliothek konnte nicht geändert werden: Ihre Datei konnte nicht gelesen "
+"oder geschrieben werden."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Die Bibliothek konnte nicht geändert werden: %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Begonnen: %(started)d, beendet: %(finished)d"
@@ -3458,10 +3486,6 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "%d Buch wurde aus der Bibliothek entfernt."
 msgstr[1] "%d Bücher wurden aus der Bibliothek entfernt."
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "Die Bibliothek konnte nicht geändert werden: %s"
 
 msgid "Remove books from the library?"
 msgstr "Bücher aus der Bibliothek entfernen?"

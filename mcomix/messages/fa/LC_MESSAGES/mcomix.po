@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -3614,6 +3614,25 @@ msgstr "تعیین نسخهٔ پایگاه دادهٔ کتاب‌خانه ممک
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "ارتقای نسخهٔ پایگاه دادهٔ کتاب‌خانه از %(from)d به %(to)d."
 
+msgid "Could not change the library: its file can only be read."
+msgstr "تغییر کتاب‌خانه ممکن نشد: پرونده‌اش فقط خواندنی است."
+
+msgid "Could not change the library: another program is using its file."
+msgstr "تغییر کتاب‌خانه ممکن نشد: برنامه‌ی دیگری از پرونده‌اش استفاده می‌کند."
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr "تغییر کتاب‌خانه ممکن نشد: دیسکی که روی آن است پر است."
+
+msgid "Could not change the library: its file is damaged."
+msgstr "تغییر کتاب‌خانه ممکن نشد: پرونده‌اش آسیب دیده است."
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr "تغییر کتاب‌خانه ممکن نشد: پرونده‌اش خوانده یا نوشته نشد."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "تغییر کتاب‌خانه ممکن نشد: %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "آغازشده: %(started)d، پایان‌یافته: %(finished)d"
@@ -3757,10 +3776,6 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "%d کتاب از کتاب‌خانه برداشته شد."
 msgstr[1] "%d کتاب از کتاب‌خانه برداشته شدند."
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "تغییر کتاب‌خانه ممکن نشد: %s"
 
 #
 # File: src/library.py, line: 597

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -3795,6 +3795,28 @@ msgstr "Не удалось определить версию базы данн�
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Обновление версии базы данных библиотеки с %(from)d до %(to)d."
 
+msgid "Could not change the library: its file can only be read."
+msgstr "Не удалось изменить библиотеку: её файл доступен только для чтения."
+
+msgid "Could not change the library: another program is using its file."
+msgstr ""
+"Не удалось изменить библиотеку: её файл используется другой программой."
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr ""
+"Не удалось изменить библиотеку: диск, на котором она находится, заполнен."
+
+msgid "Could not change the library: its file is damaged."
+msgstr "Не удалось изменить библиотеку: её файл повреждён."
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr ""
+"Не удалось изменить библиотеку: не удалось прочитать или записать её файл."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Не удалось изменить библиотеку: %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Начато: %(started)d, дочитано: %(finished)d"
@@ -3948,10 +3970,6 @@ msgid_plural "Removed %d books from the library."
 msgstr[0] "Из библиотеки удалена %d книга."
 msgstr[1] "Из библиотеки удалено %d книги."
 msgstr[2] "Из библиотеки удалено %d книг."
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "Не удалось изменить библиотеку: %s"
 
 #
 # File: src/library.py, line: 597

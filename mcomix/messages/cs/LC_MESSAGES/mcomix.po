@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -3721,6 +3721,26 @@ msgstr "Nepodařilo se zjistit verzi databáze knihovny!"
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Aktualizace verze databáze knihovny z %(from)d na %(to)d."
 
+msgid "Could not change the library: its file can only be read."
+msgstr "Knihovnu se nepodařilo změnit: její soubor lze pouze číst."
+
+msgid "Could not change the library: another program is using its file."
+msgstr "Knihovnu se nepodařilo změnit: její soubor používá jiný program."
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr "Knihovnu se nepodařilo změnit: disk, na kterém je, je plný."
+
+msgid "Could not change the library: its file is damaged."
+msgstr "Knihovnu se nepodařilo změnit: její soubor je poškozený."
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr ""
+"Knihovnu se nepodařilo změnit: její soubor nelze číst ani do něj zapisovat."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Knihovnu se nepodařilo změnit: %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Rozečteno: %(started)d, dočteno: %(finished)d"
@@ -3870,10 +3890,6 @@ msgid_plural "Removed %d books from the library."
 msgstr[0] "Z knihovny byla odebrána %d kniha."
 msgstr[1] "Z knihovny byly odebrány %d knihy."
 msgstr[2] "Z knihovny bylo odebráno %d knih."
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "Knihovnu se nepodařilo změnit: %s"
 
 #
 # File: src/library.py, line: 597

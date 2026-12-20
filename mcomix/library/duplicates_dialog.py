@@ -38,6 +38,7 @@ from mcomix import message_dialog
 from mcomix import widgets
 from mcomix.dialog import Dialog, Response, WorkDialog
 from mcomix.i18n import _
+from mcomix.library import backend as library_backend
 from mcomix.library import duplicates
 from mcomix.library import fingerprint
 from mcomix.preferences import prefs
@@ -310,8 +311,7 @@ class DuplicatesDialog(WorkDialog):
                     self._backend.add_book_to_collection(book, collection)
         except sqlite3.Error as error:
             log.error('Could not change the library: %s', error)
-            self._status.set_text(
-                _('Could not change the library: %s') % error)
+            self._status.set_text(library_backend.write_failure(error))
             return
         self._collected(collection)
 

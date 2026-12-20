@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -3102,6 +3102,25 @@ msgstr "無法偵測書庫的資料版本！"
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "將書庫的資料庫版本從 %(from)d 升級到 %(to)d 。"
 
+msgid "Could not change the library: its file can only be read."
+msgstr "無法變更書庫：其檔案只能讀取。"
+
+msgid "Could not change the library: another program is using its file."
+msgstr "無法變更書庫：另一個程式正在使用其檔案。"
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr "無法變更書庫：其所在的磁碟已滿。"
+
+msgid "Could not change the library: its file is damaged."
+msgstr "無法變更書庫：其檔案已損毀。"
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr "無法變更書庫：無法讀寫其檔案。"
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "無法變更書庫：%s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "已開始：%(started)d，已讀完：%(finished)d"
@@ -3241,10 +3260,6 @@ msgstr[0] "已經移除 %(num)d 本 %(collection)s 書集的書。"
 msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "已經從這個書庫移除 %d 本書。"
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "無法變更書庫：%s"
 
 msgid "Remove books from the library?"
 msgstr "從這個書庫移除書籍？"

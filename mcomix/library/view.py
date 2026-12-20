@@ -943,7 +943,7 @@ class LibraryView(page_panel.PagePanel):
             # A library SQLite may only read (a read-only file or share):
             # what a scan would add could not be added either.
             log.error('Could not change the library: %s', error)
-            report.failed = _('Could not change the library: %s') % error
+            report.failed = library_backend.write_failure(error)
             return
         if filelist:
             # A watch list entry that has been removed keeps its

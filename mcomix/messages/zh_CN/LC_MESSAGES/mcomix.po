@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -3115,6 +3115,25 @@ msgstr "无法确定收藏库的数据库版本！"
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "将收藏库数据库版本从 %(from)d 升级到 %(to)d 。"
 
+msgid "Could not change the library: its file can only be read."
+msgstr "无法更改收藏库：其文件只能读取。"
+
+msgid "Could not change the library: another program is using its file."
+msgstr "无法更改收藏库：另一个程序正在使用其文件。"
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr "无法更改收藏库：其所在的磁盘已满。"
+
+msgid "Could not change the library: its file is damaged."
+msgstr "无法更改收藏库：其文件已损坏。"
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr "无法更改收藏库：无法读写其文件。"
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "无法更改收藏库：%s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "已开始: %(started)d, 已读完: %(finished)d"
@@ -3256,10 +3275,6 @@ msgstr[0] "从“%(collection)s”中删除了%(num)d本书。"
 msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "从该收藏库删除了 %d 本书。"
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "无法更改收藏库：%s"
 
 msgid "Remove books from the library?"
 msgstr "是否要从该收藏库中删除这些书？"

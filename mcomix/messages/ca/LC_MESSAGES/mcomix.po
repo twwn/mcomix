@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -3734,6 +3734,30 @@ msgstr ""
 "S'actualitza la versió de la base de dades de la biblioteca de %(from)d a "
 "%(to)d."
 
+msgid "Could not change the library: its file can only be read."
+msgstr ""
+"No s'ha pogut modificar la biblioteca: el seu fitxer només es pot llegir."
+
+msgid "Could not change the library: another program is using its file."
+msgstr ""
+"No s'ha pogut modificar la biblioteca: un altre programa està fent servir el "
+"seu fitxer."
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr "No s'ha pogut modificar la biblioteca: el disc on es troba és ple."
+
+msgid "Could not change the library: its file is damaged."
+msgstr "No s'ha pogut modificar la biblioteca: el seu fitxer està malmès."
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr ""
+"No s'ha pogut modificar la biblioteca: no s'ha pogut llegir ni escriure el "
+"seu fitxer."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "No s'ha pogut modificar la biblioteca: %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Començats: %(started)d, acabats: %(finished)d"
@@ -3881,10 +3905,6 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "S'ha tret %d llibre de la biblioteca."
 msgstr[1] "S'han tret %d llibres de la biblioteca."
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "No s'ha pogut modificar la biblioteca: %s"
 
 #
 # File: src/library.py, line: 597

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -3705,6 +3705,27 @@ msgstr "Tidak dapat menentukan versi basis data perpustakaan!"
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr "Memutakhirkan versi basis data perpustakaan dari %(from)d ke %(to)d."
 
+msgid "Could not change the library: its file can only be read."
+msgstr "Perpustakaan tidak dapat diubah: berkasnya hanya dapat dibaca."
+
+msgid "Could not change the library: another program is using its file."
+msgstr ""
+"Perpustakaan tidak dapat diubah: program lain sedang memakai berkasnya."
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr "Perpustakaan tidak dapat diubah: diska tempatnya berada penuh."
+
+msgid "Could not change the library: its file is damaged."
+msgstr "Perpustakaan tidak dapat diubah: berkasnya rusak."
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr ""
+"Perpustakaan tidak dapat diubah: berkasnya tidak dapat dibaca atau ditulis."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Perpustakaan tidak dapat diubah: %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Dimulai: %(started)d, selesai: %(finished)d"
@@ -3850,10 +3871,6 @@ msgstr[0] "%(num)d buku dikeluarkan dari \"%(collection)s\"."
 msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "%d buku dikeluarkan dari perpustakaan."
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "Perpustakaan tidak dapat diubah: %s"
 
 #
 # File: src/library.py, line: 597

@@ -2078,6 +2078,32 @@ class _LibraryBackend:
 _backend: "_LibraryBackend | None" = None
 
 
+def write_failure(error: dbapi2.Error) -> str:
+    """The message saying that the library could not be changed, for
+    <error>: in words of its own where SQLite's result code is one a
+    reader can act on, since SQLite's text is in English and names the
+    database rather than the library; with SQLite's text otherwise.
+    The extended codes, such as SQLITE_READONLY_DBMOVED, carry the
+    primary one in their low byte."""
+    code = getattr(error, 'sqlite_errorcode', None)
+    primary = code & 0xFF if isinstance(code, int) else None
+    if primary == 8:  # SQLITE_READONLY: a read-only file or share
+        return _('Could not change the library: its file can only be '
+                 'read.')
+    if primary in (5, 6):  # SQLITE_BUSY, SQLITE_LOCKED
+        return _('Could not change the library: another program is '
+                 'using its file.')
+    if primary == 13:  # SQLITE_FULL
+        return _('Could not change the library: the disk it is on is '
+                 'full.')
+    if primary in (11, 26):  # SQLITE_CORRUPT, SQLITE_NOTADB
+        return _('Could not change the library: its file is damaged.')
+    if primary in (10, 14):  # SQLITE_IOERR, SQLITE_CANTOPEN
+        return _('Could not change the library: its file could not be '
+                 'read or written.')
+    return _('Could not change the library: %s') % error
+
+
 def LibraryBackend() -> _LibraryBackend:
     """The one library backend, opened on the first call.
 

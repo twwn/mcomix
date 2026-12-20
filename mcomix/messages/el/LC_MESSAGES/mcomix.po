@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -3701,6 +3701,34 @@ msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr ""
 "Αναβάθμιση της βάσης της βιβλιοθήκης από την έκδοση %(from)d στην %(to)d."
 
+msgid "Could not change the library: its file can only be read."
+msgstr ""
+"Δεν ήταν δυνατή η αλλαγή της βιβλιοθήκης: το αρχείο της μπορεί μόνο να "
+"διαβαστεί."
+
+msgid "Could not change the library: another program is using its file."
+msgstr ""
+"Δεν ήταν δυνατή η αλλαγή της βιβλιοθήκης: ένα άλλο πρόγραμμα χρησιμοποιεί το "
+"αρχείο της."
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr ""
+"Δεν ήταν δυνατή η αλλαγή της βιβλιοθήκης: ο δίσκος όπου βρίσκεται είναι "
+"γεμάτος."
+
+msgid "Could not change the library: its file is damaged."
+msgstr ""
+"Δεν ήταν δυνατή η αλλαγή της βιβλιοθήκης: το αρχείο της είναι κατεστραμμένο."
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr ""
+"Δεν ήταν δυνατή η αλλαγή της βιβλιοθήκης: το αρχείο της δεν ήταν δυνατό να "
+"διαβαστεί ή να εγγραφεί."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "Δεν ήταν δυνατή η αλλαγή της βιβλιοθήκης: %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Ξεκινημένα: %(started)d, ολοκληρωμένα: %(finished)d"
@@ -3844,10 +3872,6 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "Αφαιρέθηκε %d βιβλίο από τη βιβλιοθήκη."
 msgstr[1] "Αφαιρέθηκαν %d βιβλία από τη βιβλιοθήκη."
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "Δεν ήταν δυνατή η αλλαγή της βιβλιοθήκης: %s"
 
 #
 # File: src/library.py, line: 597

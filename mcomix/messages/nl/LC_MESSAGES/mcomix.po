@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -3683,6 +3683,33 @@ msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr ""
 "De bibliotheekdatabase wordt bijgewerkt van versie %(from)d naar %(to)d."
 
+msgid "Could not change the library: its file can only be read."
+msgstr ""
+"De bibliotheek kon niet worden gewijzigd: het bestand ervan kan alleen "
+"worden gelezen."
+
+msgid "Could not change the library: another program is using its file."
+msgstr ""
+"De bibliotheek kon niet worden gewijzigd: een ander programma gebruikt het "
+"bestand ervan."
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr ""
+"De bibliotheek kon niet worden gewijzigd: de schijf waarop ze staat is vol."
+
+msgid "Could not change the library: its file is damaged."
+msgstr ""
+"De bibliotheek kon niet worden gewijzigd: het bestand ervan is beschadigd."
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr ""
+"De bibliotheek kon niet worden gewijzigd: het bestand ervan kon niet worden "
+"gelezen of geschreven."
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "De bibliotheek kon niet worden gewijzigd: %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "Begonnen: %(started)d, uitgelezen: %(finished)d"
@@ -3826,10 +3853,6 @@ msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "%d boek uit de bibliotheek gehaald."
 msgstr[1] "%d boeken uit de bibliotheek gehaald."
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "De bibliotheek kon niet worden gewijzigd: %s"
 
 #
 # File: src/library.py, line: 597

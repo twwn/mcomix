@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 18:33+0100\n"
+"POT-Creation-Date: 2026-12-20 18:58+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -3203,6 +3203,27 @@ msgstr ""
 "ライブラリーデータベースのバージョンを %(from)d から %(to)d へアップグレード"
 "しています。"
 
+msgid "Could not change the library: its file can only be read."
+msgstr "ライブラリーを変更できませんでした: ファイルは読み取り専用です。"
+
+msgid "Could not change the library: another program is using its file."
+msgstr ""
+"ライブラリーを変更できませんでした: 別のプログラムがファイルを使用中です。"
+
+msgid "Could not change the library: the disk it is on is full."
+msgstr "ライブラリーを変更できませんでした: 保存先のディスクがいっぱいです。"
+
+msgid "Could not change the library: its file is damaged."
+msgstr "ライブラリーを変更できませんでした: ファイルが破損しています。"
+
+msgid "Could not change the library: its file could not be read or written."
+msgstr ""
+"ライブラリーを変更できませんでした: ファイルの読み書きができませんでした。"
+
+#, python-format
+msgid "Could not change the library: %s"
+msgstr "ライブラリーを変更できませんでした: %s"
+
 #, python-format
 msgid "Started: %(started)d, finished: %(finished)d"
 msgstr "読み始め: %(started)d、読了: %(finished)d"
@@ -3342,10 +3363,6 @@ msgstr[0] "%(num)d 個の本が '%(collection)s' から削除されました。"
 msgid "Removed %d book from the library."
 msgid_plural "Removed %d books from the library."
 msgstr[0] "%d 個の本がライブラリーから削除されました。"
-
-#, python-format
-msgid "Could not change the library: %s"
-msgstr "ライブラリーを変更できませんでした: %s"
 
 msgid "Remove books from the library?"
 msgstr "ライブラリーから本を削除しますか?"
