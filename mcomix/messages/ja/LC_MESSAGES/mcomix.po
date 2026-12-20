@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -2611,34 +2611,11 @@ msgstr "! サムネイル \"%(thumbpath)s\" を保存できませんでした: %
 msgid "_Copy"
 msgstr "コピー(_P)"
 
-msgid "Copies the current page to clipboard."
-msgstr "現在のページをクリップボードにコピーしました。"
-
 msgid "_Copy page"
 msgstr "ページをコピー(_P)"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "メニューを開いたページをクリップボードにコピーします。"
-
-msgid "Deletes the current file or archive from disk."
-msgstr "ディスクから現在のファイルを消去します。"
-
-msgid "Shows the open file in the file manager."
-msgstr "開いているファイルをファイルマネージャーで表示します。"
-
-msgid "Renames the page the menu was opened over."
-msgstr "メニューを開いたページの名前を変更します。"
-
 msgid "Save rotation to _file"
 msgstr "回転をファイルに保存(_S)"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"ページの表示どおりに、ファイル内の画像を劣化なしで回転します。JPEG 画像のみ。"
-"書庫では、書庫を保存したときに変更が書き込まれます。"
 
 msgid "Rename arc_hive…"
 msgstr "アーカイブファイルの名前を変更(_H)…"
@@ -2655,33 +2632,11 @@ msgstr "ZIP に詰め直す(_G)…"
 msgid "_Delete page"
 msgstr "ページを削除(_D)"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"メニューを開いたページを本から取り除きます。ディスク上の書庫は保存するまで変"
-"更されません。"
-
 msgid "_Remove bookmark"
 msgstr "ブックマークを削除(_K)"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr "メニューを開いたページのブックマークを削除します。"
-
 msgid "Pu_t back pages picked out"
 msgstr "ページの選択を解除(_T)"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr "CTRL とクリックで選んだページをすべて選択解除します。"
-
-msgid "Takes back the last page removed from the book."
-msgstr "本から最後に取り除いたページを戻します。"
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "元に戻せるページの変更をすべて元に戻します。"
-
-msgid "Removes again the page the last undo brought back."
-msgstr "直前の取り消しで戻したページを、もう一度取り除きます。"
 
 msgid "_Next page"
 msgstr "次のページ(_N)"
@@ -2719,15 +2674,8 @@ msgstr "ランダムな本(_K)"
 msgid "_Go to page…"
 msgstr "ページへ移動(_G)…"
 
-msgid "Go to page…"
-msgstr "ページへ移動…"
-
 msgid "Re_fresh"
 msgstr "再読み込み(_F)"
-
-msgid "Reloads the currently opened files or archive."
-msgstr ""
-"現在開かれているファイル、もしくはアーカイブファイルを再読み込みします。"
 
 msgid "Next _book"
 msgstr "次の本(_B)"
@@ -2750,17 +2698,11 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "閉じる(_C)"
 
-msgid "Closes all opened files."
-msgstr "全ての開かれているファイルを閉じます。"
-
 msgid "_Quit"
 msgstr "終了(_Q)"
 
 msgid "Quit and r_esume later"
 msgstr "終了して後で再開(_E)"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr "終了し、次回の起動時にこの本をこのページで開きます。"
 
 msgid "_Rotate 90° clockwise"
 msgstr "右回りに90度回転(_R)"
@@ -2781,14 +2723,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "保存(_S)"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "ページへの変更を書庫に書き込みます。"
-
 msgid "Save page _as…"
 msgstr "ページを別名で保存(_A)…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "メニューを開いたページを保存します。"
 
 msgid "_Zoom"
 msgstr "ズーム(_Z)"
@@ -2813,11 +2749,6 @@ msgstr "外部プログラムで開く(_W)"
 
 msgid "Mo_ve to"
 msgstr "移動先(_V)"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr ""
-"ファイル、またはページが入っているアーカイブファイルを別のディレクトリーに移"
-"動します。"
 
 msgid "_Move to"
 msgstr "移動先(_M)"
@@ -2852,29 +2783,11 @@ msgstr "…高さが幅を超えるとき"
 msgid "_Fullscreen"
 msgstr "全画面表示(_F)"
 
-msgid "Fullscreen mode"
-msgstr "全画面モード"
-
 msgid "_Double page mode"
 msgstr "見開き表示(_D)"
 
 msgid "_Title page alone"
 msgstr "タイトルページを単独で表示(_T)"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr "ページをめくるときにこのページを飛ばします。本は変更されません。"
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"見開き表示でこのページを単独で表示します。以降のページは組み直されます。"
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr ""
-"このページをライブラリーで本のカバーとして表示します。本は変更されません。"
 
 msgid "_Toolbar"
 msgstr "ツールバー(_T)"
@@ -2900,42 +2813,20 @@ msgstr "マンガのページ順に表示(_M)"
 msgid "_Continuous mode"
 msgstr "連続表示(_N)"
 
-msgid "Invert smart scrolling direction."
-msgstr "スマートスクロールの方向を反対にします。"
-
 msgid "_Shuffle books"
 msgstr "本をシャッフル(_S)"
-
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr "「次の本」と「前の本」がフォルダー内の本をランダムな順番で開きます。"
 
 msgid "Books in library o_rder"
 msgstr "ライブラリーの順番で本を開く(_R)"
 
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"「次の本」と「前の本」が、フォルダー内の本ではなく、ライブラリーに表示されて"
-"いた本をその順番で開きます。"
-
 msgid "_Keep transformation"
 msgstr "回転の状態を維持する(_K)"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr "現在選択された回転状態を次ページ以降も維持します。"
 
 msgid "Start slid_eshow"
 msgstr "スライドショーを動かす(_C)"
 
 msgid "Magnifying _lens"
 msgstr "拡大レンズ(_L)"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr "ズームモードに応じてスクリーンに適応するように画像を引きのばします。"
-
-msgid "Cut off the plain margins around each page."
-msgstr "各ページの周りの無地の余白を切り取ります。"
 
 msgid "_Best fit mode"
 msgstr "ベストフィットモード(_B)"
@@ -2948,9 +2839,6 @@ msgstr "高さに合わせる(_H)"
 
 msgid "Fit _size mode"
 msgstr "フィットサイズモード(_S)"
-
-msgid "Fit to size mode"
-msgstr "サイズ固定モード"
 
 msgid "M_anual zoom mode"
 msgstr "手動でズームを調整する(_A)"
@@ -2976,14 +2864,17 @@ msgstr "開く(_O)"
 msgid "_Edit archive"
 msgstr "アーカイブファイルを編集(_E)"
 
-msgid "Opens the archive editor."
-msgstr "アーカイブファイルエディターを開きます。"
-
 msgid "Enha_nce image"
 msgstr "画像の調整(_N)"
 
 msgid "_Library"
 msgstr "ライブラリー(_L)"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3827,6 +3718,124 @@ msgstr "含める(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "現在のページをクリップボードにコピーしました。"
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "メニューを開いたページをクリップボードにコピーします。"
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "ディスクから現在のファイルを消去します。"
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "開いているファイルをファイルマネージャーで表示します。"
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "メニューを開いたページの名前を変更します。"
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "ページの表示どおりに、ファイル内の画像を劣化なしで回転します。JPEG 画像の"
+#~ "み。書庫では、書庫を保存したときに変更が書き込まれます。"
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "メニューを開いたページを本から取り除きます。ディスク上の書庫は保存するまで"
+#~ "変更されません。"
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr "メニューを開いたページのブックマークを削除します。"
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr "CTRL とクリックで選んだページをすべて選択解除します。"
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "本から最後に取り除いたページを戻します。"
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "元に戻せるページの変更をすべて元に戻します。"
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr "直前の取り消しで戻したページを、もう一度取り除きます。"
+
+#~ msgid "Go to page…"
+#~ msgstr "ページへ移動…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr ""
+#~ "現在開かれているファイル、もしくはアーカイブファイルを再読み込みします。"
+
+#~ msgid "Closes all opened files."
+#~ msgstr "全ての開かれているファイルを閉じます。"
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr "終了し、次回の起動時にこの本をこのページで開きます。"
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "ページへの変更を書庫に書き込みます。"
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "メニューを開いたページを保存します。"
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr ""
+#~ "ファイル、またはページが入っているアーカイブファイルを別のディレクトリーに"
+#~ "移動します。"
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "全画面モード"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr "ページをめくるときにこのページを飛ばします。本は変更されません。"
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "見開き表示でこのページを単独で表示します。以降のページは組み直されます。"
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr ""
+#~ "このページをライブラリーで本のカバーとして表示します。本は変更されません。"
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "スマートスクロールの方向を反対にします。"
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr ""
+#~ "「次の本」と「前の本」がフォルダー内の本をランダムな順番で開きます。"
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "「次の本」と「前の本」が、フォルダー内の本ではなく、ライブラリーに表示され"
+#~ "ていた本をその順番で開きます。"
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr "現在選択された回転状態を次ページ以降も維持します。"
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr ""
+#~ "ズームモードに応じてスクリーンに適応するように画像を引きのばします。"
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "各ページの周りの無地の余白を切り取ります。"
+
+#~ msgid "Fit to size mode"
+#~ msgstr "サイズ固定モード"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "アーカイブファイルエディターを開きます。"
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

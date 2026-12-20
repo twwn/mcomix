@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2972,35 +2972,11 @@ msgstr "! Kon voorbeeld \"%(thumbpath)s\" niet opslaan: %(error)s"
 msgid "_Copy"
 msgstr "_Kopiëren"
 
-msgid "Copies the current page to clipboard."
-msgstr "Kopieert de huidige pagina naar het klembord."
-
 msgid "_Copy page"
 msgstr "Pagi_na kopiëren"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "Kopieert de pagina waarboven het menu is geopend naar het klembord."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "Verwijdert het huidige bestand of archief van de schijf."
-
-msgid "Shows the open file in the file manager."
-msgstr "Toont het geopende bestand in bestandsbeheer."
-
-msgid "Renames the page the menu was opened over."
-msgstr "Hernoemt de pagina waarboven het menu is geopend."
-
 msgid "Save rotation to _file"
 msgstr "Draaiing in bes_tand opslaan"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"Draait de afbeelding in haar bestand zoals de pagina gedraaid wordt getoond, "
-"zonder verlies. Alleen JPEG-afbeeldingen. In een archief wordt de wijziging "
-"geschreven wanneer het archief wordt opgeslagen."
 
 msgid "Rename arc_hive…"
 msgstr "Archie_f hernoemen…"
@@ -3017,37 +2993,11 @@ msgstr "Opnieu_w inpakken als ZIP…"
 msgid "_Delete page"
 msgstr "_Pagina verwijderen"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"Verwijdert de pagina waarboven het menu is geopend uit het boek. Het archief "
-"op schijf verandert pas als het wordt opgeslagen."
-
 msgid "_Remove bookmark"
 msgstr "_Bladwijzer verwijderen"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr "Verwijdert de bladwijzer van de pagina waarboven het menu is geopend."
-
 msgid "Pu_t back pages picked out"
 msgstr "Paginasele_ctie opheffen"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr ""
-"Heft de selectie op van alle pagina's die met CTRL en een klik gekozen zijn."
-
-msgid "Takes back the last page removed from the book."
-msgstr "Haalt de laatst uit het boek verwijderde pagina terug."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr ""
-"Maakt alle wijzigingen aan de pagina’s ongedaan die ongedaan gemaakt kunnen "
-"worden."
-
-msgid "Removes again the page the last undo brought back."
-msgstr ""
-"Verwijdert opnieuw de pagina die de laatste ongedaanmaking terughaalde."
 
 #
 # File: src/ui.py, line: 34
@@ -3094,15 +3044,8 @@ msgstr "Willekeurig boe_k"
 msgid "_Go to page…"
 msgstr "_Ga naar pagina…"
 
-#
-msgid "Go to page…"
-msgstr "Ga naar pagina…"
-
 msgid "Re_fresh"
 msgstr "_Vernieuwen"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "Laadt de geopende bestanden of het archief opnieuw."
 
 msgid "Next _book"
 msgstr "Volgend _boek"
@@ -3127,9 +3070,6 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "_Sluiten"
 
-msgid "Closes all opened files."
-msgstr "Sluit alle geopende bestanden."
-
 #
 # File: src/ui.py, line: 50
 msgid "_Quit"
@@ -3137,9 +3077,6 @@ msgstr "Afslu_iten"
 
 msgid "Quit and r_esume later"
 msgstr "Afsluiten en later verder_gaan"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr "Sluit af, en opent bij de volgende start dit boek op deze pagina."
 
 msgid "_Rotate 90° clockwise"
 msgstr "_Roteer 90 graden MKM"
@@ -3166,14 +3103,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "Opslaa_n"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "Schrijft de wijzigingen aan de pagina's naar het archief."
-
 msgid "Save page _as…"
 msgstr "Pagina opslaan _als…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "Slaat de pagina op waarboven het menu is geopend."
 
 #
 msgid "_Zoom"
@@ -3205,11 +3136,6 @@ msgstr "Openen _met"
 
 msgid "Mo_ve to"
 msgstr "Verplaa_tsen naar"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr ""
-"Verplaatst het bestand, of het archief waarin de pagina zit, naar een andere "
-"map."
 
 msgid "_Move to"
 msgstr "V_erplaatsen naar"
@@ -3253,9 +3179,6 @@ msgstr "…wanneer de hoogte de breedte overtreft"
 msgid "_Fullscreen"
 msgstr "_Volledig scherm"
 
-msgid "Fullscreen mode"
-msgstr "Volledig scherm"
-
 #
 # File: src/ui.py, line: 77
 msgid "_Double page mode"
@@ -3263,24 +3186,6 @@ msgstr "_Dubbele pagina modus"
 
 msgid "_Title page alone"
 msgstr "_Titelpagina apart"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr ""
-"Slaat deze pagina over bij het bladeren. Het boek wordt niet gewijzigd."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"Toont deze pagina alleen in de dubbele pagina modus. De pagina's erna worden "
-"opnieuw gekoppeld."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr ""
-"Toont deze pagina als omslag van het boek in de bibliotheek. Het boek wordt "
-"niet gewijzigd."
 
 #
 # File: src/ui.py, line: 79
@@ -3320,33 +3225,16 @@ msgstr "_Manga modus"
 msgid "_Continuous mode"
 msgstr "Doo_rlopende modus"
 
-msgid "Invert smart scrolling direction."
-msgstr "Keert de richting van slim scrollen om."
-
 msgid "_Shuffle books"
 msgstr "Boeken in _willekeurige volgorde"
 
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr ""
-"Volgend en Vorig boek openen de boeken van de map in willekeurige volgorde."
-
 msgid "Books in library o_rder"
 msgstr "Boeken in v_olgorde van de bibliotheek"
-
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"Volgend en Vorig boek openen de boeken die de bibliotheek toonde, in haar "
-"volgorde, in plaats van die van de map."
 
 #
 # File: src/ui.py, line: 93
 msgid "_Keep transformation"
 msgstr "Bewaar _transformatie"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr "Behoudt de gekozen transformatie voor de volgende pagina's."
 
 #
 # File: src/preferences.py, line: 279
@@ -3357,12 +3245,6 @@ msgstr "_Slideshow starten"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "Vergr_ootglas"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr "Rekt afbeeldingen uit tot schermgrootte, afhankelijk van de zoommodus."
-
-msgid "Cut off the plain margins around each page."
-msgstr "Snijdt de effen marges rond elke pagina weg."
 
 #
 # File: src/ui.py, line: 101
@@ -3383,10 +3265,6 @@ msgstr "_Rek naar hoogte modus"
 # File: src/ui.py, line: 103
 msgid "Fit _size mode"
 msgstr "Passend op _grootte"
-
-#
-msgid "Fit to size mode"
-msgstr "Passend op grootte"
 
 #
 # File: src/ui.py, line: 107
@@ -3421,14 +3299,17 @@ msgstr "_Openen…"
 msgid "_Edit archive"
 msgstr "Archief be_werken"
 
-msgid "Opens the archive editor."
-msgstr "Opent de archiefbewerker."
-
 msgid "Enha_nce image"
 msgstr "A_fbeelding verbeteren"
 
 msgid "_Library"
 msgstr "Bib_liotheek"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4365,6 +4246,136 @@ msgstr "Op_nemen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "Kopieert de huidige pagina naar het klembord."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "Kopieert de pagina waarboven het menu is geopend naar het klembord."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "Verwijdert het huidige bestand of archief van de schijf."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "Toont het geopende bestand in bestandsbeheer."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "Hernoemt de pagina waarboven het menu is geopend."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "Draait de afbeelding in haar bestand zoals de pagina gedraaid wordt "
+#~ "getoond, zonder verlies. Alleen JPEG-afbeeldingen. In een archief wordt "
+#~ "de wijziging geschreven wanneer het archief wordt opgeslagen."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "Verwijdert de pagina waarboven het menu is geopend uit het boek. Het "
+#~ "archief op schijf verandert pas als het wordt opgeslagen."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr ""
+#~ "Verwijdert de bladwijzer van de pagina waarboven het menu is geopend."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr ""
+#~ "Heft de selectie op van alle pagina's die met CTRL en een klik gekozen "
+#~ "zijn."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "Haalt de laatst uit het boek verwijderde pagina terug."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr ""
+#~ "Maakt alle wijzigingen aan de pagina’s ongedaan die ongedaan gemaakt "
+#~ "kunnen worden."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr ""
+#~ "Verwijdert opnieuw de pagina die de laatste ongedaanmaking terughaalde."
+
+#
+#~ msgid "Go to page…"
+#~ msgstr "Ga naar pagina…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "Laadt de geopende bestanden of het archief opnieuw."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "Sluit alle geopende bestanden."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr "Sluit af, en opent bij de volgende start dit boek op deze pagina."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "Schrijft de wijzigingen aan de pagina's naar het archief."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "Slaat de pagina op waarboven het menu is geopend."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr ""
+#~ "Verplaatst het bestand, of het archief waarin de pagina zit, naar een "
+#~ "andere map."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "Volledig scherm"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr ""
+#~ "Slaat deze pagina over bij het bladeren. Het boek wordt niet gewijzigd."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "Toont deze pagina alleen in de dubbele pagina modus. De pagina's erna "
+#~ "worden opnieuw gekoppeld."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr ""
+#~ "Toont deze pagina als omslag van het boek in de bibliotheek. Het boek "
+#~ "wordt niet gewijzigd."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "Keert de richting van slim scrollen om."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr ""
+#~ "Volgend en Vorig boek openen de boeken van de map in willekeurige "
+#~ "volgorde."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "Volgend en Vorig boek openen de boeken die de bibliotheek toonde, in haar "
+#~ "volgorde, in plaats van die van de map."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr "Behoudt de gekozen transformatie voor de volgende pagina's."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr ""
+#~ "Rekt afbeeldingen uit tot schermgrootte, afhankelijk van de zoommodus."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "Snijdt de effen marges rond elke pagina weg."
+
+#
+#~ msgid "Fit to size mode"
+#~ msgstr "Passend op grootte"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "Opent de archiefbewerker."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -2647,35 +2647,11 @@ msgstr "! Nepavyko išsaugoti miniatiūros „%(thumbpath)s“: %(error)s"
 msgid "_Copy"
 msgstr "Kopij_uoti"
 
-msgid "Copies the current page to clipboard."
-msgstr "Nukopijuoja esamą puslapį į iškarpinę."
-
 msgid "_Copy page"
 msgstr "Kopij_uoti puslapį"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "Nukopijuoja į iškarpinę puslapį, virš kurio buvo atvertas meniu."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "Ištrina esamą failą ar archyvą iš disko."
-
-msgid "Shows the open file in the file manager."
-msgstr "Parodo atvertą failą failų tvarkyklėje."
-
-msgid "Renames the page the menu was opened over."
-msgstr "Pervadina puslapį, virš kurio buvo atvertas meniu."
-
 msgid "Save rotation to _file"
 msgstr "Įrašyti pasukimą į _failą"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"Be nuostolių pasuka paveikslėlį jo faile taip, kaip puslapis rodomas "
-"pasuktas. Tik JPEG paveikslėliai. Archyve pakeitimas įrašomas, kai archyvas "
-"įrašomas."
 
 msgid "Rename arc_hive…"
 msgstr "Pervadinti ar_chyvą…"
@@ -2692,33 +2668,11 @@ msgstr "Perpakuoti kaip _ZIP…"
 msgid "_Delete page"
 msgstr "Ša_linti puslapį"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"Pašalina iš knygos puslapį, virš kurio buvo atvertas meniu. Archyvas diske "
-"nekeičiamas, kol nėra įrašomas."
-
 msgid "_Remove bookmark"
 msgstr "Pašalin_ti žymelę"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr "Pašalina puslapio, virš kurio buvo atvertas meniu, žymelę."
-
 msgid "Pu_t back pages picked out"
 msgstr "Atšaukti puslapi_ų pasirinkimą"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr "Atšaukia visų su CTRL ir spustelėjimu pasirinktų puslapių pasirinkimą."
-
-msgid "Takes back the last page removed from the book."
-msgstr "Grąžina paskutinį iš knygos pašalintą puslapį."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "Atšaukia visus puslapių pakeitimus, kuriuos galima atšaukti."
-
-msgid "Removes again the page the last undo brought back."
-msgstr "Vėl pašalina puslapį, kurį grąžino paskutinis atšaukimas."
 
 msgid "_Next page"
 msgstr "_Kitas puslapis"
@@ -2756,14 +2710,8 @@ msgstr "Atsitiktinė kn_yga"
 msgid "_Go to page…"
 msgstr "_Eiti į puslapį…"
 
-msgid "Go to page…"
-msgstr "Eiti į puslapį…"
-
 msgid "Re_fresh"
 msgstr "Atna_ujinti"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "Iš naujo įkelia atvertus failus ar archyvą."
 
 msgid "Next _book"
 msgstr "K_ita knyga"
@@ -2786,17 +2734,11 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "Už_daryti"
 
-msgid "Closes all opened files."
-msgstr "Užveria visus atvertus failus."
-
 msgid "_Quit"
 msgstr "I_šeiti"
 
 msgid "Quit and r_esume later"
 msgstr "Iš_eiti ir tęsti vėliau"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr "Išeina ir kitą kartą paleidus atveria šią knygą šiame puslapyje."
 
 msgid "_Rotate 90° clockwise"
 msgstr "_Pasukti 90° pagal laikrodžio rodyklę"
@@ -2817,14 +2759,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "Į_rašyti"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "Įrašo puslapių pakeitimus į archyvą."
-
 msgid "Save page _as…"
 msgstr "Įrašyti puslapį t_aip…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "Išsaugo puslapį, virš kurio buvo atvertas meniu."
 
 msgid "_Zoom"
 msgstr "M_astelis"
@@ -2849,9 +2785,6 @@ msgstr "Atverti _su"
 
 msgid "Mo_ve to"
 msgstr "_Perkelti į"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr "Perkelia failą arba archyvą, kuriame yra puslapis, į kitą aplanką."
 
 msgid "_Move to"
 msgstr "_Perkelti į"
@@ -2886,29 +2819,11 @@ msgstr "…kai aukštis viršija plotį"
 msgid "_Fullscreen"
 msgstr "Pilnas e_kranas"
 
-msgid "Fullscreen mode"
-msgstr "Viso ekrano veiksena"
-
 msgid "_Double page mode"
 msgstr "_Dviejų puslapių veiksena"
 
 msgid "_Title page alone"
 msgstr "Antraštinis _puslapis atskirai"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr "Verčiant puslapius šis puslapis praleidžiamas. Knyga nekeičiama."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"Dviejų puslapių veiksenoje šis puslapis rodomas atskirai. Tolesni puslapiai "
-"suporuojami iš naujo."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr "Rodo šį puslapį kaip knygos viršelį bibliotekoje. Knyga nekeičiama."
 
 msgid "_Toolbar"
 msgstr "Į_rankių juosta"
@@ -2934,42 +2849,20 @@ msgstr "_Mangos veiksena"
 msgid "_Continuous mode"
 msgstr "_Ištisinė veiksena"
 
-msgid "Invert smart scrolling direction."
-msgstr "Apverčia sumanaus slinkimo kryptį."
-
 msgid "_Shuffle books"
 msgstr "_Maišyti knygas"
-
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr "Kita ir Ankstesnė knyga atveria aplanko knygas atsitiktine tvarka."
 
 msgid "Books in library o_rder"
 msgstr "Knygos _bibliotekos tvarka"
 
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"Kita ir Ankstesnė knyga atveria bibliotekos rodytas knygas jos tvarka, o ne "
-"aplanko knygas."
-
 msgid "_Keep transformation"
 msgstr "Iš_laikyti transformaciją"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr "Išlaiko pasirinktą transformaciją kitiems puslapiams."
 
 msgid "Start slid_eshow"
 msgstr "Pradėti _skaidrių rodymą"
 
 msgid "Magnifying _lens"
 msgstr "Didinamasis stik_las"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr "Ištempia paveikslėlius iki ekrano dydžio pagal mastelio veikseną."
-
-msgid "Cut off the plain margins around each page."
-msgstr "Apkerpa vienspalves paraštes aplink kiekvieną puslapį."
 
 msgid "_Best fit mode"
 msgstr "_Geriausio talpinimo veiksena"
@@ -2982,9 +2875,6 @@ msgstr "Talpinimo pagal _aukštį veiksena"
 
 msgid "Fit _size mode"
 msgstr "Talpinimo pagal dyd_į veiksena"
-
-msgid "Fit to size mode"
-msgstr "Talpinimo pagal dydį veiksena"
 
 msgid "M_anual zoom mode"
 msgstr "Ra_nkinio mastelio veiksena"
@@ -3010,14 +2900,17 @@ msgstr "At_verti…"
 msgid "_Edit archive"
 msgstr "_Keisti archyvą"
 
-msgid "Opens the archive editor."
-msgstr "Atveria archyvo rengyklę."
-
 msgid "Enha_nce image"
 msgstr "Pag_erinti paveikslėlį"
 
 msgid "_Library"
 msgstr "_Biblioteka"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3919,6 +3812,121 @@ msgstr "Įt_raukti"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "Nukopijuoja esamą puslapį į iškarpinę."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "Nukopijuoja į iškarpinę puslapį, virš kurio buvo atvertas meniu."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "Ištrina esamą failą ar archyvą iš disko."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "Parodo atvertą failą failų tvarkyklėje."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "Pervadina puslapį, virš kurio buvo atvertas meniu."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "Be nuostolių pasuka paveikslėlį jo faile taip, kaip puslapis rodomas "
+#~ "pasuktas. Tik JPEG paveikslėliai. Archyve pakeitimas įrašomas, kai "
+#~ "archyvas įrašomas."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "Pašalina iš knygos puslapį, virš kurio buvo atvertas meniu. Archyvas "
+#~ "diske nekeičiamas, kol nėra įrašomas."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr "Pašalina puslapio, virš kurio buvo atvertas meniu, žymelę."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr ""
+#~ "Atšaukia visų su CTRL ir spustelėjimu pasirinktų puslapių pasirinkimą."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "Grąžina paskutinį iš knygos pašalintą puslapį."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "Atšaukia visus puslapių pakeitimus, kuriuos galima atšaukti."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr "Vėl pašalina puslapį, kurį grąžino paskutinis atšaukimas."
+
+#~ msgid "Go to page…"
+#~ msgstr "Eiti į puslapį…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "Iš naujo įkelia atvertus failus ar archyvą."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "Užveria visus atvertus failus."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr "Išeina ir kitą kartą paleidus atveria šią knygą šiame puslapyje."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "Įrašo puslapių pakeitimus į archyvą."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "Išsaugo puslapį, virš kurio buvo atvertas meniu."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr "Perkelia failą arba archyvą, kuriame yra puslapis, į kitą aplanką."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "Viso ekrano veiksena"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr "Verčiant puslapius šis puslapis praleidžiamas. Knyga nekeičiama."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "Dviejų puslapių veiksenoje šis puslapis rodomas atskirai. Tolesni "
+#~ "puslapiai suporuojami iš naujo."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr "Rodo šį puslapį kaip knygos viršelį bibliotekoje. Knyga nekeičiama."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "Apverčia sumanaus slinkimo kryptį."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr "Kita ir Ankstesnė knyga atveria aplanko knygas atsitiktine tvarka."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "Kita ir Ankstesnė knyga atveria bibliotekos rodytas knygas jos tvarka, o "
+#~ "ne aplanko knygas."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr "Išlaiko pasirinktą transformaciją kitiems puslapiams."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr "Ištempia paveikslėlius iki ekrano dydžio pagal mastelio veikseną."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "Apkerpa vienspalves paraštes aplink kiekvieną puslapį."
+
+#~ msgid "Fit to size mode"
+#~ msgstr "Talpinimo pagal dydį veiksena"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "Atveria archyvo rengyklę."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

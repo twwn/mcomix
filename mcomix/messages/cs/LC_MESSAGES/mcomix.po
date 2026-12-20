@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -3011,34 +3011,11 @@ msgstr "! Nepodařilo se uložit náhled „%(thumbpath)s“: %(error)s"
 msgid "_Copy"
 msgstr "Kopí_rovat"
 
-msgid "Copies the current page to clipboard."
-msgstr "Zkopíruje aktuální stranu do schránky."
-
 msgid "_Copy page"
 msgstr "Kopí_rovat stránku"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "Zkopíruje do schránky stranu, nad kterou byla nabídka otevřena."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "Smaže aktuální soubor nebo archiv z disku."
-
-msgid "Shows the open file in the file manager."
-msgstr "Zobrazí otevřený soubor ve správci souborů."
-
-msgid "Renames the page the menu was opened over."
-msgstr "Přejmenuje stranu, nad kterou byla nabídka otevřena."
-
 msgid "Save rotation to _file"
 msgstr "_Uložit otočení do souboru"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"Otočí obrázek v jeho souboru tak, jak je stránka zobrazena otočená, bez "
-"ztráty. Pouze obrázky JPEG. V archivu se změna zapíše při uložení archivu."
 
 msgid "Rename arc_hive…"
 msgstr "Přejmenovat ar_chiv…"
@@ -3055,33 +3032,11 @@ msgstr "Přebalit do _formátu ZIP…"
 msgid "_Delete page"
 msgstr "S_mazat stránku"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"Odebere z knihy stránku, nad kterou byla nabídka otevřena. Archiv na disku "
-"se nezmění, dokud není uložen."
-
 msgid "_Remove bookmark"
 msgstr "O_debrat záložku"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr "Odebere záložku strany, nad kterou byla nabídka otevřena."
-
 msgid "Pu_t back pages picked out"
 msgstr "Zrušit _výběr stránek"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr "Zruší výběr všech stránek vybraných pomocí CTRL a kliknutí."
-
-msgid "Takes back the last page removed from the book."
-msgstr "Vrátí zpět poslední stránku odebranou z knihy."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "Vrátí zpět všechny změny stránek, které lze vrátit."
-
-msgid "Removes again the page the last undo brought back."
-msgstr "Znovu odebere stránku, kterou poslední vrácení zpět vrátilo."
 
 #
 # File: src/ui.py, line: 34
@@ -3127,14 +3082,8 @@ msgstr "Náhodná kn_iha"
 msgid "_Go to page…"
 msgstr "Přejít na _stranu…"
 
-msgid "Go to page…"
-msgstr "Přejít na stranu…"
-
 msgid "Re_fresh"
 msgstr "O_bnovit"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "Znovu načte otevřené soubory nebo archiv."
 
 msgid "Next _book"
 msgstr "Následující _kniha"
@@ -3159,9 +3108,6 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "Zavř_ít"
 
-msgid "Closes all opened files."
-msgstr "Zavře všechny otevřené soubory."
-
 #
 # File: src/ui.py, line: 50
 msgid "_Quit"
@@ -3169,10 +3115,6 @@ msgstr "Ukon_čit"
 
 msgid "Quit and r_esume later"
 msgstr "Ukončit a _pokračovat později"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr ""
-"Ukončí program a při příštím spuštění otevře tuto knihu na této stránce."
 
 msgid "_Rotate 90° clockwise"
 msgstr "Pootočit o 90° _ve směru hodinových ručiček"
@@ -3199,14 +3141,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_Uložit"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "Zapíše změny stránek do archivu."
-
 msgid "Save page _as…"
 msgstr "Uložit stránku _jako…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "Uloží stranu, nad kterou byla nabídka otevřena."
 
 msgid "_Zoom"
 msgstr "P_řiblížení"
@@ -3239,9 +3175,6 @@ msgstr "O_tevřít pomocí"
 
 msgid "Mo_ve to"
 msgstr "P_řesunout do"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr "Přesune soubor, nebo archiv, v němž je stránka, do jiné složky."
 
 msgid "_Move to"
 msgstr "P_řesunout do"
@@ -3284,9 +3217,6 @@ msgstr "…když výška přesahuje šířku"
 msgid "_Fullscreen"
 msgstr "_Celá obrazovka"
 
-msgid "Fullscreen mode"
-msgstr "Režim celé obrazovky"
-
 #
 # File: src/ui.py, line: 77
 msgid "_Double page mode"
@@ -3294,21 +3224,6 @@ msgstr "_Dvoustránkový režim"
 
 msgid "_Title page alone"
 msgstr "_Titulní strana zvlášť"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr "Při listování tuto stránku přeskočí. Kniha se nemění."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"V dvoustránkovém režimu zobrazí tuto stránku samostatně. Následující stránky "
-"se spárují znovu."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr "Zobrazí tuto stránku jako obálku knihy v knihovně. Kniha se nemění."
 
 #
 # File: src/ui.py, line: 79
@@ -3348,33 +3263,16 @@ msgstr "_Manga režim"
 msgid "_Continuous mode"
 msgstr "S_ouvislý režim"
 
-msgid "Invert smart scrolling direction."
-msgstr "Obrátí směr chytrého posouvání."
-
 msgid "_Shuffle books"
 msgstr "_Zamíchat knihy"
 
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr ""
-"Následující a Předchozí kniha otevírají knihy ve složce v náhodném pořadí."
-
 msgid "Books in library o_rder"
 msgstr "Knihy v pořa_dí knihovny"
-
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"Následující a Předchozí kniha otevírají knihy, které ukazovala knihovna, v "
-"jejím pořadí, místo knih ze složky."
 
 #
 # File: src/ui.py, line: 93
 msgid "_Keep transformation"
 msgstr "_Zachovat transformaci"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr "Zachová zvolenou transformaci i pro další strany."
 
 #
 # File: src/ui.py, line: 95
@@ -3385,12 +3283,6 @@ msgstr "_Spustit promítání"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "_Lupa"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr "Roztáhne obrázky na velikost obrazovky podle režimu přiblížení."
-
-msgid "Cut off the plain margins around each page."
-msgstr "Ořízne prázdné okraje kolem každé stránky."
 
 #
 # File: src/ui.py, line: 101
@@ -3411,12 +3303,6 @@ msgstr "Přizpůsobit na _výšku"
 # File: src/ui.py, line: 103
 msgid "Fit _size mode"
 msgstr "_Režim přizpůsobení velikosti"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "Fit to size mode"
-msgstr "Režim přizpůsobení velikosti"
 
 #
 # File: src/ui.py, line: 107
@@ -3450,14 +3336,17 @@ msgstr "_Otevřít…"
 msgid "_Edit archive"
 msgstr "Upravit _archiv"
 
-msgid "Opens the archive editor."
-msgstr "Otevře editor archivu."
-
 msgid "Enha_nce image"
 msgstr "V_ylepšit obrázek"
 
 msgid "_Library"
 msgstr "Kn_ihovna"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4414,6 +4303,124 @@ msgstr "_Zahrnout"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "Zkopíruje aktuální stranu do schránky."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "Zkopíruje do schránky stranu, nad kterou byla nabídka otevřena."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "Smaže aktuální soubor nebo archiv z disku."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "Zobrazí otevřený soubor ve správci souborů."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "Přejmenuje stranu, nad kterou byla nabídka otevřena."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "Otočí obrázek v jeho souboru tak, jak je stránka zobrazena otočená, bez "
+#~ "ztráty. Pouze obrázky JPEG. V archivu se změna zapíše při uložení archivu."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "Odebere z knihy stránku, nad kterou byla nabídka otevřena. Archiv na "
+#~ "disku se nezmění, dokud není uložen."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr "Odebere záložku strany, nad kterou byla nabídka otevřena."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr "Zruší výběr všech stránek vybraných pomocí CTRL a kliknutí."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "Vrátí zpět poslední stránku odebranou z knihy."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "Vrátí zpět všechny změny stránek, které lze vrátit."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr "Znovu odebere stránku, kterou poslední vrácení zpět vrátilo."
+
+#~ msgid "Go to page…"
+#~ msgstr "Přejít na stranu…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "Znovu načte otevřené soubory nebo archiv."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "Zavře všechny otevřené soubory."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr ""
+#~ "Ukončí program a při příštím spuštění otevře tuto knihu na této stránce."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "Zapíše změny stránek do archivu."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "Uloží stranu, nad kterou byla nabídka otevřena."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr "Přesune soubor, nebo archiv, v němž je stránka, do jiné složky."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "Režim celé obrazovky"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr "Při listování tuto stránku přeskočí. Kniha se nemění."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "V dvoustránkovém režimu zobrazí tuto stránku samostatně. Následující "
+#~ "stránky se spárují znovu."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr "Zobrazí tuto stránku jako obálku knihy v knihovně. Kniha se nemění."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "Obrátí směr chytrého posouvání."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr ""
+#~ "Následující a Předchozí kniha otevírají knihy ve složce v náhodném pořadí."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "Následující a Předchozí kniha otevírají knihy, které ukazovala knihovna, "
+#~ "v jejím pořadí, místo knih ze složky."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr "Zachová zvolenou transformaci i pro další strany."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr "Roztáhne obrázky na velikost obrazovky podle režimu přiblížení."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "Ořízne prázdné okraje kolem každé stránky."
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+#~ msgid "Fit to size mode"
+#~ msgstr "Režim přizpůsobení velikosti"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "Otevře editor archivu."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

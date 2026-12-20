@@ -10,6 +10,7 @@ from typing import NamedTuple, Protocol, TYPE_CHECKING
 
 from mcomix import bookmark_backend
 from mcomix import bookmark_menu
+from mcomix import column_list
 from mcomix import move_menu
 from mcomix import openwith_menu
 from mcomix import edit_panel
@@ -59,7 +60,7 @@ class _Described(Protocol):
 
     """What every row of every action table says about its action.
 
-    _remember() wants only these four, and the two kinds of row differ
+    _remember() wants only these three, and the two kinds of row differ
     in what comes after them.
     """
 
@@ -69,18 +70,19 @@ class _Described(Protocol):
     def icon(self) -> "str | None": ...
     @property
     def label(self) -> "str | None": ...
-    @property
-    def tooltip(self) -> "str | None": ...
 
 
 class _Entry[C](NamedTuple):
 
     """One row of an action table.
 
-    The rows are three or five fields long, so the fields are named here
-    rather than read out by index.  The tooltip and the callback are what
-    the short rows leave off: a menu that only opens a submenu has
-    nothing to explain and nothing to do.
+    The rows are three or four fields long, so the fields are named here
+    rather than read out by index.  The callback is what the short rows
+    leave off: a menu that only opens a submenu has nothing to do.
+
+    There is no tooltip among them.  A GTK4 menu item shows none, and a
+    tool button says the name the Shortcuts tab gives its action, with
+    its key (MainUI.tool_tip()).
 
     <C> is the shape of the callback, which is what tells the tables
     apart: a plain action's is handed the Gio action, a toggle's is
@@ -95,8 +97,6 @@ class _Entry[C](NamedTuple):
     #: What a menu item is labelled.  Only the tool bar's expander, which
     #: is a spacer rather than anything to click, has none.
     label: str | None
-    #: What the status bar says about it while the pointer is over it.
-    tooltip: str | None = None
     #: What running it does.
     callback: "C | None" = None
 
@@ -110,7 +110,6 @@ class _Choice(NamedTuple):
     name: str
     icon: str | None
     label: str | None
-    tooltip: str | None = None
     value: int = 0
 
 
@@ -184,8 +183,8 @@ class Actions:
     """The window's actions, under the names the rest of MComix uses.
 
     The tables handed to add(), add_toggle() and add_radio() are
-    (name, icon name, label, tooltip, and a callback or, for a radio
-    entry, its value); everything after the label may be left out.
+    (name, icon name, label, and a callback or, for a radio entry, its
+    value); the last may be left out.
 
     There is no accelerator among them: keybindings.py holds those, and
     the shortcuts editor edits them.
@@ -200,8 +199,6 @@ class Actions:
         self._labels: dict[str, str] = {}
         self._icons: dict[str, str | None] = {}
         self._stateful: set[str] = set()
-        #: Tooltips, by label, for the status bar helper.
-        self.tooltips: dict[str, str] = {}
         #: Asked, with an action's name, whether something else answered
         #: for its menu item, tool button or key (the window's panels:
         #: MainWindow.panels_take()), before the action runs.
@@ -234,8 +231,6 @@ class Actions:
         self._icons[entry.name] = entry.icon
         if stateful:
             self._stateful.add(entry.name)
-        if entry.label and entry.tooltip:
-            self.tooltips[entry.label] = entry.tooltip
 
     def add(self, entries: "Sequence[_Entry[_PlainCallback]]") -> None:
         """Add plain actions, each run with the action itself."""
@@ -621,6 +616,11 @@ class MainUI:
         self._accelerators: dict[str, str] = {}
         #: The idle that will build the menus again, if one is pending.
         self._rebuild_pending: int | None = None
+        #: The tool bar's buttons, by the name of their action.
+        self._tool_buttons: dict[str, Gtk.Button] = {}
+        #: What a tool button says other than its action's name: the
+        #: slideshow's says whether it starts or stops one.
+        self._tool_texts: dict[str, str] = {}
         #: Whether the right-click menu's model is the one the keys
         #: shown now would build.
         self._popup_built = False
@@ -636,99 +636,87 @@ class MainUI:
         # Create actions for the menus.
         # ----------------------------------------------------------------
         self._actions.add([
-            _Entry('copy_page', 'edit-copy', _('_Copy'), _('Copies the current page to clipboard.'),
+            _Entry('copy_page', 'edit-copy', _('_Copy'),
                    window.clipboard.copy_page),
             _Entry('copy_page_popup', 'edit-copy', _('_Copy page'),
-                   _('Copies the page the menu was opened over to the clipboard.'),
                    window.clipboard.copy_popup_page),
-            _Entry('delete', 'edit-delete', _('_Delete'), _('Deletes the current file or archive from disk.'),
+            _Entry('delete', 'edit-delete', _('_Delete'),
                    window.file_actions.delete),
-            _Entry('delete_permanently', 'edit-delete', _('Delete permanently'), None,
+            _Entry('delete_permanently', 'edit-delete', _('Delete permanently'),
                    window.file_actions.delete_permanently),
             _Entry('open_containing_folder', 'folder-open', _('Open containing folder'),
-                   _('Shows the open file in the file manager.'),
                    window.file_actions.open_containing_folder),
             _Entry('open_containing_folder_popup', 'folder-open', _('Open containing folder'),
-                   _('Shows the open file in the file manager.'),
                    window.file_actions.open_popup_containing_folder),
             _Entry('rename_page_popup', 'document-edit', _('Re_name page…'),
-                   _('Renames the page the menu was opened over.'),
                    window.file_actions.rename_popup_page),
             _Entry('write_turn_popup', 'mcomix-rotate-90', _('Save rotation to _file'),
-                   _('Turns the picture in its file as the page is shown turned, without loss. JPEG pictures only. In an archive, the change is written when the archive is saved.'),
                    window.file_actions.write_turn_popup),
-            _Entry('rename_book', 'document-edit', _('Rename arc_hive…'), None,
+            _Entry('rename_book', 'document-edit', _('Rename arc_hive…'),
                    window.file_actions.rename_book),
-            _Entry('store_webp', 'document-save', _('Make pages smaller _without loss…'), None,
+            _Entry('store_webp', 'document-save', _('Make pages smaller _without loss…'),
                    window.file_actions.store_pages_as_webp),
-            _Entry('shrink_pages', 'document-save', _('Shrin_k oversized pages…'), None,
+            _Entry('shrink_pages', 'document-save', _('Shrin_k oversized pages…'),
                    window.file_actions.shrink_pages),
-            _Entry('repack_book', 'document-save', _('Repack as _ZIP…'), None,
+            _Entry('repack_book', 'document-save', _('Repack as _ZIP…'),
                    window.file_actions.repack_book),
             _Entry('delete_page_popup', 'edit-delete', _('_Delete page'),
-                   _('Removes the page the menu was opened over from the book. The archive on disk is not changed until it is saved.'),
                    window.file_actions.delete_popup_page),
             _Entry('remove_bookmark_popup', 'edit-delete', _('_Remove bookmark'),
-                   _('Removes the bookmark of the page the menu was opened over.'),
                    _action_lambda(self._remove_popup_bookmark)),
             _Entry('unpick_pages', 'edit-clear', _('Pu_t back pages picked out'),
-                   _('Puts back every page picked out with CTRL and a click.'),
                    window.clear_selection),
             _Entry('undo', 'edit-undo', _('_Undo'),
-                   _('Takes back the last page removed from the book.'),
                    window.file_actions.undo),
             _Entry('undo_all', 'edit-undo', _('Undo a_ll'),
-                   _('Takes back every change to the pages that can be undone.'),
                    window.undo_all),
             _Entry('redo', 'edit-redo', _('_Redo'),
-                   _('Removes again the page the last undo brought back.'),
                    window.file_actions.redo),
-            _Entry('next_page', 'go-next-symbolic', _('_Next page'), _('Next page'), _action_lambda(window.flip_page, +1)),
-            _Entry('previous_page', 'go-previous-symbolic', _('_Previous page'), _('Previous page'), _action_lambda(window.flip_page, -1)),
-            _Entry('first_page', 'go-first-symbolic', _('_First page'), _('First page'), _action_lambda(window.first_page)),
-            _Entry('last_page', 'go-last-symbolic', _('_Last page'), _('Last page'), _action_lambda(window.last_page)),
-            _Entry('random_page', None, _('R_andom page'), None, _action_lambda(window.random_page)),
-            _Entry('osd_panel', None, _('Page _information'), None, _action_lambda(window.show_info_panel)),
+            _Entry('next_page', 'go-next-symbolic', _('_Next page'), _action_lambda(window.flip_page, +1)),
+            _Entry('previous_page', 'go-previous-symbolic', _('_Previous page'), _action_lambda(window.flip_page, -1)),
+            _Entry('first_page', 'go-first-symbolic', _('_First page'), _action_lambda(window.first_page)),
+            _Entry('last_page', 'go-last-symbolic', _('_Last page'), _action_lambda(window.last_page)),
+            _Entry('random_page', None, _('R_andom page'), _action_lambda(window.random_page)),
+            _Entry('osd_panel', None, _('Page _information'), _action_lambda(window.show_info_panel)),
             _Entry('menu_animation_popup', None, _('_Animation')),
-            _Entry('pause_animation', None, _('_Pause or resume'), None, window.toggle_animation),
-            _Entry('faster_animation', None, _('_Faster'), None, window.faster_animation),
-            _Entry('slower_animation', None, _('_Slower'), None, window.slower_animation),
-            _Entry('random_archive', None, _('Random boo_k'), None, _action_lambda(window.filehandler.open_random_archive)),
-            _Entry('go_to', 'go-jump-symbolic', _('_Go to page…'), _('Go to page…'), window.page_select),
+            _Entry('pause_animation', None, _('_Pause or resume'), window.toggle_animation),
+            _Entry('faster_animation', None, _('_Faster'), window.faster_animation),
+            _Entry('slower_animation', None, _('_Slower'), window.slower_animation),
+            _Entry('random_archive', None, _('Random boo_k'), _action_lambda(window.filehandler.open_random_archive)),
+            _Entry('go_to', 'go-jump-symbolic', _('_Go to page…'), window.page_select),
             # TRANSLATORS: Go back to the page a jump (Home, End, Go to
             # page, a thumbnail, a bookmark) left, as a browser goes back.
-            _Entry('go_back', 'go-previous-symbolic', _('Back'), _('Back'), window.go_back),
+            _Entry('go_back', 'go-previous-symbolic', _('Back'), window.go_back),
             # TRANSLATORS: Go again to the page "Back" left, as a browser
             # goes forward.
-            _Entry('go_forward', 'go-next-symbolic', _('Forward'), _('Forward'), window.go_forward),
-            _Entry('refresh_archive', 'view-refresh', _('Re_fresh'), _('Reloads the currently opened files or archive.'),
+            _Entry('go_forward', 'go-next-symbolic', _('Forward'), window.go_forward),
+            _Entry('refresh_archive', 'view-refresh', _('Re_fresh'),
                    window.filehandler.refresh_file),
-            _Entry('next_archive', 'media-skip-forward-symbolic', _('Next _book'), _('Next book'), window.filehandler.next_archive),
-            _Entry('previous_archive', 'media-skip-backward-symbolic', _('Previous b_ook'), _('Previous book'), window.filehandler.previous_archive),
-            _Entry('next_directory', 'edit-redo', _('Next folder'), _('Next folder'), window.filehandler.open_next_directory),
-            _Entry('previous_directory', 'edit-undo', _('Previous folder'), _('Previous folder'), window.filehandler.open_previous_directory),
-            _Entry('zoom_in', 'zoom-in', _('Zoom _in'), None, window.manual_zoom_in),
-            _Entry('zoom_out', 'zoom-out', _('Zoom _out'), None, window.manual_zoom_out),
-            _Entry('zoom_original', 'zoom-original', _('_Normal size'), None, window.manual_zoom_original),
-            _Entry('leave_fullscreen', 'view-restore-symbolic', _('Leave fullscreen'), None,
+            _Entry('next_archive', 'media-skip-forward-symbolic', _('Next _book'), window.filehandler.next_archive),
+            _Entry('previous_archive', 'media-skip-backward-symbolic', _('Previous b_ook'), window.filehandler.previous_archive),
+            _Entry('next_directory', 'edit-redo', _('Next folder'), window.filehandler.open_next_directory),
+            _Entry('previous_directory', 'edit-undo', _('Previous folder'), window.filehandler.open_previous_directory),
+            _Entry('zoom_in', 'zoom-in', _('Zoom _in'), window.manual_zoom_in),
+            _Entry('zoom_out', 'zoom-out', _('Zoom _out'), window.manual_zoom_out),
+            _Entry('zoom_original', 'zoom-original', _('_Normal size'), window.manual_zoom_original),
+            _Entry('leave_fullscreen', 'view-restore-symbolic', _('Leave fullscreen'),
                    _action_lambda(self._leave_fullscreen)),
             # TRANSLATORS: Closes the open book.  A dialog's Close button,
             # which closes the dialog, is the "_Close" without a context.
-            _Entry('close', 'window-close', pgettext('File menu', '_Close'), _('Closes all opened files.'), _action_lambda(window.filehandler.close_file)),
-            _Entry('quit', 'application-exit', _('_Quit'), None, window.close_program),
-            _Entry('save_and_quit', 'application-exit', _('Quit and r_esume later'), _('Quits, and opens this book at this page at the next start.'),
+            _Entry('close', 'window-close', pgettext('File menu', '_Close'), _action_lambda(window.filehandler.close_file)),
+            _Entry('quit', 'application-exit', _('_Quit'), window.close_program),
+            _Entry('save_and_quit', 'application-exit', _('Quit and r_esume later'),
                    window.save_and_terminate_program),
-            _Entry('rotate_90', 'mcomix-rotate-90', _('_Rotate 90° clockwise'), None, window.rotate_90),
-            _Entry('rotate_180', 'mcomix-rotate-180', _('Rotate _180°'), None, window.rotate_180),
-            _Entry('rotate_270', 'mcomix-rotate-270', _('Rotat_e 90° anticlockwise'), None, window.rotate_270),
-            _Entry('flip_horiz', 'mcomix-flip-horizontal', _('Fli_p horizontally'), None, window.flip_horizontally),
-            _Entry('flip_vert', 'mcomix-flip-vertical', _('Flip _vertically'), None, window.flip_vertically),
+            _Entry('rotate_90', 'mcomix-rotate-90', _('_Rotate 90° clockwise'), window.rotate_90),
+            _Entry('rotate_180', 'mcomix-rotate-180', _('Rotate _180°'), window.rotate_180),
+            _Entry('rotate_270', 'mcomix-rotate-270', _('Rotat_e 90° anticlockwise'), window.rotate_270),
+            _Entry('flip_horiz', 'mcomix-flip-horizontal', _('Fli_p horizontally'), window.flip_horizontally),
+            _Entry('flip_vert', 'mcomix-flip-vertical', _('Flip _vertically'), window.flip_vertically),
             _Entry('save_book', 'document-save', pgettext('File menu', '_Save'),
-                   _('Writes the changes to the pages into the archive.'),
                    window.file_actions.save_book),
-            _Entry('extract_page', 'document-save-as', _('Save page _as…'), None, window.file_actions.extract_page),
-            _Entry('print_page', 'document-print', _('_Print…'), None, window.printer.print_page),
-            _Entry('extract_page_popup', 'document-save-as', _('Save page _as…'), _('Saves the page the menu was opened over.'),
+            _Entry('extract_page', 'document-save-as', _('Save page _as…'), window.file_actions.extract_page),
+            _Entry('print_page', 'document-print', _('_Print…'), window.printer.print_page),
+            _Entry('extract_page_popup', 'document-save-as', _('Save page _as…'),
                    window.file_actions.extract_popup_page),
             _Entry('menu_zoom', 'mcomix-zoom', _('_Zoom')),
             _Entry('menu_recent', 'text-x-generic', _('_Recent')),
@@ -742,10 +730,8 @@ class MainUI:
             _Entry('menu_open_with', 'document-open', _('Open _with')),
             _Entry('menu_open_with_popup', 'document-open', _('Open _with')),
             # Its own access key: M is Comments' in the File menu.
-            _Entry('menu_move_to', 'folder-symbolic', _('Mo_ve to'),
-                   _('Moves the file, or the archive the page is in, to another folder.')),
-            _Entry('menu_move_to_popup', 'folder-symbolic', _('_Move to'),
-                   _('Moves the file, or the archive the page is in, to another folder.')),
+            _Entry('menu_move_to', 'folder-symbolic', _('Mo_ve to')),
+            _Entry('menu_move_to_popup', 'folder-symbolic', _('_Move to')),
             _Entry('menu_file', None, _('_File')),
             _Entry('menu_view', None, _('_View')),
             _Entry('menu_view_popup', 'mcomix-image', _('_View')),
@@ -762,95 +748,92 @@ class MainUI:
             # keys of its entries clear of the File menu's.
             _Entry('menu_free_space', None, _('Free up space')),
             _Entry('menu_help', None, _('_Help')),
-            _Entry('manual', 'help-browser', _('_Manual'), None,
+            _Entry('manual', 'help-browser', _('_Manual'),
                    _action_lambda(self._open_manual)),
             _Entry('menu_autorotate', None, _('_Auto-rotate image')),
             _Entry('menu_autorotate_width', None, _('…when width exceeds height')),
             _Entry('menu_autorotate_height', None, _('…when height exceeds width')),
-            _Entry('expander', None, None, None, None)])
+            _Entry('expander', None, None, None)])
 
         self._actions.add_toggle([
-            _Entry('fullscreen', 'view-fullscreen-symbolic', _('_Fullscreen'), _('Fullscreen mode'), window.change_fullscreen),
-            _Entry('double_page', 'view-dual-symbolic', _('_Double page mode'), _('Double page mode'), window.change_double_page),
-            _Entry('title_page_alone', None, _('_Title page alone'), None, window.change_title_page_alone),
+            _Entry('fullscreen', 'view-fullscreen-symbolic', _('_Fullscreen'), window.change_fullscreen),
+            _Entry('double_page', 'view-dual-symbolic', _('_Double page mode'), window.change_double_page),
+            _Entry('title_page_alone', None, _('_Title page alone'), window.change_title_page_alone),
             _Entry('skip_page_popup', None, _('Skip this page'),
-                   _('Passes this page over when the pages are turned. The book is not changed.'),
                    window.change_skip_page),
             _Entry('page_alone_popup', None, _('Show this page alone'),
-                   _('Shows this page on its own in double page mode. The pages after it pair up anew.'),
                    window.change_page_alone),
             _Entry('library_cover_popup', None, _('Cover in the library'),
-                   _("Shows this page as the book's cover in the library. The book is not changed."),
                    window.change_library_cover),
-            _Entry('toolbar', None, _('_Toolbar'), None, window.change_toolbar_visibility),
-            _Entry('menubar', None, _('_Menubar'), None, window.change_menubar_visibility),
-            _Entry('statusbar', None, _('St_atusbar'), None, window.change_statusbar_visibility),
-            _Entry('scrollbar', None, _('S_crollbars'), None, window.change_scrollbar_visibility),
-            _Entry('thumbnails', None, _('Th_umbnails'), None, window.change_thumbnails_visibility),
-            _Entry('hide_all', None, _('H_ide all'), None, window.change_hide_all),
-            _Entry('manga_mode', 'view-mirror-symbolic', _('_Manga mode'), _('Manga mode'), window.change_manga_mode),
-            _Entry('continuous_mode', 'view-continuous-symbolic', _('_Continuous mode'), _('Continuous mode'), window.change_continuous_mode),
-            _Entry('invert_scroll', 'edit-undo', _('Invert smart scroll'), _('Invert smart scrolling direction.'), window.change_invert_scroll),
-            _Entry('shuffle_books', None, _('_Shuffle books'), _('Next and Previous book open the books of the folder in random order.'),
+            _Entry('toolbar', None, _('_Toolbar'), window.change_toolbar_visibility),
+            _Entry('menubar', None, _('_Menubar'), window.change_menubar_visibility),
+            _Entry('statusbar', None, _('St_atusbar'), window.change_statusbar_visibility),
+            _Entry('scrollbar', None, _('S_crollbars'), window.change_scrollbar_visibility),
+            _Entry('thumbnails', None, _('Th_umbnails'), window.change_thumbnails_visibility),
+            _Entry('hide_all', None, _('H_ide all'), window.change_hide_all),
+            _Entry('manga_mode', 'view-mirror-symbolic', _('_Manga mode'), window.change_manga_mode),
+            _Entry('continuous_mode', 'view-continuous-symbolic', _('_Continuous mode'), window.change_continuous_mode),
+            _Entry('invert_scroll', 'edit-undo', _('Invert smart scroll'), window.change_invert_scroll),
+            _Entry('shuffle_books', None, _('_Shuffle books'),
                    window.change_shuffle_books),
-            _Entry('library_order', None, _('Books in library o_rder'), _("Next and Previous book open the books the library showed, in its order, instead of the folder's."),
+            _Entry('library_order', None, _('Books in library o_rder'),
                    window.change_library_order),
-            _Entry('keep_transformation', None, _('_Keep transformation'), _('Keeps the currently selected transformation for the next pages.'),
+            _Entry('keep_transformation', None, _('_Keep transformation'),
                    window.change_keep_transformation),
-            _Entry('slideshow', 'media-playback-start-symbolic', _('Start slid_eshow'), _('Start slideshow'), window.slideshow.toggle),
-            _Entry('lens', 'mcomix-lens-symbolic', _('Magnifying _lens'), _('Magnifying lens'), window.lens.toggle),
-            _Entry('stretch', None, _('Stretch small images'), _('Stretch images to fit to the screen, depending on zoom mode.'),
+            _Entry('slideshow', 'media-playback-start-symbolic', _('Start slid_eshow'), window.slideshow.toggle),
+            _Entry('lens', 'mcomix-lens-symbolic', _('Magnifying _lens'), window.lens.toggle),
+            _Entry('stretch', None, _('Stretch small images'),
                    window.change_stretch),
-            _Entry('crop_borders', None, _('Crop borders'), _('Cut off the plain margins around each page.'),
+            _Entry('crop_borders', None, _('Crop borders'),
                    window.change_crop_borders),
-            _Entry('invert_color', None, _('_Invert image colours'), _('Invert image colours'), window.change_invert_color)])
+            _Entry('invert_color', None, _('_Invert image colours'), window.change_invert_color)])
 
         # Note: Don't change the default value for the radio buttons unless
         # also fixing the code for setting the correct one on start-up in main.py.
         self._actions.add_radio('zoom-mode', [
-            _Choice('best_fit_mode', 'zoom-fit-best-symbolic', _('_Best fit mode'), _('Best fit mode'), constants.ZoomMode.BEST),
-            _Choice('fit_width_mode', 'mcomix-fit-width-symbolic', _('Fit _width mode'), _('Fit width mode'), constants.ZoomMode.WIDTH),
-            _Choice('fit_height_mode', 'mcomix-fit-height-symbolic', _('Fit _height mode'), _('Fit height mode'), constants.ZoomMode.HEIGHT),
-            _Choice('fit_size_mode', 'mcomix-fit-size-symbolic', _('Fit _size mode'), _('Fit to size mode'), constants.ZoomMode.SIZE),
-            _Choice('fit_manual_mode', 'mcomix-fit-manual-symbolic', _('M_anual zoom mode'), _('Manual zoom mode'), constants.ZoomMode.MANUAL)],
+            _Choice('best_fit_mode', 'zoom-fit-best-symbolic', _('_Best fit mode'), constants.ZoomMode.BEST),
+            _Choice('fit_width_mode', 'mcomix-fit-width-symbolic', _('Fit _width mode'), constants.ZoomMode.WIDTH),
+            _Choice('fit_height_mode', 'mcomix-fit-height-symbolic', _('Fit _height mode'), constants.ZoomMode.HEIGHT),
+            _Choice('fit_size_mode', 'mcomix-fit-size-symbolic', _('Fit _size mode'), constants.ZoomMode.SIZE),
+            _Choice('fit_manual_mode', 'mcomix-fit-manual-symbolic', _('M_anual zoom mode'), constants.ZoomMode.MANUAL)],
             3, window.change_zoom_mode)
 
         # Automatically rotate image if width>height or height>width
         self._actions.add_radio('autorotation', [
-            _Choice('no_autorotation', None, _('Never'), None, constants.AUTOROTATE_NEVER),
-            _Choice('rotate_90_width', 'mcomix-rotate-90', _('_Rotate 90° clockwise'), None, constants.AUTOROTATE_WIDTH_90),
-            _Choice('rotate_270_width', 'mcomix-rotate-270', _('Rotat_e 90° anticlockwise'), None, constants.AUTOROTATE_WIDTH_270),
-            _Choice('rotate_90_height', 'mcomix-rotate-90', _('_Rotate 90° clockwise'), None, constants.AUTOROTATE_HEIGHT_90),
-            _Choice('rotate_270_height', 'mcomix-rotate-270', _('Rotat_e 90° anticlockwise'), None, constants.AUTOROTATE_HEIGHT_270)],
+            _Choice('no_autorotation', None, _('Never'), constants.AUTOROTATE_NEVER),
+            _Choice('rotate_90_width', 'mcomix-rotate-90', _('_Rotate 90° clockwise'), constants.AUTOROTATE_WIDTH_90),
+            _Choice('rotate_270_width', 'mcomix-rotate-270', _('Rotat_e 90° anticlockwise'), constants.AUTOROTATE_WIDTH_270),
+            _Choice('rotate_90_height', 'mcomix-rotate-90', _('_Rotate 90° clockwise'), constants.AUTOROTATE_HEIGHT_90),
+            _Choice('rotate_270_height', 'mcomix-rotate-270', _('Rotat_e 90° anticlockwise'), constants.AUTOROTATE_HEIGHT_270)],
             prefs['auto rotate depending on size'], window.change_autorotation)
 
         self._actions.add_with_data([
-            _Entry('about', 'help-about', _('A_bout'), None, dialog_handler.open_dialog)], (window, 'about-dialog'))
+            _Entry('about', 'help-about', _('A_bout'), dialog_handler.open_dialog)], (window, 'about-dialog'))
 
         self._actions.add_with_data([
-            _Entry('comments', 'mcomix-comments', _('Co_mments'), None, dialog_handler.open_dialog)], (window, 'comments-dialog'))
+            _Entry('comments', 'mcomix-comments', _('Co_mments'), dialog_handler.open_dialog)], (window, 'comments-dialog'))
 
         self._actions.add_with_data([
-            _Entry('properties', 'document-properties', _('Proper_ties'), None, dialog_handler.open_dialog)], (window, 'properties-dialog'))
+            _Entry('properties', 'document-properties', _('Proper_ties'), dialog_handler.open_dialog)], (window, 'properties-dialog'))
 
         self._actions.add_with_data([
-            _Entry('preferences', 'preferences-system', _('_Preferences'), None, preferences_dialog.open_dialog),
-            _Entry('shortcuts', 'preferences-desktop-keyboard-shortcuts', _('_Keyboard shortcuts'), None,
+            _Entry('preferences', 'preferences-system', _('_Preferences'), preferences_dialog.open_dialog),
+            _Entry('shortcuts', 'preferences-desktop-keyboard-shortcuts', _('_Keyboard shortcuts'),
                    preferences_dialog.open_shortcuts)], window)
 
         # Some actions added separately since they need extra arguments.
         self._actions.add_with_data([
-            _Entry('open', 'document-open', _('_Open…'), None, file_chooser_main_dialog.open_main_filechooser_dialog)], window)
+            _Entry('open', 'document-open', _('_Open…'), file_chooser_main_dialog.open_main_filechooser_dialog)], window)
 
         # What shows and hides a panel over the pages is ticked while it
         # is shown (follow_panels()).  None asks anything first, so none
         # has an ellipsis.
         self._actions.add_toggle([
-            _Entry('edit_archive', 'document-edit-symbolic', _('_Edit archive'), _('Opens the archive editor.'),
+            _Entry('edit_archive', 'document-edit-symbolic', _('_Edit archive'),
                    self._panel_toggle(edit_panel.open_editor)),
-            _Entry('enhance_image', 'mcomix-enhance-image', _('Enha_nce image'), None,
+            _Entry('enhance_image', 'mcomix-enhance-image', _('Enha_nce image'),
                    self._panel_toggle(enhance_panel.toggle)),
-            _Entry('library', 'view-grid-symbolic', _('_Library'), _('Library'),
+            _Entry('library', 'view-grid-symbolic', _('_Library'),
                    self._panel_toggle(library_view.toggle))])
 
         self._window.insert_action_group(Actions.PREFIX, self._actions.group)
@@ -927,6 +910,26 @@ class MainUI:
         return (self._accelerators.get(item)
                 or self._accelerators.get(item.removesuffix('_popup')))
 
+    def tool_tip(self, name: str) -> str:
+        """What the tool button for <name> says while the pointer is
+        over it: the name the Shortcuts tab gives the action, and the
+        key it has now, so that the button teaches the key."""
+        text = self._tool_texts.get(name) \
+            or keybindings.BINDING_INFO[name]['title']
+        key = column_list.accelerator_label(self._accelerators.get(name, ''))
+        if not key:
+            return text
+        # TRANSLATORS: A tool button's tooltip: what the button does,
+        # and the key that does it too, such as "Next page (Page Down)".
+        return _('%(action)s (%(key)s)') % {'action': text, 'key': key}
+
+    def set_tool_text(self, name: str, text: str) -> None:
+        """Have the tool button for <name> say <text>, with its key."""
+        self._tool_texts[name] = text
+        button = self._tool_buttons.get(name)
+        if button is not None:
+            button.set_tooltip_text(self.tool_tip(name))
+
     def build_menus(self) -> None:
         """Build the menus now, rather than from the idle a change of
         accelerator leaves.  The window calls this once it has
@@ -947,6 +950,9 @@ class MainUI:
             self.ready_popup()
         # The bookmarks menu builds its fixed entries itself.
         self.bookmarks.refresh()
+        # The tool buttons name their keys as the menus do.
+        for name, button in self._tool_buttons.items():
+            button.set_tooltip_text(self.tool_tip(name))
         # A middle click on a recent file or a bookmark opens it in an
         # MComix of its own, and a menu model says nothing about which
         # button reached an item.  A new model is a new set of popovers
@@ -1142,9 +1148,8 @@ class MainUI:
             # keys would work it instead of turning pages.
             button.set_can_focus(False)
             button.set_focus_on_click(False)
-            tooltip = self._actions.tooltips.get(self._actions.label(name))
-            if tooltip:
-                button.set_tooltip_text(tooltip)
+            self._tool_buttons[name] = button
+            button.set_tooltip_text(self.tool_tip(name))
             # An icon alone: the name the Shortcuts tab gives the action.
             widgets.name_for_screen_reader(
                 button, keybindings.BINDING_INFO[name]['title'])

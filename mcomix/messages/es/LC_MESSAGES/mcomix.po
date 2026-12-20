@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -3026,35 +3026,11 @@ msgstr "! No se puedo guardar la miniatura \"%(thumbpath)s\": %(error)s"
 msgid "_Copy"
 msgstr "Co_piar"
 
-msgid "Copies the current page to clipboard."
-msgstr "Copia la página actual al portapapeles."
-
 msgid "_Copy page"
 msgstr "Co_piar página"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "Copia al portapapeles la página sobre la que se abrió el menú."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "Elimina el archivo o archivador actual del disco."
-
-msgid "Shows the open file in the file manager."
-msgstr "Muestra el archivo abierto en el gestor de archivos."
-
-msgid "Renames the page the menu was opened over."
-msgstr "Renombra la página sobre la que se abrió el menú."
-
 msgid "Save rotation to _file"
 msgstr "Guardar la rotación en el _fichero"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"Gira la imagen en su fichero tal como se muestra girada la página, sin "
-"pérdida. Solo imágenes JPEG. En un archivo, el cambio se escribe al guardar "
-"el archivo."
 
 msgid "Rename arc_hive…"
 msgstr "Renombrar el archivador act_ual…"
@@ -3071,33 +3047,11 @@ msgstr "Reempa_quetar como ZIP…"
 msgid "_Delete page"
 msgstr "E_liminar página"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"Quita del libro la página sobre la que se abrió el menú. El archivo del "
-"disco no cambia hasta que se guarda."
-
 msgid "_Remove bookmark"
 msgstr "Eliminar marca_dor"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr "Elimina el marcador de la página sobre la que se abrió el menú."
-
 msgid "Pu_t back pages picked out"
 msgstr "Soltar las pá_ginas elegidas"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr "Suelta todas las páginas elegidas con CTRL y un clic."
-
-msgid "Takes back the last page removed from the book."
-msgstr "Recupera la última página quitada del libro."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "Deshace todos los cambios en las páginas que se pueden deshacer."
-
-msgid "Removes again the page the last undo brought back."
-msgstr "Vuelve a quitar la página que recuperó la última acción de deshacer."
 
 #
 # File: src/ui.py, line: 34
@@ -3143,14 +3097,8 @@ msgstr "Libro aleat_orio"
 msgid "_Go to page…"
 msgstr "_Ir a la página…"
 
-msgid "Go to page…"
-msgstr "Ir a la página…"
-
 msgid "Re_fresh"
 msgstr "Re_frescar"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "Recarga los archivos o el archivador actualmente abierto/s."
 
 msgid "Next _book"
 msgstr "Si_guiente libro"
@@ -3175,9 +3123,6 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "Cerrar arc_hivo"
 
-msgid "Closes all opened files."
-msgstr "Cierra todos los archivos abiertos."
-
 #
 # File: src/ui.py, line: 50
 msgid "_Quit"
@@ -3185,9 +3130,6 @@ msgstr "_Salir"
 
 msgid "Quit and r_esume later"
 msgstr "Sa_lir y reanudar más tarde"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr "Sale, y abre este libro en esta página en el próximo inicio."
 
 msgid "_Rotate 90° clockwise"
 msgstr "_Rotar 90 grados en sentido horario"
@@ -3214,14 +3156,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_Guardar"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "Escribe en el archivo los cambios hechos a las páginas."
-
 msgid "Save page _as…"
 msgstr "Guardar página _como…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "Guarda la página sobre la que se abrió el menú."
 
 msgid "_Zoom"
 msgstr "_Zoom"
@@ -3252,10 +3188,6 @@ msgstr "Abrir c_on"
 
 msgid "Mo_ve to"
 msgstr "_Trasladar a"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr ""
-"Mueve el archivo, o el archivador que contiene la página, a otra carpeta."
 
 msgid "_Move to"
 msgstr "_Trasladar a"
@@ -3298,9 +3230,6 @@ msgstr "…cuando la altura supere a la anchura"
 msgid "_Fullscreen"
 msgstr "_Pantalla completa"
 
-msgid "Fullscreen mode"
-msgstr "Modo de pantalla completa"
-
 #
 # File: src/ui.py, line: 77
 msgid "_Double page mode"
@@ -3308,23 +3237,6 @@ msgstr "Modo a _doble página"
 
 msgid "_Title page alone"
 msgstr "Página de _título sola"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr "Omite esta página al pasar las páginas. El libro no se modifica."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"Muestra esta página sola en el modo a doble página. Las páginas siguientes "
-"se emparejan de nuevo."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr ""
-"Muestra esta página como portada del libro en la biblioteca. El libro no se "
-"modifica."
 
 #
 # File: src/ui.py, line: 79
@@ -3364,35 +3276,16 @@ msgstr "Modo _manga"
 msgid "_Continuous mode"
 msgstr "M_odo continuo"
 
-msgid "Invert smart scrolling direction."
-msgstr "Invertir la dirección del desplazamiento inteligente."
-
 msgid "_Shuffle books"
 msgstr "_Mezclar libros"
 
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr ""
-"Siguiente y Anterior libro abren los libros de la carpeta en orden aleatorio."
-
 msgid "Books in library o_rder"
 msgstr "Libros en el orden de la _biblioteca"
-
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"Siguiente y Anterior libro abren los libros que mostraba la biblioteca, en "
-"su orden, en lugar de los de la carpeta."
 
 #
 # File: src/ui.py, line: 93
 msgid "_Keep transformation"
 msgstr "_Mantener transformación"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr ""
-"Mantiene la transformación actualmente seleccionada para las siguientes "
-"páginas."
 
 #
 # File: src/ui.py, line: 95
@@ -3403,14 +3296,6 @@ msgstr "_Iniciar diapositivas"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "L_upa"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr ""
-"Estirar imágenes para que se ajusten a la pantalla, dependiendo del modo de "
-"zoom."
-
-msgid "Cut off the plain margins around each page."
-msgstr "Recorta los márgenes lisos alrededor de cada página."
 
 #
 # File: src/ui.py, line: 101
@@ -3431,12 +3316,6 @@ msgstr "Ajustar a la a_ltura"
 # File: src/ui.py, line: 103
 msgid "Fit _size mode"
 msgstr "Modo d_e ajuste al tamaño"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "Fit to size mode"
-msgstr "Modo de ajuste al tamaño"
 
 #
 # File: src/ui.py, line: 107
@@ -3470,14 +3349,17 @@ msgstr "_Abrir…"
 msgid "_Edit archive"
 msgstr "_Editar archivador"
 
-msgid "Opens the archive editor."
-msgstr "Abre el editor de archivadores."
-
 msgid "Enha_nce image"
 msgstr "A_umentar imagen"
 
 msgid "_Library"
 msgstr "_Biblioteca"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4413,6 +4295,133 @@ msgstr "_Incluir"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "Copia la página actual al portapapeles."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "Copia al portapapeles la página sobre la que se abrió el menú."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "Elimina el archivo o archivador actual del disco."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "Muestra el archivo abierto en el gestor de archivos."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "Renombra la página sobre la que se abrió el menú."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "Gira la imagen en su fichero tal como se muestra girada la página, sin "
+#~ "pérdida. Solo imágenes JPEG. En un archivo, el cambio se escribe al "
+#~ "guardar el archivo."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "Quita del libro la página sobre la que se abrió el menú. El archivo del "
+#~ "disco no cambia hasta que se guarda."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr "Elimina el marcador de la página sobre la que se abrió el menú."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr "Suelta todas las páginas elegidas con CTRL y un clic."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "Recupera la última página quitada del libro."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "Deshace todos los cambios en las páginas que se pueden deshacer."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr ""
+#~ "Vuelve a quitar la página que recuperó la última acción de deshacer."
+
+#~ msgid "Go to page…"
+#~ msgstr "Ir a la página…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "Recarga los archivos o el archivador actualmente abierto/s."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "Cierra todos los archivos abiertos."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr "Sale, y abre este libro en esta página en el próximo inicio."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "Escribe en el archivo los cambios hechos a las páginas."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "Guarda la página sobre la que se abrió el menú."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr ""
+#~ "Mueve el archivo, o el archivador que contiene la página, a otra carpeta."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "Modo de pantalla completa"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr "Omite esta página al pasar las páginas. El libro no se modifica."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "Muestra esta página sola en el modo a doble página. Las páginas "
+#~ "siguientes se emparejan de nuevo."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr ""
+#~ "Muestra esta página como portada del libro en la biblioteca. El libro no "
+#~ "se modifica."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "Invertir la dirección del desplazamiento inteligente."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr ""
+#~ "Siguiente y Anterior libro abren los libros de la carpeta en orden "
+#~ "aleatorio."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "Siguiente y Anterior libro abren los libros que mostraba la biblioteca, "
+#~ "en su orden, en lugar de los de la carpeta."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr ""
+#~ "Mantiene la transformación actualmente seleccionada para las siguientes "
+#~ "páginas."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr ""
+#~ "Estirar imágenes para que se ajusten a la pantalla, dependiendo del modo "
+#~ "de zoom."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "Recorta los márgenes lisos alrededor de cada página."
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+#~ msgid "Fit to size mode"
+#~ msgstr "Modo de ajuste al tamaño"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "Abre el editor de archivadores."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

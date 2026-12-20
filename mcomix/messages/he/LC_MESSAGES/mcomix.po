@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -2613,34 +2613,11 @@ msgstr "! לא ניתן היה לשמור את תמונת־הציפורן \"%(th
 msgid "_Copy"
 msgstr "_העתקה"
 
-msgid "Copies the current page to clipboard."
-msgstr "העתקת העמוד הנוכחי אל לוח גזירים."
-
 msgid "_Copy page"
 msgstr "העת_קת עמוד"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "מעתיק אל לוח הגזירים את העמוד שמעליו נפתח התפריט."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "מחיקת הקובץ או הארכיון הנוכחי מן הכונן."
-
-msgid "Shows the open file in the file manager."
-msgstr "הצגת הקובץ הפתוח במנהל הקבצים."
-
-msgid "Renames the page the menu was opened over."
-msgstr "משנה את שם העמוד שמעליו נפתח התפריט."
-
 msgid "Save rotation to _file"
 msgstr "שמירת הסיבוב _לקובץ"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"מסובב את התמונה בקובץ שלה כפי שהעמוד מוצג מסובב, ללא אובדן. תמונות JPEG "
-"בלבד. בארכיון, השינוי נכתב כשהארכיון נשמר."
 
 msgid "Rename arc_hive…"
 msgstr "שינ_וי שם ארכיון…"
@@ -2657,33 +2634,11 @@ msgstr "אריזה מחדש כ־_ZIP…"
 msgid "_Delete page"
 msgstr "_מחיקת עמוד"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"מסיר מהספר את העמוד שמעליו נפתחה התפריט. הארכיון בדיסק אינו משתנה עד שהוא "
-"נשמר."
-
 msgid "_Remove bookmark"
 msgstr "הסרת הסימ_נייה"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr "מסיר את הסימנייה של העמוד שמעליו נפתח התפריט."
-
 msgid "Pu_t back pages picked out"
 msgstr "בי_טול בחירת העמודים"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr "מבטל את בחירת כל העמודים שנבחרו ב־CTRL ולחיצה."
-
-msgid "Takes back the last page removed from the book."
-msgstr "מחזיר את העמוד האחרון שהוסר מהספר."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "מבטל את כל השינויים בעמודים שניתן לבטל."
-
-msgid "Removes again the page the last undo brought back."
-msgstr "מסיר שוב את העמוד שהביטול האחרון החזיר."
 
 msgid "_Next page"
 msgstr "עמוד ה_בא"
@@ -2721,14 +2676,8 @@ msgstr "חובר_ת אקראית"
 msgid "_Go to page…"
 msgstr "_מעבר לעמוד…"
 
-msgid "Go to page…"
-msgstr "לך אל עמוד…"
-
 msgid "Re_fresh"
 msgstr "_רענון"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "טעינה מחדש של הקבצים או הארכיון הנוכחיים."
 
 msgid "Next _book"
 msgstr "החוברת _הבאה"
@@ -2751,17 +2700,11 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "ס_גירה"
 
-msgid "Closes all opened files."
-msgstr "סגירת כל הקבצים הפתוחים."
-
 msgid "_Quit"
 msgstr "י_ציאה"
 
 msgid "Quit and r_esume later"
 msgstr "_יציאה והמשך מאוחר יותר"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr "יוצא, ובהפעלה הבאה פותח את הספר הזה בעמוד הזה."
 
 msgid "_Rotate 90° clockwise"
 msgstr "סיבוב 90 מעלות _עם כיוון השעון"
@@ -2782,14 +2725,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_שמירה"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "כותב לארכיון את השינויים בעמודים."
-
 msgid "Save page _as…"
 msgstr "שמירת העמוד _בשם…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "שומר את העמוד שמעליו נפתח התפריט."
 
 msgid "_Zoom"
 msgstr "_זום"
@@ -2815,9 +2752,6 @@ msgstr "פתי_חה באמצעות"
 
 msgid "Mo_ve to"
 msgstr "העברה א_ל"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr "מעביר את הקובץ, או את הארכיון שהעמוד נמצא בו, אל מדור אחר."
 
 msgid "_Move to"
 msgstr "העב_רה אל"
@@ -2852,28 +2786,12 @@ msgstr "…כאשר גובה עובר רוחב"
 msgid "_Fullscreen"
 msgstr "מ_סך מלא"
 
-msgid "Fullscreen mode"
-msgstr "מצב מסך מלא"
-
 # מצב עמוד _זוגי
 msgid "_Double page mode"
 msgstr "מצב עמוד _כפול"
 
 msgid "_Title page alone"
 msgstr "עמוד _שער לבדו"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr "דילוג על עמוד זה בעת דפדוף. הספר אינו משתנה."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr "הצגת עמוד זה לבדו במצב עמוד כפול. העמודים שאחריו מזווגים מחדש."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr "הצגת עמוד זה ככריכת הספר בספרייה. הספר אינו משתנה."
 
 msgid "_Toolbar"
 msgstr "סרגל _כלים"
@@ -2899,42 +2817,20 @@ msgstr "מצב _מנגה"
 msgid "_Continuous mode"
 msgstr "מ_צב רציף"
 
-msgid "Invert smart scrolling direction."
-msgstr "היפוך כיוון גלילה חכמה."
-
 msgid "_Shuffle books"
 msgstr "_ערבוב החוברות"
-
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr "החוברת הבאה והחוברת הקודמת פותחות את החוברות שבתיקייה בסדר אקראי."
 
 msgid "Books in library o_rder"
 msgstr "חוברות בסדר ה_ספרייה"
 
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"החוברת הבאה והחוברת הקודמת פותחות את החוברות שהספרייה הציגה, בסדר שלה, במקום "
-"אלה שבתיקייה."
-
 msgid "_Keep transformation"
 msgstr "ש_מירת השינויים"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr "השארת השינוי הנבחר הנוכחי עבור בעמודים הבאים."
 
 msgid "Start slid_eshow"
 msgstr "ה_תחלת מצגת"
 
 msgid "Magnifying _lens"
 msgstr "_עדשת מגדלת"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr "מתח תמונות כדי התאמה למסך, תלוי במצב זום."
-
-msgid "Cut off the plain margins around each page."
-msgstr "חותך את השוליים האחידים סביב כל עמוד."
 
 # מצב ההתאמה ה_טובה ביותר
 msgid "_Best fit mode"
@@ -2948,9 +2844,6 @@ msgstr "מצב התאמה ל_גובה"
 
 msgid "Fit _size mode"
 msgstr "מצב _התאמה לגודל"
-
-msgid "Fit to size mode"
-msgstr "מצב התאמה לגודל"
 
 msgid "M_anual zoom mode"
 msgstr "מצב זום י_דני"
@@ -2976,14 +2869,17 @@ msgstr "_פתיחה…"
 msgid "_Edit archive"
 msgstr "ער_יכת ארכיון"
 
-msgid "Opens the archive editor."
-msgstr "פתיחת עורך הארכיון."
-
 msgid "Enha_nce image"
 msgstr "ש_יפור תמונה"
 
 msgid "_Library"
 msgstr "ספריי_ה"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3853,6 +3749,117 @@ msgstr "_כלול"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "העתקת העמוד הנוכחי אל לוח גזירים."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "מעתיק אל לוח הגזירים את העמוד שמעליו נפתח התפריט."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "מחיקת הקובץ או הארכיון הנוכחי מן הכונן."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "הצגת הקובץ הפתוח במנהל הקבצים."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "משנה את שם העמוד שמעליו נפתח התפריט."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "מסובב את התמונה בקובץ שלה כפי שהעמוד מוצג מסובב, ללא אובדן. תמונות JPEG "
+#~ "בלבד. בארכיון, השינוי נכתב כשהארכיון נשמר."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "מסיר מהספר את העמוד שמעליו נפתחה התפריט. הארכיון בדיסק אינו משתנה עד שהוא "
+#~ "נשמר."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr "מסיר את הסימנייה של העמוד שמעליו נפתח התפריט."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr "מבטל את בחירת כל העמודים שנבחרו ב־CTRL ולחיצה."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "מחזיר את העמוד האחרון שהוסר מהספר."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "מבטל את כל השינויים בעמודים שניתן לבטל."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr "מסיר שוב את העמוד שהביטול האחרון החזיר."
+
+#~ msgid "Go to page…"
+#~ msgstr "לך אל עמוד…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "טעינה מחדש של הקבצים או הארכיון הנוכחיים."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "סגירת כל הקבצים הפתוחים."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr "יוצא, ובהפעלה הבאה פותח את הספר הזה בעמוד הזה."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "כותב לארכיון את השינויים בעמודים."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "שומר את העמוד שמעליו נפתח התפריט."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr "מעביר את הקובץ, או את הארכיון שהעמוד נמצא בו, אל מדור אחר."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "מצב מסך מלא"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr "דילוג על עמוד זה בעת דפדוף. הספר אינו משתנה."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr "הצגת עמוד זה לבדו במצב עמוד כפול. העמודים שאחריו מזווגים מחדש."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr "הצגת עמוד זה ככריכת הספר בספרייה. הספר אינו משתנה."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "היפוך כיוון גלילה חכמה."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr "החוברת הבאה והחוברת הקודמת פותחות את החוברות שבתיקייה בסדר אקראי."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "החוברת הבאה והחוברת הקודמת פותחות את החוברות שהספרייה הציגה, בסדר שלה, "
+#~ "במקום אלה שבתיקייה."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr "השארת השינוי הנבחר הנוכחי עבור בעמודים הבאים."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr "מתח תמונות כדי התאמה למסך, תלוי במצב זום."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "חותך את השוליים האחידים סביב כל עמוד."
+
+#~ msgid "Fit to size mode"
+#~ msgstr "מצב התאמה לגודל"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "פתיחת עורך הארכיון."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

@@ -35,6 +35,7 @@ from . import (FileDialogStub, MComixTest, MainWindowLaterTest, NORMAL_ZIP,
 
 from mcomix import archive_packer
 from mcomix import bookmark_backend
+from mcomix import column_list
 from mcomix import constants
 from mcomix import osd
 from mcomix import status
@@ -175,6 +176,25 @@ class MainWindowTest(MComixTest):
             self.assertEqual(sorted(xs, reverse=True), xs)
         finally:
             toolbar.set_direction(Gtk.TextDirection.NONE)
+
+    def test_a_tool_button_names_its_action_and_its_key(self):
+        """Its tooltip is the Shortcuts tab's name for the action and
+        the key it has now: the tooltips named no key, and Fit size mode's
+        said "Fit to size mode"."""
+        uimanager = self.window.uimanager
+        button = uimanager._tool_buttons['next_page']
+        key = column_list.accelerator_label(uimanager.accelerator('next_page'))
+        self.assertTrue(key)
+        self.assertEqual('Next page (%s)' % key, button.get_tooltip_text())
+        uimanager.set_accelerator('next_page', '<Control><Shift>F9')
+        pump()
+        self.assertEqual(
+            'Next page (%s)' % column_list.accelerator_label(
+                '<Control><Shift>F9'),
+            button.get_tooltip_text())
+        self.assertEqual('Fit size mode',
+                         uimanager._tool_buttons['fit_size_mode']
+                         .get_tooltip_text().split(' (')[0])
 
     def test_a_button_that_shows_an_icon_alone_is_named(self):
         """The tool buttons, the close buttons and the button that leaves

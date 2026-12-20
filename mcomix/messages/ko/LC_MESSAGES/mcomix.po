@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -2585,34 +2585,11 @@ msgstr "! 섬네일 저장 실패 \"%(thumbpath)s\": %(error)s"
 msgid "_Copy"
 msgstr "복사(_P)"
 
-msgid "Copies the current page to clipboard."
-msgstr "현재 페이지를 클립보드에 복사."
-
 msgid "_Copy page"
 msgstr "쪽 복사(_P)"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "메뉴를 연 페이지를 클립보드에 복사합니다."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "현재 파일 또는 압축파일을 디스크에서 삭제."
-
-msgid "Shows the open file in the file manager."
-msgstr "열린 파일을 파일 관리자에서 표시."
-
-msgid "Renames the page the menu was opened over."
-msgstr "메뉴를 연 페이지의 이름을 변경합니다."
-
 msgid "Save rotation to _file"
 msgstr "회전을 파일에 저장(_S)"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"쪽이 회전되어 보이는 대로 파일 속 그림을 손실 없이 회전합니다. JPEG 그림만 됩"
-"니다. 압축 파일에서는 압축 파일을 저장할 때 변경이 기록됩니다."
 
 msgid "Rename arc_hive…"
 msgstr "압축파일 이름 변경(_H)…"
@@ -2629,33 +2606,11 @@ msgstr "ZIP으로 다시 묶기(_G)…"
 msgid "_Delete page"
 msgstr "쪽 삭제(_D)"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"메뉴를 연 쪽을 책에서 제거합니다. 디스크의 압축 파일은 저장하기 전까지 바뀌"
-"지 않습니다."
-
 msgid "_Remove bookmark"
 msgstr "책갈피 제거(_K)"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr "메뉴를 연 페이지의 책갈피를 제거합니다."
-
 msgid "Pu_t back pages picked out"
 msgstr "쪽 선택 해제(_T)"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr "CTRL과 클릭으로 선택한 쪽을 모두 선택 해제합니다."
-
-msgid "Takes back the last page removed from the book."
-msgstr "책에서 마지막으로 제거한 쪽을 되돌립니다."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "실행 취소할 수 있는 페이지 변경을 모두 취소합니다."
-
-msgid "Removes again the page the last undo brought back."
-msgstr "마지막 실행 취소가 되돌린 쪽을 다시 제거합니다."
 
 msgid "_Next page"
 msgstr "다음 페이지(_N)"
@@ -2693,14 +2648,8 @@ msgstr "임의의 책(_K)"
 msgid "_Go to page…"
 msgstr "특정 페이지 바로가기…(_G)"
 
-msgid "Go to page…"
-msgstr "페이지 바로가기…"
-
 msgid "Re_fresh"
 msgstr "새로고침(_F)"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "현재 파일 또는 압축파일 다시 읽기."
 
 msgid "Next _book"
 msgstr "다음 책(_B)"
@@ -2723,17 +2672,11 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "닫기(_C)"
 
-msgid "Closes all opened files."
-msgstr "열린 파일 모두 닫기."
-
 msgid "_Quit"
 msgstr "종료(_Q)"
 
 msgid "Quit and r_esume later"
 msgstr "종료하고 나중에 이어 읽기(_E)"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr "종료하고, 다음 시작 때 이 책을 이 쪽에서 엽니다."
 
 msgid "_Rotate 90° clockwise"
 msgstr "우측으로 90도 회전(_R)"
@@ -2754,14 +2697,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "저장(_S)"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "쪽에 대한 변경을 압축 파일에 씁니다."
-
 msgid "Save page _as…"
 msgstr "페이지를 다른 이름으로 저장(_A)…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "메뉴를 연 페이지를 저장합니다."
 
 msgid "_Zoom"
 msgstr "확대/축소(_Z)"
@@ -2786,9 +2723,6 @@ msgstr "추가기능(_W)"
 
 msgid "Mo_ve to"
 msgstr "이동 위치(_V)"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr "파일, 또는 페이지가 들어 있는 압축 파일을 다른 디렉토리로 이동합니다."
 
 msgid "_Move to"
 msgstr "이동 위치(_M)"
@@ -2823,29 +2757,11 @@ msgstr "…세로가 가로보다 길 경우"
 msgid "_Fullscreen"
 msgstr "전체화면(_F)"
 
-msgid "Fullscreen mode"
-msgstr "풀스크린 모드"
-
 msgid "_Double page mode"
 msgstr "단면/양면 보기(_D)"
 
 msgid "_Title page alone"
 msgstr "타이틀 페이지 단독 표시(_T)"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr "페이지를 넘길 때 이 페이지를 건너뜁니다. 책은 변경되지 않습니다."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"양면 보기에서 이 페이지를 따로 표시합니다. 이후 페이지는 다시 짝지어집니다."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr ""
-"이 페이지를 라이브러리에서 책의 커버로 표시합니다. 책은 변경되지 않습니다."
 
 msgid "_Toolbar"
 msgstr "도구 모음(_T)"
@@ -2871,42 +2787,20 @@ msgstr "일본만화 페이지순 보기(_M)"
 msgid "_Continuous mode"
 msgstr "연속 보기(_I)"
 
-msgid "Invert smart scrolling direction."
-msgstr "스마트 스크롤 방향 역전."
-
 msgid "_Shuffle books"
 msgstr "책 섞기(_S)"
-
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr "다음 책과 이전 책이 폴더의 책을 임의의 순서로 엽니다."
 
 msgid "Books in library o_rder"
 msgstr "라이브러리 순서로 책 열기(_R)"
 
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"다음 책과 이전 책이 폴더의 책 대신 라이브러리에 표시된 책을 그 순서대로 엽니"
-"다."
-
 msgid "_Keep transformation"
 msgstr "회전 상태 유지(_K)"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr "현재 선택된 회전 설정을 다음 페이지에도 적용."
 
 msgid "Start slid_eshow"
 msgstr "슬라이드쇼 실행(_C)"
 
 msgid "Magnifying _lens"
 msgstr "돋보기(_L)"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr "확대/축소 설정에 따라 화면에 맞도록 이미지를 늘리기."
-
-msgid "Cut off the plain margins around each page."
-msgstr "각 페이지 주위의 단색 여백을 잘라내기."
 
 msgid "_Best fit mode"
 msgstr "최적 맞춤(_B)"
@@ -2919,9 +2813,6 @@ msgstr "세로길이 맞춤(_H)"
 
 msgid "Fit _size mode"
 msgstr "고정 크기 맞춤(_S)"
-
-msgid "Fit to size mode"
-msgstr "고정 크기 맞춤"
 
 msgid "M_anual zoom mode"
 msgstr "수동 확대/축소 조절(_A)"
@@ -2947,14 +2838,17 @@ msgstr "열기(_O)"
 msgid "_Edit archive"
 msgstr "압축파일 편집(_E)"
 
-msgid "Opens the archive editor."
-msgstr "압축 파일 편집기를 엽니다."
-
 msgid "Enha_nce image"
 msgstr "이미지 보정(_N)"
 
 msgid "_Library"
 msgstr "라이브러리(_L)"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3790,6 +3684,121 @@ msgstr "포함(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "현재 페이지를 클립보드에 복사."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "메뉴를 연 페이지를 클립보드에 복사합니다."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "현재 파일 또는 압축파일을 디스크에서 삭제."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "열린 파일을 파일 관리자에서 표시."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "메뉴를 연 페이지의 이름을 변경합니다."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "쪽이 회전되어 보이는 대로 파일 속 그림을 손실 없이 회전합니다. JPEG 그림"
+#~ "만 됩니다. 압축 파일에서는 압축 파일을 저장할 때 변경이 기록됩니다."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "메뉴를 연 쪽을 책에서 제거합니다. 디스크의 압축 파일은 저장하기 전까지 바"
+#~ "뀌지 않습니다."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr "메뉴를 연 페이지의 책갈피를 제거합니다."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr "CTRL과 클릭으로 선택한 쪽을 모두 선택 해제합니다."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "책에서 마지막으로 제거한 쪽을 되돌립니다."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "실행 취소할 수 있는 페이지 변경을 모두 취소합니다."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr "마지막 실행 취소가 되돌린 쪽을 다시 제거합니다."
+
+#~ msgid "Go to page…"
+#~ msgstr "페이지 바로가기…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "현재 파일 또는 압축파일 다시 읽기."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "열린 파일 모두 닫기."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr "종료하고, 다음 시작 때 이 책을 이 쪽에서 엽니다."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "쪽에 대한 변경을 압축 파일에 씁니다."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "메뉴를 연 페이지를 저장합니다."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr ""
+#~ "파일, 또는 페이지가 들어 있는 압축 파일을 다른 디렉토리로 이동합니다."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "풀스크린 모드"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr "페이지를 넘길 때 이 페이지를 건너뜁니다. 책은 변경되지 않습니다."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "양면 보기에서 이 페이지를 따로 표시합니다. 이후 페이지는 다시 짝지어집니"
+#~ "다."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr ""
+#~ "이 페이지를 라이브러리에서 책의 커버로 표시합니다. 책은 변경되지 않습니다."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "스마트 스크롤 방향 역전."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr "다음 책과 이전 책이 폴더의 책을 임의의 순서로 엽니다."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "다음 책과 이전 책이 폴더의 책 대신 라이브러리에 표시된 책을 그 순서대로 엽"
+#~ "니다."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr "현재 선택된 회전 설정을 다음 페이지에도 적용."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr "확대/축소 설정에 따라 화면에 맞도록 이미지를 늘리기."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "각 페이지 주위의 단색 여백을 잘라내기."
+
+#~ msgid "Fit to size mode"
+#~ msgstr "고정 크기 맞춤"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "압축 파일 편집기를 엽니다."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

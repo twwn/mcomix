@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -3024,34 +3024,11 @@ msgstr "! Kunde inte spara miniatyrbild \"%(thumbpath)s\": %(error)s"
 msgid "_Copy"
 msgstr "Kopi_era"
 
-msgid "Copies the current page to clipboard."
-msgstr "Kopierar den aktuella sidan till Urklipp."
-
 msgid "_Copy page"
 msgstr "Kopi_era sidan"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "Kopierar den sida som menyn öppnades över till Urklipp."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "Tar bort aktuell fil eller arkiv från disken."
-
-msgid "Shows the open file in the file manager."
-msgstr "Visar den öppna filen i filhanteraren."
-
-msgid "Renames the page the menu was opened over."
-msgstr "Döper om den sida som menyn öppnades över."
-
 msgid "Save rotation to _file"
 msgstr "Spara rotatio_nen i filen"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"Roterar bilden i dess fil så som sidan visas roterad, utan förlust. Endast "
-"JPEG-bilder. I ett arkiv skrivs ändringen när arkivet sparas."
 
 msgid "Rename arc_hive…"
 msgstr "Döp _om arkivet…"
@@ -3068,33 +3045,11 @@ msgstr "Packa om som _ZIP…"
 msgid "_Delete page"
 msgstr "Ta bort si_dan"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"Tar bort sidan som menyn öppnades över ur boken. Arkivet på disken ändras "
-"inte förrän det sparas."
-
 msgid "_Remove bookmark"
 msgstr "_Ta bort bokmärket"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr "Tar bort bokmärket för den sida som menyn öppnades över."
-
 msgid "Pu_t back pages picked out"
 msgstr "Avmar_kera valda sidor"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr "Avmarkerar alla sidor som valts med CTRL och ett klick."
-
-msgid "Takes back the last page removed from the book."
-msgstr "Hämtar tillbaka den sida som senast togs bort ur boken."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "Ångrar alla ändringar av sidorna som kan ångras."
-
-msgid "Removes again the page the last undo brought back."
-msgstr "Tar bort sidan som den senaste ångringen hämtade tillbaka igen."
 
 #
 # File: src/ui.py, line: 34
@@ -3140,14 +3095,8 @@ msgstr "Slu_mpmässig bok"
 msgid "_Go to page…"
 msgstr "_Gå till sida…"
 
-msgid "Go to page…"
-msgstr "Gå till sida…"
-
 msgid "Re_fresh"
 msgstr "_Uppdatera"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "Uppdaterar de för tillfället öppnade filerna eller arkivet."
 
 msgid "Next _book"
 msgstr "Nästa _bok"
@@ -3172,9 +3121,6 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "Stäng _fil"
 
-msgid "Closes all opened files."
-msgstr "Stänger alla öppna filer."
-
 #
 # File: src/ui.py, line: 50
 msgid "_Quit"
@@ -3182,9 +3128,6 @@ msgstr "_Avsluta"
 
 msgid "Quit and r_esume later"
 msgstr "A_vsluta och fortsätt senare"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr "Avslutar, och öppnar den här boken på den här sidan vid nästa start."
 
 msgid "_Rotate 90° clockwise"
 msgstr "_Rotera 90 grader medsols"
@@ -3211,14 +3154,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "S_para"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "Skriver ändringarna av sidorna till arkivet."
-
 msgid "Save page _as…"
 msgstr "Spara sidan _som…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "Sparar den sida som menyn öppnades över."
 
 msgid "_Zoom"
 msgstr "_Zooma"
@@ -3254,9 +3191,6 @@ msgstr "Öppna _med"
 
 msgid "Mo_ve to"
 msgstr "Fl_ytta till"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr "Flyttar filen, eller arkivet som sidan finns i, till en annan katalog."
 
 msgid "_Move to"
 msgstr "Fl_ytta till"
@@ -3299,9 +3233,6 @@ msgstr "… när höjden överstiger bredden"
 msgid "_Fullscreen"
 msgstr "_Helskärmsläge"
 
-msgid "Fullscreen mode"
-msgstr "Fullskärmsläge"
-
 #
 # File: src/ui.py, line: 77
 msgid "_Double page mode"
@@ -3309,22 +3240,6 @@ msgstr "_Dubbelsidesläge"
 
 msgid "_Title page alone"
 msgstr "Titelsida _ensam"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr "Hoppar över den här sidan vid bläddring. Boken ändras inte."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"Visar den här sidan ensam i dubbelsidesläge. Sidorna efter den paras ihop på "
-"nytt."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr ""
-"Visar den här sidan som bokens omslag i biblioteket. Boken ändras inte."
 
 #
 # File: src/ui.py, line: 79
@@ -3364,33 +3279,16 @@ msgstr "_Mangaläge"
 msgid "_Continuous mode"
 msgstr "_Kontinuerligt läge"
 
-msgid "Invert smart scrolling direction."
-msgstr "Invertera smart rullningsriktning."
-
 msgid "_Shuffle books"
 msgstr "Bl_anda böcker"
 
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr "Nästa och Föregående bok öppnar mappens böcker i slumpmässig ordning."
-
 msgid "Books in library o_rder"
 msgstr "Böcker i bibliotekets o_rdning"
-
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"Nästa och Föregående bok öppnar böckerna som biblioteket visade, i dess "
-"ordning, i stället för mappens."
 
 #
 # File: src/ui.py, line: 93
 msgid "_Keep transformation"
 msgstr "Behåll transf_ormation"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr ""
-"Behåller den för närvarande valda transformationen för de följande sidorna."
 
 #
 # File: src/ui.py, line: 95
@@ -3401,12 +3299,6 @@ msgstr "S_tarta bildspel"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "Förstorings_glas"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr "Sträck ut bilder för att passa skärmen, beroende på zoomläge."
-
-msgid "Cut off the plain margins around each page."
-msgstr "Beskär de enfärgade marginalerna runt varje sida."
 
 #
 # File: src/ui.py, line: 101
@@ -3427,12 +3319,6 @@ msgstr "H_öjdanpassningsläge"
 # File: src/ui.py, line: 103
 msgid "Fit _size mode"
 msgstr "Passa _storleksläge"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "Fit to size mode"
-msgstr "Anpassa till storleksläge"
 
 #
 # File: src/ui.py, line: 107
@@ -3468,14 +3354,17 @@ msgstr "_Öppna…"
 msgid "_Edit archive"
 msgstr "_Redigera arkiv"
 
-msgid "Opens the archive editor."
-msgstr "Öppnar arkivredigeraren."
-
 msgid "Enha_nce image"
 msgstr "_Förbättra bild"
 
 msgid "_Library"
 msgstr "Bib_liotek"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4416,6 +4305,128 @@ msgstr "_Inkludera"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "Kopierar den aktuella sidan till Urklipp."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "Kopierar den sida som menyn öppnades över till Urklipp."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "Tar bort aktuell fil eller arkiv från disken."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "Visar den öppna filen i filhanteraren."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "Döper om den sida som menyn öppnades över."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "Roterar bilden i dess fil så som sidan visas roterad, utan förlust. "
+#~ "Endast JPEG-bilder. I ett arkiv skrivs ändringen när arkivet sparas."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "Tar bort sidan som menyn öppnades över ur boken. Arkivet på disken ändras "
+#~ "inte förrän det sparas."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr "Tar bort bokmärket för den sida som menyn öppnades över."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr "Avmarkerar alla sidor som valts med CTRL och ett klick."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "Hämtar tillbaka den sida som senast togs bort ur boken."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "Ångrar alla ändringar av sidorna som kan ångras."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr "Tar bort sidan som den senaste ångringen hämtade tillbaka igen."
+
+#~ msgid "Go to page…"
+#~ msgstr "Gå till sida…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "Uppdaterar de för tillfället öppnade filerna eller arkivet."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "Stänger alla öppna filer."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr ""
+#~ "Avslutar, och öppnar den här boken på den här sidan vid nästa start."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "Skriver ändringarna av sidorna till arkivet."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "Sparar den sida som menyn öppnades över."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr ""
+#~ "Flyttar filen, eller arkivet som sidan finns i, till en annan katalog."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "Fullskärmsläge"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr "Hoppar över den här sidan vid bläddring. Boken ändras inte."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "Visar den här sidan ensam i dubbelsidesläge. Sidorna efter den paras ihop "
+#~ "på nytt."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr ""
+#~ "Visar den här sidan som bokens omslag i biblioteket. Boken ändras inte."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "Invertera smart rullningsriktning."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr ""
+#~ "Nästa och Föregående bok öppnar mappens böcker i slumpmässig ordning."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "Nästa och Föregående bok öppnar böckerna som biblioteket visade, i dess "
+#~ "ordning, i stället för mappens."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr ""
+#~ "Behåller den för närvarande valda transformationen för de följande "
+#~ "sidorna."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr "Sträck ut bilder för att passa skärmen, beroende på zoomläge."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "Beskär de enfärgade marginalerna runt varje sida."
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+#~ msgid "Fit to size mode"
+#~ msgstr "Anpassa till storleksläge"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "Öppnar arkivredigeraren."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

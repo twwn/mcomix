@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -2980,35 +2980,11 @@ msgstr ""
 msgid "_Copy"
 msgstr "_Αντιγραφή"
 
-msgid "Copies the current page to clipboard."
-msgstr "Αντιγράφει την τρέχουσα σελίδα στο πρόχειρο."
-
 msgid "_Copy page"
 msgstr "_Αντιγραφή σελίδας"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "Αντιγράφει στο πρόχειρο τη σελίδα πάνω από την οποία άνοιξε το μενού."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "Διαγράφει το τρέχον αρχείο από τον δίσκο."
-
-msgid "Shows the open file in the file manager."
-msgstr "Εμφανίζει το ανοιχτό αρχείο στον διαχειριστή αρχείων."
-
-msgid "Renames the page the menu was opened over."
-msgstr "Μετονομάζει τη σελίδα πάνω από την οποία άνοιξε το μενού."
-
 msgid "Save rotation to _file"
 msgstr "Αποθήκευση περ_ιστροφής στο αρχείο"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"Περιστρέφει την εικόνα στο αρχείο της όπως εμφανίζεται περιστραμμένη η "
-"σελίδα, χωρίς απώλειες. Μόνο εικόνες JPEG. Σε συμπιεσμένο αρχείο, η αλλαγή "
-"γράφεται όταν αποθηκευτεί."
 
 msgid "Rename arc_hive…"
 msgstr "Μετονομασία αρχείο_υ…"
@@ -3025,35 +3001,11 @@ msgstr "Νέα συσκευασία ως _ZIP…"
 msgid "_Delete page"
 msgstr "_Διαγραφή σελίδας"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"Αφαιρεί από το βιβλίο τη σελίδα πάνω στην οποία άνοιξε το μενού. Το αρχείο "
-"στον δίσκο δεν αλλάζει μέχρι να αποθηκευτεί."
-
 msgid "_Remove bookmark"
 msgstr "Α_φαίρεση σελιδοδείκτη"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr ""
-"Αφαιρεί τον σελιδοδείκτη της σελίδας πάνω από την οποία άνοιξε το μενού."
-
 msgid "Pu_t back pages picked out"
 msgstr "Ακ_ύρωση επιλογής σελίδων"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr ""
-"Ακυρώνει την επιλογή όλων των σελίδων που επιλέχθηκαν με CTRL και κλικ."
-
-msgid "Takes back the last page removed from the book."
-msgstr "Επαναφέρει την τελευταία σελίδα που αφαιρέθηκε από το βιβλίο."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "Αναιρεί όλες τις αλλαγές στις σελίδες που μπορούν να αναιρεθούν."
-
-msgid "Removes again the page the last undo brought back."
-msgstr "Αφαιρεί ξανά τη σελίδα που επανέφερε η τελευταία αναίρεση."
 
 #
 # File: src/ui.py, line: 34
@@ -3100,15 +3052,8 @@ msgstr "Τυ_χαίο βιβλίο"
 msgid "_Go to page…"
 msgstr "_Μετάβαση σε σελίδα…"
 
-#
-msgid "Go to page…"
-msgstr "Μετάβαση σε σελίδα…"
-
 msgid "Re_fresh"
 msgstr "_Ανανέωση"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "Φορτώνει ξανά τα ανοιχτά αρχεία."
 
 msgid "Next _book"
 msgstr "Επόμενο _βιβλίο"
@@ -3133,9 +3078,6 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "_Κλείσιμο"
 
-msgid "Closes all opened files."
-msgstr "Κλείνει όλα τα ανοιχτά αρχεία."
-
 #
 # File: src/ui.py, line: 50
 msgid "_Quit"
@@ -3143,11 +3085,6 @@ msgstr "_Έξοδος"
 
 msgid "Quit and r_esume later"
 msgstr "Έξοδος και _συνέχιση αργότερα"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr ""
-"Τερματίζει και ανοίγει αυτό το βιβλίο σε αυτή τη σελίδα στην επόμενη "
-"εκκίνηση."
 
 msgid "_Rotate 90° clockwise"
 msgstr "_Περιστροφή 90° δεξιόστροφα"
@@ -3174,14 +3111,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "Απ_οθήκευση"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "Γράφει τις αλλαγές των σελίδων στο αρχείο."
-
 msgid "Save page _as…"
 msgstr "Αποθήκευση σελίδας _ως…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "Αποθηκεύει τη σελίδα πάνω από την οποία άνοιξε το μενού."
 
 #
 msgid "_Zoom"
@@ -3213,11 +3144,6 @@ msgstr "Άνοιγμα _με"
 
 msgid "Mo_ve to"
 msgstr "Με_τακίνηση σε"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr ""
-"Μετακινεί το αρχείο, ή τη συλλογή στην οποία βρίσκεται η σελίδα, σε άλλον "
-"κατάλογο."
 
 msgid "_Move to"
 msgstr "Με_τακίνηση σε"
@@ -3261,9 +3187,6 @@ msgstr "…όταν το ύψος ξεπερνά το πλάτος"
 msgid "_Fullscreen"
 msgstr "_Πλήρης οθόνη"
 
-msgid "Fullscreen mode"
-msgstr "Λειτουργία πλήρους οθόνης"
-
 #
 # File: src/ui.py, line: 77
 msgid "_Double page mode"
@@ -3271,24 +3194,6 @@ msgstr "Προβολή _διπλής σελίδας"
 
 msgid "_Title page alone"
 msgstr "Σελίδα _τίτλου μόνη"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr ""
-"Παραλείπει αυτή τη σελίδα κατά το γύρισμα των σελίδων. Το βιβλίο δεν αλλάζει."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"Εμφανίζει αυτή τη σελίδα μόνη της στην προβολή διπλής σελίδας. Οι επόμενες "
-"σελίδες ζευγαρώνουν εκ νέου."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr ""
-"Εμφανίζει αυτή τη σελίδα ως εξώφυλλο του βιβλίου στη βιβλιοθήκη. Το βιβλίο "
-"δεν αλλάζει."
 
 #
 # File: src/ui.py, line: 79
@@ -3328,34 +3233,16 @@ msgstr "Προβολή _Magna"
 msgid "_Continuous mode"
 msgstr "_Συνεχής προβολή"
 
-msgid "Invert smart scrolling direction."
-msgstr "Αντιστρέφει την κατεύθυνση της έξυπνης κύλισης."
-
 msgid "_Shuffle books"
 msgstr "_Ανακάτεμα βιβλίων"
 
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr ""
-"Το Επόμενο και το Προηγούμενο βιβλίο ανοίγουν τα βιβλία του φακέλου με "
-"τυχαία σειρά."
-
 msgid "Books in library o_rder"
 msgstr "Βιβλία με τη σει_ρά της βιβλιοθήκης"
-
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"Το Επόμενο και το Προηγούμενο βιβλίο ανοίγουν τα βιβλία που έδειχνε η "
-"βιβλιοθήκη, με τη σειρά της, αντί για εκείνα του φακέλου."
 
 #
 # File: src/ui.py, line: 93
 msgid "_Keep transformation"
 msgstr "_Διατήρηση μετατροπής"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr "Διατηρεί τον επιλεγμένο μετασχηματισμό για τις επόμενες σελίδες."
 
 #
 # File: src/preferences.py, line: 279
@@ -3366,13 +3253,6 @@ msgstr "_Έναρξη προβολής εναλλαγής"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "Μεγενθυτικοί _φακοί"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr ""
-"Τεντώνει τις εικόνες στο μέγεθος της οθόνης, ανάλογα με τη λειτουργία ζουμ."
-
-msgid "Cut off the plain margins around each page."
-msgstr "Περικόπτει τα κενά περιθώρια γύρω από κάθε σελίδα."
 
 #
 # File: src/ui.py, line: 101
@@ -3393,10 +3273,6 @@ msgstr "Προσαρμοζμένη κατά _ύψος προβολή"
 # File: src/ui.py, line: 103
 msgid "Fit _size mode"
 msgstr "Λειτουργία προσαρμογής στο _μέγεθος"
-
-#
-msgid "Fit to size mode"
-msgstr "Λειτουργία προσαρμογής στο μέγεθος"
 
 #
 # File: src/ui.py, line: 107
@@ -3431,14 +3307,17 @@ msgstr "_Άνοιγμα…"
 msgid "_Edit archive"
 msgstr "_Επεξεργασία αρχείου"
 
-msgid "Opens the archive editor."
-msgstr "Ανοίγει τον επεξεργαστή αρχείου."
-
 msgid "Enha_nce image"
 msgstr "Βελτίωση _εικόνας"
 
 msgid "_Library"
 msgstr "_Βιβλιοθήκη"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4381,6 +4260,137 @@ msgstr "Συ_μπερίληψη"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "Αντιγράφει την τρέχουσα σελίδα στο πρόχειρο."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr ""
+#~ "Αντιγράφει στο πρόχειρο τη σελίδα πάνω από την οποία άνοιξε το μενού."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "Διαγράφει το τρέχον αρχείο από τον δίσκο."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "Εμφανίζει το ανοιχτό αρχείο στον διαχειριστή αρχείων."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "Μετονομάζει τη σελίδα πάνω από την οποία άνοιξε το μενού."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "Περιστρέφει την εικόνα στο αρχείο της όπως εμφανίζεται περιστραμμένη η "
+#~ "σελίδα, χωρίς απώλειες. Μόνο εικόνες JPEG. Σε συμπιεσμένο αρχείο, η "
+#~ "αλλαγή γράφεται όταν αποθηκευτεί."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "Αφαιρεί από το βιβλίο τη σελίδα πάνω στην οποία άνοιξε το μενού. Το "
+#~ "αρχείο στον δίσκο δεν αλλάζει μέχρι να αποθηκευτεί."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr ""
+#~ "Αφαιρεί τον σελιδοδείκτη της σελίδας πάνω από την οποία άνοιξε το μενού."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr ""
+#~ "Ακυρώνει την επιλογή όλων των σελίδων που επιλέχθηκαν με CTRL και κλικ."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "Επαναφέρει την τελευταία σελίδα που αφαιρέθηκε από το βιβλίο."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "Αναιρεί όλες τις αλλαγές στις σελίδες που μπορούν να αναιρεθούν."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr "Αφαιρεί ξανά τη σελίδα που επανέφερε η τελευταία αναίρεση."
+
+#
+#~ msgid "Go to page…"
+#~ msgstr "Μετάβαση σε σελίδα…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "Φορτώνει ξανά τα ανοιχτά αρχεία."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "Κλείνει όλα τα ανοιχτά αρχεία."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr ""
+#~ "Τερματίζει και ανοίγει αυτό το βιβλίο σε αυτή τη σελίδα στην επόμενη "
+#~ "εκκίνηση."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "Γράφει τις αλλαγές των σελίδων στο αρχείο."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "Αποθηκεύει τη σελίδα πάνω από την οποία άνοιξε το μενού."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr ""
+#~ "Μετακινεί το αρχείο, ή τη συλλογή στην οποία βρίσκεται η σελίδα, σε άλλον "
+#~ "κατάλογο."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "Λειτουργία πλήρους οθόνης"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr ""
+#~ "Παραλείπει αυτή τη σελίδα κατά το γύρισμα των σελίδων. Το βιβλίο δεν "
+#~ "αλλάζει."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "Εμφανίζει αυτή τη σελίδα μόνη της στην προβολή διπλής σελίδας. Οι "
+#~ "επόμενες σελίδες ζευγαρώνουν εκ νέου."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr ""
+#~ "Εμφανίζει αυτή τη σελίδα ως εξώφυλλο του βιβλίου στη βιβλιοθήκη. Το "
+#~ "βιβλίο δεν αλλάζει."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "Αντιστρέφει την κατεύθυνση της έξυπνης κύλισης."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr ""
+#~ "Το Επόμενο και το Προηγούμενο βιβλίο ανοίγουν τα βιβλία του φακέλου με "
+#~ "τυχαία σειρά."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "Το Επόμενο και το Προηγούμενο βιβλίο ανοίγουν τα βιβλία που έδειχνε η "
+#~ "βιβλιοθήκη, με τη σειρά της, αντί για εκείνα του φακέλου."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr "Διατηρεί τον επιλεγμένο μετασχηματισμό για τις επόμενες σελίδες."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr ""
+#~ "Τεντώνει τις εικόνες στο μέγεθος της οθόνης, ανάλογα με τη λειτουργία "
+#~ "ζουμ."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "Περικόπτει τα κενά περιθώρια γύρω από κάθε σελίδα."
+
+#
+#~ msgid "Fit to size mode"
+#~ msgstr "Λειτουργία προσαρμογής στο μέγεθος"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "Ανοίγει τον επεξεργαστή αρχείου."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

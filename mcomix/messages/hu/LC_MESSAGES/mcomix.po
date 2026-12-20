@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -2653,35 +2653,11 @@ msgstr "! Nem sikerült menteni a(z) „%(thumbpath)s” bélyegképet: %(error)
 msgid "_Copy"
 msgstr "Má_solás"
 
-msgid "Copies the current page to clipboard."
-msgstr "A jelenlegi oldalt a vágólapra másolja."
-
 msgid "_Copy page"
 msgstr "_Oldal másolása"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "A vágólapra másolja azt az oldalt, amely fölött a menü megnyílt."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "Törli a lemezről a jelenlegi fájlt vagy archívumot."
-
-msgid "Shows the open file in the file manager."
-msgstr "Megjeleníti a megnyitott fájlt a fájlkezelőben."
-
-msgid "Renames the page the menu was opened over."
-msgstr "Átnevezi azt az oldalt, amely fölött a menü megnyílt."
-
 msgid "Save rotation to _file"
 msgstr "Forgatás mentése a _fájlba"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"Veszteség nélkül elforgatja a képet a fájljában úgy, ahogy az oldal "
-"elforgatva látszik. Csak JPEG képek. Archívumban a változás az archívum "
-"mentésekor íródik ki."
 
 msgid "Rename arc_hive…"
 msgstr "A_rchívum átnevezése…"
@@ -2698,36 +2674,11 @@ msgstr "Újracsomagolás _ZIP-ként…"
 msgid "_Delete page"
 msgstr "Ol_dal törlése"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"Eltávolítja a könyvből azt az oldalt, amely fölött a menü megnyílt. A "
-"lemezen lévő archívum a mentésig nem változik."
-
 msgid "_Remove bookmark"
 msgstr "K_önyvjelző eltávolítása"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr ""
-"Eltávolítja annak az oldalnak a könyvjelzőjét, amely fölött a menü megnyílt."
-
 msgid "Pu_t back pages picked out"
 msgstr "Oldalak k_ijelölésének megszüntetése"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr ""
-"Megszünteti a CTRL-lal és kattintással kijelölt összes oldal kijelölését."
-
-msgid "Takes back the last page removed from the book."
-msgstr "Visszahozza a könyvből utoljára eltávolított oldalt."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "Visszavonja az oldalak minden visszavonható módosítását."
-
-msgid "Removes again the page the last undo brought back."
-msgstr ""
-"Ismét eltávolítja azt az oldalt, amelyet az utolsó visszavonás hozott vissza."
 
 msgid "_Next page"
 msgstr "_Következő oldal"
@@ -2765,14 +2716,8 @@ msgstr "Véletlen kön_yv"
 msgid "_Go to page…"
 msgstr "_Ugrás oldalra…"
 
-msgid "Go to page…"
-msgstr "Ugrás oldalra…"
-
 msgid "Re_fresh"
 msgstr "_Frissítés"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "Újratölti a megnyitott fájlokat vagy archívumot."
 
 msgid "Next _book"
 msgstr "K_övetkező könyv"
@@ -2795,18 +2740,11 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "_Bezárás"
 
-msgid "Closes all opened files."
-msgstr "Bezárja az összes megnyitott fájlt."
-
 msgid "_Quit"
 msgstr "Kil_épés"
 
 msgid "Quit and r_esume later"
 msgstr "_Kilépés és folytatás később"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr ""
-"Kilép, és a következő indításkor ezt a könyvet ezen az oldalon nyitja meg."
 
 msgid "_Rotate 90° clockwise"
 msgstr "A kép elfo_rgatása 90 fokkal"
@@ -2827,14 +2765,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "M_entés"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "Az oldalak módosításait beírja az archívumba."
-
 msgid "Save page _as…"
 msgstr "Oldal men_tése másként…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "Elmenti azt az oldalt, amely fölött a menü megnyílt."
 
 msgid "_Zoom"
 msgstr "_Nagyítás"
@@ -2859,11 +2791,6 @@ msgstr "Megnyitás e_zzel"
 
 msgid "Mo_ve to"
 msgstr "_Áthelyezés ide"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr ""
-"Áthelyezi a fájlt, vagy az archívumot, amelyben az oldal van, egy másik "
-"mappába."
 
 msgid "_Move to"
 msgstr "_Áthelyezés ide"
@@ -2898,31 +2825,11 @@ msgstr "…ha a magasság meghaladja a szélességet"
 msgid "_Fullscreen"
 msgstr "_Teljes képernyő"
 
-msgid "Fullscreen mode"
-msgstr "Teljes képernyős mód"
-
 msgid "_Double page mode"
 msgstr "_Dupla lapos mód"
 
 msgid "_Title page alone"
 msgstr "_Címoldal külön"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr "Lapozáskor kihagyja ezt az oldalt. A könyv nem változik."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"Dupla lapos módban egyedül jeleníti meg ezt az oldalt. Az utána következő "
-"oldalak újra párba állnak."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr ""
-"Ezt az oldalt mutatja a könyv borítójaként a könyvtárban. A könyv nem "
-"változik."
 
 msgid "_Toolbar"
 msgstr "_Eszköztár"
@@ -2948,44 +2855,20 @@ msgstr "_Manga mód"
 msgid "_Continuous mode"
 msgstr "_Folyamatos mód"
 
-msgid "Invert smart scrolling direction."
-msgstr "Megfordítja az intelligens görgetés irányát."
-
 msgid "_Shuffle books"
 msgstr "Könyvek _véletlen sorrendben"
-
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr ""
-"A Következő és az Előző könyv véletlen sorrendben nyitja meg a mappa "
-"könyveit."
 
 msgid "Books in library o_rder"
 msgstr "Könyvek a könyvtár so_rrendjében"
 
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"A Következő és az Előző könyv a könyvtár által mutatott könyveket nyitja "
-"meg, annak sorrendjében, a mappa könyvei helyett."
-
 msgid "_Keep transformation"
 msgstr "Á_talakítás megtartása"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr "Megtartja a kiválasztott átalakítást a további oldalakhoz."
 
 msgid "Start slid_eshow"
 msgstr "Dia_vetítés indítása"
 
 msgid "Magnifying _lens"
 msgstr "N_agyító"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr "A képeket a képernyő méretéhez nyújtja a nagyítási mód szerint."
-
-msgid "Cut off the plain margins around each page."
-msgstr "Levágja az egyszínű margókat minden oldal körül."
 
 msgid "_Best fit mode"
 msgstr "_Legjobb illeszkedés"
@@ -2998,9 +2881,6 @@ msgstr "Magasság_hoz igazítás"
 
 msgid "Fit _size mode"
 msgstr "Mérethez _igazítás módja"
-
-msgid "Fit to size mode"
-msgstr "Mérethez igazítás módja"
 
 msgid "M_anual zoom mode"
 msgstr "Ké_zi nagyítás"
@@ -3026,14 +2906,17 @@ msgstr "_Megnyitás…"
 msgid "_Edit archive"
 msgstr "_Arhívum szerkesztése"
 
-msgid "Opens the archive editor."
-msgstr "Megnyitja az archívumszerkesztőt."
-
 msgid "Enha_nce image"
 msgstr "Kép _javítása"
 
 msgid "_Library"
 msgstr "Köny_vtár"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3921,6 +3804,132 @@ msgstr "_Visszavétel"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "A jelenlegi oldalt a vágólapra másolja."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "A vágólapra másolja azt az oldalt, amely fölött a menü megnyílt."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "Törli a lemezről a jelenlegi fájlt vagy archívumot."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "Megjeleníti a megnyitott fájlt a fájlkezelőben."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "Átnevezi azt az oldalt, amely fölött a menü megnyílt."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "Veszteség nélkül elforgatja a képet a fájljában úgy, ahogy az oldal "
+#~ "elforgatva látszik. Csak JPEG képek. Archívumban a változás az archívum "
+#~ "mentésekor íródik ki."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "Eltávolítja a könyvből azt az oldalt, amely fölött a menü megnyílt. A "
+#~ "lemezen lévő archívum a mentésig nem változik."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr ""
+#~ "Eltávolítja annak az oldalnak a könyvjelzőjét, amely fölött a menü "
+#~ "megnyílt."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr ""
+#~ "Megszünteti a CTRL-lal és kattintással kijelölt összes oldal kijelölését."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "Visszahozza a könyvből utoljára eltávolított oldalt."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "Visszavonja az oldalak minden visszavonható módosítását."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr ""
+#~ "Ismét eltávolítja azt az oldalt, amelyet az utolsó visszavonás hozott "
+#~ "vissza."
+
+#~ msgid "Go to page…"
+#~ msgstr "Ugrás oldalra…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "Újratölti a megnyitott fájlokat vagy archívumot."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "Bezárja az összes megnyitott fájlt."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr ""
+#~ "Kilép, és a következő indításkor ezt a könyvet ezen az oldalon nyitja meg."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "Az oldalak módosításait beírja az archívumba."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "Elmenti azt az oldalt, amely fölött a menü megnyílt."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr ""
+#~ "Áthelyezi a fájlt, vagy az archívumot, amelyben az oldal van, egy másik "
+#~ "mappába."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "Teljes képernyős mód"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr "Lapozáskor kihagyja ezt az oldalt. A könyv nem változik."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "Dupla lapos módban egyedül jeleníti meg ezt az oldalt. Az utána következő "
+#~ "oldalak újra párba állnak."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr ""
+#~ "Ezt az oldalt mutatja a könyv borítójaként a könyvtárban. A könyv nem "
+#~ "változik."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "Megfordítja az intelligens görgetés irányát."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr ""
+#~ "A Következő és az Előző könyv véletlen sorrendben nyitja meg a mappa "
+#~ "könyveit."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "A Következő és az Előző könyv a könyvtár által mutatott könyveket nyitja "
+#~ "meg, annak sorrendjében, a mappa könyvei helyett."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr "Megtartja a kiválasztott átalakítást a további oldalakhoz."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr "A képeket a képernyő méretéhez nyújtja a nagyítási mód szerint."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "Levágja az egyszínű margókat minden oldal körül."
+
+#~ msgid "Fit to size mode"
+#~ msgstr "Mérethez igazítás módja"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "Megnyitja az archívumszerkesztőt."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

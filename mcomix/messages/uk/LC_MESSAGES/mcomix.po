@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -2655,35 +2655,11 @@ msgstr "! Не вдалося зберегти мініатюру \"%(thumbpath)
 msgid "_Copy"
 msgstr "_Копіювати"
 
-msgid "Copies the current page to clipboard."
-msgstr "Копіює поточну сторінку до буфера обміну."
-
 msgid "_Copy page"
 msgstr "К_опіювати сторінку"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "Копіює до буфера обміну сторінку, над якою було відкрито меню."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "Видаляє поточний файл або архів з диска."
-
-msgid "Shows the open file in the file manager."
-msgstr "Показує відкритий файл у файловому менеджері."
-
-msgid "Renames the page the menu was opened over."
-msgstr "Перейменовує сторінку, над якою було відкрито меню."
-
 msgid "Save rotation to _file"
 msgstr "Зберегти поворот у _файл"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"Обертає зображення в його файлі так, як сторінку показано оберненою, без "
-"втрат. Лише зображення JPEG. В архіві зміна записується під час збереження "
-"архіву."
 
 msgid "Rename arc_hive…"
 msgstr "Переймен_увати архів…"
@@ -2700,33 +2676,11 @@ msgstr "Перепакувати в _ZIP…"
 msgid "_Delete page"
 msgstr "В_илучити сторінку"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"Вилучає з книги сторінку, над якою було відкрито меню. Архів на диску не "
-"змінюється, доки його не збережено."
-
 msgid "_Remove bookmark"
 msgstr "Ви_лучити закладку"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr "Вилучає закладку сторінки, над якою було відкрито меню."
-
 msgid "Pu_t back pages picked out"
 msgstr "Зня_ти вибір сторінок"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr "Знімає вибір з усіх сторінок, вибраних з CTRL і клацанням."
-
-msgid "Takes back the last page removed from the book."
-msgstr "Повертає останню вилучену з книги сторінку."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "Скасовує всі зміни сторінок, які можна скасувати."
-
-msgid "Removes again the page the last undo brought back."
-msgstr "Знову вилучає сторінку, яку повернуло останнє скасування."
 
 msgid "_Next page"
 msgstr "_Наступна сторінка"
@@ -2764,14 +2718,8 @@ msgstr "Вип_адкова книжка"
 msgid "_Go to page…"
 msgstr "Перейти _до сторінки…"
 
-msgid "Go to page…"
-msgstr "Перейти до сторінки…"
-
 msgid "Re_fresh"
 msgstr "_Оновити"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "Перезавантажує відкриті файли або архів."
 
 msgid "Next _book"
 msgstr "Наступна _книжка"
@@ -2794,19 +2742,11 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "З_акрити"
 
-msgid "Closes all opened files."
-msgstr "Закриває всі відкриті файли."
-
 msgid "_Quit"
 msgstr "Ви_хід"
 
 msgid "Quit and r_esume later"
 msgstr "_Вийти й продовжити пізніше"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr ""
-"Завершує роботу і під час наступного запуску відкриває цю книжку на цій "
-"сторінці."
 
 msgid "_Rotate 90° clockwise"
 msgstr "Обернути на 90° _за годинниковою стрілкою"
@@ -2827,14 +2767,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_Зберегти"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "Записує зміни сторінок до архіву."
-
 msgid "Save page _as…"
 msgstr "Зберегти сторінку _як…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "Зберігає сторінку, над якою було відкрито меню."
 
 msgid "_Zoom"
 msgstr "Масш_таб"
@@ -2859,10 +2793,6 @@ msgstr "Від_крити за допомогою"
 
 msgid "Mo_ve to"
 msgstr "П_еремістити до"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr ""
-"Переміщує файл, або архів, у якому міститься сторінка, до іншого каталогу."
 
 msgid "_Move to"
 msgstr "П_еремістити до"
@@ -2897,30 +2827,11 @@ msgstr "…коли висота перевищує ширину"
 msgid "_Fullscreen"
 msgstr "Повно_екранний режим"
 
-msgid "Fullscreen mode"
-msgstr "Повноекранний режим"
-
 msgid "_Double page mode"
 msgstr "_Двосторінковий режим"
 
 msgid "_Title page alone"
 msgstr "Титульна сторінка _окремо"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr "Пропускає цю сторінку під час гортання. Книга не змінюється."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"Показує цю сторінку окремо у двосторінковому режимі. Наступні сторінки "
-"об'єднуються в пари заново."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr ""
-"Показує цю сторінку як обкладинку книги в бібліотеці. Книга не змінюється."
 
 msgid "_Toolbar"
 msgstr "_Панелі"
@@ -2946,43 +2857,20 @@ msgstr "Режим _манги"
 msgid "_Continuous mode"
 msgstr "_Неперервний режим"
 
-msgid "Invert smart scrolling direction."
-msgstr "Обертає напрямок розумного прокручування."
-
 msgid "_Shuffle books"
 msgstr "Пере_мішати книжки"
-
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr ""
-"Наступна і Попередня книжка відкривають книжки теки у випадковому порядку."
 
 msgid "Books in library o_rder"
 msgstr "Книжки в порядку _бібліотеки"
 
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"Наступна й Попередня книжка відкривають книжки, які показувала бібліотека, у "
-"її порядку, а не книжки теки."
-
 msgid "_Keep transformation"
 msgstr "З_берегти перетворення"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr "Зберігає вибране перетворення для наступних сторінок."
 
 msgid "Start slid_eshow"
 msgstr "Почати _слайдшоу"
 
 msgid "Magnifying _lens"
 msgstr "_Збільшуюче скло"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr "Розтягує зображення до розміру екрана залежно від режиму масштабу."
-
-msgid "Cut off the plain margins around each page."
-msgstr "Обрізає однотонні поля навколо кожної сторінки."
 
 msgid "_Best fit mode"
 msgstr "_Найкращій масштаб"
@@ -2995,9 +2883,6 @@ msgstr "Пришалтувати за _висотою"
 
 msgid "Fit _size mode"
 msgstr "Режим припасування _розміру"
-
-msgid "Fit to size mode"
-msgstr "Режим припасування до розміру"
 
 msgid "M_anual zoom mode"
 msgstr "Р_учне масштабування"
@@ -3023,14 +2908,17 @@ msgstr "Ві_дкрити…"
 msgid "_Edit archive"
 msgstr "_Редагувати архів"
 
-msgid "Opens the archive editor."
-msgstr "Відкриває редактор архіву."
-
 msgid "Enha_nce image"
 msgstr "По_кращити зображення"
 
 msgid "_Library"
 msgstr "_Бібліотека"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3932,6 +3820,125 @@ msgstr "_Урахувати"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "Копіює поточну сторінку до буфера обміну."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "Копіює до буфера обміну сторінку, над якою було відкрито меню."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "Видаляє поточний файл або архів з диска."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "Показує відкритий файл у файловому менеджері."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "Перейменовує сторінку, над якою було відкрито меню."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "Обертає зображення в його файлі так, як сторінку показано оберненою, без "
+#~ "втрат. Лише зображення JPEG. В архіві зміна записується під час "
+#~ "збереження архіву."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "Вилучає з книги сторінку, над якою було відкрито меню. Архів на диску не "
+#~ "змінюється, доки його не збережено."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr "Вилучає закладку сторінки, над якою було відкрито меню."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr "Знімає вибір з усіх сторінок, вибраних з CTRL і клацанням."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "Повертає останню вилучену з книги сторінку."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "Скасовує всі зміни сторінок, які можна скасувати."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr "Знову вилучає сторінку, яку повернуло останнє скасування."
+
+#~ msgid "Go to page…"
+#~ msgstr "Перейти до сторінки…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "Перезавантажує відкриті файли або архів."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "Закриває всі відкриті файли."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr ""
+#~ "Завершує роботу і під час наступного запуску відкриває цю книжку на цій "
+#~ "сторінці."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "Записує зміни сторінок до архіву."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "Зберігає сторінку, над якою було відкрито меню."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr ""
+#~ "Переміщує файл, або архів, у якому міститься сторінка, до іншого каталогу."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "Повноекранний режим"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr "Пропускає цю сторінку під час гортання. Книга не змінюється."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "Показує цю сторінку окремо у двосторінковому режимі. Наступні сторінки "
+#~ "об'єднуються в пари заново."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr ""
+#~ "Показує цю сторінку як обкладинку книги в бібліотеці. Книга не змінюється."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "Обертає напрямок розумного прокручування."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr ""
+#~ "Наступна і Попередня книжка відкривають книжки теки у випадковому порядку."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "Наступна й Попередня книжка відкривають книжки, які показувала "
+#~ "бібліотека, у її порядку, а не книжки теки."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr "Зберігає вибране перетворення для наступних сторінок."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr "Розтягує зображення до розміру екрана залежно від режиму масштабу."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "Обрізає однотонні поля навколо кожної сторінки."
+
+#~ msgid "Fit to size mode"
+#~ msgstr "Режим припасування до розміру"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "Відкриває редактор архіву."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

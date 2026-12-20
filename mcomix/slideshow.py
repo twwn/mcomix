@@ -102,7 +102,7 @@ class Slideshow:
         """
         button = self._window.uimanager.slideshow_button
         cast(Gtk.Image, button.get_child()).set_from_icon_name(icon_name)
-        button.set_tooltip_text(tooltip)
+        self._window.uimanager.set_tool_text('slideshow', tooltip)
 
     def stop(self) -> None:
         """End a running slideshow, as its toggle does."""

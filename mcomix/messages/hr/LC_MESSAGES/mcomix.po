@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -3028,34 +3028,11 @@ msgstr "! Nije moguće spremiti sličicu „%(thumbpath)s”: %(error)s"
 msgid "_Copy"
 msgstr "_Kopiraj"
 
-msgid "Copies the current page to clipboard."
-msgstr "Kopira trenutnu stranicu u međuspremnik."
-
 msgid "_Copy page"
 msgstr "Kopir_aj stranicu"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "Kopira u međuspremnik stranicu nad kojom je izbornik otvoren."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "Briše trenutnu datoteku ili arhivu s diska."
-
-msgid "Shows the open file in the file manager."
-msgstr "Prikazuje otvorenu datoteku u pregledniku datoteka."
-
-msgid "Renames the page the menu was opened over."
-msgstr "Preimenuje stranicu nad kojom je izbornik otvoren."
-
 msgid "Save rotation to _file"
 msgstr "Spremi okretan_je u datoteku"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"Okreće sliku u njezinoj datoteci kako je stranica prikazana okrenuta, bez "
-"gubitka. Samo JPEG slike. U arhivu se promjena zapisuje kad se arhiv spremi."
 
 msgid "Rename arc_hive…"
 msgstr "Preimenuj ar_hivu…"
@@ -3072,33 +3049,11 @@ msgstr "Ponovno pakiraj u _format ZIP…"
 msgid "_Delete page"
 msgstr "Izbri_ši stranicu"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"Uklanja iz knjige stranicu iznad koje je izbornik otvoren. Arhiv na disku ne "
-"mijenja se dok se ne spremi."
-
 msgid "_Remove bookmark"
 msgstr "_Makni oznaku"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr "Uklanja oznaku stranice nad kojom je izbornik otvoren."
-
 msgid "Pu_t back pages picked out"
 msgstr "Poništi o_dabir stranica"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr "Poništava odabir svih stranica odabranih s CTRL i klikom."
-
-msgid "Takes back the last page removed from the book."
-msgstr "Vraća posljednju stranicu uklonjenu iz knjige."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "Poništava sve promjene na stranicama koje se mogu poništiti."
-
-msgid "Removes again the page the last undo brought back."
-msgstr "Ponovno uklanja stranicu koju je posljednje poništavanje vratilo."
 
 #
 # File: src/ui.py, line: 34
@@ -3144,14 +3099,8 @@ msgstr "Nasumična knji_ga"
 msgid "_Go to page…"
 msgstr "_Idi na stranicu…"
 
-msgid "Go to page…"
-msgstr "Idi na stranicu…"
-
 msgid "Re_fresh"
 msgstr "Os_vježi"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "Ponovno učitava otvorene datoteke ili arhivu."
 
 msgid "Next _book"
 msgstr "Sljedeća _knjiga"
@@ -3176,9 +3125,6 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "_Zatvori"
 
-msgid "Closes all opened files."
-msgstr "Zatvara sve otvorene datoteke."
-
 #
 # File: src/ui.py, line: 50
 msgid "_Quit"
@@ -3186,9 +3132,6 @@ msgstr "Iz_laz"
 
 msgid "Quit and r_esume later"
 msgstr "Iz_ađi i nastavi kasnije"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr "Izlazi i pri sljedećem pokretanju otvara ovu knjigu na ovoj stranici."
 
 msgid "_Rotate 90° clockwise"
 msgstr "_Okreni za 90 stupnjeva u smjeru kazaljke na satu"
@@ -3215,14 +3158,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_Spremi"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "Zapisuje promjene stranica u arhiv."
-
 msgid "Save page _as…"
 msgstr "Spremi stranicu _kao…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "Sprema stranicu nad kojom je izbornik otvoren."
 
 msgid "_Zoom"
 msgstr "Uve_ćanje"
@@ -3255,10 +3192,6 @@ msgstr "Otvori pomo_ću"
 
 msgid "Mo_ve to"
 msgstr "_Premjesti u"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr ""
-"Premješta datoteku, ili arhivu u kojoj je stranica, u drugi direktorij."
 
 msgid "_Move to"
 msgstr "P_remjesti u"
@@ -3301,9 +3234,6 @@ msgstr "…kad visina premaši širinu"
 msgid "_Fullscreen"
 msgstr "_Preko cijelog zaslona"
 
-msgid "Fullscreen mode"
-msgstr "Način cijelog zaslona"
-
 #
 # File: src/ui.py, line: 77
 msgid "_Double page mode"
@@ -3311,23 +3241,6 @@ msgstr "Prikaz _dvostrukih stranica"
 
 msgid "_Title page alone"
 msgstr "_Naslovnica zasebno"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr "Preskače ovu stranicu pri listanju. Knjiga se ne mijenja."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"Prikazuje ovu stranicu samu u prikazu dvostrukih stranica. Stranice nakon "
-"nje sparuju se iznova."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr ""
-"Prikazuje ovu stranicu kao naslovnicu knjige u biblioteci. Knjiga se ne "
-"mijenja."
 
 #
 # File: src/ui.py, line: 79
@@ -3367,33 +3280,16 @@ msgstr "_Manga prikaz"
 msgid "_Continuous mode"
 msgstr "Nep_rekinuti prikaz"
 
-msgid "Invert smart scrolling direction."
-msgstr "Invertira smjer pametnog pomicanja."
-
 msgid "_Shuffle books"
 msgstr "_Nasumičan redoslijed knjiga"
 
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr ""
-"Sljedeća i Prethodna knjiga otvaraju knjige iz mape nasumičnim redoslijedom."
-
 msgid "Books in library o_rder"
 msgstr "Knjige redoslijedom _biblioteke"
-
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"Sljedeća i Prethodna knjiga otvaraju knjige koje je biblioteka prikazivala, "
-"njezinim redoslijedom, umjesto knjiga iz mape."
 
 #
 # File: src/ui.py, line: 93
 msgid "_Keep transformation"
 msgstr "_Zadrži transformaciju"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr "Zadržava odabranu transformaciju za sljedeće stranice."
 
 #
 # File: src/ui.py, line: 95
@@ -3404,12 +3300,6 @@ msgstr "P_okreni prezentaciju"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "Pov_ećalo"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr "Rasteže slike do veličine zaslona, ovisno o načinu uvećanja."
-
-msgid "Cut off the plain margins around each page."
-msgstr "Obrezuje prazne rubove oko svake stranice."
 
 #
 # File: src/ui.py, line: 101
@@ -3430,12 +3320,6 @@ msgstr "Prilagodi _visini"
 # File: src/ui.py, line: 103
 msgid "Fit _size mode"
 msgstr "N_ačin prilagodbe veličini"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "Fit to size mode"
-msgstr "Način prilagodbe veličini"
 
 #
 # File: src/ui.py, line: 107
@@ -3469,14 +3353,17 @@ msgstr "O_tvori…"
 msgid "_Edit archive"
 msgstr "_Uredi arhivu"
 
-msgid "Opens the archive editor."
-msgstr "Otvara uređivač arhive."
-
 msgid "Enha_nce image"
 msgstr "_Poboljšaj sliku"
 
 msgid "_Library"
 msgstr "_Biblioteka"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4436,6 +4323,129 @@ msgstr "U_ključi"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "Kopira trenutnu stranicu u međuspremnik."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "Kopira u međuspremnik stranicu nad kojom je izbornik otvoren."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "Briše trenutnu datoteku ili arhivu s diska."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "Prikazuje otvorenu datoteku u pregledniku datoteka."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "Preimenuje stranicu nad kojom je izbornik otvoren."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "Okreće sliku u njezinoj datoteci kako je stranica prikazana okrenuta, bez "
+#~ "gubitka. Samo JPEG slike. U arhivu se promjena zapisuje kad se arhiv "
+#~ "spremi."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "Uklanja iz knjige stranicu iznad koje je izbornik otvoren. Arhiv na disku "
+#~ "ne mijenja se dok se ne spremi."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr "Uklanja oznaku stranice nad kojom je izbornik otvoren."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr "Poništava odabir svih stranica odabranih s CTRL i klikom."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "Vraća posljednju stranicu uklonjenu iz knjige."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "Poništava sve promjene na stranicama koje se mogu poništiti."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr "Ponovno uklanja stranicu koju je posljednje poništavanje vratilo."
+
+#~ msgid "Go to page…"
+#~ msgstr "Idi na stranicu…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "Ponovno učitava otvorene datoteke ili arhivu."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "Zatvara sve otvorene datoteke."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr ""
+#~ "Izlazi i pri sljedećem pokretanju otvara ovu knjigu na ovoj stranici."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "Zapisuje promjene stranica u arhiv."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "Sprema stranicu nad kojom je izbornik otvoren."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr ""
+#~ "Premješta datoteku, ili arhivu u kojoj je stranica, u drugi direktorij."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "Način cijelog zaslona"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr "Preskače ovu stranicu pri listanju. Knjiga se ne mijenja."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "Prikazuje ovu stranicu samu u prikazu dvostrukih stranica. Stranice nakon "
+#~ "nje sparuju se iznova."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr ""
+#~ "Prikazuje ovu stranicu kao naslovnicu knjige u biblioteci. Knjiga se ne "
+#~ "mijenja."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "Invertira smjer pametnog pomicanja."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr ""
+#~ "Sljedeća i Prethodna knjiga otvaraju knjige iz mape nasumičnim "
+#~ "redoslijedom."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "Sljedeća i Prethodna knjiga otvaraju knjige koje je biblioteka "
+#~ "prikazivala, njezinim redoslijedom, umjesto knjiga iz mape."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr "Zadržava odabranu transformaciju za sljedeće stranice."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr "Rasteže slike do veličine zaslona, ovisno o načinu uvećanja."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "Obrezuje prazne rubove oko svake stranice."
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+#~ msgid "Fit to size mode"
+#~ msgstr "Način prilagodbe veličini"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "Otvara uređivač arhive."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

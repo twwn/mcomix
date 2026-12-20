@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -3009,35 +3009,11 @@ msgstr "! Tidak dapat menyimpan miniatur \"%(thumbpath)s\": %(error)s"
 msgid "_Copy"
 msgstr "_Salin"
 
-msgid "Copies the current page to clipboard."
-msgstr "Menyalin halaman saat ini ke papan klip."
-
 msgid "_Copy page"
 msgstr "_Salin halaman"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "Menyalin ke papan klip halaman tempat menu dibuka."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "Menghapus berkas atau arsip saat ini dari cakram."
-
-msgid "Shows the open file in the file manager."
-msgstr "Menampilkan berkas yang terbuka di manajer berkas."
-
-msgid "Renames the page the menu was opened over."
-msgstr "Mengganti nama halaman tempat menu dibuka."
-
 msgid "Save rotation to _file"
 msgstr "_Jadikan rotasi permanen di berkas"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"Memutar gambar di berkasnya sebagaimana halaman ditampilkan berputar, tanpa "
-"kehilangan kualitas. Hanya gambar JPEG. Dalam arsip, perubahan ditulis saat "
-"arsip disimpan."
 
 msgid "Rename arc_hive…"
 msgstr "Ganti nama _file arsip…"
@@ -3054,33 +3030,11 @@ msgstr "Kemas ulang sebagai _ZIP…"
 msgid "_Delete page"
 msgstr "Hapus _halaman"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"Menghapus halaman tempat menu dibuka dari buku. Arsip di diska tidak berubah "
-"sampai disimpan."
-
 msgid "_Remove bookmark"
 msgstr "Hapus book_mark"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr "Menghapus bookmark halaman tempat menu dibuka."
-
 msgid "Pu_t back pages picked out"
 msgstr "Lepaskan halaman _yang dipilih"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr "Membatalkan pilihan semua halaman yang dipilih dengan CTRL dan klik."
-
-msgid "Takes back the last page removed from the book."
-msgstr "Mengembalikan halaman terakhir yang dihapus dari buku."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "Membatalkan semua perubahan halaman yang dapat dibatalkan."
-
-msgid "Removes again the page the last undo brought back."
-msgstr "Menghapus lagi halaman yang dikembalikan oleh pembatalan terakhir."
 
 #
 # File: src/ui.py, line: 34
@@ -3126,14 +3080,8 @@ msgstr "Buku a_cak"
 msgid "_Go to page…"
 msgstr "_Ke halaman…"
 
-msgid "Go to page…"
-msgstr "Ke halaman…"
-
 msgid "Re_fresh"
 msgstr "Se_garkan"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "Memuat ulang berkas atau arsip yang terbuka."
 
 msgid "Next _book"
 msgstr "Buku b_erikutnya"
@@ -3158,9 +3106,6 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "Tutup berkas _ini"
 
-msgid "Closes all opened files."
-msgstr "Menutup semua berkas yang terbuka."
-
 #
 # File: src/ui.py, line: 50
 msgid "_Quit"
@@ -3168,9 +3113,6 @@ msgstr "Ke_luar"
 
 msgid "Quit and r_esume later"
 msgstr "_Keluar dan lanjutkan nanti"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr "Keluar, dan membuka buku ini di halaman ini saat mulai berikutnya."
 
 msgid "_Rotate 90° clockwise"
 msgstr "_Rotasi 90 derajat searah jarum jam"
@@ -3197,14 +3139,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_Simpan"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "Menulis perubahan halaman ke dalam arsip."
-
 msgid "Save page _as…"
 msgstr "Simp_an halaman sebagai…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "Menyimpan halaman tempat menu dibuka."
 
 msgid "_Zoom"
 msgstr "Perbesara_n"
@@ -3237,10 +3173,6 @@ msgstr "Buka _dengan"
 
 msgid "Mo_ve to"
 msgstr "Pi_ndahkan ke"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr ""
-"Memindahkan berkas, atau arsip tempat halaman berada, ke direktori lain."
 
 msgid "_Move to"
 msgstr "Pindahk_an ke"
@@ -3283,9 +3215,6 @@ msgstr "…bila tinggi melebihi lebar"
 msgid "_Fullscreen"
 msgstr "La_yar penuh"
 
-msgid "Fullscreen mode"
-msgstr "Mode layar penuh"
-
 #
 # File: src/ui.py, line: 77
 msgid "_Double page mode"
@@ -3293,23 +3222,6 @@ msgstr "Mode _halaman ganda"
 
 msgid "_Title page alone"
 msgstr "Halaman _judul tersendiri"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr "Melewati halaman ini saat membalik halaman. Buku tidak diubah."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"Menampilkan halaman ini sendiri dalam mode halaman ganda. Halaman sesudahnya "
-"dipasangkan ulang."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr ""
-"Menampilkan halaman ini sebagai sampul buku di perpustakaan. Buku tidak "
-"diubah."
 
 #
 # File: src/ui.py, line: 79
@@ -3349,33 +3261,16 @@ msgstr "_Mode manga"
 msgid "_Continuous mode"
 msgstr "M_ode bersambung"
 
-msgid "Invert smart scrolling direction."
-msgstr "Membalik arah gulir cerdas."
-
 msgid "_Shuffle books"
 msgstr "_Acak buku"
 
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr ""
-"Buku berikutnya dan Buku sebelumnya membuka buku di folder dalam urutan acak."
-
 msgid "Books in library o_rder"
 msgstr "Buku menurut u_rutan perpustakaan"
-
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"Buku berikutnya dan Buku sebelumnya membuka buku yang ditampilkan "
-"perpustakaan, menurut urutannya, bukan buku di folder."
 
 #
 # File: src/ui.py, line: 93
 msgid "_Keep transformation"
 msgstr "_Jaga transformasi"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr "Mempertahankan transformasi yang dipilih untuk halaman berikutnya."
 
 #
 # File: src/ui.py, line: 95
@@ -3386,12 +3281,6 @@ msgstr "Mulai _presentasi"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "L_ensa pembesar"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr "Meregangkan gambar hingga seukuran layar, menurut mode perbesaran."
-
-msgid "Cut off the plain margins around each page."
-msgstr "Memangkas margin polos di sekeliling setiap halaman."
 
 #
 # File: src/ui.py, line: 101
@@ -3412,12 +3301,6 @@ msgstr "Mode sesuai _tinggi"
 # File: src/ui.py, line: 103
 msgid "Fit _size mode"
 msgstr "Mode penye_suaian ukuran"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "Fit to size mode"
-msgstr "Mode penyesuaian ke ukuran"
 
 #
 # File: src/ui.py, line: 107
@@ -3451,14 +3334,17 @@ msgstr "B_uka…"
 msgid "_Edit archive"
 msgstr "Su_nting arsip"
 
-msgid "Opens the archive editor."
-msgstr "Membuka penyunting arsip."
-
 msgid "Enha_nce image"
 msgstr "Per_baiki gambar"
 
 msgid "_Library"
 msgstr "Pustaka _buku"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4357,6 +4243,129 @@ msgstr "_Sertakan"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "Menyalin halaman saat ini ke papan klip."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "Menyalin ke papan klip halaman tempat menu dibuka."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "Menghapus berkas atau arsip saat ini dari cakram."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "Menampilkan berkas yang terbuka di manajer berkas."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "Mengganti nama halaman tempat menu dibuka."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "Memutar gambar di berkasnya sebagaimana halaman ditampilkan berputar, "
+#~ "tanpa kehilangan kualitas. Hanya gambar JPEG. Dalam arsip, perubahan "
+#~ "ditulis saat arsip disimpan."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "Menghapus halaman tempat menu dibuka dari buku. Arsip di diska tidak "
+#~ "berubah sampai disimpan."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr "Menghapus bookmark halaman tempat menu dibuka."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr ""
+#~ "Membatalkan pilihan semua halaman yang dipilih dengan CTRL dan klik."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "Mengembalikan halaman terakhir yang dihapus dari buku."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "Membatalkan semua perubahan halaman yang dapat dibatalkan."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr "Menghapus lagi halaman yang dikembalikan oleh pembatalan terakhir."
+
+#~ msgid "Go to page…"
+#~ msgstr "Ke halaman…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "Memuat ulang berkas atau arsip yang terbuka."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "Menutup semua berkas yang terbuka."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr "Keluar, dan membuka buku ini di halaman ini saat mulai berikutnya."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "Menulis perubahan halaman ke dalam arsip."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "Menyimpan halaman tempat menu dibuka."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr ""
+#~ "Memindahkan berkas, atau arsip tempat halaman berada, ke direktori lain."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "Mode layar penuh"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr "Melewati halaman ini saat membalik halaman. Buku tidak diubah."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "Menampilkan halaman ini sendiri dalam mode halaman ganda. Halaman "
+#~ "sesudahnya dipasangkan ulang."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr ""
+#~ "Menampilkan halaman ini sebagai sampul buku di perpustakaan. Buku tidak "
+#~ "diubah."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "Membalik arah gulir cerdas."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr ""
+#~ "Buku berikutnya dan Buku sebelumnya membuka buku di folder dalam urutan "
+#~ "acak."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "Buku berikutnya dan Buku sebelumnya membuka buku yang ditampilkan "
+#~ "perpustakaan, menurut urutannya, bukan buku di folder."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr "Mempertahankan transformasi yang dipilih untuk halaman berikutnya."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr "Meregangkan gambar hingga seukuran layar, menurut mode perbesaran."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "Memangkas margin polos di sekeliling setiap halaman."
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+#~ msgid "Fit to size mode"
+#~ msgstr "Mode penyesuaian ke ukuran"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "Membuka penyunting arsip."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

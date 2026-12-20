@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -2919,35 +2919,11 @@ msgstr "! ذخیرهٔ مسطورهٔ «%(thumbpath)s» ممکن نشد: %(error
 msgid "_Copy"
 msgstr "_رونوشت"
 
-msgid "Copies the current page to clipboard."
-msgstr "صفحهٔ کنونی را در تخته‌گیره رونوشت می‌کند."
-
 msgid "_Copy page"
 msgstr "ر_ونوشت صفحه"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "صفحه‌ای را که فهرست روی آن گشوده شد در تخته‌گیره رونوشت می‌کند."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "پرونده یا بایگانی کنونی را از دیسک حذف می‌کند."
-
-msgid "Shows the open file in the file manager."
-msgstr "پروندهٔ باز را در مدیر پرونده‌ها نشان می‌دهد."
-
-msgid "Renames the page the menu was opened over."
-msgstr "نام صفحه‌ای را که فهرست روی آن گشوده شد تغییر می‌دهد."
-
 msgid "Save rotation to _file"
 msgstr "ذخیرهٔ چرخش در _پرونده"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"تصویر را در پرونده‌اش همان‌گونه که صفحه چرخیده نمایش داده می‌شود، بدون افت "
-"کیفیت می‌چرخاند. فقط تصاویر JPEG. در بایگانی، تغییر هنگام ذخیرهٔ بایگانی نوشته "
-"می‌شود."
 
 msgid "Rename arc_hive…"
 msgstr "تغییر نا_م بایگانی…"
@@ -2964,33 +2940,11 @@ msgstr "بسته‌بندی دوباره به صورت _ZIP…"
 msgid "_Delete page"
 msgstr "_حذف صفحه"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"صفحه‌ای را که منو روی آن باز شده است از کتاب حذف می‌کند. بایگانی روی دیسک تا "
-"زمانی که ذخیره نشود تغییر نمی‌کند."
-
 msgid "_Remove bookmark"
 msgstr "ح_ذف نشانک"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr "نشانک صفحه‌ای را که فهرست روی آن گشوده شد حذف می‌کند."
-
 msgid "Pu_t back pages picked out"
 msgstr "_لغو گزینش صفحه‌ها"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr "گزینش همهٔ صفحه‌هایی را که با CTRL و یک کلیک گزیده شده‌اند لغو می‌کند."
-
-msgid "Takes back the last page removed from the book."
-msgstr "آخرین صفحهٔ حذف‌شده از کتاب را بازمی‌گرداند."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "همهٔ تغییرات صفحه‌ها را که بازگرداندنی است بازمی‌گرداند."
-
-msgid "Removes again the page the last undo brought back."
-msgstr "صفحه‌ای را که آخرین واگرد بازگرداند دوباره حذف می‌کند."
 
 #
 # File: src/ui.py, line: 34
@@ -3037,15 +2991,8 @@ msgstr "کتاب ت_صادفی"
 msgid "_Go to page…"
 msgstr "_رفتن به صفحه…"
 
-#
-msgid "Go to page…"
-msgstr "رفتن به صفحه…"
-
 msgid "Re_fresh"
 msgstr "نوسا_زی"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "پرونده‌ها یا بایگانی گشوده را دوباره بار می‌کند."
 
 msgid "Next _book"
 msgstr "_کتاب بعدی"
@@ -3070,9 +3017,6 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "ب_ستن"
 
-msgid "Closes all opened files."
-msgstr "همهٔ پرونده‌های گشوده را می‌بندد."
-
 #
 # File: src/ui.py, line: 50
 msgid "_Quit"
@@ -3080,9 +3024,6 @@ msgstr "_خروج"
 
 msgid "Quit and r_esume later"
 msgstr "خرو_ج و ادامه بعداً"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr "خارج می‌شود و در اجرای بعدی این کتاب را در همین صفحه باز می‌کند."
 
 msgid "_Rotate 90° clockwise"
 msgstr "_چرخاندن ۹۰ درجه‌ای در جهت ساعت"
@@ -3109,14 +3050,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_ذخیره"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "تغییرهای صفحه‌ها را در بایگانی می‌نویسد."
-
 msgid "Save page _as…"
 msgstr "ذخ_یره صفحه با نام…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "صفحه‌ای را که فهرست روی آن گشوده شد ذخیره می‌کند."
 
 msgid "_Zoom"
 msgstr "ب_زرگ‌نمایی"
@@ -3147,9 +3082,6 @@ msgstr "_گشودن با"
 
 msgid "Mo_ve to"
 msgstr "انت_قال به"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr "پرونده، یا بایگانی‌ای که صفحه در آن است، را به شاخهٔ دیگری منتقل می‌کند."
 
 msgid "_Move to"
 msgstr "انت_قال به"
@@ -3193,9 +3125,6 @@ msgstr "…وقتی بلندا از پهنا بیشتر باشد"
 msgid "_Fullscreen"
 msgstr "تمام‌_صفحه"
 
-msgid "Fullscreen mode"
-msgstr "حالت تمام‌صفحه"
-
 #
 # File: src/ui.py, line: 77
 msgid "_Double page mode"
@@ -3203,22 +3132,6 @@ msgstr "حالت _دو صفحه‌ای"
 
 msgid "_Title page alone"
 msgstr "صفحهٔ عنوان _جدا"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr "هنگام ورق زدن از این صفحه می‌گذرد. کتاب تغییر نمی‌کند."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"این صفحه را در حالت دو صفحه‌ای به‌تنهایی نشان می‌دهد. صفحه‌های پس از آن از نو "
-"جفت می‌شوند."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr ""
-"این صفحه را به‌عنوان جلد کتاب در کتاب‌خانه نشان می‌دهد. کتاب تغییر نمی‌کند."
 
 #
 # File: src/ui.py, line: 79
@@ -3258,32 +3171,16 @@ msgstr "حالت _ژاپنی"
 msgid "_Continuous mode"
 msgstr "_حالت پیوسته"
 
-msgid "Invert smart scrolling direction."
-msgstr "جهت لغزش هوشمند را وارونه می‌کند."
-
 msgid "_Shuffle books"
 msgstr "_ترتیب تصادفی کتاب‌ها"
 
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr "کتاب بعدی و کتاب پیشین، کتاب‌های پوشه را به ترتیب تصادفی باز می‌کنند."
-
 msgid "Books in library o_rder"
 msgstr "کتاب‌ها به ترتیب کتاب‌خا_نه"
-
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"کتاب بعدی و کتاب پیشین، کتاب‌هایی را که کتاب‌خانه نشان می‌داد به ترتیب آن باز "
-"می‌کنند، نه کتاب‌های پوشه را."
 
 #
 # File: src/ui.py, line: 93
 msgid "_Keep transformation"
 msgstr "_نگهداشتن تغییر شکل‌ها"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr "دگرگونی برگزیده را برای صفحه‌های بعدی نگه می‌دارد."
 
 #
 # File: src/preferences.py, line: 279
@@ -3294,12 +3191,6 @@ msgstr "آغاز _نمایش اسلایدی"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "_عدسی بزرگ‌نما"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr "تصاویر را بسته به حالت بزرگ‌نمایی تا اندازهٔ نمایشگر می‌کشد."
-
-msgid "Cut off the plain margins around each page."
-msgstr "حاشیه‌های ساده را از دور هر صفحه می‌برد."
 
 #
 # File: src/ui.py, line: 101
@@ -3320,10 +3211,6 @@ msgstr "حالت منطبق با _ارتفاع صفحه"
 # File: src/ui.py, line: 103
 msgid "Fit _size mode"
 msgstr "_حالت جا شدن در اندازه"
-
-#
-msgid "Fit to size mode"
-msgstr "حالت جا شدن در اندازه"
 
 #
 # File: src/ui.py, line: 107
@@ -3358,14 +3245,17 @@ msgstr "_باز کردن…"
 msgid "_Edit archive"
 msgstr "ویرای_ش بایگانی"
 
-msgid "Opens the archive editor."
-msgstr "ویرایشگر بایگانی را می‌گشاید."
-
 msgid "Enha_nce image"
 msgstr "بهبود _تصویر"
 
 msgid "_Library"
 msgstr "ک_تاب‌خانه"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4278,6 +4168,124 @@ msgstr "شامل _کردن"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "صفحهٔ کنونی را در تخته‌گیره رونوشت می‌کند."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "صفحه‌ای را که فهرست روی آن گشوده شد در تخته‌گیره رونوشت می‌کند."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "پرونده یا بایگانی کنونی را از دیسک حذف می‌کند."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "پروندهٔ باز را در مدیر پرونده‌ها نشان می‌دهد."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "نام صفحه‌ای را که فهرست روی آن گشوده شد تغییر می‌دهد."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "تصویر را در پرونده‌اش همان‌گونه که صفحه چرخیده نمایش داده می‌شود، بدون افت "
+#~ "کیفیت می‌چرخاند. فقط تصاویر JPEG. در بایگانی، تغییر هنگام ذخیرهٔ بایگانی "
+#~ "نوشته می‌شود."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "صفحه‌ای را که منو روی آن باز شده است از کتاب حذف می‌کند. بایگانی روی دیسک "
+#~ "تا زمانی که ذخیره نشود تغییر نمی‌کند."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr "نشانک صفحه‌ای را که فهرست روی آن گشوده شد حذف می‌کند."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr "گزینش همهٔ صفحه‌هایی را که با CTRL و یک کلیک گزیده شده‌اند لغو می‌کند."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "آخرین صفحهٔ حذف‌شده از کتاب را بازمی‌گرداند."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "همهٔ تغییرات صفحه‌ها را که بازگرداندنی است بازمی‌گرداند."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr "صفحه‌ای را که آخرین واگرد بازگرداند دوباره حذف می‌کند."
+
+#
+#~ msgid "Go to page…"
+#~ msgstr "رفتن به صفحه…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "پرونده‌ها یا بایگانی گشوده را دوباره بار می‌کند."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "همهٔ پرونده‌های گشوده را می‌بندد."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr "خارج می‌شود و در اجرای بعدی این کتاب را در همین صفحه باز می‌کند."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "تغییرهای صفحه‌ها را در بایگانی می‌نویسد."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "صفحه‌ای را که فهرست روی آن گشوده شد ذخیره می‌کند."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr ""
+#~ "پرونده، یا بایگانی‌ای که صفحه در آن است، را به شاخهٔ دیگری منتقل می‌کند."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "حالت تمام‌صفحه"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr "هنگام ورق زدن از این صفحه می‌گذرد. کتاب تغییر نمی‌کند."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "این صفحه را در حالت دو صفحه‌ای به‌تنهایی نشان می‌دهد. صفحه‌های پس از آن از نو "
+#~ "جفت می‌شوند."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr ""
+#~ "این صفحه را به‌عنوان جلد کتاب در کتاب‌خانه نشان می‌دهد. کتاب تغییر نمی‌کند."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "جهت لغزش هوشمند را وارونه می‌کند."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr "کتاب بعدی و کتاب پیشین، کتاب‌های پوشه را به ترتیب تصادفی باز می‌کنند."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "کتاب بعدی و کتاب پیشین، کتاب‌هایی را که کتاب‌خانه نشان می‌داد به ترتیب آن "
+#~ "باز می‌کنند، نه کتاب‌های پوشه را."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr "دگرگونی برگزیده را برای صفحه‌های بعدی نگه می‌دارد."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr "تصاویر را بسته به حالت بزرگ‌نمایی تا اندازهٔ نمایشگر می‌کشد."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "حاشیه‌های ساده را از دور هر صفحه می‌برد."
+
+#
+#~ msgid "Fit to size mode"
+#~ msgstr "حالت جا شدن در اندازه"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "ویرایشگر بایگانی را می‌گشاید."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

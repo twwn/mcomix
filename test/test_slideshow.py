@@ -43,9 +43,11 @@ class SlideshowTest(MComixTest):
         super().tearDown()
 
     def _button(self):
+        """The button's icon, and what its tooltip says it does, without
+        the key the tooltip ends with."""
         button = self.window.uimanager.slideshow_button
         return (button.get_child().get_icon_name(),
-                button.get_tooltip_text())
+                button.get_tooltip_text().split(' (')[0])
 
     def test_the_screen_is_kept_on_for_as_long_as_it_runs(self):
         """Nobody touches a key during a slideshow, so the desktop

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -2679,35 +2679,11 @@ msgstr "! Impossibile salvare la miniatura \"%(thumbpath)s\": %(error)s"
 msgid "_Copy"
 msgstr "Co_pia"
 
-msgid "Copies the current page to clipboard."
-msgstr "Copia la pagina attuale negli appunti."
-
 msgid "_Copy page"
 msgstr "Copia pa_gina"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "Copia negli appunti la pagina su cui è stato aperto il menù."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "Elimina l'attuale file o archivio dal disco."
-
-msgid "Shows the open file in the file manager."
-msgstr "Mostra il file aperto nel gestore file."
-
-msgid "Renames the page the menu was opened over."
-msgstr "Rinomina la pagina su cui è stato aperto il menù."
-
 msgid "Save rotation to _file"
 msgstr "Salva la rota_zione nel file"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"Ruota l'immagine nel suo file come la pagina è mostrata ruotata, senza "
-"perdita. Solo immagini JPEG. In un archivio, la modifica viene scritta "
-"quando l'archivio viene salvato."
 
 msgid "Rename arc_hive…"
 msgstr "Cambia nome arc_hivio…"
@@ -2724,33 +2700,11 @@ msgstr "Reimpacc_hetta come ZIP…"
 msgid "_Delete page"
 msgstr "Elimi_na pagina"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"Rimuove dal libro la pagina su cui è stato aperto il menu. L'archivio su "
-"disco non cambia finché non viene salvato."
-
 msgid "_Remove bookmark"
 msgstr "Rim_uovi il segnalibro"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr "Rimuove il segnalibro della pagina su cui è stato aperto il menù."
-
 msgid "Pu_t back pages picked out"
 msgstr "Rilascia le pagine scel_te"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr "Rilascia tutte le pagine scelte con CTRL e un clic."
-
-msgid "Takes back the last page removed from the book."
-msgstr "Recupera l'ultima pagina rimossa dal libro."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "Annulla tutte le modifiche alle pagine che si possono annullare."
-
-msgid "Removes again the page the last undo brought back."
-msgstr "Rimuove di nuovo la pagina recuperata dall'ultimo annullamento."
 
 msgid "_Next page"
 msgstr "P_agina successiva"
@@ -2788,14 +2742,8 @@ msgstr "Libro a cas_o"
 msgid "_Go to page…"
 msgstr "_Vai alla pagina…"
 
-msgid "Go to page…"
-msgstr "Vai alla pagina…"
-
 msgid "Re_fresh"
 msgstr "A_ggiorna"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "Ricarica i file o gli archivi attualmente aperti."
 
 msgid "Next _book"
 msgstr "_Libro successivo"
@@ -2818,17 +2766,11 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "_Chiudi"
 
-msgid "Closes all opened files."
-msgstr "Chiude tutti i file aperti."
-
 msgid "_Quit"
 msgstr "Esci _da MComix"
 
 msgid "Quit and r_esume later"
 msgstr "Esci e ripre_ndi più tardi"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr "Esce, e al prossimo avvio apre questo libro a questa pagina."
 
 msgid "_Rotate 90° clockwise"
 msgstr "_Ruota di 90 gradi in senso orario"
@@ -2849,14 +2791,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "Sal_va"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "Scrive nell'archivio le modifiche alle pagine."
-
 msgid "Save page _as…"
 msgstr "_Salva la pagina come…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "Salva la pagina su cui è stato aperto il menù."
 
 msgid "_Zoom"
 msgstr "_Zoom"
@@ -2881,10 +2817,6 @@ msgstr "Apri c_on"
 
 msgid "Mo_ve to"
 msgstr "Spos_ta in"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr ""
-"Sposta il file, o l'archivio che contiene la pagina, in un'altra cartella."
 
 msgid "_Move to"
 msgstr "Spos_ta in"
@@ -2919,33 +2851,11 @@ msgstr "…quando l'altezza è superiore alla larghezza"
 msgid "_Fullscreen"
 msgstr "_Schermo intero"
 
-msgid "Fullscreen mode"
-msgstr "Modalità a schermo intero"
-
 msgid "_Double page mode"
 msgstr "_Modalità pagina doppia"
 
 msgid "_Title page alone"
 msgstr "Pagina del _titolo da sola"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr ""
-"Salta questa pagina quando si sfogliano le pagine. Il libro non viene "
-"modificato."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"Mostra questa pagina da sola in modalità pagina doppia. Le pagine successive "
-"vengono accoppiate di nuovo."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr ""
-"Mostra questa pagina come copertina del libro nella libreria. Il libro non "
-"viene modificato."
 
 msgid "_Toolbar"
 msgstr "_Barra degli strumenti"
@@ -2971,47 +2881,20 @@ msgstr "M_odalità manga"
 msgid "_Continuous mode"
 msgstr "Mo_dalità continua"
 
-msgid "Invert smart scrolling direction."
-msgstr "Inverti lo scorrimento intelligente della direzione."
-
 msgid "_Shuffle books"
 msgstr "Libri in ordine _casuale"
-
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr ""
-"Libro successivo e Libro precedente aprono i libri della cartella in ordine "
-"casuale."
 
 msgid "Books in library o_rder"
 msgstr "Libri nell'ordine della li_breria"
 
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"Libro successivo e Libro precedente aprono i libri mostrati dalla libreria, "
-"nel suo ordine, invece di quelli della cartella."
-
 msgid "_Keep transformation"
 msgstr "_Mantieni trasformazione"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr ""
-"Mantiene la trasformazione attualmente selezionata per le pagine successive."
 
 msgid "Start slid_eshow"
 msgstr "A_vvia la presentazione"
 
 msgid "Magnifying _lens"
 msgstr "L_ente di ingrandimento"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr ""
-"Ingrandisci le immagini adattandole allo schermo, a seconda della modalità "
-"zoom."
-
-msgid "Cut off the plain margins around each page."
-msgstr "Ritaglia i margini uniformi intorno a ogni pagina."
 
 msgid "_Best fit mode"
 msgstr "Mi_gliore modalità di adattamento"
@@ -3024,9 +2907,6 @@ msgstr "Mod_alità adatta all'altezza"
 
 msgid "Fit _size mode"
 msgstr "Modalità adatta alla d_imensione"
-
-msgid "Fit to size mode"
-msgstr "Modalità adatta alla dimensione"
 
 msgid "M_anual zoom mode"
 msgstr "Moda_lità di ingrandimento manuale"
@@ -3052,14 +2932,17 @@ msgstr "_Apri…"
 msgid "_Edit archive"
 msgstr "_Modifica archivio"
 
-msgid "Opens the archive editor."
-msgstr "Apri l'editor dell'archivio."
-
 msgid "Enha_nce image"
 msgstr "Migliora l'_immagine"
 
 msgid "_Library"
 msgstr "_Libreria"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -3942,6 +3825,131 @@ msgstr "_Includi"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "Copia la pagina attuale negli appunti."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "Copia negli appunti la pagina su cui è stato aperto il menù."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "Elimina l'attuale file o archivio dal disco."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "Mostra il file aperto nel gestore file."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "Rinomina la pagina su cui è stato aperto il menù."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "Ruota l'immagine nel suo file come la pagina è mostrata ruotata, senza "
+#~ "perdita. Solo immagini JPEG. In un archivio, la modifica viene scritta "
+#~ "quando l'archivio viene salvato."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "Rimuove dal libro la pagina su cui è stato aperto il menu. L'archivio su "
+#~ "disco non cambia finché non viene salvato."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr "Rimuove il segnalibro della pagina su cui è stato aperto il menù."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr "Rilascia tutte le pagine scelte con CTRL e un clic."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "Recupera l'ultima pagina rimossa dal libro."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "Annulla tutte le modifiche alle pagine che si possono annullare."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr "Rimuove di nuovo la pagina recuperata dall'ultimo annullamento."
+
+#~ msgid "Go to page…"
+#~ msgstr "Vai alla pagina…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "Ricarica i file o gli archivi attualmente aperti."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "Chiude tutti i file aperti."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr "Esce, e al prossimo avvio apre questo libro a questa pagina."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "Scrive nell'archivio le modifiche alle pagine."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "Salva la pagina su cui è stato aperto il menù."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr ""
+#~ "Sposta il file, o l'archivio che contiene la pagina, in un'altra cartella."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "Modalità a schermo intero"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr ""
+#~ "Salta questa pagina quando si sfogliano le pagine. Il libro non viene "
+#~ "modificato."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "Mostra questa pagina da sola in modalità pagina doppia. Le pagine "
+#~ "successive vengono accoppiate di nuovo."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr ""
+#~ "Mostra questa pagina come copertina del libro nella libreria. Il libro "
+#~ "non viene modificato."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "Inverti lo scorrimento intelligente della direzione."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr ""
+#~ "Libro successivo e Libro precedente aprono i libri della cartella in "
+#~ "ordine casuale."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "Libro successivo e Libro precedente aprono i libri mostrati dalla "
+#~ "libreria, nel suo ordine, invece di quelli della cartella."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr ""
+#~ "Mantiene la trasformazione attualmente selezionata per le pagine "
+#~ "successive."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr ""
+#~ "Ingrandisci le immagini adattandole allo schermo, a seconda della "
+#~ "modalità zoom."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "Ritaglia i margini uniformi intorno a ogni pagina."
+
+#~ msgid "Fit to size mode"
+#~ msgstr "Modalità adatta alla dimensione"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "Apri l'editor dell'archivio."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."

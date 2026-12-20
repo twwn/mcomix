@@ -20,7 +20,7 @@ class ActionTableTest(MComixTest):
         self.ran = []
 
     def test_a_plain_action_is_run_with_the_action_that_ran(self):
-        self.actions.add([ui._Entry('probe', None, 'Probe', None,
+        self.actions.add([ui._Entry('probe', None, 'Probe',
                                     self.ran.append)])
         self.actions.get_action('probe').activate()
         self.assertEqual(1, len(self.ran))
@@ -28,7 +28,7 @@ class ActionTableTest(MComixTest):
 
     def test_an_action_with_data_is_run_with_the_data_as_well(self):
         self.actions.add_with_data(
-            [ui._Entry('probe', None, 'Probe', None,
+            [ui._Entry('probe', None, 'Probe',
                        lambda action, data: self.ran.append(data))],
             'the data')
         self.actions.get_action('probe').activate()
@@ -38,7 +38,7 @@ class ActionTableTest(MComixTest):
         # Not the Gio action: a toggle's callback asks get_active(),
         # which is what the wrapper adds.
         self.actions.add_toggle(
-            [ui._Entry('probe', None, 'Probe', None,
+            [ui._Entry('probe', None, 'Probe',
                        lambda action: self.ran.append(action.get_active()))])
         self.actions.get_action('probe').set_active(True)
         self.assertEqual([True], self.ran)
@@ -46,8 +46,8 @@ class ActionTableTest(MComixTest):
     def test_a_radio_group_hands_its_callback_the_value_that_was_picked(self):
         self.actions.add_radio(
             'probe-group',
-            [ui._Choice('one', None, 'One', None, 1),
-             ui._Choice('two', None, 'Two', None, 2)],
+            [ui._Choice('one', None, 'One', 1),
+             ui._Choice('two', None, 'Two', 2)],
             1, lambda action: self.ran.append(action.get_current_value()))
         self.actions.get_action('two').activate()
         self.assertEqual([2], self.ran)

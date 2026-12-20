@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:48+0100\n"
+"POT-Creation-Date: 2026-12-21 00:53+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -3023,35 +3023,11 @@ msgstr "! No s'ha pogut desar la miniatura «%(thumbpath)s»: %(error)s"
 msgid "_Copy"
 msgstr "Co_pia"
 
-msgid "Copies the current page to clipboard."
-msgstr "Copia la pàgina actual al porta-retalls."
-
 msgid "_Copy page"
 msgstr "Copia la pà_gina"
 
-msgid "Copies the page the menu was opened over to the clipboard."
-msgstr "Copia al porta-retalls la pàgina sobre la qual s'ha obert el menú."
-
-msgid "Deletes the current file or archive from disk."
-msgstr "Suprimeix del disc el fitxer o arxiu actual."
-
-msgid "Shows the open file in the file manager."
-msgstr "Mostra el fitxer obert al gestor de fitxers."
-
-msgid "Renames the page the menu was opened over."
-msgstr "Reanomena la pàgina sobre la qual s'ha obert el menú."
-
 msgid "Save rotation to _file"
 msgstr "Desa el gir al fi_txer"
-
-msgid ""
-"Turns the picture in its file as the page is shown turned, without loss. "
-"JPEG pictures only. In an archive, the change is written when the archive is "
-"saved."
-msgstr ""
-"Gira la imatge al seu fitxer tal com es mostra la pàgina girada, sense "
-"pèrdua. Només imatges JPEG. En un arxiu, el canvi s'escriu quan es desa "
-"l'arxiu."
 
 msgid "Rename arc_hive…"
 msgstr "Reanomena a_quest arxiu…"
@@ -3068,33 +3044,11 @@ msgstr "Torna a empa_quetar com a ZIP…"
 msgid "_Delete page"
 msgstr "Suprimeix la _pàgina"
 
-msgid ""
-"Removes the page the menu was opened over from the book. The archive on disk "
-"is not changed until it is saved."
-msgstr ""
-"Treu del llibre la pàgina sobre la qual s'ha obert el menú. L'arxiu del disc "
-"no canvia fins que es desa."
-
 msgid "_Remove bookmark"
 msgstr "Suprimeix el marca_dor"
 
-msgid "Removes the bookmark of the page the menu was opened over."
-msgstr "Suprimeix el marcador de la pàgina sobre la qual s'ha obert el menú."
-
 msgid "Pu_t back pages picked out"
 msgstr "A_llibera les pàgines triades"
-
-msgid "Puts back every page picked out with CTRL and a click."
-msgstr "Allibera totes les pàgines triades amb CTRL i un clic."
-
-msgid "Takes back the last page removed from the book."
-msgstr "Recupera l'última pàgina treta del llibre."
-
-msgid "Takes back every change to the pages that can be undone."
-msgstr "Desfà tots els canvis a les pàgines que es poden desfer."
-
-msgid "Removes again the page the last undo brought back."
-msgstr "Torna a treure la pàgina que l'última acció de desfer ha recuperat."
 
 #
 # File: src/ui.py, line: 34
@@ -3140,14 +3094,8 @@ msgstr "Llibre a l'at_zar"
 msgid "_Go to page…"
 msgstr "_Vés a la pàgina…"
 
-msgid "Go to page…"
-msgstr "Vés a la pàgina…"
-
 msgid "Re_fresh"
 msgstr "Ac_tualitza"
-
-msgid "Reloads the currently opened files or archive."
-msgstr "Torna a carregar els fitxers o l'arxiu oberts."
 
 msgid "Next _book"
 msgstr "Llibre _següent"
@@ -3172,9 +3120,6 @@ msgctxt "File menu"
 msgid "_Close"
 msgstr "Tan_ca"
 
-msgid "Closes all opened files."
-msgstr "Tanca tots els fitxers oberts."
-
 #
 # File: src/ui.py, line: 50
 msgid "_Quit"
@@ -3182,9 +3127,6 @@ msgstr "I_x"
 
 msgid "Quit and r_esume later"
 msgstr "Surt i reprè_n més tard"
-
-msgid "Quits, and opens this book at this page at the next start."
-msgstr "Surt, i obre aquest llibre en aquesta pàgina en el proper inici."
 
 msgid "_Rotate 90° clockwise"
 msgstr "_Rota 90 graus a la dreta"
@@ -3211,14 +3153,8 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_Desa"
 
-msgid "Writes the changes to the pages into the archive."
-msgstr "Escriu a l'arxiu els canvis fets a les pàgines."
-
 msgid "Save page _as…"
 msgstr "_Anomena i desa la pàgina…"
-
-msgid "Saves the page the menu was opened over."
-msgstr "Desa la pàgina sobre la qual s'ha obert el menú."
 
 msgid "_Zoom"
 msgstr "Amplia_ció"
@@ -3251,9 +3187,6 @@ msgstr "Obr_e amb"
 
 msgid "Mo_ve to"
 msgstr "Mo_u a"
-
-msgid "Moves the file, or the archive the page is in, to another folder."
-msgstr "Mou el fitxer, o l'arxiu on és la pàgina, a una altra carpeta."
 
 msgid "_Move to"
 msgstr "Mo_u a"
@@ -3296,9 +3229,6 @@ msgstr "…quan l'alçada superi l'amplada"
 msgid "_Fullscreen"
 msgstr "_Pantalla completa"
 
-msgid "Fullscreen mode"
-msgstr "Mode de pantalla completa"
-
 #
 # File: src/ui.py, line: 77
 msgid "_Double page mode"
@@ -3306,24 +3236,6 @@ msgstr "_Doble pàgina"
 
 msgid "_Title page alone"
 msgstr "Pàgina de _títol sola"
-
-msgid ""
-"Passes this page over when the pages are turned. The book is not changed."
-msgstr ""
-"Passa per alt aquesta pàgina en girar les pàgines. El llibre no es modifica."
-
-msgid ""
-"Shows this page on its own in double page mode. The pages after it pair up "
-"anew."
-msgstr ""
-"Mostra aquesta pàgina sola en el mode de doble pàgina. Les pàgines següents "
-"es tornen a aparellar."
-
-msgid ""
-"Shows this page as the book's cover in the library. The book is not changed."
-msgstr ""
-"Mostra aquesta pàgina com a coberta del llibre a la biblioteca. El llibre no "
-"es modifica."
 
 #
 # File: src/ui.py, line: 79
@@ -3363,34 +3275,16 @@ msgstr "_Mode manga"
 msgid "_Continuous mode"
 msgstr "M_ode continu"
 
-msgid "Invert smart scrolling direction."
-msgstr "Inverteix la direcció del desplaçament intel·ligent."
-
 msgid "_Shuffle books"
 msgstr "_Barreja els llibres"
 
-msgid "Next and Previous book open the books of the folder in random order."
-msgstr ""
-"Llibre següent i Llibre anterior obren els llibres de la carpeta en ordre "
-"aleatori."
-
 msgid "Books in library o_rder"
 msgstr "Llibres en l'_ordre de la biblioteca"
-
-msgid ""
-"Next and Previous book open the books the library showed, in its order, "
-"instead of the folder's."
-msgstr ""
-"Llibre següent i Llibre anterior obren els llibres que mostrava la "
-"biblioteca, en el seu ordre, en lloc dels de la carpeta."
 
 #
 # File: src/ui.py, line: 93
 msgid "_Keep transformation"
 msgstr "_Manté la transformació"
-
-msgid "Keeps the currently selected transformation for the next pages."
-msgstr "Conserva la transformació triada per a les pàgines següents."
 
 #
 # File: src/ui.py, line: 95
@@ -3401,13 +3295,6 @@ msgstr "_Inicia la projecció"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "L_upa"
-
-msgid "Stretch images to fit to the screen, depending on zoom mode."
-msgstr ""
-"Amplia les imatges fins a la mida de la pantalla, segons el mode d'ampliació."
-
-msgid "Cut off the plain margins around each page."
-msgstr "Retalla els marges llisos al voltant de cada pàgina."
 
 #
 # File: src/ui.py, line: 101
@@ -3428,12 +3315,6 @@ msgstr "Ajusta a l'al_çada"
 # File: src/ui.py, line: 103
 msgid "Fit _size mode"
 msgstr "M_ode d'ajust a la mida"
-
-#
-# File: src/preferences.py, line: 263
-# File: src/ui.py, line: 290
-msgid "Fit to size mode"
-msgstr "Mode d'ajust a la mida"
 
 #
 # File: src/ui.py, line: 107
@@ -3467,14 +3348,17 @@ msgstr "_Obre…"
 msgid "_Edit archive"
 msgstr "Ed_ita l'arxiu"
 
-msgid "Opens the archive editor."
-msgstr "Obre l'editor de l'arxiu."
-
 msgid "Enha_nce image"
 msgstr "Mi_llora la imatge"
 
 msgid "_Library"
 msgstr "_Biblioteca"
+
+#. TRANSLATORS: A tool button's tooltip: what the button does,
+#. and the key that does it too, such as "Next page (Page Down)".
+#, python-format
+msgid "%(action)s (%(key)s)"
+msgstr "%(action)s (%(key)s)"
 
 #, python-format
 msgid "Could not open the manual: %s"
@@ -4416,6 +4300,132 @@ msgstr "_Inclou"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#~ msgid "Copies the current page to clipboard."
+#~ msgstr "Copia la pàgina actual al porta-retalls."
+
+#~ msgid "Copies the page the menu was opened over to the clipboard."
+#~ msgstr "Copia al porta-retalls la pàgina sobre la qual s'ha obert el menú."
+
+#~ msgid "Deletes the current file or archive from disk."
+#~ msgstr "Suprimeix del disc el fitxer o arxiu actual."
+
+#~ msgid "Shows the open file in the file manager."
+#~ msgstr "Mostra el fitxer obert al gestor de fitxers."
+
+#~ msgid "Renames the page the menu was opened over."
+#~ msgstr "Reanomena la pàgina sobre la qual s'ha obert el menú."
+
+#~ msgid ""
+#~ "Turns the picture in its file as the page is shown turned, without loss. "
+#~ "JPEG pictures only. In an archive, the change is written when the archive "
+#~ "is saved."
+#~ msgstr ""
+#~ "Gira la imatge al seu fitxer tal com es mostra la pàgina girada, sense "
+#~ "pèrdua. Només imatges JPEG. En un arxiu, el canvi s'escriu quan es desa "
+#~ "l'arxiu."
+
+#~ msgid ""
+#~ "Removes the page the menu was opened over from the book. The archive on "
+#~ "disk is not changed until it is saved."
+#~ msgstr ""
+#~ "Treu del llibre la pàgina sobre la qual s'ha obert el menú. L'arxiu del "
+#~ "disc no canvia fins que es desa."
+
+#~ msgid "Removes the bookmark of the page the menu was opened over."
+#~ msgstr ""
+#~ "Suprimeix el marcador de la pàgina sobre la qual s'ha obert el menú."
+
+#~ msgid "Puts back every page picked out with CTRL and a click."
+#~ msgstr "Allibera totes les pàgines triades amb CTRL i un clic."
+
+#~ msgid "Takes back the last page removed from the book."
+#~ msgstr "Recupera l'última pàgina treta del llibre."
+
+#~ msgid "Takes back every change to the pages that can be undone."
+#~ msgstr "Desfà tots els canvis a les pàgines que es poden desfer."
+
+#~ msgid "Removes again the page the last undo brought back."
+#~ msgstr "Torna a treure la pàgina que l'última acció de desfer ha recuperat."
+
+#~ msgid "Go to page…"
+#~ msgstr "Vés a la pàgina…"
+
+#~ msgid "Reloads the currently opened files or archive."
+#~ msgstr "Torna a carregar els fitxers o l'arxiu oberts."
+
+#~ msgid "Closes all opened files."
+#~ msgstr "Tanca tots els fitxers oberts."
+
+#~ msgid "Quits, and opens this book at this page at the next start."
+#~ msgstr "Surt, i obre aquest llibre en aquesta pàgina en el proper inici."
+
+#~ msgid "Writes the changes to the pages into the archive."
+#~ msgstr "Escriu a l'arxiu els canvis fets a les pàgines."
+
+#~ msgid "Saves the page the menu was opened over."
+#~ msgstr "Desa la pàgina sobre la qual s'ha obert el menú."
+
+#~ msgid "Moves the file, or the archive the page is in, to another folder."
+#~ msgstr "Mou el fitxer, o l'arxiu on és la pàgina, a una altra carpeta."
+
+#~ msgid "Fullscreen mode"
+#~ msgstr "Mode de pantalla completa"
+
+#~ msgid ""
+#~ "Passes this page over when the pages are turned. The book is not changed."
+#~ msgstr ""
+#~ "Passa per alt aquesta pàgina en girar les pàgines. El llibre no es "
+#~ "modifica."
+
+#~ msgid ""
+#~ "Shows this page on its own in double page mode. The pages after it pair "
+#~ "up anew."
+#~ msgstr ""
+#~ "Mostra aquesta pàgina sola en el mode de doble pàgina. Les pàgines "
+#~ "següents es tornen a aparellar."
+
+#~ msgid ""
+#~ "Shows this page as the book's cover in the library. The book is not "
+#~ "changed."
+#~ msgstr ""
+#~ "Mostra aquesta pàgina com a coberta del llibre a la biblioteca. El llibre "
+#~ "no es modifica."
+
+#~ msgid "Invert smart scrolling direction."
+#~ msgstr "Inverteix la direcció del desplaçament intel·ligent."
+
+#~ msgid "Next and Previous book open the books of the folder in random order."
+#~ msgstr ""
+#~ "Llibre següent i Llibre anterior obren els llibres de la carpeta en ordre "
+#~ "aleatori."
+
+#~ msgid ""
+#~ "Next and Previous book open the books the library showed, in its order, "
+#~ "instead of the folder's."
+#~ msgstr ""
+#~ "Llibre següent i Llibre anterior obren els llibres que mostrava la "
+#~ "biblioteca, en el seu ordre, en lloc dels de la carpeta."
+
+#~ msgid "Keeps the currently selected transformation for the next pages."
+#~ msgstr "Conserva la transformació triada per a les pàgines següents."
+
+#~ msgid "Stretch images to fit to the screen, depending on zoom mode."
+#~ msgstr ""
+#~ "Amplia les imatges fins a la mida de la pantalla, segons el mode "
+#~ "d'ampliació."
+
+#~ msgid "Cut off the plain margins around each page."
+#~ msgstr "Retalla els marges llisos al voltant de cada pàgina."
+
+#
+# File: src/preferences.py, line: 263
+# File: src/ui.py, line: 290
+#~ msgid "Fit to size mode"
+#~ msgstr "Mode d'ajust a la mida"
+
+#~ msgid "Opens the archive editor."
+#~ msgstr "Obre l'editor de l'arxiu."
 
 #, python-format
 #~ msgid "%s is licensed under the terms of the GNU General Public License."
