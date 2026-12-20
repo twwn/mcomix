@@ -116,6 +116,66 @@ class MainWindowTest(MComixTest):
     def _pump(self, rounds=2000):
         pump(rounds)
 
+    def test_a_narrow_window_hides_the_least_used_tool_buttons(self):
+        """The tool bar asked for all its buttons' width and held the
+        window at 952 pixels or more; now it gives up the least used, in
+        order, keeping Previous page and Next page and the order of what
+        stays, mirrored where the language is written right to left."""
+        toolbar = self.window.toolbar
+        horizontal = Gtk.Orientation.HORIZONTAL
+        height = toolbar.measure(Gtk.Orientation.VERTICAL, -1)[1]
+        least, natural = toolbar.measure(horizontal, -1)[:2]
+        self.assertLess(least, 200)
+        self.assertLess(self.window.measure(horizontal, -1)[0], 480)
+        turns = []
+        child = toolbar.get_first_child()
+        while child is not None:
+            # Previous page and Next page: the only buttons with no
+            # place in the order of giving up.
+            if isinstance(child, Gtk.Button) \
+                    and child not in toolbar.named.values():
+                turns.append(child)
+            child = child.get_next_sibling()
+        self.assertEqual(2, len(turns))
+
+        def placed(width, direction=Gtk.TextDirection.LTR):
+            toolbar.set_direction(direction)
+            toolbar.allocate(width, height, -1, None)
+            shown = []
+            child = toolbar.get_first_child()
+            while child is not None:
+                if child.get_child_visible() and child.get_visible():
+                    bounds = child.compute_bounds(toolbar)[1]
+                    shown.append((child, bounds.get_x(), bounds.get_width()))
+                child = child.get_next_sibling()
+            return shown
+
+        shown = [child for child, _x, _w in placed(natural)]
+        self.assertEqual(set(toolbar.named.values()),
+                         set(toolbar.named.values()) & set(shown))
+        try:
+            for width in (800, 480, least):
+                shown = placed(width)
+                gone = [name for name, button in toolbar.named.items()
+                        if button not in [c for c, _x, _w in shown]]
+                self.assertEqual(ui._TOOLBAR_GIVES_UP[:len(gone)],
+                                 tuple(n for n in ui._TOOLBAR_GIVES_UP
+                                       if n in gone), width)
+                self.assertTrue(gone, width)
+                for turn in turns:
+                    self.assertIn(turn, [c for c, _x, _w in shown])
+                ends = [(x, x + w) for _c, x, w in shown]
+                self.assertEqual(sorted(ends), ends, width)
+                self.assertGreaterEqual(ends[0][0], 0)
+                self.assertLessEqual(ends[-1][1], width)
+                for (_a, end), (start, _b) in zip(ends, ends[1:]):
+                    self.assertLessEqual(end, start, width)
+            mirrored = placed(480, Gtk.TextDirection.RTL)
+            xs = [x for _c, x, _w in mirrored]
+            self.assertEqual(sorted(xs, reverse=True), xs)
+        finally:
+            toolbar.set_direction(Gtk.TextDirection.NONE)
+
     def test_a_book_moved_keeps_the_password_typed_for_it(self):
         """As it keeps its marks and its place in the library: the move
         reopens it, and asked again as if it were another book."""

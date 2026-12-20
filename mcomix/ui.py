@@ -455,6 +455,150 @@ _TOOLBAR = ('library', None,
             'double_page', 'manga_mode', 'continuous_mode', None,
             'lens')
 
+#: The tool bar's buttons in the order a narrow window hides them, the
+#: least used first; Previous page and Next page, not here, stay.  Each
+#: has its key and its place in the menu bar besides.
+_TOOLBAR_GIVES_UP = (
+    'lens', 'fit_manual_mode', 'slideshow', 'fit_size_mode',
+    'fit_height_mode', 'continuous_mode', 'manga_mode', 'previous_archive',
+    'next_archive', 'go_to', 'first_page', 'last_page', 'fit_width_mode',
+    'double_page', 'best_fit_mode', 'fullscreen', 'library')
+
+
+class _Toolbar(Gtk.Box):
+    """A row of buttons that gives up the least used of them where the
+    window is too narrow for all, instead of holding the window wide.
+
+    GTK4 has no tool bar that overflows; a box asks for every button's
+    width, which held the main window at 952 pixels or more.  This one
+    asks only for the buttons that always stay: see _ToolbarLayout.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(orientation=Gtk.Orientation.HORIZONTAL)
+        self.add_css_class('toolbar')
+        #: The button of each name in _TOOLBAR_GIVES_UP.
+        self.named: dict[str, Gtk.Widget] = {}
+        # A widget with a layout manager is measured and allocated by
+        # it alone, its own vfuncs unused.
+        self.set_layout_manager(_ToolbarLayout(self))
+
+
+class _ToolbarLayout(Gtk.BoxLayout):
+    """The tool bar's layout: a box's, but at allocation it hides with
+    set_child_visible(), as GtkNotebook does its tabs that do not fit,
+    the buttons in _TOOLBAR_GIVES_UP from its start until the rest fit.
+    A separator goes with the buttons on one side of it.
+    """
+
+    def __init__(self, toolbar: _Toolbar) -> None:
+        super().__init__(orientation=Gtk.Orientation.HORIZONTAL)
+        self._named = toolbar.named
+
+    @staticmethod
+    def _children(toolbar: Gtk.Widget) -> list[Gtk.Widget]:
+        children = []
+        child = toolbar.get_first_child()
+        while child is not None:
+            if child.get_visible():
+                children.append(child)
+            child = child.get_next_sibling()
+        return children
+
+    def _spacing(self, toolbar: Gtk.Widget,
+                 children: list[Gtk.Widget]) -> int:
+        """The room between two children: the theme's, which the box
+        adds to its own spacing and does not tell.  The box lays out a
+        child set_child_visible() has hidden all the same."""
+        if len(children) < 2:
+            return self.get_spacing()
+        natural = Gtk.BoxLayout.do_measure(
+            self, toolbar, Gtk.Orientation.HORIZONTAL, -1)[1]
+        used = sum(child.measure(Gtk.Orientation.HORIZONTAL, -1)[1]
+                   for child in children)
+        return max(0, (natural - used) // (len(children) - 1))
+
+    @staticmethod
+    def _shown(children: list[Gtk.Widget],
+               hidden: "set[Gtk.Widget]") -> list[Gtk.Widget]:
+        """<children> but <hidden>, and but each separator that no longer
+        has a button on both sides before the next separator."""
+        def group_shows(start: int, step: int) -> bool:
+            index = start
+            while 0 <= index < len(children):
+                child = children[index]
+                if isinstance(child, Gtk.Separator):
+                    return False
+                if child not in hidden and child.get_hexpand() is False:
+                    return True
+                index += step
+            return False
+        return [child for index, child in enumerate(children)
+                if child not in hidden
+                and (not isinstance(child, Gtk.Separator)
+                     or (group_shows(index - 1, -1)
+                         and group_shows(index + 1, 1)))]
+
+    def _width(self, shown: list[Gtk.Widget], spacing: int,
+               which: int) -> int:
+        return (sum(child.measure(Gtk.Orientation.HORIZONTAL, -1)[which]
+                    for child in shown)
+                + spacing * max(0, len(shown) - 1))
+
+    def _fitting(self, children: list[Gtk.Widget], spacing: int,
+                 width: int) -> list[Gtk.Widget]:
+        hidden: set[Gtk.Widget] = set()
+        shown = self._shown(children, hidden)
+        for name in _TOOLBAR_GIVES_UP:
+            if self._width(shown, spacing, 0) <= width:
+                break
+            if name in self._named:
+                hidden.add(self._named[name])
+                shown = self._shown(children, hidden)
+        return shown
+
+    # pygobject-stubs 2.19 widens the orientation to its nick strings as
+    # well, which GTK never hands a vfunc; older stubs do not.
+    def do_measure(self, toolbar: Gtk.Widget,
+                   orientation: Gtk.Orientation,  # type: ignore[override, unused-ignore]
+                   for_size: int) -> tuple[int, int, int, int]:
+        if orientation != Gtk.Orientation.HORIZONTAL:
+            return Gtk.BoxLayout.do_measure(self, toolbar, orientation,
+                                            for_size)
+        children = self._children(toolbar)
+        spacing = self._spacing(toolbar, children)
+        least = self._fitting(children, spacing, 0)
+        return (self._width(least, spacing, 0),
+                self._width(self._shown(children, set()), spacing, 1),
+                -1, -1)
+
+    def do_allocate(self, toolbar: Gtk.Widget, width: int, height: int,
+                    baseline: int) -> None:
+        # Laid out here: the box would keep the room of a hidden child.
+        children = self._children(toolbar)
+        spacing = self._spacing(toolbar, children)
+        shown = self._fitting(children, spacing, width)
+        for child in children:
+            if child.get_child_visible() != (child in shown):
+                child.set_child_visible(child in shown)
+        which = 1 if self._width(shown, spacing, 1) <= width else 0
+        sizes = [child.measure(Gtk.Orientation.HORIZONTAL, -1)[which]
+                 for child in shown]
+        expanding = [child for child in shown if child.get_hexpand()]
+        slack = max(0, width - sum(sizes) - spacing * max(0, len(shown) - 1))
+        right_to_left = toolbar.get_direction() == Gtk.TextDirection.RTL
+        x = 0
+        for child, size in zip(shown, sizes):
+            if child in expanding:
+                size += slack // len(expanding)
+            allocation = Gdk.Rectangle()
+            allocation.x = width - x - size if right_to_left else x
+            allocation.y = 0
+            allocation.width = size
+            allocation.height = height
+            child.size_allocate(allocation, baseline)
+            x += size + spacing
+
 
 def _offer_bars(clicks: Gtk.GestureClick, _count: int, x: float, y: float,
                 manager: "weakref.ref[MainUI]") -> None:
@@ -465,6 +609,7 @@ def _offer_bars(clicks: Gtk.GestureClick, _count: int, x: float, y: float,
     if ui is not None and widget is not None:
         clicks.set_state(Gtk.EventSequenceState.CLAIMED)
         widgets.popup_at(ui.bars_popup, widget, x, y)
+
 
 class MainUI:
 
@@ -966,15 +1111,14 @@ class MainUI:
             model.append_section(None, section)
         return model
 
-    def _build_toolbar(self) -> Gtk.Box:
+    def _build_toolbar(self) -> _Toolbar:
         """Build the tool bar, which is a row of buttons on the actions.
 
         Gtk.Toolbar and every one of its items is gone in GTK4.  A tool
         bar there is a box of ordinary buttons carrying the 'toolbar'
         style class, which is what gives them the flat look.
         """
-        toolbar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        toolbar.add_css_class('toolbar')
+        toolbar = _Toolbar()
         for name in _TOOLBAR:
             if name is None:
                 toolbar.append(Gtk.Separator.new(Gtk.Orientation.VERTICAL))
@@ -1004,6 +1148,8 @@ class MainUI:
                 button.set_action_target_value(target)
             button.set_action_name(detailed)
             toolbar.append(button)
+            if name in _TOOLBAR_GIVES_UP:
+                toolbar.named[name] = button
             if name == 'slideshow':
                 self.slideshow_button = button
         return toolbar

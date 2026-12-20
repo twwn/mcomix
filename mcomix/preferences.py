@@ -357,7 +357,10 @@ _DEFAULTS: Preferences = {
     'invert color': False,
     'max pages to cache': 7,
     'window height': 600,
-    'window width': 640,
+    # Wide enough for every tool button: the tool bar held a first
+    # window at 952 pixels whatever this said, until it learnt to give
+    # up buttons in a narrower one.
+    'window width': 960,
     'window maximized': False,
     'pageselector height': -1,
     'pageselector width': -1,

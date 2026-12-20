@@ -9,7 +9,7 @@ This page covers the window, opening books, moving through them, and how pages a
 
 ## The window
 
-The menu bar and toolbar are at the top, page thumbnails on the left, the page in the middle and the status bar at the bottom.
+The menu bar and toolbar are at the top, page thumbnails on the left, the page in the middle and the status bar at the bottom. In a narrow window the toolbar leaves out its least used buttons, the magnifying lens first; Previous page and Next page always stay, and every button is also in the menu bar and the page's right-click menu.
 
 ### Bars
 
