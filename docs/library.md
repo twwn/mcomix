@@ -32,6 +32,7 @@ The selected one's books are shown, with those of the collections under it.
 
 The library shows the collection last picked; with none, "Recent", or "All books" where nothing has been read.
 Shown over a book, or once a book closes, it selects that book's cover where the collection on show holds it, and scrolls to it.
+A cover's tooltip names its book's file; the status bar tells more of the selected book (below).
 
 ### Add books
 

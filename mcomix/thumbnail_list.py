@@ -903,6 +903,11 @@ class _ThumbnailViewBase(widgets.Releasable):
         cell.label.set_text(number + text)
         tooltip = item.tooltip
         cell.set_tooltip_text(number + tooltip if tooltip else None)
+        # What a screen reader says of the entry: the cell was a picture
+        # with no name.  The tooltip, where there is one, is the whole of
+        # a name the label cuts short.
+        cell.update_property([Gtk.AccessibleProperty.LABEL],
+                             [number + (tooltip or item.label)])
 
     def redraw_item(self, item: ThumbnailItem) -> None:
         """Make <item>'s thumbnail again, after something drawn on it

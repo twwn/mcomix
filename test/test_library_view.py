@@ -823,6 +823,21 @@ class CoversDrawnAgainTest(_ViewWindowTest):
                 for cell in self.area._covers._each_cell()
                 if cell.list_item.get_item() is not None}
 
+    def test_a_cover_is_named_by_its_tooltip_and_to_a_screen_reader(self):
+        """The covers carry no label, and their tooltip was empty: only
+        the book selected was named, in the status bar."""
+        names = {}
+        for item in self._entries():
+            names[item.uid] = os.path.basename(item.path)
+        cells = self._cells()
+        self.assertEqual(sorted(os.path.basename(path)
+                                for path in self.books),
+                         sorted(names.values()))
+        for uid, cell in cells.items():
+            self.assertEqual(names[uid], cell.get_tooltip_text())
+            self.assertTrue(Gtk.test_accessible_has_property(
+                cell, Gtk.AccessibleProperty.LABEL))
+
     def test_the_entries_on_show_are_kept_with_their_cells(self):
         before, cells = self._entries(), self._cells()
         self.assertEqual(2, len(cells))

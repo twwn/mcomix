@@ -195,6 +195,17 @@ class _BookItem(thumbnail_list.ThumbnailItem):
         self.renew(book)
 
     @property
+    def path(self) -> str:
+        """The book's file.  The cover's tooltip is its name: the covers
+        carry no label, and the status bar names only the book selected."""
+        return self._path
+
+    @path.setter
+    def path(self, path: str) -> None:
+        self._path = path
+        self.tooltip = os.path.basename(path)
+
+    @property
     def name_text(self) -> str:
         """What the sort by name puts the cover in order by: the natural
         order of the file's name, lower-cased, as text GTK compares."""
