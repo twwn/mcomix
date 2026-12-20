@@ -24,7 +24,7 @@ from mcomix import keybindings_editor
 from mcomix import theme
 from mcomix import i18n
 from mcomix import zoom
-from mcomix.i18n import _
+from mcomix.i18n import _, pgettext
 from mcomix.dialog import Response
 
 if TYPE_CHECKING:
@@ -605,13 +605,15 @@ class _PreferencesDialog(Dialog):
                      self._create_pref_spinner(
                          'max extract threads',
                          1, 0, max_threads, 1, 4, 0,
-                         _('Set the maximum number of concurrent threads for formats that support it. A value of 0 uses one thread for each processor. For PDFs, 0 also keeps within a sixteenth of the memory.')))
+                         _('Set the maximum number of concurrent threads for formats that support it. "Auto", or 0, uses one thread for each processor, and for PDFs keeps within a sixteenth of the memory.'),
+                         (0, pgettext('threads', 'Auto'))))
 
         page.add_row(Gtk.Label(label=_('Thumbnail threads:')),
                      self._create_pref_spinner(
                          'max threads',
                          1, 0, max_threads, 1, 4, 0,
-                         _('Set the maximum number of concurrent threads used to generate thumbnails. A value of 0 uses one thread for each processor. Takes effect the next time MComix is started.')))
+                         _('Set the maximum number of concurrent threads used to generate thumbnails. "Auto", or 0, uses one thread for each processor. Takes effect the next time MComix is started.'),
+                         (0, pgettext('threads', 'Auto'))))
 
         page.add_row(Gtk.Label(label=_('Unpack books in:')),
                      self._path_row(
@@ -625,7 +627,8 @@ class _PreferencesDialog(Dialog):
                      self._create_pref_spinner(
                          'max pages to cache',
                          1, -1, 500, 1, 3, 0,
-                         _('Set the max number of pages to cache. A value of -1 will cache the entire archive.')))
+                         _('Set the max number of pages to cache. "All", or -1, caches the whole book.'),
+                         (-1, pgettext('pages to cache', 'All'))))
 
         page.add_row(self._create_pref_check_button(
             _('Store thumbnails for opened files'),
@@ -1317,7 +1320,12 @@ class _PreferencesDialog(Dialog):
     def _create_pref_spinner(self, prefkey: str, scale: float,
                              lower: float, upper: float, step_incr: float,
                              page_incr: float, digits: int,
-                             tooltip_text: str | None) -> Gtk.SpinButton:
+                             tooltip_text: str | None,
+                             word: "tuple[float, str] | None" = None
+                             ) -> Gtk.SpinButton:
+        """A spinner for <prefkey>, shown divided by <scale>.  <word>,
+        a value and a word, has the spinner show the word for that value:
+        "Auto" for no limit of threads, which a bare 0 does not say."""
         value = preferences.by_name(prefkey) / scale
         adjustment = Gtk.Adjustment.new(value, lower, upper, step_incr,
                                         page_incr, 0.0)
@@ -1331,7 +1339,31 @@ class _PreferencesDialog(Dialog):
         spinner.connect('value_changed', self._spinner_cb, prefkey, scale)
         if tooltip_text:
             spinner.set_tooltip_text(tooltip_text)
+        if word is not None:
+            self._show_as_word(spinner, *word)
         return spinner
+
+    @staticmethod
+    def _show_as_word(spinner: Gtk.SpinButton, value: float,
+                      word: str) -> None:
+        """Have <spinner> show <word> wherever it holds <value>."""
+        def output(spin: Gtk.SpinButton) -> bool:
+            if spin.get_value() != value:
+                return False
+            spin.set_text(word)
+            return True
+
+        spinner.connect('output', output)
+        # The spinner wrote its number when it was made, and writes it
+        # again only on a change or when it is realized, which a tab not
+        # yet opened is not.
+        output(spinner)
+        # The word is no number, which GTK reads as 0 and set when the
+        # field lost the focus: "All", -1, became 0 on a Tab past it.
+        # So a text that is no number leaves the value as it is.  The
+        # 'input' signal, which would read the word, takes a pointer to
+        # a double that PyGObject cannot write to.
+        spinner.set_update_policy(Gtk.SpinButtonUpdatePolicy.IF_VALID)
 
     def _spinner_cb(self, spinbutton: Gtk.SpinButton, preference: str,
                     scale: float) -> None:

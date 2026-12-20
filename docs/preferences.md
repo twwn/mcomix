@@ -107,8 +107,8 @@ Threads, the folder for unpacking, and caches.
 
 Option | Explanation
 -------|------------
-Extraction threads | For formats more than one thread can unpack, such as ZIP and PDF. 0, the default, is one per processor. Each PDF thread runs a process of about 130 MB, so for PDFs 0 also keeps to a sixteenth of the memory.
-Thumbnail threads | Read at start. 0, the default, is one per processor.
+Extraction threads | For formats more than one thread can unpack, such as ZIP and PDF. "Auto" (0), the default, is one per processor. Each PDF thread runs a process of about 130 MB, so for PDFs "Auto" also keeps to a sixteenth of the memory.
+Thumbnail threads | Read at start. "Auto" (0), the default, is one per processor.
 Unpack books in | The folder archives are unpacked into while they are read, such as a RAM disk, typed or chosen with the button beside it. Empty, the system's temporary folder. Takes effect with the next book.
-Pages to keep in the cache | 7 by default. -1 caches the whole book; a large number can run MComix out of memory.
+Pages to keep in the cache | 7 by default. "All" (-1) caches the whole book; a large number can run MComix out of memory.
 Store thumbnails for opened files | In the freedesktop.org thumbnail directory that file managers and other programs share.

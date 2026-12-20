@@ -218,6 +218,41 @@ class PreferencesDialogTest(MainWindowOpenTest):
         finally:
             question.destroy()
 
+    def test_no_limit_is_shown_as_a_word_and_kept_past_the_focus(self):
+        """0 threads is one per processor and -1 pages the whole book,
+        which only the tooltips said: the spinners now say "Auto" and
+        "All".  GTK reads a word as 0, so leaving the field set the
+        cache to 0 pages, until it was told to keep the value."""
+        made = {}
+        original = preferences_dialog._PreferencesDialog._create_pref_spinner
+
+        def record(dialog, prefkey, *args):
+            made[prefkey] = original(dialog, prefkey, *args)
+            return made[prefkey]
+
+        prefs['max pages to cache'] = -1
+        prefs['max threads'] = 0
+        with unittest.mock.patch.object(preferences_dialog._PreferencesDialog,
+                                        '_create_pref_spinner', record):
+            self._open()
+        pump()
+        for preference, word in (('max extract threads', 'Auto'),
+                                 ('max threads', 'Auto'),
+                                 ('max pages to cache', 'All')):
+            with self.subTest(preference=preference):
+                spinner = made[preference]
+                self.assertEqual(word, spinner.get_text())
+                kept = prefs[preference]
+                spinner.update()
+                pump()
+                self.assertEqual(kept, prefs[preference])
+                self.assertEqual(word, spinner.get_text())
+        cache = made['max pages to cache']
+        cache.set_value(12)
+        self.assertEqual('12', cache.get_text())
+        cache.set_value(-1)
+        self.assertEqual('All', cache.get_text())
+
     def test_the_gap_between_two_pages_goes_up_to_the_largest_gap(self):
         """The spinner stopped at 2 pixels, too narrow a gutter to see."""
         bounds = {}
