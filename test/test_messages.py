@@ -526,10 +526,14 @@ class TermTest(unittest.TestCase):
 
     #: Spellings each catalogue has given up for the one GTK's own catalogue
     #: for that language uses: 책갈피 for a bookmark in Korean, and סימנייה
-    #: and סימניות for one and several in Hebrew.
+    #: and סימניות for one and several in Hebrew.  And a translation left
+    #: over from another string: Russian named Fit size mode "Реальный
+    #: размер", actual size, in the Shortcuts tab and above the
+    #: Preferences rows that set the sizes.
     REJECTED = {
         'ko': ('북마크',),
         'he': ('סמניות', 'סימניה'),
+        'ru': ('Реальный размер',),
     }
 
     def test_a_bookmark_is_named_one_way(self):

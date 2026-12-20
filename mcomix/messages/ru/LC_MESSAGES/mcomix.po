@@ -1065,7 +1065,7 @@ msgstr "Растянуть по высоте"
 #
 # File: src/ui.py, line: 103
 msgid "Fit size mode"
-msgstr "Реальный размер"
+msgstr "Режим подгонки под размер"
 
 #
 # File: src/preferences.py, line: 265
