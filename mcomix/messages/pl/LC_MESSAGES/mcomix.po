@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -378,31 +378,31 @@ msgstr ""
 "Automatycznie dostosuj kontrast (jasość i ciemność), oddzielnie dla każdego "
 "koloru."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "O_dwróć kolory obrazu"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "Odwraca (neguje) kolory obrazu."
 
 msgid "R_eset"
 msgstr "_Wyzeruj"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "Pokaż strony takimi, jakie są, bez poprawek."
+msgid "Turn every enhancement off."
+msgstr "Wyłącz wszystkie poprawki."
 
 msgid "_Revert"
 msgstr "_Przywróć"
 
-msgid "Go back to the saved values."
-msgstr "Wróć do zapisanych wartości."
+msgid "Go back to the values last saved."
+msgstr "Wróć do ostatnio zapisanych wartości."
 
 #
 # File: src/filechooser.py, line: 39
 msgid "_Save"
 msgstr "_Zapisz"
 
-msgid "Save the selected values as default for future files."
-msgstr "Zapisz wybrane wartości jako domyślne dla kolejnych plików."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "Zachowaj te wartości na następne uruchomienie. Już teraz dotyczą każdej książki."
 
 msgid "A file of that name is there already."
 msgstr "Plik o tej nazwie już tam jest."
@@ -1205,7 +1205,7 @@ msgstr "Biblioteka"
 msgid "Search the library's covers"
 msgstr "Szukaj wśród okładek biblioteki"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "Odwrócenie kolorów obrazu"
 
 #
@@ -4477,6 +4477,24 @@ msgstr "_Włącz"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "O_dwróć kolory obrazu"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "Odwraca (neguje) kolory obrazu."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "Pokaż strony takimi, jakie są, bez poprawek."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "Wróć do zapisanych wartości."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr "Zapisz wybrane wartości jako domyślne dla kolejnych plików."
+
+#~ msgid "Invert image colors"
+#~ msgstr "Odwrócenie kolorów obrazu"
 
 #~ msgid "_Create"
 #~ msgstr "_Utwórz"

@@ -297,7 +297,7 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 
 - Gamma runs from 0.5 to 2. Above 1 it lightens the middle tones, below 1 it darkens them. Black and white stay as they are.
 - "Automatically adjust contrast" stretches each colour band to the page.
-- "Invert image colors", also CTRL+I and in the "Image" menu, shows the negative; like the other changes, it is kept for the next start only by "Save".
+- "Invert image colours", also CTRL+I and in the "Image" menu, shows the negative; like the other changes, it is kept for the next start only by "Save".
 - Changes show at once on the pages, thumbnails, magnifying lens and library covers, for every book, until MComix closes.
 - "Reset" takes every enhancement off, without saving.
 - "Logarithmic scale" draws the histogram so that colours few pixels have still show.

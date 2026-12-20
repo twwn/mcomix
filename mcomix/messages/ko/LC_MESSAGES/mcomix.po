@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -302,29 +302,29 @@ msgid ""
 "each colour band."
 msgstr "각 색 대역마다 따로 자동으로 명암 대비를 조정합니다."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "이미지 색 반전(_I)"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "이미지 색을 반전(음화)합니다."
 
 msgid "R_eset"
 msgstr "초기화(_T)"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "보정 없이 페이지를 그대로 표시합니다."
+msgid "Turn every enhancement off."
+msgstr "모든 보정을 끕니다."
 
 msgid "_Revert"
 msgstr "되돌리기(_R)"
 
-msgid "Go back to the saved values."
-msgstr "저장된 값으로 되돌립니다."
+msgid "Go back to the values last saved."
+msgstr "마지막으로 저장한 값으로 되돌립니다."
 
 msgid "_Save"
 msgstr "저장(_S)"
 
-msgid "Save the selected values as default for future files."
-msgstr "앞으로를 위해 선택한 값을 기본값으로 저장."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "이 값을 다음 실행 때에도 유지합니다. 이미 모든 책에 적용되어 있습니다."
 
 msgid "A file of that name is there already."
 msgstr "같은 이름의 파일이 이미 있습니다."
@@ -983,7 +983,7 @@ msgstr "라이브러리"
 msgid "Search the library's covers"
 msgstr "라이브러리 커버 검색"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "이미지 색 반전"
 
 msgid "Add bookmark"
@@ -3790,6 +3790,24 @@ msgstr "포함(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "이미지 색 반전(_I)"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "이미지 색을 반전(음화)합니다."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "보정 없이 페이지를 그대로 표시합니다."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "저장된 값으로 되돌립니다."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr "앞으로를 위해 선택한 값을 기본값으로 저장."
+
+#~ msgid "Invert image colors"
+#~ msgstr "이미지 색 반전"
 
 #~ msgid "_Create"
 #~ msgstr "만들기(_N)"

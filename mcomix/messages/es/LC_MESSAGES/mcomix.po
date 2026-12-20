@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -379,33 +379,31 @@ msgstr ""
 "Ajusta el contraste automáticamente, tanto las partes claras como las "
 "oscuras, para cada banda de color por separado."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "_Invertir los colores de la imagen"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "Invierte (niega) los colores de la imagen."
 
 msgid "R_eset"
 msgstr "Res_tablecer"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "Mostrar las páginas tal como son, sin mejoras."
+msgid "Turn every enhancement off."
+msgstr "Desactivar todas las mejoras."
 
 msgid "_Revert"
 msgstr "_Revertir"
 
-msgid "Go back to the saved values."
-msgstr "Volver a los valores guardados."
+msgid "Go back to the values last saved."
+msgstr "Volver a los últimos valores guardados."
 
 #
 # File: src/filechooser.py, line: 39
 msgid "_Save"
 msgstr "_Guardar"
 
-msgid "Save the selected values as default for future files."
-msgstr ""
-"Guardar los valores seleccionados como valores por defecto para archivos "
-"futuros."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "Conservar estos valores para el próximo inicio. Ya se aplican a todos los libros."
 
 msgid "A file of that name is there already."
 msgstr "Ya existe un archivo con ese nombre."
@@ -1186,7 +1184,7 @@ msgstr "Biblioteca"
 msgid "Search the library's covers"
 msgstr "Buscar en las portadas de la biblioteca"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "Invertir los colores de la imagen"
 
 #
@@ -4432,6 +4430,26 @@ msgstr "_Incluir"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "_Invertir los colores de la imagen"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "Invierte (niega) los colores de la imagen."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "Mostrar las páginas tal como son, sin mejoras."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "Volver a los valores guardados."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr ""
+#~ "Guardar los valores seleccionados como valores por defecto para archivos "
+#~ "futuros."
+
+#~ msgid "Invert image colors"
+#~ msgstr "Invertir los colores de la imagen"
 
 #~ msgid "_Create"
 #~ msgstr "_Crear"

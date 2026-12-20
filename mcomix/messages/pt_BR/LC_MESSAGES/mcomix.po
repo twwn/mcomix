@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -312,29 +312,29 @@ msgstr ""
 "Ajustar contraste (tanto claro quanto escuro) automaticamente, de maneira "
 "separada para cada banda de cor."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "_Inverter as cores da imagem"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "Inverte (nega) as cores da imagem."
 
 msgid "R_eset"
 msgstr "R_edefinir"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "Mostrar as páginas como são, sem melhorias."
+msgid "Turn every enhancement off."
+msgstr "Desativar todas as melhorias."
 
 msgid "_Revert"
 msgstr "_Reverter"
 
-msgid "Go back to the saved values."
-msgstr "Voltar aos valores salvos."
+msgid "Go back to the values last saved."
+msgstr "Voltar aos últimos valores salvos."
 
 msgid "_Save"
 msgstr "_Salvar"
 
-msgid "Save the selected values as default for future files."
-msgstr "Salvar os valores escolhidos como padrão para os próximos arquivos."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "Manter estes valores para a próxima inicialização. Eles já se aplicam a todos os livros."
 
 msgid "A file of that name is there already."
 msgstr "Já existe um arquivo com esse nome."
@@ -1004,7 +1004,7 @@ msgstr "Biblioteca"
 msgid "Search the library's covers"
 msgstr "Pesquisar nas capas da biblioteca"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "Inversão das cores da imagem"
 
 msgid "Add bookmark"
@@ -3912,6 +3912,24 @@ msgstr "_Incluir"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "_Inverter as cores da imagem"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "Inverte (nega) as cores da imagem."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "Mostrar as páginas como são, sem melhorias."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "Voltar aos valores salvos."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr "Salvar os valores escolhidos como padrão para os próximos arquivos."
+
+#~ msgid "Invert image colors"
+#~ msgstr "Inversão das cores da imagem"
 
 #~ msgid "_Create"
 #~ msgstr "_Criar"

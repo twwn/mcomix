@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -309,31 +309,29 @@ msgstr ""
 "Axustar o contraste (claridade e escuridade) automaticamente, de maneira "
 "separada para cada banda de cor."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "_Inverter as cores da imaxe"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "Inverte (nega) as cores da imaxe."
 
 msgid "R_eset"
 msgstr "Res_tablecer"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "Amosar as páxinas tal como son, sen melloras."
+msgid "Turn every enhancement off."
+msgstr "Desactivar todas as melloras."
 
 msgid "_Revert"
 msgstr "_Recuperar"
 
-msgid "Go back to the saved values."
-msgstr "Volver aos valores gardados."
+msgid "Go back to the values last saved."
+msgstr "Volver aos últimos valores gardados."
 
 msgid "_Save"
 msgstr "_Gardar"
 
-msgid "Save the selected values as default for future files."
-msgstr ""
-"Gardar os valores escollidos como predeterminados para os vindeiros "
-"ficheiros."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "Manter estes valores para o próximo inicio. Xa se aplican a todos os libros."
 
 msgid "A file of that name is there already."
 msgstr "Xa existe un ficheiro con ese nome."
@@ -997,7 +995,7 @@ msgstr "Biblioteca"
 msgid "Search the library's covers"
 msgstr "Buscar nas portadas da biblioteca"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "Inversión das cores da imaxe"
 
 msgid "Add bookmark"
@@ -3898,6 +3896,26 @@ msgstr "_Incluír"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Buscar automaticamente libros novos ao _abrir a biblioteca"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "_Inverter as cores da imaxe"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "Inverte (nega) as cores da imaxe."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "Amosar as páxinas tal como son, sen melloras."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "Volver aos valores gardados."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr ""
+#~ "Gardar os valores escollidos como predeterminados para os vindeiros "
+#~ "ficheiros."
+
+#~ msgid "Invert image colors"
+#~ msgstr "Inversión das cores da imaxe"
 
 #~ msgid "_Create"
 #~ msgstr "_Crear"

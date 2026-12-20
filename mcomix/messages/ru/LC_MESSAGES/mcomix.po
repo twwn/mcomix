@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -382,32 +382,31 @@ msgstr ""
 "Автоматически подстраивать контрастность (светлые и темные участки), "
 "отдельно для каждой цветовой полосы."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "_Инвертировать цвета изображения"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "Инвертирует (обращает) цвета изображения."
 
 msgid "R_eset"
 msgstr "С_бросить"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "Показать страницы как есть, без улучшений."
+msgid "Turn every enhancement off."
+msgstr "Отключить все улучшения."
 
 msgid "_Revert"
 msgstr "_Восстановить"
 
-msgid "Go back to the saved values."
-msgstr "Вернуться к сохранённым значениям."
+msgid "Go back to the values last saved."
+msgstr "Вернуться к последним сохранённым значениям."
 
 #
 # File: src/filechooser.py, line: 39
 msgid "_Save"
 msgstr "_Сохранить"
 
-msgid "Save the selected values as default for future files."
-msgstr ""
-"Сохранить выбранные значения как значения по умолчанию для следующих файлов."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "Сохранить эти значения до следующего запуска. Они уже действуют для каждой книги."
 
 msgid "A file of that name is there already."
 msgstr "Файл с таким именем там уже есть."
@@ -1220,7 +1219,7 @@ msgstr "Библиотека"
 msgid "Search the library's covers"
 msgstr "Поиск по обложкам библиотеки"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "Инвертировать цвета изображения"
 
 #
@@ -4505,6 +4504,26 @@ msgstr "_Включить"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "_Инвертировать цвета изображения"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "Инвертирует (обращает) цвета изображения."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "Показать страницы как есть, без улучшений."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "Вернуться к сохранённым значениям."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr ""
+#~ "Сохранить выбранные значения как значения по умолчанию для следующих "
+#~ "файлов."
+
+#~ msgid "Invert image colors"
+#~ msgstr "Инвертировать цвета изображения"
 
 #~ msgid "_Create"
 #~ msgstr "_Создать"

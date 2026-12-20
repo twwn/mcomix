@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -370,31 +370,31 @@ msgstr ""
 "Ajusta automàticament el contrast (tant la claror com la foscor), de manera "
 "independent per a cada banda de color."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "_Inverteix els colors de la imatge"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "Inverteix (nega) els colors de la imatge."
 
 msgid "R_eset"
 msgstr "Res_tableix"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "Mostra les pàgines tal com són, sense millores."
+msgid "Turn every enhancement off."
+msgstr "Desactiva totes les millores."
 
 msgid "_Revert"
 msgstr "_Restaura"
 
-msgid "Go back to the saved values."
-msgstr "Torna als valors desats."
+msgid "Go back to the values last saved."
+msgstr "Torna als valors desats per últim cop."
 
 #
 # File: src/filechooser.py, line: 39
 msgid "_Save"
 msgstr "_Desa"
 
-msgid "Save the selected values as default for future files."
-msgstr "Desa els valors triats com a predeterminats per als fitxers següents."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "Conserva aquests valors per a la propera execució. Ja s'apliquen a tots els llibres."
 
 msgid "A file of that name is there already."
 msgstr "Ja hi ha un fitxer amb aquest nom."
@@ -1188,7 +1188,7 @@ msgstr "Biblioteca"
 msgid "Search the library's covers"
 msgstr "Cerca a les cobertes de la biblioteca"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "Inversió dels colors de la imatge"
 
 #
@@ -4432,6 +4432,25 @@ msgstr "_Inclou"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "_Inverteix els colors de la imatge"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "Inverteix (nega) els colors de la imatge."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "Mostra les pàgines tal com són, sense millores."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "Torna als valors desats."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr ""
+#~ "Desa els valors triats com a predeterminats per als fitxers següents."
+
+#~ msgid "Invert image colors"
+#~ msgstr "Inversió dels colors de la imatge"
 
 #~ msgid "_Create"
 #~ msgstr "_Crea"

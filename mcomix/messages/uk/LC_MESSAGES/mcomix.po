@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -313,29 +313,29 @@ msgstr ""
 "Автоматично підлаштувати контраст (світлі та темні ділянки), окремо для "
 "кожної колірної смуги."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "_Інвертувати кольори зображення"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "Інвертує (обертає) кольори зображення."
 
 msgid "R_eset"
 msgstr "_Скинути"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "Показати сторінки такими, як вони є, без покращень."
+msgid "Turn every enhancement off."
+msgstr "Вимкнути всі покращення."
 
 msgid "_Revert"
 msgstr "Від_новити"
 
-msgid "Go back to the saved values."
-msgstr "Повернутися до збережених значень."
+msgid "Go back to the values last saved."
+msgstr "Повернутися до останніх збережених значень."
 
 msgid "_Save"
 msgstr "З_берегти"
 
-msgid "Save the selected values as default for future files."
-msgstr "Зберегти вибрані значення як типові для наступних файлів."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "Зберегти ці значення до наступного запуску. Вони вже діють для кожної книжки."
 
 msgid "A file of that name is there already."
 msgstr "Файл із такою назвою вже там є."
@@ -1007,7 +1007,7 @@ msgstr "Бібліотека"
 msgid "Search the library's covers"
 msgstr "Пошук серед обкладинок бібліотеки"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "Інвертування кольорів зображення"
 
 msgid "Add bookmark"
@@ -3936,6 +3936,24 @@ msgstr "_Урахувати"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "_Інвертувати кольори зображення"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "Інвертує (обертає) кольори зображення."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "Показати сторінки такими, як вони є, без покращень."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "Повернутися до збережених значень."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr "Зберегти вибрані значення як типові для наступних файлів."
+
+#~ msgid "Invert image colors"
+#~ msgstr "Інвертування кольорів зображення"
 
 #~ msgid "_Create"
 #~ msgstr "_Створити"

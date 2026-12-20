@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -358,29 +358,29 @@ msgstr ""
 "Past het contrast (zowel licht als donker) automatisch aan, apart voor elk "
 "kleurkanaal."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "Afbeeldings_kleuren omkeren"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "Keert de kleuren van de afbeelding om."
 
 msgid "R_eset"
 msgstr "_Neutraal"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "De pagina's tonen zoals ze zijn, zonder verbetering."
+msgid "Turn every enhancement off."
+msgstr "Alle verbeteringen uitzetten."
 
 msgid "_Revert"
 msgstr "_Terugdraaien"
 
-msgid "Go back to the saved values."
-msgstr "Terug naar de opgeslagen waarden."
+msgid "Go back to the values last saved."
+msgstr "Terug naar de laatst opgeslagen waarden."
 
 msgid "_Save"
 msgstr "Op_slaan"
 
-msgid "Save the selected values as default for future files."
-msgstr "Sla de gekozen waarden op als standaard voor volgende bestanden."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "Bewaar deze waarden voor de volgende start. Ze gelden al voor elk boek."
 
 msgid "A file of that name is there already."
 msgstr "Er staat daar al een bestand met die naam."
@@ -1172,7 +1172,7 @@ msgstr "Bibliotheek"
 msgid "Search the library's covers"
 msgstr "Zoeken in de omslagen van de bibliotheek"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "Afbeeldingskleuren omkeren"
 
 #
@@ -4382,6 +4382,24 @@ msgstr "Op_nemen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "Afbeeldings_kleuren omkeren"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "Keert de kleuren van de afbeelding om."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "De pagina's tonen zoals ze zijn, zonder verbetering."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "Terug naar de opgeslagen waarden."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr "Sla de gekozen waarden op als standaard voor volgende bestanden."
+
+#~ msgid "Invert image colors"
+#~ msgstr "Afbeeldingskleuren omkeren"
 
 #~ msgid "_Create"
 #~ msgstr "_Aanmaken"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -314,29 +314,29 @@ msgstr ""
 "Ajustement automatique du contraste (clarté et obscurité), séparément pour "
 "chaque couleur."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "_Inverser les couleurs de l'image"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "Inverse (négatif) les couleurs de l'image."
 
 msgid "R_eset"
 msgstr "Réini_tialiser"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "Afficher les pages telles qu'elles sont, sans amélioration."
+msgid "Turn every enhancement off."
+msgstr "Désactiver toute amélioration."
 
 msgid "_Revert"
 msgstr "_Rétablir"
 
-msgid "Go back to the saved values."
-msgstr "Revenir aux valeurs enregistrées."
+msgid "Go back to the values last saved."
+msgstr "Revenir aux dernières valeurs enregistrées."
 
 msgid "_Save"
 msgstr "_Enregistrer"
 
-msgid "Save the selected values as default for future files."
-msgstr "Enregistrer les valeurs sélectionnées pour les futurs fichiers."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "Conserver ces valeurs pour le prochain démarrage. Elles s'appliquent déjà à tous les livres."
 
 msgid "A file of that name is there already."
 msgstr "Un fichier de ce nom s'y trouve déjà."
@@ -1012,7 +1012,7 @@ msgstr "Bibliothèque"
 msgid "Search the library's covers"
 msgstr "Rechercher dans les couvertures de la bibliothèque"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "Inverser les couleurs de l'image"
 
 msgid "Add bookmark"
@@ -3972,6 +3972,24 @@ msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Rechercher automatiquement les nouveaux livres à l'_ouverture de la "
 "bibliothèque"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "_Inverser les couleurs de l'image"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "Inverse (négatif) les couleurs de l'image."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "Afficher les pages telles qu'elles sont, sans amélioration."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "Revenir aux valeurs enregistrées."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr "Enregistrer les valeurs sélectionnées pour les futurs fichiers."
+
+#~ msgid "Invert image colors"
+#~ msgstr "Inverser les couleurs de l'image"
 
 #~ msgid "_Create"
 #~ msgstr "_Créer"

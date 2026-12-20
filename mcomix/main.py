@@ -2266,7 +2266,7 @@ class MainWindow(Gtk.Window):
         The action's own state is what the enhancer is set to, rather
         than the opposite of what it holds: the card's checkbox sets the
         same thing, so the two are only ever in step if each follows the
-        action.  "Image → Invert image colors" and Ctrl+I toggle it.
+        action.  "Image → Invert image colours" and Ctrl+I toggle it.
         """
         self.enhancer.invert_color = toggleaction.get_active()
         self.enhancer.signal_update()

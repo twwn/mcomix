@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -374,31 +374,31 @@ msgstr ""
 "Automaticky upravit kontrast (světlost i tmavost) odděleně pro každý rozsah "
 "barev."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "_Invertovat barvy obrázku"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "Invertuje (neguje) barvy obrázku."
 
 msgid "R_eset"
 msgstr "Vy_nulovat"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "Zobrazit stránky tak, jak jsou, bez úprav."
+msgid "Turn every enhancement off."
+msgstr "Vypnout všechna vylepšení."
 
 msgid "_Revert"
 msgstr "_Vrátit"
 
-msgid "Go back to the saved values."
-msgstr "Vrátit se k uloženým hodnotám."
+msgid "Go back to the values last saved."
+msgstr "Vrátit se k naposledy uloženým hodnotám."
 
 #
 # File: src/filechooser.py, line: 39
 msgid "_Save"
 msgstr "_Uložit"
 
-msgid "Save the selected values as default for future files."
-msgstr "Uložit vybrané hodnoty jako výchozí pro další soubory."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "Zachovat tyto hodnoty pro příští spuštění. Už teď platí pro každou knihu."
 
 msgid "A file of that name is there already."
 msgstr "Soubor s tímto názvem už tam je."
@@ -1197,7 +1197,7 @@ msgstr "Knihovna"
 msgid "Search the library's covers"
 msgstr "Hledat v obálkách knihovny"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "Inverze barev obrázku"
 
 #
@@ -4428,6 +4428,24 @@ msgstr "_Zahrnout"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "_Invertovat barvy obrázku"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "Invertuje (neguje) barvy obrázku."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "Zobrazit stránky tak, jak jsou, bez úprav."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "Vrátit se k uloženým hodnotám."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr "Uložit vybrané hodnoty jako výchozí pro další soubory."
+
+#~ msgid "Invert image colors"
+#~ msgstr "Inverze barev obrázku"
 
 #~ msgid "_Create"
 #~ msgstr "_Vytvořit"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -357,29 +357,29 @@ msgstr ""
 "کنتراست (هم روشنی و هم تیرگی) را برای هر باند رنگی جداگانه به‌طور خودکار "
 "تنظیم می‌کند."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "_وارونه کردن رنگ‌های تصویر"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "رنگ‌های تصویر را وارونه می‌کند."
 
 msgid "R_eset"
 msgstr "_بازنشانی"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "نمایش صفحه‌ها همان‌طور که هستند، بدون بهبود."
+msgid "Turn every enhancement off."
+msgstr "خاموش کردن همهٔ بهبودها."
 
 msgid "_Revert"
 msgstr "باز_گشت"
 
-msgid "Go back to the saved values."
-msgstr "بازگشت به مقادیر ذخیره‌شده."
+msgid "Go back to the values last saved."
+msgstr "بازگشت به آخرین مقادیر ذخیره‌شده."
 
 msgid "_Save"
 msgstr "_ذخیره"
 
-msgid "Save the selected values as default for future files."
-msgstr "ذخیرهٔ مقادیر انتخاب‌شده به عنوان پیش‌فرض برای پرونده‌های بعدی."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "نگه داشتن این مقادیر برای اجرای بعدی. این مقادیر هم‌اکنون برای هر کتابی اعمال می‌شوند."
 
 msgid "A file of that name is there already."
 msgstr "پرونده‌ای با این نام از پیش آنجاست."
@@ -1166,7 +1166,7 @@ msgstr "کتاب‌خانه"
 msgid "Search the library's covers"
 msgstr "جست‌وجو در جلدهای کتاب‌خانه"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "وارونه کردن رنگ‌های تصویر"
 
 #
@@ -4293,6 +4293,24 @@ msgstr "شامل _کردن"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "_وارونه کردن رنگ‌های تصویر"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "رنگ‌های تصویر را وارونه می‌کند."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "نمایش صفحه‌ها همان‌طور که هستند، بدون بهبود."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "بازگشت به مقادیر ذخیره‌شده."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr "ذخیرهٔ مقادیر انتخاب‌شده به عنوان پیش‌فرض برای پرونده‌های بعدی."
+
+#~ msgid "Invert image colors"
+#~ msgstr "وارونه کردن رنگ‌های تصویر"
 
 #~ msgid "_Create"
 #~ msgstr "ای_جاد"

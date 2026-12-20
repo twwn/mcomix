@@ -172,9 +172,9 @@ class EnhancePanel(page_panel.PagePanel):
         self._autocontrast_button.connect('toggled', self._change_values)
 
         self._invert_color_button = \
-            Gtk.CheckButton.new_with_mnemonic(_('_Invert image colors'))
+            Gtk.CheckButton.new_with_mnemonic(_('_Invert image colours'))
         self._invert_color_button.set_tooltip_text(
-            _('Invert (negate) image colors.'))
+            _('Invert (negate) image colours.'))
         widgets.pack(vbox, self._invert_color_button, False, False, 2)
         self._invert_color_button.connect('toggled', self._change_values)
 
@@ -182,12 +182,15 @@ class EnhancePanel(page_panel.PagePanel):
         buttons.set_halign(Gtk.Align.END)
         for label, tooltip, clicked in (
                 (_('R_eset'),
-                 _('Show the pages as they are, without enhancement.'),
+                 _('Turn every enhancement off.'),
                  self._reset),
-                (_('_Revert'), _('Go back to the saved values.'),
+                (_('_Revert'), _('Go back to the values last saved.'),
                  self._revert),
+                # The values apply to every book as soon as they are
+                # set; Save keeps them across a restart.
                 (_('_Save'),
-                 _('Save the selected values as default for future files.'),
+                 _('Keep these values for the next start. They apply to '
+                   'every book already.'),
                  self._save)):
             button = Gtk.Button.new_with_mnemonic(label)
             button.set_tooltip_text(tooltip)

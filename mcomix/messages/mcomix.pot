@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -399,11 +399,11 @@ msgid ""
 msgstr ""
 
 #: mcomix/enhance_panel.py:175 mcomix/ui.py:806
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr ""
 
 #: mcomix/enhance_panel.py:177
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr ""
 
 #: mcomix/enhance_panel.py:184
@@ -411,7 +411,7 @@ msgid "R_eset"
 msgstr ""
 
 #: mcomix/enhance_panel.py:185
-msgid "Show the pages as they are, without enhancement."
+msgid "Turn every enhancement off."
 msgstr ""
 
 #: mcomix/enhance_panel.py:187
@@ -419,17 +419,17 @@ msgid "_Revert"
 msgstr ""
 
 #: mcomix/enhance_panel.py:187
-msgid "Go back to the saved values."
+msgid "Go back to the values last saved."
 msgstr ""
 
-#: mcomix/enhance_panel.py:189 mcomix/file_actions.py:1107
+#: mcomix/enhance_panel.py:191 mcomix/file_actions.py:1107
 #: mcomix/file_actions.py:1170 mcomix/file_actions.py:1215
 #: mcomix/openwith.py:453 mcomix/openwith.py:754
 msgid "_Save"
 msgstr ""
 
-#: mcomix/enhance_panel.py:190
-msgid "Save the selected values as default for future files."
+#: mcomix/enhance_panel.py:192
+msgid "Keep these values for the next start. They apply to every book already."
 msgstr ""
 
 #: mcomix/file_actions.py:579 mcomix/file_actions.py:2290
@@ -1371,7 +1371,7 @@ msgid "Search the library's covers"
 msgstr ""
 
 #: mcomix/keybindings.py:186 mcomix/ui.py:806
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr ""
 
 #: mcomix/keybindings.py:189

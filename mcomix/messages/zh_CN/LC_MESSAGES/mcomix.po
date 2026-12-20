@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -314,29 +314,29 @@ msgid ""
 "each colour band."
 msgstr "分别为每一个颜色通道自动调整对比度(包括亮度和暗度)。"
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "反转图像颜色(_I)"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "反转（求反）图像颜色。"
 
 msgid "R_eset"
 msgstr "重置(_E)"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "按原样显示页面，不做增强。"
+msgid "Turn every enhancement off."
+msgstr "关闭所有增强。"
 
 msgid "_Revert"
 msgstr "还原(_R)"
 
-msgid "Go back to the saved values."
-msgstr "恢复到已保存的值。"
+msgid "Go back to the values last saved."
+msgstr "恢复到上次保存的值。"
 
 msgid "_Save"
 msgstr "保存(_S)"
 
-msgid "Save the selected values as default for future files."
-msgstr "保存为默认值。"
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "保留这些值，供下次启动使用。它们已对每本书生效。"
 
 msgid "A file of that name is there already."
 msgstr "那里已经有同名文件。"
@@ -991,7 +991,7 @@ msgstr "收藏库"
 msgid "Search the library's covers"
 msgstr "搜索收藏库封面"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "反转图像颜色"
 
 #
@@ -3727,6 +3727,24 @@ msgstr "包含(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "当打开收藏库时自动扫描新书(_O)"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "反转图像颜色(_I)"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "反转（求反）图像颜色。"
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "按原样显示页面，不做增强。"
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "恢复到已保存的值。"
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr "保存为默认值。"
+
+#~ msgid "Invert image colors"
+#~ msgstr "反转图像颜色"
 
 #~ msgid "_Create"
 #~ msgstr "创建(_N)"

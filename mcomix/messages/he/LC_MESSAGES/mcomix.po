@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -311,29 +311,29 @@ msgid ""
 msgstr ""
 "התאם ניגודיות (הן אפילה והן בהירות) אוטומטית, באופן נפרד עבור כל פס צבע."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "היפוך _צבעי התמונה"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "הופך (מנגיד) את צבעי התמונה."
 
 msgid "R_eset"
 msgstr "אי_פוס"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "הצגת הדפים כפי שהם, ללא שיפור."
+msgid "Turn every enhancement off."
+msgstr "כיבוי כל השיפורים."
 
 msgid "_Revert"
 msgstr "ה_חזרה"
 
-msgid "Go back to the saved values."
-msgstr "חזרה לערכים השמורים."
+msgid "Go back to the values last saved."
+msgstr "חזרה לערכים ששמרתם לאחרונה."
 
 msgid "_Save"
 msgstr "_שמירה"
 
-msgid "Save the selected values as default for future files."
-msgstr "שמור את הערך הנבחר כערך משתמט (ברירת מחדל) עבור קבצים עתידיים."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "שמירת הערכים האלה להפעלה הבאה. הם כבר חלים על כל ספר."
 
 msgid "A file of that name is there already."
 msgstr "קובץ בשם הזה כבר נמצא שם."
@@ -1002,7 +1002,7 @@ msgstr "ספרייה"
 msgid "Search the library's covers"
 msgstr "חיפוש בכריכות הספרייה"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "היפוך צבעי התמונה"
 
 msgid "Add bookmark"
@@ -3865,6 +3865,24 @@ msgstr "_כלול"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "היפוך _צבעי התמונה"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "הופך (מנגיד) את צבעי התמונה."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "הצגת הדפים כפי שהם, ללא שיפור."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "חזרה לערכים השמורים."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr "שמור את הערך הנבחר כערך משתמט (ברירת מחדל) עבור קבצים עתידיים."
+
+#~ msgid "Invert image colors"
+#~ msgstr "היפוך צבעי התמונה"
 
 #~ msgid "_Create"
 #~ msgstr "_יצירה"

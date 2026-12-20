@@ -183,7 +183,7 @@ BINDING_INFO: "dict[str, dict[str, str]]" = {
     'enhance_image': {'title': _('Enhance image'), 'group': _('Image')},
     'library': {'title': _('Library'), 'group': _('File')},
     'search_library': {'title': _("Search the library's covers"), 'group': _('File')},
-    'invert_color': {'title': _('Invert image colors'), 'group': _('Image')},
+    'invert_color': {'title': _('Invert image colours'), 'group': _('Image')},
 
     # Bookmarks
     'add_bookmark': {'title': _('Add bookmark'), 'group': _('Bookmarks')},

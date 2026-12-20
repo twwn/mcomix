@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -310,30 +310,29 @@ msgstr ""
 "A kontraszt automatikus beállítása (mind a világosságot és a  sötétséget is) "
 "minden egyes színsávhoz."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "A kép színeinek _invertálása"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "Invertálja (negálja) a kép színeit."
 
 msgid "R_eset"
 msgstr "_Nullázás"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "Az oldalak megjelenítése úgy, ahogy vannak, javítás nélkül."
+msgid "Turn every enhancement off."
+msgstr "Minden javítás kikapcsolása."
 
 msgid "_Revert"
 msgstr "_Visszaállítás"
 
-msgid "Go back to the saved values."
-msgstr "Vissza a mentett értékekhez."
+msgid "Go back to the values last saved."
+msgstr "Vissza az utoljára mentett értékekhez."
 
 msgid "_Save"
 msgstr "M_entés"
 
-msgid "Save the selected values as default for future files."
-msgstr ""
-"A kiválasztott értékek mentése alapértelmezettként a további fájlokhoz."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "Ezek az értékek megmaradnak a következő indításra. Már most minden könyvre érvényesek."
 
 msgid "A file of that name is there already."
 msgstr "Már van ott ilyen nevű fájl."
@@ -1001,7 +1000,7 @@ msgstr "Könyvtár"
 msgid "Search the library's covers"
 msgstr "Keresés a könyvtár borítói között"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "A kép színeinek invertálása"
 
 msgid "Add bookmark"
@@ -3930,6 +3929,25 @@ msgstr "_Visszavétel"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "A kép színeinek _invertálása"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "Invertálja (negálja) a kép színeit."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "Az oldalak megjelenítése úgy, ahogy vannak, javítás nélkül."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "Vissza a mentett értékekhez."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr ""
+#~ "A kiválasztott értékek mentése alapértelmezettként a további fájlokhoz."
+
+#~ msgid "Invert image colors"
+#~ msgstr "A kép színeinek invertálása"
 
 #~ msgid "_Create"
 #~ msgstr "_Létrehozás"

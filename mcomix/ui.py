@@ -803,7 +803,7 @@ class MainUI:
                    window.change_stretch),
             _Entry('crop_borders', None, _('Crop borders'), _('Cut off the plain margins around each page.'),
                    window.change_crop_borders),
-            _Entry('invert_color', None, _('_Invert image colors'), _('Invert image colors'), window.change_invert_color)])
+            _Entry('invert_color', None, _('_Invert image colours'), _('Invert image colours'), window.change_invert_color)])
 
         # Note: Don't change the default value for the radio buttons unless
         # also fixing the code for setting the correct one on start-up in main.py.

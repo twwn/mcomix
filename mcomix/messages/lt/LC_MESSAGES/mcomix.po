@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -319,29 +319,29 @@ msgstr ""
 "Automatiškai derina kontrastą (ir šviesumą, ir tamsumą) atskirai kiekvienai "
 "spalvų juostai."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "_Invertuoti paveikslėlio spalvas"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "Invertuoja (neigia) paveikslėlio spalvas."
 
 msgid "R_eset"
 msgstr "_Nulinti"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "Rodyti puslapius tokius, kokie yra, be pagerinimų."
+msgid "Turn every enhancement off."
+msgstr "Išjungti visus pagerinimus."
 
 msgid "_Revert"
 msgstr "Atsta_tyti"
 
-msgid "Go back to the saved values."
-msgstr "Grįžti prie įrašytų reikšmių."
+msgid "Go back to the values last saved."
+msgstr "Grįžti prie paskutinį kartą įrašytų reikšmių."
 
 msgid "_Save"
 msgstr "Į_rašyti"
 
-msgid "Save the selected values as default for future files."
-msgstr "Išsaugoti pasirinktas reikšmes kaip numatytąsias kitiems failams."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "Išsaugoti šias reikšmes kitam paleidimui. Jos jau taikomos kiekvienai knygai."
 
 msgid "A file of that name is there already."
 msgstr "Failas tokiu pavadinimu ten jau yra."
@@ -1011,7 +1011,7 @@ msgstr "Biblioteka"
 msgid "Search the library's covers"
 msgstr "Ieškoti tarp bibliotekos viršelių"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "Paveikslėlio spalvų invertavimas"
 
 msgid "Add bookmark"
@@ -3926,6 +3926,24 @@ msgstr "Įt_raukti"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "_Invertuoti paveikslėlio spalvas"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "Invertuoja (neigia) paveikslėlio spalvas."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "Rodyti puslapius tokius, kokie yra, be pagerinimų."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "Grįžti prie įrašytų reikšmių."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr "Išsaugoti pasirinktas reikšmes kaip numatytąsias kitiems failams."
+
+#~ msgid "Invert image colors"
+#~ msgstr "Paveikslėlio spalvų invertavimas"
 
 #~ msgid "_Create"
 #~ msgstr "_Sukurti"

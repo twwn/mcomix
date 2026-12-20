@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -368,31 +368,31 @@ msgstr ""
 "Otomatis menyesuaikan kontras (baik kecerahan dan kegelapan), terpisah untuk "
 "tiap pita warna."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "Balik _warna gambar"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "Membalik (menegasikan) warna gambar."
 
 msgid "R_eset"
 msgstr "Set_el ulang"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "Tampilkan halaman apa adanya, tanpa peningkatan."
+msgid "Turn every enhancement off."
+msgstr "Matikan semua peningkatan."
 
 msgid "_Revert"
 msgstr "_Kembalikan"
 
-msgid "Go back to the saved values."
-msgstr "Kembali ke nilai yang tersimpan."
+msgid "Go back to the values last saved."
+msgstr "Kembali ke nilai yang terakhir disimpan."
 
 #
 # File: src/filechooser.py, line: 39
 msgid "_Save"
 msgstr "_Simpan"
 
-msgid "Save the selected values as default for future files."
-msgstr "Simpan nilai yang dipilih sebagai bawaan untuk berkas berikutnya."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "Simpan nilai ini untuk awal berikutnya. Nilai ini sudah berlaku untuk setiap buku."
 
 msgid "A file of that name is there already."
 msgstr "Berkas dengan nama itu sudah ada di sana."
@@ -1186,7 +1186,7 @@ msgstr "Perpustakaan"
 msgid "Search the library's covers"
 msgstr "Cari di sampul perpustakaan"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "Pembalikan warna gambar"
 
 #
@@ -4377,6 +4377,24 @@ msgstr "_Sertakan"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "Balik _warna gambar"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "Membalik (menegasikan) warna gambar."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "Tampilkan halaman apa adanya, tanpa peningkatan."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "Kembali ke nilai yang tersimpan."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr "Simpan nilai yang dipilih sebagai bawaan untuk berkas berikutnya."
+
+#~ msgid "Invert image colors"
+#~ msgstr "Pembalikan warna gambar"
 
 #~ msgid "_Create"
 #~ msgstr "_Buat"

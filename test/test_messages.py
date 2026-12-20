@@ -12,6 +12,7 @@ import gettext
 import glob
 import io
 import os
+import re
 import shutil
 import subprocess
 import unittest
@@ -144,6 +145,16 @@ class TemplateTest(MComixTest):
             dotted = sorted(text for text in read_catalogue(language).values()
                             if '...' in text)
             self.assertEqual([], dotted, language)
+
+    def test_colour_is_spelled_one_way(self):
+        """The source spells British English: "colour", as the
+        Preferences dialog's background and colour-management rows do.
+        "Invert image colors" stood among them in the Image menu, the
+        Enhance card and the Shortcuts tab."""
+        american = sorted(
+            msgid for msgid in read_msgids(TEMPLATE_PATH)
+            if re.search(r'\bcolors?\b', msgid, re.IGNORECASE))
+        self.assertEqual([], american)
 
 
 class MnemonicTest(MComixTest):
@@ -412,7 +423,7 @@ class DialogMnemonicTest(MComixTest):
         'enhance dialog': ('R_eset', '_Revert', '_Save', '_OK', '_Brightness:',
                            '_Contrast:', 'Sat_uration:', 'S_harpness:',
                            '_Automatically adjust contrast',
-                           '_Invert image colors'),
+                           '_Invert image colours'),
         'file chooser, opening': ('_Cancel', '_Open'),
         'file chooser, saving': ('_Cancel', '_Save'),
         'library file chooser': ('_Cancel', '_Add'),

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -307,29 +307,29 @@ msgid ""
 "each colour band."
 msgstr "各々のカラーバンド毎にコントラスト（明度と暗度）を自動調節します。"
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "画像の色を反転(_I)"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "画像の色を反転（ネガ）します。"
 
 msgid "R_eset"
 msgstr "リセット(_E)"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "ページを補正せずにそのまま表示します。"
+msgid "Turn every enhancement off."
+msgstr "すべての補正をオフにします。"
 
 msgid "_Revert"
 msgstr "元に戻す(_R)"
 
-msgid "Go back to the saved values."
-msgstr "保存した値に戻します。"
+msgid "Go back to the values last saved."
+msgstr "最後に保存した値に戻します。"
 
 msgid "_Save"
 msgstr "保存(_S)"
 
-msgid "Save the selected values as default for future files."
-msgstr "将来のファイルのデフォルトとして選択された値を保存します。"
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "この値を次回の起動後も保持します。すでにすべての本に適用されています。"
 
 msgid "A file of that name is there already."
 msgstr "同じ名前のファイルがすでにあります。"
@@ -987,7 +987,7 @@ msgstr "ライブラリー"
 msgid "Search the library's covers"
 msgstr "ライブラリーのカバーを検索"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "画像の色を反転"
 
 msgid "Add bookmark"
@@ -3831,6 +3831,24 @@ msgstr "含める(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "画像の色を反転(_I)"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "画像の色を反転（ネガ）します。"
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "ページを補正せずにそのまま表示します。"
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "保存した値に戻します。"
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr "将来のファイルのデフォルトとして選択された値を保存します。"
+
+#~ msgid "Invert image colors"
+#~ msgstr "画像の色を反転"
 
 #~ msgid "_Create"
 #~ msgstr "作成(_E)"

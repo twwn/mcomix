@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:02+0100\n"
+"POT-Creation-Date: 2026-12-21 00:04+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -377,31 +377,31 @@ msgstr ""
 "Justera kontrast automatiskt (både ljushet och mörkhet), separat för varje "
 "färgkomponent."
 
-msgid "_Invert image colors"
+msgid "_Invert image colours"
 msgstr "_Invertera bildfärger"
 
-msgid "Invert (negate) image colors."
+msgid "Invert (negate) image colours."
 msgstr "Invertera (negera) bildfärgerna."
 
 msgid "R_eset"
 msgstr "_Nollställ"
 
-msgid "Show the pages as they are, without enhancement."
-msgstr "Visa sidorna som de är, utan förbättring."
+msgid "Turn every enhancement off."
+msgstr "Stäng av alla förbättringar."
 
 msgid "_Revert"
 msgstr "_Återställ"
 
-msgid "Go back to the saved values."
-msgstr "Gå tillbaka till de sparade värdena."
+msgid "Go back to the values last saved."
+msgstr "Gå tillbaka till de senast sparade värdena."
 
 #
 # File: src/filechooser.py, line: 39
 msgid "_Save"
 msgstr "_Spara"
 
-msgid "Save the selected values as default for future files."
-msgstr "Spara de valda värdena som standard för framtida filer."
+msgid "Keep these values for the next start. They apply to every book already."
+msgstr "Behåll de här värdena till nästa start. De gäller redan för varje bok."
 
 msgid "A file of that name is there already."
 msgstr "Det finns redan en fil med det namnet där."
@@ -1209,7 +1209,7 @@ msgstr "Bibliotek"
 msgid "Search the library's covers"
 msgstr "Sök bland bibliotekets omslag"
 
-msgid "Invert image colors"
+msgid "Invert image colours"
 msgstr "Invertera bildfärger"
 
 #
@@ -4436,6 +4436,24 @@ msgstr "_Inkludera"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "_Invert image colors"
+#~ msgstr "_Invertera bildfärger"
+
+#~ msgid "Invert (negate) image colors."
+#~ msgstr "Invertera (negera) bildfärgerna."
+
+#~ msgid "Show the pages as they are, without enhancement."
+#~ msgstr "Visa sidorna som de är, utan förbättring."
+
+#~ msgid "Go back to the saved values."
+#~ msgstr "Gå tillbaka till de sparade värdena."
+
+#~ msgid "Save the selected values as default for future files."
+#~ msgstr "Spara de valda värdena som standard för framtida filer."
+
+#~ msgid "Invert image colors"
+#~ msgstr "Invertera bildfärger"
 
 #~ msgid "_Create"
 #~ msgstr "_Skapa"
