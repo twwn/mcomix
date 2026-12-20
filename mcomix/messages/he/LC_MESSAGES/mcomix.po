@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 20:49+0100\n"
+"POT-Creation-Date: 2026-12-20 21:00+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -3691,8 +3691,14 @@ msgstr "לא ניתן לקרוא את המדור '%s'."
 msgid "Reading state"
 msgstr "מצב קריאה"
 
-msgid "The library holds no books yet."
-msgstr "הספרייה עדיין ריקה מספרים."
+msgid "The library is empty"
+msgstr "הספרייה ריקה"
+
+msgid "Books you read are filed here, under Recent."
+msgstr "חוברות שקראת מסודרות כאן, תחת קבצים אחרונים."
+
+msgid "Add books and folders, or drop them here."
+msgstr "הוסף חוברות ותיקיות, או גרור אותן לכאן."
 
 msgid "_Watch list…"
 msgstr "רשימת _צפיה…"
@@ -3762,6 +3768,9 @@ msgstr "עם מדורי משנה"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "The library holds no books yet."
+#~ msgstr "הספרייה עדיין ריקה מספרים."
 
 #~ msgid "Co_mments…"
 #~ msgstr "ה_ערות"

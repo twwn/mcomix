@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 20:49+0100\n"
+"POT-Creation-Date: 2026-12-20 21:00+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -3755,8 +3755,14 @@ msgstr "A(z) „%s” mappa nem olvasható."
 msgid "Reading state"
 msgstr "Olvasottság"
 
-msgid "The library holds no books yet."
-msgstr "A könyvtárban még nincsenek könyvek."
+msgid "The library is empty"
+msgstr "A könyvtár üres"
+
+msgid "Books you read are filed here, under Recent."
+msgstr "Az elolvasott könyvek ide kerülnek, a Legutóbbi gyűjteménybe."
+
+msgid "Add books and folders, or drop them here."
+msgstr "Adj hozzá könyveket és mappákat, vagy húzd ide őket."
 
 msgid "_Watch list…"
 msgstr "_Figyelt mappák…"
@@ -3825,6 +3831,9 @@ msgstr "Almappákkal együtt"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "The library holds no books yet."
+#~ msgstr "A könyvtárban még nincsenek könyvek."
 
 #~ msgid "Co_mments…"
 #~ msgstr "Meg_jegyzések…"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 20:49+0100\n"
+"POT-Creation-Date: 2026-12-20 21:00+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -4250,8 +4250,14 @@ msgstr "Adresář „%s“ nelze přečíst."
 msgid "Reading state"
 msgstr "Stav čtení"
 
-msgid "The library holds no books yet."
-msgstr "Knihovna zatím neobsahuje žádné knihy."
+msgid "The library is empty"
+msgstr "Knihovna je prázdná"
+
+msgid "Books you read are filed here, under Recent."
+msgstr "Přečtené knihy se ukládají sem, do sbírky Naposledy použité."
+
+msgid "Add books and folders, or drop them here."
+msgstr "Přidejte knihy a složky, nebo je sem přetáhněte."
 
 msgid "_Watch list…"
 msgstr "Sledované _adresáře…"
@@ -4325,6 +4331,9 @@ msgstr "S podadresáři"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "The library holds no books yet."
+#~ msgstr "Knihovna zatím neobsahuje žádné knihy."
 
 #~ msgid "Co_mments…"
 #~ msgstr "_Komentáře…"

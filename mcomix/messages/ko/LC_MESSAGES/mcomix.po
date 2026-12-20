@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 20:49+0100\n"
+"POT-Creation-Date: 2026-12-20 21:00+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -3618,8 +3618,14 @@ msgstr "디렉토리 '%s'을(를) 읽을 수 없습니다."
 msgid "Reading state"
 msgstr "읽기 상태"
 
-msgid "The library holds no books yet."
-msgstr "라이브러리에 아직 책이 없습니다."
+msgid "The library is empty"
+msgstr "라이브러리가 비어 있습니다"
+
+msgid "Books you read are filed here, under Recent."
+msgstr "읽은 책은 여기, 최근 파일에 보관됩니다."
+
+msgid "Add books and folders, or drop them here."
+msgstr "책과 폴더를 추가하거나 여기에 끌어다 놓으세요."
 
 msgid "_Watch list…"
 msgstr "와치 리스트(_W)…"
@@ -3687,6 +3693,9 @@ msgstr "하위 디렉토리 포함"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#~ msgid "The library holds no books yet."
+#~ msgstr "라이브러리에 아직 책이 없습니다."
 
 #~ msgid "Co_mments…"
 #~ msgstr "주석…(_M)"

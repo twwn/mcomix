@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 20:49+0100\n"
+"POT-Creation-Date: 2026-12-20 21:00+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -3776,8 +3776,14 @@ msgstr "Impossibile leggere la directory '%s'."
 msgid "Reading state"
 msgstr "Stato di lettura"
 
-msgid "The library holds no books yet."
-msgstr "La libreria non contiene ancora libri."
+msgid "The library is empty"
+msgstr "La libreria è vuota"
+
+msgid "Books you read are filed here, under Recent."
+msgstr "I libri che leggi vengono archiviati qui, in Recente."
+
+msgid "Add books and folders, or drop them here."
+msgstr "Aggiungi libri e cartelle, oppure trascinali qui."
 
 msgid "_Watch list…"
 msgstr "_Watch list…"
@@ -3847,6 +3853,9 @@ msgstr "Con le sottodirectory"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"
+
+#~ msgid "The library holds no books yet."
+#~ msgstr "La libreria non contiene ancora libri."
 
 #~ msgid "Co_mments…"
 #~ msgstr "Co_mmenti…"

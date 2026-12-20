@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 20:49+0100\n"
+"POT-Creation-Date: 2026-12-20 21:00+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -4277,8 +4277,14 @@ msgstr "Direktorij „%s” nije moguće pročitati."
 msgid "Reading state"
 msgstr "Stanje čitanja"
 
-msgid "The library holds no books yet."
-msgstr "Biblioteka još nema knjiga."
+msgid "The library is empty"
+msgstr "Biblioteka je prazna"
+
+msgid "Books you read are filed here, under Recent."
+msgstr "Knjige koje čitate spremaju se ovdje, u Nedavno."
+
+msgid "Add books and folders, or drop them here."
+msgstr "Dodaj knjige i mape ili ih ispusti ovdje."
 
 msgid "_Watch list…"
 msgstr "Popis _praćenja…"
@@ -4352,6 +4358,9 @@ msgstr "S poddirektorijima"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#~ msgid "The library holds no books yet."
+#~ msgstr "Biblioteka još nema knjiga."
 
 #~ msgid "Co_mments…"
 #~ msgstr "Ko_mentari…"

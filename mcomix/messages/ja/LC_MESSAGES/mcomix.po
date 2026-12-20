@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 20:49+0100\n"
+"POT-Creation-Date: 2026-12-20 21:00+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -3655,8 +3655,14 @@ msgstr "ディレクトリー '%s' を読み込めませんでした。"
 msgid "Reading state"
 msgstr "読書状況"
 
-msgid "The library holds no books yet."
-msgstr "ライブラリーにはまだ本がありません。"
+msgid "The library is empty"
+msgstr "ライブラリーは空です"
+
+msgid "Books you read are filed here, under Recent."
+msgstr "読んだ本はここ（最近のファイルを開く）に入ります。"
+
+msgid "Add books and folders, or drop them here."
+msgstr "本とフォルダーを追加するか、ここにドロップしてください。"
 
 msgid "_Watch list…"
 msgstr "ウォッチリスト(_W)…"
@@ -3727,6 +3733,9 @@ msgstr "サブディレクトリー含む"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid "The library holds no books yet."
+#~ msgstr "ライブラリーにはまだ本がありません。"
 
 #~ msgid "Co_mments…"
 #~ msgstr "コメント(_M)…"

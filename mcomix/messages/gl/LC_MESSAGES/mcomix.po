@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 20:49+0100\n"
+"POT-Creation-Date: 2026-12-20 21:00+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -3722,8 +3722,14 @@ msgstr "Non se puido ler o directorio «%s»."
 msgid "Reading state"
 msgstr "Estado de lectura"
 
-msgid "The library holds no books yet."
-msgstr "A biblioteca aínda non ten libros."
+msgid "The library is empty"
+msgstr "A biblioteca está baleira"
+
+msgid "Books you read are filed here, under Recent."
+msgstr "Os libros que len arquívanse aquí, en Recentes."
+
+msgid "Add books and folders, or drop them here."
+msgstr "Engade libros e cartafoles, ou solta-os aquí."
 
 msgid "_Watch list…"
 msgstr "Lista de _vixilancia…"
@@ -3792,6 +3798,9 @@ msgstr "Con subdirectorios"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Buscar automaticamente libros novos ao _abrir a biblioteca"
+
+#~ msgid "The library holds no books yet."
+#~ msgstr "A biblioteca aínda non ten libros."
 
 #~ msgid "Co_mments…"
 #~ msgstr "Co_mentarios…"

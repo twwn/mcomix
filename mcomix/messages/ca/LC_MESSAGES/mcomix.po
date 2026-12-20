@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 20:49+0100\n"
+"POT-Creation-Date: 2026-12-20 21:00+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -4254,8 +4254,14 @@ msgstr "No s'ha pogut llegir el directori «%s»."
 msgid "Reading state"
 msgstr "Estat de lectura"
 
-msgid "The library holds no books yet."
-msgstr "La biblioteca encara no té cap llibre."
+msgid "The library is empty"
+msgstr "La biblioteca és buida"
+
+msgid "Books you read are filed here, under Recent."
+msgstr "Els llibres que llegeixes es desen aquí, a Utilitzats recentment."
+
+msgid "Add books and folders, or drop them here."
+msgstr "Afegeix llibres i carpetes, o deixa'ls anar aquí."
 
 msgid "_Watch list…"
 msgstr "Llista de _vigilància…"
@@ -4329,6 +4335,9 @@ msgstr "Amb subdirectoris"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#~ msgid "The library holds no books yet."
+#~ msgstr "La biblioteca encara no té cap llibre."
 
 #~ msgid "Co_mments…"
 #~ msgstr "Co_mentaris…"

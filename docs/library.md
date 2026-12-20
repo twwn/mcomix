@@ -38,7 +38,7 @@ Shown over a book, or once a book closes, it selects that book's cover where the
 - "Add…", in the covers' right-click menu, adds books to the collection on show.
 - Files dropped from a file manager onto the covers are added to the library, and to the collection shown where it is one of your own. Dropped onto a collection in the list, they are added to it. Dropped on a page, they open.
 - Under "All books", "Recent" or "Bookmarks" they join no collection.
-- An empty library shows "Add…" and "Watch list…" in place of the covers.
+- An empty library shows, in place of the covers, "Open…" to read a book, "Add…" and "Watch list…". Files dropped there are added as on the covers.
 - A book is its file. A symbolic link to a book the library holds, or another name of its file (a hard link), adds no second book.
 - The path added first is kept. The book's last page read is found through either path.
 - A book that cannot be read, or one with no picture in it (an archive of videos, say), is not added. A message over the covers names it.

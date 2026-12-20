@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 20:49+0100\n"
+"POT-Creation-Date: 2026-12-20 21:00+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -4254,8 +4254,14 @@ msgstr "No se pudo leer la carpeta '%s'."
 msgid "Reading state"
 msgstr "Estado de lectura"
 
-msgid "The library holds no books yet."
-msgstr "La biblioteca aún no tiene libros."
+msgid "The library is empty"
+msgstr "La biblioteca está vacía"
+
+msgid "Books you read are filed here, under Recent."
+msgstr "Los libros que leas se guardan aquí, en Reciente."
+
+msgid "Add books and folders, or drop them here."
+msgstr "Agrega libros y carpetas, o suéltalos aquí."
 
 msgid "_Watch list…"
 msgstr "Lista de _seguimiento…"
@@ -4331,6 +4337,9 @@ msgstr "Con subcarpetas"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
+
+#~ msgid "The library holds no books yet."
+#~ msgstr "La biblioteca aún no tiene libros."
 
 #~ msgid "Co_mments…"
 #~ msgstr "Co_mentarios…"

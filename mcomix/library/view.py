@@ -305,13 +305,35 @@ class LibraryView(page_panel.PagePanel):
 
     def _empty_library(self) -> Gtk.Widget:
         """What stands in the covers' place while the library holds no
-        book: a line saying so, and the two ways books come in."""
+        book, which is also what MComix shows first on its first start:
+        a page in the form of GNOME's empty states, the program's icon, a
+        title and where books come from, then Open, suggested, since the
+        first wish is mostly to read a book, and the two ways books come
+        into the library.  Files dropped on it are added, as on the
+        covers."""
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12,
                       valign=Gtk.Align.CENTER, halign=Gtk.Align.CENTER,
-                      vexpand=True)
-        box.append(Gtk.Label(label=_('The library holds no books yet.'),
-                             wrap=True, justify=Gtk.Justification.CENTER))
-        buttons = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER)
+                      vexpand=True, hexpand=True, margin_start=12,
+                      margin_end=12, margin_top=12, margin_bottom=12)
+        box.append(Gtk.Image(icon_name='mcomix', pixel_size=96,
+                             margin_bottom=12))
+        box.append(Gtk.Label(label=_('The library is empty'), wrap=True,
+                             justify=Gtk.Justification.CENTER,
+                             css_classes=['title-1']))
+        # Read books come in by themselves only while their last pages
+        # are stored (_show_empty_or_covers()).
+        self._read_books_come_in = Gtk.Label(
+            label=_('Books you read are filed here, under Recent.'),
+            wrap=True, justify=Gtk.Justification.CENTER, max_width_chars=40)
+        box.append(self._read_books_come_in)
+        box.append(Gtk.Label(
+            label=_('Add books and folders, or drop them here.'),
+            wrap=True, justify=Gtk.Justification.CENTER, max_width_chars=40))
+        buttons = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER, margin_top=12)
+        open_ = Gtk.Button.new_with_mnemonic(_('_Open…'))
+        open_.set_action_name('win.open')
+        open_.add_css_class('suggested-action')
+        buttons.append(open_)
         add = Gtk.Button.new_with_mnemonic(_('_Add…'))
         add.connect('clicked', lambda *args: file_chooser_library_dialog
                     .open_library_filechooser_dialog(self))
@@ -321,7 +343,23 @@ class LibraryView(page_panel.PagePanel):
                       lambda *args: watchlist.WatchListDialog(self))
         buttons.append(watch)
         box.append(buttons)
-        return box
+        # The whole place of the covers takes a drop, not the page alone,
+        # and scrolls where the window is lower than the page, as
+        # Adw.StatusPage does, rather than draw it over the status bar.
+        face = Gtk.ScrolledWindow(
+            child=box, vexpand=True, hexpand=True,
+            hscrollbar_policy=Gtk.PolicyType.NEVER)
+        files = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
+        files.connect('drop', self._files_dropped_on_the_empty_library)
+        face.add_controller(files)
+        return face
+
+    def _files_dropped_on_the_empty_library(
+            self, target: Gtk.DropTarget, value: Gdk.FileList,
+            x: float, y: float) -> bool:
+        """Add the files dropped from a file manager, as a drop on the
+        covers adds them."""
+        return self.book_area._files_dropped(target, value, x, y)
 
     @staticmethod
     def _read_states() -> list[tuple[str, backend_types.ReadState]]:
@@ -817,6 +855,8 @@ class LibraryView(page_panel.PagePanel):
         books = self.backend.has_books()
         self.book_area.set_visible(books)
         self._empty.set_visible(not books)
+        self._read_books_come_in.set_visible(
+            bool(prefs['store recent file info']))
 
     def open_book(self, books: Sequence[int],
                   among_shown: bool = True) -> None:

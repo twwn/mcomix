@@ -264,6 +264,54 @@ class LibraryViewTest(_ViewWindowTest):
         self.assertTrue(found._empty.get_visible())
         self.assertFalse(found.book_area.get_visible())
 
+    def _face(self):
+        """The labels the empty library shows, and its buttons by label."""
+        found = self._shown()
+        shown = [widget for widget in descendants(found._empty)
+                 if widget.get_visible()]
+        return ([widget.get_text() for widget in shown
+                 if isinstance(widget, Gtk.Label)
+                 and not isinstance(widget.get_parent(), Gtk.Button)],
+                {widget.get_label(): widget for widget in shown
+                 if isinstance(widget, Gtk.Button)})
+
+    def test_the_empty_library_offers_to_open_a_book_first(self):
+        """It was what MComix showed first on its first start, and said
+        only that the library held no books, with Add and Watch list: no
+        way to the book the reader came to read, and nothing on the
+        books read coming in by themselves, or on a drop."""
+        self._window()
+        labels, buttons = self._face()
+        self.assertEqual(['The library is empty',
+                          'Books you read are filed here, under Recent.',
+                          'Add books and folders, or drop them here.'],
+                         labels)
+        self.assertEqual(['_Open…', '_Add…', '_Watch list…'], list(buttons))
+        opening = buttons['_Open…']
+        self.assertEqual('win.open', opening.get_action_name())
+        self.assertTrue(opening.has_css_class('suggested-action'))
+
+    def test_without_last_pages_stored_read_books_are_not_promised(self):
+        prefs['store recent file info'] = False
+        self._window()
+        labels, _buttons = self._face()
+        self.assertNotIn('Books you read are filed here, under Recent.',
+                         labels)
+
+    def test_files_dropped_on_the_empty_library_are_added(self):
+        self._window()
+        found = self._shown()
+        targets = [controller for controller
+                   in found._empty.observe_controllers()
+                   if isinstance(controller, Gtk.DropTarget)
+                   and Gdk.FileList.__gtype__ in controller.get_gtypes()]
+        self.assertEqual(1, len(targets))
+        dropped = Gdk.FileList.new_from_list(
+            [Gio.File.new_for_path(self.books[0])])
+        self.assertTrue(targets[0].emit('drop', dropped, 10.0, 10.0))
+        self.assertTrue(wait_for(lambda: found.backend.has_books()))
+        self.assertTrue(found.book_area.get_visible())
+
     def test_the_first_book_in_puts_the_covers_in_its_place(self):
         """The line saying the library is empty gives way to the covers
         as the first book comes in, from wherever it came, and comes

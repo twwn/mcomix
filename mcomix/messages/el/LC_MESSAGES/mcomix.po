@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 20:49+0100\n"
+"POT-Creation-Date: 2026-12-20 21:00+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -4224,8 +4224,14 @@ msgstr "Δεν ήταν δυνατή η ανάγνωση του καταλόγο
 msgid "Reading state"
 msgstr "Κατάσταση ανάγνωσης"
 
-msgid "The library holds no books yet."
-msgstr "Η βιβλιοθήκη δεν έχει ακόμη βιβλία."
+msgid "The library is empty"
+msgstr "Η βιβλιοθήκη είναι άδεια"
+
+msgid "Books you read are filed here, under Recent."
+msgstr "Τα βιβλία που διαβάζετε τοποθετούνται εδώ, στην ενότητα Πρόσφατα."
+
+msgid "Add books and folders, or drop them here."
+msgstr "Προσθέστε βιβλία και φακέλους ή σύρετέ τα εδώ."
 
 msgid "_Watch list…"
 msgstr "_Λίστα παρακολούθησης…"
@@ -4297,6 +4303,9 @@ msgstr "Με τους υποκαταλόγους"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid "The library holds no books yet."
+#~ msgstr "Η βιβλιοθήκη δεν έχει ακόμη βιβλία."
 
 #~ msgid "Co_mments…"
 #~ msgstr "Σ_χόλια…"

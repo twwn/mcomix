@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 20:49+0100\n"
+"POT-Creation-Date: 2026-12-20 21:00+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -4118,8 +4118,14 @@ msgstr "شاخهٔ «%s» خوانده نشد."
 msgid "Reading state"
 msgstr "وضعیت خواندن"
 
-msgid "The library holds no books yet."
-msgstr "کتاب‌خانه هنوز کتابی ندارد."
+msgid "The library is empty"
+msgstr "کتاب‌خانه خالی است"
+
+msgid "Books you read are filed here, under Recent."
+msgstr "کتاب‌هایی که می‌خوانید اینجا، در موارد اخیر، نگهداری می‌شوند."
+
+msgid "Add books and folders, or drop them here."
+msgstr "کتاب‌ها و پوشه‌ها را بیفزایید یا اینجا رها کنید."
 
 msgid "_Watch list…"
 msgstr "فهرست _پایش…"
@@ -4190,6 +4196,9 @@ msgstr "همراه با زیرشاخه‌ها"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "The library holds no books yet."
+#~ msgstr "کتاب‌خانه هنوز کتابی ندارد."
 
 #~ msgid "Co_mments…"
 #~ msgstr "تو_ضیحات…"

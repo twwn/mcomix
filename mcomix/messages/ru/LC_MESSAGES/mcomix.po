@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 20:49+0100\n"
+"POT-Creation-Date: 2026-12-20 21:00+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -4329,8 +4329,14 @@ msgstr "Не удалось прочитать каталог «%s»."
 msgid "Reading state"
 msgstr "Состояние чтения"
 
-msgid "The library holds no books yet."
-msgstr "В библиотеке пока нет книг."
+msgid "The library is empty"
+msgstr "Библиотека пуста"
+
+msgid "Books you read are filed here, under Recent."
+msgstr "Прочитанные книги помещаются сюда, в раздел Последние."
+
+msgid "Add books and folders, or drop them here."
+msgstr "Добавьте книги и папки или перетащите их сюда."
 
 msgid "_Watch list…"
 msgstr "_Список наблюдения…"
@@ -4404,6 +4410,9 @@ msgstr "С подкаталогами"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#~ msgid "The library holds no books yet."
+#~ msgstr "В библиотеке пока нет книг."
 
 #~ msgid "Co_mments…"
 #~ msgstr "Ко_мментарии…"

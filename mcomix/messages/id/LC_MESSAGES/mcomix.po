@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 20:49+0100\n"
+"POT-Creation-Date: 2026-12-20 21:00+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -4200,8 +4200,14 @@ msgstr "Tidak dapat membaca direktori \"%s\"."
 msgid "Reading state"
 msgstr "Status baca"
 
-msgid "The library holds no books yet."
-msgstr "Perpustakaan belum berisi buku."
+msgid "The library is empty"
+msgstr "Perpustakaan kosong"
+
+msgid "Books you read are filed here, under Recent."
+msgstr "Buku yang Anda baca disimpan di sini, di Baru-baru Ini Dipakai."
+
+msgid "Add books and folders, or drop them here."
+msgstr "Tambah buku dan folder, atau seret ke sini."
 
 msgid "_Watch list…"
 msgstr "Daftar _pantauan…"
@@ -4274,6 +4280,9 @@ msgstr "Dengan subdirektori"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "The library holds no books yet."
+#~ msgstr "Perpustakaan belum berisi buku."
 
 #~ msgid "Co_mments…"
 #~ msgstr "Ko_mentar…"
