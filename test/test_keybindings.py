@@ -231,6 +231,32 @@ class StoredKeybindingsTest(MComixTest):
                  for accelerator in accelerators],
                 manager.get_bindings_for_action(name), name)
 
+    def test_an_old_key_file_gives_ctrl_m_to_hide_all(self):
+        """CTRL+M went from the menubar to Hide all: off the menubar
+        where it still had it, onto Hide all where it was free, and left
+        with an action it was given to by hand."""
+        self.addCleanup(preferences.keybinding_moves.clear)
+        defaults = (('menubar', None), ('hide_all', 'i'),
+                    ('slideshow', 'F5'))
+        ctrl_m = keybindings.parse_accelerator('<Control>M')
+        for stored, holder in (
+                ({'menubar': ['<Control>m'], 'hide_all': ['i']}, 'hide_all'),
+                ({'menubar': ['<Control>b'], 'hide_all': ['i']}, 'hide_all'),
+                ({'menubar': [], 'slideshow': ['<Control>m']}, 'slideshow')):
+            with self.subTest(stored=stored):
+                preferences.keybinding_moves.clear()
+                preferences._migrate_preferences(
+                    {preferences._FORMAT_VERSION_KEY: 15})
+                manager = self._stored_manager(
+                    stored, [(name, key) for name, key in defaults if key],
+                    list(preferences.keybinding_moves))
+                self.assertEqual(holder, manager._binding_to_action[ctrl_m])
+                self.assertNotIn(
+                    ctrl_m, manager.get_bindings_for_action('menubar'))
+                self.assertEqual(keybindings.parse_accelerator('i'),
+                                 manager.get_bindings_for_action(
+                                     'hide_all')[0])
+
     def test_the_menus_show_what_a_moved_key_leaves_its_holder(self):
         """A key moved off an action changes the key its menu shows: the
         next it holds, or none."""
@@ -665,7 +691,6 @@ class DocumentedKeyBindingsTest(MComixTest):
         'Rotate 90 degrees anticlockwise': 'rotate_270',
         'Keep transformation between pages': 'keep_transformation',
         'Invert image colours': 'invert_color',
-        'Show/hide menubar': 'menubar',
         'Show/hide thumbnails': 'thumbnails',
         'Hide/show all UI elements': 'hide_all',
         'Preferences': 'preferences',

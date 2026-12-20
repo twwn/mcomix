@@ -37,7 +37,7 @@ from mcomix import tools
 #:      where the reader has not bound those keys elsewhere.
 #:  11: F5 refreshes, as in file managers and browsers, where the
 #:      reader has not bound it elsewhere.
-CONFIG_FORMAT_VERSION = 15
+CONFIG_FORMAT_VERSION = 16
 
 #: Keys a step of _migrate_preferences() has given to another action, as
 #: (action, accelerator, holder): the key bindings are read after the
@@ -682,6 +682,13 @@ def _migrate_preferences(saved_prefs: dict[str, object]) -> None:
             ('save_book', '<Control>S', 'slideshow'),
             ('slideshow', 'F5', 'refresh_archive'),
             ('refresh_archive', '<Control>R', '')))
+
+    if version < 16:
+        # CTRL+M went from the menubar to Hide all: off the menubar where
+        # it still had it, and onto Hide all where no action has it.
+        keybinding_moves.extend((
+            ('hide_all', '<Control>M', 'menubar'),
+            ('hide_all', '<Control>M', '')))
 
     saved_prefs[_FORMAT_VERSION_KEY] = CONFIG_FORMAT_VERSION
 

@@ -939,6 +939,26 @@ class ViewSearchTest(_ViewWindowTest):
         self.assertTrue(self.view._search_box.get_search_mode())
         self.assertTrue(self._field_has_focus())
 
+    def test_ctrl_m_puts_the_bars_away_and_back_over_the_covers(self):
+        """CTRL+M showed the menubar alone: it brought the bars back from
+        Hide all but could not put them away again, and over the covers
+        the I key is search text.  It is Hide all's, both ways, and
+        leaves each bar's own setting as it was."""
+        self.window.activate_action('win.menubar', None)
+        pump()
+        self.assertFalse(prefs['show menubar'])
+        self.assertTrue(prefs['show toolbar'])
+        hide_all = self.window.actiongroup.get_action('hide_all')
+        for hidden in (True, False):
+            self._press_over_covers(Gdk.KEY_m, Gdk.ModifierType.CONTROL_MASK)
+            pump()
+            self.assertEqual(hidden, hide_all.get_active())
+            self.assertEqual(not hidden, self.window.toolbar.get_visible())
+            self.assertFalse(self.window.menubar.get_visible())
+        self.assertFalse(prefs['show menubar'])
+        self.assertTrue(prefs['show toolbar'])
+        self.assertFalse(self.view._search_box.get_search_mode())
+
     def _reveal_the_field(self):
         """Open the search field and wait until it is laid out.  Where
         animations are off, as on the Windows runner, the revealer says

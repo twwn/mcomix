@@ -356,7 +356,15 @@ class MigratePreferencesTest(MComixTest):
                 self.assertEqual([('save_book', '<Control>S', 'slideshow'),
                                   ('slideshow', 'F5', 'refresh_archive'),
                                   ('refresh_archive', '<Control>R', '')],
-                                 preferences.keybinding_moves)
+                                 preferences.keybinding_moves[:3])
+
+    def test_a_file_at_format_15_gives_ctrl_m_to_hide_all(self) -> None:
+        """Off the menubar, which had it by default, or where no action
+        has it; a key given by hand to another stays."""
+        self._read_for_its_key_moves({_FORMAT_VERSION_KEY: 15})
+        self.assertEqual([('hide_all', '<Control>M', 'menubar'),
+                          ('hide_all', '<Control>M', '')],
+                         preferences.keybinding_moves)
 
     def test_the_ten_page_turns_move_to_the_ones_that_follow_manga_mode(
             self) -> None:

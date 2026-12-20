@@ -548,7 +548,8 @@ class EventHandler:
 
         manager.register('fullscreen', ['f', 'F11'])
         manager.register('toolbar', [])
-        manager.register('menubar', ['<Control>M'])
+        # CTRL+M is Hide all's: see hide_all below.
+        manager.register('menubar', [])
 
         # The menu key and Shift+F10 are what a GTK3 widget was told to
         # show a context menu by; a GTK4 widget hears them itself, and
@@ -561,7 +562,13 @@ class EventHandler:
         manager.register('statusbar', [])
         manager.register('scrollbar', [])
         manager.register('thumbnails', ['F9'])
-        manager.register('hide_all', ['i'])
+        # CTRL+M as well as I: one key that puts every bar away and
+        # brings back those whose own item is ticked, and one that works
+        # over the library's covers, where I is search text.  On the
+        # menubar alone it brought the bars back from Hide all but could
+        # not put them away again, and its second press took away the
+        # menubar only.
+        manager.register('hide_all', ['i', '<Control>M'])
         manager.register('slideshow', ['F5'])
 
         manager.register('pause_animation',

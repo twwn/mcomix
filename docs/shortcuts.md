@@ -89,9 +89,8 @@ Rotate 90 degrees clockwise | R
 Rotate 90 degrees anticlockwise | SHIFT+R
 Keep transformation between pages | K
 Invert image colours | CTRL+I
-Show/hide menubar | CTRL+M
 Show/hide thumbnails | F9
-Hide/show all UI elements | I
+Hide/show all UI elements | I, CTRL+M
 
 Over the library, F9 and "View → Thumbnails" show and hide the list of collections instead of the thumbnails, and Escape gives the pages back; so do CTRL+W and "File → Close" over a book, which stays open.
 
@@ -139,7 +138,7 @@ Group | Functions
 ------|----------
 Rotate and flip | Rotate 180°, Flip horizontally, Flip vertically
 Autorotate | Never autorotate, the two rotations under "Autorotate by width", the two under "Autorotate by height"
-Bars | Toolbar, Statusbar, Scrollbars
+Bars | Menubar, Toolbar, Statusbar, Scrollbars
 Pages | Title page alone, Print page, Random page
 Books | Open containing folder, Random archive in the folder, Shuffle books
 Free up space | Make pages smaller without loss…, Shrink oversized pages…, Repack as ZIP…

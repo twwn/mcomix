@@ -6,7 +6,7 @@ Folders cannot be added.
 
 - While no book is open, the main window shows the library: see [below](#while-no-book-is-open).
 - Over a book, "File → Library", CTRL+L or the toolbar's first button shows the library; the item is ticked while it is shown. Escape, CTRL+L again, CTRL+W, "Back to the book" at the top of the covers' menu or a book opened gives the pages back; CTRL+W there leaves the book open. Meanwhile the menu bar's commands on the book or page out of sight are greyed, their keys with them: turning and transforming the page, "Copy", "Save page as…", "Print…", "Delete", "Move to", "Rename archive…", "Properties", comments, "Open with", "Open containing folder" and "Free up space". The covers' menu has these for the selected books.
-- In fullscreen the top of the covers' menu also offers "Leave fullscreen", and while the bars are put away, "Hide all" ticked to bring them back: over the covers the F and I keys type into the search.
+- In fullscreen the top of the covers' menu also offers "Leave fullscreen", and while the bars are put away, "Hide all" ticked to bring them back: over the covers the F and I keys type into the search. CTRL+M puts the bars away and brings them back there too.
 - In the search field, Escape first empties the search.
 
 ![The library in the main window, with the list of collections](images/mcomix-library.avif)
