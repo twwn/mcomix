@@ -89,6 +89,9 @@ class MainWindow(Gtk.Window):
         # ----------------------------------------------------------------
         # Used to detect window fullscreen state transitions.
         self.was_fullscreen = False
+        #: What Hide all was set to in this fullscreen, None where it
+        #: was not touched there and "hide all in fullscreen" decides.
+        self._hiding_in_fullscreen: bool | None = None
         self._manga_mode = False
         #: How many pages continuous mode last drew, one below the other,
         #: and how wide, or 0 where the last draw was not of a strip.
@@ -532,12 +535,28 @@ class MainWindow(Gtk.Window):
         # on the visible "toggles", redraw the page.
         self.draw_image()
 
+    def _hides_all(self) -> bool:
+        """Whether the bars are all put away: in a window as 'hide
+        all' says, in fullscreen as Hide all was set there, or else as
+        'hide all in fullscreen' says."""
+        if not self.is_fullscreen():
+            return bool(prefs['hide all'])
+        if self._hiding_in_fullscreen is not None:
+            return self._hiding_in_fullscreen
+        return bool(prefs['hide all in fullscreen'])
+
+    def follow_hiding(self) -> None:
+        """Have Hide all and the bars' items follow the window having
+        filled the screen or left it, or "hide all in fullscreen" having
+        changed: each fullscreen starts with the bars as that preference
+        says."""
+        self._hiding_in_fullscreen = None
+        self.actiongroup.get_action('hide_all').set_active(self._hides_all())
+        self.update_toggles_sensitivity()
+
     def _should_toggle_be_visible(self, preference: str) -> bool:
         """Return <True> if "toggle" widget for <preference> should be visible."""
-        if self.is_fullscreen():
-            visible = not prefs['hide all in fullscreen']
-        else:
-            visible = not prefs['hide all']
+        visible = not self._hides_all()
         visible &= preferences.by_name(preference)
         if preference == 'show thumbnails':
             visible &= self.filehandler.file_loaded
@@ -549,11 +568,7 @@ class MainWindow(Gtk.Window):
 
     def update_toggles_sensitivity(self) -> None:
         """Update each "toggle" widget sensitivity."""
-        sensitive = True
-        if prefs['hide all']:
-            sensitive = False
-        elif prefs['hide all in fullscreen'] and self.is_fullscreen():
-            sensitive = False
+        sensitive = not self._hides_all()
         for preference, action, widget_list in self._toggle_list:
             self.actiongroup.get_action(action).set_sensitive(sensitive)
 
@@ -2266,7 +2281,16 @@ class MainWindow(Gtk.Window):
         self._update_toggle_preference('show thumbnails', toggleaction)
 
     def change_hide_all(self, toggleaction: "ui.Action") -> None:
-        self._update_toggle_preference('hide all', toggleaction)
+        """Hide all, the I key: in a window the preference 'hide all';
+        in fullscreen, where "hide all in fullscreen" decides, it shows
+        the bars or puts them away until fullscreen is left, and leaves
+        both preferences as they are."""
+        if not self.is_fullscreen():
+            self._update_toggle_preference('hide all', toggleaction)
+        elif toggleaction.get_active() != self._hides_all():
+            self._hiding_in_fullscreen = toggleaction.get_active()
+            self.update_toggles_sensitivity()
+            self.draw_image()
 
     def change_shuffle_books(self, toggleaction: "ui.Action") -> None:
         """Have Next and Previous book, and the page turns past either

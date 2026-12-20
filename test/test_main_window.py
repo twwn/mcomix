@@ -620,6 +620,39 @@ class MainWindowTest(MComixTest):
         self.assertEqual({name: True for name in self._TOGGLES},
                          self._toggles_usable())
 
+    def test_hide_all_in_fullscreen_shows_the_bars_until_it_is_left(self):
+        """In fullscreen with "hide all in fullscreen" on, every bar's
+        item was greyed, and Hide all, the I key, turned the window's own
+        'hide all' on and off: nothing changed on screen, and every bar
+        was gone once fullscreen was left.  There it shows the bars and
+        puts them away again until fullscreen is left, and changes no
+        preference."""
+        prefs['hide all in fullscreen'] = True
+        prefs['hide all'] = False
+        prefs['show menubar'] = True
+        hide_all = self.window.actiongroup.get_action('hide_all')
+        with unittest.mock.patch.object(type(self.window), 'is_fullscreen',
+                                        return_value=True):
+            self.window.event_handler.window_state_event(self.window, None)
+            self.assertTrue(hide_all.get_active())
+            hide_all.set_active(False)
+            self._pump()
+            self.assertEqual({name: True for name in self._TOGGLES},
+                             self._toggles_usable())
+            self.assertTrue(self.window.menubar.get_visible())
+        self.assertFalse(prefs['hide all'])
+        self.assertTrue(prefs['hide all in fullscreen'])
+        self._state_changes_to(False)
+        self.assertFalse(hide_all.get_active())
+        self.assertEqual({name: True for name in self._TOGGLES},
+                         self._toggles_usable())
+        # The next fullscreen starts as the preference says.
+        self._state_changes_to(True)
+        self.assertTrue(hide_all.get_active())
+        self.assertEqual({name: False for name in self._TOGGLES},
+                         self._toggles_usable())
+        self._state_changes_to(False)
+
     def test_filling_the_screen_hides_all_where_that_is_asked_for(self):
         prefs['hide all in fullscreen'] = True
         with unittest.mock.patch.object(self.window, 'draw_image') as drawn:

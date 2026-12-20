@@ -23,7 +23,7 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 
 ### Fullscreen
 
-- The F key enters fullscreen. It hides the bars too while "Automatically hide all toolbars in fullscreen" is set.
+- The F key enters fullscreen. It hides the bars too while "Automatically hide all toolbars in fullscreen" is set; there "Hide all" or the I key shows them again, or puts them away, until fullscreen is left.
 - Escape leaves fullscreen. So does "Leave fullscreen" at the top of the right-click menu.
 - Moving the mouse in fullscreen shows a button in the upper right corner that leaves it.
 - The button goes again with the pointer when the mouse rests, after "Hide the pointer after" in [Preferences](preferences.md#appearance-tab).

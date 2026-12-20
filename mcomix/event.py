@@ -168,7 +168,7 @@ class EventHandler:
         is_fullscreen = self._window.is_fullscreen()
         if self._window.was_fullscreen != is_fullscreen:
             self._window.was_fullscreen = is_fullscreen
-            self._window.update_toggles_sensitivity()
+            self._window.follow_hiding()
             self._window.page_counter.update()
             self._window.leave_fullscreen_button.update()
             # The right-click menu offers the way out only while there

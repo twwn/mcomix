@@ -1190,6 +1190,7 @@ class _PreferencesDialog(Dialog):
 
         elif (preference == 'hide all in fullscreen' and
               self._window.is_fullscreen()):
+            self._window.follow_hiding()
             self._window.draw_image()
 
         elif preference == 'show page numbers on thumbnails':
