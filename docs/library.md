@@ -20,7 +20,7 @@ Other pages on books in the library:
 
 ## Collections
 
-The list of collections shows on the left with F9, or "Show sidebar" in the covers' right-click menu.
+The list of collections shows on the left. F9, or "Show sidebar" in the covers' right-click menu, hides it and shows it again.
 "Collection" in the same menu picks one without it.
 The selected one's books are shown, with those of the collections under it.
 
@@ -117,7 +117,7 @@ While no book is open, the main window shows the library.
 [Preferences](preferences.md) turns this off; CTRL+L then shows it.
 
 - The cover of the book last closed is picked out, else the first. The arrow and page keys move among them.
-- The list of collections stays hidden until F9 asks for it, as over a book. The window's title names the collection on show, as "Recent – Library".
+- The window's title names the collection on show, as "Recent – Library".
 
 ## Find a book
 

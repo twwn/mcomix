@@ -367,7 +367,9 @@ _DEFAULTS: Preferences = {
     # book where nothing has been read.
     'last library collection': None,
     # The list of collections beside the covers, F9 while they show.
-    'show library sidebar': False,
+    # Shown: the collections, New, Clean up and the drop that adds files
+    # are in it, and the library's window of old always showed it.
+    'show library sidebar': True,
     'library sidebar width': 200,
     'lib sort key': constants.SORT_PATH,
     'lib sort order': constants.SORT_ASCENDING,

@@ -421,6 +421,14 @@ class LibraryViewTest(_ViewWindowTest):
         self._window()
         return self._shown()
 
+    def test_the_list_of_collections_shows_until_it_is_hidden(self):
+        """It was hidden until F9 asked for it, and with it the
+        collections, New, Clean up and the drop that adds files: a
+        reader who never pressed F9 found none of them."""
+        backend.LibraryBackend().add_book(self.books[0])
+        self._window()
+        self.assertTrue(self._shown().collection_area.get_visible())
+
     def test_f9_shows_and_hides_the_collections_and_not_the_thumbnails(self):
         """F9 is the window's key for its thumbnails, which the library
         hides: over it, the key is the list of collections'."""
