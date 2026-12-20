@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:06+0100\n"
+"POT-Creation-Date: 2026-12-20 22:21+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -2712,6 +2712,9 @@ msgstr "책갈피(_B)"
 
 msgid "T_oolbars"
 msgstr "도구 모음(_O)"
+
+msgid "Statusbar _fields"
+msgstr "상태바 항목(_F)"
 
 msgid "_Edit"
 msgstr "편집(_E)"

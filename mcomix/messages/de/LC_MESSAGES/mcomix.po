@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:06+0100\n"
+"POT-Creation-Date: 2026-12-20 22:21+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -2830,6 +2830,9 @@ msgstr "Lesezei_chen"
 
 msgid "T_oolbars"
 msgstr "_Werkzeugleisten"
+
+msgid "Statusbar _fields"
+msgstr "_Felder der Statusleiste"
 
 msgid "_Edit"
 msgstr "Bea_rbeiten"

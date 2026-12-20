@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:06+0100\n"
+"POT-Creation-Date: 2026-12-20 22:21+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -2786,6 +2786,9 @@ msgstr "_Закладки"
 
 msgid "T_oolbars"
 msgstr "П_анелі"
+
+msgid "Statusbar _fields"
+msgstr "П_оля рядка стану"
 
 msgid "_Edit"
 msgstr "_Правка"

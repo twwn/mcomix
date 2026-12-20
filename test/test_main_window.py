@@ -37,6 +37,7 @@ from mcomix import archive_packer
 from mcomix import bookmark_backend
 from mcomix import constants
 from mcomix import osd
+from mcomix import status
 from mcomix import page_rotations
 from mcomix import page_marks
 from mcomix import reading_directions
@@ -668,8 +669,10 @@ class MainWindowTest(MComixTest):
             clicks[0].emit('pressed', 1, 20, 5)
             self.assertTrue(wait_for(popup.get_visible), bar)
             self.assertEqual(
-                ['win.menubar', 'win.toolbar', 'win.statusbar',
-                 'win.scrollbar', 'win.thumbnails', 'win.hide-all'],
+                ['win.menubar', 'win.toolbar', 'win.statusbar']
+                + ['statusbar.%s' % name for name, _label, _bit
+                   in status.Statusbar.FIELDS]
+                + ['win.scrollbar', 'win.thumbnails', 'win.hide-all'],
                 self._menu_actions(popup.get_menu_model()))
             popup.popdown()
             self._pump()
@@ -677,6 +680,30 @@ class MainWindowTest(MComixTest):
         self._pump()
         self.assertFalse(self.window.toolbar.get_visible())
         self.assertFalse(prefs['show toolbar'])
+
+    def test_the_status_bar_fields_are_under_view_toolbars(self):
+        """The fields the status bar shows were picked only by a right
+        click on the bar, which no key reaches.  View -> Toolbars offers
+        them too, ticked as the preference says, and a tick there turns
+        the field on as one in the bar's own menu does."""
+        view = [model for model in self._submenus(
+            self.window.menubar.get_menu_model())
+            if 'win.fullscreen' in self._menu_actions(model)][0]
+        toolbars, = [model for model in self._submenus(view)
+                     if 'win.menubar' in self._menu_actions(model)]
+        fields = [self._menu_actions(model)
+                  for model in self._submenus(toolbars)]
+        self.assertEqual([['statusbar.%s' % name for name, _label, _bit
+                           in status.Statusbar.FIELDS]], fields)
+        prefs['statusbar fields'] &= ~constants.STATUS_DATE
+        self.window.statusbar._update_sensitivity()
+        self.assertFalse(self.window.statusbar._field_toggles[
+            'date'].get_state().get_boolean())
+        # The window holds the actions, where the menu bar finds them:
+        # the bar alone held them, for its own menu.
+        self.assertTrue(self.window.activate_action('statusbar.date', None))
+        self._pump()
+        self.assertTrue(prefs['statusbar fields'] & constants.STATUS_DATE)
 
     def test_a_bar_chosen_in_fullscreen_ends_hide_all_there(self):
         prefs['hide all in fullscreen'] = True
@@ -6767,6 +6794,20 @@ class MainWindowTest(MComixTest):
         finally:
             self.window.is_manga_mode = False
             prefs['default double page'] = False
+
+    @staticmethod
+    def _submenus(model):
+        """The submenus of the menu <model> and of its sections, not
+        those further down."""
+        submenus = []
+        for index in range(model.get_n_items()):
+            submenu = model.get_item_link(index, Gio.MENU_LINK_SUBMENU)
+            if submenu is not None:
+                submenus.append(submenu)
+            section = model.get_item_link(index, Gio.MENU_LINK_SECTION)
+            if section is not None:
+                submenus.extend(MainWindowTest._submenus(section))
+        return submenus
 
     @staticmethod
     def _menu_actions(model):

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:06+0100\n"
+"POT-Creation-Date: 2026-12-20 22:21+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -2667,6 +2667,9 @@ msgstr "书签(_B)"
 
 msgid "T_oolbars"
 msgstr "工具条 (_O)"
+
+msgid "Statusbar _fields"
+msgstr "状态栏字段(_F)"
 
 msgid "_Edit"
 msgstr "编辑(_E)"

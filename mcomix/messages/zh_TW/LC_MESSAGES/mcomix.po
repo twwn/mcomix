@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:06+0100\n"
+"POT-Creation-Date: 2026-12-20 22:21+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -2654,6 +2654,9 @@ msgstr "書籤(_B)"
 
 msgid "T_oolbars"
 msgstr "工具列(_O)"
+
+msgid "Statusbar _fields"
+msgstr "狀態列欄位(_F)"
 
 msgid "_Edit"
 msgstr "編輯(_E)"

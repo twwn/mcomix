@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:06+0100\n"
+"POT-Creation-Date: 2026-12-20 22:21+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -2752,6 +2752,9 @@ msgstr "_סימניות"
 
 msgid "T_oolbars"
 msgstr "סרג_לי כלים"
+
+msgid "Statusbar _fields"
+msgstr "_שדות שורת המצב"
 
 msgid "_Edit"
 msgstr "ע_ריכה"

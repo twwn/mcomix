@@ -349,8 +349,8 @@ _IMAGE = ('rotate_90', 'rotate_270', 'rotate_180', None,
 
 #: The bars: the View menu's Toolbars submenu, and the menu a right
 #: click on the menu bar or the tool bar opens.
-_BARS = ('menubar', 'toolbar', 'statusbar', 'scrollbar', 'thumbnails', None,
-         'hide_all')
+_BARS = ('menubar', 'toolbar', 'statusbar', 'menu_statusbar_fields',
+         'scrollbar', 'thumbnails', None, 'hide_all')
 
 #: How the pages are laid out and drawn: the View menu, and the
 #: right-click menu's View submenu.
@@ -578,6 +578,9 @@ class MainUI:
             _Entry('menu_bookmarks_popup', 'mcomix-add-bookmark', _('_Bookmarks')),
             _Entry('menu_bookmarks', None, _('_Bookmarks')),
             _Entry('menu_toolbars', None, _('T_oolbars')),
+            # The fields a right click on the status bar picks, there
+            # for the keyboard too.
+            _Entry('menu_statusbar_fields', None, _('Statusbar _fields')),
             _Entry('menu_edit', None, _('_Edit')),
             _Entry('menu_open_with', 'document-open', _('Open _with')),
             _Entry('menu_open_with_popup', 'document-open', _('Open _with')),
@@ -694,6 +697,9 @@ class MainUI:
                    self._panel_toggle(library_view.toggle))])
 
         self._window.insert_action_group(Actions.PREFIX, self._actions.group)
+        # The status bar's own, for its fields' submenu in the menus here.
+        self._window.insert_action_group(
+            'statusbar', window.statusbar.field_actions)
         self._actions.taken = window.panels_take
 
         # The three menus whose contents change while the program runs
@@ -864,7 +870,9 @@ class MainUI:
                 'menu_bookmarks': self.bookmarks.model,
                 'menu_bookmarks_popup': self.bookmarks.model,
                 'menu_move_to': self.move_to.model,
-                'menu_move_to_popup': self.move_to.model}.get(name)
+                'menu_move_to_popup': self.move_to.model,
+                'menu_statusbar_fields':
+                    self._window.statusbar.fields_model}.get(name)
 
     def _hide_without_a_book(self, submenu: Gio.MenuItem, name: str) -> None:
         """Have the right-click menu leave out <submenu>, called <name>,

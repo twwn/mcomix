@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:06+0100\n"
+"POT-Creation-Date: 2026-12-20 22:21+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -2785,6 +2785,9 @@ msgstr "Fa_voritos"
 
 msgid "T_oolbars"
 msgstr "_Barra de ferramentas"
+
+msgid "Statusbar _fields"
+msgstr "_Campos da barra de status"
 
 msgid "_Edit"
 msgstr "E_ditar"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-20 22:06+0100\n"
+"POT-Creation-Date: 2026-12-20 22:21+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -2779,6 +2779,9 @@ msgstr "_Žymelės"
 
 msgid "T_oolbars"
 msgstr "Įrankių _juostos"
+
+msgid "Statusbar _fields"
+msgstr "Būsenos juostos lau_kai"
 
 msgid "_Edit"
 msgstr "_Keisti"

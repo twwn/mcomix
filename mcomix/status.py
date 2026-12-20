@@ -384,6 +384,9 @@ class Statusbar(Gtk.Box, widgets.Releasable):
             self._field_actions.add_action(action)
             self._field_toggles[name] = action
             fields.append(label, 'statusbar.%s' % name)
+        #: The fields' ticks, which the View menu's Toolbars submenu
+        #: offers too, so that the keyboard reaches them (ui.py).
+        self.fields_model = fields
         # What the bar shows, to paste elsewhere (upstream feature
         # request 14).
         copies = Gio.Menu()
@@ -397,6 +400,12 @@ class Statusbar(Gtk.Box, widgets.Releasable):
         model.append_section(None, copies)
         self.insert_action_group('statusbar', self._field_actions)
         return widgets.context_menu(model)
+
+    @property
+    def field_actions(self) -> Gio.SimpleActionGroup:
+        """The actions behind the fields' ticks and the copies, which the
+        window holds too for the menus it shows (ui.py)."""
+        return self._field_actions
 
     #: The entries that copy what the bar knows of the file being read.
     COPIES = (('copy-filename', _('Copy file name')),

@@ -280,7 +280,8 @@ class ManualTest(unittest.TestCase):
                     if isinstance(item, tuple))['menu_view']
         toolbars = dict(item for item in view
                         if isinstance(item, tuple))['menu_toolbars']
-        self.assertEqual({'menubar', 'toolbar', 'statusbar', 'scrollbar',
+        self.assertEqual({'menubar', 'toolbar', 'statusbar',
+                          'menu_statusbar_fields', 'scrollbar',
                           'thumbnails', 'hide_all'}, set(toolbars) - {None})
         labels = {node.args[0].value: translated(node.args[2])
                   for node in ast.walk(parse_module(ui))
@@ -291,6 +292,8 @@ class ManualTest(unittest.TestCase):
         path = '"%s → %s"' % (labels['menu_view'].replace('_', ''),
                                    labels['menu_toolbars'].replace('_', ''))
         self.assertIn(path, self.page)
+        self.assertIn(path[:-1] + ' → %s"' % labels[
+            'menu_statusbar_fields'].replace('_', ''), self.page)
 
     def test_the_dialogs_have_the_labels_the_page_names(self):
         """The sections on the archive editor and on enhancing the image
