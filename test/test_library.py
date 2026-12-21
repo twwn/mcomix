@@ -286,8 +286,8 @@ class LibraryDialogTest(_LibraryWindowTest):
                                middle, delta=1)
         self.assertLess(covers.get_y() + covers.get_height() / 2,
                         shown.get_y())
-        self.assertIsNotNone(dialog._message_held)
-        dialog._message_over()
+        self.assertTrue(dialog._message_timer.running)
+        dialog._end_message()
         self.assertTrue(wait_for(lambda: not self._told()))
 
     def test_a_message_can_be_copied_and_stays_while_it_is_handled(self):
@@ -306,16 +306,16 @@ class LibraryDialogTest(_LibraryWindowTest):
                        in box.observe_controllers()}
         hover = controllers[Gtk.EventControllerMotion]
         focus = controllers[Gtk.EventControllerFocus]
-        self.assertIsNotNone(dialog._message_held)
+        self.assertTrue(dialog._message_timer.running)
         hover.emit('enter', 1.0, 1.0)
-        self.assertIsNone(dialog._message_held)
+        self.assertFalse(dialog._message_timer.running)
         # A click in the text puts the keyboard there, which holds it
         # once the pointer has left, as a drag to select does.
         focus.emit('enter')
         hover.emit('leave')
-        self.assertIsNone(dialog._message_held)
+        self.assertFalse(dialog._message_timer.running)
         focus.emit('leave')
-        self.assertIsNotNone(dialog._message_held)
+        self.assertTrue(dialog._message_timer.running)
         # And copying takes the text, not the page: the keyboard is in
         # the library, whose keys its widgets have first.
         self.assertTrue(label.grab_focus())
@@ -358,7 +358,7 @@ class LibraryDialogTest(_LibraryWindowTest):
         dialog = self._open_all()
         dialog.tell_error('Could not change the library.')
         pump()
-        self.assertIsNone(dialog._message_held)
+        self.assertFalse(dialog._message_timer.running)
         self.assertEqual('Could not change the library.', self._told())
         close, = [widget for widget in descendants(
             dialog._message_revealer) if isinstance(widget, Gtk.Button)]

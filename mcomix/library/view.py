@@ -184,7 +184,7 @@ class LibraryView(page_panel.PagePanel):
         #: until it is closed; and the timer that ends any other.
         self._message: str | None = None
         self._message_error = False
-        self._message_held: int | None = None
+        self._message_timer = widgets.Timer(self._end_message)
         #: Whether the pointer is over the message, and whether the
         #: keyboard is in it: either holds it on the covers.
         self._message_hovered = False
@@ -957,13 +957,10 @@ class LibraryView(page_panel.PagePanel):
         """Take the message away MESSAGE_SECONDS from now, unless it says
         what could not be done, or the pointer or the keyboard is in it,
         which hold it until they leave."""
-        if self._message_held is not None:
-            GLib.source_remove(self._message_held)
-            self._message_held = None
+        self._message_timer.stop()
         if self._message is not None and not self._message_error \
                 and not self._message_hovered and not self._message_focused:
-            self._message_held = GLib.timeout_add_seconds(
-                MESSAGE_SECONDS, self._message_over)
+            self._message_timer.start(MESSAGE_SECONDS * 1000)
 
     def _message_hover(self, controller: Gtk.EventControllerMotion,
                        *args: object) -> None:
@@ -978,16 +975,9 @@ class LibraryView(page_panel.PagePanel):
         self._message_focused = entered
         self._time_message()
 
-    def _message_over(self) -> bool:
-        self._message_held = None
-        self._end_message()
-        return GLib.SOURCE_REMOVE
-
     def _end_message(self) -> None:
         """Take the message off the covers: it slides away."""
-        if self._message_held is not None:
-            GLib.source_remove(self._message_held)
-            self._message_held = None
+        self._message_timer.stop()
         self._message = None
         self._message_revealer.set_reveal_child(False)
         if not self._showing:
@@ -1289,9 +1279,7 @@ class LibraryView(page_panel.PagePanel):
         if self._closed:
             return
         self._closed = True
-        if self._message_held is not None:
-            GLib.source_remove(self._message_held)
-            self._message_held = None
+        self._message_timer.stop()
         self._watcher.stop()
         self.backend.watchlist.files_found -= self._follow_moved
         self.backend.watchlist.new_files_found -= self._new_files_found
