@@ -356,6 +356,12 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         #: way.  None until it is asked for, and again once covers come
         #: or go (_covers_changed()).
         self._by_path: dict[str, list[_BookItem]] | None = None
+        #: The ids of the books on show, for telling whether a book just
+        #: added is shown already without walking every cover: 4.8 ms a
+        #: book at 8,000 covers, for each book a scan adds.  None until
+        #: it is asked for, and again once covers go; covers that come
+        #: are added to it (_covers_changed()).
+        self._shown_ids: set[int] | None = None
         self._covers.store.connect('items-changed', self._covers_changed)
         clicks = Gtk.GestureClick()
         clicks.set_button(3)
@@ -1019,8 +1025,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         never is. """
         if not book:
             return False
-
-        return any(item.uid == book.id for item in self._each_item())
+        if self._shown_ids is None:
+            self._shown_ids = {item.uid for item in self._each_item()}
+        return book.id in self._shown_ids
 
     def _item_at(self, position: int) -> _BookItem | None:
         """The cover shown at <position>, or None if none is.
@@ -1939,7 +1946,15 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         """Bound to the covers' items-changed: forget the covers by
         path once covers come or go.  One cover changed for itself
         (refresh_item()) leaves them, unless it is another cover in
-        the place of the one there."""
+        the place of the one there.  The ids of the books on show take
+        the covers that come, and are forgotten when covers go."""
+        if self._shown_ids is not None:
+            if removed:
+                self._shown_ids = None
+            else:
+                self._shown_ids.update(
+                    cast(_BookItem, store.get_item(position + offset)).uid
+                    for offset in range(added))
         if self._by_path is None:
             return
         if removed == added == 1:

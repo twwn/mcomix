@@ -2230,6 +2230,56 @@ class _FilteredLibrary:
         return constants.COLLECTION_ALL
 
 
+class ShownBookTest(MComixTest):
+
+    """Whether a book is among the covers on show, asked for each book
+    the library gains while they are."""
+
+    def setUp(self):
+        super().setUp()
+        # Held here: an area holds its library window only weakly.
+        self.library = _FilteredLibrary('')
+        self.area = book_area._BookArea(self.library)
+        self.area._covers.set_items(
+            book_area._BookItem(_Book(index, '/books/%d.cbz' % index))
+            for index in range(5))
+
+    def tearDown(self):
+        self.area.close()
+        super().tearDown()
+
+    def _ids(self):
+        return [item.uid for item in self.area._covers.each_item()]
+
+    @staticmethod
+    def _book(index):
+        book = _Book(index, '/books/%d.cbz' % index)
+        book.name = '%d' % index
+        return book
+
+    def test_books_a_scan_adds_are_shown_once_without_walking_the_covers(self):
+        """Each book a scan added walked every cover on show to see
+        whether it was there already: 4.8 ms a book at 8,000 covers."""
+        walks = []
+        each_item = self.area._each_item
+
+        def walked():
+            walks.append(1)
+            return each_item()
+        with unittest.mock.patch.object(self.area, '_each_item', walked):
+            for index in (5, 6, 5, 7, 6):
+                self.area._new_book_added(self._book(index), None)
+        self.assertEqual(self._ids(), [0, 1, 2, 3, 4, 5, 6, 7])
+        self.assertEqual(1, len(walks))
+
+    def test_a_book_taken_out_is_no_longer_shown(self):
+        self.assertTrue(self.area.is_book_displayed(self._book(2)))
+        self.area.remove_books([2])
+        self.assertFalse(self.area.is_book_displayed(self._book(2)))
+        self.area._new_book_added(self._book(2), None)
+        self.assertEqual(self._ids(), [0, 1, 2, 3, 4])
+
+
 class NewBookUnderAFilterTest(MComixTest):
 
     """A book added while the covers are filtered is drawn if the filter
