@@ -682,6 +682,12 @@ class EventHandler:
                 if (not self._window.panels_take(action)
                         and action not in self._window.panels_wait()):
                     manager.execute((accel_keyval, modifiers))
+                    if action is not None and keyval in (
+                            Gdk.KEY_Tab, Gdk.KEY_ISO_Left_Tab,
+                            Gdk.KEY_KP_Tab):
+                        # Tab, bound to Page information, showed it and
+                        # moved the keyboard on into the thumbnails too.
+                        return Gdk.EVENT_STOP
 
         # ----------------------------------------------------------------
         # We kill the signals here for the Up, Down, Space and Enter keys,

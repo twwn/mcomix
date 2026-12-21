@@ -135,6 +135,7 @@ Execute first, second, … external command (see [External commands](external-co
 - F10 puts the keyboard on the menu bar, which cannot be changed. Left and Right go along it, and Down, Return or Space open a menu.
   - Meanwhile the other keys are the menu bar's, except those with CTRL or ALT.
   - Escape goes back to the page, the library or the editor. So does a menu that closes, however it was opened.
+- In the library, the archive editor and the Enhance card, Tab and SHIFT+Tab move the keyboard to the next or previous thing in it, and round again; they show no page information there.
 
 These functions have no key until you give them one (see the last section):
 

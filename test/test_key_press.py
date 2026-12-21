@@ -196,6 +196,12 @@ class KeyPressTest(_BindingsRecordedTest):
     def test_other_keys_go_on_to_the_focused_widget(self):
         self.assertEqual(Gdk.EVENT_PROPAGATE, self._press(Gdk.KEY_n))
 
+    def test_tab_bound_does_not_move_the_keyboard_as_well(self):
+        """Tab showed the page information and moved the keyboard into
+        the thumbnails besides."""
+        self.assertEqual(Gdk.EVENT_STOP, self._press(Gdk.KEY_Tab))
+        self.assertEqual([(Gdk.KEY_Tab, 0)], self.executed)
+
 
 class EscapeTest(_BindingsRecordedTest):
 

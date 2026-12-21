@@ -122,9 +122,31 @@ class PagePanel(Gtk.Box, widgets.Releasable):
 
     def _key_left(self, controller: Gtk.EventControllerKey, keyval: int,
                   keycode: int, state: Gdk.ModifierType) -> bool:
-        """A key nothing in the panel took is the window's."""
+        """A key nothing in the panel took is the window's, but Tab,
+        which moves the keyboard from one thing in the panel to the
+        next and round again, without the window's page information,
+        which Tab shows there."""
+        if keyval in (Gdk.KEY_Tab, Gdk.KEY_ISO_Left_Tab,
+                      Gdk.KEY_KP_Tab) and not state & (
+                Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK):
+            self.move_keyboard(
+                Gtk.DirectionType.TAB_BACKWARD
+                if keyval == Gdk.KEY_ISO_Left_Tab
+                or state & Gdk.ModifierType.SHIFT_MASK
+                else Gtk.DirectionType.TAB_FORWARD)
+            return Gdk.EVENT_STOP
         return self._window.event_handler.shortcut_key_press(
             controller, keyval, keycode, state)
+
+    def move_keyboard(self, direction: Gtk.DirectionType) -> None:
+        """Move the keyboard to the next thing in the panel that takes
+        it, in <direction>, and from the last to the first.  Out of the
+        panel, the window's keys would be the keyboard's, and Tab there
+        shows the page information rather than moving it back."""
+        if not self.child_focus(direction):
+            # From the start again, as the window goes round.
+            self._window.set_focus(None)
+            self.child_focus(direction)
 
     def _pointer_moved(self, controller: Gtk.EventControllerMotion,
                        x: float, y: float) -> None:

@@ -6,7 +6,7 @@ them in view."""
 from gi.repository import Gdk, Gtk
 
 from . import MComixTest, descendants, key_typed, pump
-from .test_key_press import _Controller
+from .test_key_press import _Controller, bindings_recorded
 
 from mcomix import page_panel
 from mcomix.preferences import prefs
@@ -39,6 +39,16 @@ class _Floating(_Covering):
     covers_pages = False
     greys = frozenset()
     waits = frozenset()
+
+
+class _TwoButtons(_Covering):
+
+    """A panel with two things in it that take the keyboard."""
+
+    def __init__(self, window):
+        super().__init__(window)
+        self.second = Gtk.Button(label='Second')
+        self.append(self.second)
 
 
 class PagePanelTest(MComixTest):
@@ -147,6 +157,25 @@ class PagePanelTest(MComixTest):
         self.assertTrue(item.grab_focus())
         pump()
         self.assertIs(item, self.window.get_focus())
+
+    def test_tab_goes_round_the_panel_and_shows_nothing(self):
+        """Tab showed the page information at every press, and the walk
+        left the panel, where Tab is the window's key."""
+        executed = bindings_recorded(self, self.window)
+        panel = self.window.show_panel(_TwoButtons)
+        pump()
+        self.assertIs(panel.button, self.window.get_focus())
+        shift = Gdk.ModifierType.SHIFT_MASK
+        for keyval, state, focus in (
+                (Gdk.KEY_Tab, Gdk.ModifierType(0), panel.second),
+                (Gdk.KEY_Tab, Gdk.ModifierType(0), panel.button),
+                (Gdk.KEY_ISO_Left_Tab, shift, panel.second),
+                (Gdk.KEY_ISO_Left_Tab, shift, panel.button)):
+            keycode, typed = key_typed(self.window, keyval, state)
+            self.assertEqual(Gdk.EVENT_STOP, panel._key_left(
+                _Controller(), typed, keycode, state))
+            self.assertIs(focus, self.window.get_focus())
+        self.assertEqual([], executed)
 
     def test_only_a_panel_in_the_pages_place_hides_the_sidebar(self):
         shown = self.window._should_toggle_be_visible('show thumbnails')
