@@ -269,6 +269,7 @@ class LibraryDialogTest(_LibraryWindowTest):
         line on the books stays in the status bar."""
         dialog = self._open_all()
         content = dialog._message_revealer.get_parent().get_child()
+        self.assertTrue(wait_for(lambda: content.get_width() > 0))
         covers = content.compute_bounds(self.window)[1]
         dialog.tell('Added 3 books.')
         dialog.update_info([])
@@ -279,11 +280,19 @@ class LibraryDialogTest(_LibraryWindowTest):
             self.window)[1].get_y())
         self.assertTrue(wait_for(
             lambda: dialog._message_revealer.get_child_revealed()))
+
+        def middles():
+            # The window may still be taking its size, as on Windows.
+            covers = content.compute_bounds(self.window)[1]
+            shown = dialog._message_revealer.get_child().compute_bounds(
+                self.window)[1]
+            return (covers.get_x() + covers.get_width() / 2,
+                    shown.get_x() + shown.get_width() / 2)
+        wait_for(lambda: abs(middles()[0] - middles()[1]) <= 1)
+        self.assertAlmostEqual(*middles(), delta=1)
+        covers = content.compute_bounds(self.window)[1]
         shown = dialog._message_revealer.get_child().compute_bounds(
             self.window)[1]
-        middle = shown.get_x() + shown.get_width() / 2
-        self.assertAlmostEqual(covers.get_x() + covers.get_width() / 2,
-                               middle, delta=1)
         self.assertLess(covers.get_y() + covers.get_height() / 2,
                         shown.get_y())
         self.assertTrue(dialog._message_timer.running)
