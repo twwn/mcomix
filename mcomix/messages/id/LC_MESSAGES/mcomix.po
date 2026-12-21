@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -2787,32 +2787,32 @@ msgstr "%s, direntangkan"
 msgid "Page %(pages)s of %(total)d"
 msgstr "Halaman %(pages)s dari %(total)d"
 
-msgid "Page number"
-msgstr "Nomor halaman"
+msgid "_Page number"
+msgstr "_Nomor halaman"
 
-msgid "Book number in folder"
-msgstr "Nomor buku dalam folder"
+msgid "_Book number in folder"
+msgstr "N_omor buku dalam folder"
 
-msgid "Page size and scale"
-msgstr "Ukuran dan skala halaman"
+msgid "Page si_ze and scale"
+msgstr "_Ukuran dan skala halaman"
 
-msgid "Book name"
-msgstr "Nama buku"
+msgid "Book na_me"
+msgstr "N_ama buku"
 
-msgid "Page file name"
-msgstr "Nama berkas halaman"
+msgid "Page _file name"
+msgstr "Na_ma berkas halaman"
 
-msgid "Page file size"
-msgstr "Ukuran berkas halaman"
+msgid "Page file _size"
+msgstr "U_kuran berkas halaman"
 
-msgid "Date modified"
-msgstr "Tanggal diubah"
+msgid "_Date modified"
+msgstr "_Tanggal diubah"
 
-msgid "Copy file name"
-msgstr "Salin nama berkas"
+msgid "_Copy file name"
+msgstr "_Salin nama berkas"
 
-msgid "Copy path"
-msgstr "Salin lokasi"
+msgid "Copy pa_th"
+msgstr "Sa_lin lokasi"
 
 #
 # File: src/archive.py, line: 301
@@ -3784,6 +3784,9 @@ msgstr "Hapus"
 msgid "Free up space"
 msgstr "Kosongkan ruang"
 
+msgid "Book name"
+msgstr "Nama buku"
+
 msgid "Full path"
 msgstr "Lokasi lengkap"
 
@@ -3792,6 +3795,9 @@ msgstr "Halaman"
 
 msgid "Date added"
 msgstr "Tanggal ditambahkan"
+
+msgid "Date modified"
+msgstr "Tanggal diubah"
 
 msgid "Last read"
 msgstr "Terakhir dibaca"
@@ -4281,6 +4287,27 @@ msgstr "_Sertakan"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
+
+#~ msgid "Page number"
+#~ msgstr "Nomor halaman"
+
+#~ msgid "Book number in folder"
+#~ msgstr "Nomor buku dalam folder"
+
+#~ msgid "Page size and scale"
+#~ msgstr "Ukuran dan skala halaman"
+
+#~ msgid "Page file name"
+#~ msgstr "Nama berkas halaman"
+
+#~ msgid "Page file size"
+#~ msgstr "Ukuran berkas halaman"
+
+#~ msgid "Copy file name"
+#~ msgstr "Salin nama berkas"
+
+#~ msgid "Copy path"
+#~ msgstr "Salin lokasi"
 
 #~ msgid "R_ename"
 #~ msgstr "_Ganti nama"

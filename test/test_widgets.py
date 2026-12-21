@@ -6,6 +6,7 @@ parented to a widget and pointed at a rectangle in that widget's
 coordinates - which is not the widget the pointer was over.
 """
 
+import unittest
 import unittest.mock
 
 from gi.repository import Gdk, Gio, Gtk
@@ -109,6 +110,20 @@ class PopupAtTest(MComixTest):
         widgets.popup_at(self.popover, self.inner, 10.0, 10.0)
         self.assertFalse(self.popover.get_visible())
         self.assertTrue(wait_for(self.popover.get_visible))
+
+
+class WithoutMnemonicTest(unittest.TestCase):
+
+    def test_a_label_reads_as_it_shows(self):
+        """A status bar field's tooltip is its menu label: "_Page
+        number" showed its underscore, and a Japanese one its "(_P)"."""
+        for label, text in (('_Page number', 'Page number'),
+                            ('Page si_ze and scale', 'Page size and scale'),
+                            ('ページ番号(_P)', 'ページ番号'),
+                            ('a__b', 'a_b'),
+                            ('Plain', 'Plain')):
+            with self.subTest(label=label):
+                self.assertEqual(text, widgets.without_mnemonic(label))
 
 
 class EmptyTest(MComixTest):

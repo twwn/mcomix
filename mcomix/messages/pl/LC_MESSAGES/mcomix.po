@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -2822,32 +2822,32 @@ msgstr "%s, rozciągnięta"
 msgid "Page %(pages)s of %(total)d"
 msgstr "Strona %(pages)s z %(total)d"
 
-msgid "Page number"
-msgstr "Numer strony"
+msgid "_Page number"
+msgstr "_Numer strony"
 
-msgid "Book number in folder"
-msgstr "Numer książki w folderze"
+msgid "_Book number in folder"
+msgstr "N_umer książki w folderze"
 
-msgid "Page size and scale"
-msgstr "Rozmiar i skala strony"
+msgid "Page si_ze and scale"
+msgstr "_Rozmiar i skala strony"
 
-msgid "Book name"
-msgstr "Nazwa książki"
+msgid "Book na_me"
+msgstr "N_azwa książki"
 
-msgid "Page file name"
-msgstr "Nazwa pliku strony"
+msgid "Page _file name"
+msgstr "Na_zwa pliku strony"
 
-msgid "Page file size"
-msgstr "Rozmiar pliku strony"
+msgid "Page file _size"
+msgstr "R_ozmiar pliku strony"
 
-msgid "Date modified"
-msgstr "Data modyfikacji"
+msgid "_Date modified"
+msgstr "_Data modyfikacji"
 
-msgid "Copy file name"
-msgstr "Kopiuj nazwę pliku"
+msgid "_Copy file name"
+msgstr "_Kopiuj nazwę pliku"
 
-msgid "Copy path"
-msgstr "Kopiuj ścieżkę"
+msgid "Copy pa_th"
+msgstr "Ko_piuj ścieżkę"
 
 #
 # File: src/archive.py, line: 301
@@ -3849,6 +3849,9 @@ msgstr "Usuń"
 msgid "Free up space"
 msgstr "Zwolnij miejsce"
 
+msgid "Book name"
+msgstr "Nazwa książki"
+
 msgid "Full path"
 msgstr "Pełna ścieżka"
 
@@ -3857,6 +3860,9 @@ msgstr "Strony"
 
 msgid "Date added"
 msgstr "Data dodania"
+
+msgid "Date modified"
+msgstr "Data modyfikacji"
 
 msgid "Last read"
 msgstr "Ostatnio czytane"
@@ -4383,6 +4389,27 @@ msgstr "_Włącz"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
+
+#~ msgid "Page number"
+#~ msgstr "Numer strony"
+
+#~ msgid "Book number in folder"
+#~ msgstr "Numer książki w folderze"
+
+#~ msgid "Page size and scale"
+#~ msgstr "Rozmiar i skala strony"
+
+#~ msgid "Page file name"
+#~ msgstr "Nazwa pliku strony"
+
+#~ msgid "Page file size"
+#~ msgstr "Rozmiar pliku strony"
+
+#~ msgid "Copy file name"
+#~ msgstr "Kopiuj nazwę pliku"
+
+#~ msgid "Copy path"
+#~ msgstr "Kopiuj ścieżkę"
 
 #~ msgid "R_ename"
 #~ msgstr "Zm_ień nazwę"

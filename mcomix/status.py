@@ -170,7 +170,7 @@ class Statusbar(Gtk.Box, widgets.Releasable):
             fields.append(separator)
             self._separators[bit] = separator
             field = _Field(name in self._NAMES, name in self._TABULAR)
-            field.set_tooltip_text(label)
+            field.set_tooltip_text(widgets.without_mnemonic(label))
             field.set_visible(False)
             fields.append(field)
             self._fields[bit] = field
@@ -373,14 +373,15 @@ class Statusbar(Gtk.Box, widgets.Releasable):
     #: Each is named for what it shows, as the bars beside them in
     #: View > Toolbars are, and the name is its tooltip too: "Show path"
     #: showed the book's name, and "Show file numbers" its place among
-    #: the books of its folder.
-    FIELDS = (('pagenumber', _('Page number'), constants.STATUS_PAGE),
-              ('filenumber', _('Book number in folder'), constants.STATUS_FILENUMBER),
-              ('resolution', _('Page size and scale'), constants.STATUS_RESOLUTION),
-              ('rootpath', _('Book name'), constants.STATUS_PATH),
-              ('filename', _('Page file name'), constants.STATUS_FILENAME),
-              ('filesize', _('Page file size'), constants.STATUS_FILESIZE),
-              ('date', _('Date modified'), constants.STATUS_DATE))
+    #: the books of its folder.  Each has an access key, as every item
+    #: of the Toolbars submenu has.
+    FIELDS = (('pagenumber', _('_Page number'), constants.STATUS_PAGE),
+              ('filenumber', _('_Book number in folder'), constants.STATUS_FILENUMBER),
+              ('resolution', _('Page si_ze and scale'), constants.STATUS_RESOLUTION),
+              ('rootpath', _('Book na_me'), constants.STATUS_PATH),
+              ('filename', _('Page _file name'), constants.STATUS_FILENAME),
+              ('filesize', _('Page file _size'), constants.STATUS_FILESIZE),
+              ('date', _('_Date modified'), constants.STATUS_DATE))
 
     #: The fields that hold a name rather than a number.
     _NAMES = ('rootpath', 'filename')
@@ -426,8 +427,8 @@ class Statusbar(Gtk.Box, widgets.Releasable):
         return self._field_actions
 
     #: The entries that copy what the bar knows of the file being read.
-    COPIES = (('copy-filename', _('Copy file name')),
-              ('copy-path', _('Copy path')))
+    COPIES = (('copy-filename', _('_Copy file name')),
+              ('copy-path', _('Copy pa_th')))
 
     def _copied_text(self, name: str) -> str:
         """What the entry <name> of COPIES copies: the file name as the

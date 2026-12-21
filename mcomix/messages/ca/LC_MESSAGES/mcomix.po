@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -2802,32 +2802,32 @@ msgstr "%s, estirada"
 msgid "Page %(pages)s of %(total)d"
 msgstr "Pàgina %(pages)s de %(total)d"
 
-msgid "Page number"
-msgstr "Número de pàgina"
+msgid "_Page number"
+msgstr "_Número de pàgina"
 
-msgid "Book number in folder"
-msgstr "Número de llibre a la carpeta"
+msgid "_Book number in folder"
+msgstr "N_úmero de llibre a la carpeta"
 
-msgid "Page size and scale"
-msgstr "Mida i escala de la pàgina"
+msgid "Page si_ze and scale"
+msgstr "_Mida i escala de la pàgina"
 
-msgid "Book name"
-msgstr "Nom del llibre"
+msgid "Book na_me"
+msgstr "N_om del llibre"
 
-msgid "Page file name"
-msgstr "Nom del fitxer de la pàgina"
+msgid "Page _file name"
+msgstr "Nom _del fitxer de la pàgina"
 
-msgid "Page file size"
-msgstr "Mida del fitxer de la pàgina"
+msgid "Page file _size"
+msgstr "M_ida del fitxer de la pàgina"
 
-msgid "Date modified"
-msgstr "Data de modificació"
+msgid "_Date modified"
+msgstr "D_ata de modificació"
 
-msgid "Copy file name"
-msgstr "Copia el nom del fitxer"
+msgid "_Copy file name"
+msgstr "_Copia el nom del fitxer"
 
-msgid "Copy path"
-msgstr "Copia el camí"
+msgid "Copy pa_th"
+msgstr "Co_pia el camí"
 
 #
 # File: src/archive.py, line: 301
@@ -3818,6 +3818,9 @@ msgstr "Elimina"
 msgid "Free up space"
 msgstr "Allibera espai"
 
+msgid "Book name"
+msgstr "Nom del llibre"
+
 msgid "Full path"
 msgstr "Camí complet"
 
@@ -3826,6 +3829,9 @@ msgstr "Pàgines"
 
 msgid "Date added"
 msgstr "Data d'afegiment"
+
+msgid "Date modified"
+msgstr "Data de modificació"
 
 msgid "Last read"
 msgstr "Última lectura"
@@ -4339,6 +4345,27 @@ msgstr "_Inclou"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
+
+#~ msgid "Page number"
+#~ msgstr "Número de pàgina"
+
+#~ msgid "Book number in folder"
+#~ msgstr "Número de llibre a la carpeta"
+
+#~ msgid "Page size and scale"
+#~ msgstr "Mida i escala de la pàgina"
+
+#~ msgid "Page file name"
+#~ msgstr "Nom del fitxer de la pàgina"
+
+#~ msgid "Page file size"
+#~ msgstr "Mida del fitxer de la pàgina"
+
+#~ msgid "Copy file name"
+#~ msgstr "Copia el nom del fitxer"
+
+#~ msgid "Copy path"
+#~ msgstr "Copia el camí"
 
 #~ msgid "R_ename"
 #~ msgstr "Can_via el nom"

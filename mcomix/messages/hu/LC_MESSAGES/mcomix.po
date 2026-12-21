@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -2504,32 +2504,32 @@ msgstr "%s, nyújtva"
 msgid "Page %(pages)s of %(total)d"
 msgstr "Oldal: %(pages)s / %(total)d"
 
-msgid "Page number"
-msgstr "Oldalszám"
+msgid "_Page number"
+msgstr "_Oldalszám"
 
-msgid "Book number in folder"
-msgstr "Könyv sorszáma a mappában"
+msgid "_Book number in folder"
+msgstr "_Könyv sorszáma a mappában"
 
-msgid "Page size and scale"
-msgstr "Oldalméret és nagyítás"
+msgid "Page si_ze and scale"
+msgstr "O_ldalméret és nagyítás"
 
-msgid "Book name"
-msgstr "A könyv neve"
+msgid "Book na_me"
+msgstr "_A könyv neve"
 
-msgid "Page file name"
-msgstr "Oldal fájlneve"
+msgid "Page _file name"
+msgstr "Ol_dal fájlneve"
 
-msgid "Page file size"
-msgstr "Oldal fájlmérete"
+msgid "Page file _size"
+msgstr "Oldal _fájlmérete"
 
-msgid "Date modified"
-msgstr "Módosítás dátuma"
+msgid "_Date modified"
+msgstr "_Módosítás dátuma"
 
-msgid "Copy file name"
-msgstr "Fájlnév másolása"
+msgid "_Copy file name"
+msgstr "F_ájlnév másolása"
 
-msgid "Copy path"
-msgstr "Útvonal másolása"
+msgid "Copy pa_th"
+msgstr "_Útvonal másolása"
 
 msgid "ZIP archive"
 msgstr "Zip archívum"
@@ -3374,6 +3374,9 @@ msgstr "Eltávolítás"
 msgid "Free up space"
 msgstr "Hely felszabadítása"
 
+msgid "Book name"
+msgstr "A könyv neve"
+
 msgid "Full path"
 msgstr "Teljes útvonal"
 
@@ -3382,6 +3385,9 @@ msgstr "Oldalak"
 
 msgid "Date added"
 msgstr "Hozzáadás dátuma"
+
+msgid "Date modified"
+msgstr "Módosítás dátuma"
 
 msgid "Last read"
 msgstr "Utoljára olvasva"
@@ -3864,6 +3870,27 @@ msgstr "_Visszavétel"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Új könyvek keresése a könyvtár első megjelenítésekor"
+
+#~ msgid "Page number"
+#~ msgstr "Oldalszám"
+
+#~ msgid "Book number in folder"
+#~ msgstr "Könyv sorszáma a mappában"
+
+#~ msgid "Page size and scale"
+#~ msgstr "Oldalméret és nagyítás"
+
+#~ msgid "Page file name"
+#~ msgstr "Oldal fájlneve"
+
+#~ msgid "Page file size"
+#~ msgstr "Oldal fájlmérete"
+
+#~ msgid "Copy file name"
+#~ msgstr "Fájlnév másolása"
+
+#~ msgid "Copy path"
+#~ msgstr "Útvonal másolása"
 
 #~ msgid "R_ename"
 #~ msgstr "_Átnevezés"

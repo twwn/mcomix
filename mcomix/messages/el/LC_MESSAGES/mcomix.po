@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -2763,32 +2763,32 @@ msgstr "%s, τεντωμένη"
 msgid "Page %(pages)s of %(total)d"
 msgstr "Σελίδα %(pages)s από %(total)d"
 
-msgid "Page number"
-msgstr "Αριθμός σελίδας"
+msgid "_Page number"
+msgstr "_Αριθμός σελίδας"
 
-msgid "Book number in folder"
-msgstr "Αριθμός βιβλίου στον φάκελο"
+msgid "_Book number in folder"
+msgstr "Α_ριθμός βιβλίου στον φάκελο"
 
-msgid "Page size and scale"
-msgstr "Μέγεθος και κλίμακα σελίδας"
+msgid "Page si_ze and scale"
+msgstr "_Μέγεθος και κλίμακα σελίδας"
 
-msgid "Book name"
-msgstr "Όνομα βιβλίου"
+msgid "Book na_me"
+msgstr "_Όνομα βιβλίου"
 
-msgid "Page file name"
-msgstr "Όνομα αρχείου σελίδας"
+msgid "Page _file name"
+msgstr "Ό_νομα αρχείου σελίδας"
 
-msgid "Page file size"
-msgstr "Μέγεθος αρχείου σελίδας"
+msgid "Page file _size"
+msgstr "Μ_έγεθος αρχείου σελίδας"
 
-msgid "Date modified"
-msgstr "Ημερομηνία τροποποίησης"
+msgid "_Date modified"
+msgstr "_Ημερομηνία τροποποίησης"
 
-msgid "Copy file name"
-msgstr "Αντιγραφή ονόματος αρχείου"
+msgid "_Copy file name"
+msgstr "Αν_τιγραφή ονόματος αρχείου"
 
-msgid "Copy path"
-msgstr "Αντιγραφή διαδρομής"
+msgid "Copy pa_th"
+msgstr "Αντ_ιγραφή διαδρομής"
 
 #
 # File: src/archive.py, line: 301
@@ -3782,6 +3782,9 @@ msgstr "Αφαίρεση"
 msgid "Free up space"
 msgstr "Απελευθέρωση χώρου"
 
+msgid "Book name"
+msgstr "Όνομα βιβλίου"
+
 msgid "Full path"
 msgstr "Πλήρης διαδρομή"
 
@@ -3790,6 +3793,9 @@ msgstr "Σελίδες"
 
 msgid "Date added"
 msgstr "Ημερομηνία προσθήκης"
+
+msgid "Date modified"
+msgstr "Ημερομηνία τροποποίησης"
 
 msgid "Last read"
 msgstr "Τελευταία ανάγνωση"
@@ -4303,6 +4309,27 @@ msgstr "Συ_μπερίληψη"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
+
+#~ msgid "Page number"
+#~ msgstr "Αριθμός σελίδας"
+
+#~ msgid "Book number in folder"
+#~ msgstr "Αριθμός βιβλίου στον φάκελο"
+
+#~ msgid "Page size and scale"
+#~ msgstr "Μέγεθος και κλίμακα σελίδας"
+
+#~ msgid "Page file name"
+#~ msgstr "Όνομα αρχείου σελίδας"
+
+#~ msgid "Page file size"
+#~ msgstr "Μέγεθος αρχείου σελίδας"
+
+#~ msgid "Copy file name"
+#~ msgstr "Αντιγραφή ονόματος αρχείου"
+
+#~ msgid "Copy path"
+#~ msgstr "Αντιγραφή διαδρομής"
 
 #~ msgid "R_ename"
 #~ msgstr "Μ_ετονομασία"

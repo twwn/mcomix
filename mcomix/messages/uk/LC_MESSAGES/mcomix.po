@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -2507,32 +2507,32 @@ msgstr "%s, розтягнуто"
 msgid "Page %(pages)s of %(total)d"
 msgstr "Сторінка %(pages)s з %(total)d"
 
-msgid "Page number"
-msgstr "Номер сторінки"
+msgid "_Page number"
+msgstr "_Номер сторінки"
 
-msgid "Book number in folder"
-msgstr "Номер книжки в теці"
+msgid "_Book number in folder"
+msgstr "Н_омер книжки в теці"
 
-msgid "Page size and scale"
-msgstr "Розмір і масштаб сторінки"
+msgid "Page si_ze and scale"
+msgstr "_Розмір і масштаб сторінки"
 
-msgid "Book name"
-msgstr "Назва книжки"
+msgid "Book na_me"
+msgstr "Н_азва книжки"
 
-msgid "Page file name"
-msgstr "Назва файла сторінки"
+msgid "Page _file name"
+msgstr "На_зва файла сторінки"
 
-msgid "Page file size"
-msgstr "Розмір файла сторінки"
+msgid "Page file _size"
+msgstr "Роз_мір файла сторінки"
 
-msgid "Date modified"
-msgstr "Дата зміни"
+msgid "_Date modified"
+msgstr "_Дата зміни"
 
-msgid "Copy file name"
-msgstr "Копіювати назву файла"
+msgid "_Copy file name"
+msgstr "_Копіювати назву файла"
 
-msgid "Copy path"
-msgstr "Копіювати шлях"
+msgid "Copy pa_th"
+msgstr "Ко_піювати шлях"
 
 msgid "ZIP archive"
 msgstr "ZIP архів"
@@ -3382,6 +3382,9 @@ msgstr "Вилучити"
 msgid "Free up space"
 msgstr "Звільнити місце"
 
+msgid "Book name"
+msgstr "Назва книжки"
+
 msgid "Full path"
 msgstr "Повний шлях"
 
@@ -3390,6 +3393,9 @@ msgstr "Сторінки"
 
 msgid "Date added"
 msgstr "Дата додавання"
+
+msgid "Date modified"
+msgstr "Дата зміни"
 
 msgid "Last read"
 msgstr "Останнє читання"
@@ -3881,6 +3887,27 @@ msgstr "_Урахувати"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Знаходити нові книжки при першому показі бібліотеки"
+
+#~ msgid "Page number"
+#~ msgstr "Номер сторінки"
+
+#~ msgid "Book number in folder"
+#~ msgstr "Номер книжки в теці"
+
+#~ msgid "Page size and scale"
+#~ msgstr "Розмір і масштаб сторінки"
+
+#~ msgid "Page file name"
+#~ msgstr "Назва файла сторінки"
+
+#~ msgid "Page file size"
+#~ msgstr "Розмір файла сторінки"
+
+#~ msgid "Copy file name"
+#~ msgstr "Копіювати назву файла"
+
+#~ msgid "Copy path"
+#~ msgstr "Копіювати шлях"
 
 #~ msgid "R_ename"
 #~ msgstr "Пере_йменувати"

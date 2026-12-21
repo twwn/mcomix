@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -2372,32 +2372,32 @@ msgstr "%s,已拉伸"
 msgid "Page %(pages)s of %(total)d"
 msgstr "第 %(pages)s 頁，共 %(total)d 頁"
 
-msgid "Page number"
-msgstr "頁碼"
+msgid "_Page number"
+msgstr "頁碼(_P)"
 
-msgid "Book number in folder"
-msgstr "資料夾中的書籍序號"
+msgid "_Book number in folder"
+msgstr "資料夾中的書籍序號(_B)"
 
-msgid "Page size and scale"
-msgstr "頁面大小與縮放比例"
+msgid "Page si_ze and scale"
+msgstr "頁面大小與縮放比例(_Z)"
 
-msgid "Book name"
-msgstr "書籍名稱"
+msgid "Book na_me"
+msgstr "書籍名稱(_M)"
 
-msgid "Page file name"
-msgstr "頁面檔案名稱"
+msgid "Page _file name"
+msgstr "頁面檔案名稱(_F)"
 
-msgid "Page file size"
-msgstr "頁面檔案大小"
+msgid "Page file _size"
+msgstr "頁面檔案大小(_S)"
 
-msgid "Date modified"
-msgstr "修改日期"
+msgid "_Date modified"
+msgstr "修改日期(_D)"
 
-msgid "Copy file name"
-msgstr "複製檔案名稱"
+msgid "_Copy file name"
+msgstr "複製檔案名稱(_C)"
 
-msgid "Copy path"
-msgstr "複製路徑"
+msgid "Copy pa_th"
+msgstr "複製路徑(_T)"
 
 msgid "ZIP archive"
 msgstr "ZIP 壓縮檔"
@@ -3214,6 +3214,9 @@ msgstr "移除"
 msgid "Free up space"
 msgstr "釋放空間"
 
+msgid "Book name"
+msgstr "書籍名稱"
+
 msgid "Full path"
 msgstr "完整路徑"
 
@@ -3222,6 +3225,9 @@ msgstr "頁數"
 
 msgid "Date added"
 msgstr "加入的時間"
+
+msgid "Date modified"
+msgstr "修改日期"
 
 msgid "Last read"
 msgstr "上次閱讀"
@@ -3663,6 +3669,27 @@ msgstr "納入(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次顯示書庫時尋找新書(_L)"
+
+#~ msgid "Page number"
+#~ msgstr "頁碼"
+
+#~ msgid "Book number in folder"
+#~ msgstr "資料夾中的書籍序號"
+
+#~ msgid "Page size and scale"
+#~ msgstr "頁面大小與縮放比例"
+
+#~ msgid "Page file name"
+#~ msgstr "頁面檔案名稱"
+
+#~ msgid "Page file size"
+#~ msgstr "頁面檔案大小"
+
+#~ msgid "Copy file name"
+#~ msgstr "複製檔案名稱"
+
+#~ msgid "Copy path"
+#~ msgstr "複製路徑"
 
 #~ msgid "R_ename"
 #~ msgstr "重新命名(_E)"

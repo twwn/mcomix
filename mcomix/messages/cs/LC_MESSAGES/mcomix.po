@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -2791,32 +2791,32 @@ msgstr "%s, natažená"
 msgid "Page %(pages)s of %(total)d"
 msgstr "Strana %(pages)s z %(total)d"
 
-msgid "Page number"
-msgstr "Číslo strany"
+msgid "_Page number"
+msgstr "_Číslo strany"
 
-msgid "Book number in folder"
-msgstr "Číslo knihy ve složce"
+msgid "_Book number in folder"
+msgstr "Č_íslo knihy ve složce"
 
-msgid "Page size and scale"
-msgstr "Velikost a měřítko strany"
+msgid "Page si_ze and scale"
+msgstr "_Velikost a měřítko strany"
 
-msgid "Book name"
-msgstr "Název knihy"
+msgid "Book na_me"
+msgstr "_Název knihy"
 
-msgid "Page file name"
-msgstr "Název souboru strany"
+msgid "Page _file name"
+msgstr "N_ázev souboru strany"
 
-msgid "Page file size"
-msgstr "Velikost souboru strany"
+msgid "Page file _size"
+msgstr "V_elikost souboru strany"
 
-msgid "Date modified"
-msgstr "Datum změny"
+msgid "_Date modified"
+msgstr "_Datum změny"
 
-msgid "Copy file name"
-msgstr "Kopírovat název souboru"
+msgid "_Copy file name"
+msgstr "_Kopírovat název souboru"
 
-msgid "Copy path"
-msgstr "Kopírovat cestu"
+msgid "Copy pa_th"
+msgstr "K_opírovat cestu"
 
 #
 # File: src/archive.py, line: 301
@@ -3810,6 +3810,9 @@ msgstr "Odstranit"
 msgid "Free up space"
 msgstr "Uvolnit místo"
 
+msgid "Book name"
+msgstr "Název knihy"
+
 msgid "Full path"
 msgstr "Celá cesta"
 
@@ -3818,6 +3821,9 @@ msgstr "Stránky"
 
 msgid "Date added"
 msgstr "Datum přidání"
+
+msgid "Date modified"
+msgstr "Datum změny"
 
 msgid "Last read"
 msgstr "Naposledy čteno"
@@ -4343,6 +4349,27 @@ msgstr "_Zahrnout"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
+
+#~ msgid "Page number"
+#~ msgstr "Číslo strany"
+
+#~ msgid "Book number in folder"
+#~ msgstr "Číslo knihy ve složce"
+
+#~ msgid "Page size and scale"
+#~ msgstr "Velikost a měřítko strany"
+
+#~ msgid "Page file name"
+#~ msgstr "Název souboru strany"
+
+#~ msgid "Page file size"
+#~ msgstr "Velikost souboru strany"
+
+#~ msgid "Copy file name"
+#~ msgstr "Kopírovat název souboru"
+
+#~ msgid "Copy path"
+#~ msgstr "Kopírovat cestu"
 
 #~ msgid "R_ename"
 #~ msgstr "Pře_jmenovat"

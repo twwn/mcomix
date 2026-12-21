@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -2435,32 +2435,32 @@ msgstr "%s, 늘림"
 msgid "Page %(pages)s of %(total)d"
 msgstr "%(total)d페이지 중 %(pages)s페이지"
 
-msgid "Page number"
-msgstr "페이지 번호"
+msgid "_Page number"
+msgstr "페이지 번호(_P)"
 
-msgid "Book number in folder"
-msgstr "폴더 내 책 번호"
+msgid "_Book number in folder"
+msgstr "폴더 내 책 번호(_B)"
 
-msgid "Page size and scale"
-msgstr "페이지 크기 및 배율"
+msgid "Page si_ze and scale"
+msgstr "페이지 크기 및 배율(_Z)"
 
-msgid "Book name"
-msgstr "책 이름"
+msgid "Book na_me"
+msgstr "책 이름(_M)"
 
-msgid "Page file name"
-msgstr "페이지 파일명"
+msgid "Page _file name"
+msgstr "페이지 파일명(_F)"
 
-msgid "Page file size"
-msgstr "페이지 파일용량"
+msgid "Page file _size"
+msgstr "페이지 파일용량(_S)"
 
-msgid "Date modified"
-msgstr "수정한 날짜"
+msgid "_Date modified"
+msgstr "수정한 날짜(_D)"
 
-msgid "Copy file name"
-msgstr "파일명 복사"
+msgid "_Copy file name"
+msgstr "파일명 복사(_C)"
 
-msgid "Copy path"
-msgstr "경로 복사"
+msgid "Copy pa_th"
+msgstr "경로 복사(_T)"
 
 msgid "ZIP archive"
 msgstr "ZIP 압축파일"
@@ -3285,6 +3285,9 @@ msgstr "제거"
 msgid "Free up space"
 msgstr "공간 확보"
 
+msgid "Book name"
+msgstr "책 이름"
+
 msgid "Full path"
 msgstr "전체 경로"
 
@@ -3293,6 +3296,9 @@ msgstr "페이지 수"
 
 msgid "Date added"
 msgstr "추가된 날짜"
+
+msgid "Date modified"
+msgstr "수정한 날짜"
 
 msgid "Last read"
 msgstr "마지막으로 읽은 날짜"
@@ -3743,6 +3749,27 @@ msgstr "포함(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
+
+#~ msgid "Page number"
+#~ msgstr "페이지 번호"
+
+#~ msgid "Book number in folder"
+#~ msgstr "폴더 내 책 번호"
+
+#~ msgid "Page size and scale"
+#~ msgstr "페이지 크기 및 배율"
+
+#~ msgid "Page file name"
+#~ msgstr "페이지 파일명"
+
+#~ msgid "Page file size"
+#~ msgstr "페이지 파일용량"
+
+#~ msgid "Copy file name"
+#~ msgstr "파일명 복사"
+
+#~ msgid "Copy path"
+#~ msgstr "경로 복사"
 
 #~ msgid "R_ename"
 #~ msgstr "이름 변경(_E)"

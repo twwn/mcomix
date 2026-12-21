@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -2462,32 +2462,32 @@ msgstr "%s、引き伸ばし"
 msgid "Page %(pages)s of %(total)d"
 msgstr "%(total)d ページ中 %(pages)s ページ"
 
-msgid "Page number"
-msgstr "ページ番号"
+msgid "_Page number"
+msgstr "ページ番号(_P)"
 
-msgid "Book number in folder"
-msgstr "フォルダ内の本の番号"
+msgid "_Book number in folder"
+msgstr "フォルダ内の本の番号(_B)"
 
-msgid "Page size and scale"
-msgstr "ページのサイズと倍率"
+msgid "Page si_ze and scale"
+msgstr "ページのサイズと倍率(_Z)"
 
-msgid "Book name"
-msgstr "本の名前"
+msgid "Book na_me"
+msgstr "本の名前(_M)"
 
-msgid "Page file name"
-msgstr "ページのファイル名"
+msgid "Page _file name"
+msgstr "ページのファイル名(_F)"
 
-msgid "Page file size"
-msgstr "ページのファイルサイズ"
+msgid "Page file _size"
+msgstr "ページのファイルサイズ(_S)"
 
-msgid "Date modified"
-msgstr "更新日時"
+msgid "_Date modified"
+msgstr "更新日時(_D)"
 
-msgid "Copy file name"
-msgstr "ファイル名をコピー"
+msgid "_Copy file name"
+msgstr "ファイル名をコピー(_C)"
 
-msgid "Copy path"
-msgstr "パスをコピー"
+msgid "Copy pa_th"
+msgstr "パスをコピー(_T)"
 
 msgid "ZIP archive"
 msgstr "ZIP アーカイブファイル"
@@ -3312,6 +3312,9 @@ msgstr "削除"
 msgid "Free up space"
 msgstr "空き容量を増やす"
 
+msgid "Book name"
+msgstr "本の名前"
+
 msgid "Full path"
 msgstr "フルパス"
 
@@ -3320,6 +3323,9 @@ msgstr "ページ数"
 
 msgid "Date added"
 msgstr "日付追加"
+
+msgid "Date modified"
+msgstr "更新日時"
 
 msgid "Last read"
 msgstr "最後に読んだ日時"
@@ -3778,6 +3784,27 @@ msgstr "含める(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "ライブラリーを初めて表示したとき新しい本を探す(_L)"
+
+#~ msgid "Page number"
+#~ msgstr "ページ番号"
+
+#~ msgid "Book number in folder"
+#~ msgstr "フォルダ内の本の番号"
+
+#~ msgid "Page size and scale"
+#~ msgstr "ページのサイズと倍率"
+
+#~ msgid "Page file name"
+#~ msgstr "ページのファイル名"
+
+#~ msgid "Page file size"
+#~ msgstr "ページのファイルサイズ"
+
+#~ msgid "Copy file name"
+#~ msgstr "ファイル名をコピー"
+
+#~ msgid "Copy path"
+#~ msgstr "パスをコピー"
 
 #~ msgid "R_ename"
 #~ msgstr "名称変更(_E)"

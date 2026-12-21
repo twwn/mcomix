@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -2801,32 +2801,32 @@ msgstr "%s, utsträckt"
 msgid "Page %(pages)s of %(total)d"
 msgstr "Sida %(pages)s av %(total)d"
 
-msgid "Page number"
-msgstr "Sidnummer"
+msgid "_Page number"
+msgstr "_Sidnummer"
 
-msgid "Book number in folder"
-msgstr "Boknummer i mappen"
+msgid "_Book number in folder"
+msgstr "_Boknummer i mappen"
 
-msgid "Page size and scale"
-msgstr "Sidstorlek och skala"
+msgid "Page si_ze and scale"
+msgstr "S_idstorlek och skala"
 
-msgid "Book name"
-msgstr "Boknamn"
+msgid "Book na_me"
+msgstr "B_oknamn"
 
-msgid "Page file name"
-msgstr "Sidans filnamn"
+msgid "Page _file name"
+msgstr "Si_dans filnamn"
 
-msgid "Page file size"
-msgstr "Sidans filstorlek"
+msgid "Page file _size"
+msgstr "Sid_ans filstorlek"
 
-msgid "Date modified"
-msgstr "Ändringsdatum"
+msgid "_Date modified"
+msgstr "_Ändringsdatum"
 
-msgid "Copy file name"
-msgstr "Kopiera filnamn"
+msgid "_Copy file name"
+msgstr "_Kopiera filnamn"
 
-msgid "Copy path"
-msgstr "Kopiera sökväg"
+msgid "Copy pa_th"
+msgstr "Ko_piera sökväg"
 
 #
 # File: src/archive.py, line: 301
@@ -3829,6 +3829,9 @@ msgstr "Ta bort"
 msgid "Free up space"
 msgstr "Frigör utrymme"
 
+msgid "Book name"
+msgstr "Boknamn"
+
 msgid "Full path"
 msgstr "Fullständig sökväg"
 
@@ -3837,6 +3840,9 @@ msgstr "Sidor"
 
 msgid "Date added"
 msgstr "Datum tillagd"
+
+msgid "Date modified"
+msgstr "Ändringsdatum"
 
 msgid "Last read"
 msgstr "Senast läst"
@@ -4344,6 +4350,27 @@ msgstr "_Inkludera"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hitta nya böcker första gången biblioteket visas"
+
+#~ msgid "Page number"
+#~ msgstr "Sidnummer"
+
+#~ msgid "Book number in folder"
+#~ msgstr "Boknummer i mappen"
+
+#~ msgid "Page size and scale"
+#~ msgstr "Sidstorlek och skala"
+
+#~ msgid "Page file name"
+#~ msgstr "Sidans filnamn"
+
+#~ msgid "Page file size"
+#~ msgstr "Sidans filstorlek"
+
+#~ msgid "Copy file name"
+#~ msgstr "Kopiera filnamn"
+
+#~ msgid "Copy path"
+#~ msgstr "Kopiera sökväg"
 
 #~ msgid "R_ename"
 #~ msgstr "_Döpa om"

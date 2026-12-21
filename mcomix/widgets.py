@@ -1,5 +1,6 @@
 """widgets.py - Small helpers for widgets whose API changed in GTK4."""
 
+import re
 import weakref
 
 from gi.repository import Gdk, Gio, GLib, GObject, Graphene, Gtk
@@ -388,6 +389,14 @@ def menu_label(text: str) -> str:
     underscore, so nothing needed this before the menus became models.
     """
     return text.replace('_', '__')
+
+
+def without_mnemonic(label: str) -> str:
+    """<label>, a menu item's, as plain text for a tooltip: without the
+    underscore that marks its access key, nor the "(_P)" a Chinese,
+    Japanese or Korean catalogue puts after the label for one.  A
+    doubled underscore is one written out."""
+    return re.sub(r'_(.)', r'\1', re.sub(r'\s*\(_[^)]\)', '', label))
 
 
 def menu_item(label: str, action: str, accelerator: str | None = None,

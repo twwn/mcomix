@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3082,40 +3082,40 @@ msgstr ""
 msgid "Page %(pages)s of %(total)d"
 msgstr ""
 
-#: mcomix/status.py:377
-msgid "Page number"
-msgstr ""
-
 #: mcomix/status.py:378
-msgid "Book number in folder"
+msgid "_Page number"
 msgstr ""
 
 #: mcomix/status.py:379
-msgid "Page size and scale"
+msgid "_Book number in folder"
 msgstr ""
 
-#: mcomix/status.py:380 mcomix/library/book_area.py:646
-msgid "Book name"
+#: mcomix/status.py:380
+msgid "Page si_ze and scale"
 msgstr ""
 
 #: mcomix/status.py:381
-msgid "Page file name"
+msgid "Book na_me"
 msgstr ""
 
 #: mcomix/status.py:382
-msgid "Page file size"
+msgid "Page _file name"
 msgstr ""
 
-#: mcomix/status.py:383 mcomix/library/book_area.py:651
-msgid "Date modified"
+#: mcomix/status.py:383
+msgid "Page file _size"
 msgstr ""
 
-#: mcomix/status.py:429
-msgid "Copy file name"
+#: mcomix/status.py:384
+msgid "_Date modified"
 msgstr ""
 
 #: mcomix/status.py:430
-msgid "Copy path"
+msgid "_Copy file name"
+msgstr ""
+
+#: mcomix/status.py:431
+msgid "Copy pa_th"
 msgstr ""
 
 #: mcomix/strings.py:9 mcomix/strings.py:18
@@ -4186,6 +4186,10 @@ msgstr ""
 msgid "Free up space"
 msgstr ""
 
+#: mcomix/library/book_area.py:646
+msgid "Book name"
+msgstr ""
+
 #: mcomix/library/book_area.py:647
 msgid "Full path"
 msgstr ""
@@ -4196,6 +4200,10 @@ msgstr ""
 
 #: mcomix/library/book_area.py:650 mcomix/library/book_properties.py:122
 msgid "Date added"
+msgstr ""
+
+#: mcomix/library/book_area.py:651
+msgid "Date modified"
 msgstr ""
 
 #: mcomix/library/book_area.py:652 mcomix/library/book_properties.py:126

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -2540,32 +2540,32 @@ msgstr "%s, gestreckt"
 msgid "Page %(pages)s of %(total)d"
 msgstr "Seite %(pages)s von %(total)d"
 
-msgid "Page number"
-msgstr "Seitennummer"
+msgid "_Page number"
+msgstr "_Seitennummer"
 
-msgid "Book number in folder"
-msgstr "Buchnummer im Ordner"
+msgid "_Book number in folder"
+msgstr "_Buchnummer im Ordner"
 
-msgid "Page size and scale"
-msgstr "Seitengröße und Maßstab"
+msgid "Page si_ze and scale"
+msgstr "S_eitengröße und Maßstab"
 
-msgid "Book name"
-msgstr "Buch-Name"
+msgid "Book na_me"
+msgstr "B_uch-Name"
 
-msgid "Page file name"
-msgstr "Dateiname der Seite"
+msgid "Page _file name"
+msgstr "_Dateiname der Seite"
 
-msgid "Page file size"
-msgstr "Dateigröße der Seite"
+msgid "Page file _size"
+msgstr "D_ateigröße der Seite"
 
-msgid "Date modified"
-msgstr "Änderungsdatum"
+msgid "_Date modified"
+msgstr "_Änderungsdatum"
 
-msgid "Copy file name"
-msgstr "Dateinamen kopieren"
+msgid "_Copy file name"
+msgstr "Da_teinamen kopieren"
 
-msgid "Copy path"
-msgstr "Pfad kopieren"
+msgid "Copy pa_th"
+msgstr "_Pfad kopieren"
 
 msgid "ZIP archive"
 msgstr "ZIP-Archiv"
@@ -3417,6 +3417,9 @@ msgstr "Entfernen"
 msgid "Free up space"
 msgstr "Platz schaffen"
 
+msgid "Book name"
+msgstr "Buch-Name"
+
 msgid "Full path"
 msgstr "Voller Pfad"
 
@@ -3425,6 +3428,9 @@ msgstr "Seiten"
 
 msgid "Date added"
 msgstr "Hinzufüge-Datum"
+
+msgid "Date modified"
+msgstr "Änderungsdatum"
 
 msgid "Last read"
 msgstr "Zuletzt gelesen"
@@ -3914,6 +3920,27 @@ msgstr "Ein_beziehen"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Neue Bücher suchen, wenn die Bibliothek zum ersten Mal angezeigt wird"
+
+#~ msgid "Page number"
+#~ msgstr "Seitennummer"
+
+#~ msgid "Book number in folder"
+#~ msgstr "Buchnummer im Ordner"
+
+#~ msgid "Page size and scale"
+#~ msgstr "Seitengröße und Maßstab"
+
+#~ msgid "Page file name"
+#~ msgstr "Dateiname der Seite"
+
+#~ msgid "Page file size"
+#~ msgstr "Dateigröße der Seite"
+
+#~ msgid "Copy file name"
+#~ msgstr "Dateinamen kopieren"
+
+#~ msgid "Copy path"
+#~ msgstr "Pfad kopieren"
 
 #~ msgid "R_ename"
 #~ msgstr "_Umbenennen"

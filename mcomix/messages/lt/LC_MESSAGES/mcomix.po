@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -2499,32 +2499,32 @@ msgstr "%s, ištempta"
 msgid "Page %(pages)s of %(total)d"
 msgstr "Puslapis %(pages)s iš %(total)d"
 
-msgid "Page number"
-msgstr "Puslapio numeris"
+msgid "_Page number"
+msgstr "_Puslapio numeris"
 
-msgid "Book number in folder"
-msgstr "Knygos numeris aplanke"
+msgid "_Book number in folder"
+msgstr "_Knygos numeris aplanke"
 
-msgid "Page size and scale"
-msgstr "Puslapio dydis ir mastelis"
+msgid "Page si_ze and scale"
+msgstr "P_uslapio dydis ir mastelis"
 
-msgid "Book name"
-msgstr "Knygos pavadinimas"
+msgid "Book na_me"
+msgstr "K_nygos pavadinimas"
 
-msgid "Page file name"
-msgstr "Puslapio failo pavadinimas"
+msgid "Page _file name"
+msgstr "Pu_slapio failo pavadinimas"
 
-msgid "Page file size"
-msgstr "Puslapio failo dydis"
+msgid "Page file _size"
+msgstr "Pus_lapio failo dydis"
 
-msgid "Date modified"
-msgstr "Pakeitimo data"
+msgid "_Date modified"
+msgstr "P_akeitimo data"
 
-msgid "Copy file name"
-msgstr "Kopijuoti failo pavadinimą"
+msgid "_Copy file name"
+msgstr "K_opijuoti failo pavadinimą"
 
-msgid "Copy path"
-msgstr "Kopijuoti kelią"
+msgid "Copy pa_th"
+msgstr "Kop_ijuoti kelią"
 
 msgid "ZIP archive"
 msgstr "ZIP archyvas"
@@ -3374,6 +3374,9 @@ msgstr "Pašalinti"
 msgid "Free up space"
 msgstr "Atlaisvinti vietos"
 
+msgid "Book name"
+msgstr "Knygos pavadinimas"
+
 msgid "Full path"
 msgstr "Pilnas kelias"
 
@@ -3382,6 +3385,9 @@ msgstr "Puslapiai"
 
 msgid "Date added"
 msgstr "Pridėjimo data"
+
+msgid "Date modified"
+msgstr "Pakeitimo data"
 
 msgid "Last read"
 msgstr "Paskutinį kartą skaityta"
@@ -3873,6 +3879,27 @@ msgstr "Įt_raukti"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Ieškoti naujų _knygų pirmą kartą parodžius biblioteką"
+
+#~ msgid "Page number"
+#~ msgstr "Puslapio numeris"
+
+#~ msgid "Book number in folder"
+#~ msgstr "Knygos numeris aplanke"
+
+#~ msgid "Page size and scale"
+#~ msgstr "Puslapio dydis ir mastelis"
+
+#~ msgid "Page file name"
+#~ msgstr "Puslapio failo pavadinimas"
+
+#~ msgid "Page file size"
+#~ msgstr "Puslapio failo dydis"
+
+#~ msgid "Copy file name"
+#~ msgstr "Kopijuoti failo pavadinimą"
+
+#~ msgid "Copy path"
+#~ msgstr "Kopijuoti kelią"
 
 #~ msgid "R_ename"
 #~ msgstr "P_ervadinti"

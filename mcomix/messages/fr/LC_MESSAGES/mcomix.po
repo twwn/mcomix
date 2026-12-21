@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -2538,32 +2538,32 @@ msgstr "%s, étirée"
 msgid "Page %(pages)s of %(total)d"
 msgstr "Page %(pages)s sur %(total)d"
 
-msgid "Page number"
-msgstr "Numéro de page"
+msgid "_Page number"
+msgstr "_Numéro de page"
 
-msgid "Book number in folder"
-msgstr "Numéro du livre dans le dossier"
+msgid "_Book number in folder"
+msgstr "N_uméro du livre dans le dossier"
 
-msgid "Page size and scale"
-msgstr "Taille et échelle de la page"
+msgid "Page si_ze and scale"
+msgstr "_Taille et échelle de la page"
 
-msgid "Book name"
-msgstr "Nom du livre"
+msgid "Book na_me"
+msgstr "N_om du livre"
 
-msgid "Page file name"
-msgstr "Nom de fichier de la page"
+msgid "Page _file name"
+msgstr "No_m de fichier de la page"
 
-msgid "Page file size"
-msgstr "Taille du fichier de la page"
+msgid "Page file _size"
+msgstr "T_aille du fichier de la page"
 
-msgid "Date modified"
-msgstr "Date de modification"
+msgid "_Date modified"
+msgstr "_Date de modification"
 
-msgid "Copy file name"
-msgstr "Copier le nom de fichier"
+msgid "_Copy file name"
+msgstr "_Copier le nom de fichier"
 
-msgid "Copy path"
-msgstr "Copier le chemin"
+msgid "Copy pa_th"
+msgstr "Co_pier le chemin"
 
 msgid "ZIP archive"
 msgstr "Archive ZIP"
@@ -3414,6 +3414,9 @@ msgstr "Effacer"
 msgid "Free up space"
 msgstr "Libérer de l'espace"
 
+msgid "Book name"
+msgstr "Nom du livre"
+
 msgid "Full path"
 msgstr "Chemin complet"
 
@@ -3422,6 +3425,9 @@ msgstr "Pages"
 
 msgid "Date added"
 msgstr "Date d'ajout"
+
+msgid "Date modified"
+msgstr "Date de modification"
 
 msgid "Last read"
 msgstr "Dernière lecture"
@@ -3909,6 +3915,27 @@ msgstr "_Inclure"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Chercher les nouveaux livres au premier affichage de la bibliothèque"
+
+#~ msgid "Page number"
+#~ msgstr "Numéro de page"
+
+#~ msgid "Book number in folder"
+#~ msgstr "Numéro du livre dans le dossier"
+
+#~ msgid "Page size and scale"
+#~ msgstr "Taille et échelle de la page"
+
+#~ msgid "Page file name"
+#~ msgstr "Nom de fichier de la page"
+
+#~ msgid "Page file size"
+#~ msgstr "Taille du fichier de la page"
+
+#~ msgid "Copy file name"
+#~ msgstr "Copier le nom de fichier"
+
+#~ msgid "Copy path"
+#~ msgstr "Copier le chemin"
 
 #~ msgid "R_ename"
 #~ msgstr "Chan_ger le nom"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -2808,32 +2808,32 @@ msgstr "%s, rastegnuta"
 msgid "Page %(pages)s of %(total)d"
 msgstr "Stranica %(pages)s od %(total)d"
 
-msgid "Page number"
-msgstr "Broj stranice"
+msgid "_Page number"
+msgstr "_Broj stranice"
 
-msgid "Book number in folder"
-msgstr "Broj knjige u mapi"
+msgid "_Book number in folder"
+msgstr "B_roj knjige u mapi"
 
-msgid "Page size and scale"
-msgstr "Veličina i mjerilo stranice"
+msgid "Page si_ze and scale"
+msgstr "_Veličina i mjerilo stranice"
 
-msgid "Book name"
-msgstr "Naziv knjige"
+msgid "Book na_me"
+msgstr "_Naziv knjige"
 
-msgid "Page file name"
-msgstr "Naziv datoteke stranice"
+msgid "Page _file name"
+msgstr "N_aziv datoteke stranice"
 
-msgid "Page file size"
-msgstr "Veličina datoteke stranice"
+msgid "Page file _size"
+msgstr "V_eličina datoteke stranice"
 
-msgid "Date modified"
-msgstr "Datum izmjene"
+msgid "_Date modified"
+msgstr "_Datum izmjene"
 
-msgid "Copy file name"
-msgstr "Kopiraj naziv datoteke"
+msgid "_Copy file name"
+msgstr "_Kopiraj naziv datoteke"
 
-msgid "Copy path"
-msgstr "Kopiraj putanju"
+msgid "Copy pa_th"
+msgstr "K_opiraj putanju"
 
 #
 # File: src/archive.py, line: 301
@@ -3830,6 +3830,9 @@ msgstr "Ukloni"
 msgid "Free up space"
 msgstr "Oslobodi prostor"
 
+msgid "Book name"
+msgstr "Naziv knjige"
+
 msgid "Full path"
 msgstr "Puna putanja"
 
@@ -3838,6 +3841,9 @@ msgstr "Stranice"
 
 msgid "Date added"
 msgstr "Datum dodavanja"
+
+msgid "Date modified"
+msgstr "Datum izmjene"
 
 msgid "Last read"
 msgstr "Zadnje čitano"
@@ -4363,6 +4369,27 @@ msgstr "U_ključi"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
+
+#~ msgid "Page number"
+#~ msgstr "Broj stranice"
+
+#~ msgid "Book number in folder"
+#~ msgstr "Broj knjige u mapi"
+
+#~ msgid "Page size and scale"
+#~ msgstr "Veličina i mjerilo stranice"
+
+#~ msgid "Page file name"
+#~ msgstr "Naziv datoteke stranice"
+
+#~ msgid "Page file size"
+#~ msgstr "Veličina datoteke stranice"
+
+#~ msgid "Copy file name"
+#~ msgstr "Kopiraj naziv datoteke"
+
+#~ msgid "Copy path"
+#~ msgstr "Kopiraj putanju"
 
 #~ msgid "R_ename"
 #~ msgstr "Pre_imenuj"

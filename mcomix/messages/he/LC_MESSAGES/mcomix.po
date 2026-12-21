@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -2459,32 +2459,32 @@ msgstr "%s, מתוח"
 msgid "Page %(pages)s of %(total)d"
 msgstr "עמוד %(pages)s מתוך %(total)d"
 
-msgid "Page number"
-msgstr "מספר עמוד"
+msgid "_Page number"
+msgstr "_מספר עמוד"
 
-msgid "Book number in folder"
-msgstr "מספר חוברת בתיקייה"
+msgid "_Book number in folder"
+msgstr "מ_ספר חוברת בתיקייה"
 
-msgid "Page size and scale"
-msgstr "גודל וקנה מידה של העמוד"
+msgid "Page si_ze and scale"
+msgstr "_גודל וקנה מידה של העמוד"
 
-msgid "Book name"
-msgstr "שם חוברת"
+msgid "Book na_me"
+msgstr "_שם חוברת"
 
-msgid "Page file name"
-msgstr "שם קובץ העמוד"
+msgid "Page _file name"
+msgstr "ש_ם קובץ העמוד"
 
-msgid "Page file size"
-msgstr "גודל קובץ העמוד"
+msgid "Page file _size"
+msgstr "ג_ודל קובץ העמוד"
 
-msgid "Date modified"
-msgstr "תאריך שינוי"
+msgid "_Date modified"
+msgstr "_תאריך שינוי"
 
-msgid "Copy file name"
-msgstr "העתק שם קובץ"
+msgid "_Copy file name"
+msgstr "_העתק שם קובץ"
 
-msgid "Copy path"
-msgstr "העתק נתיב"
+msgid "Copy pa_th"
+msgstr "ה_עתק נתיב"
 
 msgid "ZIP archive"
 msgstr "ארכיון ZIP"
@@ -3321,6 +3321,9 @@ msgstr "הסרה"
 msgid "Free up space"
 msgstr "פינוי מקום"
 
+msgid "Book name"
+msgstr "שם חוברת"
+
 msgid "Full path"
 msgstr "נתיב מלא"
 
@@ -3329,6 +3332,9 @@ msgstr "עמודים"
 
 msgid "Date added"
 msgstr "תאריך הוספה"
+
+msgid "Date modified"
+msgstr "תאריך שינוי"
 
 msgid "Last read"
 msgstr "קריאה אחרונה"
@@ -3804,6 +3810,27 @@ msgstr "_כלול"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
+
+#~ msgid "Page number"
+#~ msgstr "מספר עמוד"
+
+#~ msgid "Book number in folder"
+#~ msgstr "מספר חוברת בתיקייה"
+
+#~ msgid "Page size and scale"
+#~ msgstr "גודל וקנה מידה של העמוד"
+
+#~ msgid "Page file name"
+#~ msgstr "שם קובץ העמוד"
+
+#~ msgid "Page file size"
+#~ msgstr "גודל קובץ העמוד"
+
+#~ msgid "Copy file name"
+#~ msgstr "העתק שם קובץ"
+
+#~ msgid "Copy path"
+#~ msgstr "העתק נתיב"
 
 #~ msgid "R_ename"
 #~ msgstr "_שינוי שם"

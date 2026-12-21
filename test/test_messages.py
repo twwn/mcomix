@@ -272,6 +272,7 @@ class MnemonicTest(MComixTest):
         'mcomix/library/collection_area.py',
         'mcomix/openwith_menu.py',
         'mcomix/printing.py',
+        'mcomix/status.py',
     )
 
     #: The modules whose labels go into the menus of a module above as

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2756,32 +2756,32 @@ msgstr "%s, uitgerekt"
 msgid "Page %(pages)s of %(total)d"
 msgstr "Pagina %(pages)s van %(total)d"
 
-msgid "Page number"
-msgstr "Paginanummer"
+msgid "_Page number"
+msgstr "_Paginanummer"
 
-msgid "Book number in folder"
-msgstr "Boeknummer in de map"
+msgid "_Book number in folder"
+msgstr "_Boeknummer in de map"
 
-msgid "Page size and scale"
-msgstr "Paginagrootte en schaal"
+msgid "Page si_ze and scale"
+msgstr "P_aginagrootte en schaal"
 
-msgid "Book name"
-msgstr "Naam van het boek"
+msgid "Book na_me"
+msgstr "_Naam van het boek"
 
-msgid "Page file name"
-msgstr "Bestandsnaam van de pagina"
+msgid "Page _file name"
+msgstr "B_estandsnaam van de pagina"
 
-msgid "Page file size"
-msgstr "Bestandsgrootte van de pagina"
+msgid "Page file _size"
+msgstr "Be_standsgrootte van de pagina"
 
-msgid "Date modified"
-msgstr "Wijzigingsdatum"
+msgid "_Date modified"
+msgstr "_Wijzigingsdatum"
 
-msgid "Copy file name"
-msgstr "Bestandsnaam kopiëren"
+msgid "_Copy file name"
+msgstr "Bes_tandsnaam kopiëren"
 
-msgid "Copy path"
-msgstr "Pad kopiëren"
+msgid "Copy pa_th"
+msgstr "Pa_d kopiëren"
 
 #
 # File: src/archive.py, line: 301
@@ -3768,6 +3768,9 @@ msgstr "Verwijderen"
 msgid "Free up space"
 msgstr "Ruimte vrijmaken"
 
+msgid "Book name"
+msgstr "Naam van het boek"
+
 msgid "Full path"
 msgstr "Volledig pad"
 
@@ -3776,6 +3779,9 @@ msgstr "Pagina's"
 
 msgid "Date added"
 msgstr "Datum toegevoegd"
+
+msgid "Date modified"
+msgstr "Wijzigingsdatum"
 
 msgid "Last read"
 msgstr "Laatst gelezen"
@@ -4289,6 +4295,27 @@ msgstr "Op_nemen"
 msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Nieuwe _boeken zoeken wanneer de bibliotheek voor het eerst wordt getoond"
+
+#~ msgid "Page number"
+#~ msgstr "Paginanummer"
+
+#~ msgid "Book number in folder"
+#~ msgstr "Boeknummer in de map"
+
+#~ msgid "Page size and scale"
+#~ msgstr "Paginagrootte en schaal"
+
+#~ msgid "Page file name"
+#~ msgstr "Bestandsnaam van de pagina"
+
+#~ msgid "Page file size"
+#~ msgstr "Bestandsgrootte van de pagina"
+
+#~ msgid "Copy file name"
+#~ msgstr "Bestandsnaam kopiëren"
+
+#~ msgid "Copy path"
+#~ msgstr "Pad kopiëren"
 
 #~ msgid "R_ename"
 #~ msgstr "_Hernoemen"

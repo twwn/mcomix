@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -2804,32 +2804,32 @@ msgstr "%s, estirada"
 msgid "Page %(pages)s of %(total)d"
 msgstr "Página %(pages)s de %(total)d"
 
-msgid "Page number"
-msgstr "Número de página"
+msgid "_Page number"
+msgstr "_Número de página"
 
-msgid "Book number in folder"
-msgstr "Número de libro en la carpeta"
+msgid "_Book number in folder"
+msgstr "N_úmero de libro en la carpeta"
 
-msgid "Page size and scale"
-msgstr "Tamaño y escala de la página"
+msgid "Page si_ze and scale"
+msgstr "_Tamaño y escala de la página"
 
-msgid "Book name"
-msgstr "Nombre del libro"
+msgid "Book na_me"
+msgstr "N_ombre del libro"
 
-msgid "Page file name"
-msgstr "Nombre de archivo de la página"
+msgid "Page _file name"
+msgstr "No_mbre de archivo de la página"
 
-msgid "Page file size"
-msgstr "Tamaño de archivo de la página"
+msgid "Page file _size"
+msgstr "T_amaño de archivo de la página"
 
-msgid "Date modified"
-msgstr "Fecha de modificación"
+msgid "_Date modified"
+msgstr "_Fecha de modificación"
 
-msgid "Copy file name"
-msgstr "Copiar nombre de archivo"
+msgid "_Copy file name"
+msgstr "_Copiar nombre de archivo"
 
-msgid "Copy path"
-msgstr "Copiar ruta"
+msgid "Copy pa_th"
+msgstr "Co_piar ruta"
 
 #
 # File: src/archive.py, line: 301
@@ -3810,6 +3810,9 @@ msgstr "Eliminar"
 msgid "Free up space"
 msgstr "Liberar espacio"
 
+msgid "Book name"
+msgstr "Nombre del libro"
+
 msgid "Full path"
 msgstr "Ruta completa"
 
@@ -3818,6 +3821,9 @@ msgstr "Páginas"
 
 msgid "Date added"
 msgstr "Fecha en la que fue añadido"
+
+msgid "Date modified"
+msgstr "Fecha de modificación"
 
 msgid "Last read"
 msgstr "Última lectura"
@@ -4333,6 +4339,27 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Buscar libros nuevos la primera vez que se muestra la biblioteca"
+
+#~ msgid "Page number"
+#~ msgstr "Número de página"
+
+#~ msgid "Book number in folder"
+#~ msgstr "Número de libro en la carpeta"
+
+#~ msgid "Page size and scale"
+#~ msgstr "Tamaño y escala de la página"
+
+#~ msgid "Page file name"
+#~ msgstr "Nombre de archivo de la página"
+
+#~ msgid "Page file size"
+#~ msgstr "Tamaño de archivo de la página"
+
+#~ msgid "Copy file name"
+#~ msgstr "Copiar nombre de archivo"
+
+#~ msgid "Copy path"
+#~ msgstr "Copiar ruta"
 
 #~ msgid "R_ename"
 #~ msgstr "Renom_brar"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:40+0100\n"
+"POT-Creation-Date: 2026-12-21 02:45+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -2703,32 +2703,32 @@ msgstr "%s، کشیده‌شده"
 msgid "Page %(pages)s of %(total)d"
 msgstr "صفحهٔ %(pages)s از %(total)d"
 
-msgid "Page number"
-msgstr "شمارهٔ صفحه"
+msgid "_Page number"
+msgstr "_شمارهٔ صفحه"
 
-msgid "Book number in folder"
-msgstr "شمارهٔ کتاب در پوشه"
+msgid "_Book number in folder"
+msgstr "ش_مارهٔ کتاب در پوشه"
 
-msgid "Page size and scale"
-msgstr "اندازه و مقیاس صفحه"
+msgid "Page si_ze and scale"
+msgstr "_اندازه و مقیاس صفحه"
 
-msgid "Book name"
-msgstr "نام کتاب"
+msgid "Book na_me"
+msgstr "_نام کتاب"
 
-msgid "Page file name"
-msgstr "نام پروندهٔ صفحه"
+msgid "Page _file name"
+msgstr "نام _پروندهٔ صفحه"
 
-msgid "Page file size"
-msgstr "اندازهٔ پروندهٔ صفحه"
+msgid "Page file _size"
+msgstr "ان_دازهٔ پروندهٔ صفحه"
 
-msgid "Date modified"
-msgstr "تاریخ تغییر"
+msgid "_Date modified"
+msgstr "_تاریخ تغییر"
 
-msgid "Copy file name"
-msgstr "رونوشت نام پرونده"
+msgid "_Copy file name"
+msgstr "_رونوشت نام پرونده"
 
-msgid "Copy path"
-msgstr "رونوشت مسیر"
+msgid "Copy pa_th"
+msgstr "ر_ونوشت مسیر"
 
 #
 # File: src/archive.py, line: 301
@@ -3701,6 +3701,9 @@ msgstr "برداشتن"
 msgid "Free up space"
 msgstr "آزاد کردن فضا"
 
+msgid "Book name"
+msgstr "نام کتاب"
+
 msgid "Full path"
 msgstr "مسیر کامل"
 
@@ -3709,6 +3712,9 @@ msgstr "صفحه‌ها"
 
 msgid "Date added"
 msgstr "تاریخ افزودن"
+
+msgid "Date modified"
+msgstr "تاریخ تغییر"
 
 msgid "Last read"
 msgstr "آخرین خواندن"
@@ -4211,6 +4217,27 @@ msgstr "شامل _کردن"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نمایش کتاب‌خانه"
+
+#~ msgid "Page number"
+#~ msgstr "شمارهٔ صفحه"
+
+#~ msgid "Book number in folder"
+#~ msgstr "شمارهٔ کتاب در پوشه"
+
+#~ msgid "Page size and scale"
+#~ msgstr "اندازه و مقیاس صفحه"
+
+#~ msgid "Page file name"
+#~ msgstr "نام پروندهٔ صفحه"
+
+#~ msgid "Page file size"
+#~ msgstr "اندازهٔ پروندهٔ صفحه"
+
+#~ msgid "Copy file name"
+#~ msgstr "رونوشت نام پرونده"
+
+#~ msgid "Copy path"
+#~ msgstr "رونوشت مسیر"
 
 #~ msgid "R_ename"
 #~ msgstr "_تغییر نام"
