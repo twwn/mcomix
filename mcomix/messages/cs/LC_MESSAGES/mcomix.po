@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -1093,8 +1093,8 @@ msgstr "Skrýt vše"
 
 #
 # File: src/preferences.py, line: 279
-msgid "Start slideshow"
-msgstr "Spustit promítání"
+msgid "Slideshow"
+msgstr "Promítání snímků"
 
 msgid "Pause or resume animation"
 msgstr "Pozastavit nebo obnovit animaci"
@@ -1924,11 +1924,6 @@ msgstr "Řadit soubory a adresáře podle:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Řadit strany v archivu podle:"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Slideshow"
-msgstr "Promítání snímků"
 
 #
 # File: src/preferences.py, line: 280
@@ -2783,6 +2778,11 @@ msgstr "_Smazat originály trvale"
 msgid "Stop slideshow"
 msgstr "Zastavit promítání"
 
+#
+# File: src/preferences.py, line: 279
+msgid "Start slideshow"
+msgstr "Spustit promítání"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Strana %(pages)s z %(total)d"
@@ -3274,10 +3274,8 @@ msgstr "Knihy v pořa_dí knihovny"
 msgid "_Keep transformation"
 msgstr "_Zachovat transformaci"
 
-#
-# File: src/ui.py, line: 95
-msgid "Start slid_eshow"
-msgstr "_Spustit promítání"
+msgid "Slid_eshow"
+msgstr "Promítání _snímků"
 
 #
 # File: src/ui.py, line: 97
@@ -4303,6 +4301,11 @@ msgstr "_Zahrnout"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#
+# File: src/ui.py, line: 95
+#~ msgid "Start slid_eshow"
+#~ msgstr "_Spustit promítání"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "Zkopíruje aktuální stranu do schránky."

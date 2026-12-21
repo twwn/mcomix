@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1069,8 +1069,8 @@ msgstr "Alles verbergen"
 
 #
 # File: src/preferences.py, line: 279
-msgid "Start slideshow"
-msgstr "Slideshow starten"
+msgid "Slideshow"
+msgstr "Slideshow"
 
 msgid "Pause or resume animation"
 msgstr "Animatie pauzeren of hervatten"
@@ -1878,11 +1878,6 @@ msgstr "Bestanden en mappen sorteren op:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Pagina's in een archief sorteren op:"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Slideshow"
-msgstr "Slideshow"
 
 #
 msgid "Slideshow delay (in seconds):"
@@ -2747,6 +2742,11 @@ msgstr "Originelen _definitief verwijderen"
 msgid "Stop slideshow"
 msgstr "Slideshow stoppen"
 
+#
+# File: src/preferences.py, line: 279
+msgid "Start slideshow"
+msgstr "Slideshow starten"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Pagina %(pages)s van %(total)d"
@@ -3236,10 +3236,8 @@ msgstr "Boeken in v_olgorde van de bibliotheek"
 msgid "_Keep transformation"
 msgstr "Bewaar _transformatie"
 
-#
-# File: src/preferences.py, line: 279
-msgid "Start slid_eshow"
-msgstr "_Slideshow starten"
+msgid "Slid_eshow"
+msgstr "_Slideshow"
 
 #
 # File: src/ui.py, line: 97
@@ -4246,6 +4244,11 @@ msgstr "Op_nemen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#
+# File: src/preferences.py, line: 279
+#~ msgid "Start slid_eshow"
+#~ msgstr "_Slideshow starten"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "Kopieert de huidige pagina naar het klembord."

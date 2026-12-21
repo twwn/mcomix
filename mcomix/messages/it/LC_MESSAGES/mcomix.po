@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -921,8 +921,8 @@ msgstr "Miniature"
 msgid "Hide all"
 msgstr "Nascondi tutto"
 
-msgid "Start slideshow"
-msgstr "Avvia la presentazione"
+msgid "Slideshow"
+msgstr "Presentazione"
 
 msgid "Pause or resume animation"
 msgstr "Metti in pausa o riprendi l'animazione"
@@ -1677,9 +1677,6 @@ msgstr "Ordina file e directory per:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Ordina le pagine di un archivio per:"
-
-msgid "Slideshow"
-msgstr "Presentazione"
 
 msgid "Slideshow delay (in seconds):"
 msgstr "Intervallo della presentazione (in secondi):"
@@ -2512,6 +2509,9 @@ msgstr "Elimina gli originali _definitivamente"
 msgid "Stop slideshow"
 msgstr "Ferma la presentazione"
 
+msgid "Start slideshow"
+msgstr "Avvia la presentazione"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Pagina %(pages)s di %(total)d"
@@ -2890,8 +2890,8 @@ msgstr "Libri nell'ordine della li_breria"
 msgid "_Keep transformation"
 msgstr "_Mantieni trasformazione"
 
-msgid "Start slid_eshow"
-msgstr "A_vvia la presentazione"
+msgid "Slid_eshow"
+msgstr "P_resentazione"
 
 msgid "Magnifying _lens"
 msgstr "L_ente di ingrandimento"
@@ -3825,6 +3825,9 @@ msgstr "_Includi"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"
+
+#~ msgid "Start slid_eshow"
+#~ msgstr "A_vvia la presentazione"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "Copia la pagina attuale negli appunti."

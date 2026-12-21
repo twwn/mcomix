@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -1104,8 +1104,8 @@ msgstr "Göm alla"
 
 #
 # File: src/preferences.py, line: 279
-msgid "Start slideshow"
-msgstr "Starta bildspel"
+msgid "Slideshow"
+msgstr "Bildspel"
 
 msgid "Pause or resume animation"
 msgstr "Pausa eller återuppta animering"
@@ -1932,11 +1932,6 @@ msgstr "Sortera filer och kataloger efter:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Sortera sidorna i ett arkiv efter:"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Slideshow"
-msgstr "Bildspel"
 
 #
 # File: src/preferences.py, line: 280
@@ -2794,6 +2789,11 @@ msgstr "_Ta bort originalen permanent"
 msgid "Stop slideshow"
 msgstr "Stoppa bildspel"
 
+#
+# File: src/preferences.py, line: 279
+msgid "Start slideshow"
+msgstr "Starta bildspel"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Sida %(pages)s av %(total)d"
@@ -3290,10 +3290,8 @@ msgstr "Böcker i bibliotekets o_rdning"
 msgid "_Keep transformation"
 msgstr "Behåll transf_ormation"
 
-#
-# File: src/ui.py, line: 95
-msgid "Start slid_eshow"
-msgstr "S_tarta bildspel"
+msgid "Slid_eshow"
+msgstr "Bild_spel"
 
 #
 # File: src/ui.py, line: 97
@@ -4305,6 +4303,11 @@ msgstr "_Inkludera"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#
+# File: src/ui.py, line: 95
+#~ msgid "Start slid_eshow"
+#~ msgstr "S_tarta bildspel"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "Kopierar den aktuella sidan till Urklipp."

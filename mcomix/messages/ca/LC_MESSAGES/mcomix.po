@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -1084,8 +1084,8 @@ msgstr "Amaga-ho tot"
 
 #
 # File: src/preferences.py, line: 279
-msgid "Start slideshow"
-msgstr "Inicia la projecció"
+msgid "Slideshow"
+msgstr "Projecció de diapositives"
 
 msgid "Pause or resume animation"
 msgstr "Posa en pausa o reprèn l'animació"
@@ -1922,11 +1922,6 @@ msgstr "Ordena els fitxers i directoris per:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Ordena les pàgines dins d'un arxiu per:"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Slideshow"
-msgstr "Projecció de diapositives"
 
 #
 # File: src/preferences.py, line: 280
@@ -2795,6 +2790,11 @@ msgstr "_Suprimeix els originals definitivament"
 msgid "Stop slideshow"
 msgstr "Atura la projecció"
 
+#
+# File: src/preferences.py, line: 279
+msgid "Start slideshow"
+msgstr "Inicia la projecció"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Pàgina %(pages)s de %(total)d"
@@ -3286,10 +3286,8 @@ msgstr "Llibres en l'_ordre de la biblioteca"
 msgid "_Keep transformation"
 msgstr "_Manté la transformació"
 
-#
-# File: src/ui.py, line: 95
-msgid "Start slid_eshow"
-msgstr "_Inicia la projecció"
+msgid "Slid_eshow"
+msgstr "Projecció de d_iapositives"
 
 #
 # File: src/ui.py, line: 97
@@ -4300,6 +4298,11 @@ msgstr "_Inclou"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#
+# File: src/ui.py, line: 95
+#~ msgid "Start slid_eshow"
+#~ msgstr "_Inicia la projecció"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "Copia la pàgina actual al porta-retalls."

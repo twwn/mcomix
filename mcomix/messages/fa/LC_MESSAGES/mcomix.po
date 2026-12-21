@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -1065,8 +1065,8 @@ msgstr "نهفتن همه"
 
 #
 # File: src/preferences.py, line: 279
-msgid "Start slideshow"
-msgstr "آغاز نمایش اسلایدی"
+msgid "Slideshow"
+msgstr "نمایش اسلایدی"
 
 msgid "Pause or resume animation"
 msgstr "مکث یا ادامهٔ پویانمایی"
@@ -1850,11 +1850,6 @@ msgstr "مرتب‌سازی پرونده‌ها و شاخه‌ها بر پایه
 
 msgid "Sort pages inside an archive by:"
 msgstr "مرتب‌سازی صفحه‌های درون بایگانی بر پایهٔ:"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Slideshow"
-msgstr "نمایش اسلایدی"
 
 #
 msgid "Slideshow delay (in seconds):"
@@ -2694,6 +2689,11 @@ msgstr "_حذف همیشگی اصل‌ها"
 msgid "Stop slideshow"
 msgstr "توقف نمایش اسلایدی"
 
+#
+# File: src/preferences.py, line: 279
+msgid "Start slideshow"
+msgstr "آغاز نمایش اسلایدی"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "صفحهٔ %(pages)s از %(total)d"
@@ -3182,10 +3182,8 @@ msgstr "کتاب‌ها به ترتیب کتاب‌خا_نه"
 msgid "_Keep transformation"
 msgstr "_نگهداشتن تغییر شکل‌ها"
 
-#
-# File: src/preferences.py, line: 279
-msgid "Start slid_eshow"
-msgstr "آغاز _نمایش اسلایدی"
+msgid "Slid_eshow"
+msgstr "_نمایش اسلایدی"
 
 #
 # File: src/ui.py, line: 97
@@ -4168,6 +4166,11 @@ msgstr "شامل _کردن"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#
+# File: src/preferences.py, line: 279
+#~ msgid "Start slid_eshow"
+#~ msgstr "آغاز _نمایش اسلایدی"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "صفحهٔ کنونی را در تخته‌گیره رونوشت می‌کند."

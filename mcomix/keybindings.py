@@ -142,7 +142,7 @@ BINDING_INFO: "dict[str, dict[str, str]]" = {
     'scrollbar': {'title': _('Scrollbars'), 'group': _('User interface')},
     'thumbnails': {'title': _('Thumbnails'), 'group': _('User interface')},
     'hide_all': {'title': _('Hide all'), 'group': _('User interface')},
-    'slideshow': {'title': _('Start slideshow'), 'group': _('User interface')},
+    'slideshow': {'title': _('Slideshow'), 'group': _('User interface')},
     'pause_animation': {'title': _('Pause or resume animation'),
                         'group': _('User interface')},
     'faster_animation': {'title': _('Play animation faster'),

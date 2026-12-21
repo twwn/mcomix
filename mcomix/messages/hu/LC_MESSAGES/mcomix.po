@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -913,8 +913,8 @@ msgstr "Bélyegképek"
 msgid "Hide all"
 msgstr "Összes elrejtése"
 
-msgid "Start slideshow"
-msgstr "Diavetítés indítása"
+msgid "Slideshow"
+msgstr "Diavetítés"
 
 msgid "Pause or resume animation"
 msgstr "Animáció szüneteltetése vagy folytatása"
@@ -1659,9 +1659,6 @@ msgstr "Fájlok és mappák rendezése eszerint:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Az archívumon belüli oldalak rendezése eszerint:"
-
-msgid "Slideshow"
-msgstr "Diavetítés"
 
 msgid "Slideshow delay (in seconds):"
 msgstr "Diavetítés késleltetése (másodpercben):"
@@ -2486,6 +2483,9 @@ msgstr "Az eredetik _végleges törlése"
 msgid "Stop slideshow"
 msgstr "Diavetítés leállítása"
 
+msgid "Start slideshow"
+msgstr "Diavetítés indítása"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Oldal: %(pages)s / %(total)d"
@@ -2864,8 +2864,8 @@ msgstr "Könyvek a könyvtár so_rrendjében"
 msgid "_Keep transformation"
 msgstr "Á_talakítás megtartása"
 
-msgid "Start slid_eshow"
-msgstr "Dia_vetítés indítása"
+msgid "Slid_eshow"
+msgstr "Dia_vetítés"
 
 msgid "Magnifying _lens"
 msgstr "N_agyító"
@@ -3804,6 +3804,9 @@ msgstr "_Visszavétel"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "Start slid_eshow"
+#~ msgstr "Dia_vetítés indítása"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "A jelenlegi oldalt a vágólapra másolja."

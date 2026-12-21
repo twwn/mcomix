@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -902,8 +902,8 @@ msgstr "缩略图"
 msgid "Hide all"
 msgstr "隐藏所有(I)"
 
-msgid "Start slideshow"
-msgstr "开始幻灯片放映"
+msgid "Slideshow"
+msgstr "幻灯片放映"
 
 msgid "Pause or resume animation"
 msgstr "暂停或继续动画"
@@ -1606,9 +1606,6 @@ msgstr "文件和目录排序依据："
 
 msgid "Sort pages inside an archive by:"
 msgstr "文件包内页面排序依据："
-
-msgid "Slideshow"
-msgstr "幻灯片放映"
 
 msgid "Slideshow delay (in seconds):"
 msgstr "幻灯片延迟 (秒)："
@@ -2366,6 +2363,9 @@ msgstr "永久删除原书(_D)"
 msgid "Stop slideshow"
 msgstr "停止幻灯片放映"
 
+msgid "Start slideshow"
+msgstr "开始幻灯片放映"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "第 %(pages)s 页，共 %(total)d 页"
@@ -2746,8 +2746,8 @@ msgstr "按收藏库顺序打开书籍(_R)"
 msgid "_Keep transformation"
 msgstr "保持变换(_K)"
 
-msgid "Start slid_eshow"
-msgstr "开始放映幻灯片(_C)"
+msgid "Slid_eshow"
+msgstr "幻灯片放映(_C)"
 
 msgid "Magnifying _lens"
 msgstr "放大镜(_G)"
@@ -3618,6 +3618,9 @@ msgstr "包含(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "当打开收藏库时自动扫描新书(_O)"
+
+#~ msgid "Start slid_eshow"
+#~ msgstr "开始放映幻灯片(_C)"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "复制当前页面到剪切板。"

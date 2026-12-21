@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -1083,8 +1083,8 @@ msgstr "Ocultar todo"
 
 #
 # File: src/preferences.py, line: 279
-msgid "Start slideshow"
-msgstr "Empezar diapositivas"
+msgid "Slideshow"
+msgstr "Muestra de diapositivas"
 
 msgid "Pause or resume animation"
 msgstr "Pausar o reanudar la animación"
@@ -1922,11 +1922,6 @@ msgstr "Ordenar archivos y carpetas por:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Ordenar las páginas de un archivador por:"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Slideshow"
-msgstr "Muestra de diapositivas"
 
 #
 # File: src/preferences.py, line: 280
@@ -2798,6 +2793,11 @@ msgstr "_Eliminar los originales permanentemente"
 msgid "Stop slideshow"
 msgstr "Detener diapositivas"
 
+#
+# File: src/preferences.py, line: 279
+msgid "Start slideshow"
+msgstr "Empezar diapositivas"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Página %(pages)s de %(total)d"
@@ -3287,10 +3287,8 @@ msgstr "Libros en el orden de la _biblioteca"
 msgid "_Keep transformation"
 msgstr "_Mantener transformación"
 
-#
-# File: src/ui.py, line: 95
-msgid "Start slid_eshow"
-msgstr "_Iniciar diapositivas"
+msgid "Slid_eshow"
+msgstr "Muestra de d_iapositivas"
 
 #
 # File: src/ui.py, line: 97
@@ -4295,6 +4293,11 @@ msgstr "_Incluir"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
+
+#
+# File: src/ui.py, line: 95
+#~ msgid "Start slid_eshow"
+#~ msgstr "_Iniciar diapositivas"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "Copia la página actual al portapapeles."

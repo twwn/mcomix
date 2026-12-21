@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -925,8 +925,8 @@ msgstr "Vignettes"
 msgid "Hide all"
 msgstr "Tout masquer"
 
-msgid "Start slideshow"
-msgstr "Démarre le diaporama"
+msgid "Slideshow"
+msgstr "Diaporama"
 
 msgid "Pause or resume animation"
 msgstr "Mettre en pause ou reprendre l'animation"
@@ -1686,9 +1686,6 @@ msgstr "Trier les fichiers et les répertoires par :"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Trier les pages d'une archive par :"
-
-msgid "Slideshow"
-msgstr "Diaporama"
 
 msgid "Slideshow delay (in seconds):"
 msgstr "Intervalle du diaporama (en secondes) :"
@@ -2520,6 +2517,9 @@ msgstr "_Supprimer les originaux définitivement"
 msgid "Stop slideshow"
 msgstr "Arrêter le diaporama"
 
+msgid "Start slideshow"
+msgstr "Démarre le diaporama"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Page %(pages)s sur %(total)d"
@@ -2901,8 +2901,8 @@ msgstr "Livres dans l'ordre de la _bibliothèque"
 msgid "_Keep transformation"
 msgstr "Mémoriser la _transformation"
 
-msgid "Start slid_eshow"
-msgstr "Démarrer le d_iaporama"
+msgid "Slid_eshow"
+msgstr "D_iaporama"
 
 msgid "Magnifying _lens"
 msgstr "_Loupe"
@@ -3851,6 +3851,9 @@ msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Rechercher automatiquement les nouveaux livres à l'_ouverture de la "
 "bibliothèque"
+
+#~ msgid "Start slid_eshow"
+#~ msgstr "Démarrer le d_iaporama"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "Copie la page courante dans le presse-papier."

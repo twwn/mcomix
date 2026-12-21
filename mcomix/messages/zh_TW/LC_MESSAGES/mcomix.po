@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -891,8 +891,8 @@ msgstr "預覽縮圖"
 msgid "Hide all"
 msgstr "全部隱藏(I)"
 
-msgid "Start slideshow"
-msgstr "開始投影片放映"
+msgid "Slideshow"
+msgstr "投影片放映"
 
 msgid "Pause or resume animation"
 msgstr "暫停或繼續動畫"
@@ -1591,9 +1591,6 @@ msgstr "檔案與目錄排序："
 
 msgid "Sort pages inside an archive by:"
 msgstr "壓縮檔內頁面排序："
-
-msgid "Slideshow"
-msgstr "投影片放映"
 
 msgid "Slideshow delay (in seconds):"
 msgstr "投影片放映停留時間 (秒)："
@@ -2356,6 +2353,9 @@ msgstr "永久刪除原本的書(_D)"
 msgid "Stop slideshow"
 msgstr "停止投影片放映"
 
+msgid "Start slideshow"
+msgstr "開始投影片放映"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "第 %(pages)s 頁，共 %(total)d 頁"
@@ -2734,8 +2734,8 @@ msgstr "按書庫順序開啟書籍(_R)"
 msgid "_Keep transformation"
 msgstr "保持形變設定(_K)"
 
-msgid "Start slid_eshow"
-msgstr "開始投影片放映(_C)"
+msgid "Slid_eshow"
+msgstr "投影片放映(_C)"
 
 msgid "Magnifying _lens"
 msgstr "放大鏡(_L)"
@@ -3605,6 +3605,9 @@ msgstr "納入(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#~ msgid "Start slid_eshow"
+#~ msgstr "開始投影片放映(_C)"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "將目前這頁複製到剪貼簿。"

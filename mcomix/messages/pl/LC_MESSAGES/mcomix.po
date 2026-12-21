@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -1101,8 +1101,8 @@ msgstr "Ukryj wszystko"
 
 #
 # File: src/preferences.py, line: 279
-msgid "Start slideshow"
-msgstr "Rozpocznij pokaz slajdów"
+msgid "Slideshow"
+msgstr "Pokaz slajdów"
 
 msgid "Pause or resume animation"
 msgstr "Wstrzymaj lub wznów animację"
@@ -1937,11 +1937,6 @@ msgstr "Sortuj pliki i katalogi według:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Sortuj strony w archiwum według:"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Slideshow"
-msgstr "Pokaz slajdów"
 
 #
 # File: src/preferences.py, line: 280
@@ -2814,6 +2809,11 @@ msgstr "Usuń o_ryginały trwale"
 msgid "Stop slideshow"
 msgstr "Zatrzymaj pokaz slajdów"
 
+#
+# File: src/preferences.py, line: 279
+msgid "Start slideshow"
+msgstr "Rozpocznij pokaz slajdów"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Strona %(pages)s z %(total)d"
@@ -3305,10 +3305,8 @@ msgstr "Książki w kolejności _biblioteki"
 msgid "_Keep transformation"
 msgstr "_Utrzymaj transformację"
 
-#
-# File: src/ui.py, line: 95
-msgid "Start slid_eshow"
-msgstr "Rozpocznij pokaz _slajdów"
+msgid "Slid_eshow"
+msgstr "Pokaz _slajdów"
 
 #
 # File: src/ui.py, line: 97
@@ -4343,6 +4341,11 @@ msgstr "_Włącz"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatycznie szukaj nowych książek przy _otwarciu biblioteki"
+
+#
+# File: src/ui.py, line: 95
+#~ msgid "Start slid_eshow"
+#~ msgstr "Rozpocznij pokaz _slajdów"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "Kopiuje bieżącą stronę do schowka."

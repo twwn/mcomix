@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -898,8 +898,8 @@ msgstr "サムネイル"
 msgid "Hide all"
 msgstr "全て隠す"
 
-msgid "Start slideshow"
-msgstr "スライドショーを動かす"
+msgid "Slideshow"
+msgstr "スライドショー"
 
 msgid "Pause or resume animation"
 msgstr "アニメーションの一時停止/再開"
@@ -1635,9 +1635,6 @@ msgstr "ファイルとディレクトリーの並び順:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "アーカイブファイル内のページの並び順:"
-
-msgid "Slideshow"
-msgstr "スライドショー"
 
 msgid "Slideshow delay (in seconds):"
 msgstr "スライドショーの間隔（秒単位）:"
@@ -2444,6 +2441,9 @@ msgstr "元の本を完全に削除(_D)"
 msgid "Stop slideshow"
 msgstr "スライドショーを止める"
 
+msgid "Start slideshow"
+msgstr "スライドショーを動かす"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "%(total)d ページ中 %(pages)s ページ"
@@ -2822,8 +2822,8 @@ msgstr "ライブラリーの順番で本を開く(_R)"
 msgid "_Keep transformation"
 msgstr "回転の状態を維持する(_K)"
 
-msgid "Start slid_eshow"
-msgstr "スライドショーを動かす(_C)"
+msgid "Slid_eshow"
+msgstr "スライドショー(_C)"
 
 msgid "Magnifying _lens"
 msgstr "拡大レンズ(_L)"
@@ -3718,6 +3718,9 @@ msgstr "含める(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid "Start slid_eshow"
+#~ msgstr "スライドショーを動かす(_C)"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "現在のページをクリップボードにコピーしました。"

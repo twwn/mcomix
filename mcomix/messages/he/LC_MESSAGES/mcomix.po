@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -913,8 +913,8 @@ msgstr "תמונות־ציפורן"
 msgid "Hide all"
 msgstr "הסתרת הכל"
 
-msgid "Start slideshow"
-msgstr "התחל מצגת"
+msgid "Slideshow"
+msgstr "מצגת"
 
 msgid "Pause or resume animation"
 msgstr "השהיה או המשך של הנפשה"
@@ -1643,9 +1643,6 @@ msgstr "סדר קבצים ומדורים לפי:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "סדר עמודים בתוך ארכיון לפי:"
-
-msgid "Slideshow"
-msgstr "מצגת"
 
 msgid "Slideshow delay (in seconds):"
 msgstr "שיהוי מצגת (בשניות):"
@@ -2445,6 +2442,9 @@ msgstr "מחיקת המקוריים _לצמיתות"
 msgid "Stop slideshow"
 msgstr "הפסק מצגת"
 
+msgid "Start slideshow"
+msgstr "התחל מצגת"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "עמוד %(pages)s מתוך %(total)d"
@@ -2826,8 +2826,8 @@ msgstr "חוברות בסדר ה_ספרייה"
 msgid "_Keep transformation"
 msgstr "ש_מירת השינויים"
 
-msgid "Start slid_eshow"
-msgstr "ה_תחלת מצגת"
+msgid "Slid_eshow"
+msgstr "מצג_ת"
 
 msgid "Magnifying _lens"
 msgstr "_עדשת מגדלת"
@@ -3749,6 +3749,9 @@ msgstr "_כלול"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "Start slid_eshow"
+#~ msgstr "ה_תחלת מצגת"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "העתקת העמוד הנוכחי אל לוח גזירים."

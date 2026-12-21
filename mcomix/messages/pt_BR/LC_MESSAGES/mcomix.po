@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -917,8 +917,8 @@ msgstr "Miniaturas"
 msgid "Hide all"
 msgstr "Ocultar tudo"
 
-msgid "Start slideshow"
-msgstr "Iniciar a apresentação"
+msgid "Slideshow"
+msgstr "Apresentação de slides"
 
 msgid "Pause or resume animation"
 msgstr "Pausar ou retomar a animação"
@@ -1660,9 +1660,6 @@ msgstr "Ordenar arquivos e diretórios por:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Ordenar as páginas de um arquivo compactado por:"
-
-msgid "Slideshow"
-msgstr "Apresentação de slides"
 
 msgid "Slideshow delay (in seconds):"
 msgstr "Intervalo da apresentação (em segundos):"
@@ -2483,6 +2480,9 @@ msgstr "_Excluir originais permanentemente"
 msgid "Stop slideshow"
 msgstr "Parar a apresentação"
 
+msgid "Start slideshow"
+msgstr "Iniciar a apresentação"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Página %(pages)s de %(total)d"
@@ -2861,8 +2861,8 @@ msgstr "Livros na ordem da _biblioteca"
 msgid "_Keep transformation"
 msgstr "_Manter transformação"
 
-msgid "Start slid_eshow"
-msgstr "Iniciar a apresentação de _slides"
+msgid "Slid_eshow"
+msgstr "Apresentação de _slides"
 
 msgid "Magnifying _lens"
 msgstr "_Lente de aumento"
@@ -3792,6 +3792,9 @@ msgstr "_Incluir"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
+
+#~ msgid "Start slid_eshow"
+#~ msgstr "Iniciar a apresentação de _slides"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "Copia a página atual para a área de transferência."

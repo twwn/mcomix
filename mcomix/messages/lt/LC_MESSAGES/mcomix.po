@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -923,8 +923,8 @@ msgstr "Miniatiūros"
 msgid "Hide all"
 msgstr "Slėpti viską"
 
-msgid "Start slideshow"
-msgstr "Pradėti skaidrių rodymą"
+msgid "Slideshow"
+msgstr "Skaidrių rodymas"
 
 msgid "Pause or resume animation"
 msgstr "Pristabdyti arba tęsti animaciją"
@@ -1662,9 +1662,6 @@ msgstr "Rikiuoti failus ir aplankus pagal:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Rikiuoti puslapius archyve pagal:"
-
-msgid "Slideshow"
-msgstr "Skaidrių rodymas"
 
 msgid "Slideshow delay (in seconds):"
 msgstr "Skaidrių rodymo delsa (sekundėmis):"
@@ -2480,6 +2477,9 @@ msgstr "_Ištrinti originalus negrįžtamai"
 msgid "Stop slideshow"
 msgstr "Stabdyti skaidrių rodymą"
 
+msgid "Start slideshow"
+msgstr "Pradėti skaidrių rodymą"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Puslapis %(pages)s iš %(total)d"
@@ -2858,8 +2858,8 @@ msgstr "Knygos _bibliotekos tvarka"
 msgid "_Keep transformation"
 msgstr "Iš_laikyti transformaciją"
 
-msgid "Start slid_eshow"
-msgstr "Pradėti _skaidrių rodymą"
+msgid "Slid_eshow"
+msgstr "_Skaidrių rodymas"
 
 msgid "Magnifying _lens"
 msgstr "Didinamasis stik_las"
@@ -3812,6 +3812,9 @@ msgstr "Įt_raukti"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "Start slid_eshow"
+#~ msgstr "Pradėti _skaidrių rodymą"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "Nukopijuoja esamą puslapį į iškarpinę."

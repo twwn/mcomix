@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -147,7 +147,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:75 mcomix/pageselect.py:76 mcomix/ui.py:746
+#: mcomix/bookmark_dialog.py:75 mcomix/pageselect.py:76 mcomix/ui.py:747
 msgid "Page"
 msgstr ""
 
@@ -245,7 +245,7 @@ msgstr ""
 msgid "Please enter a new name for this file."
 msgstr ""
 
-#: mcomix/edit_image_area.py:197 mcomix/ui.py:651
+#: mcomix/edit_image_area.py:197 mcomix/ui.py:652
 msgid "Re_name page…"
 msgstr ""
 
@@ -269,15 +269,15 @@ msgstr ""
 msgid "Select _all"
 msgstr ""
 
-#: mcomix/edit_menus.py:36 mcomix/ui.py:669
+#: mcomix/edit_menus.py:36 mcomix/ui.py:670
 msgid "_Undo"
 msgstr ""
 
-#: mcomix/edit_menus.py:37 mcomix/edit_panel.py:396 mcomix/ui.py:671
+#: mcomix/edit_menus.py:37 mcomix/edit_panel.py:396 mcomix/ui.py:672
 msgid "Undo a_ll"
 msgstr ""
 
-#: mcomix/edit_menus.py:39 mcomix/ui.py:673
+#: mcomix/edit_menus.py:39 mcomix/ui.py:674
 msgid "_Redo"
 msgstr ""
 
@@ -388,7 +388,7 @@ msgid ""
 "each colour band."
 msgstr ""
 
-#: mcomix/enhance_panel.py:175 mcomix/ui.py:789
+#: mcomix/enhance_panel.py:175 mcomix/ui.py:790
 msgid "_Invert image colours"
 msgstr ""
 
@@ -912,7 +912,7 @@ msgstr ""
 #: mcomix/keybindings.py:183 mcomix/keybindings.py:186
 #: mcomix/keybindings.py:195 mcomix/keybindings.py:196
 #: mcomix/keybindings.py:198 mcomix/keybindings.py:199
-#: mcomix/properties_dialog.py:50 mcomix/ui.py:744
+#: mcomix/properties_dialog.py:50 mcomix/ui.py:745
 msgid "Image"
 msgstr ""
 
@@ -1000,13 +1000,13 @@ msgstr ""
 
 #. TRANSLATORS: Go back to the page a jump (Home, End, Go to
 #. page, a thumbnail, a bookmark) left, as a browser goes back.
-#: mcomix/keybindings.py:60 mcomix/ui.py:689
+#: mcomix/keybindings.py:60 mcomix/ui.py:690
 msgid "Back"
 msgstr ""
 
 #. TRANSLATORS: Go again to the page "Back" left, as a browser
 #. goes forward.
-#: mcomix/keybindings.py:61 mcomix/ui.py:692
+#: mcomix/keybindings.py:61 mcomix/ui.py:693
 msgid "Forward"
 msgstr ""
 
@@ -1034,11 +1034,11 @@ msgstr ""
 msgid "Books in library order"
 msgstr ""
 
-#: mcomix/keybindings.py:70 mcomix/ui.py:697
+#: mcomix/keybindings.py:70 mcomix/ui.py:698
 msgid "Next folder"
 msgstr ""
 
-#: mcomix/keybindings.py:71 mcomix/ui.py:698
+#: mcomix/keybindings.py:71 mcomix/ui.py:699
 msgid "Previous folder"
 msgstr ""
 
@@ -1160,7 +1160,7 @@ msgstr ""
 msgid "Continuous mode"
 msgstr ""
 
-#: mcomix/keybindings.py:116 mcomix/ui.py:776
+#: mcomix/keybindings.py:116 mcomix/ui.py:777
 msgid "Invert smart scroll"
 msgstr ""
 
@@ -1168,11 +1168,11 @@ msgstr ""
 msgid "Magnifying lens"
 msgstr ""
 
-#: mcomix/keybindings.py:119 mcomix/ui.py:785
+#: mcomix/keybindings.py:119 mcomix/ui.py:786
 msgid "Stretch small images"
 msgstr ""
 
-#: mcomix/keybindings.py:120 mcomix/ui.py:787
+#: mcomix/keybindings.py:120 mcomix/ui.py:788
 msgid "Crop borders"
 msgstr ""
 
@@ -1197,7 +1197,7 @@ msgid "Manual zoom mode"
 msgstr ""
 
 #: mcomix/keybindings.py:129 mcomix/osd.py:297 mcomix/osd.py:298
-#: mcomix/ui.py:702
+#: mcomix/ui.py:703
 msgid "Leave fullscreen"
 msgstr ""
 
@@ -1249,8 +1249,9 @@ msgstr ""
 msgid "Hide all"
 msgstr ""
 
-#: mcomix/keybindings.py:145 mcomix/slideshow.py:94
-msgid "Start slideshow"
+#: mcomix/keybindings.py:145 mcomix/preferences_dialog.py:466
+#: mcomix/slideshow.py:29
+msgid "Slideshow"
 msgstr ""
 
 #: mcomix/keybindings.py:146
@@ -1269,7 +1270,7 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: mcomix/keybindings.py:155 mcomix/ui.py:645 mcomix/library/book_area.py:505
+#: mcomix/keybindings.py:155 mcomix/ui.py:646 mcomix/library/book_area.py:505
 #: mcomix/library/duplicates_dialog.py:77
 msgid "Delete permanently"
 msgstr ""
@@ -1347,7 +1348,7 @@ msgstr ""
 msgid "Edit archive"
 msgstr ""
 
-#: mcomix/keybindings.py:181 mcomix/ui.py:647 mcomix/ui.py:649
+#: mcomix/keybindings.py:181 mcomix/ui.py:648 mcomix/ui.py:650
 #: mcomix/library/book_area.py:486
 msgid "Open containing folder"
 msgstr ""
@@ -1372,15 +1373,15 @@ msgstr ""
 msgid "Remove bookmark"
 msgstr ""
 
-#: mcomix/keybindings.py:195 mcomix/ui.py:762
+#: mcomix/keybindings.py:195 mcomix/ui.py:763
 msgid "Skip this page"
 msgstr ""
 
-#: mcomix/keybindings.py:196 mcomix/ui.py:764
+#: mcomix/keybindings.py:196 mcomix/ui.py:765
 msgid "Show this page alone"
 msgstr ""
 
-#: mcomix/keybindings.py:197 mcomix/ui.py:766
+#: mcomix/keybindings.py:197 mcomix/ui.py:767
 msgid "Cover in the library"
 msgstr ""
 
@@ -1719,7 +1720,7 @@ msgstr ""
 msgid "! Could not draw the next frame: %s"
 msgstr ""
 
-#: mcomix/pageselect.py:62 mcomix/ui.py:738 mcomix/ui.py:739
+#: mcomix/pageselect.py:62 mcomix/ui.py:739 mcomix/ui.py:740
 msgid "_Go"
 msgstr ""
 
@@ -2130,10 +2131,6 @@ msgstr ""
 msgid "Sort pages inside an archive by:"
 msgstr ""
 
-#: mcomix/preferences_dialog.py:466 mcomix/slideshow.py:29
-msgid "Slideshow"
-msgstr ""
-
 #: mcomix/preferences_dialog.py:468
 msgid "Slideshow delay (in seconds):"
 msgstr ""
@@ -2401,7 +2398,7 @@ msgid ""
 msgstr ""
 
 #: mcomix/preferences_dialog.py:825 mcomix/preferences_dialog.py:1035
-#: mcomix/preferences_dialog.py:1090 mcomix/ui.py:803
+#: mcomix/preferences_dialog.py:1090 mcomix/ui.py:804
 msgid "Never"
 msgstr ""
 
@@ -2504,7 +2501,7 @@ msgid ""
 "about last read pages."
 msgstr ""
 
-#: mcomix/preferences_dialog.py:958 mcomix/ui.py:643
+#: mcomix/preferences_dialog.py:958 mcomix/ui.py:644
 msgid "_Delete"
 msgstr ""
 
@@ -2661,7 +2658,7 @@ msgstr ""
 msgid "Print"
 msgstr ""
 
-#: mcomix/printing.py:309 mcomix/ui.py:718
+#: mcomix/printing.py:309 mcomix/ui.py:719
 msgid "_Print…"
 msgstr ""
 
@@ -3061,6 +3058,10 @@ msgstr ""
 msgid "Stop slideshow"
 msgstr ""
 
+#: mcomix/slideshow.py:94 mcomix/ui.py:624
+msgid "Start slideshow"
+msgstr ""
+
 #: mcomix/status.py:41
 #, python-format
 msgid "Page %(pages)s of %(total)d"
@@ -3282,362 +3283,362 @@ msgstr ""
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr ""
 
-#: mcomix/ui.py:639 mcomix/library/book_area.py:485
+#: mcomix/ui.py:640 mcomix/library/book_area.py:485
 msgid "_Copy"
 msgstr ""
 
-#: mcomix/ui.py:641
+#: mcomix/ui.py:642
 msgid "_Copy page"
 msgstr ""
 
-#: mcomix/ui.py:653
+#: mcomix/ui.py:654
 msgid "Save rotation to _file"
 msgstr ""
 
-#: mcomix/ui.py:655
+#: mcomix/ui.py:656
 msgid "Rename arc_hive…"
 msgstr ""
 
-#: mcomix/ui.py:657 mcomix/library/book_area.py:513
+#: mcomix/ui.py:658 mcomix/library/book_area.py:513
 msgid "Make pages smaller _without loss…"
 msgstr ""
 
-#: mcomix/ui.py:659 mcomix/library/book_area.py:515
+#: mcomix/ui.py:660 mcomix/library/book_area.py:515
 msgid "Shrin_k oversized pages…"
 msgstr ""
 
-#: mcomix/ui.py:661 mcomix/library/book_area.py:517
+#: mcomix/ui.py:662 mcomix/library/book_area.py:517
 msgid "Repack as _ZIP…"
 msgstr ""
 
-#: mcomix/ui.py:663
+#: mcomix/ui.py:664
 msgid "_Delete page"
 msgstr ""
 
-#: mcomix/ui.py:665
+#: mcomix/ui.py:666
 msgid "_Remove bookmark"
 msgstr ""
 
-#: mcomix/ui.py:667
+#: mcomix/ui.py:668
 msgid "Pu_t back pages picked out"
 msgstr ""
 
-#: mcomix/ui.py:675
+#: mcomix/ui.py:676
 msgid "_Next page"
 msgstr ""
 
-#: mcomix/ui.py:676
+#: mcomix/ui.py:677
 msgid "_Previous page"
 msgstr ""
 
-#: mcomix/ui.py:677
+#: mcomix/ui.py:678
 msgid "_First page"
 msgstr ""
 
-#: mcomix/ui.py:678
+#: mcomix/ui.py:679
 msgid "_Last page"
 msgstr ""
 
-#: mcomix/ui.py:679
+#: mcomix/ui.py:680
 msgid "R_andom page"
 msgstr ""
 
-#: mcomix/ui.py:680
+#: mcomix/ui.py:681
 msgid "Page _information"
 msgstr ""
 
-#: mcomix/ui.py:681
+#: mcomix/ui.py:682
 msgid "_Animation"
 msgstr ""
 
-#: mcomix/ui.py:682
+#: mcomix/ui.py:683
 msgid "_Pause or resume"
 msgstr ""
 
-#: mcomix/ui.py:683
+#: mcomix/ui.py:684
 msgid "_Faster"
 msgstr ""
 
-#: mcomix/ui.py:684
+#: mcomix/ui.py:685
 msgid "_Slower"
 msgstr ""
 
-#: mcomix/ui.py:685
+#: mcomix/ui.py:686
 msgid "Random boo_k"
 msgstr ""
 
-#: mcomix/ui.py:686
+#: mcomix/ui.py:687
 msgid "_Go to page…"
 msgstr ""
 
-#: mcomix/ui.py:693
+#: mcomix/ui.py:694
 msgid "Re_fresh"
 msgstr ""
 
-#: mcomix/ui.py:695
+#: mcomix/ui.py:696
 msgid "Next _book"
 msgstr ""
 
-#: mcomix/ui.py:696
+#: mcomix/ui.py:697
 msgid "Previous b_ook"
 msgstr ""
 
-#: mcomix/ui.py:699
+#: mcomix/ui.py:700
 msgid "Zoom _in"
 msgstr ""
 
-#: mcomix/ui.py:700
+#: mcomix/ui.py:701
 msgid "Zoom _out"
 msgstr ""
 
-#: mcomix/ui.py:701
+#: mcomix/ui.py:702
 msgid "_Normal size"
 msgstr ""
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
-#: mcomix/ui.py:706
+#: mcomix/ui.py:707
 msgctxt "File menu"
 msgid "_Close"
 msgstr ""
 
-#: mcomix/ui.py:707
+#: mcomix/ui.py:708
 msgid "_Quit"
 msgstr ""
 
-#: mcomix/ui.py:708
+#: mcomix/ui.py:709
 msgid "Quit and r_esume later"
 msgstr ""
 
-#: mcomix/ui.py:710 mcomix/ui.py:804 mcomix/ui.py:806
+#: mcomix/ui.py:711 mcomix/ui.py:805 mcomix/ui.py:807
 msgid "_Rotate 90° clockwise"
 msgstr ""
 
-#: mcomix/ui.py:711
+#: mcomix/ui.py:712
 msgid "Rotate _180°"
 msgstr ""
 
-#: mcomix/ui.py:712 mcomix/ui.py:805 mcomix/ui.py:807
+#: mcomix/ui.py:713 mcomix/ui.py:806 mcomix/ui.py:808
 msgid "Rotat_e 90° anticlockwise"
 msgstr ""
 
-#: mcomix/ui.py:713
+#: mcomix/ui.py:714
 msgid "Fli_p horizontally"
 msgstr ""
 
-#: mcomix/ui.py:714
+#: mcomix/ui.py:715
 msgid "Flip _vertically"
 msgstr ""
 
-#: mcomix/ui.py:715
+#: mcomix/ui.py:716
 msgctxt "File menu"
 msgid "_Save"
 msgstr ""
 
-#: mcomix/ui.py:717 mcomix/ui.py:719
+#: mcomix/ui.py:718 mcomix/ui.py:720
 msgid "Save page _as…"
 msgstr ""
 
-#: mcomix/ui.py:721
+#: mcomix/ui.py:722
 msgid "_Zoom"
 msgstr ""
 
-#: mcomix/ui.py:722
+#: mcomix/ui.py:723
 msgid "_Recent"
 msgstr ""
 
-#: mcomix/ui.py:723 mcomix/ui.py:724
+#: mcomix/ui.py:724 mcomix/ui.py:725
 msgid "_Bookmarks"
 msgstr ""
 
-#: mcomix/ui.py:725
+#: mcomix/ui.py:726
 msgid "T_oolbars"
 msgstr ""
 
-#: mcomix/ui.py:728
+#: mcomix/ui.py:729
 msgid "Statusbar _fields"
 msgstr ""
 
-#: mcomix/ui.py:729
+#: mcomix/ui.py:730
 msgid "_Edit"
 msgstr ""
 
-#: mcomix/ui.py:730 mcomix/ui.py:731
+#: mcomix/ui.py:731 mcomix/ui.py:732
 msgid "Open _with"
 msgstr ""
 
-#: mcomix/ui.py:733
+#: mcomix/ui.py:734
 msgid "Mo_ve to"
 msgstr ""
 
-#: mcomix/ui.py:734
+#: mcomix/ui.py:735
 msgid "_Move to"
 msgstr ""
 
-#: mcomix/ui.py:735
+#: mcomix/ui.py:736
 msgid "_File"
 msgstr ""
 
-#: mcomix/ui.py:736 mcomix/ui.py:737
+#: mcomix/ui.py:737 mcomix/ui.py:738
 msgid "_View"
 msgstr ""
 
-#: mcomix/ui.py:740
+#: mcomix/ui.py:741
 msgid "_Image"
 msgstr ""
 
-#: mcomix/ui.py:749 mcomix/library/book_area.py:621
+#: mcomix/ui.py:750 mcomix/library/book_area.py:621
 msgid "Free up space"
 msgstr ""
 
-#: mcomix/ui.py:750
+#: mcomix/ui.py:751
 msgid "_Help"
 msgstr ""
 
-#: mcomix/ui.py:751
+#: mcomix/ui.py:752
 msgid "_Manual"
 msgstr ""
 
-#: mcomix/ui.py:753
+#: mcomix/ui.py:754
 msgid "_Auto-rotate image"
 msgstr ""
 
-#: mcomix/ui.py:754
+#: mcomix/ui.py:755
 msgid "…when width exceeds height"
 msgstr ""
 
-#: mcomix/ui.py:755
+#: mcomix/ui.py:756
 msgid "…when height exceeds width"
 msgstr ""
 
-#: mcomix/ui.py:759
+#: mcomix/ui.py:760
 msgid "_Fullscreen"
 msgstr ""
 
-#: mcomix/ui.py:760
+#: mcomix/ui.py:761
 msgid "_Double page mode"
 msgstr ""
 
-#: mcomix/ui.py:761
+#: mcomix/ui.py:762
 msgid "_Title page alone"
 msgstr ""
 
-#: mcomix/ui.py:768
+#: mcomix/ui.py:769
 msgid "_Toolbar"
 msgstr ""
 
-#: mcomix/ui.py:769
+#: mcomix/ui.py:770
 msgid "_Menubar"
 msgstr ""
 
-#: mcomix/ui.py:770
+#: mcomix/ui.py:771
 msgid "St_atusbar"
 msgstr ""
 
-#: mcomix/ui.py:771
+#: mcomix/ui.py:772
 msgid "S_crollbars"
 msgstr ""
 
-#: mcomix/ui.py:772
+#: mcomix/ui.py:773
 msgid "Th_umbnails"
 msgstr ""
 
-#: mcomix/ui.py:773
+#: mcomix/ui.py:774
 msgid "H_ide all"
 msgstr ""
 
-#: mcomix/ui.py:774
+#: mcomix/ui.py:775
 msgid "_Manga mode"
 msgstr ""
 
-#: mcomix/ui.py:775
+#: mcomix/ui.py:776
 msgid "_Continuous mode"
 msgstr ""
 
-#: mcomix/ui.py:777
+#: mcomix/ui.py:778
 msgid "_Shuffle books"
 msgstr ""
 
-#: mcomix/ui.py:779
+#: mcomix/ui.py:780
 msgid "Books in library o_rder"
 msgstr ""
 
-#: mcomix/ui.py:781
+#: mcomix/ui.py:782
 msgid "_Keep transformation"
 msgstr ""
 
-#: mcomix/ui.py:783
-msgid "Start slid_eshow"
+#: mcomix/ui.py:784
+msgid "Slid_eshow"
 msgstr ""
 
-#: mcomix/ui.py:784
+#: mcomix/ui.py:785
 msgid "Magnifying _lens"
 msgstr ""
 
-#: mcomix/ui.py:794
+#: mcomix/ui.py:795
 msgid "_Best fit mode"
 msgstr ""
 
-#: mcomix/ui.py:795
+#: mcomix/ui.py:796
 msgid "Fit _width mode"
 msgstr ""
 
-#: mcomix/ui.py:796
+#: mcomix/ui.py:797
 msgid "Fit _height mode"
 msgstr ""
 
-#: mcomix/ui.py:797
+#: mcomix/ui.py:798
 msgid "Fit _size mode"
 msgstr ""
 
-#: mcomix/ui.py:798
+#: mcomix/ui.py:799
 msgid "M_anual zoom mode"
 msgstr ""
 
-#: mcomix/ui.py:811
+#: mcomix/ui.py:812
 msgid "A_bout"
 msgstr ""
 
-#: mcomix/ui.py:814
+#: mcomix/ui.py:815
 msgid "Co_mments"
 msgstr ""
 
-#: mcomix/ui.py:817
+#: mcomix/ui.py:818
 msgid "Proper_ties"
 msgstr ""
 
-#: mcomix/ui.py:820
+#: mcomix/ui.py:821
 msgid "_Preferences"
 msgstr ""
 
-#: mcomix/ui.py:821
+#: mcomix/ui.py:822
 msgid "_Keyboard shortcuts"
 msgstr ""
 
-#: mcomix/ui.py:826
+#: mcomix/ui.py:827
 msgid "_Open…"
 msgstr ""
 
-#: mcomix/ui.py:832
+#: mcomix/ui.py:833
 msgid "_Edit archive"
 msgstr ""
 
-#: mcomix/ui.py:834
+#: mcomix/ui.py:835
 msgid "Enha_nce image"
 msgstr ""
 
-#: mcomix/ui.py:836
+#: mcomix/ui.py:837
 msgid "_Library"
 msgstr ""
 
 #. TRANSLATORS: A tool button's tooltip: what the button does,
 #. and the key that does it too, such as "Next page (Page Down)".
-#: mcomix/ui.py:924
+#: mcomix/ui.py:925
 #, python-format
 msgid "%(action)s (%(key)s)"
 msgstr ""
 
-#: mcomix/ui.py:1008
+#: mcomix/ui.py:1009
 #, python-format
 msgid "Could not open the manual: %s"
 msgstr ""

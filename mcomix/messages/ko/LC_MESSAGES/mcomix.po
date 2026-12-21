@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -894,8 +894,8 @@ msgstr "썸네일(미리보기)"
 msgid "Hide all"
 msgstr "모두 숨김(I)"
 
-msgid "Start slideshow"
-msgstr "슬라이드쇼 시작"
+msgid "Slideshow"
+msgstr "슬라이드쇼"
 
 msgid "Pause or resume animation"
 msgstr "애니메이션 일시 정지 또는 다시 재생"
@@ -1622,9 +1622,6 @@ msgstr "파일과 디렉토리를 다음에 따라 정렬:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "압축파일 안의 페이지 정렬방식:"
-
-msgid "Slideshow"
-msgstr "슬라이드쇼"
 
 msgid "Slideshow delay (in seconds):"
 msgstr "슬라이드쇼 지연시간(초)"
@@ -2418,6 +2415,9 @@ msgstr "원본을 영구히 삭제(_D)"
 msgid "Stop slideshow"
 msgstr "슬라이드쇼"
 
+msgid "Start slideshow"
+msgstr "슬라이드쇼 시작"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "%(total)d페이지 중 %(pages)s페이지"
@@ -2796,8 +2796,8 @@ msgstr "라이브러리 순서로 책 열기(_R)"
 msgid "_Keep transformation"
 msgstr "회전 상태 유지(_K)"
 
-msgid "Start slid_eshow"
-msgstr "슬라이드쇼 실행(_C)"
+msgid "Slid_eshow"
+msgstr "슬라이드쇼(_C)"
 
 msgid "Magnifying _lens"
 msgstr "돋보기(_L)"
@@ -3684,6 +3684,9 @@ msgstr "포함(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "새 책을 모음집에 자동으로 추가(_O)"
+
+#~ msgid "Start slid_eshow"
+#~ msgstr "슬라이드쇼 실행(_C)"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "현재 페이지를 클립보드에 복사."

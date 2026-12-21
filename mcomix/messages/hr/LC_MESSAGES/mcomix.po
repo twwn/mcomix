@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -1095,8 +1095,8 @@ msgstr "Sakrij sve"
 
 #
 # File: src/preferences.py, line: 279
-msgid "Start slideshow"
-msgstr "Pokreni prezentaciju"
+msgid "Slideshow"
+msgstr "Prezentacija"
 
 msgid "Pause or resume animation"
 msgstr "Pauziraj ili nastavi animaciju"
@@ -1925,11 +1925,6 @@ msgstr "Razvrstaj datoteke i direktorije prema:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Razvrstaj stranice u arhivi prema:"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Slideshow"
-msgstr "Prezentacija"
 
 #
 # File: src/preferences.py, line: 280
@@ -2800,6 +2795,11 @@ msgstr "_Obriši izvornike trajno"
 msgid "Stop slideshow"
 msgstr "Zaustavi prezentaciju"
 
+#
+# File: src/preferences.py, line: 279
+msgid "Start slideshow"
+msgstr "Pokreni prezentaciju"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Stranica %(pages)s od %(total)d"
@@ -3291,10 +3291,8 @@ msgstr "Knjige redoslijedom _biblioteke"
 msgid "_Keep transformation"
 msgstr "_Zadrži transformaciju"
 
-#
-# File: src/ui.py, line: 95
-msgid "Start slid_eshow"
-msgstr "P_okreni prezentaciju"
+msgid "Slid_eshow"
+msgstr "Prezentacij_a"
 
 #
 # File: src/ui.py, line: 97
@@ -4323,6 +4321,11 @@ msgstr "U_ključi"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#
+# File: src/ui.py, line: 95
+#~ msgid "Start slid_eshow"
+#~ msgstr "P_okreni prezentaciju"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "Kopira trenutnu stranicu u međuspremnik."

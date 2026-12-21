@@ -106,6 +106,8 @@ class SlideshowTest(MComixTest):
         self.assertTrue(self.action.get_active())
 
     def test_starting_and_stopping_says_so_on_the_button_and_in_the_title(self):
+        self.assertEqual(('media-playback-start-symbolic', 'Start slideshow'),
+                         self._button())
         self.action.set_active(True)
         self.assertTrue(self.slideshow.is_running())
         self.assertEqual(('media-playback-stop-symbolic', 'Stop slideshow'),

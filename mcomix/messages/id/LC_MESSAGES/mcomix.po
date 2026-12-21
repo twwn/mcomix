@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -1083,8 +1083,8 @@ msgstr "Sembunyikan semua"
 
 #
 # File: src/preferences.py, line: 279
-msgid "Start slideshow"
-msgstr "Mulai presentasi"
+msgid "Slideshow"
+msgstr "Presentasi"
 
 msgid "Pause or resume animation"
 msgstr "Jeda atau lanjutkan animasi"
@@ -1919,11 +1919,6 @@ msgstr "Urutkan berkas dan direktori menurut:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Urutkan halaman di dalam arsip menurut:"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Slideshow"
-msgstr "Presentasi"
 
 #
 # File: src/preferences.py, line: 280
@@ -2781,6 +2776,11 @@ msgstr "_Hapus Aslinya Secara Permanen"
 msgid "Stop slideshow"
 msgstr "Hentikan presentasi"
 
+#
+# File: src/preferences.py, line: 279
+msgid "Start slideshow"
+msgstr "Mulai presentasi"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Halaman %(pages)s dari %(total)d"
@@ -3272,10 +3272,8 @@ msgstr "Buku menurut u_rutan perpustakaan"
 msgid "_Keep transformation"
 msgstr "_Jaga transformasi"
 
-#
-# File: src/ui.py, line: 95
-msgid "Start slid_eshow"
-msgstr "Mulai _presentasi"
+msgid "Slid_eshow"
+msgstr "_Presentasi"
 
 #
 # File: src/ui.py, line: 97
@@ -4243,6 +4241,11 @@ msgstr "_Sertakan"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#
+# File: src/ui.py, line: 95
+#~ msgid "Start slid_eshow"
+#~ msgstr "Mulai _presentasi"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "Menyalin halaman saat ini ke papan klip."

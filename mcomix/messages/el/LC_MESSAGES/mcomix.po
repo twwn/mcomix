@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:53+0100\n"
+"POT-Creation-Date: 2026-12-21 00:59+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -1074,8 +1074,8 @@ msgstr "Απόκρυψη όλων"
 
 #
 # File: src/preferences.py, line: 279
-msgid "Start slideshow"
-msgstr "Έναρξη προβολής εναλλαγής"
+msgid "Slideshow"
+msgstr "Προβολή εναλλαγής εικόνων"
 
 msgid "Pause or resume animation"
 msgstr "Παύση ή συνέχιση κινούμενης εικόνας"
@@ -1879,11 +1879,6 @@ msgstr "Ταξινόμηση αρχείων και καταλόγων κατά:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Ταξινόμηση σελίδων μέσα σε αρχείο κατά:"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Slideshow"
-msgstr "Προβολή εναλλαγής εικόνων"
 
 #
 msgid "Slideshow delay (in seconds):"
@@ -2754,6 +2749,11 @@ msgstr "Οριστική _διαγραφή των πρωτοτύπων"
 msgid "Stop slideshow"
 msgstr "Διακοπή προβολής εναλλαγής"
 
+#
+# File: src/preferences.py, line: 279
+msgid "Start slideshow"
+msgstr "Έναρξη προβολής εναλλαγής"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Σελίδα %(pages)s από %(total)d"
@@ -3244,10 +3244,8 @@ msgstr "Βιβλία με τη σει_ρά της βιβλιοθήκης"
 msgid "_Keep transformation"
 msgstr "_Διατήρηση μετατροπής"
 
-#
-# File: src/preferences.py, line: 279
-msgid "Start slid_eshow"
-msgstr "_Έναρξη προβολής εναλλαγής"
+msgid "Slid_eshow"
+msgstr "Προβολή _εναλλαγής εικόνων"
 
 #
 # File: src/ui.py, line: 97
@@ -4260,6 +4258,11 @@ msgstr "Συ_μπερίληψη"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#
+# File: src/preferences.py, line: 279
+#~ msgid "Start slid_eshow"
+#~ msgstr "_Έναρξη προβολής εναλλαγής"
 
 #~ msgid "Copies the current page to clipboard."
 #~ msgstr "Αντιγράφει την τρέχουσα σελίδα στο πρόχειρο."

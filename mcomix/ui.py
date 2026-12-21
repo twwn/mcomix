@@ -619,8 +619,9 @@ class MainUI:
         #: The tool bar's buttons, by the name of their action.
         self._tool_buttons: dict[str, Gtk.Button] = {}
         #: What a tool button says other than its action's name: the
-        #: slideshow's says whether it starts or stops one.
-        self._tool_texts: dict[str, str] = {}
+        #: slideshow's says whether it starts or stops one, where its
+        #: menu item, a tick, is "Slideshow".
+        self._tool_texts: dict[str, str] = {'slideshow': _('Start slideshow')}
         #: Whether the right-click menu's model is the one the keys
         #: shown now would build.
         self._popup_built = False
@@ -780,7 +781,7 @@ class MainUI:
                    window.change_library_order),
             _Entry('keep_transformation', None, _('_Keep transformation'),
                    window.change_keep_transformation),
-            _Entry('slideshow', 'media-playback-start-symbolic', _('Start slid_eshow'), window.slideshow.toggle),
+            _Entry('slideshow', 'media-playback-start-symbolic', _('Slid_eshow'), window.slideshow.toggle),
             _Entry('lens', 'mcomix-lens-symbolic', _('Magnifying _lens'), window.lens.toggle),
             _Entry('stretch', None, _('Stretch small images'),
                    window.change_stretch),
