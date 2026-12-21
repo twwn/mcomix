@@ -594,8 +594,22 @@ class FileChooserTest(MainWindowOpenTest):
         self.assertEqual(
             [], glob.glob(os.path.join(tempfile.gettempdir(), 'mcomix_*')))
 
+    def _selection_left_out(self):
+        """Have the dialog preview only what the test sets, as a change
+        of selection does.  The browser says its selection changed when
+        the folder's listing comes in late, or a file comes into it; the
+        dialog then previewed the nothing selected there, and dropped
+        the preview the test waited for."""
+        dialog = self.dialog
+        patcher = unittest.mock.patch.object(
+            dialog.browser, 'get_selected_paths',
+            lambda: [dialog._previewed] if dialog._previewed else [])
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_choosing_a_folder_after_a_file_clears_the_preview(self):
         """Driven through what a change of selection calls."""
+        self._selection_left_out()
         self.dialog._previewed = get_testfile_path('images', 'blue.png')
         self.dialog._update_preview()
         self.assertTrue(wait_for(
@@ -618,6 +632,7 @@ class FileChooserTest(MainWindowOpenTest):
                     os.path.join(folder, '1.jpg'))
         shutil.copy(get_testfile_path('images', 'blue.png'),
                     os.path.join(folder, '2.png'))
+        self._selection_left_out()
         self.dialog._previewed = folder
         self.dialog._update_preview()
         self.assertTrue(wait_for(
