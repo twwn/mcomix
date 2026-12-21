@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:32+0100\n"
+"POT-Creation-Date: 2026-12-21 01:37+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -413,11 +413,8 @@ msgstr "キャンセル(_C)"
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! アーカイブファイル %(archivefile)s を保存できませんでした: %(error)s"
 
-msgid "The new archive could not be saved!"
-msgstr "新しいアーカイブファイルが保存できませんでした!"
-
-msgid "The original files have not been removed."
-msgstr "元のファイルは削除されません。"
+msgid "The open book keeps its changes."
+msgstr "開いている本の変更はそのまま残ります。"
 
 #, python-format
 msgid "Saved as %s"
@@ -3734,6 +3731,12 @@ msgstr "含める(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "ライブラリーを初めて表示したとき新しい本を探す(_L)"
+
+#~ msgid "The new archive could not be saved!"
+#~ msgstr "新しいアーカイブファイルが保存できませんでした!"
+
+#~ msgid "The original files have not been removed."
+#~ msgstr "元のファイルは削除されません。"
 
 #~ msgid "Show sidebar"
 #~ msgstr "サイドバーを表示"

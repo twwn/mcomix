@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:32+0100\n"
+"POT-Creation-Date: 2026-12-21 01:37+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -468,15 +468,8 @@ msgstr "_انصراف"
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! ذخیرهٔ بایگانی %(archivefile)s ممکن نشد: %(error)s"
 
-#
-# File: src/edit.py, line: 99
-msgid "The new archive could not be saved!"
-msgstr "ذخیرهٔ بایگانی جدید ممکن نشد!"
-
-#
-# File: src/edit.py, line: 101
-msgid "The original files have not been removed."
-msgstr "پرونده‌های اصلی برداشته نشده‌اند."
+msgid "The open book keeps its changes."
+msgstr "کتاب باز تغییراتش را نگه می‌دارد."
 
 #, python-format
 msgid "Saved as %s"
@@ -4178,6 +4171,16 @@ msgstr "شامل _کردن"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نمایش کتاب‌خانه"
+
+#
+# File: src/edit.py, line: 99
+#~ msgid "The new archive could not be saved!"
+#~ msgstr "ذخیرهٔ بایگانی جدید ممکن نشد!"
+
+#
+# File: src/edit.py, line: 101
+#~ msgid "The original files have not been removed."
+#~ msgstr "پرونده‌های اصلی برداشته نشده‌اند."
 
 #~ msgid "Show sidebar"
 #~ msgstr "نمایش نوار کناری"

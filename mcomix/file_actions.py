@@ -1366,10 +1366,17 @@ class FileActions:
         log.error(_('! Could not save the archive %(archivefile)s: '
                     '%(error)s'),
                   {'archivefile': target, 'error': error})
+        # Where, and why: the dialog said neither, and that "the
+        # original files have not been removed", which reads as nothing
+        # after a Save As elsewhere.  What holds whatever went wrong is
+        # that the pages in the window are still the edited ones.
         dialog = message_dialog.MessageDialog(
             self._window, buttons=Gtk.ButtonsType.CLOSE)
-        dialog.set_text(_("The new archive could not be saved!"),
-                        _("The original files have not been removed."))
+        dialog.set_text(_('Could not save "%(file)s" to "%(directory)s"')
+                        % {'file': os.path.basename(target),
+                           'directory': os.path.dirname(target)},
+                        '%s\n\n%s' % (error.strerror or str(error),
+                                       _('The open book keeps its changes.')))
         dialog.run_async(lambda response: None)
 
     def book_written(self, path: str, written: "Mapping[str, str]",

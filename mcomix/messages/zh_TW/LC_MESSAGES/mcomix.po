@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:32+0100\n"
+"POT-Creation-Date: 2026-12-21 01:37+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -408,11 +408,8 @@ msgstr "取消(_C)"
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "！ 無法儲存壓縮檔 %(archivefile)s：%(error)s"
 
-msgid "The new archive could not be saved!"
-msgstr "無法儲存新壓縮檔！"
-
-msgid "The original files have not been removed."
-msgstr "原始檔案沒有被移除。"
+msgid "The open book keeps its changes."
+msgstr "開啟的書仍保留其變更。"
 
 #, python-format
 msgid "Saved as %s"
@@ -3621,6 +3618,12 @@ msgstr "納入(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次顯示書庫時尋找新書(_L)"
+
+#~ msgid "The new archive could not be saved!"
+#~ msgstr "無法儲存新壓縮檔！"
+
+#~ msgid "The original files have not been removed."
+#~ msgstr "原始檔案沒有被移除。"
 
 #~ msgid "Show sidebar"
 #~ msgstr "顯示側邊欄"

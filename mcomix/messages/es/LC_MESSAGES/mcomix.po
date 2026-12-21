@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:32+0100\n"
+"POT-Creation-Date: 2026-12-21 01:37+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -496,15 +496,8 @@ msgstr "Ca_ncelar"
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! No se pudo guardar el archivador %(archivefile)s: %(error)s"
 
-#
-# File: src/edit.py, line: 99
-msgid "The new archive could not be saved!"
-msgstr "¡El archivador nuevo no se ha podido guardar!"
-
-#
-# File: src/edit.py, line: 101
-msgid "The original files have not been removed."
-msgstr "Los archivos originales no se han eliminado."
+msgid "The open book keeps its changes."
+msgstr "El libro abierto conserva sus cambios."
 
 #, python-format
 msgid "Saved as %s"
@@ -4303,6 +4296,16 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Buscar libros nuevos la primera vez que se muestra la biblioteca"
+
+#
+# File: src/edit.py, line: 99
+#~ msgid "The new archive could not be saved!"
+#~ msgstr "¡El archivador nuevo no se ha podido guardar!"
+
+#
+# File: src/edit.py, line: 101
+#~ msgid "The original files have not been removed."
+#~ msgstr "Los archivos originales no se han eliminado."
 
 #~ msgid "Show sidebar"
 #~ msgstr "Mostrar barra lateral"

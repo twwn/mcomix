@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:32+0100\n"
+"POT-Creation-Date: 2026-12-21 01:37+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -424,11 +424,8 @@ msgstr "Ca_ncelar"
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Não foi possível salvar o arquivo %(archivefile)s: %(error)s"
 
-msgid "The new archive could not be saved!"
-msgstr "O novo arquivo não pôde ser gravado!"
-
-msgid "The original files have not been removed."
-msgstr "Os arquivos originais não foram removidos."
+msgid "The open book keeps its changes."
+msgstr "O livro aberto mantém suas alterações."
 
 #, python-format
 msgid "Saved as %s"
@@ -3808,6 +3805,12 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Procurar novos livros na primeira vez que a biblioteca for exibida"
+
+#~ msgid "The new archive could not be saved!"
+#~ msgstr "O novo arquivo não pôde ser gravado!"
+
+#~ msgid "The original files have not been removed."
+#~ msgstr "Os arquivos originais não foram removidos."
 
 #~ msgid "Show sidebar"
 #~ msgstr "Mostrar barra lateral"

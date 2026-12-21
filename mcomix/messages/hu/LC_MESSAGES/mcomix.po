@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:32+0100\n"
+"POT-Creation-Date: 2026-12-21 01:37+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -422,11 +422,8 @@ msgstr "Mé_gse"
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Nem sikerült menteni a(z) %(archivefile)s archívumot: %(error)s"
 
-msgid "The new archive could not be saved!"
-msgstr "Nem lehet elmenteni az új arhívumot!"
-
-msgid "The original files have not been removed."
-msgstr "Az eredeti fájlok megmaradtak."
+msgid "The open book keeps its changes."
+msgstr "A megnyitott könyv megtartja a módosításait."
 
 #, python-format
 msgid "Saved as %s"
@@ -3820,6 +3817,12 @@ msgstr "_Visszavétel"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Új könyvek keresése a könyvtár első megjelenítésekor"
+
+#~ msgid "The new archive could not be saved!"
+#~ msgstr "Nem lehet elmenteni az új arhívumot!"
+
+#~ msgid "The original files have not been removed."
+#~ msgstr "Az eredeti fájlok megmaradtak."
 
 #~ msgid "Show sidebar"
 #~ msgstr "Oldalsáv megjelenítése"

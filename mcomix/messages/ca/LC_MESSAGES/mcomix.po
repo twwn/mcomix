@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:32+0100\n"
+"POT-Creation-Date: 2026-12-21 01:37+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -484,15 +484,8 @@ msgstr "_Cancel·la"
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! No s'ha pogut desar l'arxiu %(archivefile)s: %(error)s"
 
-#
-# File: src/edit.py, line: 99
-msgid "The new archive could not be saved!"
-msgstr "No s'ha pogut desar l'arxiu nou!"
-
-#
-# File: src/edit.py, line: 101
-msgid "The original files have not been removed."
-msgstr "No s'han eliminat els fitxers originals."
+msgid "The open book keeps its changes."
+msgstr "El llibre obert conserva els canvis."
 
 #, python-format
 msgid "Saved as %s"
@@ -4308,6 +4301,16 @@ msgstr "_Inclou"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
+
+#
+# File: src/edit.py, line: 99
+#~ msgid "The new archive could not be saved!"
+#~ msgstr "No s'ha pogut desar l'arxiu nou!"
+
+#
+# File: src/edit.py, line: 101
+#~ msgid "The original files have not been removed."
+#~ msgstr "No s'han eliminat els fitxers originals."
 
 #~ msgid "Show sidebar"
 #~ msgstr "Mostra la barra lateral"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:32+0100\n"
+"POT-Creation-Date: 2026-12-21 01:37+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -501,15 +501,8 @@ msgstr "О_тменить"
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Не удалось сохранить архив %(archivefile)s: %(error)s"
 
-#
-# File: src/edit.py, line: 99
-msgid "The new archive could not be saved!"
-msgstr "Новый архив не может быть сохранён!"
-
-#
-# File: src/edit.py, line: 101
-msgid "The original files have not been removed."
-msgstr "Оригинальные файлы не были удалены."
+msgid "The open book keeps its changes."
+msgstr "Открытая книга сохраняет свои изменения."
 
 #
 # File: src/library.py, line: 832
@@ -4382,6 +4375,16 @@ msgstr "_Включить"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Находить новые книги при первом показе библиотеки"
+
+#
+# File: src/edit.py, line: 99
+#~ msgid "The new archive could not be saved!"
+#~ msgstr "Новый архив не может быть сохранён!"
+
+#
+# File: src/edit.py, line: 101
+#~ msgid "The original files have not been removed."
+#~ msgstr "Оригинальные файлы не были удалены."
 
 #~ msgid "Show sidebar"
 #~ msgstr "Показать боковую панель"

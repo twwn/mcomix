@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:32+0100\n"
+"POT-Creation-Date: 2026-12-21 01:37+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -416,12 +416,8 @@ msgstr "בי_טול"
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! לא ניתן היה לשמור את הארכיון %(archivefile)s: %(error)s"
 
-# מאחר ונרשם שמירה (saved) בנטיה לעבר, יש הכרח לציין את המילה "היה" (לשמור) בהתאמה
-msgid "The new archive could not be saved!"
-msgstr "לא ניתן היה לשמור את הארכיון החדש!"
-
-msgid "The original files have not been removed."
-msgstr "הקבצים הנוכחיים לא הוסרו."
+msgid "The open book keeps its changes."
+msgstr "הספר הפתוח שומר על השינויים שלו."
 
 #, python-format
 msgid "Saved as %s"
@@ -3764,6 +3760,13 @@ msgstr "_כלול"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
+
+# מאחר ונרשם שמירה (saved) בנטיה לעבר, יש הכרח לציין את המילה "היה" (לשמור) בהתאמה
+#~ msgid "The new archive could not be saved!"
+#~ msgstr "לא ניתן היה לשמור את הארכיון החדש!"
+
+#~ msgid "The original files have not been removed."
+#~ msgstr "הקבצים הנוכחיים לא הוסרו."
 
 #~ msgid "Show sidebar"
 #~ msgstr "הצגת סרגל הצד"

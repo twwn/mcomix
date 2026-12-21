@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:32+0100\n"
+"POT-Creation-Date: 2026-12-21 01:37+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -474,15 +474,8 @@ msgstr "_Ακύρωση"
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Δεν ήταν δυνατή η αποθήκευση του αρχείου %(archivefile)s: %(error)s"
 
-#
-# File: src/edit.py, line: 99
-msgid "The new archive could not be saved!"
-msgstr "Δεν ήταν δυνατή η αποθήκευση του νέου αρχείου!"
-
-#
-# File: src/edit.py, line: 101
-msgid "The original files have not been removed."
-msgstr "Τα αρχικά αρχεία δεν αφαιρέθηκαν."
+msgid "The open book keeps its changes."
+msgstr "Το ανοιχτό βιβλίο διατηρεί τις αλλαγές του."
 
 #, python-format
 msgid "Saved as %s"
@@ -4270,6 +4263,16 @@ msgstr "Συ_μπερίληψη"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
+
+#
+# File: src/edit.py, line: 99
+#~ msgid "The new archive could not be saved!"
+#~ msgstr "Δεν ήταν δυνατή η αποθήκευση του νέου αρχείου!"
+
+#
+# File: src/edit.py, line: 101
+#~ msgid "The original files have not been removed."
+#~ msgstr "Τα αρχικά αρχεία δεν αφαιρέθηκαν."
 
 #~ msgid "Show sidebar"
 #~ msgstr "Εμφάνιση πλευρικής στήλης"

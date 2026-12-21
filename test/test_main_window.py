@@ -3318,7 +3318,9 @@ class MainWindowTest(MComixTest):
 
     def test_a_save_that_fails_says_so_and_leaves_the_book(self):
         """The one failure save_archive() answers: the reader is told,
-        in a dialog of its own, that the original is still there."""
+        in a dialog of its own, where it went wrong and why, and that
+        the open book still holds the changes.  It used to say neither
+        where nor why."""
         self._ready()
         path = self.window.filehandler.get_path_to_base()
         with open(path, 'rb') as book:
@@ -3331,8 +3333,12 @@ class MainWindowTest(MComixTest):
         notices = visible_prompts()
         try:
             self.assertEqual(1, len(notices))
-            self.assertEqual('The new archive could not be saved!',
-                             notices[0]._primary.get_text())
+            self.assertEqual('Could not save "%s" to "%s"' % (
+                os.path.basename(path), os.path.dirname(path)),
+                notices[0]._primary.get_text())
+            self.assertEqual('No space left on device\n\n'
+                             'The open book keeps its changes.',
+                             notices[0]._secondary.get_text())
         finally:
             for notice in notices:
                 notice.destroy()

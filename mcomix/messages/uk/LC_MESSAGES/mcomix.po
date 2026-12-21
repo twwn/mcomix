@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:32+0100\n"
+"POT-Creation-Date: 2026-12-21 01:37+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -424,11 +424,8 @@ msgstr "_Скасувати"
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Не вдалося зберегти архів %(archivefile)s: %(error)s"
 
-msgid "The new archive could not be saved!"
-msgstr "Не можу зберегти новий архів!"
-
-msgid "The original files have not been removed."
-msgstr "Оригінальні файли не були видалені."
+msgid "The open book keeps its changes."
+msgstr "Відкрита книга зберігає свої зміни."
 
 #, python-format
 msgid "Saved as %s"
@@ -3836,6 +3833,12 @@ msgstr "_Урахувати"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Знаходити нові книжки при першому показі бібліотеки"
+
+#~ msgid "The new archive could not be saved!"
+#~ msgstr "Не можу зберегти новий архів!"
+
+#~ msgid "The original files have not been removed."
+#~ msgstr "Оригінальні файли не були видалені."
 
 #~ msgid "Show sidebar"
 #~ msgstr "Показати бічну панель"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:32+0100\n"
+"POT-Creation-Date: 2026-12-21 01:37+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -426,11 +426,8 @@ msgstr "_Annuler"
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Impossible d'enregistrer l'archive %(archivefile)s : %(error)s"
 
-msgid "The new archive could not be saved!"
-msgstr "Impossible d'enregistrer la nouvelle archive !"
-
-msgid "The original files have not been removed."
-msgstr "Les fichiers originaux n'ont pas été supprimés."
+msgid "The open book keeps its changes."
+msgstr "Le livre ouvert conserve ses modifications."
 
 #, python-format
 msgid "Saved as %s"
@@ -3865,6 +3862,12 @@ msgstr "_Inclure"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Chercher les nouveaux livres au premier affichage de la bibliothèque"
+
+#~ msgid "The new archive could not be saved!"
+#~ msgstr "Impossible d'enregistrer la nouvelle archive !"
+
+#~ msgid "The original files have not been removed."
+#~ msgstr "Les fichiers originaux n'ont pas été supprimés."
 
 #~ msgid "Show sidebar"
 #~ msgstr "Afficher le panneau latéral"
