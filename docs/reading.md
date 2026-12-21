@@ -12,6 +12,8 @@ This page covers the window, opening books, moving through them, and how pages a
 The menu bar and toolbar are at the top, page thumbnails on the left, the page in the middle and the status bar at the bottom.
 
 - In a narrow window the toolbar leaves out its least used buttons, the magnifying lens first.
+  - Previous book and Next book go together, and so do First page and Last page.
+  - Buttons greyed for as long as the library or the archive editor is shown, or the pages are read as a strip, go before the others.
 - Previous page and Next page always stay, and every button is also in the menu bar and the page's right-click menu.
 
 ### Bars

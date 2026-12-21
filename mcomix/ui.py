@@ -453,12 +453,19 @@ _TOOLBAR = ('library', None,
 
 #: The tool bar's buttons in the order a narrow window hides them, the
 #: least used first; Previous page and Next page, not here, stay.  Each
-#: has its key and its place in the menu bar besides.
+#: has its key and its place in the menu bar besides.  The two halves of
+#: a pair go together: Next book without Previous book, or Last page
+#: without First page, read as a row cut short.
 _TOOLBAR_GIVES_UP = (
-    'lens', 'fit_manual_mode', 'slideshow', 'fit_size_mode',
-    'fit_height_mode', 'continuous_mode', 'manga_mode', 'previous_archive',
-    'next_archive', 'go_to', 'first_page', 'last_page', 'fit_width_mode',
-    'double_page', 'best_fit_mode', 'fullscreen', 'library')
+    ('lens',), ('fit_manual_mode',), ('slideshow',), ('fit_size_mode',),
+    ('fit_height_mode',), ('continuous_mode',), ('manga_mode',),
+    ('previous_archive', 'next_archive'), ('go_to',),
+    ('first_page', 'last_page'), ('fit_width_mode',), ('double_page',),
+    ('best_fit_mode',), ('fullscreen',), ('library',))
+
+#: Every button the tool bar may give up.
+_TOOLBAR_GIVING_UP = frozenset(
+    name for pair in _TOOLBAR_GIVES_UP for name in pair)
 
 
 class _Toolbar(Gtk.Box):
@@ -475,20 +482,37 @@ class _Toolbar(Gtk.Box):
         self.add_css_class('toolbar')
         #: The button of each name in _TOOLBAR_GIVES_UP.
         self.named: dict[str, Gtk.Widget] = {}
+        #: The buttons greyed for as long as what is shown stays: under
+        #: a panel over the pages, or in a strip (set_dormant()).
+        self.dormant: frozenset[str] = frozenset()
         # A widget with a layout manager is measured and allocated by
         # it alone, its own vfuncs unused.
         self.set_layout_manager(_ToolbarLayout(self))
+
+    def set_dormant(self, names: frozenset[str]) -> None:
+        """Have the buttons of <names> give way first: greyed while the
+        library or the archive editor has the pages' place, the page
+        buttons kept their room and the book buttons, which still
+        worked, went.  Only greys that last are given: the greys of a
+        book closed as the next opens would move every button for a
+        moment."""
+        names = names & _TOOLBAR_GIVING_UP
+        if names != self.dormant:
+            self.dormant = names
+            self.queue_allocate()
 
 
 class _ToolbarLayout(Gtk.BoxLayout):
     """The tool bar's layout: a box's, but at allocation it hides with
     set_child_visible(), as GtkNotebook does its tabs that do not fit,
-    the buttons in _TOOLBAR_GIVES_UP from its start until the rest fit.
-    A separator goes with the buttons on one side of it.
+    the buttons in _TOOLBAR_GIVES_UP from its start until the rest fit,
+    those greyed for what is shown (_Toolbar.dormant) first.  A
+    separator goes with the buttons on one side of it.
     """
 
     def __init__(self, toolbar: _Toolbar) -> None:
         super().__init__(orientation=Gtk.Orientation.HORIZONTAL)
+        self._toolbar = weakref.ref(toolbar)
         self._named = toolbar.named
 
     @staticmethod
@@ -545,12 +569,18 @@ class _ToolbarLayout(Gtk.BoxLayout):
                  width: int) -> list[Gtk.Widget]:
         hidden: set[Gtk.Widget] = set()
         shown = self._shown(children, hidden)
-        for name in _TOOLBAR_GIVES_UP:
+        toolbar = self._toolbar()
+        dormant = toolbar.dormant if toolbar is not None else frozenset()
+        order = ([pair for pair in _TOOLBAR_GIVES_UP
+                  if dormant.issuperset(pair)]
+                 + [pair for pair in _TOOLBAR_GIVES_UP
+                    if not dormant.issuperset(pair)])
+        for pair in order:
             if self._width(shown, spacing, 0) <= width:
                 break
-            if name in self._named:
-                hidden.add(self._named[name])
-                shown = self._shown(children, hidden)
+            hidden.update(self._named[name] for name in pair
+                          if name in self._named)
+            shown = self._shown(children, hidden)
         return shown
 
     # pygobject-stubs 2.19 widens the orientation to its nick strings as
@@ -1282,7 +1312,7 @@ class MainUI:
                 button.set_action_target_value(target)
             button.set_action_name(detailed)
             toolbar.append(button)
-            if name in _TOOLBAR_GIVES_UP:
+            if name in _TOOLBAR_GIVING_UP:
                 toolbar.named[name] = button
             if name == 'slideshow':
                 self.slideshow_button = button
@@ -1326,6 +1356,12 @@ class MainUI:
         shown = {panel.toggled_by for panel in self._window.shown_panels()}
         for name in self._PANEL_TOGGLES:
             self._actions.get_action(name).show_active(name in shown)
+
+    #: What a strip greys (set_sensitivities()).
+    _GREYED_IN_A_STRIP = frozenset((
+        'double_page', 'title_page_alone', 'manga_mode', 'best_fit_mode',
+        'fit_width_mode', 'fit_height_mode', 'fit_size_mode',
+        'fit_manual_mode'))
 
     #: The actions offered at all times but while a panel over the pages
     #: greys them (page_panel.COVERED_GREYS and the panels' own).
@@ -1429,9 +1465,7 @@ class MainUI:
         # what they were set to for when it is left.
         # Nor do the fit modes: a strip is drawn at a share of the
         # view's width, which zooming in and out changes.
-        for name in ('double_page', 'title_page_alone', 'manga_mode',
-                     'best_fit_mode', 'fit_width_mode', 'fit_height_mode',
-                     'fit_size_mode', 'fit_manual_mode'):
+        for name in self._GREYED_IN_A_STRIP:
             self._actions.get_action(name).set_sensitive(
                 not self._window.is_continuous)
 
@@ -1454,6 +1488,13 @@ class MainUI:
         self._openwith.update_sensitivity()
         self._window.statusbar.pages_hidden = (
             self._window.covering_panel() is not None)
+        # The tool bar gives up first what stays greyed while the panel
+        # or the strip is shown, not what a book closing as the next
+        # opens greys for a moment.
+        self.toolbar.set_dormant(
+            frozenset(greyed) | (self._GREYED_IN_A_STRIP
+                                 if self._window.is_continuous
+                                 else frozenset()))
 
     def set_history_sensitivities(self) -> None:
         """Offer Back and Forward only where there is a page to go to,

@@ -154,14 +154,14 @@ class MainWindowTest(MComixTest):
         shown = [child for child, _x, _w in placed(natural)]
         self.assertEqual(set(toolbar.named.values()),
                          set(toolbar.named.values()) & set(shown))
+        order = tuple(name for pair in ui._TOOLBAR_GIVES_UP for name in pair)
         try:
             for width in (800, 480, least):
                 shown = placed(width)
                 gone = [name for name, button in toolbar.named.items()
                         if button not in [c for c, _x, _w in shown]]
-                self.assertEqual(ui._TOOLBAR_GIVES_UP[:len(gone)],
-                                 tuple(n for n in ui._TOOLBAR_GIVES_UP
-                                       if n in gone), width)
+                self.assertEqual(order[:len(gone)],
+                                 tuple(n for n in order if n in gone), width)
                 self.assertTrue(gone, width)
                 for turn in turns:
                     self.assertIn(turn, [c for c, _x, _w in shown])
@@ -307,6 +307,69 @@ class MainWindowTest(MComixTest):
         prefs['colour scheme'] = theme.BLACK
         self.window.set_bg_colour([0.5, 0.5, 0.5, 1.0])
         self.assertEqual(self.window.get_bg_colour(), [0.0, 0.0, 0.0, 1.0])
+
+    def _tool_buttons_shown(self, width):
+        """The names of the tool bar's buttons that stay at <width>."""
+        toolbar = self.window.toolbar
+        height = toolbar.measure(Gtk.Orientation.VERTICAL, -1)[1]
+        toolbar.allocate(width, height, -1, None)
+        return {name for name, button in toolbar.named.items()
+                if button.get_child_visible()}
+
+    def test_the_tool_bar_gives_up_pairs_together(self):
+        """Next book stayed without Previous book, and Last page without
+        First page, at widths where only one of each pair fitted."""
+        toolbar = self.window.toolbar
+        least, natural = toolbar.measure(Gtk.Orientation.HORIZONTAL, -1)[:2]
+        split = []
+        for width in range(natural, least - 1, -4):
+            shown = self._tool_buttons_shown(width)
+            for pair in (('previous_archive', 'next_archive'),
+                         ('first_page', 'last_page')):
+                if len(shown & set(pair)) == 1:
+                    split.append((width, pair))
+        self.assertEqual([], split)
+
+    def test_greyed_tool_buttons_give_way_first(self):
+        """Over the library, and in a strip, the buttons greyed for as
+        long as it is shown kept their room, and the buttons that still
+        worked went: over the library the page buttons stayed, greyed,
+        and Previous and Next book went."""
+        self.assertTrue(wait_for(lambda: self.window.filehandler.file_loaded))
+        toolbar = self.window.toolbar
+        width = next(width for width in range(
+            toolbar.measure(Gtk.Orientation.HORIZONTAL, -1)[1], 0, -4)
+            if 'next_archive' not in self._tool_buttons_shown(width))
+        self.assertIn('first_page', self._tool_buttons_shown(width))
+        library_view.toggle(None, self.window)
+        try:
+            self.assertTrue(wait_for(lambda: self.window.panel_shown(
+                library_view.LibraryView) is not None))
+            pump()
+            shown = self._tool_buttons_shown(width)
+            self.assertLessEqual({'previous_archive', 'next_archive'}, shown)
+            self.assertNotIn('first_page', shown)
+        finally:
+            library_view.toggle(None, self.window)
+            pump()
+        self.assertEqual(frozenset(), toolbar.dormant)
+        self.assertNotIn('next_archive', self._tool_buttons_shown(width))
+        # A strip greys the fit modes, double page and manga mode for as
+        # long as it is read.
+        width = next(width for width in range(
+            toolbar.measure(Gtk.Orientation.HORIZONTAL, -1)[1], 0, -4)
+            if 'go_to' not in self._tool_buttons_shown(width))
+        self.assertIn('fit_width_mode', self._tool_buttons_shown(width))
+        self.window.actiongroup.get_action('continuous_mode').activate()
+        pump()
+        try:
+            self.assertTrue(self.window.is_continuous)
+            shown = self._tool_buttons_shown(width)
+            self.assertIn('go_to', shown)
+            self.assertNotIn('fit_width_mode', shown)
+        finally:
+            self.window.actiongroup.get_action('continuous_mode').activate()
+            pump()
 
     def test_the_tool_bar_has_its_buttons(self):
         buttons = [item for item in self._children(self.window.toolbar)
