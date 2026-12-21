@@ -322,6 +322,38 @@ class LibraryDialogTest(_LibraryWindowTest):
         pump()
         self.assertTrue(self.window.panel_has_keyboard())
 
+    def _message_controllers(self, dialog):
+        box = dialog._message_revealer.get_child()
+        return {type(controller): controller for controller
+                in box.observe_controllers()}
+
+    def test_a_message_goes_by_itself_but_not_under_the_pointer(self):
+        """It goes MESSAGE_SECONDS after it came, or after the pointer
+        left it: a wait started before the pointer came must not end it
+        while the pointer is on it."""
+        dialog = self._open_all()
+        hover = self._message_controllers(dialog)[Gtk.EventControllerMotion]
+        with unittest.mock.patch.object(library_view, 'MESSAGE_SECONDS', 1):
+            dialog.tell('Added 3 books.')
+            pump()
+            hover.emit('enter', 1.0, 1.0)
+            self.assertFalse(wait_for(lambda: not self._told(),
+                                      seconds=1.6))
+            hover.emit('leave')
+            self.assertEqual('Added 3 books.', self._told())
+            self.assertTrue(wait_for(lambda: not self._told(), seconds=4))
+
+    def test_closing_the_library_drops_the_wait_on_its_message(self):
+        """GLib holds a wait, and through it the library, until it
+        ends: closed, the library leaves none running."""
+        dialog = self._open_all()
+        with unittest.mock.patch.object(library_view, 'MESSAGE_SECONDS', 1):
+            dialog.tell('Added 3 books.')
+            pump()
+            dialog.close()
+            wait_for(lambda: dialog._message is None, seconds=1.6)
+        self.assertEqual('Added 3 books.', dialog._message)
+
     def test_an_error_stays_until_it_is_closed(self):
         dialog = self._open_all()
         dialog.tell_error('Could not change the library.')
