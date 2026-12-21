@@ -68,7 +68,14 @@ class LogFileTest(unittest.TestCase):
         """A MComix that has stopped answering leaves no traceback of
         its own: a reader sends it SIGUSR1 for the bug report, and the
         thread it waits on is seldom the one that hangs, so every
-        thread is written, the parked ones too."""
+        thread is written, the parked ones too.
+
+        Sent to the process, the signal goes to any thread that does
+        not block it, and faulthandler writes from that one: the dump
+        could still be under way when the test read it, and the frames
+        of a thread running meanwhile come out invalid.  Sent to the
+        test's own thread, it is handled before pthread_kill() returns,
+        and the other thread is parked."""
         mcomix.log.log_to_file(self.path)
         mcomix.log.dump_threads_on_signal()
         self.addCleanup(faulthandler.unregister, signal.SIGUSR1)
@@ -83,7 +90,7 @@ class LogFileTest(unittest.TestCase):
         self.addCleanup(thread.join)
         self.addCleanup(release.set)
         self.assertTrue(parked.wait(10))
-        os.kill(os.getpid(), signal.SIGUSR1)
+        signal.pthread_kill(threading.get_ident(), signal.SIGUSR1)
         written = self._written()
         self.assertIn('test_sigusr1_writes_where_every_thread_is_into_the_file',
                       written)
