@@ -1495,7 +1495,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         and thus also from the _BookArea.
         """
         collection = self._library.collection_area.get_current_collection()
-        if collection is None or collection in constants.COLLECTIONS_LISTED:
+        if collection is None or constants.is_listed(collection):
             # There is no one collection to take the books out of.
             return
         selected = self._selected_items()
@@ -2015,7 +2015,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         selected = self._selected_items()
         books_selected = bool(selected)
         collection = self._library.collection_area.get_current_collection()
-        is_listed = collection in constants.COLLECTIONS_LISTED
+        is_listed = constants.is_listed(collection)
 
         for action in ('open', 'open-by-hand', 'mark-read',
                        'mark-unread', 'remove-from-library',
@@ -2108,7 +2108,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         shown_collection = \
             self._library.collection_area.get_current_collection()
         move_from = (shown_collection if move and shown_collection is not None
-                     and shown_collection not in constants.COLLECTIONS_LISTED
+                     and not constants.is_listed(shown_collection)
                      else None)
         # Two writes a book: as transactions of their own, a few hundred
         # books held the window up for seconds.

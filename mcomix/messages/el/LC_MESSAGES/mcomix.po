@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:00+0100\n"
+"POT-Creation-Date: 2026-12-21 02:19+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -3636,6 +3636,9 @@ msgstr "! Το βιβλίο #%i δεν υπάρχει"
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr "! Δεν ήταν δυνατή η λήψη του εξωφύλλου του βιβλίου «%s»"
+
+msgid "Folders"
+msgstr "Κατάλογοι"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"

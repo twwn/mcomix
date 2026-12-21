@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:00+0100\n"
+"POT-Creation-Date: 2026-12-21 02:19+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -3709,6 +3709,9 @@ msgstr "! Nieistniejąca książka #%i"
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr "! Nie udało się pobrać okładki książki \"%s\""
+
+msgid "Folders"
+msgstr "Katalogi"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:00+0100\n"
+"POT-Creation-Date: 2026-12-21 02:19+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -3233,6 +3233,9 @@ msgstr "! O livro #%i não existe"
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr "! Não foi possível obter a capa do livro \"%s\""
+
+msgid "Folders"
+msgstr "Diretórios"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"

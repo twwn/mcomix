@@ -520,6 +520,56 @@ class _BookmarksCollection(_Collection):
                       ordered=True)
 
 
+def folder_range(directory: str) -> tuple[str, str]:
+    """The bounds of the paths that lie inside <directory>, at any depth:
+    each such path is at least the first and less than the second.
+
+    A path inside starts with the folder and a separator, and the
+    character after the separator in code point order ends that run of
+    strings.  SQLite orders text by its UTF-8 bytes, which is the same
+    order, so the two bounds are a range on the index of book.path.
+    """
+    prefix = directory if directory.endswith(os.sep) else directory + os.sep
+    return prefix, prefix[:-1] + chr(ord(os.sep) + 1)
+
+
+class _FolderCollection(_Collection):
+    """The books whose files lie inside some folders, in the shape of a
+    collection: a folder of the library's Folders section, or with no
+    folder the section's heading, which lists every watched folder.  It
+    has no row and nothing is filed in it; it follows the books' paths.
+    """
+
+    def __init__(self, id: int, name: str, folders: Sequence[str]) -> None:
+        super().__init__(id, name)
+        #: The folders whose books it lists.
+        self.folders = tuple(folders)
+
+    def get_books(self, filter_string: str | None = None,
+                  read_state: ReadState = ReadState.ANY) -> list['_Book']:
+        """Every book inside one of the folders, at any depth, or the
+        ones whose name or path <filter_string> matches and that are in
+        <read_state>, in the order they were added."""
+        if not self.folders:
+            return []
+        bounds: list[str | int | None] = []
+        for folder in self.folders:
+            bounds.extend(folder_range(folder))
+        return _books(
+            self.get_backend(),
+            ['(%s)' % ' OR '.join(['book.path >= ? AND book.path < ?']
+                                  * len(self.folders))],
+            bounds, filter_string, read_state, ordered=True)
+
+    def get_collections(self) -> list['_Collection']:
+        """None: the folders below are the Folders section's to list."""
+        return []
+
+    def get_all_collections(self) -> list['_Collection']:
+        """None, as get_collections()."""
+        return []
+
+
 #: What stops each scan for new books that is running: the scan thread
 #: is one quitting waits for, and a watched folder on a slow share took
 #: seconds to walk after the window had gone.

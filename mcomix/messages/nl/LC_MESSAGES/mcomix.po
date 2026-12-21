@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:00+0100\n"
+"POT-Creation-Date: 2026-12-21 02:19+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -3625,6 +3625,9 @@ msgstr "! Boek #%i bestaat niet"
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr "! Kon de omslag van boek \"%s\" niet ophalen"
+
+msgid "Folders"
+msgstr "Mappen"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"

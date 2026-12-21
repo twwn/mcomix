@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:00+0100\n"
+"POT-Creation-Date: 2026-12-21 02:19+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -3191,6 +3191,9 @@ msgstr "! חוברת #%i שאינה קיימת"
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr "! לא ניתן היה להשיג את העטיפה של החוברת \"%s\""
+
+msgid "Folders"
+msgstr "תיקיות"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"

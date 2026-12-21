@@ -361,7 +361,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         once asked: which books it held, in which order, cannot be
         brought back, and Delete over the list removed it at once."""
         collection = self.get_current_collection()
-        if collection is None or collection in constants.COLLECTIONS_BUILT_IN:
+        if collection is None or constants.is_built_in(collection):
             return
         message_dialog.ask_first(
             self._library.window,
@@ -382,7 +382,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         collection = self.get_current_collection()
         # The menu offers no renaming over the built-in rows; F2 is
         # heard over them too.
-        if collection is None or collection in constants.COLLECTIONS_BUILT_IN:
+        if collection is None or constants.is_built_in(collection):
             return
         old_name = self._collection_name(collection)
         rename_dialog = message_dialog.MessageDialog(self._library.window)
@@ -469,7 +469,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         is about the library and no one collection, are always
         offered. """
 
-        is_built_in = collection in constants.COLLECTIONS_BUILT_IN
+        is_built_in = constants.is_built_in(collection)
 
         for name in ('rename', 'duplicate', 'remove'):
             widgets.simple_action(self._popup_actions, name).set_enabled(
@@ -626,8 +626,8 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
             if pos != self._list.DROP_INTO:
                 dest_collection = self._library.backend.get_supercollection(
                     dest_collection)
-            if (src_collection in constants.COLLECTIONS_BUILT_IN
-                    or dest_collection in constants.COLLECTIONS_BUILT_IN
+            if (constants.is_built_in(src_collection)
+                    or constants.is_built_in(dest_collection)
                     or src_collection == dest_collection):
                 return self._refuse_drop()
             src_name = self._collection_name(src_collection)
@@ -647,10 +647,10 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
             # the library the books that are there only for having been
             # read: a book filed in it by hand would go with them.
             if (src_collection == dest_collection
-                    or dest_collection in constants.COLLECTIONS_BUILT_IN):
+                    or constants.is_built_in(dest_collection)):
                 return self._refuse_drop()
             dest_name = self._collection_name(dest_collection)
-            if src_collection in constants.COLLECTIONS_LISTED:
+            if constants.is_listed(src_collection):
                 message = _("Add books to '%s'.") % dest_name
             elif self._copying(target):
                 src_name = self._collection_name(src_collection)

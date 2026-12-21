@@ -99,12 +99,39 @@ COLLECTION_ALL = -1
 COLLECTION_RECENT = -2
 #: The books a bookmark is in: read from the bookmarks, with no row.
 COLLECTION_BOOKMARKS = -3
+#: The heading of the Folders section: the books in every watched folder.
+COLLECTION_FOLDERS = -4
+#: The ids of the folders under it, each derived from the folder's path
+#: (library.backend.folder_id()), so that one stays the same from one
+#: run to the next and 'last library collection' can name it.  Below
+#: every other id the library hands out, and inside what a GLib.Variant
+#: 'i' holds, which is how the library's collection menu names them.
+FOLDER_IDS = range(-(1 << 30) - 100, -100)
 #: The collections books are listed in without being filed there, so
-#: that none can be taken out of one.
-COLLECTIONS_LISTED = frozenset((COLLECTION_ALL, COLLECTION_BOOKMARKS))
+#: that none can be taken out of one; the folders are too.
+COLLECTIONS_LISTED = frozenset((COLLECTION_ALL, COLLECTION_BOOKMARKS,
+                                COLLECTION_FOLDERS))
 #: The collections the library makes itself: not renamed, removed or
-#: filed into by hand.
+#: filed into by hand; the folders are too.
 COLLECTIONS_BUILT_IN = COLLECTIONS_LISTED | {COLLECTION_RECENT}
+
+
+def is_folder(collection: int | None) -> bool:
+    """Whether <collection> is one of the Folders section's folders."""
+    return collection is not None and collection in FOLDER_IDS
+
+
+def is_listed(collection: int | None) -> bool:
+    """Whether <collection> lists books without their being filed in it,
+    so that none can be taken out: COLLECTIONS_LISTED, or a folder."""
+    return collection in COLLECTIONS_LISTED or is_folder(collection)
+
+
+def is_built_in(collection: int | None) -> bool:
+    """Whether the library makes <collection> itself, so that it is not
+    renamed, removed or filed into by hand: COLLECTIONS_BUILT_IN, or a
+    folder."""
+    return collection in COLLECTIONS_BUILT_IN or is_folder(collection)
 
 #: What a drag within the library carries, as the first part of the
 #: text it hands over.  GTK4 has no drag target names to tell one kind

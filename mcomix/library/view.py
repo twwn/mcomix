@@ -428,8 +428,8 @@ class LibraryView(page_panel.PagePanel):
         # dropped on them in the list go nowhere.
         self._no_covers_line.set_visible(
             not searching
-            and self.collection_area.get_current_collection()
-            not in constants.COLLECTIONS_BUILT_IN)
+            and not constants.is_built_in(
+                self.collection_area.get_current_collection()))
 
     def _show_all_books(self, button: Gtk.Button) -> None:
         """Empty the search and pick every reading state."""
@@ -711,7 +711,7 @@ class LibraryView(page_panel.PagePanel):
         self._collections.remove_all()
         entries = list(library_collection_area.built_in_collections())
         for collection in self.backend.get_all_collections():
-            if collection in constants.COLLECTIONS_BUILT_IN:
+            if constants.is_built_in(collection):
                 # "Recent" is a collection of the database's too.
                 continue
             name = self.backend.get_collection_name(collection)
@@ -1007,9 +1007,10 @@ class LibraryView(page_panel.PagePanel):
         None files them in no collection, and so do the collections a
         book is not filed in by hand: "All books", which holds every
         book anyway, "Recent", which holds the books that have been
-        read, and "Bookmarks", which holds those a bookmark is in.
+        read, "Bookmarks", which holds those a bookmark is in, and the
+        Folders section's folders, which hold the books inside them.
         """
-        if collection in constants.COLLECTIONS_BUILT_IN:
+        if constants.is_built_in(collection):
             collection = None
         adding = library_add_progress_dialog._AddLibraryProgressDialog(
             self, paths, collection)

@@ -3289,3 +3289,108 @@ class WriteFailureTest(unittest.TestCase):
         self.assertEqual(
             'Could not change the library: no code',
             backend.write_failure(dbapi2.OperationalError('no code')))
+
+
+class FolderSectionTest(OpenLibraryTest):
+
+    """The library's Folders section: the watched folders, the folders
+    below them that hold books, and the books inside each, read from the
+    books' paths."""
+
+    def setUp(self):
+        super().setUp()
+        self.top = os.path.join(self.tmp_dir, 'lib')
+        self.library.watchlist.add_directory(self.top)
+
+    def _folder(self, *names):
+        return os.path.join(self.top, *names)
+
+    def _add(self, *names):
+        path = self._folder(*names)
+        self.library.execute(
+            'insert into book (name, path, pages, format, size)'
+            ' values (?, ?, 20, 1, 1)', (os.path.basename(path), path))
+        return path
+
+    def _names(self, collection):
+        return sorted(book.name for book in collection.get_books())
+
+    def test_the_tree_holds_the_folders_that_hold_books(self):
+        self._add('loose.cbz')
+        self._add('Series 10', 'v1.cbz')
+        self._add('Series 2', 'Extras', 'deep', 'x.cbz')
+        self._add('Series 2', 'v1.cbz')
+        self.library.execute(
+            'insert into book (name, path, pages, format, size)'
+            " values ('away.cbz', ?, 20, 1, 1)",
+            (os.path.join(self.tmp_dir, 'elsewhere', 'away.cbz'),))
+        self.assertEqual(
+            {None: [self.top],
+             self.top: [self._folder('Series 2'), self._folder('Series 10')],
+             self._folder('Series 2'): [self._folder('Series 2', 'Extras')],
+             self._folder('Series 2', 'Extras'):
+                 [self._folder('Series 2', 'Extras', 'deep')]},
+            self.library.get_folder_tree())
+        self.assertEqual(
+            [self.top, self._folder('Series 2'),
+             self._folder('Series 2', 'Extras'),
+             self._folder('Series 2', 'Extras', 'deep'),
+             self._folder('Series 10')],
+            self.library.get_folders())
+
+    def test_a_folder_lists_the_books_inside_it_and_no_neighbour_s(self):
+        self._add('s1', 'a.cbz')
+        self._add('s1', 'inner', 'b.cbz')
+        # Names that share the start, before and after the separator in
+        # code point order.
+        self._add('s1.x', 'c.cbz')
+        self._add('s10', 'd.cbz')
+        self._add('s1x.cbz')
+        folder = self.library.get_collection_by_id(
+            backend.folder_id(self._folder('s1')))
+        self.assertEqual(['a.cbz', 'b.cbz'], self._names(folder))
+        self.assertTrue(constants.is_folder(folder.id))
+        self.assertTrue(constants.is_listed(folder.id))
+        self.assertTrue(constants.is_built_in(folder.id))
+        plan = self._plan(
+            self.library._con,
+            'select id from book where book.path >= ? and book.path < ?',
+            backend_types.folder_range(self._folder('s1')))
+        self.assertNotIn('SCAN', plan, msg=plan)
+
+    def test_the_heading_lists_every_watched_folder_s_books(self):
+        other = os.path.join(self.tmp_dir, 'more')
+        self.library.watchlist.add_directory(other)
+        self._add('a.cbz')
+        self.library.execute(
+            'insert into book (name, path, pages, format, size)'
+            " values ('b.cbz', ?, 20, 1, 1)", (os.path.join(other, 'b.cbz'),))
+        self.library.execute(
+            'insert into book (name, path, pages, format, size)'
+            " values ('c.cbz', ?, 20, 1, 1)",
+            (os.path.join(self.tmp_dir, 'c.cbz'),))
+        heading = self.library.get_collection_by_id(constants.COLLECTION_FOLDERS)
+        self.assertEqual(['a.cbz', 'b.cbz'], self._names(heading))
+        self.assertTrue(constants.is_listed(constants.COLLECTION_FOLDERS))
+
+    def test_the_tree_follows_a_book_added_or_removed(self):
+        self._add('one', 'a.cbz')
+        self.assertEqual([self._folder('one')],
+                         self.library.get_folder_tree()[self.top])
+        path = self._add('two', 'b.cbz')
+        self.assertEqual([self._folder('one'), self._folder('two')],
+                         self.library.get_folder_tree()[self.top])
+        self.library.execute('delete from book where path = ?', (path,))
+        self.assertEqual([self._folder('one')],
+                         self.library.get_folder_tree()[self.top])
+
+    def test_a_folder_s_id_stays_and_one_gone_is_none(self):
+        path = self._folder('kept')
+        self.assertEqual(backend.folder_id(path), backend.folder_id(path))
+        self.assertIn(backend.folder_id(path), constants.FOLDER_IDS)
+        self.assertIsNone(self.library.get_collection_by_id(
+            backend.folder_id(path)))
+        self._add('kept', 'a.cbz')
+        self.assertEqual(
+            path, self.library.get_collection_by_id(
+                backend.folder_id(path)).folders[0])
