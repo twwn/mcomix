@@ -151,9 +151,37 @@ class MainWindowTest(MComixTest):
                 child = child.get_next_sibling()
             return shown
 
-        shown = [child for child, _x, _w in placed(natural)]
+        def separators_between_groups(shown, width):
+            """Each separator shown has a button shown on both sides
+            before the next separator or the end: the expander, which
+            takes up the slack, is no button."""
+            for index, child in enumerate(shown):
+                if not isinstance(child, Gtk.Separator):
+                    continue
+                for side in (shown[index - 1::-1] if index else [],
+                             shown[index + 1:]):
+                    nearest = next((other for other in side
+                                    if isinstance(other, Gtk.Separator)
+                                    or not other.get_hexpand()), None)
+                    self.assertIsInstance(nearest, Gtk.Button, width)
+            return sum(isinstance(child, Gtk.Separator) for child in shown)
+
+        fitting = placed(natural)
+        shown = [child for child, _x, _w in fitting]
         self.assertEqual(set(toolbar.named.values()),
                          set(toolbar.named.values()) & set(shown))
+        self.assertEqual(4, separators_between_groups(shown, natural))
+        # Wider than it needs: the expander takes all the rest, so what
+        # comes after it moves along by that much and nothing grows.
+        wide = placed(natural + 120)
+        self.assertEqual(shown, [child for child, _x, _w in wide])
+        after = False
+        for (child, x, w), (_same, x_before, w_before) in zip(wide, fitting):
+            expands = child.get_hexpand()
+            self.assertEqual(w_before + (120 if expands else 0), w)
+            self.assertEqual(x_before + (120 if after else 0), x)
+            after = after or expands
+        self.assertTrue(after, 'no expander')
         order = tuple(name for pair in ui._TOOLBAR_GIVES_UP for name in pair)
         try:
             for width in (800, 480, least):
@@ -163,6 +191,11 @@ class MainWindowTest(MComixTest):
                 self.assertEqual(order[:len(gone)],
                                  tuple(n for n in order if n in gone), width)
                 self.assertTrue(gone, width)
+                separators = separators_between_groups(
+                    [c for c, _x, _w in shown], width)
+                if width == least:
+                    # Previous page and Next page share a group.
+                    self.assertEqual(0, separators)
                 for turn in turns:
                     self.assertIn(turn, [c for c, _x, _w in shown])
                 ends = [(x, x + w) for _c, x, w in shown]
@@ -174,7 +207,16 @@ class MainWindowTest(MComixTest):
             mirrored = placed(480, Gtk.TextDirection.RTL)
             xs = [x for _c, x, _w in mirrored]
             self.assertEqual(sorted(xs, reverse=True), xs)
+            # What is greyed goes first, and can empty a group between
+            # others that still show: its separators go with it, rather
+            # than two standing side by side.
+            toolbar.set_dormant(frozenset((
+                'double_page', 'manga_mode', 'continuous_mode')))
+            for width in range(natural, least, -8):
+                separators_between_groups(
+                    [c for c, _x, _w in placed(width)], width)
         finally:
+            toolbar.set_dormant(frozenset())
             toolbar.set_direction(Gtk.TextDirection.NONE)
 
     def test_a_tool_button_names_its_action_and_its_key(self):
