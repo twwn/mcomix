@@ -661,7 +661,16 @@ def key_typed(window, keyval, state=Gdk.ModifierType(0)):
     press hands a key controller, out of the X server's own keymap."""
     display = window.get_display()
     found, keys = display.map_keyval(keyval)
-    if not found:
+    # The keymap may list keys that never type <keyval>: on Windows the
+    # keypad's / is listed for /, and types KP_Divide whatever is held,
+    # and KP_Delete is found as CTRL with Backspace.
+    def types_it(key):
+        _found, entries, keyvals = display.map_keycode(key.keycode)
+        return any((entry.group, entry.level) == (key.group, key.level)
+                   and typed == keyval
+                   for entry, typed in zip(entries, keyvals))
+    keys = [key for key in keys if found and types_it(key)]
+    if not keys:
         raise AssertionError('the keymap has no key for %r' % keyval)
     key = min(keys, key=lambda key: (key.group, key.level))
     _ok, typed, _group, _level, _consumed = \

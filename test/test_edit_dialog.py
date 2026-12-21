@@ -9,6 +9,7 @@ import errno
 import gc
 import os
 import shutil
+import sys
 import tarfile
 import threading
 import unittest.mock
@@ -1995,6 +1996,8 @@ class EditArchiveTest(MComixTest):
     def test_the_delete_key_takes_the_selected_pages_out(self):
         self._assert_the_key_removes_the_first_page('Delete')
 
+    @unittest.skipIf(sys.platform == 'win32',
+                     'GDK on Windows gives the keypad\'s Delete as Delete')
     def test_the_keypad_delete_removes_the_page_too(self):
         self._assert_the_key_removes_the_first_page('KP_Delete')
 
