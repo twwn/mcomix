@@ -19,7 +19,10 @@ name: Flatpak updates
 # there, since nothing that token pushes or opens starts a workflow.  It
 # opens the pull request only where the repository lets Actions open
 # pull requests (Settings, Actions, General); elsewhere a notice links
-# the branch, to open it by hand.
+# the branch, to open it by hand.  The checks of a pull request that
+# token opens fail at once, without a job, until someone re-runs them;
+# OpenSSF Scorecard counts one merged without CodeQL's check against
+# static analysis (codeql.yml).
 
 on:
   schedule:
