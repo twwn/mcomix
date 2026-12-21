@@ -6267,6 +6267,32 @@ class MainWindowTest(MComixTest):
         self.assertEqual(self.window.imagehandler.get_image_files(), pages)
         self.assertEqual(self.window.file_actions.comment_paths(), comments)
 
+    def test_pages_put_in_before_the_one_shown_leave_it_shown(self):
+        """The page shown and those picked out keep their pictures, at
+        numbers moved on by what went in before them."""
+        self._ready()
+        images = os.path.join(os.path.dirname(__file__), 'files', 'images')
+        picture = os.path.join(images, sorted(
+            name for name in os.listdir(images)
+            if name.lower().endswith('.png'))[0])
+        self.window.set_page(3)
+        self._pump()
+        shown = self.window.imagehandler.get_path_to_page()
+        self.window.selected_pages = {1, 3}
+        with self._quietly():
+            self.assertTrue(self.window.file_actions.add_files(
+                [picture, picture], 1, []))
+        self._pump()
+        self.assertEqual(5, self.window.imagehandler.get_current_page())
+        self.assertEqual(shown, self.window.imagehandler.get_path_to_page())
+        self.assertEqual({1, 5}, self.window.selected_pages)
+        # Just after it, nothing moves.
+        with self._quietly():
+            self.assertTrue(self.window.file_actions.add_files(
+                [picture], 5, []))
+        self._pump()
+        self.assertEqual(5, self.window.imagehandler.get_current_page())
+
     def test_saving_is_not_offered_while_the_editor_is_shown(self):
         """The archive editor writes the book from its own Save As, so a
         change it makes is not offered for saving here; with no editor
