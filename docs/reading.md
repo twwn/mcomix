@@ -9,18 +9,28 @@ This page covers the window, opening books, moving through them, and how pages a
 
 ## The window
 
-The menu bar and toolbar are at the top, page thumbnails on the left, the page in the middle and the status bar at the bottom. In a narrow window the toolbar leaves out its least used buttons, the magnifying lens first; Previous page and Next page always stay, and every button is also in the menu bar and the page's right-click menu.
+The menu bar and toolbar are at the top, page thumbnails on the left, the page in the middle and the status bar at the bottom.
+
+- In a narrow window the toolbar leaves out its least used buttons, the magnifying lens first.
+- Previous page and Next page always stay, and every button is also in the menu bar and the page's right-click menu.
 
 ### Bars
 
 - "View → Toolbars" shows or hides the menubar, toolbar, statusbar, scrollbars and thumbnails. A right click on the menubar or the toolbar opens the same items.
-- "Hide all", in the same menu, the I key or CTRL+M, puts them all away at once; the same again brings back each bar whose own item is ticked. Where that would change nothing on screen, with the menubar, toolbar and statusbar each unticked and no thumbnails shown, it ticks those three instead. Over the library's covers, where I is search text, CTRL+M does it. Choosing a bar while they are away shows it and ends "Hide all".
-- "View → Toolbars → Statusbar fields" picks the fields the status bar shows: page number, book number in folder, page size and scale, book name, page file name, page file size and date modified. Hovering over a field names it. The scale of a double page's page that was stretched to the other's size says ", stretched". Right-clicking the status bar picks them too, and copies the file name or path of the page shown, except while the library or the archive editor covers the pages.
-- The status bar's fields keep their place from page to page of a book.
+- "Hide all", in the same menu, the I key or CTRL+M, puts them all away at once; the same again brings back each bar whose own item is ticked.
+  - With the menubar, toolbar and statusbar each unticked and no thumbnails shown, it ticks those three instead.
+  - Over the library's covers, where I is search text, CTRL+M does it.
+  - Choosing a bar while they are away shows it and ends "Hide all".
 - The window's title names the book, then the page: "Book.cbz – 12 / 200", ending in "– Slideshow" while one runs.
 - "View → Page information" (Tab) lays the file's name, its number among the folder's books and the pages on screen over the page for a moment, in fullscreen too.
-- Its date is the picture's own, as the archive records it.
-- A PDF or MOBI book records none, and shows the file's date.
+
+### Status bar
+
+- "View → Toolbars → Statusbar fields" picks the fields it shows: page number, book number in folder, page size and scale, book name, page file name, page file size and date modified.
+- Hovering over a field names it. The fields keep their place from page to page.
+- A double page's page stretched to the other's size has ", stretched" after its scale.
+- The date is the picture's own, as the archive records it. A PDF or MOBI book records none, and shows the file's date.
+- Right-clicking the status bar picks the fields too, and copies the file name or path of the page shown, except while the library or the archive editor covers the pages.
 
 ### Fullscreen
 
@@ -45,6 +55,8 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 - It leads with "Page": what can be done to the page it was opened on.
 - The menu and that submenu leave out what cannot be done there.
 - "Delete page" stands apart, below the rest.
+- "Skip this page" passes an advertisement or a blank page over when the pages are turned. The book is not changed; the page keeps its thumbnail, drawn faint. Untick it to read the page again.
+- "Cover in the library" makes the page the book's cover in the [library](library.md), for a book the library holds.
 - Over an animated page, "Animation" follows: Pause or resume (P), Faster (]) and Slower ([).
 - Right-clicking a thumbnail in the sidebar opens the menu for its page.
 
@@ -59,11 +71,6 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 - "Go → Random page" turns to a page picked at random, never the one on screen.
 - Jumps are Home, End, Go to page, a thumbnail, a bookmark and a random page. Page turns are not remembered.
 - Both forget their pages when another book opens.
-- "Skip this page", under "Page" in the right-click menu, passes an advertisement or a blank page over when the pages are turned.
-- The book is not changed. The page keeps its thumbnail, drawn faint.
-- Untick "Skip this page" there to read the page again.
-- "Cover in the library", in the same menu, makes the page the book's cover in the [library](library.md).
-- It is offered for books the library holds.
 
 ## The open book's file
 
@@ -235,12 +242,13 @@ No mode scales a small page up unless "View → Stretch small images" is on.
 
 On a screen scaled above 100 per cent, such as 200 or 150 per cent, pages, the magnifying lens, the thumbnails of the sidebar and the archive editor, and the library's covers are made with the screen's own pixels, so they stay sharp.
 
-Zooming with the keys or the menu, or resizing the window, keeps the middle of the view on the same part of the page.
-CTRL and the mouse wheel zoom about the pointer: the part of the page under it stays under it.
-Four steps double the page; "Zoom steps to double the size" in the [preferences](preferences.md) sets how many.
-The zoom holds for every book and is kept for the next start. Choosing a fit mode or "Normal size" (CTRL+0) puts it back.
+### Zoom
 
-Two fingers spread apart or pinched together on a touchpad or a touch screen zoom in or out, in the steps the zoom keys take; in continuous mode they widen or narrow the strip.
+- Zooming with the keys or the menu, or resizing the window, keeps the middle of the view on the same part of the page.
+- CTRL and the mouse wheel zoom about the pointer: the part of the page under it stays under it.
+- Two fingers spread apart or pinched together on a touchpad or a touch screen zoom in the same steps; in continuous mode they widen or narrow the strip.
+- Four steps double the page; "Zoom steps to double the size" in the [preferences](preferences.md) sets how many.
+- The zoom holds for every book and is kept for the next start. Choosing a fit mode or "Normal size" (CTRL+0) puts it back.
 
 ## Double page and manga mode
 
@@ -259,8 +267,7 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 - Manga mode, the M key, lays out and scrolls pages from right to left.
 - A book keeps the way it was set with M, and opens so again, whatever the books read since.
 - A book never set either way opens the way M was last set on such a book.
-- A book whose ComicInfo.xml gives `YesAndRightToLeft` as its Manga field opens in it by itself. Turned off there, it is off for that book only, and stays off.
-- So does a book that keeps its own way: M changes it for that book only.
+- A book whose ComicInfo.xml gives `YesAndRightToLeft` as its Manga field opens in manga mode by itself; M turns it off for that book only.
 
 ## Continuous mode
 
@@ -294,7 +301,12 @@ Two fingers spread apart or pinched together on a touchpad or a touch screen zoo
 
 ## Enhancing the image
 
-"Image → Enhance image", the E key, sets brightness, contrast, saturation, sharpness and gamma, beside a histogram of the page as enhanced. They are in a card over the top right corner of the pages, which still turn under it; in fullscreen it stands below the button that leaves fullscreen. Dragging its title moves it, and it opens where it was left until MComix closes. E again, Escape, wherever the keyboard is, or its close button hides it. Its arrow keys move the slider that has the keyboard; the window's other keys still work, Page Up and Down, Home and End among them.
+"Image → Enhance image", the E key, sets brightness, contrast, saturation, sharpness and gamma, beside a histogram of the page as enhanced.
+
+- They are in a card over the top right corner of the pages, which still turn under it; in fullscreen it stands below the button that leaves fullscreen.
+- Dragging its title moves it. It opens where it was left until MComix closes.
+- E again, Escape, wherever the keyboard is, or its close button hides it.
+- Its arrow keys move the slider that has the keyboard; the window's other keys still work, Page Up and Down, Home and End among them.
 
 - Gamma runs from 0.5 to 2. Above 1 it lightens the middle tones, below 1 it darkens them. Black and white stay as they are.
 - "Automatically adjust contrast" stretches each colour band to the page.
