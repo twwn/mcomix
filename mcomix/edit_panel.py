@@ -126,6 +126,11 @@ class EditPanel(page_panel.PagePanel):
         self._import_button = Gtk.Button.new_with_mnemonic(
             pgettext('archive editor', '_Import…'))
         self._import_button.set_margin_start(6)
+        # Room above and below, as at the side: filling the row's
+        # height, the buttons met the frame's line above them and the
+        # tabs' below.
+        self._import_button.set_margin_top(4)
+        self._import_button.set_margin_bottom(4)
         self._close_button = Gtk.Button.new_with_mnemonic(
             pgettext('archive editor', '_Close'))
         self._save_button = Gtk.Button.new_with_mnemonic(
@@ -138,6 +143,8 @@ class EditPanel(page_panel.PagePanel):
         self._write_button.add_css_class('suggested-action')
         ends = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         ends.set_margin_end(6)
+        ends.set_margin_top(4)
+        ends.set_margin_bottom(4)
         # What the editor does as a whole, for its buttons, its keys and
         # both lists' menus alike: those are inside the panel, so
         # "editor.undo" names the same action wherever it is.

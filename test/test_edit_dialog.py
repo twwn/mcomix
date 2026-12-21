@@ -840,6 +840,23 @@ class EditArchiveTest(MComixTest):
         self._press('<Control><Shift>z')
         self.assertEqual(self._pages(), before[1:])
 
+    def test_the_tab_row_s_buttons_keep_clear_of_its_lines(self):
+        """The buttons filled the tab row's height, 1 px from the
+        frame's line above them and the tabs' below, against 7 px from
+        the frame's side."""
+        panel = self.panel
+        self.assertTrue(wait_for(lambda: panel._write_button.get_height() > 0))
+        notebook = panel._notebook
+        # The tabs' line is the top of the page under them.
+        ok, page = notebook.get_nth_page(0).compute_bounds(notebook)
+        self.assertTrue(ok)
+        for button in (panel._import_button, panel._write_button):
+            ok, bounds = button.compute_bounds(notebook)
+            self.assertTrue(ok)
+            self.assertGreaterEqual(bounds.get_y(), 4)
+            self.assertGreaterEqual(
+                page.get_y() - (bounds.get_y() + bounds.get_height()), 4)
+
     def test_a_narrow_window_folds_the_tab_row_into_the_undo_arrow(self):
         """The tab row was laid out at its own width, 722 px in English,
         however narrow the window: past the window's edge its end went
