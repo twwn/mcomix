@@ -188,10 +188,11 @@ BINDING_INFO: "dict[str, dict[str, str]]" = {
     # Bookmarks
     'add_bookmark': {'title': _('Add bookmark'), 'group': _('Bookmarks')},
     'edit_bookmarks': {'title': _('Edit bookmarks'), 'group': _('Bookmarks')},
-    'remove_bookmark': {'title': _('Remove bookmark'),
-                        'group': _('Bookmarks')},
 
-    # The page on screen, as its right-click menu offers
+    # The page on screen, as its right-click menu offers.  Its bookmark
+    # too: among the Bookmarks menu's commands it read as that menu's
+    # Remove, which takes away all of the book's.
+    'remove_bookmark': {'title': _('Remove bookmark'), 'group': _('Image')},
     'skip_page': {'title': _('Skip this page'), 'group': _('Image')},
     'page_alone': {'title': _('Show this page alone'), 'group': _('Image')},
     'library_cover': {'title': _('Cover in the library'),

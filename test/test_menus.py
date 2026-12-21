@@ -69,6 +69,16 @@ class LayoutTest(MComixTest):
         for name in ('preferences', 'edit_archive', 'undo'):
             self.assertEqual('Edit', keybindings.BINDING_INFO[name]['group'])
 
+    def test_the_shortcuts_tab_files_remove_bookmark_with_the_page(self):
+        """"Remove bookmark" stood under Bookmarks, beside the Bookmarks
+        menu's Add and Edit, where it read as that menu's Remove, which
+        takes away all of a book's bookmarks. It removes the bookmark
+        of the page on screen, as the page menu's item does."""
+        info = keybindings.BINDING_INFO
+        self.assertIn('remove_bookmark_popup', ui._PAGE)
+        self.assertEqual(info['skip_page']['group'],
+                         info['remove_bookmark']['group'])
+
     def test_no_item_is_in_two_places_of_the_menu_bar(self):
         names = [name for name in _names(ui._MENUBAR)
                  if not name.startswith('menu_')]
