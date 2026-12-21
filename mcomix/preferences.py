@@ -51,6 +51,12 @@ keybinding_moves: list[tuple[str, str, str | None]] = []
 #: The key the version above is stored under.  It lives among the
 #: preferences rather than wrapping them, so the file stays a flat mapping.
 _FORMAT_VERSION_KEY = 'config format version'
+#: Where the file keeps the last format whose key moves were taken.  An
+#: older MComix stamps the file with its own, lower format at every
+#: write, but carries this key forward: without it, the moves of the
+#: formats above its own were taken again at the next start, off keys
+#: the reader had given back by hand since.
+_KEY_MOVES_KEY = 'key moves taken'
 
 #: MComix' traditional background: a near-black grey.  Written the way it
 #: divides out of the 16-bit 5000 it was stored as before version 1.
@@ -574,6 +580,10 @@ def _migrate_preferences(saved_prefs: dict[str, object]) -> None:
         return
 
     _back_up_preferences(version)
+    taken = saved_prefs.get(_KEY_MOVES_KEY)
+    # The format the key moves are counted from.
+    moved = (max(version, taken) if isinstance(taken, int)
+             and not isinstance(taken, bool) else version)
 
     if version < 1:
         for key in ('bg colour', 'thumb bg colour'):
@@ -606,7 +616,7 @@ def _migrate_preferences(saved_prefs: dict[str, object]) -> None:
     if version < 5:
         # "Escape key closes program" is what binding Escape to Quit
         # does, and the key bindings are where a key's action is set.
-        if saved_prefs.pop('escape quits', False) is True:
+        if saved_prefs.pop('escape quits', False) is True and moved < 5:
             keybinding_moves.append(('quit', 'Escape', None))
 
     if version < 6:
@@ -617,7 +627,7 @@ def _migrate_preferences(saved_prefs: dict[str, object]) -> None:
         if saved_prefs.get('max threads') == 3:
             del saved_prefs['max threads']
 
-    if version < 7:
+    if moved < 7:
         # The ten-page turns on SHIFT+ALT and the arrows ignored manga
         # mode (upstream bug 57), and have actions of their own now.  A
         # keybindings.conf written before keeps the keys on the old
@@ -640,7 +650,7 @@ def _migrate_preferences(saved_prefs: dict[str, object]) -> None:
         if saved_prefs.pop('click halves', False) is True:
             saved_prefs['click zones'] = 1
 
-    if version < 10:
+    if moved < 10:
         # New defaults of actions every keybindings.conf lists, which
         # an action takes only where its list is empty.
         for action, accelerators in (
@@ -650,7 +660,7 @@ def _migrate_preferences(saved_prefs: dict[str, object]) -> None:
             keybinding_moves.extend(
                 (action, accelerator, '') for accelerator in accelerators)
 
-    if version < 11:
+    if moved < 11:
         keybinding_moves.append(('refresh_archive', 'F5', ''))
 
     if version < 12:
@@ -678,7 +688,7 @@ def _migrate_preferences(saved_prefs: dict[str, object]) -> None:
             saved_prefs['last library collection'] = saved_prefs.pop(
                 'shelf collection')
 
-    if version < 15:
+    if moved < 15:
         # File > Save came on CTRL+S, which the slideshow had; the
         # slideshow went to F5, as in GNOME's image viewer, and Refresh,
         # which had F5, to CTRL+R.  Each key moves only off the action
@@ -688,14 +698,14 @@ def _migrate_preferences(saved_prefs: dict[str, object]) -> None:
             ('slideshow', 'F5', 'refresh_archive'),
             ('refresh_archive', '<Control>R', '')))
 
-    if version < 16:
+    if moved < 16:
         # CTRL+M went from the menubar to Hide all: off the menubar where
         # it still had it, and onto Hide all where no action has it.
         keybinding_moves.extend((
             ('hide_all', '<Control>M', 'menubar'),
             ('hide_all', '<Control>M', '')))
 
-    if version < 17:
+    if moved < 17:
         # Minimize lost N: a bare letter that hides the window was
         # pressed by mistake.  Off Minimize only, so a key given by hand
         # to another action stays.
@@ -927,6 +937,8 @@ def write_preferences_file() -> None:
     _store_pillow_scaling(stored)
     # Whoever wrote the file last says what format it is in.
     stored[_FORMAT_VERSION_KEY] = CONFIG_FORMAT_VERSION
+    # Taken at start, every move up to this format.
+    stored[_KEY_MOVES_KEY] = CONFIG_FORMAT_VERSION
     # Made at start-up, but it may have gone since.
     os.makedirs(os.path.dirname(constants.PREFERENCE_PATH), exist_ok=True)
     with tools.atomic_write(constants.PREFERENCE_PATH) as config_file:

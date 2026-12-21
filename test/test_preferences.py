@@ -374,6 +374,18 @@ class MigratePreferencesTest(MComixTest):
                           ('preferences', '<Control>comma', '')],
                          preferences.keybinding_moves)
 
+    def test_an_older_mcomix_s_write_does_not_move_the_keys_again(
+            self) -> None:
+        """26.12 stamps the file with its format, 13, at every write,
+        and carries the other keys forward.  The key moves of 15 to 17,
+        taken once, are not queued again at the next start, where they
+        would take N off Minimize or CTRL+S off the slideshow after the
+        reader had given them back by hand."""
+        self._read_for_its_key_moves({
+            _FORMAT_VERSION_KEY: 13,
+            preferences._KEY_MOVES_KEY: preferences.CONFIG_FORMAT_VERSION})
+        self.assertEqual([], preferences.keybinding_moves)
+
     def test_the_ten_page_turns_move_to_the_ones_that_follow_manga_mode(
             self) -> None:
         """SHIFT+ALT and the arrows turned ten pages forward on Right
@@ -651,6 +663,14 @@ class WritePreferencesFileTest(MComixTest):
         preferences.read_preferences_file()
         self.assertEqual(prefs['lens size'], 222)
 
+    def test_the_file_says_its_key_moves_were_taken(self) -> None:
+        prefs['lens size'] = 222
+        preferences.write_preferences_file()
+        with open(constants.PREFERENCE_PATH, 'r') as config_file:
+            stored = json.load(config_file)
+        self.assertEqual(preferences.CONFIG_FORMAT_VERSION,
+                         stored[preferences._KEY_MOVES_KEY])
+
     def test_what_another_instance_changed_meanwhile_is_kept(self) -> None:
         """Every MComix window is a process of its own, each holding all
         of the preferences as they stood when it started.  One that wrote
@@ -782,6 +802,7 @@ class WritePreferencesFileTest(MComixTest):
         with open(constants.PREFERENCE_PATH, 'r') as config_file:
             written = json.load(config_file)
         del written[preferences._FORMAT_VERSION_KEY]
+        del written[preferences._KEY_MOVES_KEY]
         self.assertEqual(written, stored)
 
     def test_the_file_says_which_format_it_is_in(self) -> None:
