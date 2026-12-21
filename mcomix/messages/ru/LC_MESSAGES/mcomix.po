@@ -283,7 +283,7 @@ msgstr "Страницы"
 # File: src/comment.py, line: 16
 # File: src/preferences.py, line: 288
 msgid "Comment files"
-msgstr "Комментировать файлы"
+msgstr "Файлы комментариев"
 
 msgid "Undo earlier changes too?"
 msgstr "Отменить и более ранние изменения?"

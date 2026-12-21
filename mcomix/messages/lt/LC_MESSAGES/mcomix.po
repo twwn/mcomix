@@ -245,7 +245,7 @@ msgid "Pages"
 msgstr "Puslapiai"
 
 msgid "Comment files"
-msgstr "Komentuoti failus"
+msgstr "Komentarų failai"
 
 msgid "Undo earlier changes too?"
 msgstr "Atšaukti ir ankstesnius pakeitimus?"
