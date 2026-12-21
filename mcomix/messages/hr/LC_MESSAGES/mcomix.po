@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:13+0100\n"
+"POT-Creation-Date: 2026-12-21 01:17+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -4267,14 +4267,10 @@ msgstr "Pročitano"
 msgid "Search the library"
 msgstr "Pretraži biblioteku"
 
-#
-# File: src/library.py, line: 774
 msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Prikaži samo one knjige koje imaju naznačeni tekst u njihovoj punoj putanji. "
-"Pretraga nije osjetljiva na velika i mala slova."
+"Shows the books whose name or path contains every word typed, whatever the "
+"case."
+msgstr "Prikazuje knjige čiji naziv ili putanja sadrži sve upisane riječi, bez obzira na velika i mala slova."
 
 msgid "Search…"
 msgstr "Pretraži…"
@@ -4329,6 +4325,15 @@ msgstr "U_ključi"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#
+# File: src/library.py, line: 774
+#~ msgid ""
+#~ "Display only those books that have the specified text string in their "
+#~ "full path. The search is not case sensitive."
+#~ msgstr ""
+#~ "Prikaži samo one knjige koje imaju naznačeni tekst u njihovoj punoj "
+#~ "putanji. Pretraga nije osjetljiva na velika i mala slova."
 
 #~ msgid "Show page numbers"
 #~ msgstr "Prikaži brojeve stranica"

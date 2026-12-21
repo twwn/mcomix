@@ -504,9 +504,12 @@ class LibraryView(page_panel.PagePanel):
         self._search = Gtk.SearchEntry(
             search_delay=SEARCH_DELAY_MS,
             placeholder_text=_('Search the library'))
+        # What backend_types.py's filter does: every word, anywhere in
+        # the name or the path.  "The specified text string" read as one
+        # string matched whole.
         self._search.set_tooltip_text(
-            _('Display only those books that have the specified text string '
-              'in their full path. The search is not case sensitive.'))
+            _('Shows the books whose name or path contains every word '
+              'typed, whatever the case.'))
         self._search.connect('search-changed', self._search_changed)
         self._search.connect('activate', self._search_changed)
         #: Which books the covers show by how far they were read; it

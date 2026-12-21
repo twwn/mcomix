@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:13+0100\n"
+"POT-Creation-Date: 2026-12-21 01:17+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -4250,14 +4250,10 @@ msgstr "Utlästa"
 msgid "Search the library"
 msgstr "Sök i biblioteket"
 
-#
-# File: src/library.py, line: 774
 msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Visa endast de böcker där den angivna textsträngen förekommer i deras "
-"sökväg. Sökningen är oberoende av gemener och versaler."
+"Shows the books whose name or path contains every word typed, whatever the "
+"case."
+msgstr "Visar böcker vars namn eller sökväg innehåller alla inskrivna ord, oavsett skiftläge."
 
 msgid "Search…"
 msgstr "Sök…"
@@ -4311,6 +4307,15 @@ msgstr "_Inkludera"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#
+# File: src/library.py, line: 774
+#~ msgid ""
+#~ "Display only those books that have the specified text string in their "
+#~ "full path. The search is not case sensitive."
+#~ msgstr ""
+#~ "Visa endast de böcker där den angivna textsträngen förekommer i deras "
+#~ "sökväg. Sökningen är oberoende av gemener och versaler."
 
 #~ msgid "Show page numbers"
 #~ msgstr "Visa sidnummer"

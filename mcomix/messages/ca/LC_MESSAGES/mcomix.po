@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:13+0100\n"
+"POT-Creation-Date: 2026-12-21 01:17+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -4244,14 +4244,10 @@ msgstr "Acabats"
 msgid "Search the library"
 msgstr "Cerca a la biblioteca"
 
-#
-# File: src/library.py, line: 774
 msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Mostra només els llibres que tenen la cadena de text especificada en el nom "
-"complet. Les majúscules i minúscules no es tindran en compte."
+"Shows the books whose name or path contains every word typed, whatever the "
+"case."
+msgstr "Mostra els llibres el nom o la ruta dels quals conté totes les paraules escrites, sense distingir majúscules i minúscules."
 
 msgid "Search…"
 msgstr "Cerca…"
@@ -4306,6 +4302,15 @@ msgstr "_Inclou"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#
+# File: src/library.py, line: 774
+#~ msgid ""
+#~ "Display only those books that have the specified text string in their "
+#~ "full path. The search is not case sensitive."
+#~ msgstr ""
+#~ "Mostra només els llibres que tenen la cadena de text especificada en el "
+#~ "nom complet. Les majúscules i minúscules no es tindran en compte."
 
 #~ msgid "Show page numbers"
 #~ msgstr "Mostra els números de pàgina"

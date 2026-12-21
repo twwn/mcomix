@@ -1132,6 +1132,13 @@ class ViewSearchTest(_ViewWindowTest):
         self.window.hide_panel(library_view.LibraryView)
         self.assertEqual(constants.APPNAME, self.window.get_title())
 
+    def test_the_search_says_it_wants_every_word_typed(self):
+        """Its tooltip spoke of "the specified text string in their full
+        path", though the words typed are looked for one by one."""
+        self.assertEqual(
+            'Shows the books whose name or path contains every word typed, '
+            'whatever the case.', self.view._search.get_tooltip_text())
+
     def test_a_search_looks_among_every_book(self):
         self.view.search()
         self._search_for('tar')

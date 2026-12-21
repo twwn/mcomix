@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:13+0100\n"
+"POT-Creation-Date: 2026-12-21 01:17+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -4318,14 +4318,10 @@ msgstr "Дочитано"
 msgid "Search the library"
 msgstr "Поиск в библиотеке"
 
-#
-# File: src/library.py, line: 774
 msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Показывать только те книги, в полном пути которых есть указанная строка. "
-"Поиск нечувствителен к регистру."
+"Shows the books whose name or path contains every word typed, whatever the "
+"case."
+msgstr "Показывает книги, в названии или пути которых есть все введённые слова, без учёта регистра."
 
 msgid "Search…"
 msgstr "Поиск…"
@@ -4380,6 +4376,15 @@ msgstr "_Включить"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматически искать новые книги при _открытии библиотеки"
+
+#
+# File: src/library.py, line: 774
+#~ msgid ""
+#~ "Display only those books that have the specified text string in their "
+#~ "full path. The search is not case sensitive."
+#~ msgstr ""
+#~ "Показывать только те книги, в полном пути которых есть указанная строка. "
+#~ "Поиск нечувствителен к регистру."
 
 #~ msgid "Show page numbers"
 #~ msgstr "Показывать номера страниц"

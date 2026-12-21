@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:13+0100\n"
+"POT-Creation-Date: 2026-12-21 01:17+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -4237,14 +4237,10 @@ msgstr "Terminados"
 msgid "Search the library"
 msgstr "Buscar en la biblioteca"
 
-#
-# File: src/library.py, line: 774
 msgid ""
-"Display only those books that have the specified text string in their full "
-"path. The search is not case sensitive."
-msgstr ""
-"Mostrar únicamente aquellos libros que tengan el texto especificado en su "
-"ruta completa. La búsqueda no distingue mayúsculas de minúsculas."
+"Shows the books whose name or path contains every word typed, whatever the "
+"case."
+msgstr "Muestra los libros cuyo nombre o ruta contiene todas las palabras escritas, sin distinguir mayúsculas de minúsculas."
 
 msgid "Search…"
 msgstr "Buscar…"
@@ -4301,6 +4297,15 @@ msgstr "_Incluir"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
+
+#
+# File: src/library.py, line: 774
+#~ msgid ""
+#~ "Display only those books that have the specified text string in their "
+#~ "full path. The search is not case sensitive."
+#~ msgstr ""
+#~ "Mostrar únicamente aquellos libros que tengan el texto especificado en su "
+#~ "ruta completa. La búsqueda no distingue mayúsculas de minúsculas."
 
 #~ msgid "Show page numbers"
 #~ msgstr "Mostrar números de página"
