@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -186,15 +186,6 @@ msgid "Could not read %s"
 msgstr "No s'ha pogut llegir %s"
 
 #
-# File: src/edit.py, line: 255
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-"A aquesta llista només s'hi afegeixen automàticament els fitxers dels arxius "
-"que MComix reconeix com a comentaris."
-
-#
 # File: src/edit.py, line: 270
 msgid "Size"
 msgstr "Mida"
@@ -204,6 +195,12 @@ msgstr "Rea_nomena el fitxer…"
 
 msgid "Re_move files"
 msgstr "Treu _els fitxers"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "Fitxers de text del llibre amb el nom acabat en %s. En desar es conserven amb les pàgines."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -4305,6 +4302,15 @@ msgstr "_Inclou"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
+
+#
+# File: src/edit.py, line: 255
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr ""
+#~ "A aquesta llista només s'hi afegeixen automàticament els fitxers dels "
+#~ "arxius que MComix reconeix com a comentaris."
 
 #
 # File: src/edit.py, line: 168

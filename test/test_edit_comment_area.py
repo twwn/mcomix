@@ -16,6 +16,7 @@ from . import MComixTest, wait_for
 from mcomix import edit_comment_area
 from mcomix import rename_dialog
 from mcomix.dialog import Response
+from mcomix.preferences import prefs
 
 
 class _StubBook:
@@ -110,6 +111,18 @@ class CommentAreaTest(MComixTest):
     def test_fetching_the_comments_lists_every_one_of_them(self):
         self.area.fetch_comments()
         self.assertEqual(self.area.get_file_listing(), self.paths)
+
+    def test_the_note_names_the_endings_it_lists(self):
+        """It said "Please note" and "the files that MComix recognizes
+        as comments", and never which."""
+        prefs['comment extensions'] = ['txt', 'nfo', 'xml']
+        self.area.fetch_comments()
+        self.assertEqual('Text files in the book whose names end in .txt, '
+                         '.nfo, .xml. Saving keeps them with the pages.',
+                         self.area._info.get_label())
+        prefs['comment extensions'] = []
+        self.area.fetch_comments()
+        self.assertFalse(self.area._info.get_visible())
 
     def test_fetching_twice_lists_each_comment_once(self):
         """The list of pages beside this one replaces what it shows, and

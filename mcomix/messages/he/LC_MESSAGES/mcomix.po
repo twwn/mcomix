@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -162,14 +162,6 @@ msgstr "אין קובצי הערות"
 msgid "Could not read %s"
 msgstr "לא ניתן לקרוא את %s"
 
-# מזהם = מזהה אותם
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-"נא לשים לב שהקבצים היחידים שייווספו אוטומטית אל רשימה זו יהיו קבצים "
-"בארכיונים שהיישום MComix מזהם כהערות."
-
 msgid "Size"
 msgstr "גודל"
 
@@ -178,6 +170,12 @@ msgstr "_שינוי שם קובץ…"
 
 msgid "Re_move files"
 msgstr "_הסרת קבצים"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "קובצי טקסט בספר ששמם מסתיים ב־%s. השמירה שומרת אותם יחד עם העמודים."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -3767,6 +3765,14 @@ msgstr "_כלול"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
+
+# מזהם = מזהה אותם
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr ""
+#~ "נא לשים לב שהקבצים היחידים שייווספו אוטומטית אל רשימה זו יהיו קבצים "
+#~ "בארכיונים שהיישום MComix מזהם כהערות."
 
 #~ msgid "Remove from archive"
 #~ msgstr "הסר מן ארכיון"

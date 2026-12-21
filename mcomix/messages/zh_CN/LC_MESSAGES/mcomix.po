@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -169,11 +169,6 @@ msgstr "没有注释文件"
 msgid "Could not read %s"
 msgstr "无法读取%s"
 
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr "请注意，只有被MComix认为是注释的文件，才会被自动添加到这个列表中。"
-
 msgid "Size"
 msgstr "大小"
 
@@ -182,6 +177,12 @@ msgstr "重命名文件(_N)…"
 
 msgid "Re_move files"
 msgstr "移除文件(_M)"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "书中名称以 %s 结尾的文本文件。保存时会与页面一起保留。"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -3638,6 +3639,11 @@ msgstr "包含(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次显示收藏库时查找新书(_L)"
+
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr "请注意，只有被MComix认为是注释的文件，才会被自动添加到这个列表中。"
 
 #~ msgid "Remove from archive"
 #~ msgstr "从文件包中删除"

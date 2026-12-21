@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -193,16 +193,6 @@ msgid "Could not read %s"
 msgstr "No se puede leer %s"
 
 #
-# File: src/edit.py, line: 255
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-"Tenga en cuenta que los únicos archivos que se agregan automáticamente a "
-"esta lista son aquellos archivos en los archivadores que MComix reconoce "
-"como comentarios."
-
-#
 # File: src/edit.py, line: 270
 msgid "Size"
 msgstr "Tamaño"
@@ -212,6 +202,12 @@ msgstr "Renombrar arc_hivo…"
 
 msgid "Re_move files"
 msgstr "_Quitar archivos"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "Archivos de texto del libro cuyo nombre termina en %s. Al guardar se conservan con las páginas."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -4300,6 +4296,16 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Buscar libros nuevos la primera vez que se muestra la biblioteca"
+
+#
+# File: src/edit.py, line: 255
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr ""
+#~ "Tenga en cuenta que los únicos archivos que se agregan automáticamente a "
+#~ "esta lista son aquellos archivos en los archivadores que MComix reconoce "
+#~ "como comentarios."
 
 #
 # File: src/edit.py, line: 168

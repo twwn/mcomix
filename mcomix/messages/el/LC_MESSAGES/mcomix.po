@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -182,13 +182,6 @@ msgstr "Κανένα αρχείο σχολίων"
 msgid "Could not read %s"
 msgstr "Δεν ήταν δυνατή η ανάγνωση του %s"
 
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-"Σε αυτή τη λίστα προστίθενται αυτόματα μόνο όσα αρχεία μέσα σε αρχεία "
-"αναγνωρίζει το MComix ως σχόλια."
-
 #
 # File: src/edit.py, line: 270
 msgid "Size"
@@ -199,6 +192,12 @@ msgstr "Μετονομασ_ία αρχείου…"
 
 msgid "Re_move files"
 msgstr "_Αφαίρεση αρχείων"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "Αρχεία κειμένου του βιβλίου με όνομα που τελειώνει σε %s. Η αποθήκευση τα κρατά μαζί με τις σελίδες."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -4267,6 +4266,13 @@ msgstr "Συ_μπερίληψη"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
+
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr ""
+#~ "Σε αυτή τη λίστα προστίθενται αυτόματα μόνο όσα αρχεία μέσα σε αρχεία "
+#~ "αναγνωρίζει το MComix ως σχόλια."
 
 #
 # File: src/edit.py, line: 168

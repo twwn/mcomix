@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -142,7 +142,7 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: mcomix/bookmark_dialog.py:72 mcomix/edit_comment_area.py:38
+#: mcomix/bookmark_dialog.py:72 mcomix/edit_comment_area.py:41
 #: mcomix/file_browser.py:1505 mcomix/keybindings_editor.py:53
 msgid "Name"
 msgstr ""
@@ -208,40 +208,41 @@ msgstr ""
 msgid "Could not read %s"
 msgstr ""
 
-#: mcomix/edit_comment_area.py:30
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-
-#: mcomix/edit_comment_area.py:39 mcomix/file_browser.py:1509
+#: mcomix/edit_comment_area.py:42 mcomix/file_browser.py:1509
 #: mcomix/properties_dialog.py:300 mcomix/library/book_properties.py:121
 msgid "Size"
 msgstr ""
 
-#: mcomix/edit_comment_area.py:106
+#: mcomix/edit_comment_area.py:109
 msgid "Re_name file…"
 msgstr ""
 
-#: mcomix/edit_comment_area.py:108
+#: mcomix/edit_comment_area.py:111
 msgid "Re_move files"
 msgstr ""
 
-#: mcomix/edit_comment_area.py:179
+#: mcomix/edit_comment_area.py:132
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr ""
+
+#: mcomix/edit_comment_area.py:188
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
 msgstr ""
 
-#: mcomix/edit_comment_area.py:184
+#: mcomix/edit_comment_area.py:193
 #, python-format
 msgid "A page of the book is called \"%s\" already."
 msgstr ""
 
-#: mcomix/edit_comment_area.py:189 mcomix/file_actions.py:2524
+#: mcomix/edit_comment_area.py:198 mcomix/file_actions.py:2524
 msgid "Rename file?"
 msgstr ""
 
-#: mcomix/edit_comment_area.py:190 mcomix/file_actions.py:2525
+#: mcomix/edit_comment_area.py:199 mcomix/file_actions.py:2525
 msgid "Please enter a new name for this file."
 msgstr ""
 

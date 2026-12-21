@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -157,13 +157,6 @@ msgstr "Nincsenek megjegyzésfájlok"
 msgid "Could not read %s"
 msgstr "Nem olvasható a(z) %s"
 
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-"Ehhez a listához csak azok az archívumbeli fájlok adódnak hozzá "
-"automatikusan, amelyeket az MComix megjegyzésként ismer fel."
-
 msgid "Size"
 msgstr "Méret"
 
@@ -172,6 +165,12 @@ msgstr "Új név me_gadása…"
 
 msgid "Re_move files"
 msgstr "Fájlok _eltávolítása"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "A könyv szövegfájljai, amelyek neve így végződik: %s. Mentéskor az oldalakkal együtt megmaradnak."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -3824,6 +3823,13 @@ msgstr "_Visszavétel"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Új könyvek keresése a könyvtár első megjelenítésekor"
+
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr ""
+#~ "Ehhez a listához csak azok az archívumbeli fájlok adódnak hozzá "
+#~ "automatikusan, amelyeket az MComix megjegyzésként ismer fel."
 
 #~ msgid "Remove from archive"
 #~ msgstr "Törlés a gyűjteményből."

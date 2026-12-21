@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -162,13 +162,6 @@ msgstr "Komentarų failų nėra"
 msgid "Could not read %s"
 msgstr "Nepavyko perskaityti %s"
 
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-"Į šį sąrašą automatiškai įtraukiami tik tie archyvuose esantys failai, "
-"kuriuos MComix atpažįsta kaip komentarus."
-
 msgid "Size"
 msgstr "Dydis"
 
@@ -177,6 +170,12 @@ msgstr "Pervad_inti failą…"
 
 msgid "Re_move files"
 msgstr "_Pašalinti failus"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "Knygos tekstiniai failai, kurių pavadinimai baigiasi %s. Įrašant jie išlieka kartu su puslapiais."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -3832,6 +3831,13 @@ msgstr "Įt_raukti"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Ieškoti naujų _knygų pirmą kartą parodžius biblioteką"
+
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr ""
+#~ "Į šį sąrašą automatiškai įtraukiami tik tie archyvuose esantys failai, "
+#~ "kuriuos MComix atpažįsta kaip komentarus."
 
 #~ msgid "Remove from archive"
 #~ msgstr "Pašalinti iš archyvo"

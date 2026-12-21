@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -158,13 +158,6 @@ msgstr "Nenhum arquivo de comentários"
 msgid "Could not read %s"
 msgstr "Não foi possível ler %s"
 
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-"A esta lista só são adicionados automaticamente os arquivos dentro de "
-"arquivos compactados que o MComix reconhece como comentários."
-
 msgid "Size"
 msgstr "Tamanho"
 
@@ -173,6 +166,12 @@ msgstr "Re_nomear arquivo…"
 
 msgid "Re_move files"
 msgstr "Remover _arquivos"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "Arquivos de texto do livro cujo nome termina em %s. Ao salvar, eles ficam junto com as páginas."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -3812,6 +3811,13 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Procurar novos livros na primeira vez que a biblioteca for exibida"
+
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr ""
+#~ "A esta lista só são adicionados automaticamente os arquivos dentro de "
+#~ "arquivos compactados que o MComix reconhece como comentários."
 
 #~ msgid "Remove from archive"
 #~ msgstr "Remover do arquivo"

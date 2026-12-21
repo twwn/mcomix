@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -189,15 +189,6 @@ msgid "Could not read %s"
 msgstr "Nie mozna odczytać %s"
 
 #
-# File: src/edit.py, line: 255
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-"Automatycznie dodawane są do tej listy tylko te pliki w archiwach, które "
-"MComix rozpoznaje jako uwagi."
-
-#
 # File: src/edit.py, line: 270
 msgid "Size"
 msgstr "Rozmiar"
@@ -207,6 +198,12 @@ msgstr "Z_mień nazwę pliku…"
 
 msgid "Re_move files"
 msgstr "_Usuń pliki"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "Pliki tekstowe w książce, których nazwy kończą się na %s. Zapis zachowuje je razem ze stronami."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -4348,6 +4345,15 @@ msgstr "_Włącz"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
+
+#
+# File: src/edit.py, line: 255
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr ""
+#~ "Automatycznie dodawane są do tej listy tylko te pliki w archiwach, które "
+#~ "MComix rozpoznaje jako uwagi."
 
 #
 # File: src/edit.py, line: 168

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -186,15 +186,6 @@ msgid "Could not read %s"
 msgstr "Tak dapat membaca %s"
 
 #
-# File: src/edit.py, line: 255
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-"Ke daftar ini hanya ditambahkan secara otomatis berkas di dalam arsip yang "
-"dikenali MComix sebagai komentar."
-
-#
 # File: src/edit.py, line: 270
 msgid "Size"
 msgstr "Ukuran"
@@ -204,6 +195,12 @@ msgstr "_Ganti nama berkas…"
 
 msgid "Re_move files"
 msgstr "_Hapus berkas"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "Berkas teks dalam buku yang namanya berakhiran %s. Menyimpan tetap menyertakannya bersama halaman."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -4248,6 +4245,15 @@ msgstr "_Sertakan"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
+
+#
+# File: src/edit.py, line: 255
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr ""
+#~ "Ke daftar ini hanya ditambahkan secara otomatis berkas di dalam arsip "
+#~ "yang dikenali MComix sebagai komentar."
 
 #
 # File: src/edit.py, line: 168

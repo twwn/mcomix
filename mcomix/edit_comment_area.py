@@ -9,6 +9,7 @@ from mcomix import rename_dialog
 from mcomix import widgets
 from mcomix.dialog import Response
 from mcomix.i18n import _
+from mcomix.preferences import prefs
 
 from typing import TYPE_CHECKING
 
@@ -27,9 +28,11 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         scrolled = Gtk.ScrolledWindow()
         widgets.pack(self, scrolled, True, True, 0)
 
-        info = Gtk.Label(label=_('Please note that the only files that are automatically added to this list are those files in archives that MComix recognizes as comments.'))
-        info.set_wrap(True)
-        widgets.pack(self, info, False, False, 10)
+        # Which files are listed, by the endings the preferences give
+        # them (fetch_comments()): the note used to say only "those
+        # files in archives that MComix recognizes as comments".
+        self._info = Gtk.Label(wrap=True)
+        widgets.pack(self, self._info, False, False, 10)
 
         # A row carries the basename, the size as it is written out,
         # and the full path the archive is built from.  Several files can
@@ -122,6 +125,12 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         self._list.set_rows([
             self._row_for(path, name)
             for path, name in self._window.file_actions.comment_pairs()])
+        endings = ', '.join('.' + ending
+                            for ending in prefs['comment extensions'])
+        self._info.set_visible(bool(endings))
+        self._info.set_label(
+            _('Text files in the book whose names end in %s. Saving keeps '
+              'them with the pages.') % endings)
 
     @staticmethod
     def _size_of(path: str) -> str:

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -186,15 +186,6 @@ msgid "Could not read %s"
 msgstr "Neuspješno čitanje %s"
 
 #
-# File: src/edit.py, line: 255
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-"Na ovaj se popis automatski dodaju samo one datoteke u arhivama koje MComix "
-"prepoznaje kao komentare."
-
-#
 # File: src/edit.py, line: 270
 msgid "Size"
 msgstr "Veličina"
@@ -204,6 +195,12 @@ msgstr "Pr_eimenuj datoteku…"
 
 msgid "Re_move files"
 msgstr "_Ukloni datoteke"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "Tekstne datoteke u knjizi čiji nazivi završavaju na %s. Spremanje ih zadržava uz stranice."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -4328,6 +4325,15 @@ msgstr "U_ključi"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
+
+#
+# File: src/edit.py, line: 255
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr ""
+#~ "Na ovaj se popis automatski dodaju samo one datoteke u arhivama koje "
+#~ "MComix prepoznaje kao komentare."
 
 #
 # File: src/edit.py, line: 168

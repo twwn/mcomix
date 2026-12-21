@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -159,13 +159,6 @@ msgstr "Немає файлів коментарів"
 msgid "Could not read %s"
 msgstr "Не можу прочитати %s"
 
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-"До цього переліку автоматично додаються лише ті файли в архівах, які MComix "
-"розпізнає як коментарі."
-
 msgid "Size"
 msgstr "Розмір"
 
@@ -174,6 +167,12 @@ msgstr "Перей_менувати файл…"
 
 msgid "Re_move files"
 msgstr "_Прибрати файли"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "Текстові файли книги, назви яких закінчуються на %s. Під час збереження вони лишаються разом зі сторінками."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -3840,6 +3839,13 @@ msgstr "_Урахувати"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Знаходити нові книжки при першому показі бібліотеки"
+
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr ""
+#~ "До цього переліку автоматично додаються лише ті файли в архівах, які "
+#~ "MComix розпізнає як коментарі."
 
 #~ msgid "Remove from archive"
 #~ msgstr "Видалити з архіву"

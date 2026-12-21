@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -156,13 +156,6 @@ msgstr "주석 파일 없음"
 msgid "Could not read %s"
 msgstr "%s을(를) 읽을 수 없습니다"
 
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-"참고: 압축파일 내 MComix가 주석으로 인식한 파일만 \n"
-"이 목록에 자동으로 추가합니다."
-
 msgid "Size"
 msgstr "크기"
 
@@ -171,6 +164,12 @@ msgstr "파일 이름 변경(_N)…"
 
 msgid "Re_move files"
 msgstr "파일 제거(_M)"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "이름이 %s(으)로 끝나는 책 속 텍스트 파일입니다. 저장하면 페이지와 함께 유지됩니다."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -3704,6 +3703,13 @@ msgstr "포함(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
+
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr ""
+#~ "참고: 압축파일 내 MComix가 주석으로 인식한 파일만 \n"
+#~ "이 목록에 자동으로 추가합니다."
 
 #~ msgid "Remove from archive"
 #~ msgstr "압축파일에서 제거"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -178,13 +178,6 @@ msgstr "Geen commentaarbestanden"
 msgid "Could not read %s"
 msgstr "Kon %s niet lezen"
 
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-"Aan deze lijst worden alleen die bestanden in archieven automatisch "
-"toegevoegd die MComix als commentaar herkent."
-
 #
 # File: src/edit.py, line: 270
 msgid "Size"
@@ -195,6 +188,12 @@ msgstr "Bestand _hernoemen…"
 
 msgid "Re_move files"
 msgstr "Bestanden _verwijderen"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "Tekstbestanden in het boek waarvan de naam eindigt op %s. Bij opslaan blijven ze bij de pagina’s."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -4253,6 +4252,13 @@ msgstr "Op_nemen"
 msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Nieuwe _boeken zoeken wanneer de bibliotheek voor het eerst wordt getoond"
+
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr ""
+#~ "Aan deze lijst worden alleen die bestanden in archieven automatisch "
+#~ "toegevoegd die MComix als commentaar herkent."
 
 #
 # File: src/edit.py, line: 168

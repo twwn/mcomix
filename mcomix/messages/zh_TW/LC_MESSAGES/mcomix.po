@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:42+0100\n"
+"POT-Creation-Date: 2026-12-21 01:45+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -161,12 +161,6 @@ msgstr "沒有註解檔案"
 msgid "Could not read %s"
 msgstr "無法讀取 %s"
 
-msgid ""
-"Please note that the only files that are automatically added to this list "
-"are those files in archives that MComix recognizes as comments."
-msgstr ""
-"請注意：只有壓縮檔內被 MComix 認為是註解的檔案，才會被自動加入這個清單。"
-
 msgid "Size"
 msgstr "大小"
 
@@ -175,6 +169,12 @@ msgstr "重新命名檔案(_N)…"
 
 msgid "Re_move files"
 msgstr "移除檔案(_M)"
+
+#, python-format
+msgid ""
+"Text files in the book whose names end in %s. Saving keeps them with the "
+"pages."
+msgstr "書中名稱以 %s 結尾的文字檔。儲存時會與頁面一起保留。"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -3625,6 +3625,12 @@ msgstr "納入(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次顯示書庫時尋找新書(_L)"
+
+#~ msgid ""
+#~ "Please note that the only files that are automatically added to this list "
+#~ "are those files in archives that MComix recognizes as comments."
+#~ msgstr ""
+#~ "請注意：只有壓縮檔內被 MComix 認為是註解的檔案，才會被自動加入這個清單。"
 
 #~ msgid "Remove from archive"
 #~ msgstr "從壓縮檔移除"
