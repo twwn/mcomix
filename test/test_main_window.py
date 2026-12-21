@@ -6159,6 +6159,20 @@ class MainWindowTest(MComixTest):
             and self.window.imagehandler.get_current_page() == 2,
             seconds=20), 'the book did not come back at the page read')
 
+    def _shrink_asked(self, path):
+        """Choose Shrink pages, have the dialog look, and answer with
+        the dialog once it offers the book at <path> alone."""
+        self.window.actiongroup.get_action('shrink_pages').activate()
+        self._pump()
+        asked, = [window for window in Gtk.Window.list_toplevels()
+                  if isinstance(window, shrink_dialog.ShrinkDialog)]
+        self.addCleanup(asked.destroy)
+        asked.response(shrink_dialog._FIND)
+        self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
+        self._pump()
+        self.assertEqual([path], asked.ticked())
+        return asked
+
     def test_shrinking_goes_on_reading_the_book_shrunk(self):
         """The open book is read by the window, written once the reader
         says Shrink, and opened again at the page being read."""
@@ -6175,15 +6189,7 @@ class MainWindowTest(MComixTest):
         self.enterContext(unittest.mock.patch.object(
             tools, 'move_to_trash', os.remove))
 
-        self.window.actiongroup.get_action('shrink_pages').activate()
-        self._pump()
-        asked, = [window for window in Gtk.Window.list_toplevels()
-                  if isinstance(window, shrink_dialog.ShrinkDialog)]
-        self.addCleanup(asked.destroy)
-        asked.response(shrink_dialog._FIND)
-        self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
-        self._pump()
-        self.assertEqual([path], asked.ticked())
+        asked = self._shrink_asked(path)
         asked.response(Response.OK)
         self._pump()
         self.assertIsNotNone(self._progress_done())
@@ -6194,6 +6200,34 @@ class MainWindowTest(MComixTest):
             lambda: self.window.filehandler.get_path_to_base() == path
             and self.window.imagehandler.get_current_page() == 2,
             seconds=20), 'the book did not come back at the page read')
+
+    def test_shrink_answered_after_another_book_opened_writes_nothing(self):
+        """A second MComix can hand a book over while the question is
+        up; the answer is about the book it was asked over, which has
+        left."""
+        path = self._book_of({
+            '01.jpg': encoded(drawn_page(1, (1000, 1500)), 'JPEG',
+                              quality=95),
+            '02.png': line_art_png(size=(200, 300))})
+        with open(path, 'rb') as book:
+            before = book.read()
+        self.enterContext(unittest.mock.patch.dict(
+            prefs, {'shrink page height': 600, 'shrink least share': 0}))
+        asked = self._shrink_asked(path)
+        other = os.path.join(self.tmp_dir, 'Other.cbz')
+        shutil.copy(NORMAL_ZIP, other)
+        self.window.filehandler.open_file(other)
+        self.assertTrue(wait_for(
+            lambda: self.window.imagehandler.get_number_of_pages() > 2,
+            seconds=20), 'the other book never listed its pages')
+
+        asked.response(Response.OK)
+        self._pump()
+
+        with open(path, 'rb') as book:
+            self.assertEqual(before, book.read())
+        self.assertEqual(other, self.window.filehandler.get_path_to_base())
+        self.assertTrue(self.window.filehandler.file_loaded)
 
     def test_storing_pages_as_webp_can_be_called_off(self):
         path = self._png_book()
