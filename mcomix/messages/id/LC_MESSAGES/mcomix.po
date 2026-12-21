@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -292,6 +292,17 @@ msgstr[0] ""
 
 msgid "_Keep them"
 msgstr "_Pertahankan"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "%d berkas dilewati: bukan gambar maupun berkas komentar"
+
+msgid "Import pages and comment files"
+msgstr "Impor halaman dan berkas komentar"
+
+msgid "_Import"
+msgstr "_Impor"
 
 #
 # File: src/archive.py, line: 301
@@ -4666,9 +4677,6 @@ msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Pintasan baru…"
-
-#~ msgid "_Import"
-#~ msgstr "_Impor"
 
 #~ msgid "Save _As"
 #~ msgstr "Simp_an Sebagai"

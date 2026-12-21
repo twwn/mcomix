@@ -820,6 +820,7 @@ class FileDialogStub:
 
     def __init__(self, **_properties):
         self.title = None
+        self.accept_label = None
         self.folder = None
         self.save_name = None
         self.filters = []
@@ -836,6 +837,9 @@ class FileDialogStub:
 
     def get_title(self):
         return self.title
+
+    def set_accept_label(self, label):
+        self.accept_label = label
 
     def set_initial_folder(self, folder):
         self.folder = folder.get_path()

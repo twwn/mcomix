@@ -80,14 +80,18 @@ def format_filters(archives: bool = False,
 def ask(parent: Gtk.Window | None, kind: str,
         chosen: Callable[[list[str]], object], *, title: str | None = None,
         folder: str | None = None, name: str | None = None,
-        filters: Sequence[Gtk.FileFilter] = ()) -> None:
+        filters: Sequence[Gtk.FileFilter] = (),
+        accept: str | None = None) -> None:
     """Ask the desktop for files to open, a name to save as, or a folder
     (<kind>), starting in <folder> with <name> filled in, and hand the
     paths chosen to <chosen>; a dismissed dialog hands over nothing, and
-    one the desktop failed to show says so."""
+    one the desktop failed to show says so.  <accept> names the button
+    that chooses, in place of the desktop's Open or Save."""
     dialog = Gtk.FileDialog(modal=True)
     if title is not None:
         dialog.set_title(title)
+    if accept is not None:
+        dialog.set_accept_label(accept)
     if folder:
         dialog.set_initial_folder(Gio.File.new_for_path(folder))
     if name is not None:

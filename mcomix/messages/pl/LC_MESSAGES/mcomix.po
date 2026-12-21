@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -301,6 +301,19 @@ msgstr[2] ""
 
 msgid "_Keep them"
 msgstr "Za_chowaj"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "Pominięto %d plik: nie jest obrazem ani plikiem z uwagami"
+msgstr[1] "Pominięto %d pliki: nie są obrazami ani plikami z uwagami"
+msgstr[2] "Pominięto %d plików: nie są obrazami ani plikami z uwagami"
+
+msgid "Import pages and comment files"
+msgstr "Importuj strony i pliki z uwagami"
+
+msgid "_Import"
+msgstr "_Importuj"
 
 #
 # File: src/archive.py, line: 301
@@ -4765,9 +4778,6 @@ msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Nowy skrót…"
-
-#~ msgid "_Import"
-#~ msgstr "_Importuj"
 
 #~ msgid "Save _As"
 #~ msgstr "Zapi_sz jako"

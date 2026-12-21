@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -270,6 +270,18 @@ msgstr[1] ""
 
 msgid "_Keep them"
 msgstr "_Behalten"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "%d Datei ausgelassen: weder Bild noch Kommentar"
+msgstr[1] "%d Dateien ausgelassen: weder Bilder noch Kommentare"
+
+msgid "Import pages and comment files"
+msgstr "Seiten und Kommentare importieren"
+
+msgid "_Import"
+msgstr "_Importieren"
 
 msgid "Save as a ZIP archive"
 msgstr "Als ZIP-Archiv speichern"
@@ -4277,9 +4289,6 @@ msgstr "_Neue Bücher suchen, wenn die Bibliothek zum ersten Mal angezeigt wird"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Neues Tastenkürzel…"
-
-#~ msgid "_Import"
-#~ msgstr "_Importieren"
 
 #~ msgid "Save _As"
 #~ msgstr "Speichern _unter"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -306,6 +306,19 @@ msgstr[2] ""
 
 msgid "_Keep them"
 msgstr "Оста_вить"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "Пропущен %d файл: не изображение и не файл комментариев"
+msgstr[1] "Пропущено %d файла: не изображения и не файлы комментариев"
+msgstr[2] "Пропущено %d файлов: не изображения и не файлы комментариев"
+
+msgid "Import pages and comment files"
+msgstr "Импорт страниц и файлов комментариев"
+
+msgid "_Import"
+msgstr "_Импортировать"
 
 #
 # File: src/archive.py, line: 301
@@ -4798,9 +4811,6 @@ msgstr "_Находить новые книги при первом показе
 
 #~ msgid "New accelerator…"
 #~ msgstr "Новая комбинация клавиш…"
-
-#~ msgid "_Import"
-#~ msgstr "_Импортировать"
 
 #~ msgid "Save _As"
 #~ msgstr "Сохранить _как"

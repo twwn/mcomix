@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -293,6 +293,18 @@ msgstr[1] ""
 
 msgid "_Keep them"
 msgstr "Man_té-les"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "%d fitxer omès: no és una imatge ni un fitxer de comentaris"
+msgstr[1] "%d fitxers omesos: no són imatges ni fitxers de comentaris"
+
+msgid "Import pages and comment files"
+msgstr "Importa pàgines i fitxers de comentaris"
+
+msgid "_Import"
+msgstr "_Importa"
 
 #
 # File: src/archive.py, line: 301
@@ -4726,9 +4738,6 @@ msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Drecera nova…"
-
-#~ msgid "_Import"
-#~ msgstr "_Importa"
 
 #~ msgid "Save _As"
 #~ msgstr "_Anomena i desa"

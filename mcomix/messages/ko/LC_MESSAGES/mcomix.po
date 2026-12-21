@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -255,6 +255,17 @@ msgstr[0] ""
 
 msgid "_Keep them"
 msgstr "유지(_K)"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "파일 %d개를 제외했습니다: 그림도 주석 파일도 아닙니다"
+
+msgid "Import pages and comment files"
+msgstr "페이지와 주석 파일 가져오기"
+
+msgid "_Import"
+msgstr "가져오기(_I)"
 
 msgid "Save as a ZIP archive"
 msgstr "ZIP 압축파일로 저장"
@@ -4071,9 +4082,6 @@ msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
 
 #~ msgid "New accelerator…"
 #~ msgstr "새 단축키…"
-
-#~ msgid "_Import"
-#~ msgstr "가져오기(_I)"
 
 #~ msgid "Save _As"
 #~ msgstr "다른 이름으로 저장(_A)"

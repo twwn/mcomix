@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -301,6 +301,18 @@ msgstr[1] ""
 
 msgid "_Keep them"
 msgstr "_Behåll"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "%d fil utelämnad: varken bild eller kommentar"
+msgstr[1] "%d filer utelämnade: varken bilder eller kommentarer"
+
+msgid "Import pages and comment files"
+msgstr "Importera sidor och kommentarer"
+
+msgid "_Import"
+msgstr "_Importera"
 
 #
 # File: src/archive.py, line: 301
@@ -4727,9 +4739,6 @@ msgstr "_Hitta nya böcker första gången biblioteket visas"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Ny snabbtangent…"
-
-#~ msgid "_Import"
-#~ msgstr "_Importera"
 
 #~ msgid "Save _As"
 #~ msgstr "Spara _som"

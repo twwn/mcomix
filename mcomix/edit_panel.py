@@ -434,7 +434,17 @@ class EditPanel(page_panel.PagePanel):
         single undo takes the whole import back.
         """
         images, comments = self._importable(paths)
+        self._say_left_out(len(paths) - len(images) - len(comments))
         return self._window.file_actions.add_files(images, position, comments)
+
+    def _say_left_out(self, count: int) -> None:
+        """Say that <count> of the files chosen or dropped were neither
+        pictures nor comment files: they were left out with no word."""
+        if count:
+            self._window.osd.show(i18n.get_translation().ngettext(
+                '%d file left out: not a picture or a comment file',
+                '%d files left out: not pictures or comment files',
+                count) % count)
 
     def import_dropped(self, paths: list[str], position: int) -> bool:
         """Add copies of the files dropped from another program, the
@@ -445,6 +455,7 @@ class EditPanel(page_panel.PagePanel):
         book closes.  A file that cannot be copied is left out.
         """
         images, comments = self._importable(paths)
+        self._say_left_out(len(paths) - len(images) - len(comments))
         copies = []
         for path in images + comments:
             try:
@@ -464,9 +475,13 @@ class EditPanel(page_panel.PagePanel):
         file_dialogs.add_extensions(comments,
                                     prefs['comment extensions'])
         filters = file_dialogs.format_filters(images=True)
+        # Named, title and button, for what it does: the desktop's
+        # chooser said "Open", with no title, over a book already open.
         file_dialogs.ask(self._window, file_dialogs.OPEN,
                          lambda paths: self.import_files(
                              paths, self._image_area.insertion_point()),
+                         title=_('Import pages and comment files'),
+                         accept=_('_Import'),
                          filters=filters[:1] + [comments] + filters[1:])
 
     def load_original_files(self) -> bool:

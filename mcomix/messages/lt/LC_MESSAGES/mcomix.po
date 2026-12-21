@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -268,6 +268,19 @@ msgstr[2] ""
 
 msgid "_Keep them"
 msgstr "_Palikti"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "Praleistas %d failas: tai nei paveikslėlis, nei komentarų failas"
+msgstr[1] "Praleisti %d failai: tai nei paveikslėliai, nei komentarų failai"
+msgstr[2] "Praleista %d failų: tai nei paveikslėliai, nei komentarų failai"
+
+msgid "Import pages and comment files"
+msgstr "Importuoti puslapius ir komentarų failus"
+
+msgid "_Import"
+msgstr "_Importuoti"
 
 msgid "Save as a ZIP archive"
 msgstr "Įrašyti kaip ZIP archyvą"
@@ -4206,9 +4219,6 @@ msgstr "Ieškoti naujų _knygų pirmą kartą parodžius biblioteką"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Nauja sparčioji klavišų kombinacija…"
-
-#~ msgid "_Import"
-#~ msgstr "_Importuoti"
 
 #~ msgid "Save _As"
 #~ msgstr "Įrašyti t_aip"

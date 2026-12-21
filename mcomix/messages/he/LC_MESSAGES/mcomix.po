@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -259,6 +259,18 @@ msgstr[1] "בטל הכול מבטל גם %d שינויים שנעשו בספר �
 
 msgid "_Keep them"
 msgstr "_להשאיר"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "קובץ %d הושמט: אינו תמונה ואינו קובץ הערות"
+msgstr[1] "%d קבצים הושמטו: אינם תמונות ואינם קבצי הערות"
+
+msgid "Import pages and comment files"
+msgstr "ייבוא עמודים וקבצי הערות"
+
+msgid "_Import"
+msgstr "_ייבוא"
 
 msgid "Save as a ZIP archive"
 msgstr "שמירה כארכיון ZIP"
@@ -4139,9 +4151,6 @@ msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונ�
 
 #~ msgid "New accelerator…"
 #~ msgstr "קיצור דרך חדש…"
-
-#~ msgid "_Import"
-#~ msgstr "_ייבוא"
 
 #~ msgid "Save _As"
 #~ msgstr "שמירה _בשם"

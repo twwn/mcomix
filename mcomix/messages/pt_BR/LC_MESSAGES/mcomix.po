@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -261,6 +261,18 @@ msgstr[1] ""
 
 msgid "_Keep them"
 msgstr "_Manter"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "%d arquivo deixado de fora: não é imagem nem arquivo de comentário"
+msgstr[1] "%d arquivos deixados de fora: não são imagens nem arquivos de comentário"
+
+msgid "Import pages and comment files"
+msgstr "Importar páginas e arquivos de comentário"
+
+msgid "_Import"
+msgstr "_Importar"
 
 msgid "Save as a ZIP archive"
 msgstr "Salvar como arquivo ZIP"
@@ -4195,9 +4207,6 @@ msgstr "_Procurar novos livros na primeira vez que a biblioteca for exibida"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Novo atalho…"
-
-#~ msgid "_Import"
-#~ msgstr "_Importar"
 
 #~ msgid "Save _As"
 #~ msgstr "Salvar _como"

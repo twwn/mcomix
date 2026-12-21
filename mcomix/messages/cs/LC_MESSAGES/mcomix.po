@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -298,6 +298,19 @@ msgstr[2] ""
 
 msgid "_Keep them"
 msgstr "Po_nechat"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "%d soubor vynechán: není to obrázek ani soubor s komentáři"
+msgstr[1] "%d soubory vynechány: nejsou to obrázky ani soubory s komentáři"
+msgstr[2] "%d souborů vynecháno: nejsou to obrázky ani soubory s komentáři"
+
+msgid "Import pages and comment files"
+msgstr "Importovat stránky a soubory s komentáři"
+
+msgid "_Import"
+msgstr "_Importovat"
 
 #
 # File: src/archive.py, line: 301
@@ -4714,9 +4727,6 @@ msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Nová zkratka…"
-
-#~ msgid "_Import"
-#~ msgstr "_Importovat"
 
 #~ msgid "Save _As"
 #~ msgstr "Uložit _jako"

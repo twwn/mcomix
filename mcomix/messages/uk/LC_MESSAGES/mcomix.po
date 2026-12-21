@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -262,6 +262,19 @@ msgstr[2] ""
 
 msgid "_Keep them"
 msgstr "Зали_шити"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "Пропущено %d файл: не зображення і не файл коментарів"
+msgstr[1] "Пропущено %d файли: не зображення і не файли коментарів"
+msgstr[2] "Пропущено %d файлів: не зображення і не файли коментарів"
+
+msgid "Import pages and comment files"
+msgstr "Імпорт сторінок і файлів коментарів"
+
+msgid "_Import"
+msgstr "_Імпортувати"
 
 msgid "Save as a ZIP archive"
 msgstr "Зберегти як архів ZIP"
@@ -4213,9 +4226,6 @@ msgstr "_Знаходити нові книжки при першому пока
 
 #~ msgid "New accelerator…"
 #~ msgstr "Нове сполучення клавіш…"
-
-#~ msgid "_Import"
-#~ msgstr "_Імпортувати"
 
 #~ msgid "Save _As"
 #~ msgstr "Зберегти _як"

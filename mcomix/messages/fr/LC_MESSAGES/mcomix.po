@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -263,6 +263,18 @@ msgstr[1] ""
 
 msgid "_Keep them"
 msgstr "Les _garder"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "%d fichier ignoré : ni une image ni un fichier de commentaires"
+msgstr[1] "%d fichiers ignorés : ni des images ni des fichiers de commentaires"
+
+msgid "Import pages and comment files"
+msgstr "Importer des pages et des fichiers de commentaires"
+
+msgid "_Import"
+msgstr "_Importer"
 
 msgid "Save as a ZIP archive"
 msgstr "Enregistrer comme archive ZIP"
@@ -4261,9 +4273,6 @@ msgstr "_Chercher les nouveaux livres au premier affichage de la bibliothèque"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Nouveau raccourci…"
-
-#~ msgid "_Import"
-#~ msgstr "_Importer"
 
 #~ msgid "Save _As"
 #~ msgstr "_Enregistrer sous…"

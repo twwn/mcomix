@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -298,6 +298,19 @@ msgstr[2] ""
 
 msgid "_Keep them"
 msgstr "Za_drži"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "%d datoteka izostavljena: nije slika ni datoteka s komentarima"
+msgstr[1] "%d datoteke izostavljene: nisu slike ni datoteke s komentarima"
+msgstr[2] "%d datoteka izostavljeno: nisu slike ni datoteke s komentarima"
+
+msgid "Import pages and comment files"
+msgstr "Uvezi stranice i datoteke s komentarima"
+
+msgid "_Import"
+msgstr "_Uvezi"
 
 #
 # File: src/archive.py, line: 301
@@ -4743,9 +4756,6 @@ msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Novi prečac…"
-
-#~ msgid "_Import"
-#~ msgstr "_Uvezi"
 
 #~ msgid "Save _As"
 #~ msgstr "Spremi _kao"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -284,6 +284,18 @@ msgstr[1] ""
 
 msgid "_Keep them"
 msgstr "_Behouden"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "%d bestand overgeslagen: geen afbeelding of commentaarbestand"
+msgstr[1] "%d bestanden overgeslagen: geen afbeeldingen of commentaarbestanden"
+
+msgid "Import pages and comment files"
+msgstr "Pagina's en commentaarbestanden importeren"
+
+msgid "_Import"
+msgstr "_Importeren"
 
 #
 # File: src/archive.py, line: 301
@@ -4677,9 +4689,6 @@ msgstr ""
 
 #~ msgid "New accelerator…"
 #~ msgstr "Nieuwe sneltoets…"
-
-#~ msgid "_Import"
-#~ msgstr "_Importeren"
 
 #~ msgid "Save _As"
 #~ msgstr "Opslaan _als"

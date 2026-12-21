@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -267,6 +267,18 @@ msgstr[1] ""
 
 msgid "_Keep them"
 msgstr "_Mantieni"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "%d file escluso: non è un'immagine né un file di commento"
+msgstr[1] "%d file esclusi: non sono immagini né file di commento"
+
+msgid "Import pages and comment files"
+msgstr "Importa pagine e file di commento"
+
+msgid "_Import"
+msgstr "_Importa"
 
 msgid "Save as a ZIP archive"
 msgstr "Salva come archivio ZIP"
@@ -4234,9 +4246,6 @@ msgstr ""
 
 #~ msgid "New accelerator…"
 #~ msgstr "Nuova scorciatoia…"
-
-#~ msgid "_Import"
-#~ msgstr "_Importa"
 
 #~ msgid "Save _As"
 #~ msgstr "_Salva come"

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -302,6 +302,18 @@ msgstr[1] ""
 
 msgid "_Keep them"
 msgstr "_Conservarlas"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "%d archivo omitido: no es una imagen ni un comentario"
+msgstr[1] "%d archivos omitidos: no son imágenes ni comentarios"
+
+msgid "Import pages and comment files"
+msgstr "Importar páginas y comentarios"
+
+msgid "_Import"
+msgstr "_Importar"
 
 #
 # File: src/archive.py, line: 301
@@ -4725,9 +4737,6 @@ msgstr "_Buscar libros nuevos la primera vez que se muestra la biblioteca"
 
 #~ msgid "New accelerator…"
 #~ msgstr "Nuevo atajo…"
-
-#~ msgid "_Import"
-#~ msgstr "_Importar"
 
 #~ msgid "Save _As"
 #~ msgstr "Guardar _como"

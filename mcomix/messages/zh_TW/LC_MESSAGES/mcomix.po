@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -257,6 +257,17 @@ msgstr[0] "全部復原也會復原編輯器開啟前對本書所做的 %d 項�
 
 msgid "_Keep them"
 msgstr "保留(_K)"
+
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] "已略過 %d 個檔案：既非圖片也非註解檔"
+
+msgid "Import pages and comment files"
+msgstr "匯入頁面和註解檔"
+
+msgid "_Import"
+msgstr "匯入(_I)"
 
 msgid "Save as a ZIP archive"
 msgstr "另存為 ZIP 壓縮檔"
@@ -3975,9 +3986,6 @@ msgstr "首次顯示書庫時尋找新書(_L)"
 
 #~ msgid "New accelerator…"
 #~ msgstr "新快速鍵…"
-
-#~ msgid "_Import"
-#~ msgstr "匯入(_I)"
 
 #~ msgid "Save _As"
 #~ msgstr "另存為(_A)"

@@ -43,7 +43,7 @@ The archive on disk is untouched until the changes are written.
 - "Remove pages" or "Remove files", in the lists' right-click menus, or Delete, takes out what is selected; the page that takes the place of the first one removed is selected next. Pages added, by Import, Paste, a drop or an undo, are selected and scrolled to.
 - "Rename page…" or F2 names the selected page, pasted or dropped in pages too; "Rename file…" or F2 names a comment file, when it is the only one picked out.
 - "Save page as…" in the page's right-click menu saves a copy of the selected page to a file of its own.
-- "Import…" adds images and comment files from disk, the images after the last page selected, as Paste does, or at the end. It is also in the page grid's right-click menu.
+- "Import…" adds images and comment files from disk, the images after the last page selected, as Paste does, or at the end. A file that is neither is left out, and the page says how many were. It is also in the page grid's right-click menu.
 - A page dragged out of "Pages" is copied to where it is dropped: another MComix's archive editor, or a file manager. With several pages selected, a drag from one of them takes them all.
 - Hold Shift as you drop to move the pages instead: they leave this book, and Undo puts them back.
 - "Copy pages" (CTRL+C), in the page's right-click menu, puts the selected pages on the clipboard as files.

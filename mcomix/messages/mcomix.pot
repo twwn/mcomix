@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:47+0100\n"
+"POT-Creation-Date: 2026-12-21 01:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36,7 +36,7 @@ msgstr ""
 
 #: mcomix/archive_extractor.py:452 mcomix/archive_tools.py:255
 #: mcomix/book_store.py:66 mcomix/book_store.py:71
-#: mcomix/edit_image_area.py:386 mcomix/edit_panel.py:453
+#: mcomix/edit_image_area.py:386 mcomix/edit_panel.py:464
 #: mcomix/image_tools.py:521
 #, python-format
 msgid "! Could not read %s"
@@ -312,7 +312,7 @@ msgctxt "archive editor"
 msgid "Pages"
 msgstr ""
 
-#: mcomix/edit_panel.py:182 mcomix/edit_panel.py:463
+#: mcomix/edit_panel.py:182 mcomix/edit_panel.py:474
 msgid "Comment files"
 msgstr ""
 
@@ -335,7 +335,22 @@ msgstr[1] ""
 msgid "_Keep them"
 msgstr ""
 
-#: mcomix/edit_panel.py:496
+#: mcomix/edit_panel.py:445
+#, python-format
+msgid "%d file left out: not a picture or a comment file"
+msgid_plural "%d files left out: not pictures or comment files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: mcomix/edit_panel.py:483
+msgid "Import pages and comment files"
+msgstr ""
+
+#: mcomix/edit_panel.py:484
+msgid "_Import"
+msgstr ""
+
+#: mcomix/edit_panel.py:511
 msgid "Save as a ZIP archive"
 msgstr ""
 
@@ -747,7 +762,7 @@ msgstr ""
 msgid "_Add"
 msgstr ""
 
-#: mcomix/file_dialogs.py:123
+#: mcomix/file_dialogs.py:127
 msgid "The file dialog could not be shown"
 msgstr ""
 

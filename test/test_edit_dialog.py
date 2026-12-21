@@ -2294,6 +2294,21 @@ class EditArchiveTest(MComixTest):
         self.panel.import_files([os.path.join(self.tmp_dir, 'not there')])
         self.assertFalse(self.panel.undo())
 
+    def test_a_file_import_leaves_out_says_so(self):
+        """A file that is neither a picture nor a comment file was left
+        out with no word."""
+        self._load()
+        added = self._png_copies('imported-1.png')
+        others = [os.path.join(self.tmp_dir, name)
+                  for name in ('notes.md', 'credits.docx')]
+        for other in others:
+            with open(other, 'w'):
+                pass
+        with unittest.mock.patch.object(self.window.osd, 'show') as shown:
+            self.panel.import_files(added + others)
+        shown.assert_called_once_with(
+            '2 files left out: not pictures or comment files')
+
     def test_removing_a_comment_file_can_be_undone(self):
         area = self.panel._comment_area
         before = area.get_file_listing()
@@ -2623,7 +2638,10 @@ class EditArchiveTest(MComixTest):
             pump()
             chooser = file_dialog_standing()
             self.assertEqual('open', chooser.kind)
-            self.assertIsNone(chooser.title)
+            # It had no title and the desktop's "Open" over a book that
+            # is open already.
+            self.assertEqual('Import pages and comment files', chooser.title)
+            self.assertEqual('_Import', chooser.accept_label)
             self.assertEqual(
                 ['All images', 'Comment files'],
                 [each.get_name() for each in chooser.filters[:2]])
