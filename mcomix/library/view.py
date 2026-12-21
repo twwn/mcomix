@@ -896,8 +896,7 @@ class LibraryView(page_panel.PagePanel):
                     stats.pages_and_last_read()]
         ids = [book_id for book_id in map(self.book_area.get_book_at_path,
                                           selected) if book_id is not None]
-        books = [book for book in map(self.backend.get_book_by_id, ids)
-                 if book is not None]
+        books = self.backend.get_books_by_ids(ids)
         if len(selected) > 1:
             return [ngettext('%d book', '%d books', len(books)) % len(books),
                     ', '.join(backend_types.pages_and_size(books)),

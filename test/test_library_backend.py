@@ -1687,6 +1687,41 @@ class BooksOutsideRecentTest(OpenLibraryTest):
             'book that is filed somewhere else does not')
 
 
+class BooksByIdsTest(OpenLibraryTest):
+
+    """The books of many covers selected at once, which the status line
+    sums up: asked for one at a time, 10,000 took 64 ms."""
+
+    def setUp(self):
+        super().setUp()
+        self.ids = []
+        for name in ('one.cbz', 'two.cbz', 'three.cbz'):
+            cursor = self.library._con.execute(
+                '''insert into book (name, path, pages, format, size)
+                   values (?, ?, ?, 1, ?)''',
+                (name, '/books/' + name, len(name), 10 * len(name)))
+            self.ids.append(cursor.lastrowid)
+            cursor.close()
+
+    def test_the_books_asked_for_come_in_one_statement(self):
+        books, statements = self._counted(
+            lambda: self.library.get_books_by_ids(
+                [self.ids[2], self.ids[0], 99]))
+        self.assertEqual(1, len(statements), statements)
+        self.assertEqual(
+            [(self.ids[0], 'one.cbz', 7, 70),
+             (self.ids[2], 'three.cbz', 9, 90)],
+            sorted((book.id, book.name, book.pages, book.size)
+                   for book in books))
+
+    def test_the_books_are_looked_up_by_their_key(self):
+        _books, (statement,) = self._counted(
+            lambda: self.library.get_books_by_ids(self.ids[:2]))
+        plan = self._plan(self.library._con, statement, ())
+        self.assertIn('SEARCH book', plan)
+        self.assertNotIn('SCAN book', plan, msg=plan)
+
+
 class BookPathsInCollectionTest(OpenLibraryTest):
 
     """The ids and paths of a collection's books in one statement."""

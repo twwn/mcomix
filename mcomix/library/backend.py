@@ -12,6 +12,7 @@ _upgrade_database() brings an older file up to it a version at a time.
 """
 
 import contextlib
+import json
 import os
 import stat
 import threading
@@ -438,6 +439,16 @@ class _LibraryBackend:
         such book."""
 
         return self._book_where('id = ?', id)
+
+    def get_books_by_ids(self, ids: Iterable[int]
+                         ) -> list[backend_types._Book]:
+        """The books with <ids> that the library has, in no particular
+        order, in one statement: a statement for each of 10,000 covers
+        selected took 64 ms."""
+        return [backend_types._Book(*row) for row in self.fetchall(
+            'select %s from book where id in'
+            ' (select value from json_each(?))' % _BOOK_COLUMNS,
+            (json.dumps(list(ids)),))]
 
     def _book_where(self, condition: str, value: int | str
                     ) -> backend_types._Book | None:

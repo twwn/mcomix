@@ -2421,6 +2421,14 @@ class BookInfoTest(_OneBookTest):
         """The book's size, as GLib writes it in the machine's language."""
         return GLib.format_size(os.path.getsize(self.path))
 
+    def _second_book_shown(self):
+        """Add a copy of the book to the library, and show both."""
+        other = os.path.join(self.tmp_dir, 'Other.cbz')
+        shutil.copy(self.path, other)
+        self.dialog.backend.add_book(other)
+        self.dialog.book_area.display_covers(constants.COLLECTION_ALL)
+        pump()
+
     def test_an_unread_book_shows_its_name_folder_and_page_count(self):
         self._select()
         self.assertEqual(['01-ZIP-Normal.zip', '4 pages, %s' % self._size(),
@@ -2446,11 +2454,7 @@ class BookInfoTest(_OneBookTest):
 
     def test_several_books_selected_are_summed_up(self):
         """Not the first of them alone, as if it were all there was."""
-        other = os.path.join(self.tmp_dir, 'Other.cbz')
-        shutil.copy(self.path, other)
-        self.dialog.backend.add_book(other)
-        self.dialog.book_area.display_covers(constants.COLLECTION_ALL)
-        pump()
+        self._second_book_shown()
         self._left_on(4)
         covers = self.dialog.book_area._covers
         covers.selection.select_all()
@@ -2458,6 +2462,19 @@ class BookInfoTest(_OneBookTest):
         self.assertEqual(['2 books', '8 pages, %s' % GLib.format_size(
             2 * os.path.getsize(self.path)), 'Started: 0, finished: 1'],
             self._parts())
+
+    def test_the_books_selected_are_asked_for_together(self):
+        """One at a time, 10,000 covers selected took 64 ms."""
+        self._second_book_shown()
+        with unittest.mock.patch.object(
+                self.dialog.backend, 'get_books_by_ids',
+                wraps=self.dialog.backend.get_books_by_ids) as together:
+            self.dialog.book_area._covers.selection.select_all()
+            pump()
+        (ids,), _options = together.call_args
+        self.assertEqual(sorted(self.dialog.book_area.shown_ids()),
+                         sorted(ids))
+        self.assertEqual('2 books', self._parts()[0])
 
     def test_selecting_nothing_tells_what_was_read_of_the_books_shown(self):
         """Upstream feature request 46: with no book selected, the line
