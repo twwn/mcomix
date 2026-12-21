@@ -123,7 +123,10 @@ class WatchListDialog(Dialog):
         self._fill_excluded()
 
         auto_checkbox = Gtk.CheckButton(
-            label=_('Automatically scan for new books when library is _opened'),
+            # The scan runs the first time the library is shown after a
+            # start (view.py); the library is shown, not opened, since it
+            # left its window of its own.
+            label=_('_Look for new books when the library is first shown'),
             use_underline=True)
         auto_checkbox.set_active(prefs['scan for new books on library startup'])
         auto_checkbox.connect('toggled', self._auto_scan_toggled_cb)

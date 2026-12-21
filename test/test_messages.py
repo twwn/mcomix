@@ -463,8 +463,7 @@ class DialogMnemonicTest(MComixTest):
                            '_Watched folders…'),
         'watch list': ('_Scan now', '_Close', '_Add', '_Remove',
                        '_Exclude…', '_Include',
-                       'Automatically scan for new books when library is'
-                       ' _opened'),
+                       '_Look for new books when the library is first shown'),
         'preferences, shortcuts tab': ('_Close', '_Reset keys'),
         'preferences, behaviour tab': ('_Close', 'Ask _every prompt again'),
         'restart for the language': ('_Later', '_Restart'),

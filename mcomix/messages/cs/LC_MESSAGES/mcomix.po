@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:17+0100\n"
+"POT-Creation-Date: 2026-12-21 01:20+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -4250,7 +4250,9 @@ msgstr "Hledat v knihovně"
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
-msgstr "Zobrazí knihy, jejichž název nebo cesta obsahuje všechna zadaná slova, bez ohledu na velikost písmen."
+msgstr ""
+"Zobrazí knihy, jejichž název nebo cesta obsahuje všechna zadaná slova, bez "
+"ohledu na velikost písmen."
 
 msgid "Search…"
 msgstr "Hledat…"
@@ -4301,10 +4303,13 @@ msgstr "_Vyloučit…"
 msgid "_Include"
 msgstr "_Zahrnout"
 
+msgid "_Look for new books when the library is first shown"
+msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
+
 #
 # File: src/filechooser.py, line: 195
-msgid "Automatically scan for new books when library is _opened"
-msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+#~ msgid "Automatically scan for new books when library is _opened"
+#~ msgstr "Automaticky hledat nové knihy při _otevření knihovny"
 
 #
 # File: src/library.py, line: 774

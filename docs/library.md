@@ -329,7 +329,7 @@ Trash folders among the subfolders are passed over.
 
 ### Scan when the library opens
 
-With "Automatically scan for new books when library is opened", the search runs the first time the library is shown after MComix starts.
+With "Look for new books when the library is first shown", the search runs the first time the library is shown after MComix starts.
 
 From then on, the folders are watched too.
 A book copied or moved into one is added a moment after it has arrived.

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:17+0100\n"
+"POT-Creation-Date: 2026-12-21 01:20+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -4191,7 +4191,9 @@ msgstr "Cari di perpustakaan"
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
-msgstr "Menampilkan buku yang nama atau path-nya memuat semua kata yang diketik, tanpa membedakan huruf besar dan kecil."
+msgstr ""
+"Menampilkan buku yang nama atau path-nya memuat semua kata yang diketik, "
+"tanpa membedakan huruf besar dan kecil."
 
 msgid "Search…"
 msgstr "Cari…"
@@ -4241,10 +4243,13 @@ msgstr "_Kecualikan…"
 msgid "_Include"
 msgstr "_Sertakan"
 
+msgid "_Look for new books when the library is first shown"
+msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
+
 #
 # File: src/filechooser.py, line: 195
-msgid "Automatically scan for new books when library is _opened"
-msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+#~ msgid "Automatically scan for new books when library is _opened"
+#~ msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
 
 #
 # File: src/library.py, line: 774
