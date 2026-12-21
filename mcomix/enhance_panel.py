@@ -147,8 +147,6 @@ class EnhancePanel(page_panel.PagePanel):
             widgets.pack(vbox_left, label, True, False, 2)
             adj = Gtk.Adjustment.new(0.0, -1.0, 1.0, 0.01, 0.1, 0.0)
             scale = Gtk.Scale.new(Gtk.Orientation.HORIZONTAL, adj)
-            scale.set_digits(2)
-            scale.set_value_pos(Gtk.PositionType.RIGHT)
             scale.connect('value-changed', self._change_values)
             label.set_mnemonic_widget(scale)
             widgets.pack(vbox_right, scale, True, False, 2)
