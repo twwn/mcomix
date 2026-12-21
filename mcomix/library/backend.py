@@ -347,6 +347,15 @@ class _LibraryBackend:
                 'select %s from Book where %s order by id'
                 % (columns, backend_types.BOOKMARKED_SQL),
                 (backend_types.bookmarked_paths(),))
+        if collection == constants.COLLECTION_FOLDERS \
+                or constants.is_folder(collection):
+            folder = self.get_collection_by_id(collection)
+            condition, bounds = backend_types.folders_sql(
+                folder.folders
+                if isinstance(folder, backend_types._FolderCollection)
+                else ())
+            return self.fetchall('select %s from Book where %s order by id'
+                                 % (columns, condition), bounds)
         # One statement over the collection and everything under it,
         # rather than one each with the answers added together, which
         # named a book filed in both a collection and one under it once

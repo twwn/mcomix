@@ -3394,3 +3394,18 @@ class FolderSectionTest(OpenLibraryTest):
         self.assertEqual(
             path, self.library.get_collection_by_id(
                 backend.folder_id(path)).folders[0])
+
+    def test_a_folder_s_books_are_the_ones_cleaned_up(self):
+        self._add('s1', 'a.cbz')
+        self._add('s2', 'b.cbz')
+        folder = backend.folder_id(self._folder('s1'))
+        self.assertEqual(
+            [self._folder('s1', 'a.cbz')],
+            [path for _book, path
+             in self.library.get_book_paths_in_collection(folder)])
+        self.assertEqual(
+            2, len(self.library.get_books_in_collection(
+                constants.COLLECTION_FOLDERS)))
+        self.assertEqual(
+            [], self.library.get_books_in_collection(
+                backend.folder_id(self._folder('gone'))))

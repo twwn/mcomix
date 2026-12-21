@@ -268,6 +268,7 @@ class WatchListDialog(Dialog):
         if added:
             self._fill_model()
             self._changed = True
+            self.library.collection_area.follow_folders()
 
     def _remove_cb(self, button: Gtk.Button, *args: object) -> None:
         """ Called when a watch list entry should be removed. """
@@ -279,6 +280,7 @@ class WatchListDialog(Dialog):
         entry.remove()
         self._list.remove_row(row)
         self._update_scan_button()
+        self.library.collection_area.follow_folders()
 
     def _fill_excluded(self) -> None:
         """List the folders the scans pass over, from the database."""

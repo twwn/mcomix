@@ -31,6 +31,13 @@ class _StubLibrary(Gtk.Window):
         self.backend = library_backend
         self.scans = 0
         self.watches = 0
+        #: How often the collection list was told the watch list
+        #: changed, for its Folders section.
+        self.folders_followed = 0
+        self.collection_area = self
+
+    def follow_folders(self):
+        self.folders_followed += 1
 
     def scan_for_new_files(self):
         self.scans += 1
@@ -168,6 +175,8 @@ class WatchListDialogTest(MComixTest):
         self.assertIsNotNone(
             self.backend.watchlist.get_watchlist_entry(folder))
         self.assertTrue(self.dialog._changed)
+        # The collection list's Folders section takes it in at once.
+        self.assertEqual(1, self.library.folders_followed)
 
     def test_folders_chosen_together_are_all_watched(self):
         """Add took one folder a round of the dialog: several selected
@@ -275,6 +284,7 @@ class WatchListDialogTest(MComixTest):
              for entry in self.backend.watchlist.get_watchlist()],
             [directory for directory in self.watched
              if directory != row.directory])
+        self.assertEqual(1, self.library.folders_followed)
 
     def _press(self, keyval):
         for controller in self.dialog._list.observe_controllers():

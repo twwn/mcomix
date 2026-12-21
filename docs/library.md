@@ -29,6 +29,7 @@ The selected one's books are shown, with those of the collections under it.
 | "All books" | Every book |
 | "Recent" | The books that are read, not books dragged onto it |
 | "Bookmarks" | The books a bookmark is in. A book joins with its first bookmark and leaves with its last. |
+| "Folders" | The books in the watched folders. Under it, each watched folder and the folders inside that hold books, by name; each shows the books inside it, at any depth, and the window's title its path. Listed while a folder is watched. |
 
 The library shows the collection last picked; with none, "Recent", or "All books" where nothing has been read.
 Shown over a book, or once a book closes, it selects that book's cover where the collection on show holds it, and scrolls to it.
@@ -38,7 +39,7 @@ A cover's tooltip names its book's file; the status bar tells more of the select
 
 - "Add…", in the covers' right-click menu, adds books to the collection on show.
 - Files dropped from a file manager onto the covers are added to the library, and to the collection shown where it is one of your own. Dropped onto a collection in the list, they are added to it. Dropped on a page, they open.
-- Under "All books", "Recent" or "Bookmarks" they join no collection.
+- Under "All books", "Recent", "Bookmarks" or "Folders" they join no collection.
 - An empty collection says so in place of the covers; one of your own says how books get in.
 - An empty library shows, in place of the covers, "Open…" to read a book, "Add…" and "Watched folders…". Files dropped there are added as on the covers.
 - A book is its file. A symbolic link to a book the library holds, or another name of its file (a hard link), adds no second book.
@@ -300,7 +301,7 @@ A collection is a reading list once its books are put in order by hand.
 - ALT+Left and ALT+Right, or ALT+KeyPadLeft and ALT+KeyPadRight, move the selected books one place.
 - Books nobody has placed follow the placed ones, by path. So does a book added later.
 - The order is the collection's own: a book in two collections has a place in each.
-- "All books", "Recent" and "Bookmarks" keep no order. Under another sort a drag between covers does nothing.
+- "All books", "Recent", "Bookmarks" and the folders keep no order. Under another sort a drag between covers does nothing.
 - Books of a collection under it follow, by path. They are put in order in their own collection.
 - Opened from the library, the books are read in that order: the next archive is the next cover.
 - "Duplicate" keeps the order.
@@ -316,6 +317,7 @@ Trash folders among the subfolders are passed over.
 - Under "Excluded folders", "Exclude…" names folders inside the watched ones for the search to pass over, with everything under them. The folder dialog starts in the selected watched folder. "Include", or Delete, has the search look there again. Books already added from an excluded folder stay.
 - A watched folder inside an excluded one is still searched. Excluding it from the folder above, and watching it into a collection of its own, files its books there alone.
 - "Scan now" searches at once. Closing an edited list searches too.
+- "Folders" in the list of collections shows each watched folder and the folders inside it that hold books. It follows the books as they are added, moved and removed, and cannot be renamed or filed into.
 - A book that has been read, and so is in "Recent" alone, is filed in the folder's collection by the next search. A folder watched into no collection leaves it as it is.
 
 ### What a search does

@@ -11,6 +11,7 @@ under, and for files dragged from a file manager, which are added to
 the library and filed in the collection they are dropped on.
 """
 
+import os
 import weakref
 from gi.repository import Gdk, Gio, GLib, Gtk
 from typing import TYPE_CHECKING
@@ -25,12 +26,12 @@ from mcomix import file_chooser_library_dialog
 from mcomix import message_dialog
 from mcomix.i18n import _
 from mcomix.dialog import Response
+from mcomix.library import backend as library_backend
 from mcomix.library import join_dialog
 from mcomix.library import relocate_dialog
 
 from collections.abc import Callable, Iterator
 if TYPE_CHECKING:
-    from mcomix.library import backend as library_backend
     from mcomix.library.view import LibraryView
 
 #: What a drop handler answers with when it will not take the drop.
@@ -122,6 +123,15 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         self._popup_actions = Gio.SimpleActionGroup()
         self._collection_menu = self._create_popup_menu()
 
+        #: The Folders section as the list last drew it, and the idle
+        #: that looks whether it has changed since (follow_folders()).
+        self._folders_drawn: dict[str | None, list[str]] | None = None
+        self._following: int | None = None
+        backend = self._library.backend
+        backend.book_added += self._books_changed
+        backend.books_removed += self._books_changed
+        backend.book_moved += self._books_changed
+
         # The covers are drawn as the library is shown, once.
         self.display_collections(reload_books=False)
 
@@ -133,6 +143,13 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         Python's collector cannot see, which kept the area - and its
         tree - alive after the window had gone.
         """
+        backend = self._library.backend
+        backend.book_added -= self._books_changed
+        backend.books_removed -= self._books_changed
+        backend.book_moved -= self._books_changed
+        if self._following is not None:
+            GLib.source_remove(self._following)
+            self._following = None
         self.insert_action_group('collections', None)
         # And the list: it holds a method of this area in turn, which
         # makes another such cycle for as long as the area is its parent.
@@ -222,6 +239,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
             name='<b>%s</b>' % GLib.markup_escape_text(label),
             collection=collection, children=_rows_under(collection))
             for label, collection in built_in_collections()]
+        rows.extend(self._folder_rows())
         rows.extend(_rows_under(None))
         self._list.set_rows(rows)
 
@@ -249,12 +267,65 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         if reload_books:
             self._library.book_area.display_covers(chosen)
 
+    def _books_changed(self, *args: object) -> None:
+        """Bound to the backend's book_added, books_removed and
+        book_moved: a book that came, went or moved may change the
+        Folders section, looked at once the main loop is idle, which is
+        once for a scan's hundred books."""
+        if self._following is None:
+            self._following = GLib.idle_add(self.follow_folders)
+
+    def follow_folders(self) -> bool:
+        """Draw the list again where the Folders section is not what it
+        drew, the covers on show and their selection kept: books came,
+        went or moved, or the watch list changed."""
+        self._following = None
+        if self._library.backend.get_folder_tree() != self._folders_drawn:
+            self.display_collections(reload_books=False)
+        return GLib.SOURCE_REMOVE
+
+    def _folder_rows(self) -> list[column_list.Row]:
+        """The Folders section: its heading, in bold with the library's
+        own collections, and under it the watched folders, and below
+        each the folders inside it; nothing while no folder is watched.
+
+        Each folder is named by its last component, as GTK's places
+        sidebar names one: the list is narrow, and a whole path was cut
+        at its end, which is the half that tells folders apart.  The
+        window's title names the whole path of the one on show.
+        """
+        tree = self._library.backend.get_folder_tree()
+        self._folders_drawn = tree
+        if not tree[None]:
+            return []
+
+        def _label(folder: str) -> str:
+            # A drive or the root has no last component.
+            return GLib.markup_escape_text(i18n.to_display_string(
+                os.path.basename(folder) or folder))
+
+        def _rows_in(parent: str | None) -> list[column_list.Row]:
+            return [column_list.Row(
+                name=_label(folder),
+                collection=library_backend.folder_id(folder),
+                children=_rows_in(folder))
+                for folder in tree.get(parent, ())]
+
+        return [column_list.Row(
+            name='<b>%s</b>' % GLib.markup_escape_text(_('Folders')),
+            collection=constants.COLLECTION_FOLDERS,
+            children=_rows_in(None))]
+
     def chosen_collection(self) -> int:
         """The collection to show: the one last picked, while the library
         still has it, or else the books last read, or every book where
         none has been read yet."""
         chosen = prefs['last library collection']
         backend = self._library.backend
+        if chosen == constants.COLLECTION_FOLDERS \
+                and not backend.get_folder_tree()[None]:
+            # Listed only while a folder is watched.
+            chosen = None
         if chosen is not None and (chosen in constants.COLLECTIONS_BUILT_IN
                                    or backend.get_collection_by_id(chosen)
                                    is not None):

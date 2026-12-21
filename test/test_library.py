@@ -3292,6 +3292,93 @@ class CollectionMenuTest(_LibraryWindowTest):
                       self._told())
 
 
+class FolderSectionTest(_LibraryWindowTest):
+
+    """The collection list's Folders section: the watched folders and
+    the folders below them that hold books, each listing the books
+    inside it, read-only."""
+
+    def _book(self, *names):
+        path = os.path.join(self.tmp_dir, 'comics', *names)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        shutil.copyfile(NORMAL_ZIP, path)
+        return path
+
+    def _rows(self, dialog):
+        return list(dialog.collection_area._list.each_stored_row())
+
+    def _row(self, dialog, collection):
+        rows = [row for row in self._rows(dialog)
+                if row.collection == collection]
+        return rows[0] if rows else None
+
+    def _text(self, row):
+        return Pango.parse_markup(row.name, -1, '\0')[2]
+
+    def test_it_lists_the_watched_folders_and_shows_a_folder_s_books(self):
+        comics = os.path.join(self.tmp_dir, 'comics')
+        first = self._book('Alpha', 'a.cbz')
+        self._book('Beta', 'b.cbz')
+        library = backend.LibraryBackend()
+        for path in (first, os.path.join(comics, 'Beta', 'b.cbz')):
+            library.add_book(path)
+        library.add_collection('Shelf')
+        library.watchlist.add_directory(comics)
+        dialog = self._open()
+        top = [self._text(row) for row in self._rows(dialog)
+               if row.collection in constants.COLLECTIONS_BUILT_IN
+               or row.collection == library.get_collection_by_name('Shelf').id]
+        self.assertEqual(['All books', 'Recent', 'Bookmarks', 'Folders',
+                          'Shelf'], top)
+        heading = self._row(dialog, constants.COLLECTION_FOLDERS)
+        self.assertEqual('<b>Folders</b>', heading.name)
+        watched, = heading.children
+        self.assertEqual('comics', self._text(watched))
+        self.assertEqual(['Alpha', 'Beta'],
+                         [self._text(row) for row in watched.children])
+        alpha = watched.children[0]
+        self.assertEqual(
+            backend.folder_id(os.path.join(comics, 'Alpha')),
+            alpha.collection)
+        dialog.collection_area._list.expand_to(alpha)
+        dialog.collection_area._list.select_row(alpha)
+        pump()
+        self.assertEqual([first], dialog.book_area.shown_paths())
+        self.assertEqual(alpha.collection, prefs['last library collection'])
+        # The title names the whole path, which the list leaves out.
+        self.assertEqual(i18n.to_display_string(os.path.join(comics, 'Alpha')),
+                         dialog.shown_collection_name)
+        # Read-only: neither renamed, duplicated nor removed.
+        area = dialog.collection_area
+        area._popup_collection_menu(alpha.collection)
+        for name in ('rename', 'duplicate', 'remove'):
+            self.assertFalse(widgets.simple_action(
+                area._popup_actions, name).get_enabled(), msg=name)
+        area._collection_menu.popdown()
+        # Picked again where it was left.
+        area.display_collections()
+        self.assertEqual(alpha.collection, area.get_current_collection())
+
+    def test_it_comes_with_a_watched_folder_and_follows_the_books(self):
+        comics = os.path.join(self.tmp_dir, 'comics')
+        library = backend.LibraryBackend()
+        library.add_book(self._book('Alpha', 'a.cbz'))
+        dialog = self._open()
+        self.assertIsNone(self._row(dialog, constants.COLLECTION_FOLDERS))
+        dialog.backend.watchlist.add_directory(comics)
+        dialog.collection_area.follow_folders()
+        heading = self._row(dialog, constants.COLLECTION_FOLDERS)
+        self.assertEqual(['Alpha'], [self._text(row) for row
+                                     in heading.children[0].children])
+        # A book added in another folder brings that folder in once the
+        # main loop is idle.
+        dialog.backend.add_book(self._book('Gamma', 'g.cbz'))
+        pump()
+        heading = self._row(dialog, constants.COLLECTION_FOLDERS)
+        self.assertEqual(['Alpha', 'Gamma'], [self._text(row) for row
+                                              in heading.children[0].children])
+
+
 class RelocateBooksTest(_LibraryWindowTest):
 
     """"Relocate..." in the collections' menu: a folder of books moved

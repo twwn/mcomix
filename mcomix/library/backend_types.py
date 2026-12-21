@@ -533,6 +533,19 @@ def folder_range(directory: str) -> tuple[str, str]:
     return prefix, prefix[:-1] + chr(ord(os.sep) + 1)
 
 
+def folders_sql(folders: Sequence[str]) -> tuple[str, list[str | int | None]]:
+    """The condition on book that its file lies inside one of <folders>,
+    at any depth, and the arguments it takes: a range of the index on
+    book.path for each folder, as folder_range() bounds it."""
+    if not folders:
+        return '0', []
+    bounds: list[str | int | None] = []
+    for folder in folders:
+        bounds.extend(folder_range(folder))
+    return ('(%s)' % ' OR '.join(['book.path >= ? AND book.path < ?']
+                                 * len(folders)), bounds)
+
+
 class _FolderCollection(_Collection):
     """The books whose files lie inside some folders, in the shape of a
     collection: a folder of the library's Folders section, or with no
@@ -550,16 +563,9 @@ class _FolderCollection(_Collection):
         """Every book inside one of the folders, at any depth, or the
         ones whose name or path <filter_string> matches and that are in
         <read_state>, in the order they were added."""
-        if not self.folders:
-            return []
-        bounds: list[str | int | None] = []
-        for folder in self.folders:
-            bounds.extend(folder_range(folder))
-        return _books(
-            self.get_backend(),
-            ['(%s)' % ' OR '.join(['book.path >= ? AND book.path < ?']
-                                  * len(self.folders))],
-            bounds, filter_string, read_state, ordered=True)
+        condition, bounds = folders_sql(self.folders)
+        return _books(self.get_backend(), [condition], bounds,
+                      filter_string, read_state, ordered=True)
 
     def get_collections(self) -> list['_Collection']:
         """None: the folders below are the Folders section's to list."""
