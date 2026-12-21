@@ -248,7 +248,7 @@ class BookmarksDialogTest(MComixTest):
             child = child.get_next_sibling()
         labels = [getattr(child, 'get_label', lambda: None)()
                   for child in children]
-        self.assertEqual(['_Remove', 'C_lear bookmarks…', None, '_Close'],
+        self.assertEqual(['_Remove', 'C_lear bookmarks', None, '_Close'],
                          labels)
         self.assertTrue(children[2].get_hexpand())
         self.assertEqual(Gtk.Align.FILL, row.get_halign())

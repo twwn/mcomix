@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:09+0100\n"
+"POT-Creation-Date: 2026-12-21 01:13+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -117,8 +117,8 @@ msgstr "_Ta bort"
 
 #
 # File: src/bookmark.py, line: 77
-msgid "C_lear bookmarks…"
-msgstr "Tö_m alla bokmärken…"
+msgid "C_lear bookmarks"
+msgstr "Tö_m alla bokmärken"
 
 #
 # File: src/ui.py, line: 48
@@ -157,8 +157,8 @@ msgstr "En anteckning om det valda bokmärket"
 msgid "Add _bookmark"
 msgstr "Lägg till _bokmärke"
 
-msgid "_Remove this book's bookmarks…"
-msgstr "_Ta bort bokmärkena i den här boken…"
+msgid "_Remove this book's bookmarks"
+msgstr "_Ta bort bokmärkena i den här boken"
 
 #
 # File: src/bookmark.py, line: 29
@@ -1413,8 +1413,8 @@ msgstr "Flytta till katalog"
 
 #
 # File: src/bookmark.py, line: 229
-msgid "_Edit commands"
-msgstr "_Redigera kommandon"
+msgid "_Edit commands…"
+msgstr "_Redigera kommandon…"
 
 #, python-format
 msgid "'%s' is disabled for archives."
@@ -3339,8 +3339,8 @@ msgstr "M_anuellt zoomläge"
 
 #
 # File: src/ui.py, line: 113
-msgid "A_bout"
-msgstr "_Om"
+msgid "_About MComix"
+msgstr "_Om MComix"
 
 msgid "Co_mments"
 msgstr "_Kommentarer"

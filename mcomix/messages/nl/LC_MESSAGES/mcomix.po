@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:09+0100\n"
+"POT-Creation-Date: 2026-12-21 01:13+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -106,8 +106,8 @@ msgstr "_Verwijderen"
 
 #
 # File: src/bookmark.py, line: 29
-msgid "C_lear bookmarks…"
-msgstr "Bladwij_zers wissen…"
+msgid "C_lear bookmarks"
+msgstr "Bladwij_zers wissen"
 
 #
 # File: src/ui.py, line: 48
@@ -146,8 +146,8 @@ msgstr "Een notitie bij de geselecteerde bladwijzer"
 msgid "Add _bookmark"
 msgstr "_Bladwijzer toevoegen"
 
-msgid "_Remove this book's bookmarks…"
-msgstr "Bladwijzers van dit boek _verwijderen…"
+msgid "_Remove this book's bookmarks"
+msgstr "Bladwijzers van dit boek _verwijderen"
 
 msgid "_Edit bookmarks…"
 msgstr "Bladwijzers be_werken…"
@@ -1370,8 +1370,8 @@ msgstr "Naar map verplaatsen"
 
 #
 # File: src/bookmark.py, line: 229
-msgid "_Edit commands"
-msgstr "Opdrachten be_werken"
+msgid "_Edit commands…"
+msgstr "Opdrachten be_werken…"
 
 #, python-format
 msgid "'%s' is disabled for archives."
@@ -3285,8 +3285,8 @@ msgstr "H_andmatig zoomen"
 
 #
 # File: src/ui.py, line: 113
-msgid "A_bout"
-msgstr "In_fo"
+msgid "_About MComix"
+msgstr "In_fo over MComix"
 
 msgid "Co_mments"
 msgstr "_Commentaar"

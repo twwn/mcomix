@@ -30,7 +30,7 @@ class _BookmarksDialog(Dialog):
             title=_('Edit bookmarks'), transient_for=window,
             destroy_with_parent=True)
         self.add_buttons(_('_Remove'), constants.RESPONSE_REMOVE,
-                         _('C_lear bookmarks…'), constants.RESPONSE_CLEAR,
+                         _('C_lear bookmarks'), constants.RESPONSE_CLEAR,
                          _('_Close'), Response.CLOSE)
         clears = self.get_widget_for_response(constants.RESPONSE_CLEAR)
         closes = self.get_widget_for_response(Response.CLOSE)

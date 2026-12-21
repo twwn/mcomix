@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:09+0100\n"
+"POT-Creation-Date: 2026-12-21 01:13+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -120,8 +120,8 @@ msgstr "_Удалить"
 
 #
 # File: src/bookmark.py, line: 77
-msgid "C_lear bookmarks…"
-msgstr "_Очистить закладки…"
+msgid "C_lear bookmarks"
+msgstr "_Очистить закладки"
 
 #
 # File: src/ui.py, line: 48
@@ -160,8 +160,8 @@ msgstr "Заметка к выбранной закладке"
 msgid "Add _bookmark"
 msgstr "_Добавить закладку"
 
-msgid "_Remove this book's bookmarks…"
-msgstr "Удалить закладки этой _книги…"
+msgid "_Remove this book's bookmarks"
+msgstr "Удалить закладки этой _книги"
 
 #
 # File: src/bookmark.py, line: 29
@@ -1426,8 +1426,8 @@ msgstr "Переместить в каталог"
 
 #
 # File: src/bookmark.py, line: 229
-msgid "_Edit commands"
-msgstr "_Редактировать команды"
+msgid "_Edit commands…"
+msgstr "_Редактировать команды…"
 
 #, python-format
 msgid "'%s' is disabled for archives."
@@ -3374,8 +3374,8 @@ msgstr "Ру_чное масштабирование"
 
 #
 # File: src/ui.py, line: 113
-msgid "A_bout"
-msgstr "О _программе"
+msgid "_About MComix"
+msgstr "О _программе MComix"
 
 msgid "Co_mments"
 msgstr "Ко_мментарии"

@@ -72,7 +72,7 @@ Attach the log to a bug report.
 
 ## Wrong version
 
-- "Help → About" shows the version; so does `mcomix --version` on Linux.
+- "Help → About MComix" shows the version; so does `mcomix --version` on Linux.
 - This MComix counts year and month, as 26.09.
 - MComix 3.x is the original on GTK 3: the `mcomix` package of Linux distributions, Flathub, WinGet and Scoop.
 

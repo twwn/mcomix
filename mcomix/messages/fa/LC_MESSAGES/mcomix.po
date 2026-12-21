@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:09+0100\n"
+"POT-Creation-Date: 2026-12-21 01:13+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -107,8 +107,8 @@ msgstr "_برداشتن"
 
 #
 # File: src/bookmark.py, line: 29
-msgid "C_lear bookmarks…"
-msgstr "_پاک کردن نشانک‌ها…"
+msgid "C_lear bookmarks"
+msgstr "_پاک کردن نشانک‌ها"
 
 #
 # File: src/ui.py, line: 48
@@ -147,8 +147,8 @@ msgstr "یادداشتی برای نشانک برگزیده"
 msgid "Add _bookmark"
 msgstr "افزودن _نشانک"
 
-msgid "_Remove this book's bookmarks…"
-msgstr "_حذف نشانک‌های این کتاب…"
+msgid "_Remove this book's bookmarks"
+msgstr "_حذف نشانک‌های این کتاب"
 
 msgid "_Edit bookmarks…"
 msgstr "_ویرایش نشانک‌ها…"
@@ -1364,8 +1364,8 @@ msgstr "انتقال به شاخه"
 
 #
 # File: src/bookmark.py, line: 229
-msgid "_Edit commands"
-msgstr "_ویرایش فرمان‌ها"
+msgid "_Edit commands…"
+msgstr "_ویرایش فرمان‌ها…"
 
 #, python-format
 msgid "'%s' is disabled for archives."
@@ -3231,8 +3231,8 @@ msgstr "حا_لت بزرگ‌نمایی دستی"
 
 #
 # File: src/ui.py, line: 113
-msgid "A_bout"
-msgstr "_درباره"
+msgid "_About MComix"
+msgstr "_درباره MComix"
 
 msgid "Co_mments"
 msgstr "تو_ضیحات"

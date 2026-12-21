@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:09+0100\n"
+"POT-Creation-Date: 2026-12-21 01:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -126,7 +126,7 @@ msgid "_Remove"
 msgstr ""
 
 #: mcomix/bookmark_dialog.py:33 mcomix/bookmark_menu.py:44
-msgid "C_lear bookmarks…"
+msgid "C_lear bookmarks"
 msgstr ""
 
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
@@ -173,7 +173,7 @@ msgid "Add _bookmark"
 msgstr ""
 
 #: mcomix/bookmark_menu.py:42
-msgid "_Remove this book's bookmarks…"
+msgid "_Remove this book's bookmarks"
 msgstr ""
 
 #: mcomix/bookmark_menu.py:43
@@ -1616,7 +1616,7 @@ msgid "Move to folder"
 msgstr ""
 
 #: mcomix/openwith_menu.py:95
-msgid "_Edit commands"
+msgid "_Edit commands…"
 msgstr ""
 
 #: mcomix/openwith.py:164
@@ -3614,7 +3614,7 @@ msgid "M_anual zoom mode"
 msgstr ""
 
 #: mcomix/ui.py:812
-msgid "A_bout"
+msgid "_About MComix"
 msgstr ""
 
 #: mcomix/ui.py:815

@@ -92,7 +92,7 @@ class OpenWithMenu:
         append_commands(self.model, self._commands, address)
 
         editing = Gio.Menu()
-        editing.append(_('_Edit commands'), '%s.edit' % self.ACTION_PREFIX)
+        editing.append(_('_Edit commands…'), '%s.edit' % self.ACTION_PREFIX)
         self.model.append_section(None, editing)
 
         self.update_sensitivity()

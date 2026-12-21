@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:09+0100\n"
+"POT-Creation-Date: 2026-12-21 01:13+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -114,8 +114,8 @@ msgstr "_Usuń"
 
 #
 # File: src/bookmark.py, line: 31
-msgid "C_lear bookmarks…"
-msgstr "Usuń za_kładki…"
+msgid "C_lear bookmarks"
+msgstr "Usuń za_kładki"
 
 #
 # File: src/ui.py, line: 48
@@ -154,8 +154,8 @@ msgstr "Notatka do zaznaczonej zakładki"
 msgid "Add _bookmark"
 msgstr "Dodaj _zakładkę"
 
-msgid "_Remove this book's bookmarks…"
-msgstr "_Usuń zakładki tej książki…"
+msgid "_Remove this book's bookmarks"
+msgstr "_Usuń zakładki tej książki"
 
 #
 # File: src/bookmark.py, line: 29
@@ -1410,8 +1410,8 @@ msgstr "Przenieś do katalogu"
 
 #
 # File: src/bookmark.py, line: 229
-msgid "_Edit commands"
-msgstr "_Edytuj polecenia"
+msgid "_Edit commands…"
+msgstr "_Edytuj polecenia…"
 
 #, python-format
 msgid "'%s' is disabled for archives."
@@ -3354,8 +3354,8 @@ msgstr "Tr_yb ręcznego przybliżenia"
 
 #
 # File: src/ui.py, line: 113
-msgid "A_bout"
-msgstr "O _programie"
+msgid "_About MComix"
+msgstr "O _programie MComix"
 
 msgid "Co_mments"
 msgstr "U_wagi"

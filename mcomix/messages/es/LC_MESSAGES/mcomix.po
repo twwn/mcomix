@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:09+0100\n"
+"POT-Creation-Date: 2026-12-21 01:13+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -118,8 +118,8 @@ msgstr "_Eliminar"
 
 #
 # File: src/bookmark.py, line: 31
-msgid "C_lear bookmarks…"
-msgstr "_Quitar los marcadores…"
+msgid "C_lear bookmarks"
+msgstr "_Quitar los marcadores"
 
 #
 # File: src/ui.py, line: 48
@@ -158,8 +158,8 @@ msgstr "Una nota sobre el marcador seleccionado"
 msgid "Add _bookmark"
 msgstr "Añadir _marcador"
 
-msgid "_Remove this book's bookmarks…"
-msgstr "Eliminar los marcadores de este _libro…"
+msgid "_Remove this book's bookmarks"
+msgstr "Eliminar los marcadores de este _libro"
 
 #
 # File: src/bookmark.py, line: 29
@@ -1386,8 +1386,8 @@ msgstr "Otra carpeta…"
 msgid "Move to folder"
 msgstr "Mover a la carpeta"
 
-msgid "_Edit commands"
-msgstr "_Editar las órdenes"
+msgid "_Edit commands…"
+msgstr "_Editar las órdenes…"
 
 #, python-format
 msgid "'%s' is disabled for archives."
@@ -3336,7 +3336,7 @@ msgstr "Modo de ampliación m_anual"
 
 #
 # File: src/ui.py, line: 113
-msgid "A_bout"
+msgid "_About MComix"
 msgstr "Acerca de _MComix"
 
 msgid "Co_mments"

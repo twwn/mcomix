@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:09+0100\n"
+"POT-Creation-Date: 2026-12-21 01:13+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -110,8 +110,8 @@ msgstr "Α_φαίρεση"
 
 #
 # File: src/bookmark.py, line: 29
-msgid "C_lear bookmarks…"
-msgstr "Εκκα_θάριση σελιδοδεικτών…"
+msgid "C_lear bookmarks"
+msgstr "Εκκα_θάριση σελιδοδεικτών"
 
 #
 # File: src/ui.py, line: 48
@@ -150,8 +150,8 @@ msgstr "Μια σημείωση για τον επιλεγμένο σελιδο�
 msgid "Add _bookmark"
 msgstr "Προσθήκη _σελιδοδείκτη"
 
-msgid "_Remove this book's bookmarks…"
-msgstr "_Αφαίρεση σελιδοδεικτών αυτού του βιβλίου…"
+msgid "_Remove this book's bookmarks"
+msgstr "_Αφαίρεση σελιδοδεικτών αυτού του βιβλίου"
 
 msgid "_Edit bookmarks…"
 msgstr "_Επεξεργασία σελιδοδεικτών…"
@@ -1374,8 +1374,8 @@ msgstr "Μετακίνηση σε κατάλογο"
 
 #
 # File: src/bookmark.py, line: 229
-msgid "_Edit commands"
-msgstr "_Επεξεργασία εντολών"
+msgid "_Edit commands…"
+msgstr "_Επεξεργασία εντολών…"
 
 #, python-format
 msgid "'%s' is disabled for archives."
@@ -3293,8 +3293,8 @@ msgstr "Λειτουργία _χειροκίνητου ζουμ"
 
 #
 # File: src/ui.py, line: 113
-msgid "A_bout"
-msgstr "Π_ερί"
+msgid "_About MComix"
+msgstr "Π_ερί MComix"
 
 msgid "Co_mments"
 msgstr "Σ_χόλια"

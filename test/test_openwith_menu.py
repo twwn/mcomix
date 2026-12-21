@@ -70,13 +70,13 @@ class OpenWithMenuTest(MComixTest):
 
     def test_the_edit_entry_is_always_there(self):
         menu = self._menu([])
-        self.assertEqual(self._sections(menu), [['_Edit commands']])
+        self.assertEqual(self._sections(menu), [['_Edit commands…']])
 
     def test_commands_are_listed_before_it(self):
         menu = self._menu([('One', 'true', '', False),
                            ('Two', 'true', '', False)])
         self.assertEqual(self._sections(menu),
-                         [['One', 'Two'], ['_Edit commands']])
+                         [['One', 'Two'], ['_Edit commands…']])
 
     def test_an_underscore_in_a_label_is_not_eaten(self):
         """A command's label is what the user typed, not a label MComix
@@ -86,14 +86,14 @@ class OpenWithMenuTest(MComixTest):
         showed the underscore."""
         menu = self._menu([('Edit_in_GIMP', 'true', '', False)])
         self.assertEqual(self._sections(menu),
-                         [['Edit__in__GIMP'], ['_Edit commands']])
+                         [['Edit__in__GIMP'], ['_Edit commands…']])
 
     def test_a_separator_starts_a_new_section(self):
         menu = self._menu([('One', 'true', '', False),
                            ('---', '', '', False),
                            ('Two', 'true', '', False)])
         self.assertEqual(self._sections(menu),
-                         [['One'], ['Two'], ['_Edit commands']])
+                         [['One'], ['Two'], ['_Edit commands…']])
 
     def test_separators_with_nothing_between_make_no_empty_section(self):
         menu = self._menu([('---', '', '', False),
@@ -102,7 +102,7 @@ class OpenWithMenuTest(MComixTest):
                            ('---', '', '', False),
                            ('Two', 'true', '', False)])
         self.assertEqual(self._sections(menu),
-                         [['One'], ['Two'], ['_Edit commands']])
+                         [['One'], ['Two'], ['_Edit commands…']])
 
     def test_saving_the_commands_rebuilds_the_menu(self):
         """The editor saves through the manager's set_commands, which the
@@ -112,7 +112,7 @@ class OpenWithMenuTest(MComixTest):
             [openwith_menu.openwith.OpenWithCommand('Other', 'true', '',
                                                     False)])
         self.assertEqual(self._sections(menu),
-                         [['Other'], ['_Edit commands']])
+                         [['Other'], ['_Edit commands…']])
 
     def test_the_commands_follow_the_preference(self):
         menu = self._menu([('One', 'true', '', False)])

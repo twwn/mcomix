@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:09+0100\n"
+"POT-Creation-Date: 2026-12-21 01:13+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -99,7 +99,7 @@ msgstr "책갈피 편집"
 msgid "_Remove"
 msgstr "제거(_R)"
 
-msgid "C_lear bookmarks…"
+msgid "C_lear bookmarks"
 msgstr "책갈피 모두 지우기…(_L)"
 
 msgid "_Close"
@@ -129,7 +129,7 @@ msgstr "선택한 책갈피에 대한 메모"
 msgid "Add _bookmark"
 msgstr "책갈피 추가(_B)"
 
-msgid "_Remove this book's bookmarks…"
+msgid "_Remove this book's bookmarks"
 msgstr "이 책의 책갈피 제거…(_R)"
 
 msgid "_Edit bookmarks…"
@@ -1171,8 +1171,8 @@ msgstr "다른 디렉토리…"
 msgid "Move to folder"
 msgstr "디렉토리로 이동"
 
-msgid "_Edit commands"
-msgstr "명령 편집(_E)"
+msgid "_Edit commands…"
+msgstr "명령 편집(_E)…"
 
 #, python-format
 msgid "'%s' is disabled for archives."
@@ -2833,7 +2833,7 @@ msgstr "고정 크기 맞춤(_S)"
 msgid "M_anual zoom mode"
 msgstr "수동 확대/축소 조절(_A)"
 
-msgid "A_bout"
+msgid "_About MComix"
 msgstr "MComix에 대하여(_B)"
 
 msgid "Co_mments"

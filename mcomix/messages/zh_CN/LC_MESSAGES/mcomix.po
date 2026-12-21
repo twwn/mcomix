@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:09+0100\n"
+"POT-Creation-Date: 2026-12-21 01:13+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -110,8 +110,8 @@ msgstr "删除(_R)"
 
 #
 # File: src/bookmark.py, line: 31
-msgid "C_lear bookmarks…"
-msgstr "清空书签(_L)…"
+msgid "C_lear bookmarks"
+msgstr "清空书签(_L)"
 
 msgid "_Close"
 msgstr "关闭(_C)"
@@ -140,8 +140,8 @@ msgstr "所选书签的备注"
 msgid "Add _bookmark"
 msgstr "添加书签(_B)"
 
-msgid "_Remove this book's bookmarks…"
-msgstr "删除本书的书签(_R)…"
+msgid "_Remove this book's bookmarks"
+msgstr "删除本书的书签(_R)"
 
 #
 # File: src/bookmark.py, line: 29
@@ -1183,8 +1183,8 @@ msgstr "其他目录…"
 msgid "Move to folder"
 msgstr "移动到目录"
 
-msgid "_Edit commands"
-msgstr "编辑命令(_E)"
+msgid "_Edit commands…"
+msgstr "编辑命令(_E)…"
 
 #, python-format
 msgid "'%s' is disabled for archives."
@@ -2783,8 +2783,8 @@ msgstr "适应尺寸模式(_S)"
 msgid "M_anual zoom mode"
 msgstr "手动缩放模式(_A)"
 
-msgid "A_bout"
-msgstr "关于(_B)"
+msgid "_About MComix"
+msgstr "关于 MComix(_B)"
 
 msgid "Co_mments"
 msgstr "注释(_M)"

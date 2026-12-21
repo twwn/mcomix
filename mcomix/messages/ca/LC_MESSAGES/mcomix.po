@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:09+0100\n"
+"POT-Creation-Date: 2026-12-21 01:13+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -111,8 +111,8 @@ msgstr "E_limina"
 
 #
 # File: src/bookmark.py, line: 31
-msgid "C_lear bookmarks…"
-msgstr "Esborra _tots els marcadors…"
+msgid "C_lear bookmarks"
+msgstr "Esborra _tots els marcadors"
 
 #
 # File: src/ui.py, line: 48
@@ -151,8 +151,8 @@ msgstr "Una nota sobre el marcador seleccionat"
 msgid "Add _bookmark"
 msgstr "Afegeix un _marcador"
 
-msgid "_Remove this book's bookmarks…"
-msgstr "_Suprimeix els marcadors d'aquest llibre…"
+msgid "_Remove this book's bookmarks"
+msgstr "_Suprimeix els marcadors d'aquest llibre"
 
 #
 # File: src/bookmark.py, line: 29
@@ -1391,8 +1391,8 @@ msgstr "Mou a la carpeta"
 
 #
 # File: src/bookmark.py, line: 229
-msgid "_Edit commands"
-msgstr "_Edita les ordres"
+msgid "_Edit commands…"
+msgstr "_Edita les ordres…"
 
 #, python-format
 msgid "'%s' is disabled for archives."
@@ -3335,8 +3335,8 @@ msgstr "Zoom m_anual"
 
 #
 # File: src/ui.py, line: 113
-msgid "A_bout"
-msgstr "_Quant a"
+msgid "_About MComix"
+msgstr "_Quant a MComix"
 
 msgid "Co_mments"
 msgstr "Co_mentaris"

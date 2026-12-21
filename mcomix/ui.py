@@ -809,7 +809,7 @@ class MainUI:
             prefs['auto rotate depending on size'], window.change_autorotation)
 
         self._actions.add_with_data([
-            _Entry('about', 'help-about', _('A_bout'), dialog_handler.open_dialog)], (window, 'about-dialog'))
+            _Entry('about', 'help-about', _('_About MComix'), dialog_handler.open_dialog)], (window, 'about-dialog'))
 
         self._actions.add_with_data([
             _Entry('comments', 'mcomix-comments', _('Co_mments'), dialog_handler.open_dialog)], (window, 'comments-dialog'))

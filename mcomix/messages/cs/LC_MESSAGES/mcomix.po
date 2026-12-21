@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:09+0100\n"
+"POT-Creation-Date: 2026-12-21 01:13+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -112,8 +112,8 @@ msgstr "Odst_ranit"
 
 #
 # File: src/bookmark.py, line: 31
-msgid "C_lear bookmarks…"
-msgstr "_Vymazat záložky…"
+msgid "C_lear bookmarks"
+msgstr "_Vymazat záložky"
 
 #
 # File: src/ui.py, line: 48
@@ -152,8 +152,8 @@ msgstr "Poznámka k vybrané záložce"
 msgid "Add _bookmark"
 msgstr "Přidat _záložku"
 
-msgid "_Remove this book's bookmarks…"
-msgstr "_Odebrat záložky této knihy…"
+msgid "_Remove this book's bookmarks"
+msgstr "_Odebrat záložky této knihy"
 
 #
 # File: src/bookmark.py, line: 29
@@ -1401,8 +1401,8 @@ msgstr "Přesunout do složky"
 
 #
 # File: src/bookmark.py, line: 229
-msgid "_Edit commands"
-msgstr "_Upravit příkazy"
+msgid "_Edit commands…"
+msgstr "_Upravit příkazy…"
 
 #, python-format
 msgid "'%s' is disabled for archives."
@@ -3323,8 +3323,8 @@ msgstr "Režim ručního _přiblížení"
 
 #
 # File: src/ui.py, line: 113
-msgid "A_bout"
-msgstr "O p_rogramu"
+msgid "_About MComix"
+msgstr "O p_rogramu MComix"
 
 msgid "Co_mments"
 msgstr "_Komentáře"

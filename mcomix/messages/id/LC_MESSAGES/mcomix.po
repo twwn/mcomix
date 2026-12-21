@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:09+0100\n"
+"POT-Creation-Date: 2026-12-21 01:13+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -111,8 +111,8 @@ msgstr "_Hapus"
 
 #
 # File: src/bookmark.py, line: 31
-msgid "C_lear bookmarks…"
-msgstr "Ha_pus bookmark…"
+msgid "C_lear bookmarks"
+msgstr "Ha_pus bookmark"
 
 #
 # File: src/ui.py, line: 48
@@ -151,8 +151,8 @@ msgstr "Catatan untuk bookmark yang dipilih"
 msgid "Add _bookmark"
 msgstr "Tambah _bookmark"
 
-msgid "_Remove this book's bookmarks…"
-msgstr "_Hapus bookmark buku ini…"
+msgid "_Remove this book's bookmarks"
+msgstr "_Hapus bookmark buku ini"
 
 #
 # File: src/bookmark.py, line: 29
@@ -1389,8 +1389,8 @@ msgstr "Pindahkan ke direktori"
 
 #
 # File: src/bookmark.py, line: 229
-msgid "_Edit commands"
-msgstr "_Sunting perintah"
+msgid "_Edit commands…"
+msgstr "_Sunting perintah…"
 
 #, python-format
 msgid "'%s' is disabled for archives."
@@ -3321,8 +3321,8 @@ msgstr "Mode pembesaran m_anual"
 
 #
 # File: src/ui.py, line: 113
-msgid "A_bout"
-msgstr "T_entang"
+msgid "_About MComix"
+msgstr "T_entang MComix"
 
 msgid "Co_mments"
 msgstr "Ko_mentar"

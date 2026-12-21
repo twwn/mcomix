@@ -332,7 +332,7 @@ The "Image" menu, which the right-click menu has too:
 - In "Edit bookmarks", the "Note" field under the list takes a few words on the selected bookmark. The menu shows them after the page.
 - A bookmarked page has an orange ribbon on its thumbnail in the sidebar.
 - "Remove bookmark", under "Page" in the right-click menu, removes that page's bookmark. It shows only on a bookmarked page.
-- "Bookmarks → Remove this book's bookmarks…" removes the open book's, after asking.
+- "Bookmarks → Remove this book's bookmarks" removes the open book's, after asking.
 
 ## Command line
 

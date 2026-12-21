@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:09+0100\n"
+"POT-Creation-Date: 2026-12-21 01:13+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -111,8 +111,8 @@ msgstr "_Ukloni"
 
 #
 # File: src/bookmark.py, line: 31
-msgid "C_lear bookmarks…"
-msgstr "_Očisti oznake…"
+msgid "C_lear bookmarks"
+msgstr "_Očisti oznake"
 
 #
 # File: src/ui.py, line: 48
@@ -151,8 +151,8 @@ msgstr "Bilješka o odabranoj oznaci"
 msgid "Add _bookmark"
 msgstr "Dodaj o_znaku"
 
-msgid "_Remove this book's bookmarks…"
-msgstr "Ukloni oznake ove _knjige…"
+msgid "_Remove this book's bookmarks"
+msgstr "Ukloni oznake ove _knjige"
 
 #
 # File: src/bookmark.py, line: 29
@@ -1403,8 +1403,8 @@ msgstr "Premjesti u direktorij"
 
 #
 # File: src/bookmark.py, line: 229
-msgid "_Edit commands"
-msgstr "_Uredi naredbe"
+msgid "_Edit commands…"
+msgstr "_Uredi naredbe…"
 
 #, python-format
 msgid "'%s' is disabled for archives."
@@ -3340,8 +3340,8 @@ msgstr "R_učno uvećanje"
 
 #
 # File: src/ui.py, line: 113
-msgid "A_bout"
-msgstr "O pro_gramu"
+msgid "_About MComix"
+msgstr "O pro_gramu MComix"
 
 msgid "Co_mments"
 msgstr "Ko_mentari"
