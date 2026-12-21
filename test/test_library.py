@@ -1967,6 +1967,31 @@ class LibraryWalkTest(_LibraryWindowTest):
             and handler.get_path_to_base() == self.paths[name],
             seconds=20), handler.get_path_to_base())
 
+    def _ids(self, *names):
+        return [self.dialog.backend.get_book_by_path(self.paths[name]).id
+                for name in names]
+
+    def test_several_books_open_as_one_in_the_order_given(self):
+        with unittest.mock.patch.object(
+                self.window.filehandler, 'open_file') as opened:
+            self.dialog.open_book(self._ids('second/three.zip',
+                                            'first/one.zip'))
+        opened.assert_called_once_with(
+            [self.paths['second/three.zip'], self.paths['first/one.zip']])
+
+    def test_a_book_gone_from_the_library_is_left_out(self):
+        """The one left opens among the books shown, as one alone
+        does."""
+        gone, = self._ids('second/three.zip')
+        kept, = self._ids('first/one.zip')
+        self.dialog.backend.remove_book(gone)
+        with unittest.mock.patch.object(
+                self.window.filehandler, 'open_file') as opened:
+            self.dialog.open_book([gone, kept])
+        opened.assert_called_once_with(
+            self.paths['first/one.zip'],
+            listed=self.dialog.book_area.shown_paths())
+
     def test_next_archive_goes_to_the_next_book_shown(self):
         self._open_from_library('first/one.zip')
         self.assertTrue(self.window.filehandler.open_next_archive())
