@@ -120,6 +120,30 @@ class ThumbnailListViewTest(_ViewTest):
             self.assertEqual(Gtk.ContentFit.SCALE_DOWN,
                              picture.get_content_fit())
 
+    def test_a_page_number_keeps_clear_of_a_wide_thumbnail(self):
+        """A page wider than tall fills its thumbnail's width, and met
+        its number: 1 to 3 pixels between them, where a page taller than
+        wide, centred, kept 13."""
+        self.view.set_page_numbers_visible(True, 3)
+        self._fill()
+        cell = next(cell for cell in self.view._each_cell()
+                    if cell.get_width() > 0)
+        cell.picture.set_size_request(64, 32)
+        horizontal = Gtk.Orientation.HORIZONTAL
+        width = cell.measure(horizontal, -1)[1]
+        height = cell.measure(Gtk.Orientation.VERTICAL, width)[1]
+        cell.allocate(width, height, -1, None)
+        ok, number = cell.label.compute_bounds(cell)
+        self.assertTrue(ok)
+        ok, picture = cell.picture.compute_bounds(cell)
+        self.assertTrue(ok)
+        self.assertGreaterEqual(
+            picture.get_x() - (number.get_x() + number.get_width()), 6)
+        # Three digits still show whole.
+        cell.label.set_text('888')
+        cell.allocate(width, height, -1, None)
+        self.assertFalse(cell.label.get_layout().is_ellipsized())
+
     def test_every_row_is_asked_for_at_most_once(self):
         self._fill()
         # A worker thread asks, once the cells are bound; on a loaded

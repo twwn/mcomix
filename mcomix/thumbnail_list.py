@@ -212,6 +212,10 @@ class _ThumbnailCell(Gtk.Box):
         self.picture.set_content_fit(Gtk.ContentFit.SCALE_DOWN)
         if orientation == Gtk.Orientation.HORIZONTAL:
             self.label.set_xalign(1.0)
+            # Room between the number and a page wider than tall, which
+            # fills its width and met the number; one taller than wide
+            # is centred in the room and kept clear of it already.
+            self.label.set_margin_end(6)
             self.picture.set_hexpand(True)
             self.append(self.label)
             self.append(self.picture)
@@ -1030,7 +1034,9 @@ class ThumbnailListView(Gtk.ListView, _ThumbnailViewBase):
         return None if item is None else cast(int, item.uid)
 
     def set_page_numbers_visible(self, visible: bool, digits: int = 0) -> None:
-        """Show or hide the page number beside each thumbnail."""
+        """Show or hide the page number beside each thumbnail, with room
+        for a character more than <digits>: GTK's width of a digit is
+        rounded down, and three of them as wide were cut to "8…"."""
         self.set_labels_visible(visible, digits + 1 if digits else 0)
 
     def get_selected_row(self) -> int:
