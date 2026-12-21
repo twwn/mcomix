@@ -3584,6 +3584,35 @@ class MainWindowTest(MComixTest):
             dialog.destroy()
         self.assertEqual(1, len(told))
 
+    def test_preferences_that_cannot_be_written_are_said_once(self):
+        """A write refused by a full disk or a read-only home reached
+        only the log, and a setting gone at the next start looked kept:
+        the window says so in a dialog naming the file, the folder and
+        the error, once a run."""
+        told = []
+        full = OSError(errno.ENOSPC, 'No space left on device')
+        with unittest.mock.patch.object(
+                message_dialog.MessageDialog, 'run_async',
+                lambda dialog, answered: told.append(dialog)), \
+                unittest.mock.patch.object(preferences, '_failure_told',
+                                           False), \
+                unittest.mock.patch.object(preferences,
+                                           'write_preferences_file',
+                                           side_effect=full), \
+                self.assertLogs('mcomix', level='ERROR'):
+            preferences._write_now()
+            preferences._write_now()
+        for dialog in told:
+            self.addCleanup(dialog.destroy)
+        self.assertEqual(1, len(told))
+        dialog, = told
+        directory, name = os.path.split(constants.PREFERENCE_PATH)
+        self.assertIs(self.window, dialog.get_transient_for())
+        self.assertEqual('Could not save "%s" to "%s"' % (name, directory),
+                         dialog._primary.get_text())
+        self.assertEqual('No space left on device',
+                         dialog._secondary.get_text())
+
     def test_a_zip_that_does_not_read_back_keeps_the_tar(self):
         """The tar is removed for good once the ZIP takes its place: the
         ZIP is read back first, and dropped if it does not."""
