@@ -1087,6 +1087,22 @@ class CoverSizeDialogTest(MComixTest):
                                 if isinstance(child, Gtk.Scale)))
 
 
+    def test_the_custom_size_is_named_with_its_unit_and_can_be_cancelled(self):
+        """The dialog had OK alone, and a scale with a bare number and
+        no name."""
+        self.area._book_size_changed(self._Action(), GLib.Variant('i', 0))
+        dialog = self._opened_dialogs()[0]
+        scale = next(child for child in children(dialog.get_content_area())
+                     if isinstance(child, Gtk.Scale))
+        label = next(child for child in children(dialog.get_content_area())
+                     if isinstance(child, Gtk.Label)
+                     and child.get_mnemonic_widget() is scale)
+        self.assertEqual('Cover size (in pixels):', label.get_label())
+        self.assertEqual('_Cancel', dialog.get_widget_for_response(
+            Response.CANCEL).get_label())
+        self.assertEqual('_Set size', dialog.get_widget_for_response(
+            Response.OK).get_label())
+
     def _answer_custom(self, value, response):
         """Pick "Custom", move its scale to <value> and answer the dialog
         with <response>; give back the action the menu shows."""

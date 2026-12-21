@@ -49,6 +49,7 @@ from mcomix.library import backend as library_backend
 from mcomix.library import backend_types
 from mcomix.library import book_properties
 from mcomix.library import book_check_dialog
+from mcomix.library import cover_size_dialog
 from mcomix.library import duplicates_dialog
 from mcomix.library import watchlist
 from mcomix.library.pixbuf_cache import get_pixbuf_cache
@@ -1232,40 +1233,17 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         if chosen:
             prefs['library cover size'] = chosen
         else:
-            dialog = message_dialog.MessageDialog(
-                self._library.window, buttons=Gtk.ButtonsType.OK,
-                destroy_with_parent=True)
-            dialog.set_text(_('Set library cover size'))
-
-            # Add adjustment scale
-            adjustment = Gtk.Adjustment.new(prefs['library cover size'], 20,
-                                            constants.MAX_LIBRARY_COVER_SIZE, 10, 25, 0)
-            cover_size_scale = Gtk.Scale.new(Gtk.Orientation.HORIZONTAL,
-                                             adjustment)
-            cover_size_scale.set_size_request(200, -1)
-            cover_size_scale.set_digits(0)
-            cover_size_scale.set_draw_value(True)
-            cover_size_scale.set_value_pos(Gtk.PositionType.LEFT)
-            for mark in (constants.SIZE_HUGE, constants.SIZE_LARGE,
-                         constants.SIZE_NORMAL, constants.SIZE_SMALL,
-                         constants.SIZE_TINY):
-                cover_size_scale.add_mark(mark, Gtk.PositionType.TOP, None)
-
-            widgets.pack(dialog.get_content_area(), cover_size_scale, True, True, 0)
-
-            def size_chosen(response: int) -> None:
-                # The adjustment is not the scale: it is a plain object
-                # the closure holds, and reading it owes nothing to the
-                # dialog run_async() has already taken down.
-                if response == Response.OK:
-                    prefs['library cover size'] = int(adjustment.get_value())
+            def size_chosen(size: int | None) -> None:
+                if size is not None:
+                    prefs['library cover size'] = size
                 # "Custom..." was ticked when it was picked, before this
                 # was answered; the menu says what the size came to.
                 action.set_state(GLib.Variant('i', self._current_cover_size()))
                 if prefs['library cover size'] != old_size:
                     self.load_covers()
 
-            dialog.run_async(size_chosen)
+            cover_size_dialog.ask(self._library.window,
+                                  prefs['library cover size'], size_chosen)
             return
 
         if prefs['library cover size'] != old_size:

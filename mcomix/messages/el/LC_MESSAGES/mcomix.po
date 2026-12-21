@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -3793,9 +3793,6 @@ msgstr "_Ταξινόμηση"
 msgid "Cover si_ze"
 msgstr "Μέγεθος ε_ξωφύλλου"
 
-msgid "Set library cover size"
-msgstr "Ορίζει το μέγεθος των εξωφύλλων στη βιβλιοθήκη"
-
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
@@ -4027,6 +4024,15 @@ msgstr "Δώστε ένα όνομα για τη νέα συλλογή."
 # File: src/library.py, line: 881
 msgid "A collection by that name already exists."
 msgstr "Υπάρχει ήδη συλλογή με αυτό το όνομα."
+
+msgid "_Set size"
+msgstr "_Ορισμός μεγέθους"
+
+msgid "Set library cover size"
+msgstr "Ορίζει το μέγεθος των εξωφύλλων στη βιβλιοθήκη"
+
+msgid "Cover size (in pixels):"
+msgstr "Μέγεθος εξωφύλλου (σε εικονοστοιχεία):"
 
 msgid "The same file"
 msgstr "Το ίδιο αρχείο"

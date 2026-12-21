@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -3894,9 +3894,6 @@ msgstr "_Сортировка"
 msgid "Cover si_ze"
 msgstr "Размер о_бложек"
 
-msgid "Set library cover size"
-msgstr "Задать размер обложек в библиотеке"
-
 #
 # File: src/library.py, line: 588
 #, python-format
@@ -4133,6 +4130,15 @@ msgstr "Пожалуйста, введите имя для новой колле
 # File: src/library.py, line: 881
 msgid "A collection by that name already exists."
 msgstr "Коллекция с таким именем уже существует."
+
+msgid "_Set size"
+msgstr "_Задать размер"
+
+msgid "Set library cover size"
+msgstr "Задать размер обложек в библиотеке"
+
+msgid "Cover size (in pixels):"
+msgstr "Размер обложки (в пикселях):"
 
 msgid "The same file"
 msgstr "Тот же файл"

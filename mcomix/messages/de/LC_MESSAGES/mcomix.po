@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -3421,9 +3421,6 @@ msgstr "_Sortierung"
 msgid "Cover si_ze"
 msgstr "Deckblatt_größe"
 
-msgid "Set library cover size"
-msgstr "Deckblattgröße ändern"
-
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
@@ -3623,6 +3620,15 @@ msgstr "Bitte geben Sie einen Namen für die neue Sammlung ein."
 
 msgid "A collection by that name already exists."
 msgstr "Eine Sammlung mit diesem Namen existiert bereits."
+
+msgid "_Set size"
+msgstr "Größe _festlegen"
+
+msgid "Set library cover size"
+msgstr "Deckblattgröße ändern"
+
+msgid "Cover size (in pixels):"
+msgstr "Covergröße (in Pixeln):"
 
 msgid "The same file"
 msgstr "Dieselbe Datei"

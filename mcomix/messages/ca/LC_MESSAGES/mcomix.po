@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -3831,9 +3831,6 @@ msgstr "Or_dena"
 msgid "Cover si_ze"
 msgstr "Mida de les cobe_rtes"
 
-msgid "Set library cover size"
-msgstr "Estableix la mida de les cobertes a la biblioteca"
-
 #
 # File: src/library.py, line: 588
 #, python-format
@@ -4064,6 +4061,15 @@ msgstr "Introduïu un nom per a la nova col·lecció."
 # File: src/library.py, line: 881
 msgid "A collection by that name already exists."
 msgstr "Ja existeix una col·lecció amb aquest nom."
+
+msgid "_Set size"
+msgstr "_Aplica la mida"
+
+msgid "Set library cover size"
+msgstr "Estableix la mida de les cobertes a la biblioteca"
+
+msgid "Cover size (in pixels):"
+msgstr "Mida de la coberta (en píxels):"
 
 msgid "The same file"
 msgstr "El mateix fitxer"

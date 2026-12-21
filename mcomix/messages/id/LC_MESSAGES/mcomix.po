@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -3798,9 +3798,6 @@ msgstr "U_rutkan"
 msgid "Cover si_ze"
 msgstr "Ukuran sampu_l"
 
-msgid "Set library cover size"
-msgstr "Menentukan ukuran sampul di perpustakaan"
-
 #
 # File: src/library.py, line: 588
 #, python-format
@@ -4016,6 +4013,15 @@ msgstr "Silakan masukkan nama untuk koleksi baru."
 # File: src/library.py, line: 881
 msgid "A collection by that name already exists."
 msgstr "Koleksi dengan nama tersebut telah ada."
+
+msgid "_Set size"
+msgstr "_Atur ukuran"
+
+msgid "Set library cover size"
+msgstr "Menentukan ukuran sampul di perpustakaan"
+
+msgid "Cover size (in pixels):"
+msgstr "Ukuran sampul (dalam piksel):"
 
 msgid "The same file"
 msgstr "Berkas yang sama"

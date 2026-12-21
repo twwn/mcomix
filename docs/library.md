@@ -170,7 +170,7 @@ What the library has done, such as how many books were added or removed, is said
 ### Sort and size
 
 "Sort" orders by name, full path, file size, pages, date added, date modified (the file's own date), last read or by hand.
-"Cover size" sets how large covers are drawn. The zoom keys, such as + and -, and "View → Zoom" step through its sizes; CTRL+0, "Normal size", goes back to Normal.
+"Cover size" sets how large covers are drawn; "Custom…" asks for any size from 20 to 500 pixels. The zoom keys, such as + and -, and "View → Zoom" step through its sizes; CTRL+0, "Normal size", goes back to Normal.
 
 - Books never read come last under "Last read".
 - Books whose file is gone come last under "Date modified".

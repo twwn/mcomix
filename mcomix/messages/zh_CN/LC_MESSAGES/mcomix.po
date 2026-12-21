@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -3234,9 +3234,6 @@ msgstr "排序(_S)"
 msgid "Cover si_ze"
 msgstr "封面大小(_Z)"
 
-msgid "Set library cover size"
-msgstr "设置收藏库封面大小"
-
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
@@ -3409,6 +3406,15 @@ msgstr "请输入新收藏的名称。"
 
 msgid "A collection by that name already exists."
 msgstr "已经存在使用该名称的收藏。"
+
+msgid "_Set size"
+msgstr "设置大小(_S)"
+
+msgid "Set library cover size"
+msgstr "设置收藏库封面大小"
+
+msgid "Cover size (in pixels):"
+msgstr "封面大小(像素)："
 
 msgid "The same file"
 msgstr "同一文件"

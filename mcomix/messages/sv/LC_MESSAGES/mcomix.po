@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -3842,9 +3842,6 @@ msgstr "Sor_tera"
 msgid "Cover si_ze"
 msgstr "Omslagsstorle_k"
 
-msgid "Set library cover size"
-msgstr "Ställ in bibliotekets omslagsstorlek"
-
 #
 # File: src/library.py, line: 588
 #, python-format
@@ -4072,6 +4069,15 @@ msgstr "Ange ett namn åt den nya samlingen."
 # File: src/library.py, line: 881
 msgid "A collection by that name already exists."
 msgstr "En samling med det namnet finns redan."
+
+msgid "_Set size"
+msgstr "_Ställ in storlek"
+
+msgid "Set library cover size"
+msgstr "Ställ in bibliotekets omslagsstorlek"
+
+msgid "Cover size (in pixels):"
+msgstr "Omslagsstorlek (i pixlar):"
 
 msgid "The same file"
 msgstr "Samma fil"

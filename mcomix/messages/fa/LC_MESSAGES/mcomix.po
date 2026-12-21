@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -3712,9 +3712,6 @@ msgstr "_چینش"
 msgid "Cover si_ze"
 msgstr "اندازهٔ _جلد"
 
-msgid "Set library cover size"
-msgstr "اندازهٔ جلدها در کتاب‌خانه را تعیین می‌کند"
-
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
@@ -3937,6 +3934,15 @@ msgstr "برای مجموعهٔ تازه نامی وارد کنید."
 # File: src/library.py, line: 881
 msgid "A collection by that name already exists."
 msgstr "مجموعه‌ای با این نام هم‌اکنون وجود دارد."
+
+msgid "_Set size"
+msgstr "_تنظیم اندازه"
+
+msgid "Set library cover size"
+msgstr "اندازهٔ جلدها در کتاب‌خانه را تعیین می‌کند"
+
+msgid "Cover size (in pixels):"
+msgstr "اندازهٔ جلد (به پیکسل):"
 
 msgid "The same file"
 msgstr "همان پرونده"

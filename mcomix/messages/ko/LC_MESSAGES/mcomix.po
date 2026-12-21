@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -3290,9 +3290,6 @@ msgstr "정렬(_S)"
 msgid "Cover si_ze"
 msgstr "커버 사이즈(_Z)"
 
-msgid "Set library cover size"
-msgstr "라이브러리 커버 사이즈 설정"
-
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
@@ -3469,6 +3466,15 @@ msgstr "새 모음집의 이름을 입력해주세요."
 
 msgid "A collection by that name already exists."
 msgstr "같은 이름의 모음집이 존재합니다."
+
+msgid "_Set size"
+msgstr "크기 설정(_S)"
+
+msgid "Set library cover size"
+msgstr "라이브러리 커버 사이즈 설정"
+
+msgid "Cover size (in pixels):"
+msgstr "표지 크기(픽셀):"
 
 msgid "The same file"
 msgstr "같은 파일"

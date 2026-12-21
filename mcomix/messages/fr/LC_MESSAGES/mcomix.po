@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -3418,9 +3418,6 @@ msgstr "_Trier par"
 msgid "Cover si_ze"
 msgstr "Taille de la cou_verture"
 
-msgid "Set library cover size"
-msgstr "Définir la taille des couvertures de la bibliothèque."
-
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
@@ -3620,6 +3617,15 @@ msgstr "Veuillez saisir un nom pour la nouvelle collection."
 
 msgid "A collection by that name already exists."
 msgstr "Une collection de ce nom existe déjà."
+
+msgid "_Set size"
+msgstr "_Définir la taille"
+
+msgid "Set library cover size"
+msgstr "Définir la taille des couvertures de la bibliothèque."
+
+msgid "Cover size (in pixels):"
+msgstr "Taille des couvertures (en pixels) :"
 
 msgid "The same file"
 msgstr "Le même fichier"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -3378,9 +3378,6 @@ msgstr "_Rendezés"
 msgid "Cover si_ze"
 msgstr "Borí_tó mérete"
 
-msgid "Set library cover size"
-msgstr "A borítók méretének beállítása a könyvtárban"
-
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
@@ -3579,6 +3576,15 @@ msgstr "Adja meg az új gyűjtemény nevét."
 
 msgid "A collection by that name already exists."
 msgstr "A megadott nevű gyűjtemény már létezik."
+
+msgid "_Set size"
+msgstr "Méret _beállítása"
+
+msgid "Set library cover size"
+msgstr "A borítók méretének beállítása a könyvtárban"
+
+msgid "Cover size (in pixels):"
+msgstr "Borító mérete (képpontban):"
 
 msgid "The same file"
 msgstr "Ugyanaz a fájl"

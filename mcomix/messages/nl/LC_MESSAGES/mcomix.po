@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -3779,9 +3779,6 @@ msgstr "Sorte_ren"
 msgid "Cover si_ze"
 msgstr "Omslag_grootte"
 
-msgid "Set library cover size"
-msgstr "Stelt de omslaggrootte in de bibliotheek in"
-
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
@@ -4013,6 +4010,15 @@ msgstr "Voer een naam in voor de nieuwe collectie."
 # File: src/library.py, line: 881
 msgid "A collection by that name already exists."
 msgstr "Er bestaat al een collectie met die naam."
+
+msgid "_Set size"
+msgstr "Formaat _instellen"
+
+msgid "Set library cover size"
+msgstr "Stelt de omslaggrootte in de bibliotheek in"
+
+msgid "Cover size (in pixels):"
+msgstr "Omslagformaat (in pixels):"
 
 msgid "The same file"
 msgstr "Hetzelfde bestand"

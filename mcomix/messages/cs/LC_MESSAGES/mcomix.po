@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -3822,9 +3822,6 @@ msgstr "_Řadit"
 msgid "Cover si_ze"
 msgstr "Velikost obá_lek"
 
-msgid "Set library cover size"
-msgstr "Nastavit velikost obálek v knihovně"
-
 #
 # File: src/library.py, line: 588
 #, python-format
@@ -4062,6 +4059,15 @@ msgstr "Prosím vložte jméno nové sbírky."
 # File: src/library.py, line: 881
 msgid "A collection by that name already exists."
 msgstr "Sbírka tohoto jména již existuje."
+
+msgid "_Set size"
+msgstr "_Nastavit velikost"
+
+msgid "Set library cover size"
+msgstr "Nastavit velikost obálek v knihovně"
+
+msgid "Cover size (in pixels):"
+msgstr "Velikost obálky (v pixelech):"
 
 msgid "The same file"
 msgstr "Stejný soubor"

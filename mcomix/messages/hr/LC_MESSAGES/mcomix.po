@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -3842,9 +3842,6 @@ msgstr "Razvr_staj"
 msgid "Cover si_ze"
 msgstr "Veličina _naslovnica"
 
-msgid "Set library cover size"
-msgstr "Postavlja veličinu naslovnica u biblioteci"
-
 #
 # File: src/library.py, line: 588
 #, python-format
@@ -4082,6 +4079,15 @@ msgstr "Unesite ime za novu kolekciju."
 # File: src/library.py, line: 881
 msgid "A collection by that name already exists."
 msgstr "Kolekcija s tim imenom već postoji."
+
+msgid "_Set size"
+msgstr "_Postavi veličinu"
+
+msgid "Set library cover size"
+msgstr "Postavlja veličinu naslovnica u biblioteci"
+
+msgid "Cover size (in pixels):"
+msgstr "Veličina naslovnice (u pikselima):"
 
 msgid "The same file"
 msgstr "Ista datoteka"

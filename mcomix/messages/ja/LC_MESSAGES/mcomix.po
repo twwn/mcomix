@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -3316,9 +3316,6 @@ msgstr "ソート(_S)"
 msgid "Cover si_ze"
 msgstr "カバーサイズ(_Z)"
 
-msgid "Set library cover size"
-msgstr "ライブラリーのカバーサイズを指定"
-
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
@@ -3499,6 +3496,15 @@ msgstr "新規コレクションの名称を入力してください。"
 
 msgid "A collection by that name already exists."
 msgstr "その名前のコレクションは既に存在します。"
+
+msgid "_Set size"
+msgstr "サイズを設定(_S)"
+
+msgid "Set library cover size"
+msgstr "ライブラリーのカバーサイズを指定"
+
+msgid "Cover size (in pixels):"
+msgstr "表紙のサイズ(ピクセル):"
 
 msgid "The same file"
 msgstr "同じファイル"

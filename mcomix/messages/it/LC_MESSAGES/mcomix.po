@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -3402,9 +3402,6 @@ msgstr "_Ordina"
 msgid "Cover si_ze"
 msgstr "Dimensione della coper_tina"
 
-msgid "Set library cover size"
-msgstr "Imposta la dimensione della copertina della libreria"
-
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
@@ -3599,6 +3596,15 @@ msgstr "Digitare un nome per la nuova collezione."
 
 msgid "A collection by that name already exists."
 msgstr "Esiste già una collezione con quel nome."
+
+msgid "_Set size"
+msgstr "_Imposta dimensione"
+
+msgid "Set library cover size"
+msgstr "Imposta la dimensione della copertina della libreria"
+
+msgid "Cover size (in pixels):"
+msgstr "Dimensione della copertina (in pixel):"
 
 msgid "The same file"
 msgstr "Lo stesso file"

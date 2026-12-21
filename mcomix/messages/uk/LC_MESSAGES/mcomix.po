@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:28+0100\n"
+"POT-Creation-Date: 2026-12-21 01:32+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -3385,9 +3385,6 @@ msgstr "Впо_рядкувати"
 msgid "Cover si_ze"
 msgstr "Роз_мір обкладинок"
 
-msgid "Set library cover size"
-msgstr "Задати розмір обкладинок у бібліотеці"
-
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
@@ -3588,6 +3585,15 @@ msgstr "Будь ласка введіть ім’я для нової коле�
 
 msgid "A collection by that name already exists."
 msgstr "Колекція з таким ім’ям вже існує."
+
+msgid "_Set size"
+msgstr "_Задати розмір"
+
+msgid "Set library cover size"
+msgstr "Задати розмір обкладинок у бібліотеці"
+
+msgid "Cover size (in pixels):"
+msgstr "Розмір обкладинки (у пікселях):"
 
 msgid "The same file"
 msgstr "Той самий файл"
