@@ -12,6 +12,7 @@ from . import (MComixTest, label_texts, pump, prompts_over, solid_pixbuf,
                wait_for)
 
 from mcomix import constants
+from mcomix import image_tools
 from mcomix import printing
 from mcomix.preferences import prefs
 from mcomix.dialog import Response
@@ -411,6 +412,52 @@ class PrintTest(MComixTest):
                 across = max(row[-1] - row[0] for row in papered)
                 self.assertEqual(wide, across > len(papered), (across,
                                                                len(papered)))
+
+    def test_a_page_that_cannot_be_read_prints_as_a_missing_page(self):
+        """A page whose file will not load, or that has no file, is
+        printed as the picture the window shows for it, not left out
+        with the sheets after it."""
+        missing = image_tools.missing_page()
+        size = (missing.get_width(), missing.get_height())
+        handler = self.window.imagehandler
+        with self.subTest('unreadable'), unittest.mock.patch.object(
+                image_tools, 'load_pixbuf', side_effect=OSError(5, 'EIO')):
+            page = self.printer._page(1)
+            self.assertEqual(size, (page.get_width(), page.get_height()))
+        with self.subTest('no file'), unittest.mock.patch.object(
+                handler, 'get_path_to_page', return_value=None):
+            page = self.printer._page(1)
+            self.assertEqual(size, (page.get_width(), page.get_height()))
+
+    def test_spreads_of_a_range_wait_for_every_page_of_it(self):
+        """Which pages make a spread depends on their sizes, so a range
+        printed in spreads waits for each of its pages to be extracted,
+        the last one too; one printed a page to a sheet waits only for
+        what it draws."""
+        handler = self.window.imagehandler
+        last = handler.get_path_to_page(4)
+        self.assertIsNotNone(last)
+        for per_sheet, waits in ((PerSheet.SPREAD, True),
+                                 (PerSheet.ONE, False)):
+            with self.subTest(per_sheet), unittest.mock.patch.object(
+                    self.window.filehandler, 'wait_on_file') as wait:
+                job = printing._Job(solid_pixbuf(20, 30, 0), Choice(
+                    What.RANGE, 2, 4, per_sheet))
+                self.printer._begin_print(unittest.mock.Mock(), None, job)
+                waited = [call.args[0] for call in wait.call_args_list]
+                self.assertEqual(waits, last in waited, waited)
+
+    def test_a_failed_print_without_a_reason_says_so_alone(self):
+        """GTK can end a print in error without one to give."""
+        operation = unittest.mock.Mock()
+        operation.get_error.return_value = None
+        self.printer._done(operation, Gtk.PrintOperationResult.ERROR)
+        pump()
+        dialog, = prompts_over(self.window)
+        self.addCleanup(dialog.destroy)
+        self.assertEqual('The page could not be printed.',
+                         dialog._primary.get_text())
+        self.assertFalse(dialog._secondary.get_visible())
 
     def test_a_failed_print_says_why(self):
         operation = unittest.mock.Mock()
