@@ -5,7 +5,7 @@ corner of its pages, which go on turning under it."""
 
 import math
 
-from gi.repository import Gdk, GdkPixbuf, Gtk
+from gi.repository import Gdk, GdkPixbuf, Graphene, Gtk
 from . import histogram
 
 from mcomix import widgets
@@ -73,6 +73,8 @@ class EnhancePanel(page_panel.PagePanel):
         self._place: tuple[float, float] | None = None
         #: The distances the card stood at as a drag began.
         self._dragged_from = (0, 0)
+        #: Where the title row stood in the window as a drag began.
+        self._row_from = (0.0, 0.0)
         self._resized = 0
 
         self._enhancer = window.enhancer
@@ -294,10 +296,25 @@ class EnhancePanel(page_panel.PagePanel):
     def _drag_begun(self, gesture: Gtk.GestureDrag, x: float,
                     y: float) -> None:
         self._dragged_from = (self.get_margin_end(), self.get_margin_top())
+        self._row_from = self._row_in_window()
+
+    def _row_in_window(self) -> tuple[float, float]:
+        found, point = self._title_row.compute_point(
+            self._window, Graphene.Point().init(0, 0))
+        return (point.x, point.y) if found else (0.0, 0.0)
 
     def _dragged(self, gesture: Gtk.GestureDrag, dx: float,
                  dy: float) -> None:
-        """Follow the pointer, the title row under it."""
+        """Follow the pointer, the title row under it.
+
+        The gesture measures from where the pointer was in the title
+        row, which moves with the card: what the card has moved since
+        the drag began is added back, or the card went half as far as
+        the pointer, by steps of nothing and twice the way.
+        """
+        row = self._row_in_window()
+        dx += row[0] - self._row_from[0]
+        dy += row[1] - self._row_from[1]
         if self.get_direction() != Gtk.TextDirection.RTL:
             # The distance is from the end, which is on the right.
             dx = -dx

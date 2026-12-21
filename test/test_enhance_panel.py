@@ -224,6 +224,24 @@ class EnhancePanelTest(MComixTest):
         self.assertLessEqual(moved[1] + moved[3],
                              panel.get_parent().get_height() - margin)
 
+    def test_the_card_keeps_up_with_the_pointer_while_it_moves(self):
+        """The drag measures the pointer against the title row, which
+        moves with the card: after the card has gone 40 px, a pointer
+        40 px further on is 40 px from where it began in the row, and
+        the card has to go to 80, not stay at 40.  Over a real drag it
+        went half as far as the pointer, by jerks."""
+        panel = self._opened()
+        x, y, width, height = self._bounds(panel)
+        drag, = (controller for controller
+                 in panel._title_row.observe_controllers()
+                 if isinstance(controller, Gtk.GestureDrag))
+        drag.emit('drag-begin', 10.0, 10.0)
+        drag.emit('drag-update', -40.0, 0.0)
+        self.assertTrue(wait_for(lambda: self._bounds(panel)[0] == x - 40))
+        drag.emit('drag-update', -40.0, 0.0)
+        self.assertTrue(wait_for(lambda: self._bounds(panel)[0] == x - 80),
+                        self._bounds(panel))
+
     def test_the_buttons_stay_in_sight_in_short_pages(self):
         """Reset, Revert and Save came last in the controls that scroll,
         so in a window under about 760 px tall they were the first to
