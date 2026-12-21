@@ -5,7 +5,7 @@ them in view."""
 
 from gi.repository import Gdk, Gtk
 
-from . import MComixTest, key_typed, pump
+from . import MComixTest, descendants, key_typed, pump
 from .test_key_press import _Controller
 
 from mcomix import page_panel
@@ -100,6 +100,43 @@ class PagePanelTest(MComixTest):
         focus = self.window.get_focus()
         self.assertFalse(focus is not None and focus.is_ancestor(panel),
                          'the keyboard stayed in a hidden panel')
+
+    def _menu_bar_popovers(self):
+        """The menus of the menu bar's items, File's first."""
+        return [widget for widget in descendants(self.window.menubar)
+                if isinstance(widget, Gtk.PopoverMenu)
+                and widget.get_parent().get_parent() is self.window.menubar]
+
+    def test_a_menu_of_the_menu_bar_gives_the_keyboard_back(self):
+        """GTK leaves the keyboard on the menu bar once one of its menus
+        shuts, where the keys of a panel that answers only while it has
+        the keyboard stopped answering."""
+        panel = self.window.show_panel(_Covering)
+        pump()
+        self.assertIs(panel.button, self.window.get_focus())
+        menu = self._menu_bar_popovers()[0]
+        menu.popup()
+        pump()
+        self.assertTrue(menu.get_visible())
+        menu.popdown()
+        pump()
+        self.assertIs(panel.button, self.window.get_focus())
+        self.assertTrue(self.window.panel_has_keyboard())
+
+    def test_the_keyboard_on_the_menu_bar_is_left_while_a_menu_is_open(self):
+        """F10 puts the keyboard on the first item, then opens its menu:
+        the menu keeps it."""
+        self.window.show_panel(_Covering)
+        pump()
+        menu = self._menu_bar_popovers()[0]
+        item = menu.get_parent()
+        self.assertTrue(item.grab_focus())
+        menu.popup()
+        pump()
+        focus = self.window.get_focus()
+        self.assertTrue(focus is item or focus.is_ancestor(menu),
+                        'the keyboard was taken from the open menu')
+        menu.popdown()
 
     def test_only_a_panel_in_the_pages_place_hides_the_sidebar(self):
         shown = self.window._should_toggle_be_visible('show thumbnails')

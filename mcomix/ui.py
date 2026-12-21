@@ -607,6 +607,108 @@ def _offer_bars(clicks: Gtk.GestureClick, _count: int, x: float, y: float,
         widgets.popup_at(ui.bars_popup, widget, x, y)
 
 
+class MenubarKeyboard:
+
+    """Where the keyboard goes when the menu bar has no menu open.
+
+    GTK puts the focus on the menu bar's item once its menu shuts,
+    whether the reader chose an item, pressed Escape or clicked away,
+    and even where the menu never had the keyboard.  There it is out of
+    sight, and the keys of the library's covers and the archive editor,
+    which answer only while the keyboard is in them, stop answering.  So
+    it is given back: to what had it before the menu bar took it, or to
+    the panel that covers the pages if that is where it was or the
+    chosen item has opened one, as the right-click menus, which are
+    popovers of the window, give it back by themselves.
+    """
+
+    def __init__(self, window: "main.MainWindow",
+                 menubar: Gtk.PopoverMenuBar) -> None:
+        self._window = weakref.ref(window)
+        self._menubar = menubar
+        #: What had the keyboard before the menu bar took it.
+        self._before: Gtk.Widget | None = None
+        # Held weakly: GTK holds the handler out of the collector's
+        # sight, and through it the window.
+        window.connect('notify::focus-widget', MenubarKeyboard._moved,
+                       weakref.ref(self))
+
+    def holds_keyboard(self) -> bool:
+        """Whether the keyboard is on the menu bar with no menu open."""
+        window = self._window()
+        focus = window.get_focus() if window is not None else None
+        return (focus is not None and focus.is_ancestor(self._menubar)
+                and focus.get_ancestor(Gtk.PopoverMenu) is None
+                and not any(
+                    isinstance(widget, Gtk.Popover) and widget.get_visible()
+                    for widget in widgets.descendants(
+                        self._menubar,
+                        lambda widget: not isinstance(widget, Gtk.Popover))))
+
+    def watch_menus(self) -> None:
+        """Hear each menu of the menu bar shut: a menu that had the
+        keyboard leaves it on its item, where it already was if the
+        menu was opened by a click, and the focus does not move.  The
+        menu bar builds new menus for each new model."""
+        held = weakref.ref(self)
+        for widget in widgets.descendants(
+                self._menubar,
+                lambda widget: not isinstance(widget, Gtk.Popover)):
+            if isinstance(widget, Gtk.Popover):
+                widget.connect('closed', MenubarKeyboard._menu_shut, held)
+
+    @staticmethod
+    def _menu_shut(menu: Gtk.Popover,
+                   held: "weakref.ref[MenubarKeyboard]") -> None:
+        keyboard = held()
+        if keyboard is not None:
+            keyboard._look_soon()
+
+    @staticmethod
+    def _moved(window: Gtk.Window, pspec: object,
+               held: "weakref.ref[MenubarKeyboard]") -> None:
+        keyboard = held()
+        if keyboard is None:
+            return
+        focus = window.get_focus()
+        if focus is None or not focus.is_ancestor(keyboard._menubar):
+            keyboard._before = focus
+        elif focus.get_ancestor(Gtk.PopoverMenu) is None:
+            keyboard._look_soon()
+
+    def _look_soon(self) -> None:
+        """Give the keyboard back once the menu bar is done, if it has
+        it with no menu open then: F10 puts the keyboard on an item
+        before it opens the item's menu, and the item a menu ran may
+        move the keyboard itself, as a panel that opens takes it.
+        Before the window's next events, which may hide the menu bar,
+        as Fullscreen does."""
+        GLib.idle_add(self._give_back_if_left, priority=GLib.PRIORITY_HIGH)
+
+    def _give_back_if_left(self) -> bool:
+        if self.holds_keyboard():
+            self.give_back()
+        return GLib.SOURCE_REMOVE
+
+    def give_back(self) -> None:
+        """Take the keyboard off the menu bar, and give it to what had
+        it before, or to the panel over the pages."""
+        window = self._window()
+        if window is None:
+            return
+        before, self._before = self._before, None
+        panel = window.covering_panel()
+        if (before is not None and before.get_root() is window
+                and before.get_mapped()
+                and (panel is None or before.is_ancestor(panel))
+                and before.grab_focus()):
+            return
+        if panel is not None:
+            panel.take_keyboard()
+        else:
+            window.set_focus(None)
+
+
 class MainUI:
 
     def __init__(self, window: "main.MainWindow") -> None:
@@ -861,6 +963,7 @@ class MainUI:
         # until build_menus(): a model is built with the keys its items
         # show, and those are known once the window has registered them.
         self.menubar = Gtk.PopoverMenuBar.new_from_model(None)
+        self.menubar_keyboard = MenubarKeyboard(window, self.menubar)
         # A sliding menu would lay the short entries of the top level
         # out to fit "Previous archive" and its accelerator, three pages
         # down (widgets.context_menu()).
@@ -963,6 +1066,7 @@ class MainUI:
         # button reached an item.  A new model is a new set of popovers
         # below the root.
         widgets.watch_menu_clicks(self.menubar)
+        self.menubar_keyboard.watch_menus()
         return GLib.SOURCE_REMOVE
 
     def ready_popup(self) -> None:
