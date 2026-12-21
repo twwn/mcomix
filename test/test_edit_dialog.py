@@ -1632,6 +1632,37 @@ class EditArchiveTest(MComixTest):
         self.assertTrue(self.panel.undo())
         self.assertEqual(before, self._pages())
 
+    def test_a_dropped_picture_that_cannot_be_copied_is_left_out(self):
+        """The others go in, and the one left out is named in the
+        log."""
+        self._load()
+        before = self._pages()
+        other = os.path.join(self.tmp_dir, 'other')
+        os.makedirs(other)
+        sources = [os.path.join(other, name) for name in ('a.png', 'b.png')]
+        for source in sources:
+            shutil.copyfile(before[0], source)
+        keep_copy = self.window.filehandler.keep_copy
+
+        def unreadable(path, *args, **kwargs):
+            if path == sources[0]:
+                raise PermissionError(errno.EACCES, 'Permission denied', path)
+            return keep_copy(path, *args, **kwargs)
+
+        with unittest.mock.patch.object(self.window.filehandler,
+                                        'keep_copy', unreadable), \
+                self.assertLogs('mcomix', level='WARNING') as logs:
+            self.assertTrue(self.panel._image_area._files_dropped(
+                sources, 1))
+        pages = self._pages()
+        self.assertEqual(len(before) + 1, len(pages))
+        with open(pages[1], 'rb') as page, \
+                open(before[0], 'rb') as original:
+            self.assertEqual(original.read(), page.read())
+        self.assertEqual(before, pages[:1] + pages[2:])
+        self.assertTrue(any(sources[0] in line for line in logs.output),
+                        logs.output)
+
     def test_a_drop_of_nothing_to_import_changes_nothing(self):
         self._load()
         before = self._pages()
