@@ -24,7 +24,7 @@ A bar above the covers holds what acts on the library and on how its covers are 
 
 Hide all (CTRL+M) puts it away with the other bars. An empty library shows no bar.
 
-![The library in the main window, with the list of collections](images/mcomix-library.avif)
+![The library in the main window, with the list of collections and the bar above the covers](images/mcomix-library.avif)
 
 <sub>The covers are from "The Potion of Flight", episode 1 of [Pepper&Carrot](https://www.peppercarrot.com/) by David Revoy, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled down.</sub>
 
