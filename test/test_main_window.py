@@ -5543,6 +5543,37 @@ class MainWindowTest(MComixTest):
         self.assertEqual(os.path.getsize(NORMAL_ZIP), os.path.getsize(
             os.path.join(destination, 'Movable.cbz')))
 
+    def test_books_that_do_not_move_say_so_once(self):
+        """Several books from the library whose names are taken there:
+        one message, for the first, which offers no way to move it
+        again, since it would be one of several; each is in the log."""
+        sources = []
+        destination = self._destination()
+        for name in ('First.cbz', 'Second.cbz'):
+            source = os.path.join(self.tmp_dir, name)
+            shutil.copy(NORMAL_ZIP, source)
+            sources.append(source)
+            with open(os.path.join(destination, name), 'wb') as handle:
+                handle.write(b'not the book')
+        with self.assertLogs('mcomix', level='ERROR') as logs:
+            message = self._move_message(
+                lambda: self.window.file_actions.move_books(
+                    sources, destination, self.window))
+        self.assertIn('First.cbz', message._primary.get_text())
+        self.assertIsNotNone(
+            message.get_widget_for_response(Response.CLOSE))
+        for response in (Response.OK, Response.APPLY):
+            self.assertIsNone(message.get_widget_for_response(response))
+        for source in sources:
+            self.assertTrue(any(source in line for line in logs.output),
+                            source)
+
+        message.get_widget_for_response(Response.CLOSE).emit('clicked')
+        self._pump()
+        self.assertEqual([], prompts_over(self.window))
+        for source in sources:
+            self.assertTrue(os.path.isfile(source))
+
     def _move_name_asked(self, message):
         """Press Rename on the move's <message>, and return the dialog
         that asks for the name."""
