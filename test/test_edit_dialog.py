@@ -1135,6 +1135,47 @@ class EditArchiveTest(MComixTest):
         self._press_on_page(2, press, held)
         self.panel._image_area._double_click(*release)
 
+    def test_the_raw_events_give_the_left_button_s_press_and_release(self):
+        """Where the left button went down is kept, and where it came
+        up is measured against it; any other button, any other event,
+        and an event without a position leave both alone.  None of them
+        is claimed, so the grid still gets them all."""
+        area = self.panel._image_area
+
+        def raw(kind, button=1, at=(5.0, 7.0), placed=True, event=True):
+            happened = unittest.mock.Mock()
+            happened.get_event_type.return_value = kind
+            happened.button = button
+            happened.get_position.return_value = (placed, *at)
+            controller = unittest.mock.Mock()
+            controller.get_current_event.return_value = (
+                happened if event else None)
+            with unittest.mock.patch.object(
+                    Gdk.ButtonEvent, 'get_button',
+                    lambda event: event.button), \
+                    unittest.mock.patch.object(area,
+                                               '_double_click') as up:
+                self.assertFalse(area._raw_event(controller, None))
+            return up
+
+        press, release = (Gdk.EventType.BUTTON_PRESS,
+                          Gdk.EventType.BUTTON_RELEASE)
+        area._pressed_at = None
+        up = raw(press, at=(5.0, 7.0))
+        self.assertEqual((5.0, 7.0), area._pressed_at)
+        up.assert_not_called()
+        raw(release, at=(9.0, 3.0)).assert_called_once_with(9.0, 3.0)
+        for name, ignored in (
+                ('right button', lambda: raw(press, button=3, at=(1, 1))),
+                ('right release', lambda: raw(release, button=3)),
+                ('motion', lambda: raw(Gdk.EventType.MOTION_NOTIFY)),
+                ('no position', lambda: raw(press, at=(1, 1),
+                                            placed=False)),
+                ('no event', lambda: raw(press, at=(1, 1), event=False))):
+            with self.subTest(name):
+                ignored().assert_not_called()
+                self.assertEqual((5.0, 7.0), area._pressed_at)
+
     def test_a_double_click_on_a_page_shows_it_in_the_window(self):
         """A double click with the left button on a page leaves the editor
         without a question, and the window shows that page: the one the
