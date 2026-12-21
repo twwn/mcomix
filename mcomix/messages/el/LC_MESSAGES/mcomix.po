@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:14+0100\n"
+"POT-Creation-Date: 2026-12-21 08:28+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -3746,8 +3746,9 @@ msgstr "Σήμα_νση ως μη αναγνωσμένο"
 msgid "_Add…"
 msgstr "_Προσθήκη…"
 
-msgid "Watched folders…"
-msgstr "Παρακολουθούμενοι κατάλογοι…"
+msgctxt "Library covers menu"
+msgid "_Watched folders…"
+msgstr "Παρακολουθούμενοι _κατάλογοι…"
 
 msgid "R_ename…"
 msgstr "Μ_ετονομασία…"
@@ -3782,11 +3783,13 @@ msgstr "Μετακ_ίνηση σε"
 msgid "Library books"
 msgstr "Βιβλία της βιβλιοθήκης"
 
-msgid "Remove"
-msgstr "Αφαίρεση"
+msgctxt "Library covers menu"
+msgid "_Remove"
+msgstr "Α_φαίρεση"
 
-msgid "Free up space"
-msgstr "Απελευθέρωση χώρου"
+msgctxt "Library covers menu"
+msgid "Free _up space"
+msgstr "Απελευθέρωση _χώρου"
 
 msgid "Book name"
 msgstr "Όνομα βιβλίου"
@@ -3824,6 +3827,9 @@ msgstr "Πολύ μικρό"
 msgid "Custom…"
 msgstr "Προσαρμοσμένο…"
 
+msgid "Every book on show"
+msgstr "Όλα τα εμφανιζόμενα βιβλία"
+
 msgid "Books with no pages"
 msgstr "Βιβλία χωρίς σελίδες"
 
@@ -3833,8 +3839,9 @@ msgstr "Βιβλία των οποίων το αρχείο δεν υπάρχει
 msgid "Books that cannot be read in full…"
 msgstr "Βιβλία που δεν διαβάζονται ολόκληρα…"
 
-msgid "Select books"
-msgstr "Επιλογή βιβλίων"
+msgctxt "Library covers menu"
+msgid "Select boo_ks"
+msgstr "Επιλογή _βιβλίων"
 
 msgid "_Sort"
 msgstr "_Ταξινόμηση"
@@ -4152,6 +4159,9 @@ msgstr ""
 msgid "_Untick all"
 msgstr "_Αποσήμανση όλων"
 
+msgid "Remove"
+msgstr "Αφαίρεση"
+
 msgid "the copy to keep"
 msgstr "το αντίγραφο που κρατιέται"
 
@@ -4270,8 +4280,13 @@ msgstr "Αναζήτηση…"
 msgid "Collection list"
 msgstr "Λίστα συλλογών"
 
-msgid "Back to the book"
-msgstr "Επιστροφή στο βιβλίο"
+msgctxt "Library covers menu"
+msgid "_Back to the book"
+msgstr "Επιστροφή _στο βιβλίο"
+
+msgctxt "Library covers menu"
+msgid "Leave _fullscreen"
+msgstr "_Έξοδος από την πλήρη οθόνη"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
@@ -4315,6 +4330,18 @@ msgstr "Συ_μπερίληψη"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
+
+#~ msgid "Watched folders…"
+#~ msgstr "Παρακολουθούμενοι κατάλογοι…"
+
+#~ msgid "Free up space"
+#~ msgstr "Απελευθέρωση χώρου"
+
+#~ msgid "Select books"
+#~ msgstr "Επιλογή βιβλίων"
+
+#~ msgid "Back to the book"
+#~ msgstr "Επιστροφή στο βιβλίο"
 
 #~ msgid "_Stretch small images"
 #~ msgstr "Τέντωμα _μικρών εικόνων"

@@ -1958,12 +1958,14 @@ def _section_actions(model):
 
 
 def _submenu(model, label):
-    """The submenu of <model> labelled <label>, in any of its sections."""
+    """The submenu of <model> labelled <label>, its access key left out,
+    in any of its sections."""
     for number in range(model.get_n_items()):
         section = model.get_item_link(number, Gio.MENU_LINK_SECTION)
         for index in range(section.get_n_items()):
             text = section.get_item_attribute_value(index, 'label', None)
-            if text is not None and text.get_string() == label:
+            if (text is not None
+                    and text.get_string().replace('_', '') == label):
                 return section.get_item_link(index, Gio.MENU_LINK_SUBMENU)
     raise AssertionError('no submenu %r' % label)
 
@@ -2117,7 +2119,7 @@ class BooksOnShowEntriesTest(_FourCoversTest):
 
         select, = [menu for label, menu in
                    submenus(self.area._book_menu.get_menu_model())
-                   if label == 'Select books']
+                   if label.replace('_', '') == 'Select books']
         self.assertEqual(
             'books.select-unreadable',
             select.get_item_attribute_value(
@@ -2355,12 +2357,14 @@ class MenuKeyTest(_AreaOnScreenTest):
 
     def test_the_menu_shows_the_keys_the_area_answers(self):
         accels = menu_keys(self.area._book_menu.get_menu_model())
-        self.assertEqual({'books.open-by-hand': '<Control>Return',
+        self.assertEqual({'books.open': 'Return',
+                          'books.open-by-hand': '<Control>Return',
                           'books.remove-from-collection': 'Delete',
                           'books.delete-permanently': '<Shift>Delete',
                           'books.copy-to-clipboard': '<Control>c',
                           'books.rename': 'F2',
-                          'books.properties': '<Alt>Return'}, accels)
+                          'books.properties': '<Alt>Return',
+                          'books.select-all': '<Control>a'}, accels)
 
 
 class OpenAndClickTest(_AreaOnScreenTest):

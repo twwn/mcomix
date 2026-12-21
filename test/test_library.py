@@ -2753,8 +2753,10 @@ class BackToTheBookTest(_OneBookTest):
         with unittest.mock.patch.object(widgets, 'popup_at'):
             area.popup_book_menu()
         first = area._book_menu.get_menu_model().get_item_link(0, 'section')
+        # Their access keys left out.
         return [first.get_item_attribute_value(index, 'label', None)
-                .get_string() for index in range(first.get_n_items())]
+                .get_string().replace('_', '')
+                for index in range(first.get_n_items())]
 
     def test_the_covers_menu_offers_it_first_while_a_book_lies_under(self):
         self.assertEqual(['Back to the book'], self._first_items())

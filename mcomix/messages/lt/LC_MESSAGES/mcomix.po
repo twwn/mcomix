@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:14+0100\n"
+"POT-Creation-Date: 2026-12-21 08:28+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -3340,8 +3340,9 @@ msgstr "Ž_ymėti kaip neperskaitytą"
 msgid "_Add…"
 msgstr "_Pridėti…"
 
-msgid "Watched folders…"
-msgstr "Stebimi aplankai…"
+msgctxt "Library covers menu"
+msgid "_Watched folders…"
+msgstr "Ste_bimi aplankai…"
 
 msgid "R_ename…"
 msgstr "P_ervadinti…"
@@ -3376,11 +3377,13 @@ msgstr "Perke_lti į"
 msgid "Library books"
 msgstr "Bibliotekos knygos"
 
-msgid "Remove"
-msgstr "Pašalinti"
+msgctxt "Library covers menu"
+msgid "_Remove"
+msgstr "Pa_šalinti"
 
-msgid "Free up space"
-msgstr "Atlaisvinti vietos"
+msgctxt "Library covers menu"
+msgid "Free _up space"
+msgstr "Atlaisvinti _vietos"
 
 msgid "Book name"
 msgstr "Knygos pavadinimas"
@@ -3418,6 +3421,9 @@ msgstr "Mažiukas"
 msgid "Custom…"
 msgstr "Pasirinktas…"
 
+msgid "Every book on show"
+msgstr "Visos rodomos knygos"
+
 msgid "Books with no pages"
 msgstr "Knygos be puslapių"
 
@@ -3427,8 +3433,9 @@ msgstr "Knygos, kurių failo nėra"
 msgid "Books that cannot be read in full…"
 msgstr "Knygos, kurių nepavyksta perskaityti visų…"
 
-msgid "Select books"
-msgstr "Pažymėti knygas"
+msgctxt "Library covers menu"
+msgid "Select boo_ks"
+msgstr "Pažy_mėti knygas"
 
 msgid "_Sort"
 msgstr "_Rūšiuoti"
@@ -3720,6 +3727,9 @@ msgstr ""
 msgid "_Untick all"
 msgstr "_Atžymėti visus"
 
+msgid "Remove"
+msgstr "Pašalinti"
+
 msgid "the copy to keep"
 msgstr "kopija, kurią palikti"
 
@@ -3842,8 +3852,13 @@ msgstr "Ieškoti…"
 msgid "Collection list"
 msgstr "Kolekcijų sąrašas"
 
-msgid "Back to the book"
-msgstr "Atgal į knygą"
+msgctxt "Library covers menu"
+msgid "_Back to the book"
+msgstr "Atgal į _knygą"
+
+msgctxt "Library covers menu"
+msgid "Leave _fullscreen"
+msgstr "_Išeiti iš viso ekrano"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
@@ -3887,6 +3902,18 @@ msgstr "Įt_raukti"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Ieškoti naujų _knygų pirmą kartą parodžius biblioteką"
+
+#~ msgid "Watched folders…"
+#~ msgstr "Stebimi aplankai…"
+
+#~ msgid "Free up space"
+#~ msgstr "Atlaisvinti vietos"
+
+#~ msgid "Select books"
+#~ msgstr "Pažymėti knygas"
+
+#~ msgid "Back to the book"
+#~ msgstr "Atgal į knygą"
 
 #~ msgid "_Stretch small images"
 #~ msgstr "Ma_žų paveikslėlių ištempimas"

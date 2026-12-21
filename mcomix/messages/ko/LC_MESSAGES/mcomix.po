@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:14+0100\n"
+"POT-Creation-Date: 2026-12-21 08:28+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -3251,8 +3251,9 @@ msgstr "읽지 않음으로 표시(_N)"
 msgid "_Add…"
 msgstr "추가(_A)"
 
-msgid "Watched folders…"
-msgstr "감시 중인 디렉토리…"
+msgctxt "Library covers menu"
+msgid "_Watched folders…"
+msgstr "감시 중인 디렉토리(_W)…"
 
 msgid "R_ename…"
 msgstr "이름 변경(_E)…"
@@ -3287,11 +3288,13 @@ msgstr "이동 위치(_V)"
 msgid "Library books"
 msgstr "라이브러리 북"
 
-msgid "Remove"
-msgstr "제거"
+msgctxt "Library covers menu"
+msgid "_Remove"
+msgstr "제거(_R)"
 
-msgid "Free up space"
-msgstr "공간 확보"
+msgctxt "Library covers menu"
+msgid "Free _up space"
+msgstr "공간 확보(_U)"
 
 msgid "Book name"
 msgstr "책 이름"
@@ -3329,6 +3332,9 @@ msgstr "최소"
 msgid "Custom…"
 msgstr "고유설정…"
 
+msgid "Every book on show"
+msgstr "표시된 모든 책"
+
 msgid "Books with no pages"
 msgstr "페이지가 없는 책"
 
@@ -3338,8 +3344,9 @@ msgstr "파일이 없는 책"
 msgid "Books that cannot be read in full…"
 msgstr "끝까지 읽을 수 없는 책…"
 
-msgid "Select books"
-msgstr "책 선택"
+msgctxt "Library covers menu"
+msgid "Select boo_ks"
+msgstr "책 선택(_K)"
 
 msgid "_Sort"
 msgstr "정렬(_S)"
@@ -3601,6 +3608,9 @@ msgstr ""
 msgid "_Untick all"
 msgstr "모두 체크 해제(_U)"
 
+msgid "Remove"
+msgstr "제거"
+
 msgid "the copy to keep"
 msgstr "남길 사본"
 
@@ -3714,8 +3724,13 @@ msgstr "검색…"
 msgid "Collection list"
 msgstr "모음집 목록"
 
-msgid "Back to the book"
-msgstr "책으로 돌아가기"
+msgctxt "Library covers menu"
+msgid "_Back to the book"
+msgstr "책으로 돌아가기(_B)"
+
+msgctxt "Library covers menu"
+msgid "Leave _fullscreen"
+msgstr "전체화면에서 나가기(_F)"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
@@ -3757,6 +3772,18 @@ msgstr "포함(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
+
+#~ msgid "Watched folders…"
+#~ msgstr "감시 중인 디렉토리…"
+
+#~ msgid "Free up space"
+#~ msgstr "공간 확보"
+
+#~ msgid "Select books"
+#~ msgstr "책 선택"
+
+#~ msgid "Back to the book"
+#~ msgstr "책으로 돌아가기"
 
 #~ msgid "_Stretch small images"
 #~ msgstr "작은 이미지 늘려서 표시(_S)"

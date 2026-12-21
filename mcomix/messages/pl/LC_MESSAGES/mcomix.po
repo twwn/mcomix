@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:14+0100\n"
+"POT-Creation-Date: 2026-12-21 08:28+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -3813,8 +3813,9 @@ msgstr "Oznacz jako _nieprzeczytane"
 msgid "_Add…"
 msgstr "_Dodaj…"
 
-msgid "Watched folders…"
-msgstr "Obserwowane katalogi…"
+msgctxt "Library covers menu"
+msgid "_Watched folders…"
+msgstr "Obserwowane _katalogi…"
 
 msgid "R_ename…"
 msgstr "Zm_ień nazwę…"
@@ -3851,11 +3852,13 @@ msgstr "P_rzenieś do"
 msgid "Library books"
 msgstr "Książki w bibliotece"
 
-msgid "Remove"
-msgstr "Usuń"
+msgctxt "Library covers menu"
+msgid "_Remove"
+msgstr "Usu_ń"
 
-msgid "Free up space"
-msgstr "Zwolnij miejsce"
+msgctxt "Library covers menu"
+msgid "Free _up space"
+msgstr "Zwo_lnij miejsce"
 
 msgid "Book name"
 msgstr "Nazwa książki"
@@ -3893,6 +3896,9 @@ msgstr "Bardzo mały"
 msgid "Custom…"
 msgstr "Własny…"
 
+msgid "Every book on show"
+msgstr "Wszystkie wyświetlane książki"
+
 msgid "Books with no pages"
 msgstr "Książki bez stron"
 
@@ -3902,8 +3908,9 @@ msgstr "Książki, których pliku nie ma"
 msgid "Books that cannot be read in full…"
 msgstr "Książki, których nie da się odczytać w całości…"
 
-msgid "Select books"
-msgstr "Zaznacz książki"
+msgctxt "Library covers menu"
+msgid "Select boo_ks"
+msgstr "Z_aznacz książki"
 
 msgid "_Sort"
 msgstr "_Sortuj"
@@ -4231,6 +4238,9 @@ msgstr ""
 msgid "_Untick all"
 msgstr "_Odznacz wszystkie"
 
+msgid "Remove"
+msgstr "Usuń"
+
 msgid "the copy to keep"
 msgstr "kopia do zachowania"
 
@@ -4352,8 +4362,13 @@ msgstr "Wyszukaj…"
 msgid "Collection list"
 msgstr "Lista kolekcji"
 
-msgid "Back to the book"
-msgstr "Wróć do książki"
+msgctxt "Library covers menu"
+msgid "_Back to the book"
+msgstr "_Wróć do książki"
+
+msgctxt "Library covers menu"
+msgid "Leave _fullscreen"
+msgstr "Op_uść tryb pełnoekranowy"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
@@ -4397,6 +4412,18 @@ msgstr "_Włącz"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
+
+#~ msgid "Watched folders…"
+#~ msgstr "Obserwowane katalogi…"
+
+#~ msgid "Free up space"
+#~ msgstr "Zwolnij miejsce"
+
+#~ msgid "Select books"
+#~ msgstr "Zaznacz książki"
+
+#~ msgid "Back to the book"
+#~ msgstr "Wróć do książki"
 
 #~ msgid "_Stretch small images"
 #~ msgstr "Roz_ciąganie małych obrazów"

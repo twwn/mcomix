@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:14+0100\n"
+"POT-Creation-Date: 2026-12-21 08:28+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -3776,8 +3776,9 @@ msgstr "Marcar como _no leído"
 msgid "_Add…"
 msgstr "A_ñadir…"
 
-msgid "Watched folders…"
-msgstr "Carpetas vigiladas…"
+msgctxt "Library covers menu"
+msgid "_Watched folders…"
+msgstr "Carpetas vi_giladas…"
 
 msgid "R_ename…"
 msgstr "Renom_brar…"
@@ -3812,11 +3813,13 @@ msgstr "Mo_ver a"
 msgid "Library books"
 msgstr "Libros de la bilbioteca"
 
-msgid "Remove"
-msgstr "Eliminar"
+msgctxt "Library covers menu"
+msgid "_Remove"
+msgstr "Eli_minar"
 
-msgid "Free up space"
-msgstr "Liberar espacio"
+msgctxt "Library covers menu"
+msgid "Free _up space"
+msgstr "Liberar _espacio"
 
 msgid "Book name"
 msgstr "Nombre del libro"
@@ -3854,6 +3857,9 @@ msgstr "Diminuto"
 msgid "Custom…"
 msgstr "Personalizado…"
 
+msgid "Every book on show"
+msgstr "Todos los libros mostrados"
+
 msgid "Books with no pages"
 msgstr "Libros sin páginas"
 
@@ -3863,8 +3869,9 @@ msgstr "Libros cuyo archivo no está"
 msgid "Books that cannot be read in full…"
 msgstr "Libros que no se pueden leer enteros…"
 
-msgid "Select books"
-msgstr "Seleccionar libros"
+msgctxt "Library covers menu"
+msgid "Select boo_ks"
+msgstr "Sele_ccionar libros"
 
 msgid "_Sort"
 msgstr "_Ordenar"
@@ -4182,6 +4189,9 @@ msgstr ""
 msgid "_Untick all"
 msgstr "_Desmarcar todo"
 
+msgid "Remove"
+msgstr "Eliminar"
+
 msgid "the copy to keep"
 msgstr "la copia que se conserva"
 
@@ -4300,8 +4310,13 @@ msgstr "Buscar…"
 msgid "Collection list"
 msgstr "Lista de colecciones"
 
-msgid "Back to the book"
-msgstr "Volver al libro"
+msgctxt "Library covers menu"
+msgid "_Back to the book"
+msgstr "Volver al _libro"
+
+msgctxt "Library covers menu"
+msgid "Leave _fullscreen"
+msgstr "_Salir de pantalla completa"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
@@ -4347,6 +4362,18 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Buscar libros nuevos la primera vez que se muestra la biblioteca"
+
+#~ msgid "Watched folders…"
+#~ msgstr "Carpetas vigiladas…"
+
+#~ msgid "Free up space"
+#~ msgstr "Liberar espacio"
+
+#~ msgid "Select books"
+#~ msgstr "Seleccionar libros"
+
+#~ msgid "Back to the book"
+#~ msgstr "Volver al libro"
 
 #~ msgid "_Stretch small images"
 #~ msgstr "_Estirar imágenes pequeñas"

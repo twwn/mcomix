@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:14+0100\n"
+"POT-Creation-Date: 2026-12-21 08:28+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -3774,8 +3774,9 @@ msgstr "Označit jako _nepřečtené"
 msgid "_Add…"
 msgstr "_Přidat…"
 
-msgid "Watched folders…"
-msgstr "Sledované adresáře…"
+msgctxt "Library covers menu"
+msgid "_Watched folders…"
+msgstr "_Sledované adresáře…"
 
 msgid "R_ename…"
 msgstr "Pře_jmenovat…"
@@ -3812,11 +3813,13 @@ msgstr "Př_esunout do"
 msgid "Library books"
 msgstr "Knihy v knihovně"
 
-msgid "Remove"
-msgstr "Odstranit"
+msgctxt "Library covers menu"
+msgid "_Remove"
+msgstr "O_dstranit"
 
-msgid "Free up space"
-msgstr "Uvolnit místo"
+msgctxt "Library covers menu"
+msgid "Free _up space"
+msgstr "U_volnit místo"
 
 msgid "Book name"
 msgstr "Název knihy"
@@ -3854,6 +3857,9 @@ msgstr "Drobná"
 msgid "Custom…"
 msgstr "Vlastní…"
 
+msgid "Every book on show"
+msgstr "Všechny zobrazené knihy"
+
 msgid "Books with no pages"
 msgstr "Knihy bez stránek"
 
@@ -3863,8 +3869,9 @@ msgstr "Knihy, jejichž soubor tam není"
 msgid "Books that cannot be read in full…"
 msgstr "Knihy, které nelze přečíst celé…"
 
-msgid "Select books"
-msgstr "Vybrat knihy"
+msgctxt "Library covers menu"
+msgid "Select boo_ks"
+msgstr "V_ybrat knihy"
 
 msgid "_Sort"
 msgstr "_Řadit"
@@ -4191,6 +4198,9 @@ msgstr ""
 msgid "_Untick all"
 msgstr "_Odškrtnout vše"
 
+msgid "Remove"
+msgstr "Odstranit"
+
 msgid "the copy to keep"
 msgstr "kopie k ponechání"
 
@@ -4312,8 +4322,13 @@ msgstr "Hledat…"
 msgid "Collection list"
 msgstr "Seznam sbírek"
 
-msgid "Back to the book"
-msgstr "Zpět ke knize"
+msgctxt "Library covers menu"
+msgid "_Back to the book"
+msgstr "Zpět ke _knize"
+
+msgctxt "Library covers menu"
+msgid "Leave _fullscreen"
+msgstr "Op_ustit celou obrazovku"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
@@ -4357,6 +4372,18 @@ msgstr "_Zahrnout"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
+
+#~ msgid "Watched folders…"
+#~ msgstr "Sledované adresáře…"
+
+#~ msgid "Free up space"
+#~ msgstr "Uvolnit místo"
+
+#~ msgid "Select books"
+#~ msgstr "Vybrat knihy"
+
+#~ msgid "Back to the book"
+#~ msgstr "Zpět ke knize"
 
 #~ msgid "_Stretch small images"
 #~ msgstr "_Roztahování malých obrázků"

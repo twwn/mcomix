@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:14+0100\n"
+"POT-Creation-Date: 2026-12-21 08:28+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -3842,8 +3842,9 @@ msgstr "От_метить как непрочитанное"
 msgid "_Add…"
 msgstr "_Добавить…"
 
-msgid "Watched folders…"
-msgstr "Отслеживаемые каталоги…"
+msgctxt "Library covers menu"
+msgid "_Watched folders…"
+msgstr "Отсле_живаемые каталоги…"
 
 msgid "R_ename…"
 msgstr "Пере_именовать…"
@@ -3884,11 +3885,13 @@ msgstr "П_ереместить в"
 msgid "Library books"
 msgstr "Книги библиотеки"
 
-msgid "Remove"
-msgstr "Удалить"
+msgctxt "Library covers menu"
+msgid "_Remove"
+msgstr "_Удалить"
 
-msgid "Free up space"
-msgstr "Освободить место"
+msgctxt "Library covers menu"
+msgid "Free _up space"
+msgstr "Освободи_ть место"
 
 msgid "Book name"
 msgstr "Название книги"
@@ -3926,6 +3929,9 @@ msgstr "Крошечный"
 msgid "Custom…"
 msgstr "Другой…"
 
+msgid "Every book on show"
+msgstr "Все показанные книги"
+
 msgid "Books with no pages"
 msgstr "Книги без страниц"
 
@@ -3935,8 +3941,9 @@ msgstr "Книги, файла которых нет на месте"
 msgid "Books that cannot be read in full…"
 msgstr "Книги, которые не читаются целиком…"
 
-msgid "Select books"
-msgstr "Выбрать книги"
+msgctxt "Library covers menu"
+msgid "Select boo_ks"
+msgstr "Выбр_ать книги"
 
 msgid "_Sort"
 msgstr "_Сортировка"
@@ -4262,6 +4269,9 @@ msgstr ""
 msgid "_Untick all"
 msgstr "_Снять все отметки"
 
+msgid "Remove"
+msgstr "Удалить"
+
 msgid "the copy to keep"
 msgstr "копия, которую оставить"
 
@@ -4383,8 +4393,13 @@ msgstr "Поиск…"
 msgid "Collection list"
 msgstr "Список коллекций"
 
-msgid "Back to the book"
-msgstr "Вернуться к книге"
+msgctxt "Library covers menu"
+msgid "_Back to the book"
+msgstr "Ве_рнуться к книге"
+
+msgctxt "Library covers menu"
+msgid "Leave _fullscreen"
+msgstr "В_ыйти из полноэкранного режима"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
@@ -4428,6 +4443,18 @@ msgstr "_Включить"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Находить новые книги при первом показе библиотеки"
+
+#~ msgid "Watched folders…"
+#~ msgstr "Отслеживаемые каталоги…"
+
+#~ msgid "Free up space"
+#~ msgstr "Освободить место"
+
+#~ msgid "Select books"
+#~ msgstr "Выбрать книги"
+
+#~ msgid "Back to the book"
+#~ msgstr "Вернуться к книге"
 
 #~ msgid "_Stretch small images"
 #~ msgstr "_Растягивать маленькие изображения"

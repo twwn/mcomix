@@ -13,12 +13,14 @@ from . import (MainWindowLaterTest, collect_garbage, descendants,
                get_testfile_path, hold_open, key_typed, menu_keys, pump, visible_prompts,
                wait_for,
                wait_frames)
+from . import test_messages
 from .test_key_press import _Controller, bindings_recorded
 
 from mcomix import bookmark_backend
 from mcomix import constants
 from mcomix import keybindings
 from mcomix import ui
+from mcomix.i18n import pgettext
 from mcomix.library import backend
 from mcomix.library import backend_types
 from mcomix.library import book_area
@@ -862,6 +864,122 @@ class CoverKeysTest(_ViewWindowTest):
         self.window.set_focus(None)
         self.assertEqual(Gdk.EVENT_STOP, self._press(Gdk.KEY_Down))
         self.assertEqual(1, len(self.executed))
+
+
+def menu_levels(model, name, found=None):
+    """{level: [label, ...]} for the menu <model> and its submenus, the
+    top level called <name>: a section's items are on the level of the
+    menu it is in, a submenu's on a level of its own."""
+    found = {} if found is None else found
+    here = found.setdefault(name, [])
+    for index in range(model.get_n_items()):
+        section = model.get_item_link(index, 'section')
+        if section is not None:
+            # Its label is the section's heading, not an item.
+            menu_levels(section, name, found)
+            continue
+        label = model.get_item_attribute_value(
+            index, 'label', None).get_string()
+        here.append(label)
+        submenu = model.get_item_link(index, 'submenu')
+        if submenu is not None:
+            menu_levels(submenu, '%s > %s' % (name, label), found)
+    return found
+
+
+class CoversMenuLettersTest(_ViewWindowTest):
+
+    """The covers' menu had twelve items on its top level without an
+    access key, and the tests of the keys read only the window's menus:
+    its levels are built here at run time, so they are read from the
+    menu built, over a book in fullscreen with the bars put away, where
+    it has the most items, and with an external command set up, for
+    Open with.  It has more items than some languages have letters to
+    give them, so nine go without one: three show a key that works over
+    the covers, Open containing folder goes without one in the window's
+    right-click menu too, and the five submenus of commands, collections
+    and reading states are left for last, which Catalan, Spanish,
+    Indonesian and Italian leave no letter for.  It showed no
+    key for Open, Select all, Leave fullscreen and Hide all either,
+    though each has one there."""
+
+    WITHOUT_KEY = {'Hide all', 'Search…', 'Collection list',
+                   'Open containing folder', 'Open with', 'Add to collection',
+                   'Move to collection', 'Collection', 'Reading state'}
+
+    def setUp(self):
+        super().setUp()
+        # What each label was translated from, as it is built, so that
+        # the levels can be read in every catalogue's words.
+        self.msgids = {}
+        for module in (book_area, library_view):
+            for name in ('_', 'pgettext'):
+                translate = getattr(module, name)
+
+                def recorded(*args, translate=translate):
+                    label = translate(*args)
+                    # The menu's own labels have a context; the same
+                    # words without one are another place's.
+                    if len(args) == 2 or label not in self.msgids:
+                        self.msgids[label] = (args if len(args) == 2
+                                              else (None, args[0]))
+                    return label
+                patcher = unittest.mock.patch.object(module, name, recorded)
+                patcher.start()
+                self.addCleanup(patcher.stop)
+        prefs['openwith commands'] = [('Viewer', 'viewer %F', '', False)]
+        backend.LibraryBackend().add_book(self.books[1])
+        self._window(open_path=self.books[0])
+        self.assertTrue(wait_for(lambda: self.window.filehandler.file_loaded))
+        self.window.actiongroup.get_action('hide_all').activate()
+        self.window.show_library()
+        pump()
+        area = self._shown().book_area
+        with unittest.mock.patch.object(self.window, 'is_fullscreen',
+                                        return_value=True), \
+                unittest.mock.patch('mcomix.widgets.popup_at'):
+            area.popup_book_menu()
+        self.model = area._book_menu.get_menu_model()
+        self.levels = menu_levels(self.model, 'covers')
+
+    def test_each_item_on_its_top_level_has_a_letter_but_nine(self):
+        self.assertEqual(self.WITHOUT_KEY, {
+            label for label in self.levels['covers'] if '_' not in label})
+        self.assertIn(pgettext('Library covers menu', '_Back to the book'),
+                      self.levels['covers'])
+
+    def test_no_level_has_two_items_on_one_letter(self):
+        mnemonic = test_messages.MnemonicTest._mnemonic
+        for language in ['en'] + test_messages.languages():
+            catalogue = (None if language == 'en'
+                         else test_messages.load_catalogue(language))
+            for level, labels in self.levels.items():
+                with self.subTest(language=language, level=level):
+                    taken = {}
+                    for label in labels:
+                        if catalogue is not None:
+                            if label not in self.msgids:
+                                # A name: a collection's, a folder's.
+                                continue
+                            context, msgid = self.msgids[label]
+                            label = (catalogue.pgettext(context, msgid)
+                                     if context else catalogue.gettext(msgid))
+                        key = mnemonic(label)
+                        if key is None:
+                            continue
+                        self.assertNotIn(key, taken, '%r and %r both answer '
+                                         'to Alt+%s' % (taken.get(key),
+                                                        label, key))
+                        taken[key] = label
+
+    def test_it_shows_the_keys_that_work_over_the_covers(self):
+        keys = menu_keys(self.model)
+        self.assertEqual('Return', keys['books.open'])
+        self.assertEqual('<Control>a', keys['books.select-all'])
+        actions = self.window.uimanager.actions
+        self.assertEqual('F11',
+                         keys[actions.detailed('leave_fullscreen')[0]])
+        self.assertEqual('<Control>m', keys[actions.detailed('hide_all')[0]])
 
 
 class ViewStartTest(_ViewWindowTest):

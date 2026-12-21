@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:14+0100\n"
+"POT-Creation-Date: 2026-12-21 08:28+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -3794,8 +3794,9 @@ msgstr "Ozna_či kao nepročitano"
 msgid "_Add…"
 msgstr "_Dodaj…"
 
-msgid "Watched folders…"
-msgstr "Praćeni direktoriji…"
+msgctxt "Library covers menu"
+msgid "_Watched folders…"
+msgstr "Pra_ćeni direktoriji…"
 
 msgid "R_ename…"
 msgstr "Pre_imenuj…"
@@ -3832,11 +3833,13 @@ msgstr "P_remjesti u"
 msgid "Library books"
 msgstr "Knjige biblioteke"
 
-msgid "Remove"
-msgstr "Ukloni"
+msgctxt "Library covers menu"
+msgid "_Remove"
+msgstr "_Ukloni"
 
-msgid "Free up space"
-msgstr "Oslobodi prostor"
+msgctxt "Library covers menu"
+msgid "Free _up space"
+msgstr "Oslobodi _prostor"
 
 msgid "Book name"
 msgstr "Naziv knjige"
@@ -3874,6 +3877,9 @@ msgstr "Sitna"
 msgid "Custom…"
 msgstr "Prilagođena…"
 
+msgid "Every book on show"
+msgstr "Sve prikazane knjige"
+
 msgid "Books with no pages"
 msgstr "Knjige bez stranica"
 
@@ -3883,8 +3889,9 @@ msgstr "Knjige čija datoteka nije tamo"
 msgid "Books that cannot be read in full…"
 msgstr "Knjige koje se ne mogu pročitati u cijelosti…"
 
-msgid "Select books"
-msgstr "Odaberi knjige"
+msgctxt "Library covers menu"
+msgid "Select boo_ks"
+msgstr "Oda_beri knjige"
 
 msgid "_Sort"
 msgstr "Razvr_staj"
@@ -4211,6 +4218,9 @@ msgstr ""
 msgid "_Untick all"
 msgstr "Poništi _sve oznake"
 
+msgid "Remove"
+msgstr "Ukloni"
+
 msgid "the copy to keep"
 msgstr "kopija koja se zadržava"
 
@@ -4332,8 +4342,13 @@ msgstr "Pretraži…"
 msgid "Collection list"
 msgstr "Popis zbirki"
 
-msgid "Back to the book"
-msgstr "Natrag na knjigu"
+msgctxt "Library covers menu"
+msgid "_Back to the book"
+msgstr "Na_trag na knjigu"
+
+msgctxt "Library covers menu"
+msgid "Leave _fullscreen"
+msgstr "Izađi iz _cijelog zaslona"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
@@ -4377,6 +4392,18 @@ msgstr "U_ključi"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
+
+#~ msgid "Watched folders…"
+#~ msgstr "Praćeni direktoriji…"
+
+#~ msgid "Free up space"
+#~ msgstr "Oslobodi prostor"
+
+#~ msgid "Select books"
+#~ msgstr "Odaberi knjige"
+
+#~ msgid "Back to the book"
+#~ msgstr "Natrag na knjigu"
 
 #~ msgid "_Stretch small images"
 #~ msgstr "Rastezanje malih _slika"

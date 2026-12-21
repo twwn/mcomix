@@ -25,6 +25,7 @@ from mcomix import constants
 from mcomix import file_actions
 from mcomix import file_chooser_library_dialog
 from mcomix import i18n
+from mcomix import keybindings
 from mcomix import log
 from mcomix import page_marks
 from mcomix import page_panel
@@ -709,28 +710,43 @@ class LibraryView(page_panel.PagePanel):
             _('Collection list'), 'library.sidebar',
             self.main_window.uimanager.accelerator('thumbnails'))
 
+    def _key_over_covers(self, name: str) -> str | None:
+        """The first key of the binding <name> that works over the
+        covers, where a plain letter is search text: F11 for fullscreen
+        and CTRL+M for Hide all, where F and I come first."""
+        manager = keybindings.keybinding_manager(self.main_window)
+        modifiers = (Gtk.accelerator_get_default_mod_mask()
+                     & ~Gdk.ModifierType.SHIFT_MASK)
+        for keyval, held in manager.get_bindings_for_action(name):
+            if held & modifiers or not Gdk.keyval_to_unicode(keyval):
+                return Gtk.accelerator_name(keyval, held)
+        return None
+
     def _ways_out(self) -> list[Gio.MenuItem]:
         """The way back to the book under the library, out of fullscreen
         and out of Hide all, while each applies.  Over the covers a letter
         is search text, so the F and I keys do neither, and in fullscreen
-        with the bars put away the mouse had no other way.  Hide all is
-        the window's toggle, ticked, without the I key beside it or the
-        letter of its menu item, which Open in a new window has here;
-        Leave fullscreen goes without its menu item's letter too, among
-        covers' items that leave none free."""
+        with the bars put away the mouse had no other way.  Each shows a
+        key that works there (_key_over_covers()).  Hide all is the
+        window's toggle, ticked, without the letter of its menu item,
+        which Open in a new window has here, nor one of its own: the
+        covers' menu has more items than letters to give them."""
         window = self.main_window
         actions = window.uimanager.actions
         items = []
         if window.filehandler.file_loaded:
-            items.append(widgets.menu_item(_('Back to the book'),
-                                           'library.back', 'Escape'))
+            items.append(widgets.menu_item(
+                pgettext('Library covers menu', '_Back to the book'),
+                'library.back', 'Escape'))
         if window.is_fullscreen():
             items.append(widgets.menu_item(
-                _('Leave fullscreen'),
-                actions.detailed('leave_fullscreen')[0]))
+                pgettext('Library covers menu', 'Leave _fullscreen'),
+                actions.detailed('leave_fullscreen')[0],
+                self._key_over_covers('fullscreen')))
         if window.actiongroup.get_action('hide_all').get_active():
             items.append(widgets.menu_item(
-                _('Hide all'), actions.detailed('hide_all')[0]))
+                _('Hide all'), actions.detailed('hide_all')[0],
+                self._key_over_covers('hide_all')))
         return items
 
     def _list_collections(self) -> None:

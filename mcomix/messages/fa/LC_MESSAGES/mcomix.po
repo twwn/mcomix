@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:14+0100\n"
+"POT-Creation-Date: 2026-12-21 08:28+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -3665,8 +3665,9 @@ msgstr "علامت‌گذاری به‌عنوان _نخوانده"
 msgid "_Add…"
 msgstr "_افزودن…"
 
-msgid "Watched folders…"
-msgstr "شاخه‌های زیر نظر…"
+msgctxt "Library covers menu"
+msgid "_Watched folders…"
+msgstr "شاخه‌های _زیر نظر…"
 
 msgid "R_ename…"
 msgstr "_تغییر نام…"
@@ -3701,11 +3702,13 @@ msgstr "انت_قال به"
 msgid "Library books"
 msgstr "کتاب‌های کتاب‌خانه"
 
-msgid "Remove"
-msgstr "برداشتن"
+msgctxt "Library covers menu"
+msgid "_Remove"
+msgstr "_برداشتن"
 
-msgid "Free up space"
-msgstr "آزاد کردن فضا"
+msgctxt "Library covers menu"
+msgid "Free _up space"
+msgstr "_آزاد کردن فضا"
 
 msgid "Book name"
 msgstr "نام کتاب"
@@ -3743,6 +3746,9 @@ msgstr "بسیار کوچک"
 msgid "Custom…"
 msgstr "سفارشی…"
 
+msgid "Every book on show"
+msgstr "همهٔ کتاب‌های نمایش‌داده‌شده"
+
 msgid "Books with no pages"
 msgstr "کتاب‌های بدون صفحه"
 
@@ -3752,8 +3758,9 @@ msgstr "کتاب‌هایی که پرونده‌شان آنجا نیست"
 msgid "Books that cannot be read in full…"
 msgstr "کتاب‌هایی که کامل خوانده نمی‌شوند…"
 
-msgid "Select books"
-msgstr "گزینش کتاب‌ها"
+msgctxt "Library covers menu"
+msgid "Select boo_ks"
+msgstr "گز_ینش کتاب‌ها"
 
 msgid "_Sort"
 msgstr "_چینش"
@@ -4062,6 +4069,9 @@ msgstr ""
 msgid "_Untick all"
 msgstr "_برداشتن همهٔ علامت‌ها"
 
+msgid "Remove"
+msgstr "برداشتن"
+
 msgid "the copy to keep"
 msgstr "نسخه‌ای که نگه داشته می‌شود"
 
@@ -4179,8 +4189,13 @@ msgstr "جست‌وجو…"
 msgid "Collection list"
 msgstr "فهرست مجموعه‌ها"
 
-msgid "Back to the book"
-msgstr "بازگشت به کتاب"
+msgctxt "Library covers menu"
+msgid "_Back to the book"
+msgstr "بازگشت به _کتاب"
+
+msgctxt "Library covers menu"
+msgid "Leave _fullscreen"
+msgstr "خروج از تمام‌_صفحه"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
@@ -4223,6 +4238,18 @@ msgstr "شامل _کردن"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نمایش کتاب‌خانه"
+
+#~ msgid "Watched folders…"
+#~ msgstr "شاخه‌های زیر نظر…"
+
+#~ msgid "Free up space"
+#~ msgstr "آزاد کردن فضا"
+
+#~ msgid "Select books"
+#~ msgstr "گزینش کتاب‌ها"
+
+#~ msgid "Back to the book"
+#~ msgstr "بازگشت به کتاب"
 
 #~ msgid "_Stretch small images"
 #~ msgstr "_کشیدن تصاویر کوچک"

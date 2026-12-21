@@ -53,7 +53,7 @@ from mcomix.library import cover_size_dialog
 from mcomix.library import duplicates_dialog
 from mcomix.library import watchlist
 from mcomix.library.pixbuf_cache import get_pixbuf_cache
-from mcomix.i18n import _
+from mcomix.i18n import _, pgettext
 from mcomix.dialog import Response
 
 from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
@@ -461,7 +461,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         widgets.empty_action_group(self._popup_actions)
 
     #: The keys _key_press() answers for a popup entry, shown beside it.
-    _MENU_KEYS = {'open-by-hand': '<Control>Return',
+    _MENU_KEYS = {'open': 'Return',
+                  'open-by-hand': '<Control>Return',
                   'remove-from-collection': 'Delete',
                   'delete-permanently': '<Shift>Delete',
                   'copy-to-clipboard': '<Control>c',
@@ -487,7 +488,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             ('add', _('_Add…'),
              lambda *args: file_chooser_library_dialog.open_library_filechooser_dialog(
                  self._library)),
-            ('watch-list', _('Watched folders…'), self._open_watch_list),
+            ('watch-list', pgettext('Library covers menu', '_Watched folders…'),
+             self._open_watch_list),
         ), (
             ('copy-to-clipboard', _('_Copy'), self._copy_selected),
             # Not the collections' "Re_name…": N is "Mark as u_nread"'s
@@ -599,7 +601,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                     if name == 'add':
                         # Filled each time the menu opens, from the
                         # collections there are then.  Without a letter,
-                        # as the two submenus below.
+                        # as Collection and Reading state: in Catalan,
+                        # Spanish, Indonesian and Italian the menu has
+                        # none left for them.
                         section.append_submenu(_('Add to collection'),
                                                self._add_to_collection)
                         section.append_submenu(_('Move to collection'),
@@ -627,11 +631,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         sections(remove, 'remove')
         smaller = Gio.Menu()
         sections(smaller, 'smaller')
-        # Without a letter: the module's own items take every letter
-        # they could have in several languages.
         commands = Gio.Menu()
-        commands.append_submenu(_('Remove'), remove)
-        commands.append_submenu(_('Free up space'), smaller)
+        commands.append_submenu(pgettext('Library covers menu', '_Remove'), remove)
+        commands.append_submenu(pgettext('Library covers menu', 'Free _up space'), smaller)
         model.append_section(None, commands)
 
         # "Open with" is put first in it each time the menu opens: the
@@ -677,8 +679,10 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # Picks the books on show that need the same thing done to
         # them, to be moved, removed or written again together.
         select_menu = Gio.Menu()
-        select_menu.append_item(widgets.menu_item(_('All books'),
-                                                  'books.select-all'))
+        # Not "All books", which is a collection in the same menu.
+        select_menu.append_item(widgets.menu_item(_('Every book on show'),
+                                                  'books.select-all',
+                                                  '<Control>a'))
         select_menu.append_item(widgets.menu_item(_('Books with no pages'),
                                                   'books.select-no-pages'))
         select_menu.append_item(widgets.menu_item(
@@ -688,7 +692,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             'books.select-unreadable'))
 
         submenus = Gio.Menu()
-        submenus.append_submenu(_('Select books'), select_menu)
+        submenus.append_submenu(pgettext('Library covers menu', 'Select boo_ks'),
+                                select_menu)
         submenus.append_submenu(_('_Sort'), sort_menu)
         submenus.append_submenu(_('Cover si_ze'), size_menu)
         model.append_section(None, submenus)

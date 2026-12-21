@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:14+0100\n"
+"POT-Creation-Date: 2026-12-21 08:28+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -3334,8 +3334,9 @@ msgstr "Definir como _não lido"
 msgid "_Add…"
 msgstr "_Adicionar…"
 
-msgid "Watched folders…"
-msgstr "Diretórios observados…"
+msgctxt "Library covers menu"
+msgid "_Watched folders…"
+msgstr "Diret_órios observados…"
 
 msgid "R_ename…"
 msgstr "M_udar o nome…"
@@ -3370,11 +3371,13 @@ msgstr "Mo_ver para"
 msgid "Library books"
 msgstr "Livros da biblioteca"
 
-msgid "Remove"
-msgstr "Remover"
+msgctxt "Library covers menu"
+msgid "_Remove"
+msgstr "_Remover"
 
-msgid "Free up space"
-msgstr "Liberar espaço"
+msgctxt "Library covers menu"
+msgid "Free _up space"
+msgstr "L_iberar espaço"
 
 msgid "Book name"
 msgstr "Nome do livro"
@@ -3412,6 +3415,9 @@ msgstr "Minúscula"
 msgid "Custom…"
 msgstr "Personalizada…"
 
+msgid "Every book on show"
+msgstr "Todos os livros exibidos"
+
 msgid "Books with no pages"
 msgstr "Livros sem páginas"
 
@@ -3421,8 +3427,9 @@ msgstr "Livros cujo arquivo não está lá"
 msgid "Books that cannot be read in full…"
 msgstr "Livros que não podem ser lidos por inteiro…"
 
-msgid "Select books"
-msgstr "Selecionar livros"
+msgctxt "Library covers menu"
+msgid "Select boo_ks"
+msgstr "Seleci_onar livros"
 
 msgid "_Sort"
 msgstr "Or_denar"
@@ -3706,6 +3713,9 @@ msgstr ""
 msgid "_Untick all"
 msgstr "_Desmarcar tudo"
 
+msgid "Remove"
+msgstr "Remover"
+
 msgid "the copy to keep"
 msgstr "a cópia a manter"
 
@@ -3823,8 +3833,13 @@ msgstr "Pesquisar…"
 msgid "Collection list"
 msgstr "Lista de coleções"
 
-msgid "Back to the book"
-msgstr "Voltar ao livro"
+msgctxt "Library covers menu"
+msgid "_Back to the book"
+msgstr "Voltar ao _livro"
+
+msgctxt "Library covers menu"
+msgid "Leave _fullscreen"
+msgstr "_Sair da tela cheia"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
@@ -3867,6 +3882,18 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Procurar novos livros na primeira vez que a biblioteca for exibida"
+
+#~ msgid "Watched folders…"
+#~ msgstr "Diretórios observados…"
+
+#~ msgid "Free up space"
+#~ msgstr "Liberar espaço"
+
+#~ msgid "Select books"
+#~ msgstr "Selecionar livros"
+
+#~ msgid "Back to the book"
+#~ msgstr "Voltar ao livro"
 
 #~ msgid "_Stretch small images"
 #~ msgstr "_Esticamento das imagens pequenas"

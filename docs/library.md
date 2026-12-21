@@ -8,7 +8,7 @@ A folder of images cannot be added as a book.
 - Over a book, "File → Library", CTRL+L or the toolbar's first button shows the library; the item is ticked while it is shown.
 - Escape, CTRL+L again, CTRL+W, "Back to the book" at the top of the covers' menu or a book opened gives the pages back. CTRL+W leaves the book open there.
 - Meanwhile the menu bar's commands on the book or page out of sight are greyed, their keys with them: turning and transforming the page, "Copy", "Save page as…", "Print…", "Delete", "Move to", "Rename archive…", "Properties", comments, "Open with" and "Open containing folder". "Free up space" is left out of "File", as for a book none of its commands is offered for. The covers' menu has these for the selected books.
-- Over the covers the F and I keys type into the search. So in fullscreen the top of the covers' menu also offers "Leave fullscreen", and while the bars are put away, "Hide all", ticked, to bring them back. CTRL+M puts the bars away and brings them back there too.
+- Over the covers the F and I keys type into the search. So in fullscreen the top of the covers' menu also offers "Leave fullscreen" (F11), and while the bars are put away, "Hide all" (CTRL+M), ticked, to bring them back. F11 and CTRL+M work over the covers too.
 - In the search field, Escape first empties the search.
 
 ![The library in the main window, with the list of collections](images/mcomix-library.avif)
@@ -222,7 +222,7 @@ Right-click the books for these entries:
 
 | Entry | Does |
 |---|---|
-| "Open" | Opens the selected books |
+| "Open" (Return) | Opens the selected books |
 | "Mark as read", "Mark as unread" | See above |
 | "Add…", "Add to collection", "Move to collection" | See above |
 | "Watched folders…" | Names folders to look in for new books: see below |
@@ -273,7 +273,7 @@ After any removal the book that comes in place of the first removed is selected,
 
 "Select books" in the same menu selects:
 
-- every book on show
+- every book on show (CTRL+A)
 - books with no pages (an archive of videos, say, added before the library refused such books)
 - books whose file is not there: deleted or moved outside MComix, or on a drive not connected
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:14+0100\n"
+"POT-Creation-Date: 2026-12-21 08:28+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -3286,8 +3286,9 @@ msgstr "ס_ימון כלא נקרא"
 msgid "_Add…"
 msgstr "ה_וספה…"
 
-msgid "Watched folders…"
-msgstr "מדורים נצפים…"
+msgctxt "Library covers menu"
+msgid "_Watched folders…"
+msgstr "מדו_רים נצפים…"
 
 msgid "R_ename…"
 msgstr "_שינוי שם…"
@@ -3323,11 +3324,13 @@ msgstr "הע_ברה אל"
 msgid "Library books"
 msgstr "ספריית חוברות"
 
-msgid "Remove"
-msgstr "הסרה"
+msgctxt "Library covers menu"
+msgid "_Remove"
+msgstr "ה_סרה"
 
-msgid "Free up space"
-msgstr "פינוי מקום"
+msgctxt "Library covers menu"
+msgid "Free _up space"
+msgstr "פינוי מ_קום"
 
 msgid "Book name"
 msgstr "שם חוברת"
@@ -3365,6 +3368,9 @@ msgstr "זעיר"
 msgid "Custom…"
 msgstr "מותאם…"
 
+msgid "Every book on show"
+msgstr "כל החוברות המוצגות"
+
 msgid "Books with no pages"
 msgstr "חוברות ללא עמודים"
 
@@ -3374,8 +3380,9 @@ msgstr "חוברות שהקובץ שלהן אינו שם"
 msgid "Books that cannot be read in full…"
 msgstr "ספרים שלא ניתן לקרוא במלואם…"
 
-msgid "Select books"
-msgstr "בחירת חוברות"
+msgctxt "Library covers menu"
+msgid "Select boo_ks"
+msgstr "בחיר_ת חוברות"
 
 msgid "_Sort"
 msgstr "_מיון"
@@ -3659,6 +3666,9 @@ msgstr ""
 msgid "_Untick all"
 msgstr "ה_סרת כל הסימונים"
 
+msgid "Remove"
+msgstr "הסרה"
+
 msgid "the copy to keep"
 msgstr "העותק שיישמר"
 
@@ -3774,8 +3784,13 @@ msgstr "חיפוש…"
 msgid "Collection list"
 msgstr "רשימת אוספים"
 
-msgid "Back to the book"
-msgstr "חזרה לספר"
+msgctxt "Library covers menu"
+msgid "_Back to the book"
+msgstr "חזרה _לספר"
+
+msgctxt "Library covers menu"
+msgid "Leave _fullscreen"
+msgstr "_צא ממסך מלא"
 
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
@@ -3818,6 +3833,18 @@ msgstr "_כלול"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
+
+#~ msgid "Watched folders…"
+#~ msgstr "מדורים נצפים…"
+
+#~ msgid "Free up space"
+#~ msgstr "פינוי מקום"
+
+#~ msgid "Select books"
+#~ msgstr "בחירת חוברות"
+
+#~ msgid "Back to the book"
+#~ msgstr "חזרה לספר"
 
 #~ msgid "_Stretch small images"
 #~ msgstr "מתח תמונות _קטנות"
