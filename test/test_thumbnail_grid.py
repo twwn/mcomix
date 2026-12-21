@@ -112,6 +112,23 @@ class ThumbnailGridViewTest(MComixTest):
                          ['two', 'one', 'five', 'four', 'three'])
         self.assertEqual(self.view.get_selected_positions(), [1, 2])
 
+    def test_a_selection_is_set_and_carried_with_one_change(self):
+        """The library answers each selection-changed with a look at
+        every book selected: one change per cover made selecting a
+        thousand books take 3.5 s."""
+        changes = []
+        self.view.selection.connect(
+            'selection-changed', lambda *args: changes.append(args[1:]))
+        self.view.select_positions([1, 3, 4])
+        self.assertEqual(1, len(changes))
+        self.assertEqual([1, 3, 4], self.view.get_selected_positions())
+        changes.clear()
+        self.assertTrue(self.view._move_dragged(3, 0))
+        self.assertEqual(['two', 'four', 'five', 'one', 'three'],
+                         self._order())
+        self.assertEqual([0, 1, 2], self.view.get_selected_positions())
+        self.assertEqual(1, len(changes))
+
     def test_a_drag_of_an_entry_not_selected_moves_it_alone(self):
         self.view.select_positions([0, 1])
         self.assertTrue(self.view._move_dragged(3, 0))

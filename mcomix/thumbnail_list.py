@@ -179,6 +179,14 @@ def _border(snapshot: Gtk.Snapshot, rect: Graphene.Rect, width: float,
     snapshot.append_border(outline, [width] * 4, [colour] * 4)
 
 
+def _bitset(positions: Iterable[int]) -> Gtk.Bitset:
+    """<positions> as a Gtk.Bitset, for a selection set in one call."""
+    bitset = Gtk.Bitset.new_empty()
+    for position in positions:
+        bitset.add(position)
+    return bitset
+
+
 def _cell_of(widget: Gtk.Widget | None) -> "_ThumbnailCell | None":
     """The cell <widget>, picked under the pointer, is or lies in."""
     if widget is None:
@@ -1375,9 +1383,9 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         if after:
             landing += 1
         self.store.splice(landing, 0, items)
-        for offset, was_selected in enumerate(selected):
-            if was_selected:
-                self.selection.select_item(landing + offset, False)
+        kept = _bitset(landing + offset for offset, was_selected
+                       in enumerate(selected) if was_selected)
+        self.selection.set_selection(kept, kept)
         if had_focus:
             self._focus_after_layout(item)
         if self.reordered is not None:
@@ -1392,10 +1400,13 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
                 for position in self.get_selected_positions()]
 
     def select_positions(self, positions: Iterable[int]) -> None:
-        """Select <positions> and nothing else."""
-        self.selection.unselect_all()
-        for position in positions:
-            self.selection.select_item(position, False)
+        """Select <positions> and nothing else, with one
+        selection-changed: the library answers each with a look at every
+        book selected, which one emission per cover made quadratic, 3.5 s
+        for a thousand books."""
+        self.selection.set_selection(
+            _bitset(positions),
+            Gtk.Bitset.new_range(0, self.model.get_n_items()))
 
     def select_all(self) -> None:
         self.selection.select_all()
