@@ -4459,12 +4459,11 @@ class MainWindowTest(MComixTest):
     def _delete_prompts_open(self):
         return self._leaving_prompts() + self._save_prompts()
 
-    def test_previous_book_pressed_while_the_next_opens_goes_back(self):
-        """Closing the book that goes runs what waits in the main loop,
-        and the reader's next key is among it.  Previous book pressed
-        right after Next came in while no book was open: it found none
-        to go back from, went on to the previous folder under the book
-        being opened, and two books' pages came into one window."""
+    def _pressed_while_another_opens(self, first, then):
+        """In a folder of A.cbz, B.cbz and C.cbz with B open, run
+        <first>, a command that opens a book beside it, with <then>
+        waiting in the main loop as a key pressed right after it would;
+        answer with the names of the books opened, in order."""
         folder = os.path.join(self.tmp_dir, 'shelf')
         os.makedirs(folder)
         for name in ('A.cbz', 'B.cbz', 'C.cbz'):
@@ -4482,17 +4481,32 @@ class MainWindowTest(MComixTest):
         with unittest.mock.patch.object(handler, '_open_file', recording):
             # Waiting in the main loop as a key press would, so that
             # the close of B is what delivers it.
-            GLib.idle_add(lambda: self.window.previous_book() and False)
-            self.window.next_book()
+            GLib.idle_add(lambda: then() and False)
+            first()
             self.assertTrue(wait_for(lambda: len(opened) == 2
                                      and not handler.file_opening
                                      and handler.file_loaded, seconds=20),
-                            'Previous book opened nothing: %s' % opened)
+                            'the second command opened nothing: %s'
+                            % opened)
             self._pump()
-        self.assertEqual(opened, ['C.cbz', 'B.cbz'])
-        self.assertEqual(os.path.basename(handler.get_path_to_base()), 'B.cbz')
+        self.assertEqual(opened[-1],
+                         os.path.basename(handler.get_path_to_base()))
         self.assertEqual(self.window.imagehandler.get_number_of_pages(),
                          len(self._pages()))
+        return opened
+
+    def test_previous_book_pressed_while_the_next_opens_goes_back(self):
+        """Closing the book that goes runs what waits in the main loop,
+        and the reader's next key is among it.  Previous book pressed
+        right after Next came in while no book was open: it found none
+        to go back from, went on to the previous folder under the book
+        being opened, and two books' pages came into one window."""
+        self.assertEqual(['C.cbz', 'B.cbz'], self._pressed_while_another_opens(
+            self.window.next_book, self.window.previous_book))
+
+    def test_next_book_pressed_while_the_previous_opens_goes_on(self):
+        self.assertEqual(['A.cbz', 'B.cbz'], self._pressed_while_another_opens(
+            self.window.previous_book, self.window.next_book))
 
     def test_leaving_a_book_offers_to_remove_the_pages_picked_out(self):
         """Pages are picked out as a book goes by so that they can be
