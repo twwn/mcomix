@@ -129,7 +129,9 @@ Execute first, second, … external command (see [External commands](external-co
 
 - Delete removes the pages picked out with CTRL+LeftMouse; with none picked out, it asks before moving the file to the trash.
 - SHIFT+Delete, or "File → Delete permanently", asks before deleting the file permanently, without the trash; pages picked out are removed as Delete removes them.
-- Where the trash would refuse the file, Delete asks to delete it permanently instead. GLib keeps no trash on a folder bind-mounted from another partition, or on a tmpfs such as /tmp, unless the mount has the option `x-gvfs-trash`. In the Flatpak the desktop moves the file to the trash, so a refusal shows only once Delete has tried, with the same offer.
+- Where the trash would refuse the file, Delete asks to delete it permanently instead.
+  - GLib keeps no trash on a folder bind-mounted from another partition, or on a tmpfs such as /tmp, unless the mount has the option `x-gvfs-trash`.
+  - In the Flatpak the desktop moves the file to the trash, so a refusal shows only once Delete has tried, with the same offer.
 
 These functions have no key until you give them one (see the last section):
 

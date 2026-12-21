@@ -23,7 +23,9 @@ On Windows, in PowerShell (the installer puts MComix in `C:\Program Files\MComix
 
 - RAR, 7z, LHA and PDF need a helper program or library: see [Install](install.md#requirements). The Windows packages carry them.
 - MComix does not use `unrar-free`.
-- A PDF that will not open although PyMuPDF is installed: PyMuPDF may fail to load, such as after a system update replaced a library it was built against. MComix then logs a warning saying why, and opens PDFs with `mutool` where that works. Reinstall or update PyMuPDF.
+- A PDF that will not open although PyMuPDF is installed: PyMuPDF may fail to load, such as after a system update replaced a library it was built against.
+  - MComix then logs a warning saying why, and opens PDFs with `mutool` where that works.
+  - Reinstall or update PyMuPDF.
 - Every page missing, and the status bar saying there is no room left to unpack: the folder books are unpacked in is full. Free room there, or choose another folder under "Unpack books in" on the preferences' Advanced tab.
 - Otherwise, run MComix with a log as above, open the book, and attach the log to a bug report.
 
@@ -90,14 +92,21 @@ The Flatpak keeps them in `~/.var/app/io.github.twwn.mcomix`, under `config`, `d
 
 The last two can be deleted: MComix makes them again.
 
-A book's covers go when it leaves the library, and its thumbnails when MComix deletes, moves or renames it. Once a day, as MComix starts, it also removes the covers that belong to no book and are more than a day old, and what older versions left in the data folder: `library_covers_sized`, and on Windows `.thumbnails`.
+A book's covers go when it leaves the library, and its thumbnails when MComix deletes, moves or renames it.
+Once a day, as MComix starts, it also removes the covers that belong to no book and are more than a day old, and what older versions left in the data folder: `library_covers_sized`, and on Windows `.thumbnails`.
 
 Preferences MComix cannot read (`preferences.conf`) are renamed `preferences.conf.broken`, and the defaults are used.
 Preferences from an older version are copied to `preferences.conf.v<N>` before they are converted, `<N>` being the old format's number.
 
 A library MComix cannot read (`library.db`) is renamed `library.db.broken`, and an empty one is started.
 One it cannot open at all is left alone; the library then lasts until MComix quits.
-A change the library's file refuses is said over the covers, with the reason where it is one to act on: the file can only be read (give it write permission, or move the data folder off a read-only share), another program is using it (close the other MComix), the disk is full, the file is damaged, or it could not be read or written.
+A change the library's file refuses is said over the covers, with the reason where it is one to act on:
+
+- the file can only be read: give it write permission, or move the data folder off a read-only share;
+- another program is using it: close the other MComix;
+- the disk is full;
+- the file is damaged;
+- it could not be read or written.
 
 A damaged bookmarks file (`bookmarks.pickle`) is renamed `bookmarks.pickle.broken`.
 The bookmarks read before the damage are kept.
