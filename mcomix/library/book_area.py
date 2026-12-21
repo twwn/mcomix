@@ -614,6 +614,13 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                 for name, label, _handler in group:
                     item = widgets.menu_item(label, 'books.' + name,
                                              self._MENU_KEYS.get(name))
+                    if name in ('mark-read', 'mark-unread'):
+                        # Only the one that would change a book selected,
+                        # as GNOME Files offers Star or Unstar: the menu
+                        # did not fit a screen 600 pixels tall.
+                        item.set_attribute_value(
+                            'hidden-when',
+                            GLib.Variant('s', 'action-disabled'))
                     section.append_item(item)
                     if name == 'copy-to-clipboard':
                         # The main window's, for the books selected, before
@@ -2058,11 +2065,16 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         collection = self._library.collection_area.get_current_collection()
         is_listed = constants.is_listed(collection)
 
-        for action in ('open', 'open-by-hand', 'mark-read',
-                       'mark-unread', 'remove-from-library',
+        for action in ('open', 'open-by-hand', 'remove-from-library',
                        'completely-remove', 'delete-permanently',
                        'properties'):
             self._set_sensitive(action, books_selected)
+        # One statement for every book selected, all of them after CTRL+A.
+        stats = self._library.backend.reading_statistics(
+            item.uid for item in selected)
+        self._set_sensitive('mark-read', stats.finished < stats.books)
+        self._set_sensitive('mark-unread',
+                            stats.started + stats.finished > 0)
         self.update_view_actions()
         # It looks among the books on show, whatever is selected.
         self._set_sensitive('find-duplicates',

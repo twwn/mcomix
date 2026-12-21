@@ -91,6 +91,11 @@ class _Backend:
     def remove_book(self, book):
         self.removed.append(book)
 
+    def reading_statistics(self, books):
+        # No book was read.
+        return backend_types.ReadingStatistics(len(set(books)), 0, 0, 0,
+                                               None)
+
     def get_book_by_id(self, book):
         # No book is found, so a cover is drawn as the missing image.
         return None

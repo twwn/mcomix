@@ -173,6 +173,7 @@ Untick it there to go back.
 
 "Mark as read" in the books' right-click menu gives the selected books the tick.
 "Mark as unread" takes it away, with the page they were left at.
+The menu offers only what would change a selected book: no "Mark as read" where all are finished, no "Mark as unread" where none was started.
 
 ### The line in the status bar
 

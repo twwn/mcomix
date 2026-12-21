@@ -894,6 +894,23 @@ class CoverKeysTest(_ViewWindowTest):
         self.assertEqual(1, len(self.executed))
 
 
+def _menu_items(model, level='top'):
+    """(level, label, item) for each item of the menu <model> and of its
+    sections and submenus."""
+    for index in range(model.get_n_items()):
+        section = model.get_item_link(index, Gio.MENU_LINK_SECTION)
+        if section is not None:
+            yield from _menu_items(section, level)
+            continue
+        item = Gio.MenuItem.new_from_model(model, index)
+        label = model.get_item_attribute_value(index, 'label', None)
+        label = label.get_string() if label is not None else None
+        yield level, label, item
+        submenu = model.get_item_link(index, Gio.MENU_LINK_SUBMENU)
+        if submenu is not None:
+            yield from _menu_items(submenu, label)
+
+
 def menu_levels(model, name, found=None):
     """{level: [label, ...]} for the menu <model> and its submenus, the
     top level called <name>: a section's items are on the level of the
@@ -1224,6 +1241,37 @@ class LibraryBarTest(_ViewWindowTest):
                        and child.get_label() == '_Watched folders…']
             button.emit('clicked')
         dialog.assert_called_once_with(view)
+
+    def test_the_menu_offers_only_the_mark_that_changes_a_book(self):
+        """Both Mark as read and Mark as unread were offered whatever
+        the books selected were; the one that would change none is left
+        out, as GNOME Files offers Star or Unstar."""
+        library = backend.LibraryBackend()
+        library.add_book(self.books[0])
+        self._window()
+        view = self._shown()
+        self.assertTrue(wait_for(lambda: view.book_area.get_visible()))
+        area = view.book_area
+        area._covers.select_all()
+        model = area._book_menu.get_menu_model()
+        hidden = {}
+        for _level, label, item in _menu_items(model):
+            hidden[label] = item.get_attribute_value('hidden-when', None)
+
+        def offered():
+            with unittest.mock.patch('mcomix.widgets.popup_at'):
+                area.popup_book_menu()
+            return {name for name in ('mark-read', 'mark-unread')
+                    if area.actions.lookup_action(name).get_enabled()}
+
+        self.assertEqual({'mark-read'}, offered())
+        for label in ('_Mark as read', 'Mark as u_nread'):
+            self.assertEqual('action-disabled', hidden[label].get_string())
+        book = library.get_book_by_path(self.books[0])
+        book.set_last_read_page(1)
+        self.assertEqual({'mark-read', 'mark-unread'}, offered())
+        book.set_last_read_page(book.pages)
+        self.assertEqual({'mark-unread'}, offered())
 
     def test_no_bar_over_the_empty_library(self):
         """Its page offers Add… and Watched folders… itself, and there
