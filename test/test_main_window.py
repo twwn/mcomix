@@ -2784,7 +2784,7 @@ class MainWindowTest(MComixTest):
                 self.window.file_actions.delete_page()
                 self._pump()
         self.assertEqual(self._pages(), before[2:])
-        self.assertTrue(self.window.file_actions.undo_all())
+        self.window.actiongroup.get_action('undo_all').activate()
         self._pump()
         self.assertEqual(self._pages(), before)
         self.assertFalse(self.window.file_actions.can_undo())
