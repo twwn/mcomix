@@ -860,15 +860,10 @@ class LibraryView(page_panel.PagePanel):
         # The field's text, or its close button, held the keyboard.
         focus = self.main_window.get_focus()
         refocus = focus is None or focus.is_ancestor(bar)
-        # Let go of first, so that the field emptied finds nothing
-        # changed: the covers are drawn once, and only if the text held
-        # anything back - drawn anew, they are scrolled to the top and
-        # none stays selected.
-        searching = self.filter_string is not None
-        self.filter_string = None
-        self._search.set_text('')
-        if searching:
-            self._filter_books()
+        # The text is gone already: the bar empties the field connected
+        # to it before it says the search mode changed, and the field
+        # emptied says so at once (_search_changed()), so the covers
+        # are drawn anew only where the text held any back.
         if refocus and self.book_area.get_visible():
             self.book_area.focus_covers()
         elif refocus:

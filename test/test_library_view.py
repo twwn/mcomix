@@ -1466,6 +1466,25 @@ class ViewSearchTest(_ViewWindowTest):
         pump()
         self.assertEqual([constants.COLLECTION_RECENT], drawn)
 
+    def test_its_close_button_shows_every_cover_again_drawn_once(self):
+        """Escape empties the field before the bar closes; the button
+        closes it with the text still in, and the covers it held back
+        come back."""
+        self.view.search()
+        self._search_for('tar')
+        self.assertEqual([self.books[1]], self.view.book_area.shown_paths())
+        drawn = self._drawings()
+        close, = [widget for widget in descendants(self.view._search_box)
+                  if isinstance(widget, Gtk.Button)
+                  and widget.get_tooltip_text() == 'Close']
+        close.emit('clicked')
+        pump()
+        self.assertFalse(self.view._search_box.get_search_mode())
+        self.assertEqual('', self.view._search.get_text())
+        self.assertIsNone(self.view.filter_string)
+        self.assertEqual([self.books[0]], self.view.book_area.shown_paths())
+        self.assertEqual([constants.COLLECTION_RECENT], drawn)
+
     def test_a_collection_picked_in_a_search_is_not_left_for_recent(self):
         """A search over "Recent" looks among every book and goes back
         to "Recent" once it is over.  Another collection picked in the
