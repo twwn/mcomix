@@ -236,25 +236,46 @@ class EnhancePanel(page_panel.PagePanel):
         then move."""
         self._brightness_scale.grab_focus()
 
-    #: The keys a slider takes for itself besides the arrows: Page Down
-    #: moved the brightness and Home blacked out the page, where the
-    #: window turns its pages.
+    #: The keys a slider keeps: the arrows, alone, which move it, and
+    #: Tab, which moves the keyboard on.  A slider takes others for
+    #: itself too - Page Down moved the brightness, Home blacked out the
+    #: page, plus and minus moved it rather than zooming, CTRL+Right
+    #: rather than turning one page - where the manual promises the
+    #: window's keys; they are the window's.
+    _SLIDER_KEYS = frozenset((
+        Gdk.KEY_Left, Gdk.KEY_Right, Gdk.KEY_Up, Gdk.KEY_Down,
+        Gdk.KEY_KP_Left, Gdk.KEY_KP_Right, Gdk.KEY_KP_Up, Gdk.KEY_KP_Down,
+        Gdk.KEY_Tab, Gdk.KEY_ISO_Left_Tab, Gdk.KEY_KP_Tab))
+
+    #: The keys the card's buttons do not take either, which are the
+    #: window's wherever the keyboard is in the card.
     _WINDOW_KEYS = frozenset((
         Gdk.KEY_Page_Up, Gdk.KEY_Page_Down, Gdk.KEY_Home, Gdk.KEY_End,
         Gdk.KEY_KP_Page_Up, Gdk.KEY_KP_Page_Down, Gdk.KEY_KP_Home,
         Gdk.KEY_KP_End))
 
+    _MODIFIERS = (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK
+                  | Gdk.ModifierType.ALT_MASK)
+
     def _key_pressed(self, controller: Gtk.EventControllerKey, keyval: int,
                      keycode: int, state: Gdk.ModifierType) -> bool:
-        if keyval == Gdk.KEY_Escape and not state & (
-                Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK
-                | Gdk.ModifierType.ALT_MASK):
+        if keyval == Gdk.KEY_Escape and not state & self._MODIFIERS:
             self._close()
             return Gdk.EVENT_STOP
-        if keyval in self._WINDOW_KEYS:
+        if keyval in self._WINDOW_KEYS or (
+                self._slider_has_keyboard()
+                and not (keyval in self._SLIDER_KEYS
+                         and not state & (Gdk.ModifierType.CONTROL_MASK
+                                          | Gdk.ModifierType.ALT_MASK))):
             self._key_left(controller, keyval, keycode, state)
             return Gdk.EVENT_STOP
         return Gdk.EVENT_PROPAGATE
+
+    def _slider_has_keyboard(self) -> bool:
+        focus = self._window.get_focus()
+        return focus is not None and (
+            isinstance(focus, Gtk.Range)
+            or focus.get_ancestor(Gtk.Range) is not None)
 
     def answer_escape(self) -> bool:
         """Escape, pressed with the keyboard on the pages, closes the

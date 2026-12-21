@@ -306,7 +306,7 @@ On a screen scaled above 100 per cent, such as 200 or 150 per cent, pages, the m
 - They are in a card over the top right corner of the pages, which still turn under it; in fullscreen it stands below the button that leaves fullscreen.
 - Dragging its title moves it. It opens where it was left until MComix closes.
 - E again, Escape, wherever the keyboard is, or its close button hides it.
-- Its arrow keys move the slider that has the keyboard; the window's other keys still work, Page Up and Down, Home and End among them.
+- Its arrow keys move the slider that has the keyboard. The window's other keys still work, Page Up and Down, Home and End, plus, minus and Space among them.
 
 - Gamma runs from 0.5 to 2. Above 1 it lightens the middle tones, below 1 it darkens them. Black and white stay as they are.
 - "Automatically adjust contrast" stretches each colour band to the page.

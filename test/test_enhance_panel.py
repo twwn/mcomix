@@ -102,6 +102,41 @@ class EnhancePanelTest(MComixTest):
                           (Gdk.KEY_Home, Gdk.ModifierType(0))], executed)
         self.assertEqual(brightness, panel._brightness_scale.get_value())
 
+    def test_a_slider_keeps_only_its_arrows(self):
+        """The zoom keys, CTRL+Right and Space moved the slider or did
+        nothing, where the manual promises the window's keys."""
+        panel = self._opened()
+        self.assertIs(panel._brightness_scale, self.window.get_focus())
+        executed = bindings_recorded(self, self.window)
+        brightness = panel._brightness_scale.get_value()
+        control = Gdk.ModifierType.CONTROL_MASK
+        pressed = [(Gdk.KEY_plus, Gdk.ModifierType(0)),
+                   (Gdk.KEY_KP_Subtract, Gdk.ModifierType(0)),
+                   (Gdk.KEY_minus, control),
+                   (Gdk.KEY_Right, control),
+                   (Gdk.KEY_space, Gdk.ModifierType(0))]
+        for keyval, state in pressed:
+            keycode, typed = key_typed(self.window, keyval, state)
+            with self.subTest(Gdk.keyval_name(keyval)):
+                self.assertEqual(Gdk.EVENT_STOP, panel._key_pressed(
+                    _Controller(), typed, keycode, state))
+        self.assertEqual(len(pressed), len(executed))
+        self.assertEqual(brightness, panel._brightness_scale.get_value())
+        for keyval in (Gdk.KEY_Left, Gdk.KEY_Down, Gdk.KEY_Tab):
+            keycode, typed = key_typed(self.window, keyval)
+            with self.subTest(Gdk.keyval_name(keyval)):
+                self.assertEqual(Gdk.EVENT_PROPAGATE, panel._key_pressed(
+                    _Controller(), typed, keycode, Gdk.ModifierType(0)))
+
+    def test_space_is_left_to_a_button_in_the_card(self):
+        panel = self._opened()
+        button = next(widget for widget in descendants(panel)
+                      if isinstance(widget, Gtk.CheckButton))
+        self.assertTrue(button.grab_focus())
+        keycode, typed = key_typed(self.window, Gdk.KEY_space)
+        self.assertEqual(Gdk.EVENT_PROPAGATE, panel._key_pressed(
+            _Controller(), typed, keycode, Gdk.ModifierType(0)))
+
     def test_the_card_goes_under_the_archive_editor(self):
         panel = self._opened()
         self.window.show_editor()
