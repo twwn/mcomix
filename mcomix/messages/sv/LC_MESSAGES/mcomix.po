@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:59+0100\n"
+"POT-Creation-Date: 2026-12-21 01:02+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -1275,10 +1275,17 @@ msgstr "Animeringshastighet: %s"
 msgid "%s – Library"
 msgstr "%s – Bibliotek"
 
-#
-# File: src/main.py, line: 666
-msgid "SLIDESHOW"
-msgstr "BILDSPEL"
+#. TRANSLATORS: The window's title while a slideshow runs: the
+#. book's name and the page shown, such as "Book.cbz – 12 / 200".
+#, python-format
+msgid "%(book)s – %(page)s – Slideshow"
+msgstr "%(book)s – %(page)s – Bildspel"
+
+#. TRANSLATORS: The window's title: the book's name and the page
+#. shown, such as "Book.cbz – 12 / 200".
+#, python-format
+msgid "%(book)s – %(page)s"
+msgstr "%(book)s – %(page)s"
 
 msgid "_OK"
 msgstr "_OK"
@@ -4303,6 +4310,11 @@ msgstr "_Inkludera"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#
+# File: src/main.py, line: 666
+#~ msgid "SLIDESHOW"
+#~ msgstr "BILDSPEL"
 
 #
 # File: src/ui.py, line: 95

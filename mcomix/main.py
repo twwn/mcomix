@@ -2829,14 +2829,22 @@ class MainWindow(Gtk.Window):
         if not self.filehandler.file_loaded:
             self.set_title(constants.APPNAME)
             return
-        title = '[%s]  %s' % (
-            status.format_page_number(self.pages_read(),
-                                      self.imagehandler.get_number_of_pages()),
-            self.imagehandler.get_pretty_current_filename())
-        title = i18n.to_unicode(title)
-
+        # The book comes first: a task bar or a window switcher cuts a
+        # title at its end, and two windows were told apart by their page
+        # counts.  The status bar shows the page as well.
+        names = {
+            'book': i18n.to_unicode(
+                self.imagehandler.get_pretty_current_filename()),
+            'page': status.format_page_number(
+                self.pages_read(), self.imagehandler.get_number_of_pages())}
         if self.slideshow.is_running():
-            title = '[%s] %s' % (_('SLIDESHOW'), title)
+            # TRANSLATORS: The window's title while a slideshow runs: the
+            # book's name and the page shown, such as "Book.cbz – 12 / 200".
+            title = _('%(book)s – %(page)s – Slideshow') % names
+        else:
+            # TRANSLATORS: The window's title: the book's name and the page
+            # shown, such as "Book.cbz – 12 / 200".
+            title = _('%(book)s – %(page)s') % names
 
         # Changes no archive holds yet, as an editor marks a document
         # with changes not saved: a writeable book's, which File > Save

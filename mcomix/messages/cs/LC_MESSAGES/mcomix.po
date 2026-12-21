@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:59+0100\n"
+"POT-Creation-Date: 2026-12-21 01:02+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -1261,10 +1261,17 @@ msgstr "Rychlost animace: %s"
 msgid "%s – Library"
 msgstr "%s – Knihovna"
 
-#
-# File: src/main.py, line: 666
-msgid "SLIDESHOW"
-msgstr "PROMÍTÁNÍ OBRÁZKŮ"
+#. TRANSLATORS: The window's title while a slideshow runs: the
+#. book's name and the page shown, such as "Book.cbz – 12 / 200".
+#, python-format
+msgid "%(book)s – %(page)s – Slideshow"
+msgstr "%(book)s – %(page)s – Promítání snímků"
+
+#. TRANSLATORS: The window's title: the book's name and the page
+#. shown, such as "Book.cbz – 12 / 200".
+#, python-format
+msgid "%(book)s – %(page)s"
+msgstr "%(book)s – %(page)s"
 
 msgid "_OK"
 msgstr "_Budiž"
@@ -4301,6 +4308,11 @@ msgstr "_Zahrnout"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#
+# File: src/main.py, line: 666
+#~ msgid "SLIDESHOW"
+#~ msgstr "PROMÍTÁNÍ OBRÁZKŮ"
 
 #
 # File: src/ui.py, line: 95

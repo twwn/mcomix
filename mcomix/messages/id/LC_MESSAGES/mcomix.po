@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:59+0100\n"
+"POT-Creation-Date: 2026-12-21 01:02+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -1249,10 +1249,17 @@ msgstr "Kecepatan animasi: %s"
 msgid "%s – Library"
 msgstr "%s – Perpustakaan"
 
-#
-# File: src/main.py, line: 666
-msgid "SLIDESHOW"
-msgstr "SALINDIA"
+#. TRANSLATORS: The window's title while a slideshow runs: the
+#. book's name and the page shown, such as "Book.cbz – 12 / 200".
+#, python-format
+msgid "%(book)s – %(page)s – Slideshow"
+msgstr "%(book)s – %(page)s – Presentasi"
+
+#. TRANSLATORS: The window's title: the book's name and the page
+#. shown, such as "Book.cbz – 12 / 200".
+#, python-format
+msgid "%(book)s – %(page)s"
+msgstr "%(book)s – %(page)s"
 
 msgid "_OK"
 msgstr "_Ok"
@@ -4241,6 +4248,11 @@ msgstr "_Sertakan"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#
+# File: src/main.py, line: 666
+#~ msgid "SLIDESHOW"
+#~ msgstr "SALINDIA"
 
 #
 # File: src/ui.py, line: 95

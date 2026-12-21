@@ -79,7 +79,7 @@ class SlideshowTest(MComixTest):
         self.window.filehandler.open_file(NORMAL_ZIP)
         self.assertTrue(wait_for(lambda: self.window.filehandler.file_loaded))
         self.assertFalse(self.slideshow.is_running())
-        self.assertNotIn('SLIDESHOW', self.window.get_title())
+        self.assertNotIn('Slideshow', self.window.get_title())
 
     def test_a_panel_in_the_pages_place_ends_it(self):
         """It went on turning the pages under the library or the
@@ -112,12 +112,20 @@ class SlideshowTest(MComixTest):
         self.assertTrue(self.slideshow.is_running())
         self.assertEqual(('media-playback-stop-symbolic', 'Stop slideshow'),
                          self._button())
-        self.assertIn('[SLIDESHOW]', self.window.get_title())
+        # The book's name first, which a task bar keeps when it cuts the
+        # title short.
+        book = self.window.imagehandler.get_pretty_current_filename()
+        self.assertTrue(book)
+        self.assertEqual('%s – %s – Slideshow' % (
+            book, self.window.statusbar.get_page_number()),
+            self.window.get_title())
         self.action.set_active(False)
         self.assertFalse(self.slideshow.is_running())
         self.assertEqual(('media-playback-start-symbolic', 'Start slideshow'),
                          self._button())
-        self.assertNotIn('[SLIDESHOW]', self.window.get_title())
+        self.assertEqual('%s – %s' % (
+            book, self.window.statusbar.get_page_number()),
+            self.window.get_title())
 
     def test_a_tick_turns_the_page_and_keeps_going(self):
         prefs['number of pixels to scroll per slideshow event'] = 0

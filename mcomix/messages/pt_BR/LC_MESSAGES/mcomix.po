@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:59+0100\n"
+"POT-Creation-Date: 2026-12-21 01:02+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -1063,8 +1063,17 @@ msgstr "Velocidade da animação: %s"
 msgid "%s – Library"
 msgstr "%s – Biblioteca"
 
-msgid "SLIDESHOW"
-msgstr "Apresentação de slides"
+#. TRANSLATORS: The window's title while a slideshow runs: the
+#. book's name and the page shown, such as "Book.cbz – 12 / 200".
+#, python-format
+msgid "%(book)s – %(page)s – Slideshow"
+msgstr "%(book)s – %(page)s – Apresentação de slides"
+
+#. TRANSLATORS: The window's title: the book's name and the page
+#. shown, such as "Book.cbz – 12 / 200".
+#, python-format
+msgid "%(book)s – %(page)s"
+msgstr "%(book)s – %(page)s"
 
 msgid "_OK"
 msgstr "_OK"
@@ -3792,6 +3801,9 @@ msgstr "_Incluir"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Procurar novos livros automaticamente ao abrir a biblioteca"
+
+#~ msgid "SLIDESHOW"
+#~ msgstr "Apresentação de slides"
 
 #~ msgid "Start slid_eshow"
 #~ msgstr "Iniciar a apresentação de _slides"

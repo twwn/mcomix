@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:59+0100\n"
+"POT-Creation-Date: 2026-12-21 01:02+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -1070,8 +1070,17 @@ msgstr "Animacijos greitis: %s"
 msgid "%s – Library"
 msgstr "%s – Biblioteka"
 
-msgid "SLIDESHOW"
-msgstr "SKAIDRIŲ RODYMAS"
+#. TRANSLATORS: The window's title while a slideshow runs: the
+#. book's name and the page shown, such as "Book.cbz – 12 / 200".
+#, python-format
+msgid "%(book)s – %(page)s – Slideshow"
+msgstr "%(book)s – %(page)s – Skaidrių rodymas"
+
+#. TRANSLATORS: The window's title: the book's name and the page
+#. shown, such as "Book.cbz – 12 / 200".
+#, python-format
+msgid "%(book)s – %(page)s"
+msgstr "%(book)s – %(page)s"
 
 msgid "_OK"
 msgstr "_Gerai"
@@ -3812,6 +3821,9 @@ msgstr "Įt_raukti"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "SLIDESHOW"
+#~ msgstr "SKAIDRIŲ RODYMAS"
 
 #~ msgid "Start slid_eshow"
 #~ msgstr "Pradėti _skaidrių rodymą"

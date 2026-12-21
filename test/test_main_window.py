@@ -6929,12 +6929,16 @@ class MainWindowTest(MComixTest):
             self.window.is_manga_mode = False
             self.window._update_page_information()
             self.assertEqual('2,3 / 4', self.window.statusbar.get_page_number())
-            self.assertIn('[2,3 / 4]', self.window.get_title())
+            self.assertTrue(
+                self.window.get_title().endswith(' – 2,3 / 4'),
+                self.window.get_title())
 
             self.window.is_manga_mode = True
             self.window._update_page_information()
             self.assertEqual('3,2 / 4', self.window.statusbar.get_page_number())
-            self.assertIn('[3,2 / 4]', self.window.get_title())
+            self.assertTrue(
+                self.window.get_title().endswith(' – 3,2 / 4'),
+                self.window.get_title())
             self.assertEqual(
                 ' \u00b7 '.join(reversed(
                     [os.path.basename(self.window.imagehandler

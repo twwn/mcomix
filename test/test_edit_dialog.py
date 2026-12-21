@@ -664,8 +664,8 @@ class EditArchiveTest(MComixTest):
         kept = len(listing) - 1
 
         self.assertEqual(handler.get_number_of_pages(), kept)
-        self.assertIn('/ %d]' % kept, self.window.get_title(),
-                      'the title still counts the pages that were removed')
+        self.assertTrue(self.window.get_title().endswith(' / %d' % kept),
+                        'the title still counts the pages that were removed')
         # The reader stays on the page shown, the first, which the
         # removal of the last did not touch.
         self.assertEqual(self.window.statusbar.get_page_number(),

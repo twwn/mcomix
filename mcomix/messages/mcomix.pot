@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 00:59+0100\n"
+"POT-Creation-Date: 2026-12-21 01:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -86,7 +86,7 @@ msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr ""
 
 #: mcomix/bookmark_backend.py:496 mcomix/file_actions.py:1796
-#: mcomix/main.py:3194 mcomix/webp_dialog.py:661
+#: mcomix/main.py:3202 mcomix/webp_dialog.py:661
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr ""
@@ -1441,8 +1441,18 @@ msgstr ""
 msgid "%s – Library"
 msgstr ""
 
-#: mcomix/main.py:2839
-msgid "SLIDESHOW"
+#. TRANSLATORS: The window's title while a slideshow runs: the
+#. book's name and the page shown, such as "Book.cbz – 12 / 200".
+#: mcomix/main.py:2843
+#, python-format
+msgid "%(book)s – %(page)s – Slideshow"
+msgstr ""
+
+#. TRANSLATORS: The window's title: the book's name and the page
+#. shown, such as "Book.cbz – 12 / 200".
+#: mcomix/main.py:2847
+#, python-format
+msgid "%(book)s – %(page)s"
 msgstr ""
 
 #: mcomix/message_dialog.py:25

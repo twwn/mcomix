@@ -170,16 +170,21 @@ class TemplateTest(MComixTest):
         names only: "Collect Books with Errors" and "Untick All" stood
         among hundreds of labels such as "Keep both" and "Add
         bookmark".  A label here is a msgid of a few words that is not a
-        sentence; words in capitals only, such as ZIP, are names."""
+        sentence; words in capitals only, such as ZIP, are names.  The
+        parts of a window title, "Book.cbz – 12 / 200 – Slideshow", each
+        start as a label does."""
+        def words_of(text: str) -> list[str]:
+            return re.findall(r"[A-Za-z][A-Za-z'-]*", text)
         title_case = []
         for msgid in read_msgids(TEMPLATE_PATH):
             text = msgid.replace('_', '').rstrip('…:')
-            words = re.findall(r"[A-Za-z][A-Za-z'-]*", text)
+            words = words_of(text)
             if len(words) < 2 or len(words) > 8 or text.endswith(('.', '?')):
                 continue
             if any(word[0].isupper() and not word.isupper()
                    and word not in self.PROPER_NAMES
-                   for word in words[1:]):
+                   for part in text.split(' – ')
+                   for word in words_of(part)[1:]):
                 title_case.append(msgid)
         self.assertEqual([], sorted(title_case))
 
