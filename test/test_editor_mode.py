@@ -303,8 +303,13 @@ class EditorFolderBookTest(_EditorBookTest):
         """The editor's Save As puts the changes in an archive: closing
         the folder loses none of them, until the next change."""
         self._editing_a_folder()
-        self.panel._pack_archive(os.path.join(self.tmp_dir, 'Saved.cbz'))
-        pump()
+        target = os.path.join(self.tmp_dir, 'Saved.cbz')
+        with unittest.mock.patch.object(self.window.osd, 'show') as shown:
+            self.panel._pack_archive(target)
+            pump()
+        # It used to give no sign that it had saved anything: the
+        # editor closed on the book it was showing.
+        shown.assert_called_once_with('Saved as %s' % target)
         self.assertTrue(os.path.isfile(os.path.join(self.tmp_dir,
                                                     'Saved.cbz')))
         self.assertFalse(self.window.file_actions.edits_pending())

@@ -1346,6 +1346,12 @@ class FileActions:
             else:
                 backend.LibraryBackend().book_rewritten(target)
                 self._saved_as = self._state(images)
+                # The editor closes and the window shows the book it was
+                # showing: without this, nothing said the save had gone
+                # anywhere.  The whole path, since it is another folder
+                # as often as not.
+                self._window.osd.show(_('Saved as %s')
+                                      % i18n.to_display_string(target))
         except archive_packer.Cancelled:
             # The archive on disk is the one that was there: nothing
             # went wrong to tell the reader about.
