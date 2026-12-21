@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -860,13 +860,9 @@ msgstr "Poslední strana"
 msgid "Go to page"
 msgstr "Přejít na stranu"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Zpět"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Vpřed"
 
@@ -3022,6 +3018,9 @@ msgstr "Kopí_rovat"
 msgid "_Copy page"
 msgstr "Kopí_rovat stránku"
 
+msgid "Ope_n containing folder"
+msgstr "Ot_evřít nadřazenou složku"
+
 msgid "Save rotation to _file"
 msgstr "_Uložit otočení do souboru"
 
@@ -3090,6 +3089,16 @@ msgstr "Náhodná kn_iha"
 msgid "_Go to page…"
 msgstr "Přejít na _stranu…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "Zp_ět"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "_Vpřed"
+
 msgid "Re_fresh"
 msgstr "O_bnovit"
 
@@ -3098,6 +3107,12 @@ msgstr "Následující _kniha"
 
 msgid "Previous b_ook"
 msgstr "P_ředchozí kniha"
+
+msgid "Ne_xt folder"
+msgstr "Následující _adresář"
+
+msgid "Pre_vious folder"
+msgstr "Př_edchozí adresář"
 
 msgid "Zoom _in"
 msgstr "Z_většit"
@@ -3109,6 +3124,9 @@ msgstr "Z_menšit"
 
 msgid "_Normal size"
 msgstr "_Normální velikost"
+
+msgid "Leave _fullscreen"
+msgstr "Op_ustit celou obrazovku"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -3200,8 +3218,8 @@ msgstr "_Zobrazit"
 msgid "_Image"
 msgstr "_Obrázek"
 
-msgid "Free up space"
-msgstr "Uvolnit místo"
+msgid "Free _up space"
+msgstr "Uvolnit _místo"
 
 #
 # File: src/ui.py, line: 70
@@ -3214,11 +3232,11 @@ msgstr "_Příručka"
 msgid "_Auto-rotate image"
 msgstr "_Automaticky otočit obrázek"
 
-msgid "…when width exceeds height"
-msgstr "…když šířka přesahuje výšku"
+msgid "…when _width exceeds height"
+msgstr "…_když šířka přesahuje výšku"
 
-msgid "…when height exceeds width"
-msgstr "…když výška přesahuje šířku"
+msgid "…when _height exceeds width"
+msgstr "…když _výška přesahuje šířku"
 
 #
 # File: src/ui.py, line: 75
@@ -3232,6 +3250,15 @@ msgstr "_Dvoustránkový režim"
 
 msgid "_Title page alone"
 msgstr "_Titulní strana zvlášť"
+
+msgid "S_kip this page"
+msgstr "_Přeskakovat tuto stránku"
+
+msgid "_Show this page alone"
+msgstr "_Zobrazit tuto stránku samostatně"
+
+msgid "Cover in the _library"
+msgstr "_Obálka v knihovně"
 
 #
 # File: src/ui.py, line: 79
@@ -3271,6 +3298,9 @@ msgstr "_Manga režim"
 msgid "_Continuous mode"
 msgstr "S_ouvislý režim"
 
+msgid "_Invert smart scroll"
+msgstr "Inverze _chytrého posouvání"
+
 msgid "_Shuffle books"
 msgstr "_Zamíchat knihy"
 
@@ -3289,6 +3319,12 @@ msgstr "Promítání _snímků"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "_Lupa"
+
+msgid "_Stretch small images"
+msgstr "_Roztahování malých obrázků"
+
+msgid "Crop _borders"
+msgstr "Oř_íznutí okrajů"
 
 #
 # File: src/ui.py, line: 101
@@ -3767,6 +3803,9 @@ msgstr "Knihy v knihovně"
 
 msgid "Remove"
 msgstr "Odstranit"
+
+msgid "Free up space"
+msgstr "Uvolnit místo"
 
 msgid "Full path"
 msgstr "Celá cesta"
@@ -4298,6 +4337,12 @@ msgstr "_Zahrnout"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…když šířka přesahuje výšku"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…když výška přesahuje šířku"
 
 #~ msgid "Rename file?"
 #~ msgstr "Přejmenovat soubor?"

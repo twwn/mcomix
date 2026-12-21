@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -848,13 +848,9 @@ msgstr "Halaman terakhir"
 msgid "Go to page"
 msgstr "Ke halaman"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Kembali"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Maju"
 
@@ -3018,6 +3014,9 @@ msgstr "_Salin"
 msgid "_Copy page"
 msgstr "_Salin halaman"
 
+msgid "Ope_n containing folder"
+msgstr "Buka direktori _yang memuat"
+
 msgid "Save rotation to _file"
 msgstr "_Jadikan rotasi permanen di berkas"
 
@@ -3086,6 +3085,16 @@ msgstr "Buku a_cak"
 msgid "_Go to page…"
 msgstr "_Ke halaman…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "Kemba_li"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "_Maju"
+
 msgid "Re_fresh"
 msgstr "Se_garkan"
 
@@ -3094,6 +3103,12 @@ msgstr "Buku b_erikutnya"
 
 msgid "Previous b_ook"
 msgstr "B_uku sebelumnya"
+
+msgid "Ne_xt folder"
+msgstr "D_irektori berikutnya"
+
+msgid "Pre_vious folder"
+msgstr "_Direktori sebelumnya"
 
 msgid "Zoom _in"
 msgstr "Perbesar Tamp_ilan"
@@ -3105,6 +3120,9 @@ msgstr "P_erkecil Tampilan"
 
 msgid "_Normal size"
 msgstr "Ukura_n Normal"
+
+msgid "Leave _fullscreen"
+msgstr "Keluar dari la_yar penuh"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -3196,8 +3214,8 @@ msgstr "_Tampilan"
 msgid "_Image"
 msgstr "_Gambar"
 
-msgid "Free up space"
-msgstr "Kosongkan ruang"
+msgid "Free _up space"
+msgstr "K_osongkan ruang"
 
 #
 # File: src/ui.py, line: 70
@@ -3210,11 +3228,11 @@ msgstr "_Panduan"
 msgid "_Auto-rotate image"
 msgstr "Putar gambar _otomatis"
 
-msgid "…when width exceeds height"
-msgstr "…bila lebar melebihi tinggi"
+msgid "…when _width exceeds height"
+msgstr "…_bila lebar melebihi tinggi"
 
-msgid "…when height exceeds width"
-msgstr "…bila tinggi melebihi lebar"
+msgid "…when _height exceeds width"
+msgstr "…bila _tinggi melebihi lebar"
 
 #
 # File: src/ui.py, line: 75
@@ -3228,6 +3246,15 @@ msgstr "Mode _halaman ganda"
 
 msgid "_Title page alone"
 msgstr "Halaman _judul tersendiri"
+
+msgid "S_kip this page"
+msgstr "_Lewati halaman ini"
+
+msgid "_Show this page alone"
+msgstr "_Tampilkan halaman ini sendiri"
+
+msgid "Cover in the _library"
+msgstr "Sampul _di perpustakaan"
 
 #
 # File: src/ui.py, line: 79
@@ -3267,6 +3294,9 @@ msgstr "_Mode manga"
 msgid "_Continuous mode"
 msgstr "M_ode bersambung"
 
+msgid "_Invert smart scroll"
+msgstr "Pembalikan _gulir cerdas"
+
 msgid "_Shuffle books"
 msgstr "_Acak buku"
 
@@ -3285,6 +3315,12 @@ msgstr "_Presentasi"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "L_ensa pembesar"
+
+msgid "_Stretch small images"
+msgstr "Peregangan gambar _kecil"
+
+msgid "Crop _borders"
+msgstr "Pangkas _tepi"
 
 #
 # File: src/ui.py, line: 101
@@ -3741,6 +3777,9 @@ msgstr "Buku perpustakaan"
 
 msgid "Remove"
 msgstr "Hapus"
+
+msgid "Free up space"
+msgstr "Kosongkan ruang"
 
 msgid "Full path"
 msgstr "Lokasi lengkap"
@@ -4236,6 +4275,12 @@ msgstr "_Sertakan"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…bila lebar melebihi tinggi"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…bila tinggi melebihi lebar"
 
 #~ msgid "Rename file?"
 #~ msgstr "Ganti nama berkas?"

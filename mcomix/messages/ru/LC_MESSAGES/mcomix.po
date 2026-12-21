@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -883,13 +883,9 @@ msgstr "Последняя страница"
 msgid "Go to page"
 msgstr "Перейти на страницу"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Назад"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Вперёд"
 
@@ -3070,6 +3066,9 @@ msgstr "_Копировать"
 msgid "_Copy page"
 msgstr "Коп_ировать страницу"
 
+msgid "Ope_n containing folder"
+msgstr "Открыт_ь содержащий каталог"
+
 msgid "Save rotation to _file"
 msgstr "Сохранить поворот в _файл"
 
@@ -3138,6 +3137,16 @@ msgstr "Случ_айная книга"
 msgid "_Go to page…"
 msgstr "Перейти на _страницу…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "_Назад"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "_Вперёд"
+
 msgid "Re_fresh"
 msgstr "Об_новить"
 
@@ -3146,6 +3155,12 @@ msgstr "Следующая _книга"
 
 msgid "Previous b_ook"
 msgstr "_Предыдущая книга"
+
+msgid "Ne_xt folder"
+msgstr "Сле_дующий каталог"
+
+msgid "Pre_vious folder"
+msgstr "Пред_ыдущий каталог"
 
 msgid "Zoom _in"
 msgstr "_Увеличить масштаб"
@@ -3157,6 +3172,9 @@ msgstr "У_меньшить масштаб"
 
 msgid "_Normal size"
 msgstr "_Нормальный размер"
+
+msgid "Leave _fullscreen"
+msgstr "Выйти _из полноэкранного режима"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -3251,8 +3269,8 @@ msgstr "_Вид"
 msgid "_Image"
 msgstr "_Изображение"
 
-msgid "Free up space"
-msgstr "Освободить место"
+msgid "Free _up space"
+msgstr "Освобо_дить место"
 
 #
 # File: src/ui.py, line: 70
@@ -3265,11 +3283,11 @@ msgstr "_Руководство"
 msgid "_Auto-rotate image"
 msgstr "_Автоповорот изображения"
 
-msgid "…when width exceeds height"
-msgstr "… когда ширина больше высоты"
+msgid "…when _width exceeds height"
+msgstr "… _когда ширина больше высоты"
 
-msgid "…when height exceeds width"
-msgstr "… когда высота больше ширины"
+msgid "…when _height exceeds width"
+msgstr "… когда _высота больше ширины"
 
 #
 # File: src/ui.py, line: 75
@@ -3283,6 +3301,15 @@ msgstr "_Двухстраничный режим"
 
 msgid "_Title page alone"
 msgstr "_Титульная страница отдельно"
+
+msgid "S_kip this page"
+msgstr "_Пропускать эту страницу"
+
+msgid "_Show this page alone"
+msgstr "Показывать _эту страницу отдельно"
+
+msgid "Cover in the _library"
+msgstr "_Обложка в библиотеке"
 
 #
 # File: src/ui.py, line: 79
@@ -3322,6 +3349,9 @@ msgstr "Режим _манги"
 msgid "_Continuous mode"
 msgstr "_Непрерывный режим"
 
+msgid "_Invert smart scroll"
+msgstr "Обра_тить умную прокрутку"
+
 msgid "_Shuffle books"
 msgstr "Пере_мешать книги"
 
@@ -3340,6 +3370,12 @@ msgstr "_Слайдшоу"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "_Лупа"
+
+msgid "_Stretch small images"
+msgstr "_Растягивать маленькие изображения"
+
+msgid "Crop _borders"
+msgstr "_Обрезать поля"
 
 #
 # File: src/ui.py, line: 101
@@ -3839,6 +3875,9 @@ msgstr "Книги библиотеки"
 
 msgid "Remove"
 msgstr "Удалить"
+
+msgid "Free up space"
+msgstr "Освободить место"
 
 msgid "Full path"
 msgstr "Полный путь"
@@ -4369,6 +4408,12 @@ msgstr "_Включить"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Находить новые книги при первом показе библиотеки"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "… когда ширина больше высоты"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "… когда высота больше ширины"
 
 #~ msgid "Rename file?"
 #~ msgstr "Переименовать файл?"

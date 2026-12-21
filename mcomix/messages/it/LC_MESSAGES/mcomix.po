@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -739,13 +739,9 @@ msgstr "Ultima pagina"
 msgid "Go to page"
 msgstr "Vai alla pagina"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Indietro"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Avanti"
 
@@ -2700,6 +2696,9 @@ msgstr "Co_pia"
 msgid "_Copy page"
 msgstr "Copia pa_gina"
 
+msgid "Ope_n containing folder"
+msgstr "Apri la cartella del _file"
+
 msgid "Save rotation to _file"
 msgstr "Salva la rota_zione nel file"
 
@@ -2760,6 +2759,16 @@ msgstr "Libro a cas_o"
 msgid "_Go to page…"
 msgstr "_Vai alla pagina…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "I_ndietro"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "Avan_ti"
+
 msgid "Re_fresh"
 msgstr "A_ggiorna"
 
@@ -2769,6 +2778,12 @@ msgstr "_Libro successivo"
 msgid "Previous b_ook"
 msgstr "L_ibro precedente"
 
+msgid "Ne_xt folder"
+msgstr "Cart_ella successiva"
+
+msgid "Pre_vious folder"
+msgstr "Cartella prece_dente"
+
 msgid "Zoom _in"
 msgstr "Zoom _avanti"
 
@@ -2777,6 +2792,9 @@ msgstr "Zoom _indietro"
 
 msgid "_Normal size"
 msgstr "_Dimensione normale"
+
+msgid "Leave _fullscreen"
+msgstr "Esci dalla modalità a _schermo intero"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -2848,8 +2866,8 @@ msgstr "_Visualizza"
 msgid "_Image"
 msgstr "Imma_gine"
 
-msgid "Free up space"
-msgstr "Libera spazio"
+msgid "Free _up space"
+msgstr "Li_bera spazio"
 
 msgid "_Help"
 msgstr "Aiu_to"
@@ -2860,11 +2878,11 @@ msgstr "_Manuale"
 msgid "_Auto-rotate image"
 msgstr "Ro_tazione automatica dell'immagine"
 
-msgid "…when width exceeds height"
-msgstr "…quando la larghezza è superiore all'altezza"
+msgid "…when _width exceeds height"
+msgstr "…_quando la larghezza è superiore all'altezza"
 
-msgid "…when height exceeds width"
-msgstr "…quando l'altezza è superiore alla larghezza"
+msgid "…when _height exceeds width"
+msgstr "…quando _l'altezza è superiore alla larghezza"
 
 msgid "_Fullscreen"
 msgstr "_Schermo intero"
@@ -2874,6 +2892,15 @@ msgstr "_Modalità pagina doppia"
 
 msgid "_Title page alone"
 msgstr "Pagina del _titolo da sola"
+
+msgid "S_kip this page"
+msgstr "Salta _questa pagina"
+
+msgid "_Show this page alone"
+msgstr "_Mostra questa pagina da sola"
+
+msgid "Cover in the _library"
+msgstr "_Copertina nella libreria"
 
 msgid "_Toolbar"
 msgstr "_Barra degli strumenti"
@@ -2899,6 +2926,9 @@ msgstr "M_odalità manga"
 msgid "_Continuous mode"
 msgstr "Mo_dalità continua"
 
+msgid "_Invert smart scroll"
+msgstr "Inverti lo scorri_mento intelligente"
+
 msgid "_Shuffle books"
 msgstr "Libri in ordine _casuale"
 
@@ -2913,6 +2943,12 @@ msgstr "P_resentazione"
 
 msgid "Magnifying _lens"
 msgstr "L_ente di ingrandimento"
+
+msgid "_Stretch small images"
+msgstr "_Ingrandisci le immagini piccole"
+
+msgid "Crop _borders"
+msgstr "Rit_aglia i margini"
 
 msgid "_Best fit mode"
 msgstr "Mi_gliore modalità di adattamento"
@@ -3355,6 +3391,9 @@ msgstr "Libri della libreria"
 
 msgid "Remove"
 msgstr "Rimuovi"
+
+msgid "Free up space"
+msgstr "Libera spazio"
 
 msgid "Full path"
 msgstr "Percorso completo"
@@ -3841,6 +3880,12 @@ msgstr "_Includi"
 msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Cerca _nuovi libri quando la libreria viene mostrata per la prima volta"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…quando la larghezza è superiore all'altezza"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…quando l'altezza è superiore alla larghezza"
 
 #~ msgid "Rename file?"
 #~ msgstr "Vuoi rinominare il file?"

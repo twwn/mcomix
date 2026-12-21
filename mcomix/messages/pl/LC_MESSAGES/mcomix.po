@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -868,13 +868,9 @@ msgstr "Ostatnia strona"
 msgid "Go to page"
 msgstr "Przejdź do strony"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Wstecz"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Dalej"
 
@@ -3053,6 +3049,9 @@ msgstr "Sko_piuj"
 msgid "_Copy page"
 msgstr "S_kopiuj stronę"
 
+msgid "Ope_n containing folder"
+msgstr "Otwórz kata_log zawierający"
+
 msgid "Save rotation to _file"
 msgstr "Zapisz obrót do p_liku"
 
@@ -3121,6 +3120,16 @@ msgstr "Losowa ks_iążka"
 msgid "_Go to page…"
 msgstr "Przejdź _do strony…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "_Wstecz"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "D_alej"
+
 msgid "Re_fresh"
 msgstr "O_dśwież"
 
@@ -3129,6 +3138,12 @@ msgstr "Następna _książka"
 
 msgid "Previous b_ook"
 msgstr "Pop_rzednia książka"
+
+msgid "Ne_xt folder"
+msgstr "Nast_ępny katalog"
+
+msgid "Pre_vious folder"
+msgstr "Popr_zedni katalog"
 
 msgid "Zoom _in"
 msgstr "Po_większ"
@@ -3140,6 +3155,9 @@ msgstr "Po_mniejsz"
 
 msgid "_Normal size"
 msgstr "_Zwykły rozmiar"
+
+msgid "Leave _fullscreen"
+msgstr "Op_uść tryb pełnoekranowy"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -3231,8 +3249,8 @@ msgstr "_Widok"
 msgid "_Image"
 msgstr "_Obraz"
 
-msgid "Free up space"
-msgstr "Zwolnij miejsce"
+msgid "Free _up space"
+msgstr "Zwolnij _miejsce"
 
 #
 # File: src/ui.py, line: 70
@@ -3245,11 +3263,11 @@ msgstr "Pod_ręcznik"
 msgid "_Auto-rotate image"
 msgstr "Obracaj obraz _automatycznie"
 
-msgid "…when width exceeds height"
-msgstr "…gdy szerokość przekracza wysokość"
+msgid "…when _width exceeds height"
+msgstr "…_gdy szerokość przekracza wysokość"
 
-msgid "…when height exceeds width"
-msgstr "…gdy wysokość przekracza szerokość"
+msgid "…when _height exceeds width"
+msgstr "…gdy _wysokość przekracza szerokość"
 
 #
 # File: src/ui.py, line: 75
@@ -3263,6 +3281,15 @@ msgstr "_Tryb podwójnej strony"
 
 msgid "_Title page alone"
 msgstr "Strona tytułowa _osobno"
+
+msgid "S_kip this page"
+msgstr "_Pomijaj tę stronę"
+
+msgid "_Show this page alone"
+msgstr "Pokaż _tę stronę osobno"
+
+msgid "Cover in the _library"
+msgstr "_Okładka w bibliotece"
 
 #
 # File: src/ui.py, line: 79
@@ -3302,6 +3329,9 @@ msgstr "Tryb _manga"
 msgid "_Continuous mode"
 msgstr "T_ryb ciągły"
 
+msgid "_Invert smart scroll"
+msgstr "Odwr_ócenie inteligentnego przewijania"
+
 msgid "_Shuffle books"
 msgstr "_Losowa kolejność książek"
 
@@ -3320,6 +3350,12 @@ msgstr "Pokaz _slajdów"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "_Lupa"
+
+msgid "_Stretch small images"
+msgstr "Roz_ciąganie małych obrazów"
+
+msgid "Crop _borders"
+msgstr "Pr_zycinanie marginesów"
 
 #
 # File: src/ui.py, line: 101
@@ -3806,6 +3842,9 @@ msgstr "Książki w bibliotece"
 
 msgid "Remove"
 msgstr "Usuń"
+
+msgid "Free up space"
+msgstr "Zwolnij miejsce"
 
 msgid "Full path"
 msgstr "Pełna ścieżka"
@@ -4338,6 +4377,12 @@ msgstr "_Włącz"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…gdy szerokość przekracza wysokość"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…gdy wysokość przekracza szerokość"
 
 #~ msgid "Rename file?"
 #~ msgstr "Zmienić nazwę pliku?"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -731,13 +731,9 @@ msgstr "Utolsó oldal"
 msgid "Go to page"
 msgstr "Ugrás oldalra"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Vissza"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Tovább"
 
@@ -2674,6 +2670,9 @@ msgstr "Má_solás"
 msgid "_Copy page"
 msgstr "_Oldal másolása"
 
+msgid "Ope_n containing folder"
+msgstr "T_artalmazó mappa megnyitása"
+
 msgid "Save rotation to _file"
 msgstr "Forgatás mentése a _fájlba"
 
@@ -2734,6 +2733,16 @@ msgstr "Véletlen kön_yv"
 msgid "_Go to page…"
 msgstr "_Ugrás oldalra…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "V_issza"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "Tov_ább"
+
 msgid "Re_fresh"
 msgstr "_Frissítés"
 
@@ -2743,6 +2752,12 @@ msgstr "K_övetkező könyv"
 msgid "Previous b_ook"
 msgstr "Előző kö_nyv"
 
+msgid "Ne_xt folder"
+msgstr "Következő _mappa"
+
+msgid "Pre_vious folder"
+msgstr "El_őző mappa"
+
 msgid "Zoom _in"
 msgstr "_Nagyítás"
 
@@ -2751,6 +2766,9 @@ msgstr "_Kicsinyítés"
 
 msgid "_Normal size"
 msgstr "Normál _méret"
+
+msgid "Leave _fullscreen"
+msgstr "Kilépés a _teljes képernyőből"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -2822,8 +2840,8 @@ msgstr "_Nézet"
 msgid "_Image"
 msgstr "Ké_p"
 
-msgid "Free up space"
-msgstr "Hely felszabadítása"
+msgid "Free _up space"
+msgstr "_Hely felszabadítása"
 
 msgid "_Help"
 msgstr "_Súgó"
@@ -2834,11 +2852,11 @@ msgstr "_Kézikönyv"
 msgid "_Auto-rotate image"
 msgstr "Kép a_utomatikus forgatása"
 
-msgid "…when width exceeds height"
-msgstr "…ha a szélesség meghaladja a magasságot"
+msgid "…when _width exceeds height"
+msgstr "…_ha a szélesség meghaladja a magasságot"
 
-msgid "…when height exceeds width"
-msgstr "…ha a magasság meghaladja a szélességet"
+msgid "…when _height exceeds width"
+msgstr "…ha _a magasság meghaladja a szélességet"
 
 msgid "_Fullscreen"
 msgstr "_Teljes képernyő"
@@ -2848,6 +2866,15 @@ msgstr "_Dupla lapos mód"
 
 msgid "_Title page alone"
 msgstr "_Címoldal külön"
+
+msgid "S_kip this page"
+msgstr "Oldal _kihagyása"
+
+msgid "_Show this page alone"
+msgstr "Oldal _megjelenítése egyedül"
+
+msgid "Cover in the _library"
+msgstr "_Borító a könyvtárban"
 
 msgid "_Toolbar"
 msgstr "_Eszköztár"
@@ -2873,6 +2900,9 @@ msgstr "_Manga mód"
 msgid "_Continuous mode"
 msgstr "_Folyamatos mód"
 
+msgid "_Invert smart scroll"
+msgstr "_Az intelligens görgetés megfordítása"
+
 msgid "_Shuffle books"
 msgstr "Könyvek _véletlen sorrendben"
 
@@ -2887,6 +2917,12 @@ msgstr "Dia_vetítés"
 
 msgid "Magnifying _lens"
 msgstr "N_agyító"
+
+msgid "_Stretch small images"
+msgstr "_Kis képek nyújtása"
+
+msgid "Crop _borders"
+msgstr "_Szegélyek levágása"
 
 msgid "_Best fit mode"
 msgstr "_Legjobb illeszkedés"
@@ -3331,6 +3367,9 @@ msgstr "A könyvtár könyvei"
 
 msgid "Remove"
 msgstr "Eltávolítás"
+
+msgid "Free up space"
+msgstr "Hely felszabadítása"
 
 msgid "Full path"
 msgstr "Teljes útvonal"
@@ -3819,6 +3858,12 @@ msgstr "_Visszavétel"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Új könyvek keresése a könyvtár első megjelenítésekor"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…ha a szélesség meghaladja a magasságot"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…ha a magasság meghaladja a szélességet"
 
 #~ msgid "Rename file?"
 #~ msgstr "Átnevezi a fájlt?"

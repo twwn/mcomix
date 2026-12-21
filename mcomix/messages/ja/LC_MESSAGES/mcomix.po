@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -264,7 +264,8 @@ msgstr "残す(_K)"
 #, python-format
 msgid "%d file left out: not a picture or a comment file"
 msgid_plural "%d files left out: not pictures or comment files"
-msgstr[0] "%d 個のファイルを除外しました: 画像でもコメントファイルでもありません"
+msgstr[0] ""
+"%d 個のファイルを除外しました: 画像でもコメントファイルでもありません"
 
 msgid "Import pages and comment files"
 msgstr "ページとコメントファイルをインポート"
@@ -715,13 +716,9 @@ msgstr "最後のページ"
 msgid "Go to page"
 msgstr "ページへ移動"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "戻る"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "進む"
 
@@ -2631,6 +2628,9 @@ msgstr "コピー(_P)"
 msgid "_Copy page"
 msgstr "ページをコピー(_P)"
 
+msgid "Ope_n containing folder"
+msgstr "ファイルのあるディレクトリーを開く(_N)"
+
 msgid "Save rotation to _file"
 msgstr "回転をファイルに保存(_S)"
 
@@ -2691,6 +2691,16 @@ msgstr "ランダムな本(_K)"
 msgid "_Go to page…"
 msgstr "ページへ移動(_G)…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "戻る(_C)"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "進む(_W)"
+
 msgid "Re_fresh"
 msgstr "再読み込み(_F)"
 
@@ -2700,6 +2710,12 @@ msgstr "次の本(_B)"
 msgid "Previous b_ook"
 msgstr "前の本(_O)"
 
+msgid "Ne_xt folder"
+msgstr "次のディレクトリー(_X)"
+
+msgid "Pre_vious folder"
+msgstr "前のディレクトリー(_V)"
+
 msgid "Zoom _in"
 msgstr "拡大(_I)"
 
@@ -2708,6 +2724,9 @@ msgstr "縮小(_O)"
 
 msgid "_Normal size"
 msgstr "通常サイズ(_N)"
+
+msgid "Leave _fullscreen"
+msgstr "全画面表示から退出(_D)"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -2779,8 +2798,8 @@ msgstr "表示(_V)"
 msgid "_Image"
 msgstr "画像(_I)"
 
-msgid "Free up space"
-msgstr "空き容量を増やす"
+msgid "Free _up space"
+msgstr "空き容量を増やす(_U)"
 
 msgid "_Help"
 msgstr "ヘルプ(_H)"
@@ -2791,11 +2810,11 @@ msgstr "マニュアル(_M)"
 msgid "_Auto-rotate image"
 msgstr "画像の自動回転(_A)"
 
-msgid "…when width exceeds height"
-msgstr "…幅が高さを超えるとき"
+msgid "…when _width exceeds height"
+msgstr "…幅が高さを超えるとき(_W)"
 
-msgid "…when height exceeds width"
-msgstr "…高さが幅を超えるとき"
+msgid "…when _height exceeds width"
+msgstr "…高さが幅を超えるとき(_H)"
 
 msgid "_Fullscreen"
 msgstr "全画面表示(_F)"
@@ -2805,6 +2824,15 @@ msgstr "見開き表示(_D)"
 
 msgid "_Title page alone"
 msgstr "タイトルページを単独で表示(_T)"
+
+msgid "S_kip this page"
+msgstr "このページをスキップ(_C)"
+
+msgid "_Show this page alone"
+msgstr "このページを単独で表示(_B)"
+
+msgid "Cover in the _library"
+msgstr "ライブラリーでのカバー(_L)"
 
 msgid "_Toolbar"
 msgstr "ツールバー(_T)"
@@ -2830,6 +2858,9 @@ msgstr "マンガのページ順に表示(_M)"
 msgid "_Continuous mode"
 msgstr "連続表示(_N)"
 
+msgid "_Invert smart scroll"
+msgstr "反対方向にスマートスクロール(_I)"
+
 msgid "_Shuffle books"
 msgstr "本をシャッフル(_S)"
 
@@ -2844,6 +2875,12 @@ msgstr "スライドショー(_C)"
 
 msgid "Magnifying _lens"
 msgstr "拡大レンズ(_L)"
+
+msgid "_Stretch small images"
+msgstr "小さな画像を引きのばす(_S)"
+
+msgid "Crop _borders"
+msgstr "余白を切り取る(_B)"
 
 msgid "_Best fit mode"
 msgstr "ベストフィットモード(_B)"
@@ -3268,6 +3305,9 @@ msgstr "ライブラリーの本"
 
 msgid "Remove"
 msgstr "削除"
+
+msgid "Free up space"
+msgstr "空き容量を増やす"
 
 msgid "Full path"
 msgstr "フルパス"
@@ -3732,6 +3772,12 @@ msgstr "含める(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "ライブラリーを初めて表示したとき新しい本を探す(_L)"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…幅が高さを超えるとき"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…高さが幅を超えるとき"
 
 #~ msgid "Rename file?"
 #~ msgstr "ファイルの名前を変更しますか?"

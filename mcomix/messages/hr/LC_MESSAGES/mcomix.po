@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -862,13 +862,9 @@ msgstr "Zadnja stranica"
 msgid "Go to page"
 msgstr "Idi na stranicu"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Natrag"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Naprijed"
 
@@ -3039,6 +3035,9 @@ msgstr "_Kopiraj"
 msgid "_Copy page"
 msgstr "Kopir_aj stranicu"
 
+msgid "Ope_n containing folder"
+msgstr "_Otvori sadržajni direktorij"
+
 msgid "Save rotation to _file"
 msgstr "Spremi okretan_je u datoteku"
 
@@ -3107,6 +3106,16 @@ msgstr "Nasumična knji_ga"
 msgid "_Go to page…"
 msgstr "_Idi na stranicu…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "N_atrag"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "Napri_jed"
+
 msgid "Re_fresh"
 msgstr "Os_vježi"
 
@@ -3115,6 +3124,12 @@ msgstr "Sljedeća _knjiga"
 
 msgid "Previous b_ook"
 msgstr "Pr_ethodna knjiga"
+
+msgid "Ne_xt folder"
+msgstr "Sljedeći _direktorij"
+
+msgid "Pre_vious folder"
+msgstr "Pre_thodni direktorij"
 
 msgid "Zoom _in"
 msgstr "_Uvećaj"
@@ -3126,6 +3141,9 @@ msgstr "_Smanji"
 
 msgid "_Normal size"
 msgstr "_Normalna veličina"
+
+msgid "Leave _fullscreen"
+msgstr "Izađi iz _cijelog zaslona"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -3217,8 +3235,8 @@ msgstr "_Prikaz"
 msgid "_Image"
 msgstr "_Slika"
 
-msgid "Free up space"
-msgstr "Oslobodi prostor"
+msgid "Free _up space"
+msgstr "Oslobo_di prostor"
 
 #
 # File: src/ui.py, line: 70
@@ -3231,11 +3249,11 @@ msgstr "_Priručnik"
 msgid "_Auto-rotate image"
 msgstr "_Automatski rotiraj sliku"
 
-msgid "…when width exceeds height"
-msgstr "…kad širina premaši visinu"
+msgid "…when _width exceeds height"
+msgstr "…_kad širina premaši visinu"
 
-msgid "…when height exceeds width"
-msgstr "…kad visina premaši širinu"
+msgid "…when _height exceeds width"
+msgstr "…kad _visina premaši širinu"
 
 #
 # File: src/ui.py, line: 75
@@ -3249,6 +3267,15 @@ msgstr "Prikaz _dvostrukih stranica"
 
 msgid "_Title page alone"
 msgstr "_Naslovnica zasebno"
+
+msgid "S_kip this page"
+msgstr "_Preskoči ovu stranicu"
+
+msgid "_Show this page alone"
+msgstr "Prikaži _ovu stranicu samu"
+
+msgid "Cover in the _library"
+msgstr "_Naslovnica u biblioteci"
 
 #
 # File: src/ui.py, line: 79
@@ -3288,6 +3315,9 @@ msgstr "_Manga prikaz"
 msgid "_Continuous mode"
 msgstr "Nep_rekinuti prikaz"
 
+msgid "_Invert smart scroll"
+msgstr "In_vertiranje pametnog pomicanja"
+
 msgid "_Shuffle books"
 msgstr "_Nasumičan redoslijed knjiga"
 
@@ -3306,6 +3336,12 @@ msgstr "Prezentacij_a"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "Pov_ećalo"
+
+msgid "_Stretch small images"
+msgstr "Rastezanje malih _slika"
+
+msgid "Crop _borders"
+msgstr "_Obrezivanje rubova"
 
 #
 # File: src/ui.py, line: 101
@@ -3787,6 +3823,9 @@ msgstr "Knjige biblioteke"
 
 msgid "Remove"
 msgstr "Ukloni"
+
+msgid "Free up space"
+msgstr "Oslobodi prostor"
 
 msgid "Full path"
 msgstr "Puna putanja"
@@ -4318,6 +4357,12 @@ msgstr "U_ključi"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…kad širina premaši visinu"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…kad visina premaši širinu"
 
 #~ msgid "Rename file?"
 #~ msgstr "Preimenuj datoteku?"

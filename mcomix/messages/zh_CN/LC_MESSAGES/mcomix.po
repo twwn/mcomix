@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -719,13 +719,9 @@ msgstr "最后一页"
 msgid "Go to page"
 msgstr "跳转至指定页"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "后退"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "前进"
 
@@ -2553,6 +2549,9 @@ msgstr "复制(_P)"
 msgid "_Copy page"
 msgstr "复制页面(_P)"
 
+msgid "Ope_n containing folder"
+msgstr "打开所在目录(_N)"
+
 msgid "Save rotation to _file"
 msgstr "将旋转保存到文件(_S)"
 
@@ -2613,6 +2612,16 @@ msgstr "随机书籍(_K)"
 msgid "_Go to page…"
 msgstr "跳至第几页(_G)…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "后退(_C)"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "前进(_W)"
+
 msgid "Re_fresh"
 msgstr "刷新(_F)"
 
@@ -2621,6 +2630,12 @@ msgstr "下一本书(_B)"
 
 msgid "Previous b_ook"
 msgstr "上一本书(_O)"
+
+msgid "Ne_xt folder"
+msgstr "下一个目录(_X)"
+
+msgid "Pre_vious folder"
+msgstr "上一个目录(_V)"
 
 msgid "Zoom _in"
 msgstr "放大(_I)"
@@ -2632,6 +2647,9 @@ msgstr "缩小(_O)"
 
 msgid "_Normal size"
 msgstr "正常大小(_N)"
+
+msgid "Leave _fullscreen"
+msgstr "退出全屏模式(_D)"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -2703,8 +2721,8 @@ msgstr "查看(_V)"
 msgid "_Image"
 msgstr "图像(_I)"
 
-msgid "Free up space"
-msgstr "释放空间"
+msgid "Free _up space"
+msgstr "释放空间(_U)"
 
 msgid "_Help"
 msgstr "帮助(_H)"
@@ -2715,11 +2733,11 @@ msgstr "手册(_M)"
 msgid "_Auto-rotate image"
 msgstr "自动旋转图像(_A)"
 
-msgid "…when width exceeds height"
-msgstr "…当宽度大于高度时"
+msgid "…when _width exceeds height"
+msgstr "…当宽度大于高度时(_W)"
 
-msgid "…when height exceeds width"
-msgstr "…当高度大于宽度时"
+msgid "…when _height exceeds width"
+msgstr "…当高度大于宽度时(_H)"
 
 msgid "_Fullscreen"
 msgstr "全屏(_F)"
@@ -2729,6 +2747,15 @@ msgstr "双页模式(_D)"
 
 msgid "_Title page alone"
 msgstr "第一页单独显示(_T)"
+
+msgid "S_kip this page"
+msgstr "跳过此页(_C)"
+
+msgid "_Show this page alone"
+msgstr "单独显示此页(_B)"
+
+msgid "Cover in the _library"
+msgstr "收藏库中的封面(_L)"
 
 msgid "_Toolbar"
 msgstr "工具栏(_T)"
@@ -2754,6 +2781,9 @@ msgstr "漫画模式(_M)"
 msgid "_Continuous mode"
 msgstr "连续模式(_N)"
 
+msgid "_Invert smart scroll"
+msgstr "反向智能滚动(_I)"
+
 msgid "_Shuffle books"
 msgstr "打乱书籍顺序(_S)"
 
@@ -2768,6 +2798,12 @@ msgstr "幻灯片放映(_C)"
 
 msgid "Magnifying _lens"
 msgstr "放大镜(_G)"
+
+msgid "_Stretch small images"
+msgstr "伸展小图片(_S)"
+
+msgid "Crop _borders"
+msgstr "裁剪边缘(_B)"
 
 msgid "_Best fit mode"
 msgstr "最佳适应模式(_B)"
@@ -3186,6 +3222,9 @@ msgstr "收藏库书籍"
 
 msgid "Remove"
 msgstr "删除"
+
+msgid "Free up space"
+msgstr "释放空间"
 
 msgid "Full path"
 msgstr "完整路径"
@@ -3632,6 +3671,12 @@ msgstr "包含(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次显示收藏库时查找新书(_L)"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…当宽度大于高度时"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…当高度大于宽度时"
 
 #~ msgid "Rename file?"
 #~ msgstr "重命名文件？"

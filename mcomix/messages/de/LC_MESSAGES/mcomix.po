@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -751,13 +751,9 @@ msgstr "Letzte Seite"
 msgid "Go to page"
 msgstr "Gehe zu Seite"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Zurück"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Vor"
 
@@ -2710,6 +2706,9 @@ msgstr "Ko_pieren"
 msgid "_Copy page"
 msgstr "Seite ko_pieren"
 
+msgid "Ope_n containing folder"
+msgstr "_Enthaltendes Verzeichnis öffnen"
+
 msgid "Save rotation to _file"
 msgstr "Drehung in _Datei speichern"
 
@@ -2770,6 +2769,16 @@ msgstr "Zu_fälliges Buch"
 msgid "_Go to page…"
 msgstr "_Gehe zu Seite…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "Zur_ück"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "V_or"
+
 msgid "Re_fresh"
 msgstr "_Aktualisieren"
 
@@ -2779,6 +2788,12 @@ msgstr "Nächstes _Buch"
 msgid "Previous b_ook"
 msgstr "Vorheriges B_uch"
 
+msgid "Ne_xt folder"
+msgstr "N_ächstes Verzeichnis"
+
+msgid "Pre_vious folder"
+msgstr "Vor_heriges Verzeichnis"
+
 msgid "Zoom _in"
 msgstr "_Heranzoomen"
 
@@ -2787,6 +2802,9 @@ msgstr "_Wegzoomen"
 
 msgid "_Normal size"
 msgstr "_Normale Größe"
+
+msgid "Leave _fullscreen"
+msgstr "V_ollbild verlassen"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -2858,8 +2876,8 @@ msgstr "Ansic_ht"
 msgid "_Image"
 msgstr "_Bild"
 
-msgid "Free up space"
-msgstr "Platz schaffen"
+msgid "Free _up space"
+msgstr "_Platz schaffen"
 
 msgid "_Help"
 msgstr "Hi_lfe"
@@ -2870,11 +2888,11 @@ msgstr "_Handbuch"
 msgid "_Auto-rotate image"
 msgstr "_Automatisch rotieren"
 
-msgid "…when width exceeds height"
-msgstr "…wenn Breite Höhe übersteigt"
+msgid "…when _width exceeds height"
+msgstr "…_wenn Breite Höhe übersteigt"
 
-msgid "…when height exceeds width"
-msgstr "…wenn Höhe Breite übersteigt"
+msgid "…when _height exceeds width"
+msgstr "…wenn _Höhe Breite übersteigt"
 
 msgid "_Fullscreen"
 msgstr "_Vollbild"
@@ -2884,6 +2902,15 @@ msgstr "_Doppelseitiger Modus"
 
 msgid "_Title page alone"
 msgstr "_Titelblatt allein"
+
+msgid "S_kip this page"
+msgstr "Diese Seite _überspringen"
+
+msgid "_Show this page alone"
+msgstr "Diese Seite _einzeln zeigen"
+
+msgid "Cover in the _library"
+msgstr "Deckblatt _in der Bibliothek"
 
 msgid "_Toolbar"
 msgstr "_Werkzeugleiste"
@@ -2909,6 +2936,9 @@ msgstr "_Manga-Modus"
 msgid "_Continuous mode"
 msgstr "_Fortlaufender Modus"
 
+msgid "_Invert smart scroll"
+msgstr "_Intelligentes Rollen umkehren"
+
 msgid "_Shuffle books"
 msgstr "Bücher _mischen"
 
@@ -2923,6 +2953,12 @@ msgstr "D_iaschau"
 
 msgid "Magnifying _lens"
 msgstr "_Lupe"
+
+msgid "_Stretch small images"
+msgstr "_Kleine Bilder strecken"
+
+msgid "Crop _borders"
+msgstr "_Ränder abschneiden"
 
 msgid "_Best fit mode"
 msgstr "Am besten _passender Modus"
@@ -3374,6 +3410,9 @@ msgstr "Bücher in Bibliothek"
 
 msgid "Remove"
 msgstr "Entfernen"
+
+msgid "Free up space"
+msgstr "Platz schaffen"
 
 msgid "Full path"
 msgstr "Voller Pfad"
@@ -3869,6 +3908,12 @@ msgstr "Ein_beziehen"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Neue Bücher suchen, wenn die Bibliothek zum ersten Mal angezeigt wird"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…wenn Breite Höhe übersteigt"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…wenn Höhe Breite übersteigt"
 
 #~ msgid "Rename file?"
 #~ msgstr "Datei umbenennen?"

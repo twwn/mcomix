@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -870,13 +870,9 @@ msgstr "Sista sidan"
 msgid "Go to page"
 msgstr "Gå till sida"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Bakåt"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Framåt"
 
@@ -3034,6 +3030,9 @@ msgstr "Kopi_era"
 msgid "_Copy page"
 msgstr "Kopi_era sidan"
 
+msgid "Ope_n containing folder"
+msgstr "Öpp_na innehållande katalog"
+
 msgid "Save rotation to _file"
 msgstr "Spara rotatio_nen i filen"
 
@@ -3102,6 +3101,16 @@ msgstr "Slu_mpmässig bok"
 msgid "_Go to page…"
 msgstr "_Gå till sida…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "Ba_kåt"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "Fram_åt"
+
 msgid "Re_fresh"
 msgstr "_Uppdatera"
 
@@ -3110,6 +3119,12 @@ msgstr "Nästa _bok"
 
 msgid "Previous b_ook"
 msgstr "Föregående b_ok"
+
+msgid "Ne_xt folder"
+msgstr "N_ästa katalog"
+
+msgid "Pre_vious folder"
+msgstr "För_egående katalog"
 
 msgid "Zoom _in"
 msgstr "Zooma _in"
@@ -3121,6 +3136,9 @@ msgstr "Zooma _ut"
 
 msgid "_Normal size"
 msgstr "_Normal storlek"
+
+msgid "Leave _fullscreen"
+msgstr "Av_sluta fullskärm"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -3215,8 +3233,8 @@ msgstr "_Visa"
 msgid "_Image"
 msgstr "B_ild"
 
-msgid "Free up space"
-msgstr "Frigör utrymme"
+msgid "Free _up space"
+msgstr "Fri_gör utrymme"
 
 #
 # File: src/ui.py, line: 70
@@ -3229,11 +3247,11 @@ msgstr "_Handbok"
 msgid "_Auto-rotate image"
 msgstr "_Automatisk rotera bild"
 
-msgid "…when width exceeds height"
-msgstr "… när bredden överstiger höjden"
+msgid "…when _width exceeds height"
+msgstr "… _när bredden överstiger höjden"
 
-msgid "…when height exceeds width"
-msgstr "… när höjden överstiger bredden"
+msgid "…when _height exceeds width"
+msgstr "… när _höjden överstiger bredden"
 
 #
 # File: src/ui.py, line: 75
@@ -3247,6 +3265,15 @@ msgstr "_Dubbelsidesläge"
 
 msgid "_Title page alone"
 msgstr "Titelsida _ensam"
+
+msgid "S_kip this page"
+msgstr "_Hoppa över den här sidan"
+
+msgid "_Show this page alone"
+msgstr "_Visa den här sidan ensam"
+
+msgid "Cover in the _library"
+msgstr "_Omslag i biblioteket"
 
 #
 # File: src/ui.py, line: 79
@@ -3286,6 +3313,9 @@ msgstr "_Mangaläge"
 msgid "_Continuous mode"
 msgstr "_Kontinuerligt läge"
 
+msgid "_Invert smart scroll"
+msgstr "_Vänd smart rullning"
+
 msgid "_Shuffle books"
 msgstr "Bl_anda böcker"
 
@@ -3304,6 +3334,12 @@ msgstr "Bild_spel"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "Förstorings_glas"
+
+msgid "_Stretch small images"
+msgstr "Sträck _ut små bilder"
+
+msgid "Crop _borders"
+msgstr "_Beskär kanter"
 
 #
 # File: src/ui.py, line: 101
@@ -3786,6 +3822,9 @@ msgstr "Biblioteksböcker"
 
 msgid "Remove"
 msgstr "Ta bort"
+
+msgid "Free up space"
+msgstr "Frigör utrymme"
 
 msgid "Full path"
 msgstr "Fullständig sökväg"
@@ -4299,6 +4338,12 @@ msgstr "_Inkludera"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hitta nya böcker första gången biblioteket visas"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "… när bredden överstiger höjden"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "… när höjden överstiger bredden"
 
 #~ msgid "Rename file?"
 #~ msgstr "Döp om filen?"

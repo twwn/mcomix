@@ -645,7 +645,7 @@ class MainUI:
                    window.file_actions.delete),
             _Entry('delete_permanently', 'edit-delete', _('Delete permanently'),
                    window.file_actions.delete_permanently),
-            _Entry('open_containing_folder', 'folder-open', _('Open containing folder'),
+            _Entry('open_containing_folder', 'folder-open', _('Ope_n containing folder'),
                    window.file_actions.open_containing_folder),
             _Entry('open_containing_folder_popup', 'folder-open', _('Open containing folder'),
                    window.file_actions.open_popup_containing_folder),
@@ -687,20 +687,20 @@ class MainUI:
             _Entry('go_to', 'go-jump-symbolic', _('_Go to page…'), window.page_select),
             # TRANSLATORS: Go back to the page a jump (Home, End, Go to
             # page, a thumbnail, a bookmark) left, as a browser goes back.
-            _Entry('go_back', 'go-previous-symbolic', _('Back'), window.go_back),
+            _Entry('go_back', 'go-previous-symbolic', _('Ba_ck'), window.go_back),
             # TRANSLATORS: Go again to the page "Back" left, as a browser
             # goes forward.
-            _Entry('go_forward', 'go-next-symbolic', _('Forward'), window.go_forward),
+            _Entry('go_forward', 'go-next-symbolic', _('For_ward'), window.go_forward),
             _Entry('refresh_archive', 'view-refresh', _('Re_fresh'),
                    window.filehandler.refresh_file),
             _Entry('next_archive', 'media-skip-forward-symbolic', _('Next _book'), window.filehandler.next_archive),
             _Entry('previous_archive', 'media-skip-backward-symbolic', _('Previous b_ook'), window.filehandler.previous_archive),
-            _Entry('next_directory', 'edit-redo', _('Next folder'), window.filehandler.open_next_directory),
-            _Entry('previous_directory', 'edit-undo', _('Previous folder'), window.filehandler.open_previous_directory),
+            _Entry('next_directory', 'edit-redo', _('Ne_xt folder'), window.filehandler.open_next_directory),
+            _Entry('previous_directory', 'edit-undo', _('Pre_vious folder'), window.filehandler.open_previous_directory),
             _Entry('zoom_in', 'zoom-in', _('Zoom _in'), window.manual_zoom_in),
             _Entry('zoom_out', 'zoom-out', _('Zoom _out'), window.manual_zoom_out),
             _Entry('zoom_original', 'zoom-original', _('_Normal size'), window.manual_zoom_original),
-            _Entry('leave_fullscreen', 'view-restore-symbolic', _('Leave fullscreen'),
+            _Entry('leave_fullscreen', 'view-restore-symbolic', _('Leave _fullscreen'),
                    _action_lambda(self._leave_fullscreen)),
             # TRANSLATORS: Closes the open book.  A dialog's Close button,
             # which closes the dialog, is the "_Close" without a context.
@@ -742,29 +742,33 @@ class MainUI:
             # The top level of the right-click menu has no letter left
             # for it in several languages, as for the items without one
             # above it.
+            # Image, Page and Open containing folder have no letter in
+            # the right-click menu: twenty items leave none free for
+            # them in English (Page: P, A, G and E are taken) or in
+            # several catalogues (Image in pl and gl, the folder in ca,
+            # de, es, fr, gl, id and it).
             _Entry('menu_image_popup', 'mcomix-transform', _('Image')),
-            # Without a letter, as Image: P is Preferences' there.
             _Entry('menu_page_popup', None, _('Page')),
-            # As the library's cover menu has it, which keeps the access
-            # keys of its entries clear of the File menu's.
-            _Entry('menu_free_space', None, _('Free up space')),
+            # A msgid of its own: the library's covers' menu has "Free up
+            # space" too, among keys that leave no letter free for it.
+            _Entry('menu_free_space', None, _('Free _up space')),
             _Entry('menu_help', None, _('_Help')),
             _Entry('manual', 'help-browser', _('_Manual'),
                    _action_lambda(self._open_manual)),
             _Entry('menu_autorotate', None, _('_Auto-rotate image')),
-            _Entry('menu_autorotate_width', None, _('…when width exceeds height')),
-            _Entry('menu_autorotate_height', None, _('…when height exceeds width')),
+            _Entry('menu_autorotate_width', None, _('…when _width exceeds height')),
+            _Entry('menu_autorotate_height', None, _('…when _height exceeds width')),
             _Entry('expander', None, None, None)])
 
         self._actions.add_toggle([
             _Entry('fullscreen', 'view-fullscreen-symbolic', _('_Fullscreen'), window.change_fullscreen),
             _Entry('double_page', 'view-dual-symbolic', _('_Double page mode'), window.change_double_page),
             _Entry('title_page_alone', None, _('_Title page alone'), window.change_title_page_alone),
-            _Entry('skip_page_popup', None, _('Skip this page'),
+            _Entry('skip_page_popup', None, _('S_kip this page'),
                    window.change_skip_page),
-            _Entry('page_alone_popup', None, _('Show this page alone'),
+            _Entry('page_alone_popup', None, _('_Show this page alone'),
                    window.change_page_alone),
-            _Entry('library_cover_popup', None, _('Cover in the library'),
+            _Entry('library_cover_popup', None, _('Cover in the _library'),
                    window.change_library_cover),
             _Entry('toolbar', None, _('_Toolbar'), window.change_toolbar_visibility),
             _Entry('menubar', None, _('_Menubar'), window.change_menubar_visibility),
@@ -774,7 +778,7 @@ class MainUI:
             _Entry('hide_all', None, _('H_ide all'), window.change_hide_all),
             _Entry('manga_mode', 'view-mirror-symbolic', _('_Manga mode'), window.change_manga_mode),
             _Entry('continuous_mode', 'view-continuous-symbolic', _('_Continuous mode'), window.change_continuous_mode),
-            _Entry('invert_scroll', 'edit-undo', _('Invert smart scroll'), window.change_invert_scroll),
+            _Entry('invert_scroll', 'edit-undo', _('_Invert smart scroll'), window.change_invert_scroll),
             _Entry('shuffle_books', None, _('_Shuffle books'),
                    window.change_shuffle_books),
             _Entry('library_order', None, _('Books in library o_rder'),
@@ -783,9 +787,9 @@ class MainUI:
                    window.change_keep_transformation),
             _Entry('slideshow', 'media-playback-start-symbolic', _('Slid_eshow'), window.slideshow.toggle),
             _Entry('lens', 'mcomix-lens-symbolic', _('Magnifying _lens'), window.lens.toggle),
-            _Entry('stretch', None, _('Stretch small images'),
+            _Entry('stretch', None, _('_Stretch small images'),
                    window.change_stretch),
-            _Entry('crop_borders', None, _('Crop borders'),
+            _Entry('crop_borders', None, _('Crop _borders'),
                    window.change_crop_borders),
             _Entry('invert_color', None, _('_Invert image colours'), window.change_invert_color)])
 

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -841,13 +841,9 @@ msgstr "Τελευταία σελίδα"
 msgid "Go to page"
 msgstr "Μετάβαση σε σελίδα"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Πίσω"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Μπροστά"
 
@@ -2992,6 +2988,9 @@ msgstr "_Αντιγραφή"
 msgid "_Copy page"
 msgstr "_Αντιγραφή σελίδας"
 
+msgid "Ope_n containing folder"
+msgstr "Ά_νοιγμα του καταλόγου που το περιέχει"
+
 msgid "Save rotation to _file"
 msgstr "Αποθήκευση περ_ιστροφής στο αρχείο"
 
@@ -3061,6 +3060,16 @@ msgstr "Τυ_χαίο βιβλίο"
 msgid "_Go to page…"
 msgstr "_Μετάβαση σε σελίδα…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "Π_ίσω"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "Μπρ_οστά"
+
 msgid "Re_fresh"
 msgstr "_Ανανέωση"
 
@@ -3069,6 +3078,12 @@ msgstr "Επόμενο _βιβλίο"
 
 msgid "Previous b_ook"
 msgstr "Προηγούμενο β_ιβλίο"
+
+msgid "Ne_xt folder"
+msgstr "Επόμενος _κατάλογος"
+
+msgid "Pre_vious folder"
+msgstr "Προ_ηγούμενος κατάλογος"
 
 msgid "Zoom _in"
 msgstr "Μεγέ_θυνση"
@@ -3080,6 +3095,9 @@ msgstr "Σμίκρ_υνση"
 
 msgid "_Normal size"
 msgstr "Κανο_νικό μέγεθος"
+
+msgid "Leave _fullscreen"
+msgstr "Έξοδος _από την πλήρη οθόνη"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -3170,8 +3188,8 @@ msgstr "_Προβολή"
 msgid "_Image"
 msgstr "Ει_κόνα"
 
-msgid "Free up space"
-msgstr "Απελευθέρωση χώρου"
+msgid "Free _up space"
+msgstr "Α_πελευθέρωση χώρου"
 
 #
 # File: src/ui.py, line: 70
@@ -3185,11 +3203,11 @@ msgstr "Ε_γχειρίδιο"
 msgid "_Auto-rotate image"
 msgstr "_Αυτόματη περιστροφή εικόνας"
 
-msgid "…when width exceeds height"
-msgstr "…όταν το πλάτος ξεπερνά το ύψος"
+msgid "…when _width exceeds height"
+msgstr "…_όταν το πλάτος ξεπερνά το ύψος"
 
-msgid "…when height exceeds width"
-msgstr "…όταν το ύψος ξεπερνά το πλάτος"
+msgid "…when _height exceeds width"
+msgstr "…όταν _το ύψος ξεπερνά το πλάτος"
 
 #
 # File: src/ui.py, line: 75
@@ -3203,6 +3221,15 @@ msgstr "Προβολή _διπλής σελίδας"
 
 msgid "_Title page alone"
 msgstr "Σελίδα _τίτλου μόνη"
+
+msgid "S_kip this page"
+msgstr "_Παράλειψη αυτής της σελίδας"
+
+msgid "_Show this page alone"
+msgstr "_Εμφάνιση αυτής της σελίδας μόνης"
+
+msgid "Cover in the _library"
+msgstr "Εξώφυλλο _στη βιβλιοθήκη"
 
 #
 # File: src/ui.py, line: 79
@@ -3242,6 +3269,9 @@ msgstr "Προβολή _Magna"
 msgid "_Continuous mode"
 msgstr "_Συνεχής προβολή"
 
+msgid "_Invert smart scroll"
+msgstr "Αντιστροφή _έξυπνης κύλισης"
+
 msgid "_Shuffle books"
 msgstr "_Ανακάτεμα βιβλίων"
 
@@ -3260,6 +3290,12 @@ msgstr "Προβολή _εναλλαγής εικόνων"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "Μεγενθυτικοί _φακοί"
+
+msgid "_Stretch small images"
+msgstr "Τέντωμα _μικρών εικόνων"
+
+msgid "Crop _borders"
+msgstr "Πε_ρικοπή περιθωρίων"
 
 #
 # File: src/ui.py, line: 101
@@ -3739,6 +3775,9 @@ msgstr "Βιβλία της βιβλιοθήκης"
 
 msgid "Remove"
 msgstr "Αφαίρεση"
+
+msgid "Free up space"
+msgstr "Απελευθέρωση χώρου"
 
 msgid "Full path"
 msgstr "Πλήρης διαδρομή"
@@ -4258,6 +4297,12 @@ msgstr "Συ_μπερίληψη"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…όταν το πλάτος ξεπερνά το ύψος"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…όταν το ύψος ξεπερνά το πλάτος"
 
 #~ msgid "Rename file?"
 #~ msgstr "Μετονομασία αρχείου;"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -742,13 +742,9 @@ msgstr "Paskutinis puslapis"
 msgid "Go to page"
 msgstr "Eiti į puslapį"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Atgal"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Pirmyn"
 
@@ -2669,6 +2665,9 @@ msgstr "Kopij_uoti"
 msgid "_Copy page"
 msgstr "Kopij_uoti puslapį"
 
+msgid "Ope_n containing folder"
+msgstr "Atverti talpinant_į aplanką"
+
 msgid "Save rotation to _file"
 msgstr "Įrašyti pasukimą į _failą"
 
@@ -2729,6 +2728,16 @@ msgstr "Atsitiktinė kn_yga"
 msgid "_Go to page…"
 msgstr "_Eiti į puslapį…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "At_gal"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "Pi_rmyn"
+
 msgid "Re_fresh"
 msgstr "Atna_ujinti"
 
@@ -2738,6 +2747,12 @@ msgstr "K_ita knyga"
 msgid "Previous b_ook"
 msgstr "Ank_stesnė knyga"
 
+msgid "Ne_xt folder"
+msgstr "Kita _direktorija"
+
+msgid "Pre_vious folder"
+msgstr "B_uvusi direktorija"
+
 msgid "Zoom _in"
 msgstr "Pri_artinti"
 
@@ -2746,6 +2761,9 @@ msgstr "Ati_tolinti"
 
 msgid "_Normal size"
 msgstr "_Normalus dydis"
+
+msgid "Leave _fullscreen"
+msgstr "_Išeiti iš viso ekrano"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -2817,8 +2835,8 @@ msgstr "_Rodymas"
 msgid "_Image"
 msgstr "_Paveikslėlis"
 
-msgid "Free up space"
-msgstr "Atlaisvinti vietos"
+msgid "Free _up space"
+msgstr "At_laisvinti vietos"
 
 msgid "_Help"
 msgstr "Ž_inynas"
@@ -2829,11 +2847,11 @@ msgstr "_Vadovas"
 msgid "_Auto-rotate image"
 msgstr "_Automatiškai pasukti paveikslėlį"
 
-msgid "…when width exceeds height"
-msgstr "…kai plotis viršija aukštį"
+msgid "…when _width exceeds height"
+msgstr "…_kai plotis viršija aukštį"
 
-msgid "…when height exceeds width"
-msgstr "…kai aukštis viršija plotį"
+msgid "…when _height exceeds width"
+msgstr "…kai _aukštis viršija plotį"
 
 msgid "_Fullscreen"
 msgstr "Pilnas e_kranas"
@@ -2843,6 +2861,15 @@ msgstr "_Dviejų puslapių veiksena"
 
 msgid "_Title page alone"
 msgstr "Antraštinis _puslapis atskirai"
+
+msgid "S_kip this page"
+msgstr "_Praleisti šį puslapį"
+
+msgid "_Show this page alone"
+msgstr "_Rodyti šį puslapį atskirai"
+
+msgid "Cover in the _library"
+msgstr "_Viršelis bibliotekoje"
 
 msgid "_Toolbar"
 msgstr "Į_rankių juosta"
@@ -2868,6 +2895,9 @@ msgstr "_Mangos veiksena"
 msgid "_Continuous mode"
 msgstr "_Ištisinė veiksena"
 
+msgid "_Invert smart scroll"
+msgstr "Sumanaus s_linkimo apvertimas"
+
 msgid "_Shuffle books"
 msgstr "_Maišyti knygas"
 
@@ -2882,6 +2912,12 @@ msgstr "_Skaidrių rodymas"
 
 msgid "Magnifying _lens"
 msgstr "Didinamasis stik_las"
+
+msgid "_Stretch small images"
+msgstr "Ma_žų paveikslėlių ištempimas"
+
+msgid "Crop _borders"
+msgstr "Pa_raščių apkirpimas"
 
 msgid "_Best fit mode"
 msgstr "_Geriausio talpinimo veiksena"
@@ -3331,6 +3367,9 @@ msgstr "Bibliotekos knygos"
 
 msgid "Remove"
 msgstr "Pašalinti"
+
+msgid "Free up space"
+msgstr "Atlaisvinti vietos"
 
 msgid "Full path"
 msgstr "Pilnas kelias"
@@ -3828,6 +3867,12 @@ msgstr "Įt_raukti"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Ieškoti naujų _knygų pirmą kartą parodžius biblioteką"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…kai plotis viršija aukštį"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…kai aukštis viršija plotį"
 
 #~ msgid "Rename file?"
 #~ msgstr "Pervadinti failą?"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -711,13 +711,9 @@ msgstr "마지막 페이지"
 msgid "Go to page"
 msgstr "특정 페이지 바로가기"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "뒤로"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "앞으로"
 
@@ -2605,6 +2601,9 @@ msgstr "복사(_P)"
 msgid "_Copy page"
 msgstr "쪽 복사(_P)"
 
+msgid "Ope_n containing folder"
+msgstr "포함하는 디렉토리 열기(_N)"
+
 msgid "Save rotation to _file"
 msgstr "회전을 파일에 저장(_S)"
 
@@ -2665,6 +2664,16 @@ msgstr "임의의 책(_K)"
 msgid "_Go to page…"
 msgstr "특정 페이지 바로가기…(_G)"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "뒤로(_C)"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "앞으로(_W)"
+
 msgid "Re_fresh"
 msgstr "새로고침(_F)"
 
@@ -2674,6 +2683,12 @@ msgstr "다음 책(_B)"
 msgid "Previous b_ook"
 msgstr "이전 책(_O)"
 
+msgid "Ne_xt folder"
+msgstr "다음 디렉토리(_X)"
+
+msgid "Pre_vious folder"
+msgstr "이전 디렉토리(_V)"
+
 msgid "Zoom _in"
 msgstr "확대(_I)"
 
@@ -2682,6 +2697,9 @@ msgstr "축소(_O)"
 
 msgid "_Normal size"
 msgstr "원래 크기(_N)"
+
+msgid "Leave _fullscreen"
+msgstr "전체화면에서 나가기(_D)"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -2753,8 +2771,8 @@ msgstr "보기(_V)"
 msgid "_Image"
 msgstr "이미지(_I)"
 
-msgid "Free up space"
-msgstr "공간 확보"
+msgid "Free _up space"
+msgstr "공간 확보(_U)"
 
 msgid "_Help"
 msgstr "도움말(_H)"
@@ -2765,11 +2783,11 @@ msgstr "설명서(_M)"
 msgid "_Auto-rotate image"
 msgstr "이미지 자동 회전(_A)"
 
-msgid "…when width exceeds height"
-msgstr "…가로가 세로보다 길 경우"
+msgid "…when _width exceeds height"
+msgstr "…가로가 세로보다 길 경우(_W)"
 
-msgid "…when height exceeds width"
-msgstr "…세로가 가로보다 길 경우"
+msgid "…when _height exceeds width"
+msgstr "…세로가 가로보다 길 경우(_H)"
 
 msgid "_Fullscreen"
 msgstr "전체화면(_F)"
@@ -2779,6 +2797,15 @@ msgstr "단면/양면 보기(_D)"
 
 msgid "_Title page alone"
 msgstr "타이틀 페이지 단독 표시(_T)"
+
+msgid "S_kip this page"
+msgstr "이 페이지 건너뛰기(_C)"
+
+msgid "_Show this page alone"
+msgstr "이 페이지만 따로 표시(_B)"
+
+msgid "Cover in the _library"
+msgstr "라이브러리의 커버(_L)"
 
 msgid "_Toolbar"
 msgstr "도구 모음(_T)"
@@ -2804,6 +2831,9 @@ msgstr "일본만화 페이지순 보기(_M)"
 msgid "_Continuous mode"
 msgstr "연속 보기(_I)"
 
+msgid "_Invert smart scroll"
+msgstr "스마트 스크롤 방향 뒤집기(_I)"
+
 msgid "_Shuffle books"
 msgstr "책 섞기(_S)"
 
@@ -2818,6 +2848,12 @@ msgstr "슬라이드쇼(_C)"
 
 msgid "Magnifying _lens"
 msgstr "돋보기(_L)"
+
+msgid "_Stretch small images"
+msgstr "작은 이미지 늘려서 표시(_S)"
+
+msgid "Crop _borders"
+msgstr "여백 자르기(_B)"
 
 msgid "_Best fit mode"
 msgstr "최적 맞춤(_B)"
@@ -3242,6 +3278,9 @@ msgstr "라이브러리 북"
 
 msgid "Remove"
 msgstr "제거"
+
+msgid "Free up space"
+msgstr "공간 확보"
 
 msgid "Full path"
 msgstr "전체 경로"
@@ -3698,6 +3737,12 @@ msgstr "포함(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…가로가 세로보다 길 경우"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…세로가 가로보다 길 경우"
 
 #~ msgid "Rename file?"
 #~ msgstr "파일 이름을 변경하시겠습니까?"

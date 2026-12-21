@@ -340,6 +340,34 @@ class MnemonicTest(MComixTest):
             return None
         return label[underscore + 1].upper()
 
+    #: The window's menu items that go without an access key, by menu:
+    #: in File, only N and Y are free for Delete permanently, and N is
+    #: Open containing folder's; in the right-click menu, Page has none
+    #: of P, A, G and E free in English, and Image and Open containing
+    #: folder none in several catalogues.
+    WITHOUT_KEY = {
+        'menu_file': {'Delete permanently'},
+        'right-click': {'Page', 'Image', 'Open containing folder'},
+    }
+
+    def test_the_window_s_menu_items_each_have_an_access_key(self):
+        """Twenty items of the menu bar and the right-click menu had
+        none, among items that had one: Back, Forward, Crop borders,
+        Skip this page and others."""
+        menus = {}
+        for layout, title in ((ui._MENUBAR, 'menu bar'),
+                              (ui._POPUP, 'right-click')):
+            for name, in_menu in self._menus(layout, self._label_msgids(),
+                                             title):
+                menus.setdefault(name, set()).update(
+                    msgid[1] if isinstance(msgid, tuple) else msgid
+                    for msgid in in_menu)
+        for name, labels in menus.items():
+            with self.subTest(name):
+                self.assertEqual(
+                    set(), {label for label in labels if '_' not in label}
+                    - self.WITHOUT_KEY.get(name, set()))
+
     def test_the_menus_are_read_from_the_source(self):
         """The reading above finds menus at all, so that a change to how
         ui.py is written cannot quietly turn the test below into one

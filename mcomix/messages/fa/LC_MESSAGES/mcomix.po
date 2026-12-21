@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -832,13 +832,9 @@ msgstr "آخرین صفحه"
 msgid "Go to page"
 msgstr "رفتن به صفحه"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "عقب"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "جلو"
 
@@ -2931,6 +2927,9 @@ msgstr "_رونوشت"
 msgid "_Copy page"
 msgstr "ر_ونوشت صفحه"
 
+msgid "Ope_n containing folder"
+msgstr "گشودن _شاخهٔ دربرگیرنده"
+
 msgid "Save rotation to _file"
 msgstr "ذخیرهٔ چرخش در _پرونده"
 
@@ -3000,6 +2999,16 @@ msgstr "کتاب ت_صادفی"
 msgid "_Go to page…"
 msgstr "_رفتن به صفحه…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "_عقب"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "_جلو"
+
 msgid "Re_fresh"
 msgstr "نوسا_زی"
 
@@ -3008,6 +3017,12 @@ msgstr "_کتاب بعدی"
 
 msgid "Previous b_ook"
 msgstr "کتاب _پیشین"
+
+msgid "Ne_xt folder"
+msgstr "شاخ_هٔ بعدی"
+
+msgid "Pre_vious folder"
+msgstr "_شاخهٔ پیشین"
 
 msgid "Zoom _in"
 msgstr "_بزرگنمایی"
@@ -3019,6 +3034,9 @@ msgstr "_کوچک نمایی"
 
 msgid "_Normal size"
 msgstr "اندازهٔ _عادی"
+
+msgid "Leave _fullscreen"
+msgstr "خروج از تمام‌_صفحه"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -3108,8 +3126,8 @@ msgstr "_نما"
 msgid "_Image"
 msgstr "_تصویر"
 
-msgid "Free up space"
-msgstr "آزاد کردن فضا"
+msgid "Free _up space"
+msgstr "_آزاد کردن فضا"
 
 #
 # File: src/ui.py, line: 70
@@ -3123,11 +3141,11 @@ msgstr "_راهنمای برنامه"
 msgid "_Auto-rotate image"
 msgstr "چرخش _خودکار تصویر"
 
-msgid "…when width exceeds height"
-msgstr "…وقتی پهنا از بلندا بیشتر باشد"
+msgid "…when _width exceeds height"
+msgstr "…_وقتی پهنا از بلندا بیشتر باشد"
 
-msgid "…when height exceeds width"
-msgstr "…وقتی بلندا از پهنا بیشتر باشد"
+msgid "…when _height exceeds width"
+msgstr "…وقتی _بلندا از پهنا بیشتر باشد"
 
 #
 # File: src/ui.py, line: 75
@@ -3141,6 +3159,15 @@ msgstr "حالت _دو صفحه‌ای"
 
 msgid "_Title page alone"
 msgstr "صفحهٔ عنوان _جدا"
+
+msgid "S_kip this page"
+msgstr "پرش _از این صفحه"
+
+msgid "_Show this page alone"
+msgstr "_نمایش این صفحه به‌تنهایی"
+
+msgid "Cover in the _library"
+msgstr "_جلد در کتاب‌خانه"
 
 #
 # File: src/ui.py, line: 79
@@ -3180,6 +3207,9 @@ msgstr "حالت _ژاپنی"
 msgid "_Continuous mode"
 msgstr "_حالت پیوسته"
 
+msgid "_Invert smart scroll"
+msgstr "_وارونگی لغزش هوشمند"
+
 msgid "_Shuffle books"
 msgstr "_ترتیب تصادفی کتاب‌ها"
 
@@ -3198,6 +3228,12 @@ msgstr "_نمایش اسلایدی"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "_عدسی بزرگ‌نما"
+
+msgid "_Stretch small images"
+msgstr "_کشیدن تصاویر کوچک"
+
+msgid "Crop _borders"
+msgstr "_بریدن حاشیه‌ها"
 
 #
 # File: src/ui.py, line: 101
@@ -3658,6 +3694,9 @@ msgstr "کتاب‌های کتاب‌خانه"
 
 msgid "Remove"
 msgstr "برداشتن"
+
+msgid "Free up space"
+msgstr "آزاد کردن فضا"
 
 msgid "Full path"
 msgstr "مسیر کامل"
@@ -4166,6 +4205,12 @@ msgstr "شامل _کردن"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نمایش کتاب‌خانه"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…وقتی پهنا از بلندا بیشتر باشد"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…وقتی بلندا از پهنا بیشتر باشد"
 
 #~ msgid "Rename file?"
 #~ msgstr "نام پرونده تغییر کند؟"

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -848,13 +848,9 @@ msgstr "Última página"
 msgid "Go to page"
 msgstr "Ir a la página"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Atrás"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Adelante"
 
@@ -3035,6 +3031,9 @@ msgstr "Co_piar"
 msgid "_Copy page"
 msgstr "Co_piar página"
 
+msgid "Ope_n containing folder"
+msgstr "Abrir la carpeta co_ntenedora"
+
 msgid "Save rotation to _file"
 msgstr "Guardar la rotación en el _fichero"
 
@@ -3103,6 +3102,16 @@ msgstr "Libro aleat_orio"
 msgid "_Go to page…"
 msgstr "_Ir a la página…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "A_trás"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "A_delante"
+
 msgid "Re_fresh"
 msgstr "Re_frescar"
 
@@ -3111,6 +3120,12 @@ msgstr "Si_guiente libro"
 
 msgid "Previous b_ook"
 msgstr "A_nterior libro"
+
+msgid "Ne_xt folder"
+msgstr "Ca_rpeta siguiente"
+
+msgid "Pre_vious folder"
+msgstr "_Carpeta anterior"
 
 msgid "Zoom _in"
 msgstr "_Aumentar zoom"
@@ -3122,6 +3137,9 @@ msgstr "_Reducir zoom"
 
 msgid "_Normal size"
 msgstr "_Tamaño normal"
+
+msgid "Leave _fullscreen"
+msgstr "Salir de _pantalla completa"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -3211,8 +3229,8 @@ msgstr "_Ver"
 msgid "_Image"
 msgstr "Ima_gen"
 
-msgid "Free up space"
-msgstr "Liberar espacio"
+msgid "Free _up space"
+msgstr "Liberar es_pacio"
 
 #
 # File: src/ui.py, line: 70
@@ -3225,11 +3243,11 @@ msgstr "Ma_nual"
 msgid "_Auto-rotate image"
 msgstr "Rotación _automática de la imagen"
 
-msgid "…when width exceeds height"
-msgstr "…cuando la anchura supere a la altura"
+msgid "…when _width exceeds height"
+msgstr "…_cuando la anchura supere a la altura"
 
-msgid "…when height exceeds width"
-msgstr "…cuando la altura supere a la anchura"
+msgid "…when _height exceeds width"
+msgstr "…cuando _la altura supere a la anchura"
 
 #
 # File: src/ui.py, line: 75
@@ -3243,6 +3261,15 @@ msgstr "Modo a _doble página"
 
 msgid "_Title page alone"
 msgstr "Página de _título sola"
+
+msgid "S_kip this page"
+msgstr "_Omitir esta página"
+
+msgid "_Show this page alone"
+msgstr "_Mostrar esta página sola"
+
+msgid "Cover in the _library"
+msgstr "Portada _en la biblioteca"
 
 #
 # File: src/ui.py, line: 79
@@ -3282,6 +3309,9 @@ msgstr "Modo _manga"
 msgid "_Continuous mode"
 msgstr "M_odo continuo"
 
+msgid "_Invert smart scroll"
+msgstr "In_vertir desplazamiento inteligente"
+
 msgid "_Shuffle books"
 msgstr "_Mezclar libros"
 
@@ -3300,6 +3330,12 @@ msgstr "Muestra de d_iapositivas"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "L_upa"
+
+msgid "_Stretch small images"
+msgstr "_Estirar imágenes pequeñas"
+
+msgid "Crop _borders"
+msgstr "_Recortar márgenes"
 
 #
 # File: src/ui.py, line: 101
@@ -3767,6 +3803,9 @@ msgstr "Libros de la bilbioteca"
 
 msgid "Remove"
 msgstr "Eliminar"
+
+msgid "Free up space"
+msgstr "Liberar espacio"
 
 msgid "Full path"
 msgstr "Ruta completa"
@@ -4288,6 +4327,12 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Buscar libros nuevos la primera vez que se muestra la biblioteca"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…cuando la anchura supere a la altura"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…cuando la altura supere a la anchura"
 
 #~ msgid "Rename file?"
 #~ msgstr "¿Renombrar el archivo?"

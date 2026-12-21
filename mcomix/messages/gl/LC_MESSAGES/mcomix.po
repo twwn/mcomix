@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -262,7 +262,8 @@ msgstr "_Conservalas"
 #, python-format
 msgid "%d file left out: not a picture or a comment file"
 msgid_plural "%d files left out: not pictures or comment files"
-msgstr[0] "%d ficheiro omitido: non é unha imaxe nin un ficheiro de comentarios"
+msgstr[0] ""
+"%d ficheiro omitido: non é unha imaxe nin un ficheiro de comentarios"
 msgstr[1] "%d ficheiros omitidos: non son imaxes nin ficheiros de comentarios"
 
 msgid "Import pages and comment files"
@@ -725,13 +726,9 @@ msgstr "Última páxina"
 msgid "Go to page"
 msgstr "Ir á páxina"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Atrás"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Adiante"
 
@@ -2659,6 +2656,9 @@ msgstr "_Copiar"
 msgid "_Copy page"
 msgstr "_Copiar páxina"
 
+msgid "Ope_n containing folder"
+msgstr "Abrir o directorio co_ntedor"
+
 msgid "Save rotation to _file"
 msgstr "Gar_dar o xiro no ficheiro"
 
@@ -2719,6 +2719,16 @@ msgstr "Libro ao c_hou"
 msgid "_Go to page…"
 msgstr "_Ir á páxina…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "A_trás"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "_Adiante"
+
 msgid "Re_fresh"
 msgstr "Ac_tualizar"
 
@@ -2728,6 +2738,12 @@ msgstr "Libro _seguinte"
 msgid "Previous b_ook"
 msgstr "_Libro anterior"
 
+msgid "Ne_xt folder"
+msgstr "Dir_ectorio seguinte"
+
+msgid "Pre_vious folder"
+msgstr "_Directorio anterior"
+
 msgid "Zoom _in"
 msgstr "_Ampliar"
 
@@ -2736,6 +2752,9 @@ msgstr "_Reducir"
 
 msgid "_Normal size"
 msgstr "Tamaño _normal"
+
+msgid "Leave _fullscreen"
+msgstr "_Saír da pantalla completa"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -2807,8 +2826,8 @@ msgstr "E_xhibir"
 msgid "_Image"
 msgstr "I_maxe"
 
-msgid "Free up space"
-msgstr "Liberar espazo"
+msgid "Free _up space"
+msgstr "Liberar es_pazo"
 
 msgid "_Help"
 msgstr "Ax_uda"
@@ -2819,11 +2838,11 @@ msgstr "_Manual"
 msgid "_Auto-rotate image"
 msgstr "Xirar _automaticamente a imaxe"
 
-msgid "…when width exceeds height"
-msgstr "…cando a largura supere a altura"
+msgid "…when _width exceeds height"
+msgstr "…_cando a largura supere a altura"
 
-msgid "…when height exceeds width"
-msgstr "…cando a altura supere a largura"
+msgid "…when _height exceeds width"
+msgstr "…cando _a altura supere a largura"
 
 msgid "_Fullscreen"
 msgstr "_Pantalla completa"
@@ -2833,6 +2852,15 @@ msgstr "Modo de páxina _dobre"
 
 msgid "_Title page alone"
 msgstr "Páxina de _título soa"
+
+msgid "S_kip this page"
+msgstr "_Omitir esta páxina"
+
+msgid "_Show this page alone"
+msgstr "_Mostrar esta páxina soa"
+
+msgid "Cover in the _library"
+msgstr "_Portada na biblioteca"
 
 msgid "_Toolbar"
 msgstr "_Barra de ferramentas"
@@ -2858,6 +2886,9 @@ msgstr "_Modo manga"
 msgid "_Continuous mode"
 msgstr "M_odo continuo"
 
+msgid "_Invert smart scroll"
+msgstr "I_nversión do desprazamento intelixente"
+
 msgid "_Shuffle books"
 msgstr "_Mesturar os libros"
 
@@ -2872,6 +2903,12 @@ msgstr "Presentación de _imaxes"
 
 msgid "Magnifying _lens"
 msgstr "_Lente de aumento"
+
+msgid "_Stretch small images"
+msgstr "_Estirado das imaxes pequenas"
+
+msgid "Crop _borders"
+msgstr "_Recorte das marxes"
 
 msgid "_Best fit mode"
 msgstr "Modo de axuste _óptimo"
@@ -3311,6 +3348,9 @@ msgstr "Libros da biblioteca"
 
 msgid "Remove"
 msgstr "Eliminar"
+
+msgid "Free up space"
+msgstr "Liberar espazo"
 
 msgid "Full path"
 msgstr "Ruta completa"
@@ -3793,6 +3833,12 @@ msgstr "_Incluír"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Buscar libros novos a primeira vez que se mostra a biblioteca"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…cando a largura supere a altura"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…cando a altura supere a largura"
 
 #~ msgid "Rename file?"
 #~ msgstr "Renomear o ficheiro?"

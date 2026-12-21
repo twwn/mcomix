@@ -682,7 +682,9 @@ class LibraryView(page_panel.PagePanel):
         is search text, so the F and I keys do neither, and in fullscreen
         with the bars put away the mouse had no other way.  Hide all is
         the window's toggle, ticked, without the I key beside it or the
-        letter of its menu item, which Open in a new window has here."""
+        letter of its menu item, which Open in a new window has here;
+        Leave fullscreen goes without its menu item's letter too, among
+        covers' items that leave none free."""
         window = self.main_window
         actions = window.uimanager.actions
         items = []
@@ -691,7 +693,7 @@ class LibraryView(page_panel.PagePanel):
                                            'library.back', 'Escape'))
         if window.is_fullscreen():
             items.append(widgets.menu_item(
-                actions.label('leave_fullscreen'),
+                _('Leave fullscreen'),
                 actions.detailed('leave_fullscreen')[0]))
         if window.actiongroup.get_action('hide_all').get_active():
             items.append(widgets.menu_item(
@@ -700,7 +702,7 @@ class LibraryView(page_panel.PagePanel):
 
     def _list_collections(self) -> None:
         """Offer every collection the library has now, the one shown
-        ticked, and Search… and Show sidebar with the keys they have
+        ticked, and Search… and Collection list with the keys they have
         now; and first the ways out the page menu has, while each
         applies (_ways_out())."""
         self.book_area.offer_first(self._ways_out())

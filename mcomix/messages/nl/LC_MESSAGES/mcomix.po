@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -836,13 +836,9 @@ msgstr "Laatste pagina"
 msgid "Go to page"
 msgstr "Ga naar pagina"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Terug"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Vooruit"
 
@@ -2984,6 +2980,9 @@ msgstr "_Kopiëren"
 msgid "_Copy page"
 msgstr "Pagi_na kopiëren"
 
+msgid "Ope_n containing folder"
+msgstr "_Bovenliggende map openen"
+
 msgid "Save rotation to _file"
 msgstr "Draaiing in bes_tand opslaan"
 
@@ -3053,6 +3052,16 @@ msgstr "Willekeurig boe_k"
 msgid "_Go to page…"
 msgstr "_Ga naar pagina…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "_Terug"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "Voor_uit"
+
 msgid "Re_fresh"
 msgstr "_Vernieuwen"
 
@@ -3061,6 +3070,12 @@ msgstr "Volgend _boek"
 
 msgid "Previous b_ook"
 msgstr "_Vorig boek"
+
+msgid "Ne_xt folder"
+msgstr "Volgende _map"
+
+msgid "Pre_vious folder"
+msgstr "Vorige m_ap"
 
 msgid "Zoom _in"
 msgstr "In_zoomen"
@@ -3072,6 +3087,9 @@ msgstr "_Uitzoomen"
 
 msgid "_Normal size"
 msgstr "_Normale afmeting"
+
+msgid "Leave _fullscreen"
+msgstr "Volledig s_cherm verlaten"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -3162,8 +3180,8 @@ msgstr "Beel_d"
 msgid "_Image"
 msgstr "_Afbeelding"
 
-msgid "Free up space"
-msgstr "Ruimte vrijmaken"
+msgid "Free _up space"
+msgstr "R_uimte vrijmaken"
 
 #
 # File: src/ui.py, line: 70
@@ -3177,11 +3195,11 @@ msgstr "_Handleiding"
 msgid "_Auto-rotate image"
 msgstr "Afbeelding _automatisch draaien"
 
-msgid "…when width exceeds height"
-msgstr "…wanneer de breedte de hoogte overtreft"
+msgid "…when _width exceeds height"
+msgstr "…_wanneer de breedte de hoogte overtreft"
 
-msgid "…when height exceeds width"
-msgstr "…wanneer de hoogte de breedte overtreft"
+msgid "…when _height exceeds width"
+msgstr "…wanneer _de hoogte de breedte overtreft"
 
 #
 # File: src/ui.py, line: 75
@@ -3195,6 +3213,15 @@ msgstr "_Dubbele pagina modus"
 
 msgid "_Title page alone"
 msgstr "_Titelpagina apart"
+
+msgid "S_kip this page"
+msgstr "_Deze pagina overslaan"
+
+msgid "_Show this page alone"
+msgstr "D_eze pagina alleen tonen"
+
+msgid "Cover in the _library"
+msgstr "_Omslag in de bibliotheek"
 
 #
 # File: src/ui.py, line: 79
@@ -3234,6 +3261,9 @@ msgstr "_Manga modus"
 msgid "_Continuous mode"
 msgstr "Doo_rlopende modus"
 
+msgid "_Invert smart scroll"
+msgstr "_Slim scrollen omkeren"
+
 msgid "_Shuffle books"
 msgstr "Boeken in _willekeurige volgorde"
 
@@ -3252,6 +3282,12 @@ msgstr "_Slideshow"
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "Vergr_ootglas"
+
+msgid "_Stretch small images"
+msgstr "_Kleine afbeeldingen uitrekken"
+
+msgid "Crop _borders"
+msgstr "Randen _bijsnijden"
 
 #
 # File: src/ui.py, line: 101
@@ -3725,6 +3761,9 @@ msgstr "Boeken in de bibliotheek"
 
 msgid "Remove"
 msgstr "Verwijderen"
+
+msgid "Free up space"
+msgstr "Ruimte vrijmaken"
 
 msgid "Full path"
 msgstr "Volledig pad"
@@ -4244,6 +4283,12 @@ msgstr "Op_nemen"
 msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Nieuwe _boeken zoeken wanneer de bibliotheek voor het eerst wordt getoond"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…wanneer de breedte de hoogte overtreft"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…wanneer de hoogte de breedte overtreft"
 
 #~ msgid "Rename file?"
 #~ msgstr "Bestand hernoemen?"

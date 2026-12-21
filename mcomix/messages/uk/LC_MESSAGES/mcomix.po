@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -738,13 +738,9 @@ msgstr "Остання сторінка"
 msgid "Go to page"
 msgstr "Перейти до сторінки"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "Назад"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "Вперед"
 
@@ -2677,6 +2673,9 @@ msgstr "_Копіювати"
 msgid "_Copy page"
 msgstr "К_опіювати сторінку"
 
+msgid "Ope_n containing folder"
+msgstr "Відкрити каталог із _файлом"
+
 msgid "Save rotation to _file"
 msgstr "Зберегти поворот у _файл"
 
@@ -2737,6 +2736,16 @@ msgstr "Вип_адкова книжка"
 msgid "_Go to page…"
 msgstr "Перейти _до сторінки…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "На_зад"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "_Уперед"
+
 msgid "Re_fresh"
 msgstr "_Оновити"
 
@@ -2746,6 +2755,12 @@ msgstr "Наступна _книжка"
 msgid "Previous b_ook"
 msgstr "Попе_редня книжка"
 
+msgid "Ne_xt folder"
+msgstr "На_ступний каталог"
+
+msgid "Pre_vious folder"
+msgstr "Попередн_ій каталог"
+
 msgid "Zoom _in"
 msgstr "З_більшити"
 
@@ -2754,6 +2769,9 @@ msgstr "З_меншити"
 
 msgid "_Normal size"
 msgstr "З_вичайний розмір"
+
+msgid "Leave _fullscreen"
+msgstr "В_ийти з повноекранного режиму"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -2825,8 +2843,8 @@ msgstr "_Вигляд"
 msgid "_Image"
 msgstr "Зо_браження"
 
-msgid "Free up space"
-msgstr "Звільнити місце"
+msgid "Free _up space"
+msgstr "Зв_ільнити місце"
 
 msgid "_Help"
 msgstr "_Довідка"
@@ -2837,11 +2855,11 @@ msgstr "Посі_бник"
 msgid "_Auto-rotate image"
 msgstr "_Автоматично обертати зображення"
 
-msgid "…when width exceeds height"
-msgstr "…коли ширина перевищує висоту"
+msgid "…when _width exceeds height"
+msgstr "…_коли ширина перевищує висоту"
 
-msgid "…when height exceeds width"
-msgstr "…коли висота перевищує ширину"
+msgid "…when _height exceeds width"
+msgstr "…коли _висота перевищує ширину"
 
 msgid "_Fullscreen"
 msgstr "Повно_екранний режим"
@@ -2851,6 +2869,15 @@ msgstr "_Двосторінковий режим"
 
 msgid "_Title page alone"
 msgstr "Титульна сторінка _окремо"
+
+msgid "S_kip this page"
+msgstr "_Пропускати цю сторінку"
+
+msgid "_Show this page alone"
+msgstr "Показувати _цю сторінку окремо"
+
+msgid "Cover in the _library"
+msgstr "Обкладинка _в бібліотеці"
 
 msgid "_Toolbar"
 msgstr "_Панелі"
@@ -2876,6 +2903,9 @@ msgstr "Режим _манги"
 msgid "_Continuous mode"
 msgstr "_Неперервний режим"
 
+msgid "_Invert smart scroll"
+msgstr "Оберненн_я розумного прокручування"
+
 msgid "_Shuffle books"
 msgstr "Пере_мішати книжки"
 
@@ -2890,6 +2920,12 @@ msgstr "_Слайдшоу"
 
 msgid "Magnifying _lens"
 msgstr "_Збільшуюче скло"
+
+msgid "_Stretch small images"
+msgstr "_Розтягування малих зображень"
+
+msgid "Crop _borders"
+msgstr "Обрізання _полів"
 
 msgid "_Best fit mode"
 msgstr "_Найкращій масштаб"
@@ -3339,6 +3375,9 @@ msgstr "Книжки бібліотеки"
 
 msgid "Remove"
 msgstr "Вилучити"
+
+msgid "Free up space"
+msgstr "Звільнити місце"
 
 msgid "Full path"
 msgstr "Повний шлях"
@@ -3836,6 +3875,12 @@ msgstr "_Урахувати"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Знаходити нові книжки при першому показі бібліотеки"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…коли ширина перевищує висоту"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…коли висота перевищує ширину"
 
 #~ msgid "Rename file?"
 #~ msgstr "Перейменувати файл?"

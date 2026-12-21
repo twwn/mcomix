@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -707,13 +707,9 @@ msgstr "最後一頁"
 msgid "Go to page"
 msgstr "指定頁數"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "返回"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "前進"
 
@@ -2542,6 +2538,9 @@ msgstr "複製(_P)"
 msgid "_Copy page"
 msgstr "複製頁面(_P)"
 
+msgid "Ope_n containing folder"
+msgstr "開啟所在目錄(_N)"
+
 msgid "Save rotation to _file"
 msgstr "將旋轉儲存到檔案(_S)"
 
@@ -2602,6 +2601,16 @@ msgstr "隨機書籍(_K)"
 msgid "_Go to page…"
 msgstr "指定頁數(_G)…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "返回(_C)"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "前進(_W)"
+
 msgid "Re_fresh"
 msgstr "重新整理(_F)"
 
@@ -2611,6 +2620,12 @@ msgstr "下一本書(_B)"
 msgid "Previous b_ook"
 msgstr "上一本書(_O)"
 
+msgid "Ne_xt folder"
+msgstr "下一個目錄(_X)"
+
+msgid "Pre_vious folder"
+msgstr "上一個目錄(_V)"
+
 msgid "Zoom _in"
 msgstr "放大(_I)"
 
@@ -2619,6 +2634,9 @@ msgstr "縮小(_O)"
 
 msgid "_Normal size"
 msgstr "正常大小(_N)"
+
+msgid "Leave _fullscreen"
+msgstr "離開全螢幕模式(_D)"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -2690,8 +2708,8 @@ msgstr "檢視(_V)"
 msgid "_Image"
 msgstr "圖片(_I)"
 
-msgid "Free up space"
-msgstr "釋放空間"
+msgid "Free _up space"
+msgstr "釋放空間(_U)"
 
 msgid "_Help"
 msgstr "說明(_H)"
@@ -2702,11 +2720,11 @@ msgstr "使用手冊(_M)"
 msgid "_Auto-rotate image"
 msgstr "自動旋轉圖片(_A)"
 
-msgid "…when width exceeds height"
-msgstr "…寬度大於高度時"
+msgid "…when _width exceeds height"
+msgstr "…寬度大於高度時(_W)"
 
-msgid "…when height exceeds width"
-msgstr "…高度大於寬度時"
+msgid "…when _height exceeds width"
+msgstr "…高度大於寬度時(_H)"
 
 msgid "_Fullscreen"
 msgstr "全螢幕(_F)"
@@ -2716,6 +2734,15 @@ msgstr "雙頁模式(_D)"
 
 msgid "_Title page alone"
 msgstr "第一頁單獨顯示(_T)"
+
+msgid "S_kip this page"
+msgstr "略過此頁(_C)"
+
+msgid "_Show this page alone"
+msgstr "單獨顯示此頁(_B)"
+
+msgid "Cover in the _library"
+msgstr "書庫中的封面(_L)"
 
 msgid "_Toolbar"
 msgstr "工具列(_T)"
@@ -2741,6 +2768,9 @@ msgstr "漫畫模式(_M)"
 msgid "_Continuous mode"
 msgstr "連續模式(_N)"
 
+msgid "_Invert smart scroll"
+msgstr "反向智慧型捲動(_I)"
+
 msgid "_Shuffle books"
 msgstr "打亂書籍順序(_S)"
 
@@ -2755,6 +2785,12 @@ msgstr "投影片放映(_C)"
 
 msgid "Magnifying _lens"
 msgstr "放大鏡(_L)"
+
+msgid "_Stretch small images"
+msgstr "伸展小圖片(_S)"
+
+msgid "Crop _borders"
+msgstr "裁切邊緣(_B)"
 
 msgid "_Best fit mode"
 msgstr "最佳大小模式(_B)"
@@ -3171,6 +3207,9 @@ msgstr "書庫的書"
 
 msgid "Remove"
 msgstr "移除"
+
+msgid "Free up space"
+msgstr "釋放空間"
 
 msgid "Full path"
 msgstr "完整路徑"
@@ -3618,6 +3657,12 @@ msgstr "納入(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次顯示書庫時尋找新書(_L)"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…寬度大於高度時"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…高度大於寬度時"
 
 #~ msgid "Rename file?"
 #~ msgstr "重新命名檔案？"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:52+0100\n"
+"POT-Creation-Date: 2026-12-21 02:00+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -723,13 +723,9 @@ msgstr "עמוד אחרון"
 msgid "Go to page"
 msgstr "מעבר לעמוד"
 
-#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
-#. page, a thumbnail, a bookmark) left, as a browser goes back.
 msgid "Back"
 msgstr "חזרה"
 
-#. TRANSLATORS: Go again to the page "Back" left, as a browser
-#. goes forward.
 msgid "Forward"
 msgstr "קדימה"
 
@@ -2630,6 +2626,9 @@ msgstr "_העתקה"
 msgid "_Copy page"
 msgstr "העת_קת עמוד"
 
+msgid "Ope_n containing folder"
+msgstr "פ_תיחת המדור המכיל"
+
 msgid "Save rotation to _file"
 msgstr "שמירת הסיבוב _לקובץ"
 
@@ -2690,6 +2689,16 @@ msgstr "חובר_ת אקראית"
 msgid "_Go to page…"
 msgstr "_מעבר לעמוד…"
 
+#. TRANSLATORS: Go back to the page a jump (Home, End, Go to
+#. page, a thumbnail, a bookmark) left, as a browser goes back.
+msgid "Ba_ck"
+msgstr "ח_זרה"
+
+#. TRANSLATORS: Go again to the page "Back" left, as a browser
+#. goes forward.
+msgid "For_ward"
+msgstr "קד_ימה"
+
 msgid "Re_fresh"
 msgstr "_רענון"
 
@@ -2699,6 +2708,12 @@ msgstr "החוברת _הבאה"
 msgid "Previous b_ook"
 msgstr "ה_חוברת הקודמת"
 
+msgid "Ne_xt folder"
+msgstr "מד_ור הבא"
+
+msgid "Pre_vious folder"
+msgstr "מדור קוד_ם"
+
 msgid "Zoom _in"
 msgstr "זום _פנימה"
 
@@ -2707,6 +2722,9 @@ msgstr "זום ה_חוצה"
 
 msgid "_Normal size"
 msgstr "גודל _מקורי"
+
+msgid "Leave _fullscreen"
+msgstr "צא _ממסך מלא"
 
 #. TRANSLATORS: Closes the open book.  A dialog's Close button,
 #. which closes the dialog, is the "_Close" without a context.
@@ -2779,8 +2797,8 @@ msgstr "_תצוגה"
 msgid "_Image"
 msgstr "ת_מונה"
 
-msgid "Free up space"
-msgstr "פינוי מקום"
+msgid "Free _up space"
+msgstr "פינוי מ_קום"
 
 msgid "_Help"
 msgstr "ע_זרה"
@@ -2791,11 +2809,11 @@ msgstr "_מדריך"
 msgid "_Auto-rotate image"
 msgstr "סיבוב תמונה _אוטומטי"
 
-msgid "…when width exceeds height"
-msgstr "…כאשר רוחב עובר גובה"
+msgid "…when _width exceeds height"
+msgstr "…_כאשר רוחב עובר גובה"
 
-msgid "…when height exceeds width"
-msgstr "…כאשר גובה עובר רוחב"
+msgid "…when _height exceeds width"
+msgstr "…כאשר _גובה עובר רוחב"
 
 msgid "_Fullscreen"
 msgstr "מ_סך מלא"
@@ -2806,6 +2824,15 @@ msgstr "מצב עמוד _כפול"
 
 msgid "_Title page alone"
 msgstr "עמוד _שער לבדו"
+
+msgid "S_kip this page"
+msgstr "_דילוג על עמוד זה"
+
+msgid "_Show this page alone"
+msgstr "_הצגת עמוד זה לבדו"
+
+msgid "Cover in the _library"
+msgstr "_כריכה בספרייה"
 
 msgid "_Toolbar"
 msgstr "סרגל _כלים"
@@ -2831,6 +2858,9 @@ msgstr "מצב _מנגה"
 msgid "_Continuous mode"
 msgstr "מ_צב רציף"
 
+msgid "_Invert smart scroll"
+msgstr "היפוך _גלילה חכמה"
+
 msgid "_Shuffle books"
 msgstr "_ערבוב החוברות"
 
@@ -2845,6 +2875,12 @@ msgstr "מצג_ת"
 
 msgid "Magnifying _lens"
 msgstr "_עדשת מגדלת"
+
+msgid "_Stretch small images"
+msgstr "מתח תמונות _קטנות"
+
+msgid "Crop _borders"
+msgstr "_חיתוך שוליים"
 
 # מצב ההתאמה ה_טובה ביותר
 msgid "_Best fit mode"
@@ -3278,6 +3314,9 @@ msgstr "ספריית חוברות"
 
 msgid "Remove"
 msgstr "הסרה"
+
+msgid "Free up space"
+msgstr "פינוי מקום"
 
 msgid "Full path"
 msgstr "נתיב מלא"
@@ -3759,6 +3798,12 @@ msgstr "_כלול"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
+
+#~ msgid "…when width exceeds height"
+#~ msgstr "…כאשר רוחב עובר גובה"
+
+#~ msgid "…when height exceeds width"
+#~ msgstr "…כאשר גובה עובר רוחב"
 
 #~ msgid "Rename file?"
 #~ msgstr "לשנות שם קובץ?"
