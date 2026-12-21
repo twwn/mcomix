@@ -187,6 +187,23 @@ def _bitset(positions: Iterable[int]) -> Gtk.Bitset:
     return bitset
 
 
+def _remove_positions(store: "Gio.ListStore[ThumbnailItem]",
+                      positions: list[int]) -> None:
+    """Take the entries at <positions>, in rising order, out of <store>.
+
+    Each change is answered by the view and its selection one by one, a
+    few milliseconds each at thousands of entries: entries side by side
+    go in one, the runs from the end back so that the positions before
+    them still hold."""
+    end = len(positions)
+    while end:
+        start = end - 1
+        while start and positions[start - 1] == positions[start] - 1:
+            start -= 1
+        store.splice(positions[start], end - start, [])
+        end = start
+
+
 def _cell_of(widget: Gtk.Widget | None) -> "_ThumbnailCell | None":
     """The cell <widget>, picked under the pointer, is or lies in."""
     if widget is None:
@@ -948,19 +965,9 @@ class _ThumbnailViewBase(widgets.Releasable):
             cast(Gtk.Widget, self))
         gone = set(items)
         self._stale.difference_update(gone)
-        # Each change is answered by the view and its selection one by
-        # one, a few milliseconds each at thousands of entries: entries
-        # side by side go in one, the runs from the end back so that the
-        # positions before them still hold.
-        positions = [position for position, item in enumerate(self.store)
-                     if item in gone]
-        end = len(positions)
-        while end:
-            start = end - 1
-            while start and positions[start - 1] == positions[start] - 1:
-                start -= 1
-            self.store.splice(positions[start], end - start, [])
-            end = start
+        _remove_positions(self.store, [
+            position for position, item in enumerate(self.store)
+            if item in gone])
         if neighbour is None or not isinstance(self, widgets.Selecting):
             return
         count = self.model.get_n_items()
@@ -1387,8 +1394,7 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
         had_focus = focus is not None and focus.is_ancestor(self)
         if had_focus and root is not None:
             root.set_focus(None)
-        for position in reversed(moved):
-            self.store.remove(position)
+        _remove_positions(self.store, moved)
         _found, landing = self.store.find(anchor)
         if after:
             landing += 1

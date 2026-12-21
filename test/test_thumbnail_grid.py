@@ -63,6 +63,14 @@ class ThumbnailGridViewTest(MComixTest):
         self.view.remove_items([self.view.get_item(position)
                                 for position in positions])
 
+    def _changes(self):
+        """The store's items-changed, as (position, removed, added), from
+        now on."""
+        changes = []
+        self.view.store.connect(
+            'items-changed', lambda store, *change: changes.append(change))
+        return changes
+
     # -- What is in it ----------------------------------------------------
 
     def test_the_entries_are_the_ones_that_were_set(self):
@@ -89,6 +97,16 @@ class ThumbnailGridViewTest(MComixTest):
         self.assertTrue(self.view.move_item(3, 1))
         self.assertEqual(self._order(),
                          ['one', 'four', 'two', 'three', 'five'])
+
+    def test_entries_moved_side_by_side_go_in_one_change(self):
+        """A drag of 1,000 selected pages out of 2,000 took 2.4 s, each
+        page taken out in a change of its own."""
+        changes = self._changes()
+        self.assertTrue(self.view.move_items([2, 0, 1], 4, after=True,
+                                             focused=0))
+        self.assertEqual(self._order(),
+                         ['four', 'five', 'one', 'two', 'three'])
+        self.assertEqual([(0, 3, 0), (2, 0, 3)], changes)
 
     def test_moving_an_entry_onto_itself_changes_nothing(self):
         self.assertFalse(self.view.move_item(2, 2))
@@ -334,17 +352,13 @@ class ThumbnailGridViewTest(MComixTest):
         selection answer one by one: 2,000 covers of 8,000 took 9.6 s to
         remove in the library.  Entries next to each other go at once,
         the runs from the end, so that each position still holds."""
-        changes = []
-        self.view.store.connect(
-            'items-changed', lambda store, *change: changes.append(change))
+        changes = self._changes()
         self._remove_at([4, 1, 2, 3])
         self.assertEqual(self._order(), ['one'])
         self.assertEqual([(1, 4, 0)], changes)
 
     def test_runs_apart_go_from_the_last_one_back(self):
-        changes = []
-        self.view.store.connect(
-            'items-changed', lambda store, *change: changes.append(change))
+        changes = self._changes()
         self._remove_at([0, 2, 3])
         self.assertEqual(self._order(), ['two', 'five'])
         self.assertEqual([(2, 2, 0), (0, 1, 0)], changes)
