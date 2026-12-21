@@ -110,8 +110,11 @@ class EnhancePanel(page_panel.PagePanel):
         title_row.set_cursor_from_name('move')
         self._title_row = title_row
         # The controls are as tall as they need, unless the pages are
-        # shorter: then they scroll under the title rather than running
-        # over the statusbar and out of the window.
+        # shorter: then they scroll between the title and the buttons
+        # rather than running over the statusbar and out of the window.
+        # The scrollbar is GTK's overlay one, which takes no width: one
+        # that does narrows the controls under it, the card being as
+        # wide as they are.
         vbox = Gtk.Box.new(Gtk.Orientation.VERTICAL, 10)
         card.append(Gtk.ScrolledWindow(
             child=vbox, hscrollbar_policy=Gtk.PolicyType.NEVER,
@@ -194,7 +197,9 @@ class EnhancePanel(page_panel.PagePanel):
             button.set_tooltip_text(tooltip)
             button.connect('clicked', clicked)
             buttons.append(button)
-        vbox.append(buttons)
+        # Below the controls, as the title is above them: what keeps or
+        # undoes the values stays in sight however short the pages are.
+        card.append(buttons)
 
     def opened(self) -> None:
         """The window is about to show the card: its controls stand at

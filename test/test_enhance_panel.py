@@ -224,6 +224,32 @@ class EnhancePanelTest(MComixTest):
         self.assertLessEqual(moved[1] + moved[3],
                              panel.get_parent().get_height() - margin)
 
+    def test_the_buttons_stay_in_sight_in_short_pages(self):
+        """Reset, Revert and Save came last in the controls that scroll,
+        so in a window under about 760 px tall they were the first to
+        leave sight, and at 1024 x 600 Gamma went with them.  They are
+        below the scrolled controls, as the title is above them."""
+        panel = self._opened()
+        # The pages of the test's window are shorter than the card.
+        self._bounds(panel)
+        frame = panel._frame
+        scrolled, = [widget for widget in descendants(frame)
+                     if isinstance(widget, Gtk.ScrolledWindow)]
+        adjustment = scrolled.get_vadjustment()
+        self.assertGreater(adjustment.get_upper(),
+                           adjustment.get_page_size(), 'nothing scrolls')
+        buttons = [widget for widget in descendants(frame)
+                   if isinstance(widget, Gtk.Button)
+                   and widget.get_label() in ('R_eset', '_Revert', '_Save')]
+        self.assertEqual(3, len(buttons))
+        for button in buttons:
+            with self.subTest(button.get_label()):
+                found, bounds = button.compute_bounds(frame)
+                self.assertTrue(found)
+                self.assertLessEqual(bounds.get_y() + bounds.get_height(),
+                                     frame.get_height())
+                self.assertFalse(button.is_ancestor(scrolled))
+
     def test_the_card_opens_again_where_it_was_left(self):
         panel = self._opened()
         self._drag(panel, -100, 50)
