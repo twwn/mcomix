@@ -2,11 +2,13 @@
 
 The library files books in collections and shows their covers in the main window, in the place of the pages.
 A book is an archive in any format MComix opens.
-Folders cannot be added.
+A folder of images cannot be added as a book.
 
 - While no book is open, the main window shows the library: see [below](#while-no-book-is-open).
-- Over a book, "File → Library", CTRL+L or the toolbar's first button shows the library; the item is ticked while it is shown. Escape, CTRL+L again, CTRL+W, "Back to the book" at the top of the covers' menu or a book opened gives the pages back; CTRL+W there leaves the book open. Meanwhile the menu bar's commands on the book or page out of sight are greyed, their keys with them: turning and transforming the page, "Copy", "Save page as…", "Print…", "Delete", "Move to", "Rename archive…", "Properties", comments, "Open with", "Open containing folder" and "Free up space". The covers' menu has these for the selected books.
-- In fullscreen the top of the covers' menu also offers "Leave fullscreen", and while the bars are put away, "Hide all" ticked to bring them back: over the covers the F and I keys type into the search. CTRL+M puts the bars away and brings them back there too.
+- Over a book, "File → Library", CTRL+L or the toolbar's first button shows the library; the item is ticked while it is shown.
+- Escape, CTRL+L again, CTRL+W, "Back to the book" at the top of the covers' menu or a book opened gives the pages back. CTRL+W leaves the book open there.
+- Meanwhile the menu bar's commands on the book or page out of sight are greyed, their keys with them: turning and transforming the page, "Copy", "Save page as…", "Print…", "Delete", "Move to", "Rename archive…", "Properties", comments, "Open with", "Open containing folder" and "Free up space". The covers' menu has these for the selected books.
+- Over the covers the F and I keys type into the search. So in fullscreen the top of the covers' menu also offers "Leave fullscreen", and while the bars are put away, "Hide all", ticked, to bring them back. CTRL+M puts the bars away and brings them back there too.
 - In the search field, Escape first empties the search.
 
 ![The library in the main window, with the list of collections](images/mcomix-library.avif)
@@ -29,7 +31,7 @@ The selected one's books are shown, with those of the collections under it.
 | "All books" | Every book |
 | "Recent" | The books that are read, not books dragged onto it |
 | "Bookmarks" | The books a bookmark is in. A book joins with its first bookmark and leaves with its last. |
-| "Folders" | The books in the watched folders. Under it, each watched folder and the folders inside that hold books, by name; each shows the books inside it, at any depth, and the window's title its path. Listed while a folder is watched. |
+| "Folders" | The books in the watched folders, listed while a folder is watched. Under it, each watched folder and the folders inside that hold books, by name. Each shows the books inside it at any depth; the window's title gives its path. |
 
 The library shows the collection last picked; with none, "Recent", or "All books" where nothing has been read.
 Shown over a book, or once a book closes, it selects that book's cover where the collection on show holds it, and scrolls to it.
@@ -125,9 +127,11 @@ While no book is open, the main window shows the library.
 
 - The search field shows the books whose name or path contains every word typed, case aside.
 - It searches as soon as the typing pauses, or at once on Enter. Its clear button shows every book again.
-- CTRL+F opens the field over the top of the covers, centred, where it moves no cover. Typing over the covers opens it too, and searches for what is typed; keys with CTRL or ALT, the function keys, Escape, Enter and the arrows keep their meaning there.
+- CTRL+F opens the field over the top of the covers, centred, where it moves no cover.
+- Typing over the covers opens it too, and searches for what is typed. Keys with CTRL or ALT, the function keys, Escape, Enter and the arrows keep their meaning there.
 - Over "Recent" it looks among every book, and "Recent" comes back once the search is emptied.
-- The choice beside the field shows all books, or only the unread, started or finished ones. It holds together with the search, in every collection, and stays when the field is closed. "Reading state" in the covers' right-click menu is the same choice.
+- The choice beside the field shows all books, or only the unread, started or finished ones. "Reading state" in the covers' right-click menu is the same choice.
+- It holds together with the search, in every collection, and stays when the field is closed.
 - When the search and the choice let no book through, "No books match" stands in the covers' place, with "Show all books", which empties the search and shows all books again.
 - A book left past its first page is started. One left on its last page is finished.
 
@@ -166,16 +170,25 @@ What the library says of its books is in the main window's status bar, while tha
 
 ### Messages
 
-What the library has done, such as how many books were added or removed, is said in a message over the middle of the covers' bottom, which moves none of them and shows in fullscreen too. It goes after five seconds, or by its close button; while the pointer is over it, or after a click in its text, it stays. Its text can be selected and copied. One that says what could not be done, such as a book that could not be added or a library file that can only be read, stays until it is closed or the library is left. One that comes while the pages are shown, from a watched folder say, waits for the library to be shown.
+What the library has done, such as how many books were added or removed, is said in a message at the bottom of the covers, in the middle. It moves no cover and shows in fullscreen too.
+
+- It goes after five seconds, or by its close button. While the pointer is over it, or after a click in its text, it stays.
+- Its text can be selected and copied.
+- One that says what could not be done, such as a book that could not be added or a library file that can only be read, stays until it is closed or the library is left.
+- One that comes while the pages are shown, from a watched folder say, waits for the library to be shown.
 
 ### Sort and size
 
 "Sort" orders by name, full path, file size, pages, date added, date modified (the file's own date), last read or by hand.
-"Cover size" sets how large covers are drawn; "Custom…" asks for any size from 20 to 500 pixels. The zoom keys, such as + and -, and "View → Zoom" step through its sizes; CTRL+0, "Normal size", goes back to Normal.
 
 - Books never read come last under "Last read".
 - Books whose file is gone come last under "Date modified".
 - "Descending" puts the latest read first.
+
+"Cover size" sets how large covers are drawn.
+
+- "Custom…" asks for any size from 20 to 500 pixels.
+- The zoom keys, such as + and -, and "View → Zoom" step through the sizes; CTRL+0, "Normal size", goes back to Normal.
 
 ## Open books
 
@@ -314,7 +327,8 @@ Trash folders among the subfolders are passed over.
 
 - "Add…" puts folders on the list: several selected together in the folder dialog are all added.
 - "Remove", or Delete, takes the selected folder off the list. Its books stay in the library.
-- Under "Excluded folders", "Exclude…" names folders inside the watched ones for the search to pass over, with everything under them. The folder dialog starts in the selected watched folder. "Include", or Delete, has the search look there again. Books already added from an excluded folder stay.
+- Under "Excluded folders", "Exclude…" names folders inside the watched ones for the search to pass over, with everything under them. The folder dialog starts in the selected watched folder.
+- "Include", or Delete, has the search look there again. Books already added from an excluded folder stay.
 - A watched folder inside an excluded one is still searched. Excluding it from the folder above, and watching it into a collection of its own, files its books there alone.
 - "Scan now" searches at once. Closing an edited list searches too.
 - "Folders" in the list of collections shows each watched folder and the folders inside it that hold books. It follows the books as they are added, moved and removed, and cannot be renamed or filed into.
