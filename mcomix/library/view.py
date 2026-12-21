@@ -705,6 +705,13 @@ class LibraryView(page_panel.PagePanel):
         self._hint = ''
         self.main_window.statusbar.let_go_message()
 
+    def keyboard_back(self) -> None:
+        """Give the covers the keyboard back, the selection as it is."""
+        if self.book_area.get_visible():
+            self.book_area.focus_covers()
+        else:
+            self.take_keyboard()
+
     def take_keyboard(self) -> None:
         """Select the book just closed, not the first, and give the
         keyboard to the covers once they are laid out, if the library

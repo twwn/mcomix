@@ -602,7 +602,25 @@ class MainWindow(Gtk.Window):
             for widget in widget_list:
                 # No change in visibility?
                 if should_be_visible != widget.get_visible():
+                    if not should_be_visible:
+                        self._keyboard_leaves(widget)
                     widget.set_visible(should_be_visible)
+
+    def _keyboard_leaves(self, widget: Gtk.Widget) -> None:
+        """Before <widget> is hidden, move the keyboard out of it if it
+        is there: to the panel in the pages' place, or else to the window.
+        Left to GTK, it goes to the first thing that takes it, which
+        over the library is the list of collections: the menubar, put
+        away by fullscreen chosen from its View menu, held it."""
+        focus = self.get_focus()
+        if focus is None or not (focus is widget
+                                 or focus.is_ancestor(widget)):
+            return
+        panel = self.covering_panel()
+        if panel is not None:
+            panel.keyboard_back()
+        else:
+            self.set_focus(None)
 
     def _draw_image(self) -> bool:
         """Put the current page or pages on screen.

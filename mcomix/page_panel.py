@@ -172,6 +172,11 @@ class PagePanel(Gtk.Box, widgets.Releasable):
         in it that takes the keyboard."""
         self.child_focus(Gtk.DirectionType.TAB_FORWARD)
 
+    def keyboard_back(self) -> None:
+        """Take the keyboard back from a bar the window hides while the
+        panel shows."""
+        self.take_keyboard()
+
     def take_action(self, action: str | None) -> bool:
         """Whether the panel answers for the window's key action <action>
         itself, while it is shown, and has; the window runs it otherwise

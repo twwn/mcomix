@@ -1253,6 +1253,36 @@ class LibraryBarTest(_ViewWindowTest):
         self.assertTrue(view._bar.get_visible())
 
 
+class BarsPutAwayTest(_ViewWindowTest):
+
+    def test_the_keyboard_stays_with_the_covers_when_the_menubar_goes(self):
+        """View > Fullscreen chosen with the mouse left the keyboard on
+        the menubar, which "Hide all in fullscreen" then put away: GTK
+        gave it to the first thing it found, the list of collections,
+        and the arrow keys moved among collections, not covers.  F11,
+        which never reached the menubar, kept it on the covers."""
+        backend.LibraryBackend().add_book(self.books[0])
+        prefs['hide all in fullscreen'] = True
+        self._window()
+        view = self._shown()
+        self.assertTrue(wait_for(lambda: view.book_area.get_visible()))
+        first = self.window.menubar.get_first_child()
+        while first is not None and not first.get_focusable():
+            first = first.get_first_child()
+        self.assertIsNotNone(first)
+        first.grab_focus()
+        self.assertIs(first, self.window.get_focus())
+        with unittest.mock.patch.object(self.window, 'is_fullscreen',
+                                        return_value=True):
+            self.window.follow_hiding()
+            self.window.draw_image()
+            pump()
+            self.assertFalse(self.window.menubar.get_visible())
+            focus = self.window.get_focus()
+            self.assertTrue(focus is not None
+                            and focus.is_ancestor(view.book_area), focus)
+
+
 class ViewSearchTest(_ViewWindowTest):
 
     """There was no way to find a book on the covers the window shows
