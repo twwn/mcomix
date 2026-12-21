@@ -2018,9 +2018,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             # Enter after the menu opened the book clicked before.
             self._covers.select_and_focus(position)
 
-        self._popup_book_menu(gesture.get_widget() or self._covers, x, y)
+        self.popup_book_menu(gesture.get_widget() or self._covers, x, y)
 
-    def _popup_book_menu(self, over: "Gtk.Widget | None" = None,
+    def popup_book_menu(self, over: "Gtk.Widget | None" = None,
                          x: float = 0, y: float = 0) -> None:
         """ Shows the book panel popup menu, pointing at (<x>, <y>) in
         <over>: where a click was made, or the corner of the panel for the
@@ -2418,7 +2418,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # A GTK4 widget has no popup-menu signal, so the keys that
         # asked for a menu through it are heard here.
         if widgets.menu_key(keyval, state):
-            self._popup_book_menu()
+            self.popup_book_menu()
             return Gdk.EVENT_STOP
         # The keypad's arrows move a cover as the others do, as they
         # turn the page in the reader.

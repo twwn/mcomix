@@ -2271,7 +2271,7 @@ class MissingBooksTest(_LibraryWindowTest):
 
     def test_clean_up_in_the_covers_menu_takes_out_the_books_gone(self):
         dialog, path = self._one_gone_from_all()
-        dialog.book_area._popup_book_menu()
+        dialog.book_area.popup_book_menu()
         cleanup = widgets.simple_action(dialog.book_area._popup_actions,
                                         'cleanup')
         self.assertTrue(cleanup.get_enabled())
@@ -2751,7 +2751,7 @@ class BackToTheBookTest(_OneBookTest):
     def _first_items(self):
         area = self.dialog.book_area
         with unittest.mock.patch.object(widgets, 'popup_at'):
-            area._popup_book_menu()
+            area.popup_book_menu()
         first = area._book_menu.get_menu_model().get_item_link(0, 'section')
         return [first.get_item_attribute_value(index, 'label', None)
                 .get_string() for index in range(first.get_n_items())]
@@ -2847,13 +2847,13 @@ class ShowInFolderTest(_OneBookTest):
         area._covers.unselect_all()
         pump()
         with unittest.mock.patch.object(widgets, 'popup_at'):
-            area._popup_book_menu()
+            area.popup_book_menu()
         self.assertFalse(actions.lookup_action(
             'open-containing-folder').get_enabled())
         area._covers.select_only(0)
         pump()
         with unittest.mock.patch.object(widgets, 'popup_at'):
-            area._popup_book_menu()
+            area.popup_book_menu()
         self.assertTrue(actions.lookup_action(
             'open-containing-folder').get_enabled())
 
@@ -2881,7 +2881,7 @@ class OpenWithTest(_OneBookTest):
 
     def _popup(self):
         with unittest.mock.patch.object(widgets, 'popup_at'):
-            self.area._popup_book_menu()
+            self.area.popup_book_menu()
 
     def _submenu(self):
         """The submenu's sections, each the labels and actions of its
@@ -4060,7 +4060,7 @@ class FileFromTheCoversMenuTest(_LibraryWindowTest):
         area = self.dialog.book_area
         area._covers.select_positions(list(positions))
         with unittest.mock.patch.object(book_area.widgets, 'popup_at'):
-            area._popup_book_menu()
+            area.popup_book_menu()
         return area
 
     def _ids(self, collection):

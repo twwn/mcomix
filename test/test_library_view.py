@@ -10,7 +10,7 @@ import weakref
 from gi.repository import Gdk, Gio, GLib, Gtk
 
 from . import (MainWindowLaterTest, collect_garbage, descendants,
-               get_testfile_path, key_typed, menu_keys, pump, visible_prompts,
+               get_testfile_path, hold_open, key_typed, menu_keys, pump, visible_prompts,
                wait_for,
                wait_frames)
 from .test_key_press import _Controller, bindings_recorded
@@ -136,7 +136,7 @@ class LibraryViewTest(_ViewWindowTest):
         area = found.book_area
         area._covers.select_only(0)
         with unittest.mock.patch('mcomix.widgets.popup_at'):
-            area._popup_book_menu()
+            area.popup_book_menu()
         for action, offered in (('remove-from-collection', False),
                                 ('move-to-collection', False),
                                 ('add-to-collection', True)):
@@ -187,7 +187,7 @@ class LibraryViewTest(_ViewWindowTest):
         """The labels and targets the covers' Collection submenu offers,
         as it is listed when the menu opens."""
         with unittest.mock.patch('mcomix.widgets.popup_at'):
-            found.book_area._popup_book_menu()
+            found.book_area.popup_book_menu()
         model = found._collections
         return [(model.get_item_attribute_value(
                      index, 'label', None).get_string(),
@@ -293,6 +293,54 @@ class LibraryViewTest(_ViewWindowTest):
         self.assertEqual('win.open', opening.get_action_name())
         self.assertTrue(opening.has_css_class('suggested-action'))
 
+    def test_the_empty_library_s_buttons_go_onto_more_lines(self):
+        """The three buttons stood in one row, which held the page at its
+        width: in a narrow window the lines above it were laid out as
+        wide and cut at the window's edge, mid-word.  They go onto more
+        lines, so the page is narrower than their row, and the keyboard
+        still goes from button to button."""
+        self._window()
+        _labels, buttons = self._face()
+        page = self._shown()._empty.get_child()
+
+        def width(widget, which):
+            return widget.measure(Gtk.Orientation.HORIZONTAL, -1)[which]
+        row = sum(width(button, 1) for button in buttons.values())
+        self.assertLess(width(page, 0), row)
+        for button in buttons.values():
+            self.assertTrue(button.get_focusable())
+            self.assertFalse(button.get_parent().get_focusable())
+
+    def _right_click(self, page):
+        """Right-click <page>, by its own gesture."""
+        click, = [controller for controller in page.observe_controllers()
+                  if isinstance(controller, Gtk.GestureClick)
+                  and controller.get_button() == Gdk.BUTTON_SECONDARY]
+        click.emit('pressed', 1, 20.0, 20.0)
+        pump()
+
+    def test_a_right_click_on_the_empty_library_offers_the_ways_out(self):
+        """The covers' menu starts with the ways back to the book, out
+        of fullscreen and out of Hide all; the empty library's page,
+        where a first start lands, took no right click, and with the
+        bars put away only keys brought them back."""
+        self._window()
+        view = self._shown()
+        menu = view._ways_out_popover
+        hold_open(menu)
+        self._right_click(view._empty)
+        self.assertFalse(menu.get_visible(), 'a menu of nothing')
+        self.window.actiongroup.get_action('hide_all').activate()
+        pump()
+        self._right_click(view._empty)
+        self.assertTrue(wait_for(menu.get_visible))
+        model = menu.get_menu_model()
+        self.assertEqual(['win.hide-all'], [
+            model.get_item_attribute_value(index, 'action', None).get_string()
+            for index in range(model.get_n_items())])
+        menu.popdown()
+        pump()
+
     def test_without_last_pages_stored_read_books_are_not_promised(self):
         prefs['store recent file info'] = False
         self._window()
@@ -335,6 +383,21 @@ class LibraryViewTest(_ViewWindowTest):
             library.get_book_by_path(self.books[0]).id, shelf)
         view.show_collection(shelf)
         self.assertTrue(wait_for(lambda: self._no_covers() is None))
+
+    def test_a_right_click_on_the_page_without_covers_opens_their_menu(self):
+        """The page saying why no cover is shown lies over the covers'
+        place, where a right click opens their menu, and took none."""
+        library = backend.LibraryBackend()
+        library.add_book(self.books[0])
+        shelf = library.add_collection('Shelf')
+        self._window()
+        view = self._shown()
+        view.show_collection(shelf)
+        self.assertTrue(wait_for(lambda: self._no_covers() is not None))
+        with unittest.mock.patch.object(view.book_area,
+                                        'popup_book_menu') as opened:
+            self._right_click(view._no_covers)
+        opened.assert_called_once_with(view._no_covers, 20.0, 20.0)
 
     def test_a_search_with_no_result_offers_every_book_again(self):
         backend.LibraryBackend().add_book(self.books[0])
@@ -627,7 +690,7 @@ class LibraryViewTest(_ViewWindowTest):
                                         Gtk.DropTargetAsync,
                                         Gtk.DropTarget))])
         area._covers.get_model().select_item(0, True)
-        area._popup_book_menu()
+        area.popup_book_menu()
         pump()
         actions = area._popup_actions
         self.assertTrue(actions.lookup_action('add').get_enabled())
@@ -644,7 +707,7 @@ class LibraryViewTest(_ViewWindowTest):
         area = self._shown().book_area
         area._covers.get_model().select_item(0, True)
         with unittest.mock.patch('mcomix.widgets.popup_at'):
-            area._popup_book_menu()
+            area.popup_book_menu()
         actions = area._popup_actions
         self.assertTrue(
             actions.lookup_action('add-to-new-collection').get_enabled())
@@ -681,7 +744,7 @@ class LibraryViewTest(_ViewWindowTest):
         area = self._shown().book_area
         area._covers.get_model().select_item(0, True)
         with unittest.mock.patch('mcomix.widgets.popup_at'):
-            area._popup_book_menu()
+            area.popup_book_menu()
         area._popup_actions.activate_action('add-to-collection',
                                             GLib.Variant('i', shelf_id))
         self.assertEqual([self.books[0]], [
@@ -1129,7 +1192,7 @@ class ViewSearchTest(_ViewWindowTest):
         with its key, and the reading states, kept in step with the
         choice beside the field."""
         with unittest.mock.patch('mcomix.widgets.popup_at'):
-            self.view.book_area._popup_book_menu()
+            self.view.book_area.popup_book_menu()
         menu = self.view.book_area._view_menu
         labels = [menu.get_item_attribute_value(index, 'label', None)
                   .get_string() for index in range(menu.get_n_items())]

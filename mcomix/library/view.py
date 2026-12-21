@@ -353,7 +353,13 @@ class LibraryView(page_panel.PagePanel):
         box.append(Gtk.Label(
             label=_('Add books and folders, or drop them here.'),
             wrap=True, justify=Gtk.Justification.CENTER, max_width_chars=40))
-        buttons = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER, margin_top=12)
+        # The buttons go onto more lines where the place is narrower than
+        # their row, rather than hold the page at the row's width, which
+        # cut the lines above them at the window's edge.
+        buttons = Gtk.FlowBox(
+            selection_mode=Gtk.SelectionMode.NONE, halign=Gtk.Align.CENTER,
+            max_children_per_line=3, column_spacing=12, row_spacing=12,
+            margin_top=12, homogeneous=False)
         # A context of its own: its access key has to be free beside Add
         # and Watched folders, which the File menu's Open is not in every
         # language.
@@ -370,19 +376,33 @@ class LibraryView(page_panel.PagePanel):
         watch.connect('clicked',
                       lambda *args: watchlist.WatchListDialog(self))
         buttons.append(watch)
+        # The buttons take the keyboard, not the places the box holds
+        # them in.
+        child = buttons.get_first_child()
+        while child is not None:
+            child.set_focusable(False)
+            child = child.get_next_sibling()
         box.append(buttons)
         # The whole place of the covers takes a drop, not the page alone,
         # and scrolls where the window is lower than the page, as
         # Adw.StatusPage does, rather than draw it over the status bar;
-        # and sideways where the window is narrower than its buttons,
-        # rather than hold the library wider than the window, since the
-        # covers' side of the library is never made narrower than it
-        # needs.
+        # and sideways where the window is narrower than its widest
+        # button, rather than hold the library wider than the window,
+        # since the covers' side of the library is never made narrower
+        # than it needs.
         face = Gtk.ScrolledWindow(
             child=box, vexpand=True, hexpand=True)
         files = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
         files.connect('drop', self._files_dropped_on_the_empty_library)
         face.add_controller(files)
+        # A right click offers the ways out the covers' menu starts with:
+        # the page has no covers' menu, and is where a first start, or a
+        # library opened over a book, lands.
+        self._ways_out_menu = Gio.Menu()
+        self._ways_out_popover = widgets.context_menu(self._ways_out_menu)
+        click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
+        click.connect('pressed', _ways_out_asked, weakref.ref(self))
+        face.add_controller(click)
         return face
 
     def _no_covers_page(self) -> Gtk.Widget:
@@ -413,6 +433,11 @@ class LibraryView(page_panel.PagePanel):
         files = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
         files.connect('drop', self._files_dropped_on_the_empty_library)
         box.add_controller(files)
+        # A right click on it opens the covers' menu, as one beside it
+        # does: it lies over their place.
+        click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
+        click.connect('pressed', _covers_menu_asked, weakref.ref(self))
+        box.add_controller(click)
         self._no_covers = box
         return box
 
@@ -1272,6 +1297,36 @@ def _covers_changed(store: "Gio.ListStore[thumbnail_list.ThumbnailItem]",
     alive = view()
     if alive is not None:
         alive.show_no_covers_page()
+
+
+def _ways_out_asked(gesture: Gtk.GestureClick, n_press: int, x: float,
+                    y: float, view: "weakref.ref[LibraryView]") -> None:
+    """Bound to a right click on the empty library's page: the ways out
+    of the library, fullscreen and Hide all that apply, where it was
+    clicked; nothing where none does."""
+    alive = view()
+    page = gesture.get_widget()
+    if alive is None or page is None:
+        return
+    items = alive._ways_out()
+    if not items:
+        return
+    gesture.set_state(Gtk.EventSequenceState.CLAIMED)
+    alive._ways_out_menu.remove_all()
+    for item in items:
+        alive._ways_out_menu.append_item(item)
+    widgets.popup_at(alive._ways_out_popover, page, x, y)
+
+
+def _covers_menu_asked(gesture: Gtk.GestureClick, n_press: int, x: float,
+                       y: float, view: "weakref.ref[LibraryView]") -> None:
+    """Bound to a right click on the page saying why no cover is shown:
+    the covers' menu, where it was clicked."""
+    alive = view()
+    page = gesture.get_widget()
+    if alive is not None and page is not None:
+        gesture.set_state(Gtk.EventSequenceState.CLAIMED)
+        alive.book_area.popup_book_menu(page, x, y)
 
 
 def toggle(action: object, window: 'main.MainWindow') -> None:

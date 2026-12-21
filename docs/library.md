@@ -44,6 +44,8 @@ A cover's tooltip names its book's file; the status bar tells more of the select
 - Under "All books", "Recent", "Bookmarks" or "Folders" they join no collection.
 - An empty collection says so in place of the covers; one of your own says how books get in.
 - An empty library shows, in place of the covers, "Open…" to read a book, "Add…" and "Watched folders…". Files dropped there are added as on the covers.
+  - A right click there offers what the top of the covers' menu does, where it applies: "Back to the book", "Leave fullscreen" and "Hide all".
+  - A right click on the page of an empty collection, or of "No books match", opens the covers' menu.
 - A book is its file. A symbolic link to a book the library holds, or another name of its file (a hard link), adds no second book.
 - The path added first is kept. The book's last page read is found through either path.
 - A book that cannot be read, or one with no picture in it (an archive of videos, say), is not added. A message over the covers names it.

@@ -1895,7 +1895,7 @@ class SelectBooksTest(_FourCoversTest):
         self.library.collection_area = _CollectionArea()
         self.library.main_window = _main_window()
         with unittest.mock.patch.object(book_area.widgets, 'popup_at'):
-            self.area._popup_book_menu()
+            self.area.popup_book_menu()
 
     def _activate(self, name):
         self.area._popup_actions.lookup_action(name).activate(None)
@@ -1984,14 +1984,14 @@ class MenuOrderTest(_FourCoversTest):
         self.area._covers.select_only(0)
         with unittest.mock.patch.object(book_area.widgets, 'popup_at'):
             for _time in range(2):
-                self.area._popup_book_menu()
+                self.area.popup_book_menu()
         section = self.area._open_with_section
         self.assertEqual(3, section.get_n_items())
         self.assertIsNotNone(
             section.get_item_link(0, Gio.MENU_LINK_SUBMENU))
         prefs['openwith commands'] = []
         with unittest.mock.patch.object(book_area.widgets, 'popup_at'):
-            self.area._popup_book_menu()
+            self.area.popup_book_menu()
         self.assertEqual(2, section.get_n_items())
         self.assertIsNone(section.get_item_link(0, Gio.MENU_LINK_SUBMENU))
 
@@ -2016,7 +2016,7 @@ class StorePagesAsWebpEntryTest(_FourCoversTest):
                                       ([], False)):
                 with self.subTest(selected=selected):
                     self.area._covers.select_positions(selected)
-                    self.area._popup_book_menu()
+                    self.area.popup_book_menu()
                     self.assertEqual([offered, offered],
                                      [action.get_enabled()
                                       for action in actions])
@@ -2063,7 +2063,7 @@ class StorePagesAsWebpEntryTest(_FourCoversTest):
                                       ([0, 1], True), ([], False)):
                 with self.subTest(selected=selected):
                     self.area._covers.select_positions(selected)
-                    self.area._popup_book_menu()
+                    self.area.popup_book_menu()
                     self.assertEqual(offered, action.get_enabled())
 
 
@@ -2082,11 +2082,11 @@ class BooksOnShowEntriesTest(_FourCoversTest):
                    for name in self.ACTIONS]
         with unittest.mock.patch.object(book_area.widgets, 'popup_at'):
             self.area._covers.select_positions([])
-            self.area._popup_book_menu()
+            self.area.popup_book_menu()
             self.assertEqual([True, True],
                              [action.get_enabled() for action in actions])
             self.area._covers.remove_items(list(self.area._each_item()))
-            self.area._popup_book_menu()
+            self.area.popup_book_menu()
             self.assertEqual([False, False],
                              [action.get_enabled() for action in actions])
 
@@ -2170,13 +2170,13 @@ class MiddleClickTest(_FourCoversTest):
         action = self.area._popup_actions.lookup_action('open-new-window')
         with unittest.mock.patch.object(book_area.widgets, 'popup_at'):
             self.area._covers.select_only(1)
-            self.area._popup_book_menu()
+            self.area.popup_book_menu()
             self.assertTrue(action.get_enabled())
             self.area._covers.selection.select_all()
-            self.area._popup_book_menu()
+            self.area.popup_book_menu()
             self.assertFalse(action.get_enabled())
             self.area._covers.selection.unselect_all()
-            self.area._popup_book_menu()
+            self.area.popup_book_menu()
             self.assertFalse(action.get_enabled())
 
 
@@ -2467,10 +2467,10 @@ def assert_offered_once_a_book_is_selected(test, area, name):
     selected, and on once every book is."""
     action = area._popup_actions.lookup_action(name)
     with unittest.mock.patch.object(book_area.widgets, 'popup_at'):
-        area._popup_book_menu()
+        area.popup_book_menu()
         test.assertFalse(action.get_enabled())
         area._covers.selection.select_all()
-        area._popup_book_menu()
+        area.popup_book_menu()
         test.assertTrue(action.get_enabled())
 
 
@@ -2542,7 +2542,7 @@ class MarkReadTest(_OneBookAreaTest):
     def test_the_entries_need_a_book_selected(self):
         self.area._covers.selection.unselect_all()
         with unittest.mock.patch('mcomix.widgets.popup_at'):
-            self.area._popup_book_menu()
+            self.area.popup_book_menu()
         for name in ('mark-read', 'mark-unread'):
             self.assertFalse(self.area._popup_actions.lookup_action(name)
                              .get_enabled(), name)
@@ -2594,7 +2594,7 @@ class RightClickFocusTest(_FourCoversTest):
         x = next(x for x in range(10, 600, 10)
                  if covers.position_at(x, 60) == 2)
         gesture = types.SimpleNamespace(get_widget=lambda: covers)
-        with unittest.mock.patch.object(self.area, '_popup_book_menu'):
+        with unittest.mock.patch.object(self.area, 'popup_book_menu'):
             self.area._button_press(gesture, 1, x, 60)
         wait_for(lambda: self._focused() == 2)
         self.assertEqual([2], covers.get_selected_positions())
@@ -2726,10 +2726,10 @@ class MoveFromLibraryTest(MComixTest):
     def test_the_menu_offers_it_for_a_selection_only(self):
         actions = self.area._move_to._actions
         with unittest.mock.patch.object(book_area.widgets, 'popup_at'):
-            self.area._popup_book_menu()
+            self.area.popup_book_menu()
             self.assertFalse(actions.get_action_enabled('other'))
             self.area._covers.selection.select_all()
-            self.area._popup_book_menu()
+            self.area.popup_book_menu()
             self.assertTrue(actions.get_action_enabled('other'))
 
     def test_the_menu_holds_the_submenu(self):
