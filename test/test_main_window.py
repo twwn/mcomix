@@ -6898,6 +6898,23 @@ class MainWindowTest(MComixTest):
         self._pump()
         self.assertIsNone(self.window.swap_page, 'a mark on a page gone')
 
+    def test_a_marked_page_replaced_where_it_stands_keeps_the_mark(self):
+        """Its file is another, at the same place, as a page replaced
+        or turned in the archive editor."""
+        before = self._ready()
+        self.window.mark_for_swap(2)
+        images = os.path.join(os.path.dirname(__file__), 'files', 'images')
+        replacement = os.path.join(self.tmp_dir, 'Replacement.png')
+        shutil.copyfile(os.path.join(images, sorted(
+            name for name in os.listdir(images)
+            if name.lower().endswith('.png'))[0]), replacement)
+        with self._quietly():
+            self.window.file_actions.apply_listing(
+                before[:1] + [replacement] + before[2:])
+        self._pump()
+        self.assertEqual(replacement, self._pages()[1])
+        self.assertEqual(2, self.window.swap_page)
+
     def test_marking_the_marked_page_again_takes_the_mark_off(self):
         before = self._ready()
         self.window.mark_for_swap(2)
