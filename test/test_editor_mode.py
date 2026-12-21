@@ -88,6 +88,34 @@ class EditorModeTest(_EditorBookTest):
                          'the book was kept although the reader let it go')
         self.assertFalse(self.window.editor_shown())
 
+    def test_escape_on_the_closing_question_keeps_the_book_and_its_changes(self):
+        """Escape and the window's close button mean "take me back": the
+        book stays open with its changes, a third button says so, and the
+        next close asks again."""
+        self.panel = self.window.show_editor()
+        self.panel.fetch()
+        pump()
+        self._take_out_a_page()
+        self.window.filehandler.close_file()
+        pump()
+        offers = closing_offers()
+        self.assertEqual(1, len(offers))
+        self.assertIsNotNone(offers[0].get_widget_for_response(Response.CANCEL),
+                             'the question offers no way to go on editing')
+        offers[0].emit('response', Response.DELETE_EVENT)
+        pump()
+        self.assertTrue(self.window.filehandler.file_loaded,
+                        'Escape closed the book and dropped its changes')
+        self.assertTrue(self.window.file_actions.has_unsaved_changes())
+
+        self.window.filehandler.close_file()
+        pump()
+        self.assertEqual(1, len(closing_offers()),
+                         'the next close did not ask again')
+        closing_offers()[0].emit('response', Response.NO)
+        pump()
+        self.assertFalse(self.window.filehandler.file_loaded)
+
     def test_closing_the_book_with_no_change_asks_nothing(self):
         self.panel = self.window.show_editor()
         self.panel.fetch()

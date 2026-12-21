@@ -1045,18 +1045,14 @@ class FileActions:
         self._close_offer_answered = True
         self._waiting_close = then
 
-        def go_on_editing() -> None:
-            """The close is off, and the next one asks again."""
-            self._close_offer_answered = False
-            self._waiting_close = None
-
         def close() -> None:
             self._write_before_closing(self._close_now)
 
         if not self.edits_pending():
             close()
             return
-        self._ask_before_closing(closing=close, keeping=go_on_editing)
+        self._ask_before_closing(closing=close,
+                                 keeping=self._close_called_off)
 
     def _ask_before_closing(self, *, closing: "Callable[[], None]",
                             keeping: "Callable[[], None]") -> None:
@@ -1103,6 +1099,9 @@ class FileActions:
             _('The book has changes that the archive on disk does not '
               'hold. They are lost when it closes.'))
         dialog.add_button(_('_Close without saving'), Response.NO)
+        # Escape and the window's close button answer as this button
+        # does: they mean "take me back", never "throw the changes away".
+        dialog.add_button(_('_Go on editing'), Response.CANCEL)
         dialog.add_button(_('_Save'), Response.YES)
         # The other way round from the offer made at the change itself,
         # where Enter must not overwrite an archive: here it is the
@@ -1121,23 +1120,31 @@ class FileActions:
                           then: "Callable[[], None]") -> None:
         """Write the book out if that is the answer, then close it.
 
-        A save the reader stops stops the close as well: they have just
-        said to keep the archive as it was, and closing would throw away
-        the changes they asked to have written.
+        Only Close without saving closes without writing: Go on editing,
+        Escape and the window's close button keep the book open, and the
+        next close asks again.  A save the reader stops stops the close
+        as well: they have just said to keep the archive as it was, and
+        closing would throw away the changes they asked to have written.
         """
         if response == Response.YES:
             self.save_archive_asking(
                 lambda saved: self._closing_saved(saved, then))
-        else:
+        elif response == Response.NO:
             then()
+        else:
+            self._close_called_off()
 
     def _closing_saved(self, saved: bool,
                        then: "Callable[[], None]") -> None:
         if not saved and self._save_stopped:
-            self._close_offer_answered = False
-            self._waiting_close = None
+            self._close_called_off()
             return
         then()
+
+    def _close_called_off(self) -> None:
+        """The close is off, and the next one asks again."""
+        self._close_offer_answered = False
+        self._waiting_close = None
 
     def offer_to_save(self) -> None:
         """Ask whether to write the book back over its own archive.
