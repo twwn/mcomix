@@ -5,12 +5,15 @@ The archive on disk is untouched until the changes are written.
 
 ## In the main window
 
-- "Copy page", under "Page" in the right-click menu, copies that page as an image and as its file's path. "Edit → Copy", or CTRL+C, copies the view: both pages, joined, in double page mode.
+- "Copy page", under "Page" in the right-click menu, copies that page as an image and as its file's path.
+- "Edit → Copy", or CTRL+C, copies the view: both pages, joined, in double page mode.
 - "Save page as…", under "Page" in the right-click menu and the File menu, saves that page to a file of its own.
-- "File → Print…" opens a Print window with a preview of the first sheet and the number of sheets. Its "Print…" button opens the desktop's print dialog for printer, paper and copies. The choices are kept for the next print.
+- "File → Print…" opens a Print window with a preview of the first sheet and the number of sheets.
+  - Its "Print…" button opens the desktop's print dialog for printer, paper and copies. The choices are kept for the next print.
   - What: the view as shown, as "Edit → Copy" copies it; the current page; or a range of the book's pages.
   - On each sheet: one page, two facing pages in the reading direction, or the spread as double page mode shows it.
-  - Size: the whole page, as large as it fits; filling the width; or the page's actual size. The first sheet is turned the way its picture is; a sheet shaped the other way, such as a wide spread among tall pages, is turned the other way from it.
+  - Size: the whole page, as large as it fits; filling the width; or the page's actual size.
+  - The first sheet is turned the way its picture is; a sheet shaped the other way, such as a wide spread among tall pages, is turned the other way from it.
 - A thumbnail dragged from the sidebar to a file manager copies that page's file there.
 - "Rename page…", in the page's menu or F2, names the page for the next save.
   - The name replaces the whole old one; the entry picks out everything but the extension.
@@ -18,17 +21,21 @@ The archive on disk is untouched until the changes are written.
   - On Windows, a character Windows refuses in a file name (`: * ? " < > |`) becomes `_`, as in the names of an opened archive.
   - Renaming can change the book's order next time it opens, since an archive is ordered by name.
   - In a folder of images the file is renamed at once; a name a file that is not a page already has is refused.
-  - A name another page holds is flagged in the dialog, with two choices: "Swap the names", which gives that page this page's old name, and "Replace", which gives this page the name and takes the other page out of the book. In a folder of images "Replace" writes over its file.
+  - A name another page holds is flagged in the dialog, with two choices: "Swap the names", which gives that page this page's old name, and "Replace", which gives this page the name and takes the other page out of the book.
+  - In a folder of images "Replace" writes over its file.
 - "Save rotation to file", in the page's menu, turns a JPEG picture in its file as the page is shown turned by hand, without loss, and the page then shows upright by itself in any viewer.
-  - Where the picture's size lets them, its compressed blocks are turned with `jpegtran` ([Install](install.md#requirements); the Windows packages and the Flatpak bring it). Otherwise only its Exif orientation tag is turned; with "Automatically rotate images according to their metadata" off MComix would not show that turn, so it refuses and says why.
+  - Where the picture's size lets them, its compressed blocks are turned with `jpegtran` ([Install](install.md#requirements); the Windows packages and the Flatpak bring it).
+  - Otherwise only its Exif orientation tag is turned. With "Automatically rotate images according to their metadata" off MComix would not show that turn, so it refuses and says why.
   - In a folder of images the file is written at once. In an archive the page is turned for the next save, and "Edit → Undo" gives back the page and its turn.
   - Not offered for other formats, in an archive MComix cannot write, with "Keep transformation" on, or in continuous mode.
-- CTRL+SHIFT and a click, on a page or its thumbnail, marks that page, drawn with a dashed outline; the next such click swaps the two. Clicking the marked page again unmarks it. The mark stays on its picture when other pages are taken out, put back or reordered, and goes with it when it is taken out.
-  The same keys drag one page onto the other, in double page mode or among the thumbnails.
+- CTRL+SHIFT and a click, on a page or its thumbnail, marks that page, drawn with a dashed outline; the next such click swaps the two.
+  - Clicking the marked page again unmarks it.
+  - The mark stays on its picture when other pages are taken out, put back or reordered, and goes with it when it is taken out.
+  - The same keys drag one page onto the other, in double page mode or among the thumbnails.
 - "Delete page", in the page's menu, removes that page; "Edit → Undo" puts it back.
 - CTRL and a click, on a page or its thumbnail, picks that page out (outlined in red, in the thumbnails too); again puts it back.
-  Escape, or "Put back pages picked out" in the Edit menu and under "Page" in the right-click menu, puts back all of them.
-  Delete removes every page picked out at once; "Edit → Undo" puts them back.
+  - Escape, or "Put back pages picked out" in the Edit menu and under "Page" in the right-click menu, puts back all of them.
+  - Delete removes every page picked out at once; "Edit → Undo" puts them back.
 
 ## The archive editor
 
@@ -36,10 +43,25 @@ The archive on disk is untouched until the changes are written.
 
 <sub>The pages are from "The Potion of Flight", episode 1 of [Pepper&Carrot](https://www.peppercarrot.com/) by David Revoy, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled down.</sub>
 
-"Edit → Edit archive" or CTRL+E opens it on the book: an archive or a folder of images. It opens at the page on screen, or at the first page picked out. CTRL+E again closes it, as "Close" does, and keeps its changes.
+"Edit → Edit archive" or CTRL+E opens it on the book: an archive or a folder of images.
+It opens at the page on screen, or at the first page picked out.
+CTRL+E again closes it, as "Close" does, and keeps its changes.
 
-- "Pages" shows the pages as thumbnails, each with its page number and file name under it. A long name is cut in the middle to the thumbnail's width, keeping its end; the whole name is in the tooltip. Drag them into another order, or with the keyboard, as covers move in the library: ALT+HOME and ALT+END move the selected pages to the first or last place, ALT+LEFT and ALT+RIGHT one place earlier or later in the book, and ALT+UP and ALT+DOWN one row of thumbnails up or down, as many places as a row holds at the window's width. CTRL with the arrows moves the focus and leaves the selection as it is, and CTRL+SPACE adds the focused page to it or takes it out, so pages far apart can be gathered before a move. With several pages selected, a drag from one of them moves them all, in their order. Hold a dragged page near the top or bottom edge to scroll.
+### Pages and comment files
+
+- "Pages" shows the pages as thumbnails, each with its page number and file name under it. A long name is cut in the middle, keeping its end; the whole name is in the tooltip.
 - "Comment files" lists the text files that came with them: those whose names end in one of the comment file endings in the preferences, .txt, .nfo and .xml unless changed. A ComicInfo.xml is one of them, and so is kept when the book is saved.
+
+### Reorder pages
+
+- Drag pages into another order. With several selected, a drag from one of them moves them all, in their order. Hold a dragged page near the top or bottom edge to scroll.
+- The keyboard moves the selected pages as it moves covers in the library:
+  - ALT+HOME and ALT+END: to the first or last place.
+  - ALT+LEFT and ALT+RIGHT: one place earlier or later in the book.
+  - ALT+UP and ALT+DOWN: one row of thumbnails up or down, as many places as a row holds.
+- CTRL with the arrows moves the focus and leaves the selection as it is; CTRL+SPACE adds the focused page to it or takes it out. So pages far apart can be gathered before a move.
+
+### Add, remove and rename
 - "Remove pages" or "Remove files", in the lists' right-click menus, or Delete, takes out what is selected; the page that takes the place of the first one removed is selected next. Pages added, by Import, Paste, a drop or an undo, are selected and scrolled to.
 - "Rename page…" or F2 names the selected page, pasted or dropped in pages too; "Rename file…" or F2 names a comment file, when it is the only one picked out.
 - "Save page as…" in the page's right-click menu saves a copy of the selected page to a file of its own.
@@ -49,15 +71,34 @@ The archive on disk is untouched until the changes are written.
 - "Copy pages" (CTRL+C), in the page's right-click menu, puts the selected pages on the clipboard as files.
 - "Paste" (CTRL+V) adds what the clipboard holds after the last page selected, or at the end: pages copied in another MComix, files copied in a file manager, or a picture, such as one "Copy page" copied.
 - Pictures dropped on "Pages", from another MComix or a file manager, go in before the page they are dropped on; one undo takes them out again. MComix keeps its own copies of them until the book closes.
-- "Undo" in the editor's row takes back the last change at one click, as CTRL+Z does; the arrow beside it holds "Undo all" and "Redo", the second the same as CTRL+Y and CTRL+SHIFT+Z. The two lists' right-click menus have all three. "Undo all" takes back every change to the book that can be undone; Redo makes them again. When changes made before the editor opened, in the main window or in the editor open before, would go too, it asks first, and says how many there are. Undo and "Undo all" are greyed while there is nothing to take back, Redo while nothing taken back can be made again, here and in the main window's Edit menu.
-- A change made in the editor is a change to the book, as one made in the main window is: nothing is written until it is saved, Undo in the main window takes it back ("Edit → Undo all" takes back every change to the pages at once), and leaving the book offers to write it. After a reordering or a removal the main window stays on the page it showed, at its new place, or, where that page was removed, on the page after it; the pages picked out there stay picked out.
+### Undo
+
+- "Undo" in the editor's row takes back the last change at one click, as CTRL+Z does.
+- The arrow beside it holds "Undo all" and "Redo" (CTRL+Y or CTRL+SHIFT+Z). The two lists' right-click menus have all three.
+- "Undo all" takes back every change to the book that can be undone; Redo makes them again. Where changes made before the editor opened, in the main window or in the editor open before, would go too, it asks first and says how many there are.
+- Undo and "Undo all" are greyed while there is nothing to take back, Redo while nothing taken back can be made again, here and in the main window's Edit menu.
+
+### Save and leave
+
+- A change made in the editor is a change to the book, as one made in the main window is: nothing is written until it is saved, and leaving the book offers to write it.
+- Undo in the main window takes it back; "Edit → Undo all" takes back every change to the pages at once.
+- After a reordering or a removal the main window stays on the page it showed, at its new place, or on the page after it where that page was removed. The pages picked out there stay picked out.
 - "Save", at the end of the row, writes the changes over the book's own archive, as "File → Save" does; it is greyed while there is nothing to write.
-- "Save as…" writes pages and comment files as a new archive, and says on the page where it went. The book it was made from stays, except under "Always a ZIP" (below). Saved over the book itself, it is what the main window shows from then on, with no page picked out, and a change the window had not written is not offered again.
+- "Save as…" writes pages and comment files as a new archive, and says on the page where it went. The book it was made from stays, except under "Always a ZIP" (below).
+  - Saved over the book itself, it is what the main window shows from then on, with no page picked out, and a change the window had not written is not offered again.
 - "Close" and Escape leave the editor without a question: nothing is written, and the book keeps the changes made in it.
-- While the editor is open, what would act on the page under it waits, in the menus and by its key: turning, scrolling, rotating and flipping it, Back and Forward, its right-click menu, "Copy", "Save page as…", "Print…", "Delete", "Move to", the lens, zoom and "Invert image colours". So do "Rename archive…" and "Free up space", which would rename or rewrite the archive under the editor's changes. The book's "Properties", comments, "Open with" and "Open containing folder" stay, and the main window's other keys work as usual, such as F11 or CTRL+Q. "Edit → Undo", "Undo all" and "Redo" are the editor's own, and "Undo all" asks first as the editor's does.
-- The editor's keys for undoing, renaming (F2), removing (Delete), copying (CTRL+C) and saving a page (CTRL+SHIFT+S) are the main window's keys for "Undo", "Redo", "Rename page…", "Delete", "Copy page" and "Save page as…": a key given one of those in Preferences works in the editor too, and the editor's menus show it.
-- A double-click on a page, with the left button and no CTRL, SHIFT or ALT held, shows that page in the main window and leaves the editor as "Close" does. Enter does the same to the page with the keyboard focus, with no CTRL, SHIFT or ALT held. A drag from a page leaves the editor where it is.
-- The editor closes with its book. A book holding changes that no archive holds is asked about first: a ZIP's write offer, under "Writing the changes", or for a folder, "Close the book with changes that are not saved?", where "Go on editing" keeps the book open and "Close the book" lets it go with its changes. A folder is not asked about once its pages are as they were opened, or as "Save as" last wrote them.
+- A double-click on a page, with the left button and no CTRL, SHIFT or ALT held, shows that page in the main window and leaves the editor as "Close" does. Enter, with no CTRL, SHIFT or ALT held, does the same to the page with the keyboard focus. A drag from a page leaves the editor where it is.
+- The editor closes with its book. A book holding changes that no archive holds is asked about first:
+  - a ZIP, with the offer to write it (see [Writing the changes](#writing-the-changes));
+  - a folder, with "Close the book with changes that are not saved?": "Go on editing" keeps the book open and "Close the book" lets it go with its changes. A folder is not asked about once its pages are as they were opened, or as "Save as" last wrote them.
+
+### The main window meanwhile
+
+- What would act on the page under the editor waits, in the menus and by its key: turning, scrolling, rotating and flipping it, Back and Forward, its right-click menu, "Copy", "Save page as…", "Print…", "Delete", "Move to", the lens, zoom and "Invert image colours".
+- So do "Rename archive…" and "Free up space", which would rename or rewrite the archive under the editor's changes.
+- The book's "Properties", comments, "Open with" and "Open containing folder" stay, and the window's other keys work as usual, such as F11 or CTRL+Q.
+- "Edit → Undo", "Undo all" and "Redo" act on the editor's changes; "Undo all" asks first as the editor's does.
+- The editor's keys for undoing, renaming (F2), removing (Delete), copying (CTRL+C) and saving a page (CTRL+SHIFT+S) are the main window's keys for "Undo", "Redo", "Rename page…", "Delete", "Copy page" and "Save page as…". A key given one of those in Preferences works in the editor too, and the editor's menus show it.
 
 ## Writing the changes
 
