@@ -336,6 +336,24 @@ class WriteTurnTest(MComixTest):
             os.path.join(self.folder, self.JPEG))).tobytes())
         self.assertEqual(90, page_rotations.rotation(*identity))
 
+    def test_a_turn_that_cannot_be_written_is_said_and_kept(self):
+        """A read-only folder refuses the file: the reader is told
+        why, and the page keeps the turn made by hand."""
+        self._opened(self.folder)
+        identity = self._turned_by_hand(1)
+        refused = PermissionError(13, 'Permission denied')
+        with mock.patch('mcomix.tools.atomic_write', side_effect=refused):
+            self.assertFalse(self.window.file_actions.write_turn(1))
+        self.assertTrue(wait_for(lambda: prompts_over(self.window)))
+        prompt, = prompts_over(self.window)
+        self.assertEqual('Could not turn "%s"' % self.JPEG,
+                         prompt._primary.get_text())
+        self.assertIn('Permission denied', prompt._secondary.get_text())
+        prompt.close()
+        self.assertEqual(self.original.tobytes(), _shown(self._read(
+            os.path.join(self.folder, self.JPEG))).tobytes())
+        self.assertEqual(90, page_rotations.rotation(*identity))
+
     def _zipped(self):
         book = os.path.join(self.tmp_dir, 'book.cbz')
         with zipfile.ZipFile(book, 'w') as archive:
