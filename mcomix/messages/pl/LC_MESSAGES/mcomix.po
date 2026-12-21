@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -221,7 +221,7 @@ msgstr "Zmień nazwę pliku"
 msgid "Re_name page…"
 msgstr "Z_mień nazwę strony…"
 
-msgid "_Save page as…"
+msgid "Save page _as…"
 msgstr "Zapi_sz stronę jako…"
 
 msgid "_Copy pages"
@@ -238,17 +238,17 @@ msgstr "Importuj…"
 msgid "Re_move pages"
 msgstr "_Usuń strony"
 
-msgid "Select _all"
-msgstr "Z_aznacz wszystko"
-
-msgid "_Undo"
-msgstr "_Cofnij"
+msgid "_Select all"
+msgstr "_Zaznacz wszystko"
 
 msgid "Undo a_ll"
 msgstr "Cofnij _wszystko"
 
 msgid "_Redo"
 msgstr "P_onów"
+
+msgid "_Undo"
+msgstr "_Cofnij"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -3198,9 +3198,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_Zapisz"
 
-msgid "Save page _as…"
-msgstr "Zapi_sz stronę jako…"
-
 msgid "_Zoom"
 msgstr "Po_większenie"
 
@@ -4389,6 +4386,12 @@ msgstr "_Włącz"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
+
+#~ msgid "_Save page as…"
+#~ msgstr "Zapi_sz stronę jako…"
+
+#~ msgid "Select _all"
+#~ msgstr "Z_aznacz wszystko"
 
 #~ msgid "Page number"
 #~ msgstr "Numer strony"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -212,7 +212,7 @@ msgstr "تغییر نام پرونده"
 msgid "Re_name page…"
 msgstr "ت_غییر نام صفحه…"
 
-msgid "_Save page as…"
+msgid "Save page _as…"
 msgstr "ذخ_یره صفحه با نام…"
 
 msgid "_Copy pages"
@@ -227,17 +227,17 @@ msgstr "درون‌ریزی…"
 msgid "Re_move pages"
 msgstr "_حذف صفحه‌ها"
 
-msgid "Select _all"
-msgstr "انتخاب _همه"
-
-msgid "_Undo"
-msgstr "_واگرد"
+msgid "_Select all"
+msgstr "ا_نتخاب همه"
 
 msgid "Undo a_ll"
 msgstr "_بازگردانی همه"
 
 msgid "_Redo"
 msgstr "_ازنو"
+
+msgid "_Undo"
+msgstr "_واگرد"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -3077,9 +3077,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_ذخیره"
 
-msgid "Save page _as…"
-msgstr "ذخ_یره صفحه با نام…"
-
 msgid "_Zoom"
 msgstr "ب_زرگ‌نمایی"
 
@@ -4217,6 +4214,12 @@ msgstr "شامل _کردن"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نمایش کتاب‌خانه"
+
+#~ msgid "_Save page as…"
+#~ msgstr "ذخ_یره صفحه با نام…"
+
+#~ msgid "Select _all"
+#~ msgstr "انتخاب _همه"
 
 #~ msgid "Page number"
 #~ msgstr "شمارهٔ صفحه"

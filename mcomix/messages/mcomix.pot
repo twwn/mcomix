@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -246,8 +246,8 @@ msgstr ""
 msgid "Re_name page…"
 msgstr ""
 
-#: mcomix/edit_image_area.py:198
-msgid "_Save page as…"
+#: mcomix/edit_image_area.py:198 mcomix/ui.py:718 mcomix/ui.py:720
+msgid "Save page _as…"
 msgstr ""
 
 #: mcomix/edit_image_area.py:199
@@ -267,19 +267,19 @@ msgid "Re_move pages"
 msgstr ""
 
 #: mcomix/edit_image_area.py:208
-msgid "Select _all"
+msgid "_Select all"
 msgstr ""
 
-#: mcomix/edit_menus.py:36 mcomix/ui.py:670
-msgid "_Undo"
-msgstr ""
-
-#: mcomix/edit_menus.py:37 mcomix/edit_panel.py:398 mcomix/ui.py:672
+#: mcomix/edit_menus.py:35 mcomix/edit_panel.py:398 mcomix/ui.py:672
 msgid "Undo a_ll"
 msgstr ""
 
-#: mcomix/edit_menus.py:39 mcomix/ui.py:674
+#: mcomix/edit_menus.py:36 mcomix/ui.py:674
 msgid "_Redo"
+msgstr ""
+
+#: mcomix/edit_menus.py:39 mcomix/ui.py:670
+msgid "_Undo"
 msgstr ""
 
 #: mcomix/edit_panel.py:116
@@ -3476,10 +3476,6 @@ msgstr ""
 #: mcomix/ui.py:716
 msgctxt "File menu"
 msgid "_Save"
-msgstr ""
-
-#: mcomix/ui.py:718 mcomix/ui.py:720
-msgid "Save page _as…"
 msgstr ""
 
 #: mcomix/ui.py:722

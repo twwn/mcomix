@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -187,8 +187,8 @@ msgstr "파일 이름 변경"
 msgid "Re_name page…"
 msgstr "쪽 이름 변경(_N)…"
 
-msgid "_Save page as…"
-msgstr "페이지를 다른 이름으로 저장(_S)…"
+msgid "Save page _as…"
+msgstr "페이지를 다른 이름으로 저장(_A)…"
 
 msgid "_Copy pages"
 msgstr "쪽 복사(_C)"
@@ -202,17 +202,17 @@ msgstr "가져오기…"
 msgid "Re_move pages"
 msgstr "페이지 제거(_M)"
 
-msgid "Select _all"
-msgstr "모두 선택(_A)"
-
-msgid "_Undo"
-msgstr "실행 취소(_U)"
+msgid "_Select all"
+msgstr "모두 선택(_S)"
 
 msgid "Undo a_ll"
 msgstr "모두 실행 취소(_L)"
 
 msgid "_Redo"
 msgstr "다시 실행(_R)"
+
+msgid "_Undo"
+msgstr "실행 취소(_U)"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -2732,9 +2732,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "저장(_S)"
 
-msgid "Save page _as…"
-msgstr "페이지를 다른 이름으로 저장(_A)…"
-
 msgid "_Zoom"
 msgstr "확대/축소(_Z)"
 
@@ -3749,6 +3746,12 @@ msgstr "포함(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
+
+#~ msgid "_Save page as…"
+#~ msgstr "페이지를 다른 이름으로 저장(_S)…"
+
+#~ msgid "Select _all"
+#~ msgstr "모두 선택(_A)"
 
 #~ msgid "Page number"
 #~ msgstr "페이지 번호"

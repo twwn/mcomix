@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -189,7 +189,7 @@ msgstr "Renomear arquivo"
 msgid "Re_name page…"
 msgstr "Re_nomear página…"
 
-msgid "_Save page as…"
+msgid "Save page _as…"
 msgstr "Salvar página _como…"
 
 msgid "_Copy pages"
@@ -204,17 +204,17 @@ msgstr "Importar…"
 msgid "Re_move pages"
 msgstr "R_emover páginas"
 
-msgid "Select _all"
+msgid "_Select all"
 msgstr "_Selecionar tudo"
-
-msgid "_Undo"
-msgstr "Desfa_zer"
 
 msgid "Undo a_ll"
 msgstr "_Desfazer tudo"
 
 msgid "_Redo"
 msgstr "_Refazer"
+
+msgid "_Undo"
+msgstr "Desfa_zer"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -2799,9 +2799,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "Sa_lvar"
 
-msgid "Save page _as…"
-msgstr "Salvar página _como…"
-
 msgid "_Zoom"
 msgstr "A_mpliação"
 
@@ -3859,6 +3856,12 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Procurar novos livros na primeira vez que a biblioteca for exibida"
+
+#~ msgid "_Save page as…"
+#~ msgstr "Salvar página _como…"
+
+#~ msgid "Select _all"
+#~ msgstr "_Selecionar tudo"
 
 #~ msgid "Page number"
 #~ msgstr "Número da página"

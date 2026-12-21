@@ -195,7 +195,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
         pages = Gio.Menu()
         for label, action, key_of, key in (
                 (_('Re_name page…'), 'imagearea.rename', 'rename_page', None),
-                (_('_Save page as…'), 'imagearea.save', 'extract_page', None),
+                (_('Save page _as…'), 'imagearea.save', 'extract_page', None),
                 (_('_Copy pages'), 'imagearea.copy', 'copy_page', None),
                 (_('_Paste'), 'imagearea.paste', None, edit_menus.PASTE_KEY),
                 # What the Import button does, as a dialog's entry: its
@@ -205,7 +205,7 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
                 # Named for what it takes out, as Copy pages is: a folder
                 # book is no archive, and the item had no access key.
                 (_('Re_move pages'), 'imagearea.remove', 'delete', None),
-                (_('Select _all'), 'imagearea.select-all', None,
+                (_('_Select all'), 'imagearea.select-all', None,
                  edit_menus.SELECT_ALL_KEY)):
             pages.append_item(edit_menus.item(window, label, action, key_of,
                                               key))

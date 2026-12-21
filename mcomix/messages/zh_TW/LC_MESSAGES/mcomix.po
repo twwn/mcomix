@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -190,8 +190,8 @@ msgstr "重新命名檔案"
 msgid "Re_name page…"
 msgstr "重新命名頁面(_N)…"
 
-msgid "_Save page as…"
-msgstr "頁面另存為(_S)…"
+msgid "Save page _as…"
+msgstr "頁面另存為(_A)…"
 
 msgid "_Copy pages"
 msgstr "複製頁面(_C)"
@@ -205,17 +205,17 @@ msgstr "匯入…"
 msgid "Re_move pages"
 msgstr "移除頁面(_M)"
 
-msgid "Select _all"
-msgstr "全選(_A)"
-
-msgid "_Undo"
-msgstr "復原(_U)"
+msgid "_Select all"
+msgstr "全選(_S)"
 
 msgid "Undo a_ll"
 msgstr "全部復原(_L)"
 
 msgid "_Redo"
 msgstr "重做(_R)"
+
+msgid "_Undo"
+msgstr "復原(_U)"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -2669,9 +2669,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "儲存(_S)"
 
-msgid "Save page _as…"
-msgstr "頁面另存為(_A)…"
-
 msgid "_Zoom"
 msgstr "縮放(_Z)"
 
@@ -3669,6 +3666,12 @@ msgstr "納入(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次顯示書庫時尋找新書(_L)"
+
+#~ msgid "_Save page as…"
+#~ msgstr "頁面另存為(_S)…"
+
+#~ msgid "Select _all"
+#~ msgstr "全選(_A)"
 
 #~ msgid "Page number"
 #~ msgstr "頁碼"

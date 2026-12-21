@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -218,8 +218,8 @@ msgstr "Reanomena el fitxer"
 msgid "Re_name page…"
 msgstr "Rea_nomena la pàgina…"
 
-msgid "_Save page as…"
-msgstr "An_omena i desa la pàgina…"
+msgid "Save page _as…"
+msgstr "_Anomena i desa la pàgina…"
 
 msgid "_Copy pages"
 msgstr "_Copia les pàgines"
@@ -235,17 +235,17 @@ msgstr "Importa…"
 msgid "Re_move pages"
 msgstr "Treu _les pàgines"
 
-msgid "Select _all"
-msgstr "Seleccion_a-ho tot"
-
-msgid "_Undo"
-msgstr "_Desfés"
+msgid "_Select all"
+msgstr "_Selecciona-ho tot"
 
 msgid "Undo a_ll"
 msgstr "Desfés-ho _tot"
 
 msgid "_Redo"
 msgstr "_Refés"
+
+msgid "_Undo"
+msgstr "_Desfés"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -3178,9 +3178,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_Desa"
 
-msgid "Save page _as…"
-msgstr "_Anomena i desa la pàgina…"
-
 msgid "_Zoom"
 msgstr "Amplia_ció"
 
@@ -4345,6 +4342,12 @@ msgstr "_Inclou"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
+
+#~ msgid "_Save page as…"
+#~ msgstr "An_omena i desa la pàgina…"
+
+#~ msgid "Select _all"
+#~ msgstr "Seleccion_a-ho tot"
 
 #~ msgid "Page number"
 #~ msgstr "Número de pàgina"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -198,7 +198,7 @@ msgstr "Datei umbenennen"
 msgid "Re_name page…"
 msgstr "_Seite umbenennen…"
 
-msgid "_Save page as…"
+msgid "Save page _as…"
 msgstr "Seite speichern _unter…"
 
 msgid "_Copy pages"
@@ -213,17 +213,17 @@ msgstr "Importieren…"
 msgid "Re_move pages"
 msgstr "Seiten _entfernen"
 
-msgid "Select _all"
-msgstr "A_lles markieren"
-
-msgid "_Undo"
-msgstr "_Rückgängig"
+msgid "_Select all"
+msgstr "_Alles markieren"
 
 msgid "Undo a_ll"
 msgstr "Alles r_ückgängig"
 
 msgid "_Redo"
 msgstr "_Wiederholen"
+
+msgid "_Undo"
+msgstr "_Rückgängig"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -2837,9 +2837,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_Speichern"
 
-msgid "Save page _as…"
-msgstr "Seite speichern _unter…"
-
 msgid "_Zoom"
 msgstr "_Zoom"
 
@@ -3920,6 +3917,12 @@ msgstr "Ein_beziehen"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Neue Bücher suchen, wenn die Bibliothek zum ersten Mal angezeigt wird"
+
+#~ msgid "_Save page as…"
+#~ msgstr "Seite speichern _unter…"
+
+#~ msgid "Select _all"
+#~ msgstr "A_lles markieren"
 
 #~ msgid "Page number"
 #~ msgstr "Seitennummer"

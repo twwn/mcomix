@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -193,8 +193,8 @@ msgstr "Pervadinti failą"
 msgid "Re_name page…"
 msgstr "Pervad_inti puslapį…"
 
-msgid "_Save page as…"
-msgstr "_Įrašyti puslapį taip…"
+msgid "Save page _as…"
+msgstr "Įraš_yti puslapį taip…"
 
 msgid "_Copy pages"
 msgstr "Kopij_uoti puslapius"
@@ -208,17 +208,17 @@ msgstr "Importuoti…"
 msgid "Re_move pages"
 msgstr "Pa_šalinti puslapius"
 
-msgid "Select _all"
+msgid "_Select all"
 msgstr "_Pažymėti viską"
-
-msgid "_Undo"
-msgstr "_Atšaukti"
 
 msgid "Undo a_ll"
 msgstr "Atšaukti _viską"
 
 msgid "_Redo"
 msgstr "A_tstatyti"
+
+msgid "_Undo"
+msgstr "_Atšaukti"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -2796,9 +2796,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "Į_rašyti"
 
-msgid "Save page _as…"
-msgstr "Įrašyti puslapį t_aip…"
-
 msgid "_Zoom"
 msgstr "M_astelis"
 
@@ -3879,6 +3876,12 @@ msgstr "Įt_raukti"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Ieškoti naujų _knygų pirmą kartą parodžius biblioteką"
+
+#~ msgid "_Save page as…"
+#~ msgstr "_Įrašyti puslapį taip…"
+
+#~ msgid "Select _all"
+#~ msgstr "_Pažymėti viską"
 
 #~ msgid "Page number"
 #~ msgstr "Puslapio numeris"

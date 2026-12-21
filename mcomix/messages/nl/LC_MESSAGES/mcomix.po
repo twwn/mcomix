@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -211,8 +211,8 @@ msgstr "Bestand hernoemen"
 msgid "Re_name page…"
 msgstr "Pagina _hernoemen…"
 
-msgid "_Save page as…"
-msgstr "Pagina op_slaan als…"
+msgid "Save page _as…"
+msgstr "Pagina opslaan _als…"
 
 msgid "_Copy pages"
 msgstr "Pagina's _kopiëren"
@@ -226,17 +226,17 @@ msgstr "Importeren…"
 msgid "Re_move pages"
 msgstr "Pagina's _verwijderen"
 
-msgid "Select _all"
-msgstr "_Alles selecteren"
-
-msgid "_Undo"
-msgstr "_Ongedaan maken"
+msgid "_Select all"
+msgstr "A_lles selecteren"
 
 msgid "Undo a_ll"
 msgstr "Alles ongedaan _maken"
 
 msgid "_Redo"
 msgstr "Op_nieuw"
+
+msgid "_Undo"
+msgstr "_Ongedaan maken"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -3130,9 +3130,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "Opslaa_n"
 
-msgid "Save page _as…"
-msgstr "Pagina opslaan _als…"
-
 #
 msgid "_Zoom"
 msgstr "_Zoomen"
@@ -4295,6 +4292,12 @@ msgstr "Op_nemen"
 msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Nieuwe _boeken zoeken wanneer de bibliotheek voor het eerst wordt getoond"
+
+#~ msgid "_Save page as…"
+#~ msgstr "Pagina op_slaan als…"
+
+#~ msgid "Select _all"
+#~ msgstr "_Alles selecteren"
 
 #~ msgid "Page number"
 #~ msgstr "Paginanummer"

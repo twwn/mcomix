@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -225,7 +225,7 @@ msgstr "Renombrar archivo"
 msgid "Re_name page…"
 msgstr "Renombrar p_ágina…"
 
-msgid "_Save page as…"
+msgid "Save page _as…"
 msgstr "Guardar página _como…"
 
 msgid "_Copy pages"
@@ -242,17 +242,17 @@ msgstr "Importar…"
 msgid "Re_move pages"
 msgstr "_Quitar páginas"
 
-msgid "Select _all"
-msgstr "Seleccionar _todo"
-
-msgid "_Undo"
-msgstr "_Deshacer"
+msgid "_Select all"
+msgstr "S_eleccionar todo"
 
 msgid "Undo a_ll"
 msgstr "De_shacer todo"
 
 msgid "_Redo"
 msgstr "_Rehacer"
+
+msgid "_Undo"
+msgstr "_Deshacer"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -3180,9 +3180,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_Guardar"
 
-msgid "Save page _as…"
-msgstr "Guardar página _como…"
-
 msgid "_Zoom"
 msgstr "_Zoom"
 
@@ -4339,6 +4336,12 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Buscar libros nuevos la primera vez que se muestra la biblioteca"
+
+#~ msgid "_Save page as…"
+#~ msgstr "Guardar página _como…"
+
+#~ msgid "Select _all"
+#~ msgstr "Seleccionar _todo"
 
 #~ msgid "Page number"
 #~ msgstr "Número de página"

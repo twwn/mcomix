@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -198,8 +198,8 @@ msgstr "重命名文件"
 msgid "Re_name page…"
 msgstr "重命名页面(_N)…"
 
-msgid "_Save page as…"
-msgstr "页面另存为(_S)…"
+msgid "Save page _as…"
+msgstr "页面另存为(_A)…"
 
 msgid "_Copy pages"
 msgstr "复制页面(_C)"
@@ -215,17 +215,17 @@ msgstr "导入…"
 msgid "Re_move pages"
 msgstr "移除页面(_M)"
 
-msgid "Select _all"
-msgstr "全选(_A)"
-
-msgid "_Undo"
-msgstr "撤消(_U)"
+msgid "_Select all"
+msgstr "全选(_S)"
 
 msgid "Undo a_ll"
 msgstr "全部撤销(_L)"
 
 msgid "_Redo"
 msgstr "重做(_R)"
+
+msgid "_Undo"
+msgstr "撤消(_U)"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -2682,9 +2682,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "保存(_S)"
 
-msgid "Save page _as…"
-msgstr "页面另存为(_A)…"
-
 msgid "_Zoom"
 msgstr "缩放(_Z)"
 
@@ -3683,6 +3680,12 @@ msgstr "包含(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次显示收藏库时查找新书(_L)"
+
+#~ msgid "_Save page as…"
+#~ msgstr "页面另存为(_S)…"
+
+#~ msgid "Select _all"
+#~ msgstr "全选(_A)"
 
 #~ msgid "Page number"
 #~ msgstr "页码"

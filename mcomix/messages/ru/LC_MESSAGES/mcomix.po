@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -227,7 +227,7 @@ msgstr "Переименовать файл"
 msgid "Re_name page…"
 msgstr "Переименовать _страницу…"
 
-msgid "_Save page as…"
+msgid "Save page _as…"
 msgstr "Сохранить страницу _как…"
 
 msgid "_Copy pages"
@@ -244,17 +244,17 @@ msgstr "Импортировать…"
 msgid "Re_move pages"
 msgstr "_Убрать страницы"
 
-msgid "Select _all"
-msgstr "Выделить вс_ё"
-
-msgid "_Undo"
-msgstr "_Отменить"
+msgid "_Select all"
+msgstr "В_ыделить всё"
 
 msgid "Undo a_ll"
 msgstr "О_тменить всё"
 
 msgid "_Redo"
 msgstr "Ве_рнуть"
+
+msgid "_Undo"
+msgstr "_Отменить"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -3215,9 +3215,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_Сохранить"
 
-msgid "Save page _as…"
-msgstr "Сохранить страницу _как…"
-
 msgid "_Zoom"
 msgstr "М_асштаб"
 
@@ -4420,6 +4417,12 @@ msgstr "_Включить"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Находить новые книги при первом показе библиотеки"
+
+#~ msgid "_Save page as…"
+#~ msgstr "Сохранить страницу _как…"
+
+#~ msgid "Select _all"
+#~ msgstr "Выделить вс_ё"
 
 #~ msgid "Page number"
 #~ msgstr "Номер страницы"

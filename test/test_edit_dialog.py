@@ -861,8 +861,8 @@ class EditArchiveTest(MComixTest):
                 self.panel._image_area._popup_menu.get_menu_model()),
             ['imagearea.rename', 'imagearea.save', 'imagearea.copy',
              'imagearea.paste', 'editor.import', 'imagearea.remove',
-             'imagearea.select-all', 'editor.undo', 'editor.undo-all',
-             'editor.redo'])
+             'imagearea.select-all', 'editor.undo', 'editor.redo',
+             'editor.undo-all'])
 
     def _move_by_key(self, keyval, state=Gdk.ModifierType.ALT_MASK):
         """Press <keyval> with <state> on the page grid, as its keyboard
@@ -998,7 +998,7 @@ class EditArchiveTest(MComixTest):
             self._popup_actions(
                 self.panel._comment_area._popup_menu.get_menu_model()),
             ['commentarea.rename', 'commentarea.remove',
-             'editor.undo', 'editor.undo-all', 'editor.redo'])
+             'editor.undo', 'editor.redo', 'editor.undo-all'])
 
     def test_the_keyboard_opens_the_page_menu(self):
         """The editor has no menu bar, and its popup was reachable with

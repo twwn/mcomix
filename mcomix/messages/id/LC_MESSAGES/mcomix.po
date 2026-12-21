@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -218,8 +218,8 @@ msgstr "Ganti nama berkas"
 msgid "Re_name page…"
 msgstr "_Ganti nama halaman…"
 
-msgid "_Save page as…"
-msgstr "_Simpan halaman sebagai…"
+msgid "Save page _as…"
+msgstr "Simp_an halaman sebagai…"
 
 msgid "_Copy pages"
 msgstr "Sa_lin halaman"
@@ -235,17 +235,17 @@ msgstr "Impor…"
 msgid "Re_move pages"
 msgstr "_Hapus halaman"
 
-msgid "Select _all"
-msgstr "Pilih Semu_a"
-
-msgid "_Undo"
-msgstr "_Tak jadi"
+msgid "_Select all"
+msgstr "P_ilih Semua"
 
 msgid "Undo a_ll"
 msgstr "_Batalkan semua"
 
 msgid "_Redo"
 msgstr "_Jadi lagi"
+
+msgid "_Undo"
+msgstr "_Tak jadi"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -3163,9 +3163,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_Simpan"
 
-msgid "Save page _as…"
-msgstr "Simp_an halaman sebagai…"
-
 msgid "_Zoom"
 msgstr "Perbesara_n"
 
@@ -4287,6 +4284,12 @@ msgstr "_Sertakan"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
+
+#~ msgid "_Save page as…"
+#~ msgstr "_Simpan halaman sebagai…"
+
+#~ msgid "Select _all"
+#~ msgstr "Pilih Semu_a"
 
 #~ msgid "Page number"
 #~ msgstr "Nomor halaman"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -215,7 +215,7 @@ msgstr "Μετονομασία αρχείου"
 msgid "Re_name page…"
 msgstr "Μετονομασ_ία σελίδας…"
 
-msgid "_Save page as…"
+msgid "Save page _as…"
 msgstr "Αποθήκευση σελίδας _ως…"
 
 msgid "_Copy pages"
@@ -230,17 +230,17 @@ msgstr "Εισαγωγή…"
 msgid "Re_move pages"
 msgstr "Αφαίρεση _σελίδων"
 
-msgid "Select _all"
-msgstr "Επιλογή ό_λων"
-
-msgid "_Undo"
-msgstr "Α_ναίρεση"
+msgid "_Select all"
+msgstr "Επ_ιλογή όλων"
 
 msgid "Undo a_ll"
 msgstr "Αναίρεση _όλων"
 
 msgid "_Redo"
 msgstr "Ε_πανάληψη"
+
+msgid "_Undo"
+msgstr "Α_ναίρεση"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -3138,9 +3138,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "Απ_οθήκευση"
 
-msgid "Save page _as…"
-msgstr "Αποθήκευση σελίδας _ως…"
-
 #
 msgid "_Zoom"
 msgstr "_Ζουμ"
@@ -4309,6 +4306,12 @@ msgstr "Συ_μπερίληψη"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
+
+#~ msgid "_Save page as…"
+#~ msgstr "Αποθήκευση σελίδας _ως…"
+
+#~ msgid "Select _all"
+#~ msgstr "Επιλογή ό_λων"
 
 #~ msgid "Page number"
 #~ msgstr "Αριθμός σελίδας"

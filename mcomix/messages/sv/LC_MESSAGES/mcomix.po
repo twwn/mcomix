@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -224,7 +224,7 @@ msgstr "Döp om filen"
 msgid "Re_name page…"
 msgstr "Dö_p om sidan…"
 
-msgid "_Save page as…"
+msgid "Save page _as…"
 msgstr "Spara sidan _som…"
 
 msgid "_Copy pages"
@@ -241,17 +241,17 @@ msgstr "Importera…"
 msgid "Re_move pages"
 msgstr "_Ta bort sidor"
 
-msgid "Select _all"
-msgstr "Markera _allt"
-
-msgid "_Undo"
-msgstr "Å_ngra"
+msgid "_Select all"
+msgstr "_Markera allt"
 
 msgid "Undo a_ll"
 msgstr "_Ångra allt"
 
 msgid "_Redo"
 msgstr "_Gör om"
+
+msgid "_Undo"
+msgstr "Å_ngra"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -3179,9 +3179,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "S_para"
 
-msgid "Save page _as…"
-msgstr "Spara sidan _som…"
-
 msgid "_Zoom"
 msgstr "_Zooma"
 
@@ -4350,6 +4347,12 @@ msgstr "_Inkludera"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hitta nya böcker första gången biblioteket visas"
+
+#~ msgid "_Save page as…"
+#~ msgstr "Spara sidan _som…"
+
+#~ msgid "Select _all"
+#~ msgstr "Markera _allt"
 
 #~ msgid "Page number"
 #~ msgstr "Sidnummer"

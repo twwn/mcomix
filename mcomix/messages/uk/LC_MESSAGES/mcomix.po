@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -190,7 +190,7 @@ msgstr "Перейменувати файл"
 msgid "Re_name page…"
 msgstr "Перей_менувати сторінку…"
 
-msgid "_Save page as…"
+msgid "Save page _as…"
 msgstr "Зберегти сторінку _як…"
 
 msgid "_Copy pages"
@@ -205,17 +205,17 @@ msgstr "Імпортувати…"
 msgid "Re_move pages"
 msgstr "_Прибрати сторінки"
 
-msgid "Select _all"
-msgstr "Виді_лити все"
-
-msgid "_Undo"
-msgstr "_Скасувати"
+msgid "_Select all"
+msgstr "В_иділити все"
 
 msgid "Undo a_ll"
 msgstr "Скасувати _все"
 
 msgid "_Redo"
 msgstr "П_овторити"
+
+msgid "_Undo"
+msgstr "_Скасувати"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -2804,9 +2804,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_Зберегти"
 
-msgid "Save page _as…"
-msgstr "Зберегти сторінку _як…"
-
 msgid "_Zoom"
 msgstr "Масш_таб"
 
@@ -3887,6 +3884,12 @@ msgstr "_Урахувати"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Знаходити нові книжки при першому показі бібліотеки"
+
+#~ msgid "_Save page as…"
+#~ msgstr "Зберегти сторінку _як…"
+
+#~ msgid "Select _all"
+#~ msgstr "Виді_лити все"
 
 #~ msgid "Page number"
 #~ msgstr "Номер сторінки"

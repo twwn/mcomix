@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -219,7 +219,7 @@ msgstr "Přejmenovat soubor"
 msgid "Re_name page…"
 msgstr "Př_ejmenovat stránku…"
 
-msgid "_Save page as…"
+msgid "Save page _as…"
 msgstr "Uložit stránku _jako…"
 
 msgid "_Copy pages"
@@ -236,17 +236,17 @@ msgstr "Importovat…"
 msgid "Re_move pages"
 msgstr "Odebrat _stránky"
 
-msgid "Select _all"
-msgstr "V_ybrat vše"
-
-msgid "_Undo"
-msgstr "_Zpět"
+msgid "_Select all"
+msgstr "_Vybrat vše"
 
 msgid "Undo a_ll"
 msgstr "Vr_átit vše"
 
 msgid "_Redo"
 msgstr "Zn_ovu"
+
+msgid "_Undo"
+msgstr "_Zpět"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -3167,9 +3167,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_Uložit"
 
-msgid "Save page _as…"
-msgstr "Uložit stránku _jako…"
-
 msgid "_Zoom"
 msgstr "P_řiblížení"
 
@@ -4349,6 +4346,12 @@ msgstr "_Zahrnout"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
+
+#~ msgid "_Save page as…"
+#~ msgstr "Uložit stránku _jako…"
+
+#~ msgid "Select _all"
+#~ msgstr "V_ybrat vše"
 
 #~ msgid "Page number"
 #~ msgstr "Číslo strany"

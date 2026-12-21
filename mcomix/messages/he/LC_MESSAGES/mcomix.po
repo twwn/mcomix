@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -191,8 +191,8 @@ msgstr "שינוי שם קובץ"
 msgid "Re_name page…"
 msgstr "_שינוי שם עמוד…"
 
-msgid "_Save page as…"
-msgstr "ש_מירת העמוד בשם…"
+msgid "Save page _as…"
+msgstr "שמירת העמוד בש_ם…"
 
 msgid "_Copy pages"
 msgstr "העת_קת עמודים"
@@ -206,17 +206,17 @@ msgstr "ייבוא…"
 msgid "Re_move pages"
 msgstr "_הסרת עמודים"
 
-msgid "Select _all"
-msgstr "בחירת ה_כול"
-
-msgid "_Undo"
-msgstr "_ביטול"
+msgid "_Select all"
+msgstr "ב_חירת הכול"
 
 msgid "Undo a_ll"
 msgstr "בט_ל הכול"
 
 msgid "_Redo"
 msgstr "בי_צוע חוזר"
+
+msgid "_Undo"
+msgstr "_ביטול"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -2757,9 +2757,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "_שמירה"
 
-msgid "Save page _as…"
-msgstr "שמירת העמוד _בשם…"
-
 msgid "_Zoom"
 msgstr "_זום"
 
@@ -3810,6 +3807,12 @@ msgstr "_כלול"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
+
+#~ msgid "_Save page as…"
+#~ msgstr "ש_מירת העמוד בשם…"
+
+#~ msgid "Select _all"
+#~ msgstr "בחירת ה_כול"
 
 #~ msgid "Page number"
 #~ msgstr "מספר עמוד"

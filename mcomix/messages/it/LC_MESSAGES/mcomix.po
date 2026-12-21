@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:45+0100\n"
+"POT-Creation-Date: 2026-12-21 02:48+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -195,8 +195,8 @@ msgstr "Cambia nome file"
 msgid "Re_name page…"
 msgstr "Cam_bia nome pagina…"
 
-msgid "_Save page as…"
-msgstr "Sa_lva la pagina come…"
+msgid "Save page _as…"
+msgstr "_Salva la pagina come…"
 
 msgid "_Copy pages"
 msgstr "Copia pa_gine"
@@ -210,17 +210,17 @@ msgstr "Importa…"
 msgid "Re_move pages"
 msgstr "Rimuovi _pagine"
 
-msgid "Select _all"
-msgstr "_Seleziona tutto"
-
-msgid "_Undo"
-msgstr "_Annulla"
+msgid "_Select all"
+msgstr "S_eleziona tutto"
 
 msgid "Undo a_ll"
 msgstr "A_nnulla tutto"
 
 msgid "_Redo"
 msgstr "_Ripeti"
+
+msgid "_Undo"
+msgstr "_Annulla"
 
 msgctxt "archive editor"
 msgid "_Import…"
@@ -2827,9 +2827,6 @@ msgctxt "File menu"
 msgid "_Save"
 msgstr "Sal_va"
 
-msgid "Save page _as…"
-msgstr "_Salva la pagina come…"
-
 msgid "_Zoom"
 msgstr "_Zoom"
 
@@ -3892,6 +3889,12 @@ msgstr "_Includi"
 msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Cerca _nuovi libri quando la libreria viene mostrata per la prima volta"
+
+#~ msgid "_Save page as…"
+#~ msgstr "Sa_lva la pagina come…"
+
+#~ msgid "Select _all"
+#~ msgstr "_Seleziona tutto"
 
 #~ msgid "Page number"
 #~ msgstr "Numero di pagina"

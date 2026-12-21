@@ -28,15 +28,20 @@ def item(window: "main.MainWindow", label: str, action: str,
 
 
 def history(window: "main.MainWindow", undo: bool = True) -> Gio.Menu:
-    """Undo, Undo all and Redo, with their keys: the section both lists'
-    menus end with, and, without Undo, the menu of the Undo button's
-    arrow, whose face undoes."""
+    """Undo, Redo and Undo all, with their keys, in the order of the
+    window's Edit menu: the section both lists' menus end with.  Without
+    Undo, the menu of the Undo button's arrow, whose face undoes: Undo
+    all first there, as the step beyond the face."""
+    undo_all = item(window, _('Undo a_ll'), 'editor.undo-all', 'undo_all')
+    redo = item(window, _('_Redo'), 'editor.redo', 'redo')
     section = Gio.Menu()
     if undo:
         section.append_item(item(window, _('_Undo'), 'editor.undo', 'undo'))
-    section.append_item(item(window, _('Undo a_ll'), 'editor.undo-all',
-                             'undo_all'))
-    section.append_item(item(window, _('_Redo'), 'editor.redo', 'redo'))
+        section.append_item(redo)
+        section.append_item(undo_all)
+    else:
+        section.append_item(undo_all)
+        section.append_item(redo)
     return section
 
 
