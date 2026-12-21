@@ -66,7 +66,9 @@ class BookCheckDialogTest(_LibraryWindowTest):
                          {path: checked.fault
                           for path, checked in found.found.items()})
         self.assertEqual([], self.asked)
-        texts = '\n'.join(label_texts(found))
+        # The window's content alone: on Windows a cover's tooltip,
+        # "sound.cbz", turned up among the window's labels.
+        texts = '\n'.join(label_texts(found.get_content_area()))
         self.assertIn('2 books cannot be read in full.', texts)
         self.assertIn('damaged - 1 file cannot be read', texts)
         self.assertNotIn('sound.cbz', texts)
