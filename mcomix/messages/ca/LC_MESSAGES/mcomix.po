@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -3952,14 +3952,14 @@ msgstr[1] "%d llibres"
 msgid "Collections"
 msgstr "Col·leccions"
 
-msgid "New"
-msgstr "Nova"
+msgid "Ne_w collection…"
+msgstr "_Col·lecció nova…"
 
 msgid "_Duplicate"
 msgstr "_Duplica"
 
-msgid "Relocate…"
-msgstr "Reubica…"
+msgid "Re_locate…"
+msgstr "_Reubica…"
 
 msgid "Library collections"
 msgstr "Col·leccions de la biblioteca"
@@ -4302,6 +4302,12 @@ msgstr "_Inclou"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
+
+#~ msgid "New"
+#~ msgstr "Nova"
+
+#~ msgid "Relocate…"
+#~ msgstr "Reubica…"
 
 #
 # File: src/filechooser.py, line: 195

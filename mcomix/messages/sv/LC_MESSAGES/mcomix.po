@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -3963,14 +3963,14 @@ msgstr[1] "%d böcker"
 msgid "Collections"
 msgstr "Samlingar"
 
-msgid "New"
-msgstr "Ny"
+msgid "Ne_w collection…"
+msgstr "Ny _samling…"
 
 msgid "_Duplicate"
 msgstr "_Duplicera"
 
-msgid "Relocate…"
-msgstr "Ny plats…"
+msgid "Re_locate…"
+msgstr "_Ny plats…"
 
 msgid "Library collections"
 msgstr "Bibliotekssamlingar"
@@ -4307,6 +4307,12 @@ msgstr "_Inkludera"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hitta nya böcker första gången biblioteket visas"
+
+#~ msgid "New"
+#~ msgstr "Ny"
+
+#~ msgid "Relocate…"
+#~ msgstr "Ny plats…"
 
 #
 # File: src/filechooser.py, line: 195

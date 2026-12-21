@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -3466,14 +3466,14 @@ msgstr[1] "%d libros"
 msgid "Collections"
 msgstr "Coleccións"
 
-msgid "New"
-msgstr "Nova"
+msgid "Ne_w collection…"
+msgstr "Nova _colección…"
 
 msgid "_Duplicate"
 msgstr "Du_plicar"
 
-msgid "Relocate…"
-msgstr "Recolocar…"
+msgid "Re_locate…"
+msgstr "_Recolocar…"
 
 msgid "Library collections"
 msgstr "Coleccións da biblioteca"
@@ -3788,6 +3788,12 @@ msgstr "_Incluír"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Buscar libros novos a primeira vez que se mostra a biblioteca"
+
+#~ msgid "New"
+#~ msgstr "Nova"
+
+#~ msgid "Relocate…"
+#~ msgstr "Recolocar…"
 
 #~ msgid "Automatically scan for new books when library is _opened"
 #~ msgstr "Buscar automaticamente libros novos ao _abrir a biblioteca"

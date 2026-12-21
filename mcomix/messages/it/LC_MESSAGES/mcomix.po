@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -3512,14 +3512,14 @@ msgstr[1] "%d libri"
 msgid "Collections"
 msgstr "Collezioni"
 
-msgid "New"
-msgstr "Nuovo"
+msgid "Ne_w collection…"
+msgstr "Nuova _collezione…"
 
 msgid "_Duplicate"
 msgstr "_Duplica"
 
-msgid "Relocate…"
-msgstr "Ricolloca…"
+msgid "Re_locate…"
+msgstr "R_icolloca…"
 
 msgid "Library collections"
 msgstr "Collezioni della libreria"
@@ -3834,7 +3834,14 @@ msgid "_Include"
 msgstr "_Includi"
 
 msgid "_Look for new books when the library is first shown"
-msgstr "Cerca _nuovi libri quando la libreria viene mostrata per la prima volta"
+msgstr ""
+"Cerca _nuovi libri quando la libreria viene mostrata per la prima volta"
+
+#~ msgid "New"
+#~ msgstr "Nuovo"
+
+#~ msgid "Relocate…"
+#~ msgstr "Ricolloca…"
 
 #~ msgid "Automatically scan for new books when library is _opened"
 #~ msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"

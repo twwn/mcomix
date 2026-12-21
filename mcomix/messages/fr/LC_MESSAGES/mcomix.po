@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -3529,14 +3529,14 @@ msgstr[1] "%d livres"
 msgid "Collections"
 msgstr "Collections"
 
-msgid "New"
-msgstr "_Nouveau"
+msgid "Ne_w collection…"
+msgstr "Nouvelle _collection…"
 
 msgid "_Duplicate"
 msgstr "Dupli_quer"
 
-msgid "Relocate…"
-msgstr "Relocaliser…"
+msgid "Re_locate…"
+msgstr "Re_localiser…"
 
 msgid "Library collections"
 msgstr "Collections de la bibliothèque"
@@ -3859,6 +3859,12 @@ msgstr "_Inclure"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Chercher les nouveaux livres au premier affichage de la bibliothèque"
+
+#~ msgid "New"
+#~ msgstr "_Nouveau"
+
+#~ msgid "Relocate…"
+#~ msgstr "Relocaliser…"
 
 #~ msgid "Automatically scan for new books when library is _opened"
 #~ msgstr ""

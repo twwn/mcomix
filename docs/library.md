@@ -79,7 +79,7 @@ Right-click a collection for:
 | Entry | Does |
 |---|---|
 | "Add…" | Adds books to it |
-| "New" | Makes a collection |
+| "New collection…" | Makes a collection, asking its name |
 | "Rename" | Renames it (F2) |
 | "Duplicate" | Makes a copy beside it, holding every book it shows |
 | "Clean up" | Drops books whose files are gone: see below |

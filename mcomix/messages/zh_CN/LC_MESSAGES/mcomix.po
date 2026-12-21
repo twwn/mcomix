@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -3331,14 +3331,14 @@ msgstr[0] "%d 本书"
 msgid "Collections"
 msgstr "收藏"
 
-msgid "New"
-msgstr "新增"
+msgid "Ne_w collection…"
+msgstr "新建收藏(_W)…"
 
 msgid "_Duplicate"
 msgstr "副本(_D)"
 
-msgid "Relocate…"
-msgstr "重新定位…"
+msgid "Re_locate…"
+msgstr "重新定位(_L)…"
 
 msgid "Library collections"
 msgstr "收藏库的收藏"
@@ -3628,6 +3628,12 @@ msgstr "包含(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次显示收藏库时查找新书(_L)"
+
+#~ msgid "New"
+#~ msgstr "新增"
+
+#~ msgid "Relocate…"
+#~ msgstr "重新定位…"
 
 #~ msgid "Automatically scan for new books when library is _opened"
 #~ msgstr "当打开收藏库时自动扫描新书(_O)"

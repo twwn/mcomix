@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -3952,14 +3952,14 @@ msgstr[2] "%d knih"
 msgid "Collections"
 msgstr "Sbírky"
 
-msgid "New"
-msgstr "Nová"
+msgid "Ne_w collection…"
+msgstr "Nová _sbírka…"
 
 msgid "_Duplicate"
 msgstr "_Duplikovat"
 
-msgid "Relocate…"
-msgstr "Přemístit…"
+msgid "Re_locate…"
+msgstr "P_řemístit…"
 
 msgid "Library collections"
 msgstr "Sbírky knihovny"
@@ -4305,6 +4305,12 @@ msgstr "_Zahrnout"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
+
+#~ msgid "New"
+#~ msgstr "Nová"
+
+#~ msgid "Relocate…"
+#~ msgstr "Přemístit…"
 
 #
 # File: src/filechooser.py, line: 195

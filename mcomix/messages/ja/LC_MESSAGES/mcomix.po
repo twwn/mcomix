@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -3414,14 +3414,14 @@ msgstr[0] "%d 冊の本"
 msgid "Collections"
 msgstr "コレクション"
 
-msgid "New"
-msgstr "新規"
+msgid "Ne_w collection…"
+msgstr "新規コレクション(_W)…"
 
 msgid "_Duplicate"
 msgstr "複製(_D)"
 
-msgid "Relocate…"
-msgstr "場所を変更…"
+msgid "Re_locate…"
+msgstr "場所を変更(_L)…"
 
 msgid "Library collections"
 msgstr "ライブラリーコレクション"
@@ -3728,6 +3728,12 @@ msgstr "含める(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "ライブラリーを初めて表示したとき新しい本を探す(_L)"
+
+#~ msgid "New"
+#~ msgstr "新規"
+
+#~ msgid "Relocate…"
+#~ msgstr "場所を変更…"
 
 #~ msgid "Automatically scan for new books when library is _opened"
 #~ msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -3496,14 +3496,14 @@ msgstr[2] "%d knygų"
 msgid "Collections"
 msgstr "Kolekcijos"
 
-msgid "New"
-msgstr "Nauja"
+msgid "Ne_w collection…"
+msgstr "Nauja _kolekcija…"
 
 msgid "_Duplicate"
 msgstr "Du_bliuoti"
 
-msgid "Relocate…"
-msgstr "Nurodyti naują vietą…"
+msgid "Re_locate…"
+msgstr "Nurodyti _naują vietą…"
 
 msgid "Library collections"
 msgstr "Bibliotekos kolekcijos"
@@ -3822,6 +3822,12 @@ msgstr "Įt_raukti"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Ieškoti naujų _knygų pirmą kartą parodžius biblioteką"
+
+#~ msgid "New"
+#~ msgstr "Nauja"
+
+#~ msgid "Relocate…"
+#~ msgstr "Nurodyti naują vietą…"
 
 #~ msgid "Automatically scan for new books when library is _opened"
 #~ msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"

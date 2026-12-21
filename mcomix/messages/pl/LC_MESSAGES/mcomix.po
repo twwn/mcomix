@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -3991,14 +3991,14 @@ msgstr[2] "%d książek"
 msgid "Collections"
 msgstr "Kolekcje"
 
-msgid "New"
-msgstr "Nowa"
+msgid "Ne_w collection…"
+msgstr "Nowa _kolekcja…"
 
 msgid "_Duplicate"
 msgstr "_Powiel"
 
-msgid "Relocate…"
-msgstr "Nowe położenie…"
+msgid "Re_locate…"
+msgstr "N_owe położenie…"
 
 msgid "Library collections"
 msgstr "Kolekcje biblioteki"
@@ -4345,6 +4345,12 @@ msgstr "_Włącz"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
+
+#~ msgid "New"
+#~ msgstr "Nowa"
+
+#~ msgid "Relocate…"
+#~ msgstr "Nowe położenie…"
 
 #
 # File: src/filechooser.py, line: 195

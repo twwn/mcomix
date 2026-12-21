@@ -148,11 +148,11 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
             ('add', _('_Add…'),
              lambda *args: file_chooser_library_dialog.open_library_filechooser_dialog(
                  self._library)),
-            ('new', _('New'), self.add_collection),
+            ('new', _('Ne_w collection…'), self.add_collection),
             ('rename', _('Re_name'), self._rename_collection),
             ('duplicate', _('_Duplicate'), self._duplicate_collection),
             ('cleanup', _('Clean _up'), self._clean_collection),
-            ('relocate', _('Relocate…'), self._relocate_books),
+            ('relocate', _('Re_locate…'), self._relocate_books),
             ('remove', _('_Remove'), self._remove_collection),
         )
         for name, _label, handler in entries:

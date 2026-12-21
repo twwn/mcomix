@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -4024,14 +4024,14 @@ msgstr[2] "%d книг"
 msgid "Collections"
 msgstr "Коллекции"
 
-msgid "New"
-msgstr "Создать"
+msgid "Ne_w collection…"
+msgstr "Новая _коллекция…"
 
 msgid "_Duplicate"
 msgstr "Дуб_лировать"
 
-msgid "Relocate…"
-msgstr "Новое расположение…"
+msgid "Re_locate…"
+msgstr "_Новое расположение…"
 
 msgid "Library collections"
 msgstr "Коллекции библиотеки"
@@ -4376,6 +4376,12 @@ msgstr "_Включить"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Находить новые книги при первом показе библиотеки"
+
+#~ msgid "New"
+#~ msgstr "Создать"
+
+#~ msgid "Relocate…"
+#~ msgstr "Новое расположение…"
 
 #
 # File: src/filechooser.py, line: 195

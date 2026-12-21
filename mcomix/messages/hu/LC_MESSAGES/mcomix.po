@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -3488,14 +3488,14 @@ msgstr[1] "%d könyv"
 msgid "Collections"
 msgstr "Gyűjtemények"
 
-msgid "New"
-msgstr "Új"
+msgid "Ne_w collection…"
+msgstr "Új _gyűjtemény…"
 
 msgid "_Duplicate"
 msgstr "_Duplikálás"
 
-msgid "Relocate…"
-msgstr "Könyvek új helye…"
+msgid "Re_locate…"
+msgstr "Könyvek új _helye…"
 
 msgid "Library collections"
 msgstr "A könyvtár gyűjteményei"
@@ -3814,6 +3814,12 @@ msgstr "_Visszavétel"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Új könyvek keresése a könyvtár első megjelenítésekor"
+
+#~ msgid "New"
+#~ msgstr "Új"
+
+#~ msgid "Relocate…"
+#~ msgstr "Könyvek új helye…"
 
 #~ msgid "Automatically scan for new books when library is _opened"
 #~ msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"

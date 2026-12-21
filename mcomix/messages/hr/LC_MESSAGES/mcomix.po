@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -3972,14 +3972,14 @@ msgstr[2] "%d knjiga"
 msgid "Collections"
 msgstr "Zbirke"
 
-msgid "New"
-msgstr "Nova"
+msgid "Ne_w collection…"
+msgstr "Nova _zbirka…"
 
 msgid "_Duplicate"
 msgstr "Udvo_struči"
 
-msgid "Relocate…"
-msgstr "Novo mjesto knjiga…"
+msgid "Re_locate…"
+msgstr "Novo _mjesto knjiga…"
 
 msgid "Library collections"
 msgstr "Zbirke biblioteke"
@@ -4325,6 +4325,12 @@ msgstr "U_ključi"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
+
+#~ msgid "New"
+#~ msgstr "Nova"
+
+#~ msgid "Relocate…"
+#~ msgstr "Novo mjesto knjiga…"
 
 #
 # File: src/filechooser.py, line: 195

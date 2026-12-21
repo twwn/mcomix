@@ -13,7 +13,7 @@ import os
 import time
 import unittest.mock
 
-from gi.repository import Gdk, Gtk
+from gi.repository import Gdk, Gio, Gtk
 
 from . import (MComixTest, focused_row, hold_open, menu_keys, prompts_over,
                pump, take_activation_from, wait_for)
@@ -109,6 +109,19 @@ class CollectionAreaTest(MComixTest):
         for _ in range(20):
             pump()
             self.area.allocate(300, 400, -1, None)
+
+    def test_new_says_it_asks_for_a_name_and_every_item_has_a_key(self):
+        """"New" asked for a name without an ellipsis, and it and
+        "Relocate…" had no access key beside items that had one."""
+        model = self.area._collection_menu.get_menu_model()
+        labels = []
+        for index in range(model.get_n_items()):
+            section = model.get_item_link(index, Gio.MENU_LINK_SECTION)
+            labels += [section.get_item_attribute_value(item, 'label', None)
+                       .get_string() for item in range(section.get_n_items())]
+        self.assertIn('Ne_w collection…', labels)
+        self.assertIn('Re_locate…', labels)
+        self.assertEqual([], [label for label in labels if '_' not in label])
 
     def _shown(self):
         return [row.collection for row in self.area._list.each_row()]

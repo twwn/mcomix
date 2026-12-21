@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4330,7 +4330,7 @@ msgid "Collections"
 msgstr ""
 
 #: mcomix/library/collection_area.py:151
-msgid "New"
+msgid "Ne_w collection…"
 msgstr ""
 
 #: mcomix/library/collection_area.py:153
@@ -4338,7 +4338,7 @@ msgid "_Duplicate"
 msgstr ""
 
 #: mcomix/library/collection_area.py:155
-msgid "Relocate…"
+msgid "Re_locate…"
 msgstr ""
 
 #: mcomix/library/collection_area.py:168

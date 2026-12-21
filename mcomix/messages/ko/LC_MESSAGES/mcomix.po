@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:20+0100\n"
+"POT-Creation-Date: 2026-12-21 01:22+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -3388,14 +3388,14 @@ msgstr[0] "%d 권의 책"
 msgid "Collections"
 msgstr "모음집"
 
-msgid "New"
-msgstr "새로"
+msgid "Ne_w collection…"
+msgstr "새 모음집(_W)…"
 
 msgid "_Duplicate"
 msgstr "복제(_D)"
 
-msgid "Relocate…"
-msgstr "위치 변경…"
+msgid "Re_locate…"
+msgstr "위치 변경(_L)…"
 
 msgid "Library collections"
 msgstr "라이브러리 모음집"
@@ -3694,6 +3694,12 @@ msgstr "포함(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
+
+#~ msgid "New"
+#~ msgstr "새로"
+
+#~ msgid "Relocate…"
+#~ msgstr "위치 변경…"
 
 #~ msgid "Automatically scan for new books when library is _opened"
 #~ msgstr "새 책을 모음집에 자동으로 추가(_O)"
