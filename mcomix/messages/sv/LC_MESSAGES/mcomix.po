@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:48+0100\n"
+"POT-Creation-Date: 2026-12-21 07:10+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -1130,8 +1130,8 @@ msgstr "Gör om"
 msgid "Undo all"
 msgstr "Ångra allt"
 
-msgid "Copy page"
-msgstr "Kopiera sidan"
+msgid "Copy"
+msgstr "Kopiera"
 
 #
 # File: src/edit.py, line: 51
@@ -4348,6 +4348,9 @@ msgstr "_Inkludera"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hitta nya böcker första gången biblioteket visas"
 
+#~ msgid "Copy page"
+#~ msgstr "Kopiera sidan"
+
 #~ msgid "_Save page as…"
 #~ msgstr "Spara sidan _som…"
 
@@ -4857,9 +4860,6 @@ msgstr "_Hitta nya böcker första gången biblioteket visas"
 #~ msgstr ""
 #~ "Ångra allt ångrar också %d av de ändringar som gjordes i huvudfönstret "
 #~ "innan redigeraren öppnades."
-
-#~ msgid "Copy"
-#~ msgstr "Kopiera"
 
 #~ msgid "Show side_bar"
 #~ msgstr "_Visa sidopanel"

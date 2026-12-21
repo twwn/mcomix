@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:48+0100\n"
+"POT-Creation-Date: 2026-12-21 07:10+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -1102,8 +1102,8 @@ msgstr "Επανάληψη"
 msgid "Undo all"
 msgstr "Αναίρεση όλων"
 
-msgid "Copy page"
-msgstr "Αντιγραφή σελίδας"
+msgid "Copy"
+msgstr "Αντιγραφή"
 
 #
 msgid "Refresh"
@@ -4307,6 +4307,9 @@ msgstr "Συ_μπερίληψη"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
 
+#~ msgid "Copy page"
+#~ msgstr "Αντιγραφή σελίδας"
+
 #~ msgid "_Save page as…"
 #~ msgstr "Αποθήκευση σελίδας _ως…"
 
@@ -4821,9 +4824,6 @@ msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη �
 #~ msgstr ""
 #~ "Η «Αναίρεση όλων» αναιρεί επίσης %d από τις αλλαγές που έγιναν στο κύριο "
 #~ "παράθυρο πριν ανοίξει ο επεξεργαστής."
-
-#~ msgid "Copy"
-#~ msgstr "Αντιγραφή"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Ε_μφάνιση πλευρικής στήλης"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:48+0100\n"
+"POT-Creation-Date: 2026-12-21 07:10+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -1110,8 +1110,8 @@ msgstr "Refés"
 msgid "Undo all"
 msgstr "Desfés-ho tot"
 
-msgid "Copy page"
-msgstr "Copia la pàgina"
+msgid "Copy"
+msgstr "Copia"
 
 #
 # File: src/edit.py, line: 51
@@ -4343,6 +4343,9 @@ msgstr "_Inclou"
 msgid "_Look for new books when the library is first shown"
 msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
 
+#~ msgid "Copy page"
+#~ msgstr "Copia la pàgina"
+
 #~ msgid "_Save page as…"
 #~ msgstr "An_omena i desa la pàgina…"
 
@@ -4856,9 +4859,6 @@ msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
 #~ msgstr ""
 #~ "Desfer-ho tot també desfà %d dels canvis que la finestra principal va fer "
 #~ "abans d'obrir l'editor."
-
-#~ msgid "Copy"
-#~ msgstr "Copia"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Mostra la _barra lateral"

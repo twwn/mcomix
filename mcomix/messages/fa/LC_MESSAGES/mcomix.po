@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:48+0100\n"
+"POT-Creation-Date: 2026-12-21 07:10+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -1093,8 +1093,8 @@ msgstr "ازنو"
 msgid "Undo all"
 msgstr "بازگردانی همه"
 
-msgid "Copy page"
-msgstr "رونوشت صفحه"
+msgid "Copy"
+msgstr "رونوشت"
 
 #
 msgid "Refresh"
@@ -4215,6 +4215,9 @@ msgstr "شامل _کردن"
 msgid "_Look for new books when the library is first shown"
 msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نمایش کتاب‌خانه"
 
+#~ msgid "Copy page"
+#~ msgstr "رونوشت صفحه"
+
 #~ msgid "_Save page as…"
 #~ msgstr "ذخ_یره صفحه با نام…"
 
@@ -4705,9 +4708,6 @@ msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نما�
 #~ msgstr ""
 #~ "بازگردانی همه %d تغییری را هم که پنجرهٔ اصلی پیش از باز شدن ویرایشگر انجام "
 #~ "داده بود بازمی‌گرداند."
-
-#~ msgid "Copy"
-#~ msgstr "رونوشت"
 
 #~ msgid "Show side_bar"
 #~ msgstr "نمایش نوار _کناری"

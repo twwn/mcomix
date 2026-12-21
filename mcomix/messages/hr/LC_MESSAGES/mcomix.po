@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:48+0100\n"
+"POT-Creation-Date: 2026-12-21 07:10+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -1122,8 +1122,8 @@ msgstr "Ponovi"
 msgid "Undo all"
 msgstr "Poništi sve"
 
-msgid "Copy page"
-msgstr "Kopiraj stranicu"
+msgid "Copy"
+msgstr "Kopiraj"
 
 #
 # File: src/edit.py, line: 51
@@ -4367,6 +4367,9 @@ msgstr "U_ključi"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
 
+#~ msgid "Copy page"
+#~ msgstr "Kopiraj stranicu"
+
 #~ msgid "_Save page as…"
 #~ msgstr "Spremi stranicu _kao…"
 
@@ -4872,9 +4875,6 @@ msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
 #~ msgstr ""
 #~ "Poništi sve poništava i %d promjena koje je glavni prozor napravio prije "
 #~ "otvaranja uređivača."
-
-#~ msgid "Copy"
-#~ msgstr "Kopiraj"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Prikaži _bočnu traku"

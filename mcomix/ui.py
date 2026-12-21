@@ -1014,12 +1014,20 @@ class MainUI:
     #: Leave fullscreen does what Escape, exit_fullscreen, does.
     _BOUND_AS = {'leave_fullscreen': 'exit_fullscreen'}
 
+    #: The right-click items that do something other than the binding
+    #: they are named after, and so show no key: Copy page copies the
+    #: one page the menu was opened over, where copy_page (CTRL+C)
+    #: copies the view, both pages in double page mode.
+    _UNBOUND = frozenset(('copy_page_popup',))
+
     def menu_key(self, item: str) -> str | None:
         """The key the menu item <item> shows.  An item of the
         right-click menu, X_popup, does to the page or book the menu was
         opened over what the binding X does to the one on screen, so it
         shows X's key: the Page submenu showed none, F2 and Ctrl+Shift+S
         included."""
+        if item in self._UNBOUND:
+            return None
         item = self._BOUND_AS.get(item, item)
         return (self._accelerators.get(item)
                 or self._accelerators.get(item.removesuffix('_popup')))

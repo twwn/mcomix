@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:48+0100\n"
+"POT-Creation-Date: 2026-12-21 07:10+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -1108,8 +1108,8 @@ msgstr "Jadi lagi"
 msgid "Undo all"
 msgstr "Batalkan semua"
 
-msgid "Copy page"
-msgstr "Salin halaman"
+msgid "Copy"
+msgstr "Salin"
 
 #
 # File: src/edit.py, line: 51
@@ -4285,6 +4285,9 @@ msgstr "_Sertakan"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
 
+#~ msgid "Copy page"
+#~ msgstr "Salin halaman"
+
 #~ msgid "_Save page as…"
 #~ msgstr "_Simpan halaman sebagai…"
 
@@ -4795,9 +4798,6 @@ msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
 #~ msgstr ""
 #~ "Batalkan semua juga membatalkan %d perubahan yang dibuat di jendela utama "
 #~ "sebelum editor dibuka."
-
-#~ msgid "Copy"
-#~ msgstr "Salin"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Ta_mpilkan bilah sisi"

@@ -4551,13 +4551,27 @@ class MainWindowTest(MComixTest):
         and "Save page as…" no Ctrl+Shift+S."""
         ui_manager = self.window.uimanager
         keys = menu_keys(ui_manager._build(ui._POPUP, hide_disabled=True))
-        for binding in ('rename_page', 'extract_page', 'copy_page'):
+        for binding in ('rename_page', 'extract_page'):
             with self.subTest(binding):
                 key = ui_manager.accelerator(binding)
                 self.assertIsNotNone(key)
                 detailed, _target = ui_manager.actions.detailed(
                     binding + '_popup')
                 self.assertEqual(key, keys.get(detailed))
+
+    def test_copy_page_shows_no_key_of_another_command(self):
+        """The page menu's Copy page showed CTRL+C, the key of the menu
+        bar's Copy, which copies both pages in double page mode where
+        Copy page copies the one page the menu was opened over; and the
+        Shortcuts tab called CTRL+C's command "Copy page"."""
+        ui_manager = self.window.uimanager
+        self.assertIsNotNone(ui_manager.accelerator('copy_page'))
+        keys = menu_keys(ui_manager._build(ui._POPUP, hide_disabled=True))
+        detailed, _target = ui_manager.actions.detailed('copy_page_popup')
+        self.assertNotIn(detailed, keys)
+        self.assertEqual(
+            ui_manager.actions.label('copy_page').replace('_', ''),
+            keybindings.BINDING_INFO['copy_page']['title'])
 
     def _views(self):
         """The pages shown together, turning forward through the book

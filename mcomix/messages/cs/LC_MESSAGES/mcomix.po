@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:48+0100\n"
+"POT-Creation-Date: 2026-12-21 07:10+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -1120,8 +1120,8 @@ msgstr "Znovu"
 msgid "Undo all"
 msgstr "Vrátit vše"
 
-msgid "Copy page"
-msgstr "Kopírovat stránku"
+msgid "Copy"
+msgstr "Kopírovat"
 
 #
 # File: src/edit.py, line: 51
@@ -4347,6 +4347,9 @@ msgstr "_Zahrnout"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
 
+#~ msgid "Copy page"
+#~ msgstr "Kopírovat stránku"
+
 #~ msgid "_Save page as…"
 #~ msgstr "Uložit stránku _jako…"
 
@@ -4843,9 +4846,6 @@ msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
 #~ msgstr ""
 #~ "Vrátit vše vrátí zpět také %d změn, které hlavní okno provedlo před "
 #~ "otevřením editoru."
-
-#~ msgid "Copy"
-#~ msgstr "Kopírovat"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Zo_brazit postranní panel"

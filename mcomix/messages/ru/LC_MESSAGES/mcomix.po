@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:48+0100\n"
+"POT-Creation-Date: 2026-12-21 07:10+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -1143,8 +1143,8 @@ msgstr "Вернуть"
 msgid "Undo all"
 msgstr "Отменить всё"
 
-msgid "Copy page"
-msgstr "Копировать страницу"
+msgid "Copy"
+msgstr "Копировать"
 
 #
 # File: src/edit.py, line: 51
@@ -4418,6 +4418,9 @@ msgstr "_Включить"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Находить новые книги при первом показе библиотеки"
 
+#~ msgid "Copy page"
+#~ msgstr "Копировать страницу"
+
 #~ msgid "_Save page as…"
 #~ msgstr "Сохранить страницу _как…"
 
@@ -4928,9 +4931,6 @@ msgstr "_Находить новые книги при первом показе
 #~ msgstr ""
 #~ "«Отменить всё» отменит также %d изменений, сделанных в главном окне до "
 #~ "открытия редактора."
-
-#~ msgid "Copy"
-#~ msgstr "Копировать"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Пока_зать боковую панель"

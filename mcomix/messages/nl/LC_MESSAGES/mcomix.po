@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:48+0100\n"
+"POT-Creation-Date: 2026-12-21 07:10+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1097,8 +1097,8 @@ msgstr "Opnieuw"
 msgid "Undo all"
 msgstr "Alles ongedaan maken"
 
-msgid "Copy page"
-msgstr "Pagina kopiëren"
+msgid "Copy"
+msgstr "Kopiëren"
 
 #
 msgid "Refresh"
@@ -4293,6 +4293,9 @@ msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Nieuwe _boeken zoeken wanneer de bibliotheek voor het eerst wordt getoond"
 
+#~ msgid "Copy page"
+#~ msgstr "Pagina kopiëren"
+
 #~ msgid "_Save page as…"
 #~ msgstr "Pagina op_slaan als…"
 
@@ -4806,9 +4809,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Alles ongedaan maken maakt ook %d wijzigingen ongedaan die in het "
 #~ "hoofdvenster zijn gemaakt voordat de editor openging."
-
-#~ msgid "Copy"
-#~ msgstr "Kopiëren"
 
 #~ msgid "Show side_bar"
 #~ msgstr "_Zijbalk tonen"

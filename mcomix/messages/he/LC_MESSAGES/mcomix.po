@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:48+0100\n"
+"POT-Creation-Date: 2026-12-21 07:10+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -946,8 +946,8 @@ msgstr "ביצוע חוזר"
 msgid "Undo all"
 msgstr "בטל הכול"
 
-msgid "Copy page"
-msgstr "העתקת עמוד"
+msgid "Copy"
+msgstr "העתקה"
 
 msgid "Refresh"
 msgstr "רענון"
@@ -3808,6 +3808,9 @@ msgstr "_כלול"
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
 
+#~ msgid "Copy page"
+#~ msgstr "העתקת עמוד"
+
 #~ msgid "_Save page as…"
 #~ msgstr "ש_מירת העמוד בשם…"
 
@@ -4265,9 +4268,6 @@ msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונ�
 #~ "Undo all also takes back %d of the changes the main window made before "
 #~ "the editor opened."
 #~ msgstr "בטל הכול מבטל גם %d מהשינויים שנעשו בחלון הראשי לפני פתיחת העורך."
-
-#~ msgid "Copy"
-#~ msgstr "העתקה"
 
 #~ msgid "Show side_bar"
 #~ msgstr "הצגת _סרגל הצד"

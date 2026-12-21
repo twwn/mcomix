@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:48+0100\n"
+"POT-Creation-Date: 2026-12-21 07:10+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -957,8 +957,8 @@ msgstr "Повторити"
 msgid "Undo all"
 msgstr "Скасувати все"
 
-msgid "Copy page"
-msgstr "Копіювати сторінку"
+msgid "Copy"
+msgstr "Копіювати"
 
 msgid "Refresh"
 msgstr "Оновити"
@@ -3885,6 +3885,9 @@ msgstr "_Урахувати"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Знаходити нові книжки при першому показі бібліотеки"
 
+#~ msgid "Copy page"
+#~ msgstr "Копіювати сторінку"
+
 #~ msgid "_Save page as…"
 #~ msgstr "Зберегти сторінку _як…"
 
@@ -4343,9 +4346,6 @@ msgstr "_Знаходити нові книжки при першому пока
 #~ msgstr ""
 #~ "Скасувати все також скасує %d змін, зроблених у головному вікні до "
 #~ "відкриття редактора."
-
-#~ msgid "Copy"
-#~ msgstr "Копіювати"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Показати _бічну панель"

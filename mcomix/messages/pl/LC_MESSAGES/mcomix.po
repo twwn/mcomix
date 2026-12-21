@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:48+0100\n"
+"POT-Creation-Date: 2026-12-21 07:10+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -1128,8 +1128,8 @@ msgstr "Ponów"
 msgid "Undo all"
 msgstr "Cofnij wszystko"
 
-msgid "Copy page"
-msgstr "Skopiuj stronę"
+msgid "Copy"
+msgstr "Skopiuj"
 
 #
 # File: src/edit.py, line: 51
@@ -4387,6 +4387,9 @@ msgstr "_Włącz"
 msgid "_Look for new books when the library is first shown"
 msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
 
+#~ msgid "Copy page"
+#~ msgstr "Skopiuj stronę"
+
 #~ msgid "_Save page as…"
 #~ msgstr "Zapi_sz stronę jako…"
 
@@ -4896,9 +4899,6 @@ msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
 #~ msgstr ""
 #~ "Cofnij wszystko cofnie także %d zmian wykonanych w oknie głównym przed "
 #~ "otwarciem edytora."
-
-#~ msgid "Copy"
-#~ msgstr "Skopiuj"
 
 #~ msgid "Show side_bar"
 #~ msgstr "Wyświetl panel _boczny"
