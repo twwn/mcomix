@@ -17,6 +17,7 @@ from . import test_messages
 from .test_key_press import _Controller, bindings_recorded
 
 from mcomix import bookmark_backend
+from mcomix import column_list
 from mcomix import constants
 from mcomix import keybindings
 from mcomix import ui
@@ -186,10 +187,10 @@ class LibraryViewTest(_ViewWindowTest):
         self.assertCountEqual(self.books, found.book_area.shown_paths())
 
     def _menu_collections(self, found):
-        """The labels and targets the covers' Collection submenu offers,
-        as it is listed when the menu opens."""
-        with unittest.mock.patch('mcomix.widgets.popup_at'):
-            found.book_area.popup_book_menu()
+        """The labels and targets the Collection submenu of the library
+        bar's menu offers, as it is listed when the menu opens."""
+        found._view_button.popup()
+        found._view_button.popdown()
         model = found._collections
         return [(model.get_item_attribute_value(
                      index, 'label', None).get_string(),
@@ -199,7 +200,7 @@ class LibraryViewTest(_ViewWindowTest):
 
     def test_the_menu_picks_the_collection_shown_and_it_is_kept(self):
         """The list of collections beside the covers is hidden at
-        first; the covers' menu picks another too."""
+        first; the library bar's menu picks another too."""
         library = backend.LibraryBackend()
         for path in self.books:
             library.add_book(path)
@@ -572,14 +573,21 @@ class LibraryViewTest(_ViewWindowTest):
         pump()
         self.assertTrue(free_space.get_sensitive())
 
-    def test_show_sidebar_shows_the_key_that_toggles_it(self):
+    def test_the_collection_list_button_shows_the_key_that_toggles_it(self):
         self._window()
         found = self._shown()
-        found._list_collections()
-        keys = menu_keys(found.book_area._book_menu.get_menu_model())
-        self.assertEqual(self.window.uimanager.accelerator('thumbnails'),
-                         keys.get('library.sidebar'))
-        self.assertIsNotNone(keys.get('library.sidebar'))
+        tooltip = unittest.mock.Mock()
+        self.assertTrue(library_view._key_tooltip(
+            found._sidebar_toggle, 0, 0, False, tooltip, None, 'thumbnails'))
+        tooltip.set_text.assert_called_once_with('F9')
+        # The search button names itself over its key.
+        tooltip = unittest.mock.Mock()
+        self.assertTrue(library_view._key_tooltip(
+            found._search_toggle, 0, 0, False, tooltip, 'Search the library',
+            'search_library'))
+        tooltip.set_text.assert_called_once_with(
+            'Search the library\n'
+            + column_list.accelerator_label('<Control>f'))
 
     def test_the_preference_turned_off_shows_nothing(self):
         prefs['show library without book'] = False
@@ -914,18 +922,17 @@ class CoversMenuLettersTest(_ViewWindowTest):
     its levels are built here at run time, so they are read from the
     menu built, over a book in fullscreen with the bars put away, where
     it has the most items, and with an external command set up, for
-    Open with.  It has more items than some languages have letters to
-    give them, so nine go without one: three show a key that works over
-    the covers, Open containing folder goes without one in the window's
-    right-click menu too, and the five submenus of commands, collections
-    and reading states are left for last, which Catalan, Spanish,
-    Indonesian and Italian leave no letter for.  It showed no
-    key for Open, Select all, Leave fullscreen and Hide all either,
-    though each has one there."""
+    Open with; and the library bar's menu with them.  Five go without a
+    letter: Hide all shows a key that works over the covers, Open
+    containing folder goes without one in the window's right-click menu
+    too, and the submenus of commands and collections were left for
+    last, which Catalan, Spanish, Indonesian and Italian left no letter
+    for while the menu held the view's items too.  It showed no key for
+    Open, Select all, Leave fullscreen and Hide all either, though each
+    has one there."""
 
-    WITHOUT_KEY = {'Hide all', 'Search…', 'Collection list',
-                   'Open containing folder', 'Open with', 'Add to collection',
-                   'Move to collection', 'Collection', 'Reading state'}
+    WITHOUT_KEY = {'Hide all', 'Open containing folder', 'Open with',
+                   'Add to collection', 'Move to collection'}
 
     def setUp(self):
         super().setUp()
@@ -961,8 +968,10 @@ class CoversMenuLettersTest(_ViewWindowTest):
             area.popup_book_menu()
         self.model = area._book_menu.get_menu_model()
         self.levels = menu_levels(self.model, 'covers')
+        self.bar_model = self._shown()._view_button.get_popover().get_menu_model()
+        menu_levels(self.bar_model, 'bar', self.levels)
 
-    def test_each_item_on_its_top_level_has_a_letter_but_nine(self):
+    def test_each_item_on_its_top_level_has_a_letter_but_five(self):
         self.assertEqual(self.WITHOUT_KEY, {
             label for label in self.levels['covers'] if '_' not in label})
         self.assertIn(pgettext('Library covers menu', '_Back to the book'),
@@ -995,7 +1004,8 @@ class CoversMenuLettersTest(_ViewWindowTest):
     def test_it_shows_the_keys_that_work_over_the_covers(self):
         keys = menu_keys(self.model)
         self.assertEqual('Return', keys['books.open'])
-        self.assertEqual('<Control>a', keys['books.select-all'])
+        self.assertEqual('<Control>a',
+                         menu_keys(self.bar_model)['books.select-all'])
         actions = self.window.uimanager.actions
         self.assertEqual('F11',
                          keys[actions.detailed('leave_fullscreen')[0]])
@@ -1176,6 +1186,73 @@ class CoversDrawnAgainTest(_ViewWindowTest):
                               if item.uid == book.id))
 
 
+class LibraryBarTest(_ViewWindowTest):
+
+    """The covers' right-click menu held what acts on the library and on
+    how the covers are shown as well as what acts on the books selected:
+    twenty-seven items, the last thirteen out of reach without scrolling
+    on a screen 600 pixels tall.  The library's bar above the covers
+    holds the first kind."""
+
+    def _bar_labels(self, view):
+        return [child.get_label() for child in descendants(view._bar)
+                if isinstance(child, Gtk.Button) and child.get_label()]
+
+    def test_the_bar_acts_on_the_library_and_the_menu_on_the_books(self):
+        backend.LibraryBackend().add_book(self.books[0])
+        self._window()
+        view = self._shown()
+        self.assertTrue(view._bar.get_visible())
+        self.assertEqual(['Collection list', '_Add…', '_Watched folders…'],
+                         self._bar_labels(view))
+        with unittest.mock.patch('mcomix.widgets.popup_at'):
+            view.book_area.popup_book_menu()
+        levels = menu_levels(view.book_area._book_menu.get_menu_model(),
+                             'covers')
+        bar_menu = menu_levels(view._view_button.get_popover()
+                               .get_menu_model(), 'bar')['bar']
+        self.assertEqual(['Collection', 'Reading state', 'Select boo_ks',
+                          '_Sort', 'Cover si_ze'], bar_menu)
+        for label in bar_menu + ['_Add…', '_Watched folders…', 'Search…',
+                                 'Collection list']:
+            self.assertNotIn(label, levels['covers'])
+        # The buttons run the covers' menu's actions.
+        with unittest.mock.patch.object(book_area.watchlist,
+                                        'WatchListDialog') as dialog:
+            button, = [child for child in descendants(view._bar)
+                       if isinstance(child, Gtk.Button)
+                       and child.get_label() == '_Watched folders…']
+            button.emit('clicked')
+        dialog.assert_called_once_with(view)
+
+    def test_no_bar_over_the_empty_library(self):
+        """Its page offers Add… and Watched folders… itself, and there
+        is nothing to search, sort or pick."""
+        self._window()
+        view = self._shown()
+        self.assertTrue(view._empty.get_visible())
+        self.assertFalse(view._bar.get_visible())
+        view.add_books([self.books[0]])
+        self.assertTrue(wait_for(lambda: view.book_area.get_visible()))
+        self.assertTrue(view._bar.get_visible())
+
+    def test_hide_all_puts_the_bar_away_in_fullscreen_too(self):
+        backend.LibraryBackend().add_book(self.books[0])
+        prefs['hide all in fullscreen'] = True
+        self._window()
+        view = self._shown()
+        with unittest.mock.patch.object(self.window, 'is_fullscreen',
+                                        return_value=True):
+            self.window.follow_hiding()
+            self.window.draw_image()
+            pump()
+            self.assertFalse(view._bar.get_visible())
+        self.window.follow_hiding()
+        self.window.draw_image()
+        pump()
+        self.assertTrue(view._bar.get_visible())
+
+
 class ViewSearchTest(_ViewWindowTest):
 
     """There was no way to find a book on the covers the window shows
@@ -1340,32 +1417,50 @@ class ViewSearchTest(_ViewWindowTest):
                       self.view._search_box.get_key_capture_widget())
         self.assertTrue(self.view._search.get_placeholder_text())
 
-    def test_the_covers_start_at_the_top(self):
+    def test_the_covers_start_under_the_bar(self):
         """A heading line, "Recent" or "All books", was a bar across the
-        top of the window whenever no book was open."""
+        top of the window whenever no book was open: the covers start
+        right under the library's bar, and at the top while Hide all has
+        the bars put away."""
         self.assertTrue(wait_for(lambda: self.view.book_area.get_height() > 0))
+        bar = self.view._bar.compute_bounds(self.window)[1]
+        self.assertEqual(self.view.compute_bounds(self.window)[1].get_y(),
+                         bar.get_y() - self.view._bar.get_margin_top())
         self.assertEqual(
-            self.view.compute_bounds(self.window)[1].get_y(),
+            bar.get_y() + bar.get_height() + self.view._bar.get_margin_bottom(),
             self.view.book_area.compute_bounds(self.window)[1].get_y())
+        self.window.actiongroup.get_action('hide_all').activate()
+        pump()
+        self.assertFalse(self.view._bar.get_visible())
+        self.assertTrue(wait_for(lambda: self.view.compute_bounds(
+            self.window)[1].get_y() == self.view.book_area.compute_bounds(
+                self.window)[1].get_y()))
+        self.window.actiongroup.get_action('hide_all').activate()
+        pump()
+        self.assertTrue(self.view._bar.get_visible())
 
-    def test_the_covers_menu_searches_and_picks_the_reading_state(self):
+    def test_the_bar_searches_and_picks_the_reading_state(self):
         """The search and the choice beside it were reached by CTRL+F
-        alone, and no menu named either: the covers' menu has Search…
-        with its key, and the reading states, kept in step with the
-        choice beside the field."""
-        with unittest.mock.patch('mcomix.widgets.popup_at'):
-            self.view.book_area.popup_book_menu()
-        menu = self.view.book_area._view_menu
+        alone, and no menu named either: the library's bar has a search
+        button, in step with the field, and its menu the reading states,
+        kept in step with the choice beside the field."""
+        menu = self.view._view_button.get_popover().get_menu_model().get_item_link(
+            0, Gio.MENU_LINK_SECTION)
         labels = [menu.get_item_attribute_value(index, 'label', None)
                   .get_string() for index in range(menu.get_n_items())]
-        self.assertEqual(['Search…', 'Collection list', 'Collection',
-                          'Reading state'], labels[:4])
-        self.assertEqual('<Control>f', menu.get_item_attribute_value(
-            0, 'accel', None).get_string())
-        self.view.activate_action('library.search', None)
+        self.assertEqual(['Collection', 'Reading state'], labels)
+        self.view._search_toggle.set_active(True)
         self.assertTrue(self.view._search_box.get_search_mode())
+        self.assertTrue(self._field_has_focus())
+        # Escape, or the field's close button, lets the button go.
+        self.view._search_box.set_search_mode(False)
+        self.assertFalse(self.view._search_toggle.get_active())
+        self._press_over_covers(Gdk.KEY_f, Gdk.ModifierType.CONTROL_MASK)
+        self.assertTrue(self.view._search_toggle.get_active())
+        self.view._search_toggle.set_active(False)
+        self.assertFalse(self.view._search_box.get_search_mode())
 
-        states = menu.get_item_link(3, Gio.MENU_LINK_SUBMENU)
+        states = menu.get_item_link(1, Gio.MENU_LINK_SUBMENU)
         self.assertEqual(4, states.get_n_items())
         self.view.activate_action('library.read-state',
                                   GLib.Variant('s', 'unread'))

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -3248,13 +3248,6 @@ msgstr "읽음으로 표시(_M)"
 msgid "Mark as u_nread"
 msgstr "읽지 않음으로 표시(_N)"
 
-msgid "_Add…"
-msgstr "추가(_A)"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "감시 중인 디렉토리(_W)…"
-
 msgid "R_ename…"
 msgstr "이름 변경(_E)…"
 
@@ -3445,6 +3438,9 @@ msgstr[0] "%d 권의 책"
 
 msgid "Collections"
 msgstr "모음집"
+
+msgid "_Add…"
+msgstr "추가(_A)"
 
 msgid "Ne_w collection…"
 msgstr "새 모음집(_W)…"
@@ -3660,8 +3656,20 @@ msgstr "감시 중인 디렉토리에서 새 책을 찾지 못했습니다."
 msgid "Could not read folder '%s'."
 msgstr "디렉토리 '%s'을(를) 읽을 수 없습니다."
 
+msgid "Collection list"
+msgstr "모음집 목록"
+
+msgid "_Watched folders…"
+msgstr "감시 중인 디렉토리(_W)…"
+
+msgid "Search the library"
+msgstr "라이브러리 검색"
+
 msgid "Reading state"
 msgstr "읽기 상태"
+
+msgid "View options"
+msgstr "보기 옵션"
 
 msgid "The library is empty"
 msgstr "라이브러리가 비어 있습니다"
@@ -3675,9 +3683,6 @@ msgstr "책과 폴더를 추가하거나 여기에 끌어다 놓으세요."
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "열기(_O)"
-
-msgid "_Watched folders…"
-msgstr "감시 중인 디렉토리(_W)…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr ""
@@ -3705,21 +3710,12 @@ msgstr "시작함"
 msgid "Finished"
 msgstr "다 읽음"
 
-msgid "Search the library"
-msgstr "라이브러리 검색"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "입력한 모든 단어가 이름이나 경로에 들어 있는 책을 보여 줍니다. 대소문자는 구"
 "분하지 않습니다."
-
-msgid "Search…"
-msgstr "검색…"
-
-msgid "Collection list"
-msgstr "모음집 목록"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -3769,6 +3765,13 @@ msgstr "포함(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "감시 중인 디렉토리(_W)…"
+
+#~ msgid "Search…"
+#~ msgstr "검색…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

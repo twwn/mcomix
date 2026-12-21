@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -3813,13 +3813,6 @@ msgstr "Отметить как _прочитанное"
 msgid "Mark as u_nread"
 msgstr "От_метить как непрочитанное"
 
-msgid "_Add…"
-msgstr "_Добавить…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "Отсле_живаемые каталоги…"
-
 msgid "R_ename…"
 msgstr "Пере_именовать…"
 
@@ -4048,6 +4041,9 @@ msgstr[2] "%d книг"
 
 msgid "Collections"
 msgstr "Коллекции"
+
+msgid "_Add…"
+msgstr "_Добавить…"
 
 msgid "Ne_w collection…"
 msgstr "Новая _коллекция…"
@@ -4304,8 +4300,20 @@ msgstr "В отслеживаемых каталогах новых книг н�
 msgid "Could not read folder '%s'."
 msgstr "Не удалось прочитать каталог «%s»."
 
+msgid "Collection list"
+msgstr "Список коллекций"
+
+msgid "_Watched folders…"
+msgstr "Отслеживаемые _каталоги…"
+
+msgid "Search the library"
+msgstr "Поиск в библиотеке"
+
 msgid "Reading state"
 msgstr "Состояние чтения"
+
+msgid "View options"
+msgstr "Параметры вида"
 
 msgid "The library is empty"
 msgstr "Библиотека пуста"
@@ -4319,9 +4327,6 @@ msgstr "Добавьте книги и папки или перетащите и
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "_Открыть…"
-
-msgid "_Watched folders…"
-msgstr "Отслеживаемые _каталоги…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr "Перетащите обложки на её название в списке или перетащите файлы сюда."
@@ -4348,21 +4353,12 @@ msgstr "Начато"
 msgid "Finished"
 msgstr "Дочитано"
 
-msgid "Search the library"
-msgstr "Поиск в библиотеке"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "Показывает книги, в названии или пути которых есть все введённые слова, без "
 "учёта регистра."
-
-msgid "Search…"
-msgstr "Поиск…"
-
-msgid "Collection list"
-msgstr "Список коллекций"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -4414,6 +4410,13 @@ msgstr "_Включить"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Находить новые книги при первом показе библиотеки"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "Отсле_живаемые каталоги…"
+
+#~ msgid "Search…"
+#~ msgstr "Поиск…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

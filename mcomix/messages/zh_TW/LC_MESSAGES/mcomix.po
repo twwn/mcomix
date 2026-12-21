@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -3177,13 +3177,6 @@ msgstr "標記為已讀(_M)"
 msgid "Mark as u_nread"
 msgstr "標記為未讀(_N)"
 
-msgid "_Add…"
-msgstr "加入(_A)…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "監視的目錄(_W)…"
-
 msgid "R_ename…"
 msgstr "重新命名(_E)…"
 
@@ -3373,6 +3366,9 @@ msgstr[0] "%d 本書"
 
 msgid "Collections"
 msgstr "書集"
+
+msgid "_Add…"
+msgstr "加入(_A)…"
 
 msgid "Ne_w collection…"
 msgstr "新增書集(_W)…"
@@ -3583,8 +3579,20 @@ msgstr "在監視的目錄裏沒有找到新書。"
 msgid "Could not read folder '%s'."
 msgstr "無法讀取目錄 %s。"
 
+msgid "Collection list"
+msgstr "書集清單"
+
+msgid "_Watched folders…"
+msgstr "監視的目錄(_W)…"
+
+msgid "Search the library"
+msgstr "搜尋書庫"
+
 msgid "Reading state"
 msgstr "閱讀狀態"
+
+msgid "View options"
+msgstr "檢視選項"
 
 msgid "The library is empty"
 msgstr "書庫是空的"
@@ -3598,9 +3606,6 @@ msgstr "新增書籍和資料夾，或將它們拖放到此處。"
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "開啟(_O)…"
-
-msgid "_Watched folders…"
-msgstr "監視的目錄(_W)…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr "將封面拖到清單中它的名稱上，或將檔案拖放到此處。"
@@ -3627,19 +3632,10 @@ msgstr "已開始"
 msgid "Finished"
 msgstr "已讀完"
 
-msgid "Search the library"
-msgstr "搜尋書庫"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr "顯示名稱或路徑包含所輸入每個詞的書，不分大小寫。"
-
-msgid "Search…"
-msgstr "搜尋…"
-
-msgid "Collection list"
-msgstr "書集清單"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -3689,6 +3685,13 @@ msgstr "納入(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次顯示書庫時尋找新書(_L)"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "監視的目錄(_W)…"
+
+#~ msgid "Search…"
+#~ msgstr "搜尋…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

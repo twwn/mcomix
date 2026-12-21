@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING
 from gi.repository import Gdk, Gio, GLib, GObject, Gtk, Pango
 
 from mcomix import bookmark_backend
+from mcomix import column_list
 from mcomix import constants
 from mcomix import file_actions
 from mcomix import file_chooser_library_dialog
@@ -243,8 +244,12 @@ class LibraryView(page_panel.PagePanel):
         # covers' side that may shrink counted for nothing in it: it was
         # measured at a width of 0, and GTK warned of it at each layout
         # ("Trying to measure GtkOverlay ... for width of 0").
+        # The library's bar goes above the covers once its menus are
+        # built (_library_bar()).
+        self._side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self._side.append(overlay)
         self._paned = Gtk.Paned(start_child=self.collection_area,
-                                end_child=overlay,
+                                end_child=self._side,
                                 resize_start_child=False,
                                 shrink_start_child=False,
                                 shrink_end_child=False)
@@ -253,7 +258,7 @@ class LibraryView(page_panel.PagePanel):
         self.collection_area.set_visible(prefs['show library sidebar'])
         self.append(self._paned)
 
-        # Which collection is on show, picked from the covers' menu, as
+        # Which collection is on show, picked from the bar's menu, as
         # from the list beside them.
         self._pick = Gio.SimpleAction.new_stateful(
             'collection', GLib.VariantType.new('i'),
@@ -263,11 +268,9 @@ class LibraryView(page_panel.PagePanel):
             'sidebar', None,
             GLib.Variant('b', prefs['show library sidebar']))
         self._sidebar.connect('change-state', self._sidebar_toggled)
-        # The search and the reading state, which the bar above the
-        # covers holds while it is open, are in the covers' menu too: the
-        # reading state stays when the bar closes, and the menu shows it.
-        search = Gio.SimpleAction.new('search', None)
-        search.connect('activate', lambda _action, _param: self.search())
+        # The reading state, which the field over the covers holds while
+        # it is open, is in the bar's menu too: it stays when the field
+        # closes, and the menu shows it.
         self._read_state_action = Gio.SimpleAction.new_stateful(
             'read-state', GLib.VariantType.new('s'),
             GLib.Variant('s', self.read_state.value))
@@ -279,8 +282,8 @@ class LibraryView(page_panel.PagePanel):
         back.connect('activate',
                      lambda _action, _param: self.main_window.leave_library())
         actions = Gio.SimpleActionGroup()
-        for action in (self._pick, self._sidebar, search,
-                       self._read_state_action, back):
+        for action in (self._pick, self._sidebar, self._read_state_action,
+                       back):
             actions.add_action(action)
         self.insert_action_group('library', actions)
         self._collections = Gio.Menu()
@@ -289,11 +292,12 @@ class LibraryView(page_panel.PagePanel):
             states.append_item(widgets.menu_item(
                 label, 'library.read-state',
                 target=GLib.Variant('s', state.value)))
-        self.book_area.add_view_items(
-            [self._search_item(), self._sidebar_item(),
-             Gio.MenuItem.new_submenu(_('Collection'), self._collections),
-             Gio.MenuItem.new_submenu(_('Reading state'), states)],
-            self._list_collections)
+        self.book_area.run_before_popup(self._before_covers_menu)
+        #: Whether Hide all has the window's bars put away, the library's
+        #: with them (bars_hidden()).
+        self._bars_hidden = False
+        self._bar = self._library_bar(states)
+        self._side.prepend(self._bar)
 
         self.backend.watchlist.files_found += self._follow_moved
         self.backend.watchlist.new_files_found += self._new_files_found
@@ -327,6 +331,85 @@ class LibraryView(page_panel.PagePanel):
     def window(self) -> Gtk.Window:
         """The window the library's questions are asked over."""
         return self._window
+
+    def _library_bar(self, states: Gio.Menu) -> Gtk.Widget:
+        """The row above the covers with what acts on the library and on
+        how its covers are shown, rather than on the books selected,
+        which the covers' right-click menu holds: the list of
+        collections' toggle, Add… and Watched folders… at its start, as
+        a header bar starts with its add and open buttons; the search
+        and a menu of how the covers are picked, sorted and drawn at its
+        end, as a file manager keeps its search and view options in its
+        toolbar.  The search field slides down from under it."""
+        bar = Gtk.Box(spacing=6, margin_start=6, margin_end=6,
+                      margin_top=4, margin_bottom=4)
+        # Their actions are the covers' menu's, "books".
+        bar.insert_action_group('books', self.book_area.actions)
+        self._sidebar_toggle = Gtk.ToggleButton(
+            label=_('Collection list'), action_name='library.sidebar',
+            has_tooltip=True)
+        self._sidebar_toggle.connect('query-tooltip', _key_tooltip,
+                                     None, 'thumbnails')
+        bar.append(self._sidebar_toggle)
+        for label, action in ((_('_Add…'), 'books.add'),
+                              (_('_Watched folders…'), 'books.watch-list')):
+            button = Gtk.Button.new_with_mnemonic(label)
+            button.set_action_name(action)
+            bar.append(button)
+
+        self._search_toggle = Gtk.ToggleButton(
+            icon_name='system-search-symbolic', has_tooltip=True,
+            halign=Gtk.Align.END, hexpand=True)
+        widgets.name_for_screen_reader(self._search_toggle,
+                                       _('Search the library'))
+        self._search_toggle.connect('query-tooltip', _key_tooltip,
+                                    _('Search the library'), 'search_library')
+        self._search_toggle.connect('toggled', self._search_toggled)
+        bar.append(self._search_toggle)
+
+        menu = Gio.Menu()
+        picks = Gio.Menu()
+        picks.append_submenu(_('Collection'), self._collections)
+        picks.append_submenu(_('Reading state'), states)
+        menu.append_section(None, picks)
+        menu.append_section(None, self.book_area.view_menu)
+        # Its submenus open beside it, as every MComix menu's do
+        # (widgets.context_menu()), but under the button, as a menu
+        # button's popover does, and lined up with the button's end:
+        # at the end of the bar, the start went past the window's edge.
+        popover = Gtk.PopoverMenu.new_from_model_full(
+            menu, Gtk.PopoverMenuFlags.NESTED)
+        popover.set_halign(Gtk.Align.END)
+        view = Gtk.MenuButton(icon_name='view-more-symbolic',
+                              tooltip_text=_('View options'),
+                              popover=popover)
+        widgets.name_for_screen_reader(view, _('View options'))
+        view.set_create_popup_func(_view_menu_asked, weakref.ref(self))
+        bar.append(view)
+        self._view_button = view
+        return bar
+
+    def bars_hidden(self, hidden: bool) -> None:
+        """Hide all has put the window's bars away, or brought them
+        back: the library's bar goes and comes with them."""
+        self._bars_hidden = hidden
+        self._show_bar()
+
+    def _show_bar(self) -> None:
+        """Show the library's bar while the library holds books, which
+        the empty library's page offers Add… and Watched folders… in
+        place of, and Hide all has not put the bars away."""
+        self._bar.set_visible(self.backend.has_books()
+                              and not self._bars_hidden)
+
+    def _search_toggled(self, button: Gtk.ToggleButton) -> None:
+        """The bar's search button: open the field with the keyboard in
+        it, or close it, as Escape does."""
+        if button.get_active() != self._search_box.get_search_mode():
+            if button.get_active():
+                self.search()
+            else:
+                self._search_box.set_search_mode(False)
 
     def _empty_library(self) -> Gtk.Widget:
         """What stands in the covers' place while the library holds no
@@ -578,6 +661,8 @@ class LibraryView(page_panel.PagePanel):
         """The covers of the collection <name> are drawn: the window's
         title names it while the library is shown."""
         self.shown_collection_name = name
+        # Add adds to the collection picked; the picks look among its books.
+        self.book_area.update_view_actions()
         if self._showing:
             self.main_window.update_title()
 
@@ -695,21 +780,6 @@ class LibraryView(page_panel.PagePanel):
         if self.collection_area.get_visible() and paned.get_position() > 0:
             prefs['library sidebar width'] = paned.get_position()
 
-    def _search_item(self) -> Gio.MenuItem:
-        """Search…, with the window's key for it beside it."""
-        return widgets.menu_item(
-            _('Search…'), 'library.search',
-            self.main_window.uimanager.accelerator('search_library'))
-
-    def _sidebar_item(self) -> Gio.MenuItem:
-        """Collection list, with the window's key for its thumbnails
-        beside it, which the library takes for the list (take_action()).
-        A tick named for what it shows, as View > Bars' are: "Show
-        sidebar" read as the thumbnails' sidebar of the pages."""
-        return widgets.menu_item(
-            _('Collection list'), 'library.sidebar',
-            self.main_window.uimanager.accelerator('thumbnails'))
-
     def _key_over_covers(self, name: str) -> str | None:
         """The first key of the binding <name> that works over the
         covers, where a plain letter is search text: F11 for fullscreen
@@ -749,14 +819,14 @@ class LibraryView(page_panel.PagePanel):
                 self._key_over_covers('hide_all')))
         return items
 
-    def _list_collections(self) -> None:
-        """Offer every collection the library has now, the one shown
-        ticked, and Search… and Collection list with the keys they have
-        now; and first the ways out the page menu has, while each
-        applies (_ways_out())."""
+    def _before_covers_menu(self) -> None:
+        """Offer first in the covers' menu the ways out the page menu
+        has, while each applies (_ways_out())."""
         self.book_area.offer_first(self._ways_out())
-        self.book_area.replace_view_item(0, self._search_item())
-        self.book_area.replace_view_item(1, self._sidebar_item())
+
+    def _list_collections(self) -> None:
+        """Offer in the bar's menu every collection the library has now,
+        the one shown ticked."""
         self._collections.remove_all()
         entries = list(library_collection_area.built_in_collections())
         for collection in self.backend.get_all_collections():
@@ -855,6 +925,7 @@ class LibraryView(page_panel.PagePanel):
         stays, in every collection, as the covers' menu shows it: a
         reader who wants the unread books alone wants them after a
         search too."""
+        self._search_toggle.set_active(bar.get_search_mode())
         if bar.get_search_mode():
             return
         # The field's text, or its close button, held the keyboard.
@@ -1010,6 +1081,7 @@ class LibraryView(page_panel.PagePanel):
         books = self.backend.has_books()
         self.book_area.set_visible(books)
         self._empty.set_visible(not books)
+        self._show_bar()
         self._read_books_come_in.set_visible(
             bool(prefs['store recent file info']))
 
@@ -1281,6 +1353,7 @@ class LibraryView(page_panel.PagePanel):
         self.backend.book_added -= self._book_came
         self.backend.books_removed -= self._show_empty_or_covers
         self.insert_action_group('library', None)
+        self._bar.insert_action_group('books', None)
         self.book_area.close()
         self.book_area.release()
         self.collection_area.release()
@@ -1295,6 +1368,34 @@ def _covers_changed(store: "Gio.ListStore[thumbnail_list.ThumbnailItem]",
     alive = view()
     if alive is not None:
         alive.show_no_covers_page()
+
+
+def _key_tooltip(widget: Gtk.Widget, _x: int, _y: int, _keyboard: bool,
+                 tooltip: Gtk.Tooltip, name: str | None,
+                 action: str) -> bool:
+    """A bar button's tooltip: its <name>, where its label does not say
+    it, over the key <action> has now; nothing where neither is."""
+    view = widget.get_ancestor(LibraryView)
+    key = ''
+    if isinstance(view, LibraryView):
+        key = column_list.accelerator_label(
+            view.main_window.uimanager.accelerator(action) or '')
+    text = '\n'.join(part for part in (name, key) if part)
+    if not text:
+        return False
+    tooltip.set_text(text)
+    return True
+
+
+def _view_menu_asked(button: Gtk.MenuButton,
+                     view: "weakref.ref[LibraryView]") -> None:
+    """Bound to the bar's view options as their menu opens: list the
+    collections there are now, and grey the picks that would find no
+    book."""
+    alive = view()
+    if alive is not None:
+        alive._list_collections()
+        alive.book_area.update_view_actions()
 
 
 def _ways_out_asked(gesture: Gtk.GestureClick, n_press: int, x: float,

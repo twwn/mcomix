@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -3643,13 +3643,6 @@ msgstr "علامت‌گذاری به‌عنوان _خوانده‌شده"
 msgid "Mark as u_nread"
 msgstr "علامت‌گذاری به‌عنوان _نخوانده"
 
-msgid "_Add…"
-msgstr "_افزودن…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "شاخه‌های _زیر نظر…"
-
 msgid "R_ename…"
 msgstr "_تغییر نام…"
 
@@ -3859,6 +3852,9 @@ msgstr[1] "%d کتاب"
 
 msgid "Collections"
 msgstr "مجموعه‌ها"
+
+msgid "_Add…"
+msgstr "_افزودن…"
 
 msgid "Ne_w collection…"
 msgstr "_مجموعهٔ تازه…"
@@ -4107,8 +4103,20 @@ msgstr "هیچ کتاب تازه‌ای در شاخه‌های زیر نظر ی�
 msgid "Could not read folder '%s'."
 msgstr "شاخهٔ «%s» خوانده نشد."
 
+msgid "Collection list"
+msgstr "فهرست مجموعه‌ها"
+
+msgid "_Watched folders…"
+msgstr "شاخه‌های _زیر نظر…"
+
+msgid "Search the library"
+msgstr "جست‌وجو در کتاب‌خانه"
+
 msgid "Reading state"
 msgstr "وضعیت خواندن"
+
+msgid "View options"
+msgstr "گزینه‌های نما"
 
 msgid "The library is empty"
 msgstr "کتاب‌خانه خالی است"
@@ -4122,9 +4130,6 @@ msgstr "کتاب‌ها و پوشه‌ها را بیفزایید یا اینجا
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "_باز کردن…"
-
-msgid "_Watched folders…"
-msgstr "شاخه‌های _زیر نظر…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr "جلدها را روی نام آن در فهرست بکشید یا پرونده‌ها را اینجا رها کنید."
@@ -4151,21 +4156,12 @@ msgstr "آغازشده"
 msgid "Finished"
 msgstr "پایان‌یافته"
 
-msgid "Search the library"
-msgstr "جست‌وجو در کتاب‌خانه"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "کتاب‌هایی را نشان می‌دهد که نام یا مسیرشان همهٔ واژه‌های واردشده را دارد، صرف‌نظر "
 "از بزرگی و کوچکی حروف."
-
-msgid "Search…"
-msgstr "جست‌وجو…"
-
-msgid "Collection list"
-msgstr "فهرست مجموعه‌ها"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -4216,6 +4212,13 @@ msgstr "شامل _کردن"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نمایش کتاب‌خانه"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "شاخه‌های _زیر نظر…"
+
+#~ msgid "Search…"
+#~ msgstr "جست‌وجو…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

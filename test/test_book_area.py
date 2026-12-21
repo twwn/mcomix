@@ -2149,13 +2149,16 @@ class BooksOnShowEntriesTest(_FourCoversTest):
         return {menu.get_item_attribute_value(index, 'action', None)
                 .get_string(): menu.get_item_attribute_value(
                     index, 'label', None).get_string()
-                for menu in items(self.area._book_menu.get_menu_model())
+                for model in (self.area._book_menu.get_menu_model(),
+                              self.area.view_menu)
+                for menu in items(model)
                 for index in range(menu.get_n_items())
                 if menu.get_item_attribute_value(index, 'action', None)}
 
     def test_the_check_is_in_select_books(self):
-        select = _submenu(self.area._book_menu.get_menu_model(),
-                          'Select books')
+        menu = Gio.Menu()
+        menu.append_section(None, self.area.view_menu)
+        select = _submenu(menu, 'Select books')
         self.assertEqual(
             'books.select-unreadable',
             select.get_item_attribute_value(
@@ -2458,8 +2461,10 @@ class MenuKeyTest(_AreaOnScreenTest):
                           'books.delete-permanently': '<Shift>Delete',
                           'books.copy-to-clipboard': '<Control>c',
                           'books.rename': 'F2',
-                          'books.properties': '<Alt>Return',
-                          'books.select-all': '<Control>a'}, accels)
+                          'books.properties': '<Alt>Return'}, accels)
+        # Select books is in the library bar's menu, with its key.
+        self.assertEqual({'books.select-all': '<Control>a'},
+                         menu_keys(self.area.view_menu))
 
 
 class OpenAndClickTest(_AreaOnScreenTest):

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -3724,13 +3724,6 @@ msgstr "Σ_ήμανση ως αναγνωσμένο"
 msgid "Mark as u_nread"
 msgstr "Σήμα_νση ως μη αναγνωσμένο"
 
-msgid "_Add…"
-msgstr "_Προσθήκη…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "Παρακολουθούμενοι _κατάλογοι…"
-
 msgid "R_ename…"
 msgstr "Μ_ετονομασία…"
 
@@ -3943,6 +3936,9 @@ msgstr[1] "%d βιβλία"
 
 msgid "Collections"
 msgstr "Συλλογές"
+
+msgid "_Add…"
+msgstr "_Προσθήκη…"
 
 msgid "Ne_w collection…"
 msgstr "Νέα _συλλογή…"
@@ -4198,8 +4194,20 @@ msgstr "Δεν βρέθηκαν νέα βιβλία στους παρακολο�
 msgid "Could not read folder '%s'."
 msgstr "Δεν ήταν δυνατή η ανάγνωση του καταλόγου «%s»."
 
+msgid "Collection list"
+msgstr "Λίστα συλλογών"
+
+msgid "_Watched folders…"
+msgstr "Παρακολουθούμενοι _κατάλογοι…"
+
+msgid "Search the library"
+msgstr "Αναζήτηση στη βιβλιοθήκη"
+
 msgid "Reading state"
 msgstr "Κατάσταση ανάγνωσης"
+
+msgid "View options"
+msgstr "Επιλογές προβολής"
 
 msgid "The library is empty"
 msgstr "Η βιβλιοθήκη είναι άδεια"
@@ -4213,9 +4221,6 @@ msgstr "Προσθέστε βιβλία και φακέλους ή σύρετέ 
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "_Άνοιγμα…"
-
-msgid "_Watched folders…"
-msgstr "Παρακολουθούμενοι _κατάλογοι…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr "Σύρετε εξώφυλλα πάνω στο όνομά της στη λίστα ή σύρετε αρχεία εδώ."
@@ -4242,21 +4247,12 @@ msgstr "Ξεκινημένα"
 msgid "Finished"
 msgstr "Ολοκληρωμένα"
 
-msgid "Search the library"
-msgstr "Αναζήτηση στη βιβλιοθήκη"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "Εμφανίζει τα βιβλία των οποίων το όνομα ή η διαδρομή περιέχει όλες τις "
 "λέξεις που πληκτρολογήθηκαν, ανεξάρτητα από πεζά ή κεφαλαία."
-
-msgid "Search…"
-msgstr "Αναζήτηση…"
-
-msgid "Collection list"
-msgstr "Λίστα συλλογών"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -4308,6 +4304,13 @@ msgstr "Συ_μπερίληψη"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "Παρακολουθούμενοι _κατάλογοι…"
+
+#~ msgid "Search…"
+#~ msgstr "Αναζήτηση…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

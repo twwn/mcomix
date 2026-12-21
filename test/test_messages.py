@@ -583,6 +583,7 @@ class DialogMnemonicTest(MComixTest):
         'custom cover size': ('_Cancel', '_Set size'),
         'library, empty': (('library, empty', '_Open…'), '_Add…',
                            '_Watched folders…'),
+        'library bar': ('_Add…', '_Watched folders…'),
         'watch list': ('_Scan now', '_Close', '_Add', '_Remove',
                        '_Exclude…', '_Include',
                        '_Look for new books when the library is first shown'),

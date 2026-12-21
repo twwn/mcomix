@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -3710,13 +3710,6 @@ msgstr "_Als gelezen markeren"
 msgid "Mark as u_nread"
 msgstr "Als o_ngelezen markeren"
 
-msgid "_Add…"
-msgstr "_Toevoegen…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "Gevolg_de mappen…"
-
 msgid "R_ename…"
 msgstr "_Hernoemen…"
 
@@ -3929,6 +3922,9 @@ msgstr[1] "%d boeken"
 
 msgid "Collections"
 msgstr "Collecties"
+
+msgid "_Add…"
+msgstr "_Toevoegen…"
 
 msgid "Ne_w collection…"
 msgstr "Nieuwe _collectie…"
@@ -4184,8 +4180,20 @@ msgstr "Geen nieuwe boeken gevonden in de gevolgde mappen."
 msgid "Could not read folder '%s'."
 msgstr "Kon map \"%s\" niet lezen."
 
+msgid "Collection list"
+msgstr "Collectielijst"
+
+msgid "_Watched folders…"
+msgstr "_Gevolgde mappen…"
+
+msgid "Search the library"
+msgstr "Zoeken in de bibliotheek"
+
 msgid "Reading state"
 msgstr "Leesstatus"
+
+msgid "View options"
+msgstr "Weergaveopties"
 
 msgid "The library is empty"
 msgstr "De bibliotheek is leeg"
@@ -4199,9 +4207,6 @@ msgstr "Voeg boeken en mappen toe, of sleep ze hierheen."
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "_Openen…"
-
-msgid "_Watched folders…"
-msgstr "_Gevolgde mappen…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr "Sleep omslagen naar de naam in de lijst, of sleep bestanden hierheen."
@@ -4228,21 +4233,12 @@ msgstr "Begonnen"
 msgid "Finished"
 msgstr "Uitgelezen"
 
-msgid "Search the library"
-msgstr "Zoeken in de bibliotheek"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "Toont de boeken waarvan de naam of het pad alle getypte woorden bevat, "
 "ongeacht hoofdletters."
-
-msgid "Search…"
-msgstr "Zoeken…"
-
-msgid "Collection list"
-msgstr "Collectielijst"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -4294,6 +4290,13 @@ msgstr "Op_nemen"
 msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Nieuwe _boeken zoeken wanneer de bibliotheek voor het eerst wordt getoond"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "Gevolg_de mappen…"
+
+#~ msgid "Search…"
+#~ msgstr "Zoeken…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

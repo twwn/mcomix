@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -3753,13 +3753,6 @@ msgstr "_Marca com a llegit"
 msgid "Mark as u_nread"
 msgstr "Marca com a _no llegit"
 
-msgid "_Add…"
-msgstr "_Afegeix…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "Directoris vi_gilats…"
-
 msgid "R_ename…"
 msgstr "Can_via el nom…"
 
@@ -3975,6 +3968,9 @@ msgstr[1] "%d llibres"
 
 msgid "Collections"
 msgstr "Col·leccions"
+
+msgid "_Add…"
+msgstr "_Afegeix…"
 
 msgid "Ne_w collection…"
 msgstr "_Col·lecció nova…"
@@ -4228,8 +4224,20 @@ msgstr "No s'ha trobat cap llibre nou als directoris vigilats."
 msgid "Could not read folder '%s'."
 msgstr "No s'ha pogut llegir el directori «%s»."
 
+msgid "Collection list"
+msgstr "Llista de col·leccions"
+
+msgid "_Watched folders…"
+msgstr "Directoris _vigilats…"
+
+msgid "Search the library"
+msgstr "Cerca a la biblioteca"
+
 msgid "Reading state"
 msgstr "Estat de lectura"
+
+msgid "View options"
+msgstr "Opcions de visualització"
 
 msgid "The library is empty"
 msgstr "La biblioteca és buida"
@@ -4243,9 +4251,6 @@ msgstr "Afegeix llibres i carpetes, o deixa'ls anar aquí."
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "_Obre…"
-
-msgid "_Watched folders…"
-msgstr "Directoris _vigilats…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr ""
@@ -4273,21 +4278,12 @@ msgstr "Començats"
 msgid "Finished"
 msgstr "Acabats"
 
-msgid "Search the library"
-msgstr "Cerca a la biblioteca"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "Mostra els llibres el nom o la ruta dels quals conté totes les paraules "
 "escrites, sense distingir majúscules i minúscules."
-
-msgid "Search…"
-msgstr "Cerca…"
-
-msgid "Collection list"
-msgstr "Llista de col·leccions"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -4339,6 +4335,13 @@ msgstr "_Inclou"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "Directoris vi_gilats…"
+
+#~ msgid "Search…"
+#~ msgstr "Cerca…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

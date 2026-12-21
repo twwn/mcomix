@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -3765,13 +3765,6 @@ msgstr "Ozn_ači kao pročitano"
 msgid "Mark as u_nread"
 msgstr "Ozna_či kao nepročitano"
 
-msgid "_Add…"
-msgstr "_Dodaj…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "Pra_ćeni direktoriji…"
-
 msgid "R_ename…"
 msgstr "Pre_imenuj…"
 
@@ -3996,6 +3989,9 @@ msgstr[2] "%d knjiga"
 
 msgid "Collections"
 msgstr "Zbirke"
+
+msgid "_Add…"
+msgstr "_Dodaj…"
 
 msgid "Ne_w collection…"
 msgstr "Nova _zbirka…"
@@ -4253,8 +4249,20 @@ msgstr "U praćenim direktorijima nije pronađena nijedna nova knjiga."
 msgid "Could not read folder '%s'."
 msgstr "Direktorij „%s” nije moguće pročitati."
 
+msgid "Collection list"
+msgstr "Popis zbirki"
+
+msgid "_Watched folders…"
+msgstr "_Praćeni direktoriji…"
+
+msgid "Search the library"
+msgstr "Pretraži biblioteku"
+
 msgid "Reading state"
 msgstr "Stanje čitanja"
+
+msgid "View options"
+msgstr "Mogućnosti prikaza"
 
 msgid "The library is empty"
 msgstr "Biblioteka je prazna"
@@ -4268,9 +4276,6 @@ msgstr "Dodaj knjige i mape ili ih ispusti ovdje."
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "O_tvori…"
-
-msgid "_Watched folders…"
-msgstr "_Praćeni direktoriji…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr "Povuci naslovnice na njezino ime na popisu ili ispusti datoteke ovdje."
@@ -4297,21 +4302,12 @@ msgstr "Započeto"
 msgid "Finished"
 msgstr "Pročitano"
 
-msgid "Search the library"
-msgstr "Pretraži biblioteku"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "Prikazuje knjige čiji naziv ili putanja sadrži sve upisane riječi, bez "
 "obzira na velika i mala slova."
-
-msgid "Search…"
-msgstr "Pretraži…"
-
-msgid "Collection list"
-msgstr "Popis zbirki"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -4363,6 +4359,13 @@ msgstr "U_ključi"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "Pra_ćeni direktoriji…"
+
+#~ msgid "Search…"
+#~ msgstr "Pretraži…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

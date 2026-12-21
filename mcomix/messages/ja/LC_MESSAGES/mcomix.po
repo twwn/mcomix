@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -3275,13 +3275,6 @@ msgstr "既読にする(_M)"
 msgid "Mark as u_nread"
 msgstr "未読にする(_N)"
 
-msgid "_Add…"
-msgstr "追加(_A)…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "監視中のディレクトリー(_W)…"
-
 msgid "R_ename…"
 msgstr "名称変更(_E)…"
 
@@ -3472,6 +3465,9 @@ msgstr[0] "%d 冊の本"
 
 msgid "Collections"
 msgstr "コレクション"
+
+msgid "_Add…"
+msgstr "追加(_A)…"
 
 msgid "Ne_w collection…"
 msgstr "新規コレクション(_W)…"
@@ -3691,8 +3687,20 @@ msgstr "監視中のディレクトリーに新しい本はありません。"
 msgid "Could not read folder '%s'."
 msgstr "ディレクトリー '%s' を読み込めませんでした。"
 
+msgid "Collection list"
+msgstr "コレクション一覧"
+
+msgid "_Watched folders…"
+msgstr "監視中のディレクトリー(_W)…"
+
+msgid "Search the library"
+msgstr "ライブラリーを検索"
+
 msgid "Reading state"
 msgstr "読書状況"
+
+msgid "View options"
+msgstr "表示オプション"
 
 msgid "The library is empty"
 msgstr "ライブラリーは空です"
@@ -3706,9 +3714,6 @@ msgstr "本とフォルダーを追加するか、ここにドロップしてく
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "開く(_O)"
-
-msgid "_Watched folders…"
-msgstr "監視中のディレクトリー(_W)…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr ""
@@ -3737,21 +3742,12 @@ msgstr "読み始め"
 msgid "Finished"
 msgstr "読了"
 
-msgid "Search the library"
-msgstr "ライブラリーを検索"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "入力したすべての語を名前またはパスに含む本を表示します。大文字と小文字は区別"
 "しません。"
-
-msgid "Search…"
-msgstr "検索…"
-
-msgid "Collection list"
-msgstr "コレクション一覧"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -3804,6 +3800,13 @@ msgstr "含める(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "ライブラリーを初めて表示したとき新しい本を探す(_L)"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "監視中のディレクトリー(_W)…"
+
+#~ msgid "Search…"
+#~ msgstr "検索…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

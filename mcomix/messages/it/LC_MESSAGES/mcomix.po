@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -3359,13 +3359,6 @@ msgstr "Segna come l_etto"
 msgid "Mark as u_nread"
 msgstr "Segna come _non letto"
 
-msgid "_Add…"
-msgstr "A_ggiungi…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "_Cartelle sorvegliate…"
-
 msgid "R_ename…"
 msgstr "Rino_mina…"
 
@@ -3568,6 +3561,9 @@ msgstr[1] "%d libri"
 
 msgid "Collections"
 msgstr "Collezioni"
+
+msgid "_Add…"
+msgstr "A_ggiungi…"
 
 msgid "Ne_w collection…"
 msgstr "Nuova _collezione…"
@@ -3798,8 +3794,20 @@ msgstr "Non ci sono nuovi libri nelle directory sorvegliate."
 msgid "Could not read folder '%s'."
 msgstr "Impossibile leggere la directory '%s'."
 
+msgid "Collection list"
+msgstr "Elenco delle collezioni"
+
+msgid "_Watched folders…"
+msgstr "Cartelle _sorvegliate…"
+
+msgid "Search the library"
+msgstr "Cerca nella libreria"
+
 msgid "Reading state"
 msgstr "Stato di lettura"
+
+msgid "View options"
+msgstr "Opzioni di visualizzazione"
 
 msgid "The library is empty"
 msgstr "La libreria è vuota"
@@ -3813,9 +3821,6 @@ msgstr "Aggiungi libri e cartelle, oppure trascinali qui."
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "_Apri…"
-
-msgid "_Watched folders…"
-msgstr "Cartelle _sorvegliate…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr ""
@@ -3843,21 +3848,12 @@ msgstr "Iniziati"
 msgid "Finished"
 msgstr "Finiti"
 
-msgid "Search the library"
-msgstr "Cerca nella libreria"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "Mostra i libri il cui nome o percorso contiene tutte le parole digitate, "
 "senza distinguere maiuscole e minuscole."
-
-msgid "Search…"
-msgstr "Ricerca…"
-
-msgid "Collection list"
-msgstr "Elenco delle collezioni"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -3910,6 +3906,13 @@ msgstr "_Includi"
 msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Cerca _nuovi libri quando la libreria viene mostrata per la prima volta"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "_Cartelle sorvegliate…"
+
+#~ msgid "Search…"
+#~ msgstr "Ricerca…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

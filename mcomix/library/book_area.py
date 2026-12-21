@@ -480,7 +480,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         in the sections of the menu they are shown in: those of the menu
         itself (''), of its "Remove" and "Free up space" submenus, and of
         its section after them ('about'), where "Open with" joins them
-        while commands are set up."""
+        while commands are set up.  The empty group of the menu itself
+        stands for its two collection submenus."""
         return {'': ((
             ('open', _('_Open'), self.open_selected_book),
             ('open-by-hand', _("Open among its fol_der's books"),
@@ -490,13 +491,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         ), (
             ('mark-read', _('_Mark as read'), self._mark_read),
             ('mark-unread', _('Mark as u_nread'), self._mark_unread),
-        ), (
-            ('add', _('_Add…'),
-             lambda *args: file_chooser_library_dialog.open_library_filechooser_dialog(
-                 self._library)),
-            ('watch-list', pgettext('Library covers menu', '_Watched folders…'),
-             self._open_watch_list),
-        ), (
+        ), (), (
             ('copy-to-clipboard', _('_Copy'), self._copy_selected),
             # Not the collections' "Re_name…": N is "Mark as u_nread"'s
             # here.  The ellipsis: it asks for the name.
@@ -564,7 +559,13 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                 name, GLib.VariantType.new('i'), GLib.Variant('i', state))
             action.connect('change-state', handler)
             self._popup_actions.add_action(action)
-        for name, handler in (('select-all', self._select_all),
+        # Add… and Watched folders… are the library's bar's buttons (and
+        # the empty library's page's), which act on the library rather
+        # than on the books selected.
+        for name, handler in (('add', lambda *args: file_chooser_library_dialog
+                               .open_library_filechooser_dialog(self._library)),
+                              ('watch-list', self._open_watch_list),
+                              ('select-all', self._select_all),
                               ('select-no-pages', self._select_no_pages),
                               ('select-absent', self._select_absent),
                               ('select-unreadable', self.check_books),
@@ -601,20 +602,19 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                      heading: str | None = None) -> None:
             for group in groups[key]:
                 section = Gio.Menu()
+                if not group:
+                    # Filled each time the menu opens, from the
+                    # collections there are then.  Without a letter: in
+                    # Catalan, Spanish, Indonesian and Italian the menu
+                    # had none left for them.
+                    section.append_submenu(_('Add to collection'),
+                                           self._add_to_collection)
+                    section.append_submenu(_('Move to collection'),
+                                           self._move_to_collection)
                 for name, label, _handler in group:
                     item = widgets.menu_item(label, 'books.' + name,
                                              self._MENU_KEYS.get(name))
                     section.append_item(item)
-                    if name == 'add':
-                        # Filled each time the menu opens, from the
-                        # collections there are then.  Without a letter,
-                        # as Collection and Reading state: in Catalan,
-                        # Spanish, Indonesian and Italian the menu has
-                        # none left for them.
-                        section.append_submenu(_('Add to collection'),
-                                               self._add_to_collection)
-                        section.append_submenu(_('Move to collection'),
-                                               self._move_to_collection)
                     if name == 'copy-to-clipboard':
                         # The main window's, for the books selected, before
                         # Rename as the page menu has it; not its
@@ -698,24 +698,32 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             _('Books that cannot be read in full'),
             'books.select-unreadable'))
 
-        submenus = Gio.Menu()
-        submenus.append_submenu(pgettext('Library covers menu', 'Select boo_ks'),
-                                select_menu)
-        submenus.append_submenu(_('_Sort'), sort_menu)
-        submenus.append_submenu(_('Cover si_ze'), size_menu)
-        model.append_section(None, submenus)
-        self._view_menu = submenus
+        # How the covers are picked, sorted and drawn: not in the
+        # right-click menu, which is about the books selected, but in the
+        # menu of the library's bar (the view's), as a file manager keeps
+        # its sort and zoom in its toolbar's view options.  In the
+        # right-click menu they made it twenty-seven items long, and on a
+        # screen 600 pixels tall the last thirteen could only be scrolled
+        # to.
+        #: Select books, Sort and Cover size, for the bar's menu.
+        self.view_menu = Gio.Menu()
+        self.view_menu.append_submenu(
+            pgettext('Library covers menu', 'Select boo_ks'), select_menu)
+        self.view_menu.append_submenu(_('_Sort'), sort_menu)
+        self.view_menu.append_submenu(_('Cover si_ze'), size_menu)
         self._before_popup: Callable[[], None] | None = None
 
         return widgets.context_menu(model)
 
-    def add_view_items(self, items: Sequence[Gio.MenuItem],
-                       before_popup: Callable[[], None]) -> None:
-        """Offer <items> before Select books, Sort and Cover size in the
-        right-click menu, and run <before_popup> each time the menu
-        opens, to bring them up to date."""
-        for item in reversed(items):
-            self._view_menu.prepend_item(item)
+    @property
+    def actions(self) -> Gio.SimpleActionGroup:
+        """The actions of the right-click menu, "books", which the
+        library's bar names too."""
+        return self._popup_actions
+
+    def run_before_popup(self, before_popup: Callable[[], None]) -> None:
+        """Run <before_popup> each time the right-click menu opens, to
+        bring what it offers first up to date."""
         self._before_popup = before_popup
 
     def offer_first(self, items: Sequence[Gio.MenuItem]) -> None:
@@ -724,12 +732,6 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         self._first_section.remove_all()
         for item in items:
             self._first_section.append_item(item)
-
-    def replace_view_item(self, index: int, item: Gio.MenuItem) -> None:
-        """Put <item> in the place of the item add_view_items() offered
-        at <index>."""
-        self._view_menu.remove(index)
-        self._view_menu.insert_item(index, item)
 
     #: The sizes the Cover size menu offers, smallest first.
     _COVER_SIZES = (constants.SIZE_TINY, constants.SIZE_SMALL,
@@ -2061,10 +2063,10 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                        'completely-remove', 'delete-permanently',
                        'properties'):
             self._set_sensitive(action, books_selected)
-        # These look among the books on show, whatever is selected.
-        shown = any(True for _item in self._each_item())
-        self._set_sensitive('find-duplicates', shown)
-        self._set_sensitive('select-unreadable', shown)
+        self.update_view_actions()
+        # It looks among the books on show, whatever is selected.
+        self._set_sensitive('find-duplicates',
+                            any(True for _item in self._each_item()))
         # Only where a book selected could be written back: a PDF, a
         # RAR without rar, would only be counted as left alone.  Whether
         # it has PNG pages is found only by reading it.
@@ -2076,7 +2078,6 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             webp_books.can_repack(archive_type)
             for archive_type in {item.format for item in selected}))
 
-        self._set_sensitive('add', collection is not None)
         self._set_sensitive('cleanup', collection is not None)
         self._set_sensitive('remove-from-collection',
                             books_selected and not is_listed)
@@ -2084,8 +2085,6 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         self._set_sensitive('open-new-window', len(selected) == 1)
         self._set_sensitive('open-containing-folder', len(selected) == 1)
         self._set_sensitive('rename', len(selected) == 1)
-        self._set_sensitive('select-no-pages', any(
-            item.pages == 0 for item in self._each_item()))
         moves = (books_selected and collection is not None
                  and not is_listed)
         for action, enabled in (('add-to-collection', books_selected),
@@ -2100,6 +2099,17 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             self._before_popup()
 
         widgets.popup_at(self._book_menu, over or self, x, y)
+
+    def update_view_actions(self) -> None:
+        """Grey what the library's bar offers where it cannot act now:
+        Add while no collection is picked to add to, and the picks among
+        the books on show that would find none."""
+        collection = self._library.collection_area.get_current_collection()
+        self._set_sensitive('add', collection is not None)
+        shown = any(True for _item in self._each_item())
+        self._set_sensitive('select-unreadable', shown)
+        self._set_sensitive('select-no-pages', any(
+            item.pages == 0 for item in self._each_item()))
 
     def _offer_collections(self, shown: int | None) -> None:
         """List in the two collection submenus every collection the books

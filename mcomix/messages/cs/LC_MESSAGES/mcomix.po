@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -3745,13 +3745,6 @@ msgstr "O_značit jako přečtené"
 msgid "Mark as u_nread"
 msgstr "Označit jako _nepřečtené"
 
-msgid "_Add…"
-msgstr "_Přidat…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "_Sledované adresáře…"
-
 msgid "R_ename…"
 msgstr "Pře_jmenovat…"
 
@@ -3976,6 +3969,9 @@ msgstr[2] "%d knih"
 
 msgid "Collections"
 msgstr "Sbírky"
+
+msgid "_Add…"
+msgstr "_Přidat…"
 
 msgid "Ne_w collection…"
 msgstr "Nová _sbírka…"
@@ -4233,8 +4229,20 @@ msgstr "Ve sledovaných adresářích nebyly nalezeny žádné nové knihy."
 msgid "Could not read folder '%s'."
 msgstr "Adresář „%s“ nelze přečíst."
 
+msgid "Collection list"
+msgstr "Seznam sbírek"
+
+msgid "_Watched folders…"
+msgstr "Sledované _adresáře…"
+
+msgid "Search the library"
+msgstr "Hledat v knihovně"
+
 msgid "Reading state"
 msgstr "Stav čtení"
+
+msgid "View options"
+msgstr "Možnosti zobrazení"
 
 msgid "The library is empty"
 msgstr "Knihovna je prázdná"
@@ -4248,9 +4256,6 @@ msgstr "Přidejte knihy a složky, nebo je sem přetáhněte."
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "_Otevřít…"
-
-msgid "_Watched folders…"
-msgstr "Sledované _adresáře…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr "Přetáhněte obálky na její název v seznamu nebo sem přetáhněte soubory."
@@ -4277,21 +4282,12 @@ msgstr "Rozečtené"
 msgid "Finished"
 msgstr "Dočtené"
 
-msgid "Search the library"
-msgstr "Hledat v knihovně"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "Zobrazí knihy, jejichž název nebo cesta obsahuje všechna zadaná slova, bez "
 "ohledu na velikost písmen."
-
-msgid "Search…"
-msgstr "Hledat…"
-
-msgid "Collection list"
-msgstr "Seznam sbírek"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -4343,6 +4339,13 @@ msgstr "_Zahrnout"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "_Sledované adresáře…"
+
+#~ msgid "Search…"
+#~ msgstr "Hledat…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

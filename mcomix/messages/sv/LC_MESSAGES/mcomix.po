@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -3762,13 +3762,6 @@ msgstr "_Markera som läst"
 msgid "Mark as u_nread"
 msgstr "M_arkera som oläst"
 
-msgid "_Add…"
-msgstr "_Lägg till…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "Be_vakade kataloger…"
-
 msgid "R_ename…"
 msgstr "_Döpa om…"
 
@@ -3986,6 +3979,9 @@ msgstr[1] "%d böcker"
 
 msgid "Collections"
 msgstr "Samlingar"
+
+msgid "_Add…"
+msgstr "_Lägg till…"
 
 msgid "Ne_w collection…"
 msgstr "Ny _samling…"
@@ -4235,8 +4231,20 @@ msgstr "Inga nya böcker hittades i de bevakade katalogerna."
 msgid "Could not read folder '%s'."
 msgstr "Det gick inte att läsa katalogen '%s'."
 
+msgid "Collection list"
+msgstr "Samlingslista"
+
+msgid "_Watched folders…"
+msgstr "_Bevakade kataloger…"
+
+msgid "Search the library"
+msgstr "Sök i biblioteket"
+
 msgid "Reading state"
 msgstr "Lässtatus"
+
+msgid "View options"
+msgstr "Vyalternativ"
 
 msgid "The library is empty"
 msgstr "Biblioteket är tomt"
@@ -4250,9 +4258,6 @@ msgstr "Lägg till böcker och mappar, eller släpp dem här."
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "_Öppna…"
-
-msgid "_Watched folders…"
-msgstr "_Bevakade kataloger…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr "Dra omslag till dess namn i listan, eller släpp filer här."
@@ -4279,21 +4284,12 @@ msgstr "Påbörjade"
 msgid "Finished"
 msgstr "Utlästa"
 
-msgid "Search the library"
-msgstr "Sök i biblioteket"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "Visar böcker vars namn eller sökväg innehåller alla inskrivna ord, oavsett "
 "skiftläge."
-
-msgid "Search…"
-msgstr "Sök…"
-
-msgid "Collection list"
-msgstr "Samlingslista"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -4344,6 +4340,13 @@ msgstr "_Inkludera"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hitta nya böcker första gången biblioteket visas"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "Be_vakade kataloger…"
+
+#~ msgid "Search…"
+#~ msgstr "Sök…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

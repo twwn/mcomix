@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -3337,13 +3337,6 @@ msgstr "_Žymėti kaip perskaitytą"
 msgid "Mark as u_nread"
 msgstr "Ž_ymėti kaip neperskaitytą"
 
-msgid "_Add…"
-msgstr "_Pridėti…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "Ste_bimi aplankai…"
-
 msgid "R_ename…"
 msgstr "P_ervadinti…"
 
@@ -3555,6 +3548,9 @@ msgstr[2] "%d knygų"
 
 msgid "Collections"
 msgstr "Kolekcijos"
+
+msgid "_Add…"
+msgstr "_Pridėti…"
 
 msgid "Ne_w collection…"
 msgstr "Nauja _kolekcija…"
@@ -3788,8 +3784,20 @@ msgstr "Stebimuose aplankuose nebuvo rasta naujų knygų."
 msgid "Could not read folder '%s'."
 msgstr "Nepavyko perskaityti aplanko '%s'."
 
+msgid "Collection list"
+msgstr "Kolekcijų sąrašas"
+
+msgid "_Watched folders…"
+msgstr "_Stebimi aplankai…"
+
+msgid "Search the library"
+msgstr "Ieškoti bibliotekoje"
+
 msgid "Reading state"
 msgstr "Skaitymo būsena"
+
+msgid "View options"
+msgstr "Rodinio parinktys"
 
 msgid "The library is empty"
 msgstr "Biblioteka tuščia"
@@ -3803,9 +3811,6 @@ msgstr "Pridėkite knygų ir aplankų arba nuvilkite juos čia."
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "At_verti…"
-
-msgid "_Watched folders…"
-msgstr "_Stebimi aplankai…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr ""
@@ -3833,21 +3838,12 @@ msgstr "Pradėta"
 msgid "Finished"
 msgstr "Perskaityta"
 
-msgid "Search the library"
-msgstr "Ieškoti bibliotekoje"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "Rodo knygas, kurių pavadinime ar kelyje yra visi įvesti žodžiai, nepaisant "
 "raidžių registro."
-
-msgid "Search…"
-msgstr "Ieškoti…"
-
-msgid "Collection list"
-msgstr "Kolekcijų sąrašas"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -3899,6 +3895,13 @@ msgstr "Įt_raukti"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Ieškoti naujų _knygų pirmą kartą parodžius biblioteką"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "Ste_bimi aplankai…"
+
+#~ msgid "Search…"
+#~ msgstr "Ieškoti…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

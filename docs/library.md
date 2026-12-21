@@ -11,6 +11,19 @@ A folder of images cannot be added as a book.
 - Over the covers the F and I keys type into the search. So in fullscreen the top of the covers' menu also offers "Leave fullscreen" (F11), and while the bars are put away, "Hide all" (CTRL+M), ticked, to bring them back. F11 and CTRL+M work over the covers too.
 - In the search field, Escape first empties the search.
 
+## The library's bar
+
+A bar above the covers holds what acts on the library and on how its covers are shown; the covers' right-click menu holds what acts on the selected books.
+
+| Control | Does |
+|---|---|
+| "Collection list" (F9) | Hides the list of collections and shows it again |
+| "Add…", "Watched folders…" | See [Add books](#add-books) and [Watched folders](#watched-folders) |
+| The search button (CTRL+F) | Opens and closes the search field: see [Find a book](#find-a-book) |
+| "View options" (the button at its end) | "Collection" picks the collection on show, also with the list hidden; "Reading state", "Select books", "Sort" and "Cover size": see below |
+
+Hide all (CTRL+M) puts it away with the other bars. An empty library shows no bar.
+
 ![The library in the main window, with the list of collections](images/mcomix-library.avif)
 
 <sub>The covers are from "The Potion of Flight", episode 1 of [Pepper&Carrot](https://www.peppercarrot.com/) by David Revoy, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled down.</sub>
@@ -22,8 +35,8 @@ Other pages on books in the library:
 
 ## Collections
 
-The list of collections shows on the left. F9, or "Collection list" in the covers' right-click menu, hides it and shows it again.
-"Collection" in the same menu picks one without it.
+The list of collections shows on the left. F9, or "Collection list" in the library's bar, hides it and shows it again.
+"Collection" in the bar's "View options" picks one without it.
 The selected one's books are shown, with those of the collections under it.
 
 | Collection | Holds |
@@ -39,7 +52,7 @@ A cover's tooltip names its book's file; the status bar tells more of the select
 
 ### Add books
 
-- "Add…", in the covers' right-click menu, adds books to the collection on show.
+- "Add…", in the library's bar, adds books to the collection on show.
 - Files dropped from a file manager onto the covers are added to the library, and to the collection shown where it is one of your own. Dropped onto a collection in the list, they are added to it. Dropped on a page, they open.
 - Under "All books", "Recent", "Bookmarks" or "Folders" they join no collection.
 - An empty collection says so in place of the covers; one of your own says how books get in.
@@ -129,10 +142,10 @@ While no book is open, the main window shows the library.
 
 - The search field shows the books whose name or path contains every word typed, case aside.
 - It searches as soon as the typing pauses, or at once on Enter. Its clear button shows every book again.
-- CTRL+F opens the field over the top of the covers, centered, where it moves no cover.
+- CTRL+F, or the search button in the library's bar, opens the field over the top of the covers, centered, where it moves no cover.
 - Typing over the covers opens it too, and searches for what is typed. Keys with CTRL or ALT, the function keys, Escape, Enter and the arrows keep their meaning there.
 - Over "Recent" it looks among every book, and "Recent" comes back once the search is emptied.
-- The choice beside the field shows all books, or only the unread, started or finished ones. "Reading state" in the covers' right-click menu is the same choice.
+- The choice beside the field shows all books, or only the unread, started or finished ones. "Reading state" in the bar's "View options" is the same choice.
 - It holds together with the search, in every collection, and stays when the field is closed.
 - When the search and the choice let no book through, "No books match" stands in the covers' place, with "Show all books", which empties the search and shows all books again.
 - A book left past its first page is started. One left on its last page is finished.
@@ -181,7 +194,7 @@ What the library has done, such as how many books were added or removed, is said
 
 ### Sort and size
 
-"Sort" orders by name, full path, file size, pages, date added, date modified (the file's own date), last read or by hand.
+"Sort", in the bar's "View options", orders by name, full path, file size, pages, date added, date modified (the file's own date), last read or by hand.
 
 - Books never read come last under "Last read".
 - Books whose file is gone come last under "Date modified".
@@ -224,8 +237,7 @@ Right-click the books for these entries:
 |---|---|
 | "Open" (Return) | Opens the selected books |
 | "Mark as read", "Mark as unread" | See above |
-| "Add…", "Add to collection", "Move to collection" | See above |
-| "Watched folders…" | Names folders to look in for new books: see below |
+| "Add to collection", "Move to collection" | See above |
 | "Copy" (CTRL+C) | Puts the books on the clipboard, for a file manager to paste, with their paths; one book's cover too |
 | "Move to" | Moves the selected books into another folder: see below |
 | "Rename…" (F2 or SHIFT+F2) | Renames a single book's file: see below |
@@ -234,10 +246,6 @@ Right-click the books for these entries:
 | "Open with" | Runs an [external command](external-commands.md) on the selected books; shown once commands are set up |
 | "Open containing folder" | Shows a single book in the file manager |
 | "Properties" (ALT+Return) | Describes the selected books: see below |
-| "Select books" | Selects books by what is wrong with them: see below |
-| "Search…" (CTRL+F), "Reading state" | The search field, and which books it shows by how far they were read: see [Find a book](#find-a-book) |
-| "Collection list" (F9), "Collection" | The list of collections, and the collection on show: see above |
-| "Sort", "Cover size" | See above |
 
 ### Rename a book
 
@@ -271,7 +279,7 @@ After any removal the book that comes in place of the first removed is selected,
 
 ### Select books
 
-"Select books" in the same menu selects:
+"Select books", in the bar's "View options", selects:
 
 - every book on show (CTRL+A)
 - books with no pages (an archive of videos, say, added before the library refused such books)
@@ -309,7 +317,7 @@ Several books are summed up: how many, their pages and size, how many were start
 
 A collection is a reading list once its books are put in order by hand.
 
-1. Choose "Sort", "By hand" in the books' right-click menu.
+1. Choose "Sort", "By hand" in the bar's "View options".
 2. Drag a cover onto another: it takes that cover's place.
 
 - Dropped past the last cover, it goes last. Several selected covers move together.
@@ -323,7 +331,7 @@ A collection is a reading list once its books are put in order by hand.
 
 ## Watched folders
 
-"Watched folders…", in the covers' right-click menu or in place of the covers while the library is empty, names folders to look in for new books.
+"Watched folders…", in the library's bar or in place of the covers while the library is empty, names folders to look in for new books.
 Each has its collection and whether subfolders are searched.
 Trash folders among the subfolders are passed over.
 

@@ -184,6 +184,11 @@ class PagePanel(Gtk.Box, widgets.Releasable):
         to; and has."""
         return False
 
+    def bars_hidden(self, hidden: bool) -> None:
+        """Hide all has put the window's bars away (<hidden>) or not, as
+        the window lays them out: a bar of the panel's own goes and comes
+        with them."""
+
     def opened(self) -> None:
         """The window is about to show the panel."""
 

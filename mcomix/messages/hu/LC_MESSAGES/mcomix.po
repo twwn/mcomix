@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -3337,13 +3337,6 @@ msgstr "Megjelölés _olvasottként"
 msgid "Mark as u_nread"
 msgstr "Megjelölés olvasatla_nként"
 
-msgid "_Add…"
-msgstr "Hozzá_adás…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "_Figyelt mappák…"
-
 msgid "R_ename…"
 msgstr "_Átnevezés…"
 
@@ -3546,6 +3539,9 @@ msgstr[1] "%d könyv"
 
 msgid "Collections"
 msgstr "Gyűjtemények"
+
+msgid "_Add…"
+msgstr "Hozzá_adás…"
 
 msgid "Ne_w collection…"
 msgstr "Új _gyűjtemény…"
@@ -3780,8 +3776,20 @@ msgstr "Nem található új könyv a figyelt mappákban."
 msgid "Could not read folder '%s'."
 msgstr "A(z) „%s” mappa nem olvasható."
 
+msgid "Collection list"
+msgstr "Gyűjteménylista"
+
+msgid "_Watched folders…"
+msgstr "_Figyelt mappák…"
+
+msgid "Search the library"
+msgstr "Keresés a könyvtárban"
+
 msgid "Reading state"
 msgstr "Olvasottság"
+
+msgid "View options"
+msgstr "Nézetbeállítások"
 
 msgid "The library is empty"
 msgstr "A könyvtár üres"
@@ -3795,9 +3803,6 @@ msgstr "Adj hozzá könyveket és mappákat, vagy húzd ide őket."
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "_Megnyitás…"
-
-msgid "_Watched folders…"
-msgstr "_Figyelt mappák…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr ""
@@ -3825,21 +3830,12 @@ msgstr "Elkezdve"
 msgid "Finished"
 msgstr "Befejezve"
 
-msgid "Search the library"
-msgstr "Keresés a könyvtárban"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "Azokat a könyveket mutatja, amelyek neve vagy elérési útja tartalmazza az "
 "összes beírt szót, kis- és nagybetűk megkülönböztetése nélkül."
-
-msgid "Search…"
-msgstr "Keresés…"
-
-msgid "Collection list"
-msgstr "Gyűjteménylista"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -3890,6 +3886,13 @@ msgstr "_Visszavétel"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Új könyvek keresése a könyvtár első megjelenítésekor"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "_Figyelt mappák…"
+
+#~ msgid "Search…"
+#~ msgstr "Keresés…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

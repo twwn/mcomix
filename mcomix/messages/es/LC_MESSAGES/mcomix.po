@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -3746,13 +3746,6 @@ msgstr "Ma_rcar como leído"
 msgid "Mark as u_nread"
 msgstr "Marcar como _no leído"
 
-msgid "_Add…"
-msgstr "A_ñadir…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "Carpetas vi_giladas…"
-
 msgid "R_ename…"
 msgstr "Renom_brar…"
 
@@ -3966,6 +3959,9 @@ msgstr[1] "%d libros"
 
 msgid "Collections"
 msgstr "Colecciones"
+
+msgid "_Add…"
+msgstr "A_ñadir…"
 
 msgid "Ne_w collection…"
 msgstr "Nueva _colección…"
@@ -4220,8 +4216,20 @@ msgstr "No se encontraron nuevos libros en las carpetas vigiladas."
 msgid "Could not read folder '%s'."
 msgstr "No se pudo leer la carpeta '%s'."
 
+msgid "Collection list"
+msgstr "Lista de colecciones"
+
+msgid "_Watched folders…"
+msgstr "Carpetas _vigiladas…"
+
+msgid "Search the library"
+msgstr "Buscar en la biblioteca"
+
 msgid "Reading state"
 msgstr "Estado de lectura"
+
+msgid "View options"
+msgstr "Opciones de vista"
 
 msgid "The library is empty"
 msgstr "La biblioteca está vacía"
@@ -4235,9 +4243,6 @@ msgstr "Agrega libros y carpetas, o suéltalos aquí."
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "_Abrir…"
-
-msgid "_Watched folders…"
-msgstr "Carpetas _vigiladas…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr "Arrastra portadas sobre su nombre en la lista, o suelta archivos aquí."
@@ -4264,21 +4269,12 @@ msgstr "Empezados"
 msgid "Finished"
 msgstr "Terminados"
 
-msgid "Search the library"
-msgstr "Buscar en la biblioteca"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "Muestra los libros cuyo nombre o ruta contiene todas las palabras escritas, "
 "sin distinguir mayúsculas de minúsculas."
-
-msgid "Search…"
-msgstr "Buscar…"
-
-msgid "Collection list"
-msgstr "Lista de colecciones"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -4332,6 +4328,13 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Buscar libros nuevos la primera vez que se muestra la biblioteca"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "Carpetas vi_giladas…"
+
+#~ msgid "Search…"
+#~ msgstr "Buscar…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "

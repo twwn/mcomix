@@ -591,6 +591,10 @@ class MainWindow(Gtk.Window):
     def _update_toggles_visibility(self, *only: str) -> None:
         """Update each "toggle" widget visibility, or only that of the
         widgets of the preferences named."""
+        if not only:
+            hidden = self._hides_all()
+            for panel in self.shown_panels():
+                panel.bars_hidden(hidden)
         for preference, action, widget_list in self._toggle_list:
             if only and preference not in only:
                 continue
@@ -1338,6 +1342,7 @@ class MainWindow(Gtk.Window):
             for other in self.shown_panels():
                 self._hide(other)
             self.slideshow.stop()
+        panel.bars_hidden(self._hides_all())
         panel.opened()
         panel.set_visible(True)
         self.uimanager.follow_panels()

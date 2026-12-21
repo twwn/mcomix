@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 10:18+0100\n"
+"POT-Creation-Date: 2026-12-21 14:28+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -3719,13 +3719,6 @@ msgstr "Tandai sudah _dibaca"
 msgid "Mark as u_nread"
 msgstr "_Tandai belum dibaca"
 
-msgid "_Add…"
-msgstr "Tam_bah…"
-
-msgctxt "Library covers menu"
-msgid "_Watched folders…"
-msgstr "Dir_ektori yang dipantau…"
-
 msgid "R_ename…"
 msgstr "_Ganti nama…"
 
@@ -3932,6 +3925,9 @@ msgstr[0] "%d buku"
 
 msgid "Collections"
 msgstr "Koleksi"
+
+msgid "_Add…"
+msgstr "Tam_bah…"
 
 msgid "Ne_w collection…"
 msgstr "_Koleksi baru…"
@@ -4172,8 +4168,20 @@ msgstr "Tidak ditemukan buku baru di direktori yang dipantau."
 msgid "Could not read folder '%s'."
 msgstr "Tidak dapat membaca direktori \"%s\"."
 
+msgid "Collection list"
+msgstr "Daftar koleksi"
+
+msgid "_Watched folders…"
+msgstr "Direktori yang _dipantau…"
+
+msgid "Search the library"
+msgstr "Cari di perpustakaan"
+
 msgid "Reading state"
 msgstr "Status baca"
+
+msgid "View options"
+msgstr "Opsi tampilan"
 
 msgid "The library is empty"
 msgstr "Perpustakaan kosong"
@@ -4187,9 +4195,6 @@ msgstr "Tambah buku dan folder, atau seret ke sini."
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr "B_uka…"
-
-msgid "_Watched folders…"
-msgstr "Direktori yang _dipantau…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr "Seret sampul ke namanya di daftar, atau seret berkas ke sini."
@@ -4216,21 +4221,12 @@ msgstr "Dimulai"
 msgid "Finished"
 msgstr "Selesai"
 
-msgid "Search the library"
-msgstr "Cari di perpustakaan"
-
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 "Menampilkan buku yang nama atau path-nya memuat semua kata yang diketik, "
 "tanpa membedakan huruf besar dan kecil."
-
-msgid "Search…"
-msgstr "Cari…"
-
-msgid "Collection list"
-msgstr "Daftar koleksi"
 
 msgctxt "Library covers menu"
 msgid "_Back to the book"
@@ -4281,6 +4277,13 @@ msgstr "_Sertakan"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
+
+#~ msgctxt "Library covers menu"
+#~ msgid "_Watched folders…"
+#~ msgstr "Dir_ektori yang dipantau…"
+
+#~ msgid "Search…"
+#~ msgstr "Cari…"
 
 #~ msgid ""
 #~ "Draw the histogram on a logarithmic scale, where colours few pixels have "
