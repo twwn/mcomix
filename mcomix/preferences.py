@@ -37,6 +37,15 @@ from mcomix import tools
 #:      where the reader has not bound those keys elsewhere.
 #:  11: F5 refreshes, as in file managers and browsers, where the
 #:      reader has not bound it elsewhere.
+#:  12: "scaling quality" 3, Hyperbolic, is Pillow's Lanczos.
+#:  13: "keep archive format when saving" and "zip when saving", two
+#:      check buttons, are "save archive format", one of three.
+#:  14: "shelf collection" is "last library collection".
+#:  15: CTRL+S saves, F5 starts the slideshow and CTRL+R refreshes.
+#:  16: CTRL+M goes from the menubar to Hide all.
+#:  17: N no longer minimizes; CTRL+comma opens the preferences.
+#: A step's key moves are taken once per file: "key moves taken"
+#: (_KEY_MOVES_KEY) says up to which step.
 CONFIG_FORMAT_VERSION = 17
 
 #: Keys a step of _migrate_preferences() has given to another action, as
