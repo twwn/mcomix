@@ -3620,6 +3620,34 @@ class MainWindowTest(MComixTest):
         self.assertIsNone(library.get_book_by_path(source))
         self.assertIsNotNone(library.get_book_by_path(target))
 
+    def test_a_tar_that_cannot_be_removed_leaves_the_zip_read(self):
+        """The ZIP is written and read back before the tar goes: one
+        that stays is named in the log, and the book is the ZIP."""
+        source = self._open_a_tar()
+        prefs['save archive format'] = constants.SAVE_ALL_AS_ZIP
+        self._remove_first_page_quietly()
+        remove_file = tools.remove_file
+
+        def refuse(path):
+            if path == source:
+                raise PermissionError(errno.EACCES, 'Permission denied',
+                                      path)
+            remove_file(path)
+
+        with unittest.mock.patch.object(tools, 'remove_file', refuse), \
+                self.assertLogs('mcomix', level='WARNING') as logs:
+            self.assertTrue(self.window.file_actions.save_archive())
+        target = os.path.join(self.tmp_dir, 'Book.cbz')
+        self.assertTrue(os.path.isfile(source))
+        self.assertTrue(zipfile.is_zipfile(target))
+        self.assertTrue(any('could not be removed' in line
+                            for line in logs.output), logs.output)
+        self.assertTrue(wait_for(
+            lambda: self.window.filehandler.get_path_to_base() == target,
+            seconds=20), 'the book was not read where it was saved')
+        self.assertIsNotNone(
+            backend.LibraryBackend().get_book_by_path(target))
+
     def test_a_tar_under_a_zip_name_is_saved_as_a_zip(self):
         """Book.CBZ, a tar: where the disk ignores case, Book.cbz is the
         book itself, and the save said that a file of the name was
