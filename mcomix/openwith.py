@@ -749,8 +749,9 @@ class OpenWithEditor(Dialog):
                         _('The list of external commands has changes that '
                           'are not saved. Closing the editor throws them '
                           'away.'))
-        prompt.add_button(_('_Go on editing'), Response.CANCEL)
+        # In the order of the question on closing a book with changes.
         prompt.add_button(_('_Close without saving'), Response.NO)
+        prompt.add_button(_('_Go on editing'), Response.CANCEL)
         prompt.add_button(_('_Save'), Response.YES)
         prompt.set_default_response(Response.YES)
         discards = prompt.get_widget_for_response(Response.NO)

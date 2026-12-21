@@ -368,6 +368,22 @@ class OpenWithEditorTest(MComixTest):
         prompts[0].response(Response.NO)
         pump()
 
+    def test_the_question_s_buttons_are_in_the_order_a_book_s_are(self):
+        """Closing a book with changes asks Close without saving, Go on
+        editing, Save; the editor of commands asked the first two the
+        other way round."""
+        self._change_a_command()
+        self.editor.response(Response.DELETE_EVENT)
+        pump()
+        prompt, = self._prompts()
+        self.assertEqual(
+            ['_Close without saving', '_Go on editing', '_Save'],
+            [widget.get_label() for widget in descendants(prompt)
+             if isinstance(widget, Gtk.Button) and widget.get_label()
+             in ('_Close without saving', '_Go on editing', '_Save')])
+        prompt.response(Response.NO)
+        pump()
+
     def test_answering_yes_saves_and_then_closes(self):
         self._change_a_command()
         self.editor.response(Response.DELETE_EVENT)
