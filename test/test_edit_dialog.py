@@ -840,6 +840,55 @@ class EditArchiveTest(MComixTest):
         self._press('<Control><Shift>z')
         self.assertEqual(self._pages(), before[1:])
 
+    def test_a_narrow_window_folds_the_tab_row_into_the_undo_arrow(self):
+        """The tab row was laid out at its own width, 722 px in English,
+        however narrow the window: past the window's edge its end went
+        first, Save, then Save As and Close.  Below the row's width the
+        buttons fold into the Undo arrow's menu, Import first, then Save
+        As, then Close; Undo and Save stay."""
+        panel = self.panel
+        folding = (panel._import_button, panel._save_button,
+                   panel._close_button)
+        notebook = panel._notebook
+
+        def folded_at(width):
+            with unittest.mock.patch.object(self.window.page_area,
+                                            'get_width',
+                                            return_value=width):
+                panel._fit_tab_row()
+            pump()
+            self.assertTrue(panel._write_button.get_visible())
+            self.assertTrue(panel._undo_button.get_visible())
+            if any(button.get_visible() for button in folding):
+                self.assertLessEqual(
+                    notebook.measure(Gtk.Orientation.HORIZONTAL, -1)[0],
+                    width)
+            hold_open(panel._history_button.get_popover())
+            panel._history_button.popup()
+            pump()
+            try:
+                shown = self._popup_actions(
+                    panel._history_button.get_popover().get_menu_model())
+            finally:
+                panel._history_button.popdown()
+                pump()
+            return ([button.get_action_name() for button in folding
+                     if not button.get_visible()],
+                    shown[2:])
+
+        self.assertEqual(([], []), folded_at(10000))
+        wide = notebook.measure(Gtk.Orientation.HORIZONTAL, -1)[0]
+        self.assertEqual(([], []), folded_at(wide))
+        import_width = panel._import_button.measure(
+            Gtk.Orientation.HORIZONTAL, -1)[1]
+        self.assertEqual((['editor.import'], ['editor.import']),
+                         folded_at(wide - import_width))
+        self.assertEqual(
+            (['editor.import', 'editor.save-as', 'editor.close'],
+             ['editor.import', 'editor.save-as', 'editor.close']),
+            folded_at(200))
+        self.assertEqual(([], []), folded_at(wide))
+
     def _popup_actions(self, model):
         """Every action the popup <model> addresses, in order."""
         actions = []

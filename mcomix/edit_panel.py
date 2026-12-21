@@ -51,15 +51,25 @@ def _undo_key_tooltip(_button: Gtk.Button, _x: int, _y: int, _keyboard: bool,
 
 
 def _history_menu(button: Gtk.MenuButton,
-                  window: "weakref.ref[main.MainWindow]") -> None:
+                  panel: "weakref.ref[EditPanel]") -> None:
     """Build the Undo arrow's menu as it opens, with the keys Undo all
-    and Redo have now."""
-    alive = window()
+    and Redo have now, and the tab row's buttons folded into it."""
+    alive = panel()
     popover = button.get_popover()
     # The popover the button made of its first model takes the new one:
     # Gtk.MenuButton.set_menu_model() would make a popover each time.
     if alive is not None and isinstance(popover, Gtk.PopoverMenu):
-        popover.set_menu_model(edit_menus.history(alive, undo=False))
+        menu = Gio.Menu()
+        menu.append_section(None, edit_menus.history(alive._window,
+                                                     undo=False))
+        folded = Gio.Menu()
+        for folding in alive._folding:
+            if not folding.get_visible():
+                folded.append(folding.get_label(),
+                              folding.get_action_name())
+        if folded.get_n_items():
+            menu.append_section(None, folded)
+        popover.set_menu_model(menu)
 
 
 class EditPanel(page_panel.PagePanel):
@@ -165,7 +175,7 @@ class EditPanel(page_panel.PagePanel):
             icon_name='pan-down-symbolic',
             menu_model=edit_menus.history(window, undo=False))
         self._history_button.set_create_popup_func(_history_menu,
-                                                   weakref.ref(window))
+                                                   weakref.ref(self))
         split = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         split.add_css_class('linked')
         split.append(self._undo_button)
@@ -185,6 +195,16 @@ class EditPanel(page_panel.PagePanel):
         notebook.set_action_widget(ends, Gtk.PackType.END)
         self._notebook = notebook
         widgets.pack(self, notebook, True, True, 0)
+        #: The tab row's buttons that fold into the Undo arrow's menu, in
+        #: the order they go, where the pages are narrower than the row
+        #: (_fit_tab_row()).  Undo and Save stay: the row was laid out at
+        #: its width all the same, and its end, Save first, went past
+        #: the window's edge.
+        self._folding = (self._import_button, self._save_button,
+                         self._close_button)
+        #: The width each of them gave the row back as it folded.
+        self._widths: dict[Gtk.Widget, int] = {}
+        self._resized = 0
 
         # The keys of the editor work whichever of its two lists has the
         # focus; both lists name them in their right-click menus, which is
@@ -205,6 +225,9 @@ class EditPanel(page_panel.PagePanel):
         """Take the editor's actions out, once the window is closed: each
         holds a method of this panel, in C, where Python's collector
         cannot see the cycle (widgets.empty_action_group())."""
+        if self._resized:
+            self._window.page_area.disconnect(self._resized)
+            self._resized = 0
         self.insert_action_group('editor', None)
         widgets.empty_action_group(self._actions)
         # The lists refer to the panel, and the notebook holds them where
@@ -258,10 +281,42 @@ class EditPanel(page_panel.PagePanel):
         self._notebook.set_current_page(0)
         self._image_area.opened()
         self._comment_area.opened()
+        self._resized = self._window.page_area.connect(
+            'resized', self._fit_tab_row)
+        self._fit_tab_row()
+
+    def _fit_tab_row(self, *args: object) -> None:
+        """Fold the tab row's buttons into the Undo arrow's menu, Import
+        first, until the row is as narrow as the pages, and unfold them
+        where they fit again.  A panel over the pages is laid out at its
+        own width however narrow the window is."""
+        room = self._window.page_area.get_width()
+        if room <= 0:
+            return
+
+        def least() -> int:
+            return self._notebook.measure(Gtk.Orientation.HORIZONTAL, -1)[0]
+
+        # The last folded first, while the row would still fit.
+        for button in reversed(self._folding):
+            if not button.get_visible():
+                if least() + self._widths.get(button, 0) > room:
+                    break
+                button.set_visible(True)
+        for button in self._folding:
+            if least() <= room:
+                break
+            if button.get_visible():
+                before = least()
+                button.set_visible(False)
+                self._widths[button] = before - least()
 
     def closed(self) -> None:
         """The window has hidden the editor: nothing here follows the
         book, or makes thumbnails, until it opens again."""
+        if self._resized:
+            self._window.page_area.disconnect(self._resized)
+            self._resized = 0
         self._history_button.popdown()
         self._image_area.closed()
         self._comment_area.closed()

@@ -75,6 +75,7 @@ CTRL+E again closes it, as "Close" does, and keeps its changes.
 
 - "Undo" in the editor's row takes back the last change at one click, as CTRL+Z does.
 - The arrow beside it holds "Undo all" and "Redo" (CTRL+Y or CTRL+SHIFT+Z). The two lists' right-click menus have all three.
+- In a window too narrow for the whole row, the arrow also holds what the row has no room for: "Import…" first, then "Save as…", then "Close". "Undo" and "Save" stay in the row.
 - "Undo all" takes back every change to the book that can be undone; Redo makes them again. Where changes made before the editor opened, in the main window or in the editor open before, would go too, it asks first and says how many there are.
 - Undo and "Undo all" are greyed while there is nothing to take back, Redo while nothing taken back can be made again, here and in the main window's Edit menu.
 
