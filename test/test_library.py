@@ -391,6 +391,18 @@ class LibraryDialogTest(_LibraryWindowTest):
         pump()
         self.assertEqual(library._info, self._said())
 
+    def test_a_drag_s_hint_takes_the_line_until_it_is_taken_back(self):
+        """What a drag over the collections would do is said in the
+        line on the books' place, and the line comes back after."""
+        library = self._open()
+        self.assertTrue(library._info)
+        library.set_status_message('Add to "Read"')
+        pump()
+        self.assertEqual('Add to "Read"', self._said())
+        library.set_status_message('')
+        pump()
+        self.assertEqual(library._info, self._said())
+
     def test_the_book_closed_under_it_leaves_its_line(self):
         """CTRL+W under the library emptied the status bar."""
         library = self._open()
