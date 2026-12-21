@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -677,11 +677,11 @@ msgstr "Закладки"
 msgid "Image"
 msgstr "Зображення"
 
-msgid "Autorotate by width"
-msgstr "Автообертання за шириною"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Автообертання за висотою"
+
+msgid "Auto-rotate by width"
+msgstr "Автообертання за шириною"
 
 msgid "External commands"
 msgstr "Зовнішні команди"
@@ -840,7 +840,7 @@ msgstr "Віддзеркалити горизонтально"
 msgid "Flip vertically"
 msgstr "Віддзеркалити вертикально"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "Ніколи не обертати автоматично"
 
 msgid "Double page mode"
@@ -2667,6 +2667,12 @@ msgstr "Векторна іконка"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! Не вдалося зберегти мініатюру \"%(thumbpath)s\": %(error)s"
 
+msgid "When height exceeds width"
+msgstr "Коли висота перевищує ширину"
+
+msgid "When width exceeds height"
+msgstr "Коли ширина перевищує висоту"
+
 msgid "_Copy"
 msgstr "_Копіювати"
 
@@ -2852,12 +2858,6 @@ msgstr "Посі_бник"
 msgid "_Auto-rotate image"
 msgstr "_Автоматично обертати зображення"
 
-msgid "…when _width exceeds height"
-msgstr "…_коли ширина перевищує висоту"
-
-msgid "…when _height exceeds width"
-msgstr "…коли _висота перевищує ширину"
-
 msgid "_Fullscreen"
 msgstr "Повно_екранний режим"
 
@@ -2918,14 +2918,14 @@ msgstr "_Слайдшоу"
 msgid "Magnifying _lens"
 msgstr "_Збільшуюче скло"
 
-msgid "_Stretch small images"
-msgstr "_Розтягування малих зображень"
+msgid "St_retch small images"
+msgstr "Розт_ягування малих зображень"
 
-msgid "Crop _borders"
+msgid "Cro_p borders"
 msgstr "Обрізання _полів"
 
 msgid "_Best fit mode"
-msgstr "_Найкращій масштаб"
+msgstr "На_йкращій масштаб"
 
 msgid "Fit _width mode"
 msgstr "Пришалтувати за _шириною"
@@ -2938,6 +2938,17 @@ msgstr "Режим припасування _розміру"
 
 msgid "M_anual zoom mode"
 msgstr "Р_учне масштабування"
+
+msgid "_Never"
+msgstr "_Ніколи"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "Обернути на 90° за _годинниковою стрілкою"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "Обернути на 90° _проти годинникової стрілки"
 
 msgid "_About MComix"
 msgstr "_Про програму MComix"
@@ -3884,6 +3895,27 @@ msgstr "_Урахувати"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Знаходити нові книжки при першому показі бібліотеки"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "_Розтягування малих зображень"
+
+#~ msgid "Crop _borders"
+#~ msgstr "Обрізання _полів"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "Автообертання за шириною"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "Автообертання за висотою"
+
+#~ msgid "Never autorotate"
+#~ msgstr "Ніколи не обертати автоматично"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_коли ширина перевищує висоту"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…коли _висота перевищує ширину"
 
 #~ msgid "Copy page"
 #~ msgstr "Копіювати сторінку"

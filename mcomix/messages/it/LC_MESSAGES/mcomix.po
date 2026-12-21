@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -678,11 +678,11 @@ msgstr "Segnalibri"
 msgid "Image"
 msgstr "Immagine"
 
-msgid "Autorotate by width"
-msgstr "Rotazione automatica in base alla larghezza"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Rotazione automatica in base all'altezza"
+
+msgid "Auto-rotate by width"
+msgstr "Rotazione automatica in base alla larghezza"
 
 msgid "External commands"
 msgstr "Comandi esterni"
@@ -841,7 +841,7 @@ msgstr "Rifletti orizzontalmente"
 msgid "Flip vertically"
 msgstr "Rifletti verticalmente"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "Non ruotare mai automaticamente"
 
 msgid "Double page mode"
@@ -2690,6 +2690,12 @@ msgstr "icona vettoriale"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! Impossibile salvare la miniatura \"%(thumbpath)s\": %(error)s"
 
+msgid "When height exceeds width"
+msgstr "Quando l'altezza è superiore alla larghezza"
+
+msgid "When width exceeds height"
+msgstr "Quando la larghezza è superiore all'altezza"
+
 msgid "_Copy"
 msgstr "Co_pia"
 
@@ -2875,12 +2881,6 @@ msgstr "_Manuale"
 msgid "_Auto-rotate image"
 msgstr "Ro_tazione automatica dell'immagine"
 
-msgid "…when _width exceeds height"
-msgstr "…_quando la larghezza è superiore all'altezza"
-
-msgid "…when _height exceeds width"
-msgstr "…quando _l'altezza è superiore alla larghezza"
-
 msgid "_Fullscreen"
 msgstr "_Schermo intero"
 
@@ -2921,7 +2921,7 @@ msgid "_Manga mode"
 msgstr "M_odalità manga"
 
 msgid "_Continuous mode"
-msgstr "Mo_dalità continua"
+msgstr "Modalità _continua"
 
 msgid "_Invert smart scroll"
 msgstr "Inverti lo scorri_mento intelligente"
@@ -2941,10 +2941,10 @@ msgstr "P_resentazione"
 msgid "Magnifying _lens"
 msgstr "L_ente di ingrandimento"
 
-msgid "_Stretch small images"
-msgstr "_Ingrandisci le immagini piccole"
+msgid "St_retch small images"
+msgstr "Ingrandisci le immagini _piccole"
 
-msgid "Crop _borders"
+msgid "Cro_p borders"
 msgstr "Rit_aglia i margini"
 
 msgid "_Best fit mode"
@@ -2954,13 +2954,24 @@ msgid "Fit _width mode"
 msgstr "Mo_dalità adatta alla larghezza"
 
 msgid "Fit _height mode"
-msgstr "Mod_alità adatta all'altezza"
+msgstr "Modalit_à adatta all'altezza"
 
 msgid "Fit _size mode"
 msgstr "Modalità adatta alla d_imensione"
 
 msgid "M_anual zoom mode"
 msgstr "Moda_lità di ingrandimento manuale"
+
+msgid "_Never"
+msgstr "_Mai"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "Ruota di 90 gradi in senso _orario"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "Ruota di 90 gradi in senso _antiorario"
 
 msgid "_About MComix"
 msgstr "_Informazioni su MComix"
@@ -3889,6 +3900,27 @@ msgstr "_Includi"
 msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Cerca _nuovi libri quando la libreria viene mostrata per la prima volta"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "_Ingrandisci le immagini piccole"
+
+#~ msgid "Crop _borders"
+#~ msgstr "Rit_aglia i margini"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "Rotazione automatica in base alla larghezza"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "Rotazione automatica in base all'altezza"
+
+#~ msgid "Never autorotate"
+#~ msgstr "Non ruotare mai automaticamente"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_quando la larghezza è superiore all'altezza"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…quando _l'altezza è superiore alla larghezza"
 
 #~ msgid "Copy page"
 #~ msgstr "Copia pagina"

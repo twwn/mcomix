@@ -144,7 +144,7 @@ These functions have no key until you give them one (see the last section):
 Group | Functions
 ------|----------
 Rotate and flip | Rotate 180°, Flip horizontally, Flip vertically
-Autorotate | Never autorotate, the two rotations under "Autorotate by width", the two under "Autorotate by height"
+Auto-rotate | Never auto-rotate, the two rotations under "Auto-rotate by height", the two under "Auto-rotate by width"
 Bars | Menubar, Toolbar, Statusbar, Scrollbars
 Pages | Title page alone, Print page, Random page
 Books | Open containing folder, Random book in the folder, Shuffle books

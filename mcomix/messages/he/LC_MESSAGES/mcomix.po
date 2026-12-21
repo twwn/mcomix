@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -662,11 +662,11 @@ msgstr "סימניות"
 msgid "Image"
 msgstr "תמונה"
 
-msgid "Autorotate by width"
-msgstr "סיבוב אוטומטי לפי רוחב"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "סיבוב אוטומטי לפי גובה"
+
+msgid "Auto-rotate by width"
+msgstr "סיבוב אוטומטי לפי רוחב"
 
 msgid "External commands"
 msgstr "פקודות חיצוניות"
@@ -827,7 +827,7 @@ msgstr "היפוך במאוזן"
 msgid "Flip vertically"
 msgstr "היפוך במאונך"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "לעולם לא לסובב אוטומטית"
 
 msgid "Double page mode"
@@ -2620,6 +2620,12 @@ msgstr "צלמית וקטורית"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! לא ניתן היה לשמור את תמונת־הציפורן \"%(thumbpath)s\": %(error)s"
 
+msgid "When height exceeds width"
+msgstr "כאשר גובה עובר רוחב"
+
+msgid "When width exceeds height"
+msgstr "כאשר רוחב עובר גובה"
+
 msgid "_Copy"
 msgstr "_העתקה"
 
@@ -2806,12 +2812,6 @@ msgstr "_מדריך"
 msgid "_Auto-rotate image"
 msgstr "סיבוב תמונה _אוטומטי"
 
-msgid "…when _width exceeds height"
-msgstr "…_כאשר רוחב עובר גובה"
-
-msgid "…when _height exceeds width"
-msgstr "…כאשר _גובה עובר רוחב"
-
 msgid "_Fullscreen"
 msgstr "מ_סך מלא"
 
@@ -2873,10 +2873,10 @@ msgstr "מצג_ת"
 msgid "Magnifying _lens"
 msgstr "_עדשת מגדלת"
 
-msgid "_Stretch small images"
+msgid "St_retch small images"
 msgstr "מתח תמונות _קטנות"
 
-msgid "Crop _borders"
+msgid "Cro_p borders"
 msgstr "_חיתוך שוליים"
 
 # מצב ההתאמה ה_טובה ביותר
@@ -2894,6 +2894,17 @@ msgstr "מצב _התאמה לגודל"
 
 msgid "M_anual zoom mode"
 msgstr "מצב זום י_דני"
+
+msgid "_Never"
+msgstr "_לעולם לא"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "סיבוב 90 מעלות עם כיוון _השעון"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "_סיבוב 90 מעלות נגד כיוון השעון"
 
 msgid "_About MComix"
 msgstr "א_ודות MComix"
@@ -3807,6 +3818,27 @@ msgstr "_כלול"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "מתח תמונות _קטנות"
+
+#~ msgid "Crop _borders"
+#~ msgstr "_חיתוך שוליים"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "סיבוב אוטומטי לפי רוחב"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "סיבוב אוטומטי לפי גובה"
+
+#~ msgid "Never autorotate"
+#~ msgstr "לעולם לא לסובב אוטומטית"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_כאשר רוחב עובר גובה"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…כאשר _גובה עובר רוחב"
 
 #~ msgid "Copy page"
 #~ msgstr "העתקת עמוד"

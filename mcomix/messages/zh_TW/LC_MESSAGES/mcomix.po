@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -646,11 +646,11 @@ msgstr "書籤"
 msgid "Image"
 msgstr "圖片"
 
-msgid "Autorotate by width"
-msgstr "依據寬度自動旋轉"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "依據高度自動旋轉"
+
+msgid "Auto-rotate by width"
+msgstr "依據寬度自動旋轉"
 
 msgid "External commands"
 msgstr "外部指令"
@@ -809,7 +809,7 @@ msgstr "水平翻轉"
 msgid "Flip vertically"
 msgstr "垂直翻轉"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "永遠不自動旋轉"
 
 msgid "Double page mode"
@@ -2532,6 +2532,12 @@ msgstr "向量圖示"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "！ 無法儲存預覽縮圖「%(thumbpath)s」：%(error)s"
 
+msgid "When height exceeds width"
+msgstr "高度大於寬度時"
+
+msgid "When width exceeds height"
+msgstr "寬度大於高度時"
+
 msgid "_Copy"
 msgstr "複製(_P)"
 
@@ -2717,12 +2723,6 @@ msgstr "使用手冊(_M)"
 msgid "_Auto-rotate image"
 msgstr "自動旋轉圖片(_A)"
 
-msgid "…when _width exceeds height"
-msgstr "…寬度大於高度時(_W)"
-
-msgid "…when _height exceeds width"
-msgstr "…高度大於寬度時(_H)"
-
 msgid "_Fullscreen"
 msgstr "全螢幕(_F)"
 
@@ -2783,11 +2783,11 @@ msgstr "投影片放映(_C)"
 msgid "Magnifying _lens"
 msgstr "放大鏡(_L)"
 
-msgid "_Stretch small images"
-msgstr "伸展小圖片(_S)"
+msgid "St_retch small images"
+msgstr "伸展小圖片(_R)"
 
-msgid "Crop _borders"
-msgstr "裁切邊緣(_B)"
+msgid "Cro_p borders"
+msgstr "裁切邊緣(_P)"
 
 msgid "_Best fit mode"
 msgstr "最佳大小模式(_B)"
@@ -2803,6 +2803,17 @@ msgstr "符合大小模式(_S)"
 
 msgid "M_anual zoom mode"
 msgstr "手動縮放模式(_A)"
+
+msgid "_Never"
+msgstr "永遠不要(_N)"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "順時針旋轉 90 度(_C)"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "逆時針旋轉 90 度(_A)"
 
 msgid "_About MComix"
 msgstr "關於 MComix(_B)"
@@ -3666,6 +3677,27 @@ msgstr "納入(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次顯示書庫時尋找新書(_L)"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "伸展小圖片(_S)"
+
+#~ msgid "Crop _borders"
+#~ msgstr "裁切邊緣(_B)"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "依據寬度自動旋轉"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "依據高度自動旋轉"
+
+#~ msgid "Never autorotate"
+#~ msgstr "永遠不自動旋轉"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…寬度大於高度時(_W)"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…高度大於寬度時(_H)"
 
 #~ msgid "Copy page"
 #~ msgstr "複製頁面"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -788,11 +788,11 @@ msgstr "Bokmärken"
 msgid "Image"
 msgstr "Bild"
 
-msgid "Autorotate by width"
-msgstr "Rotera automatiskt efter bredd"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Rotera automatiskt efter höjd"
+
+msgid "Auto-rotate by width"
+msgstr "Rotera automatiskt efter bredd"
 
 #
 # File: src/bookmark.py, line: 229
@@ -980,7 +980,7 @@ msgstr "Spegelvänd horisontellt"
 msgid "Flip vertically"
 msgstr "Spegelvänd vertikalt"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "Rotera aldrig automatiskt"
 
 #
@@ -3021,6 +3021,12 @@ msgstr "Vektorikon"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! Kunde inte spara miniatyrbild \"%(thumbpath)s\": %(error)s"
 
+msgid "When height exceeds width"
+msgstr "När höjden överstiger bredden"
+
+msgid "When width exceeds height"
+msgstr "När bredden överstiger höjden"
+
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
@@ -3244,12 +3250,6 @@ msgstr "_Handbok"
 msgid "_Auto-rotate image"
 msgstr "_Automatisk rotera bild"
 
-msgid "…when _width exceeds height"
-msgstr "… _när bredden överstiger höjden"
-
-msgid "…when _height exceeds width"
-msgstr "… när _höjden överstiger bredden"
-
 #
 # File: src/ui.py, line: 75
 msgid "_Fullscreen"
@@ -3261,7 +3261,7 @@ msgid "_Double page mode"
 msgstr "_Dubbelsidesläge"
 
 msgid "_Title page alone"
-msgstr "Titelsida _ensam"
+msgstr "_Titelsida ensam"
 
 msgid "S_kip this page"
 msgstr "_Hoppa över den här sidan"
@@ -3332,11 +3332,11 @@ msgstr "Bild_spel"
 msgid "Magnifying _lens"
 msgstr "Förstorings_glas"
 
-msgid "_Stretch small images"
+msgid "St_retch small images"
 msgstr "Sträck _ut små bilder"
 
-msgid "Crop _borders"
-msgstr "_Beskär kanter"
+msgid "Cro_p borders"
+msgstr "Besk_är kanter"
 
 #
 # File: src/ui.py, line: 101
@@ -3356,12 +3356,23 @@ msgstr "H_öjdanpassningsläge"
 #
 # File: src/ui.py, line: 103
 msgid "Fit _size mode"
-msgstr "Passa _storleksläge"
+msgstr "_Passa storleksläge"
 
 #
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "M_anuellt zoomläge"
+
+msgid "_Never"
+msgstr "_Aldrig"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "Rotera 90 grader _medsols"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "Rotera 90 _grader motsols"
 
 #
 # File: src/ui.py, line: 113
@@ -4347,6 +4358,27 @@ msgstr "_Inkludera"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hitta nya böcker första gången biblioteket visas"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "Sträck _ut små bilder"
+
+#~ msgid "Crop _borders"
+#~ msgstr "_Beskär kanter"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "Rotera automatiskt efter bredd"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "Rotera automatiskt efter höjd"
+
+#~ msgid "Never autorotate"
+#~ msgstr "Rotera aldrig automatiskt"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "… _när bredden överstiger höjden"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "… när _höjden överstiger bredden"
 
 #~ msgid "Copy page"
 #~ msgstr "Kopiera sidan"

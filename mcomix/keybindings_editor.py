@@ -166,8 +166,10 @@ class KeybindingEditorWindow(Gtk.Box, widgets.Releasable):
         not named here after them, by name."""
         ordered = [_('File'), _('Edit'), _('View mode'), _('Zoom'),
                    _('User interface'), _('Navigation'), _('Scroll'),
-                   _('Bookmarks'), _('Image'), _('Autorotate by width'),
-                   _('Autorotate by height'), _('External commands')]
+                   _('Bookmarks'), _('Image'),
+                   _('Auto-rotate by height'),
+                   _('Auto-rotate by width'),
+                   _('External commands')]
         groups = {info['group'] for info in keybindings.BINDING_INFO.values()}
         return ([group for group in ordered if group in groups]
                 + sorted(groups - set(ordered)))

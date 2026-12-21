@@ -29,7 +29,7 @@ def _names(layout):
         if isinstance(item, tuple):
             yield item[0]
             yield from _names(item[1])
-        elif item is not None:
+        elif isinstance(item, str):
             yield item
 
 
@@ -84,6 +84,56 @@ def _accelerators(model):
         links = model.iterate_item_links(index)
         while links.next():
             yield from _accelerators(links.get_value())
+
+
+def _submenu_model(model, label):
+    """The submenu labelled <label> in <model>, wherever it is nested."""
+    for index in range(model.get_n_items()):
+        links = model.iterate_item_links(index)
+        while links.next():
+            link = links.get_value()
+            if (links.get_name() == 'submenu' and label == model
+                    .get_item_attribute_value(index, 'label', None)
+                    .get_string()):
+                return link
+            found = _submenu_model(link, label)
+            if found is not None:
+                return found
+    return None
+
+
+class AutoRotateMenuTest(MainWindowLaterTest):
+
+    """Image -> Auto-rotate image put its two conditions in as greyed
+    items over two pairs of rotations labelled alike, so that no item on
+    it had a key that ran it: R and E each belonged to two items, which
+    GTK only moves the highlight between, and Never had none.  The
+    conditions are the headings of two sections, and every item has a
+    letter of its own."""
+
+    def test_its_conditions_head_the_rotations_and_every_item_has_a_key(self):
+        self.open_main_window()
+        menu = _submenu_model(self.window.menubar.get_menu_model(),
+                              '_Auto-rotate image')
+        self.assertIsNotNone(menu)
+        headings, keys = [], []
+        for index in range(menu.get_n_items()):
+            heading = menu.get_item_attribute_value(index, 'label', None)
+            headings.append(heading and heading.get_string())
+            section = menu.get_item_link(index, 'section')
+            for item in range(section.get_n_items()):
+                label = section.get_item_attribute_value(
+                    item, 'label', None).get_string()
+                self.assertIn('_', label)
+                keys.append(label[label.index('_') + 1].upper())
+                # One of the radio group's choices, not a greyed item.
+                action = section.get_item_attribute_value(
+                    item, 'action', None).get_string()
+                self.assertTrue(action.endswith('.autorotation'), action)
+        self.assertEqual([None, 'When height exceeds width',
+                          'When width exceeds height'], headings)
+        self.assertEqual(5, len(keys))
+        self.assertEqual(len(keys), len(set(keys)), keys)
 
 
 class MenusBuiltOnceTest(MainWindowLaterTest):

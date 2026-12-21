@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -681,11 +681,11 @@ msgstr "Žymelės"
 msgid "Image"
 msgstr "Vaizdas"
 
-msgid "Autorotate by width"
-msgstr "Automatinis pasukimas pagal plotį"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Automatinis pasukimas pagal aukštį"
+
+msgid "Auto-rotate by width"
+msgstr "Automatinis pasukimas pagal plotį"
 
 msgid "External commands"
 msgstr "Išorinės komandos"
@@ -844,7 +844,7 @@ msgstr "Apsukti horizontaliai"
 msgid "Flip vertically"
 msgstr "Apsukti vertikaliai"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "Niekada nesukti automatiškai"
 
 msgid "Double page mode"
@@ -2659,6 +2659,12 @@ msgstr "Vektorinė piktograma"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! Nepavyko išsaugoti miniatiūros „%(thumbpath)s“: %(error)s"
 
+msgid "When height exceeds width"
+msgstr "Kai aukštis viršija plotį"
+
+msgid "When width exceeds height"
+msgstr "Kai plotis viršija aukštį"
+
 msgid "_Copy"
 msgstr "Kopij_uoti"
 
@@ -2844,12 +2850,6 @@ msgstr "_Vadovas"
 msgid "_Auto-rotate image"
 msgstr "_Automatiškai pasukti paveikslėlį"
 
-msgid "…when _width exceeds height"
-msgstr "…_kai plotis viršija aukštį"
-
-msgid "…when _height exceeds width"
-msgstr "…kai _aukštis viršija plotį"
-
 msgid "_Fullscreen"
 msgstr "Pilnas e_kranas"
 
@@ -2910,26 +2910,37 @@ msgstr "_Skaidrių rodymas"
 msgid "Magnifying _lens"
 msgstr "Didinamasis stik_las"
 
-msgid "_Stretch small images"
+msgid "St_retch small images"
 msgstr "Ma_žų paveikslėlių ištempimas"
 
-msgid "Crop _borders"
+msgid "Cro_p borders"
 msgstr "Pa_raščių apkirpimas"
 
 msgid "_Best fit mode"
 msgstr "_Geriausio talpinimo veiksena"
 
 msgid "Fit _width mode"
-msgstr "Talpinimo pagal _plotį veiksena"
+msgstr "_Talpinimo pagal plotį veiksena"
 
 msgid "Fit _height mode"
-msgstr "Talpinimo pagal _aukštį veiksena"
+msgstr "Talpinimo pagal aukštį _veiksena"
 
 msgid "Fit _size mode"
 msgstr "Talpinimo pagal dyd_į veiksena"
 
 msgid "M_anual zoom mode"
 msgstr "Ra_nkinio mastelio veiksena"
+
+msgid "_Never"
+msgstr "_Niekada"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "Pasukti 90° pagal laikrodžio _rodyklę"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "Pasukti 90° prieš _laikrodžio rodyklę"
 
 msgid "_About MComix"
 msgstr "A_pie MComix"
@@ -3876,6 +3887,27 @@ msgstr "Įt_raukti"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Ieškoti naujų _knygų pirmą kartą parodžius biblioteką"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "Ma_žų paveikslėlių ištempimas"
+
+#~ msgid "Crop _borders"
+#~ msgstr "Pa_raščių apkirpimas"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "Automatinis pasukimas pagal plotį"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "Automatinis pasukimas pagal aukštį"
+
+#~ msgid "Never autorotate"
+#~ msgstr "Niekada nesukti automatiškai"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_kai plotis viršija aukštį"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…kai _aukštis viršija plotį"
 
 #~ msgid "Copy page"
 #~ msgstr "Kopijuoti puslapį"

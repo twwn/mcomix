@@ -205,8 +205,12 @@ class MnemonicTest(MComixTest):
     been built: a built window's labels are already translated into one
     language, and checking all 24 would mean building 24 windows.  The
     layouts are module constants, and the label each action carries is
-    taken out of the _Entry() calls with ast, so the menus this checks
-    are the menus the program builds.
+    taken out of the _Entry() and _Choice() calls with ast, so the menus
+    this checks are the menus the program builds.  The radio items'
+    _Choice() calls were left out once, and with them the clashes of
+    View and Auto-rotate image: B and S each answered two items of View,
+    in English and 21 catalogues, and none of Auto-rotate's had a key
+    that ran it.
     """
 
     @staticmethod
@@ -218,7 +222,7 @@ class MnemonicTest(MComixTest):
                 open(source, encoding='utf-8').read())):
             if not (isinstance(node, ast.Call)
                     and isinstance(node.func, ast.Name)
-                    and node.func.id == '_Entry'
+                    and node.func.id in ('_Entry', '_Choice')
                     and isinstance(node.args[0], ast.Constant)):
                 continue
             if len(node.args) < 3:
@@ -414,11 +418,19 @@ class MnemonicTest(MComixTest):
                         % (msgid, label))
 
     def test_no_menu_has_two_items_on_one_key(self):
+        """In every catalogue, and in English, which no catalogue
+        translates."""
         menus = self._all_menus()
         self.assertTrue(languages(), 'no catalogues to check')
-        for language in languages():
-            catalogue = load_catalogue(language)
+        for language in ['en'] + languages():
+            catalogue = (gettext.NullTranslations() if language == 'en'
+                         else load_catalogue(language))
             for menu, msgids in menus.items():
+                if language == 'en' and menu in self.MENU_MODULES:
+                    # A module's menus are read as one level, submenus
+                    # and all, so a letter its submenu shares with the
+                    # top level reads as a clash it is not.
+                    continue
                 with self.subTest(language=language, menu=menu):
                     taken = {}
                     for msgid in msgids:

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -767,11 +767,11 @@ msgstr "Marcadors"
 msgid "Image"
 msgstr "Imatge"
 
-msgid "Autorotate by width"
-msgstr "Gir automàtic per amplada"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Gir automàtic per alçada"
+
+msgid "Auto-rotate by width"
+msgstr "Gir automàtic per amplada"
 
 #
 # File: src/bookmark.py, line: 229
@@ -960,7 +960,7 @@ msgstr "Capgira horitzontalment"
 msgid "Flip vertically"
 msgstr "Capgira verticalment"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "No giris mai automàticament"
 
 #
@@ -3020,6 +3020,12 @@ msgstr "Icona vectorial"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! No s'ha pogut desar la miniatura «%(thumbpath)s»: %(error)s"
 
+msgid "When height exceeds width"
+msgstr "Quan l'alçada superi l'amplada"
+
+msgid "When width exceeds height"
+msgstr "Quan l'amplada superi l'alçada"
+
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
@@ -3240,12 +3246,6 @@ msgstr "_Manual"
 msgid "_Auto-rotate image"
 msgstr "Gira _automàticament la imatge"
 
-msgid "…when _width exceeds height"
-msgstr "…_quan l'amplada superi l'alçada"
-
-msgid "…when _height exceeds width"
-msgstr "…quan _l'alçada superi l'amplada"
-
 #
 # File: src/ui.py, line: 75
 msgid "_Fullscreen"
@@ -3257,7 +3257,7 @@ msgid "_Double page mode"
 msgstr "_Doble pàgina"
 
 msgid "_Title page alone"
-msgstr "Pàgina de _títol sola"
+msgstr "Pàgina de títol _sola"
 
 msgid "S_kip this page"
 msgstr "_Omet aquesta pàgina"
@@ -3328,10 +3328,10 @@ msgstr "Projecció de d_iapositives"
 msgid "Magnifying _lens"
 msgstr "L_upa"
 
-msgid "_Stretch small images"
+msgid "St_retch small images"
 msgstr "_Ampliació de les imatges petites"
 
-msgid "Crop _borders"
+msgid "Cro_p borders"
 msgstr "_Retall dels marges"
 
 #
@@ -3352,12 +3352,23 @@ msgstr "Ajusta a l'al_çada"
 #
 # File: src/ui.py, line: 103
 msgid "Fit _size mode"
-msgstr "M_ode d'ajust a la mida"
+msgstr "Mode d'ajust a _la mida"
 
 #
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
-msgstr "Zoom m_anual"
+msgstr "_Zoom manual"
+
+msgid "_Never"
+msgstr "_Mai"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "Rota 90 graus a la _dreta"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "Rota 90 _graus a l'esquerra"
 
 #
 # File: src/ui.py, line: 113
@@ -4342,6 +4353,27 @@ msgstr "_Inclou"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "_Ampliació de les imatges petites"
+
+#~ msgid "Crop _borders"
+#~ msgstr "_Retall dels marges"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "Gir automàtic per amplada"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "Gir automàtic per alçada"
+
+#~ msgid "Never autorotate"
+#~ msgstr "No giris mai automàticament"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_quan l'amplada superi l'alçada"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…quan _l'alçada superi l'amplada"
 
 #~ msgid "Copy page"
 #~ msgstr "Copia la pàgina"

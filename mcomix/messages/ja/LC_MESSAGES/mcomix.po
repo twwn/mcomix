@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -655,11 +655,11 @@ msgstr "ブックマーク"
 msgid "Image"
 msgstr "画像"
 
-msgid "Autorotate by width"
-msgstr "幅に応じて自動回転"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "高さに応じて自動回転"
+
+msgid "Auto-rotate by width"
+msgstr "幅に応じて自動回転"
 
 msgid "External commands"
 msgstr "外部コマンド"
@@ -818,7 +818,7 @@ msgstr "左右をフリップ"
 msgid "Flip vertically"
 msgstr "上下をフリップ"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "自動回転しない"
 
 msgid "Double page mode"
@@ -2622,6 +2622,12 @@ msgstr "ベクターアイコン"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! サムネイル \"%(thumbpath)s\" を保存できませんでした: %(error)s"
 
+msgid "When height exceeds width"
+msgstr "高さが幅を超えるとき"
+
+msgid "When width exceeds height"
+msgstr "幅が高さを超えるとき"
+
 msgid "_Copy"
 msgstr "コピー(_P)"
 
@@ -2807,12 +2813,6 @@ msgstr "マニュアル(_M)"
 msgid "_Auto-rotate image"
 msgstr "画像の自動回転(_A)"
 
-msgid "…when _width exceeds height"
-msgstr "…幅が高さを超えるとき(_W)"
-
-msgid "…when _height exceeds width"
-msgstr "…高さが幅を超えるとき(_H)"
-
 msgid "_Fullscreen"
 msgstr "全画面表示(_F)"
 
@@ -2873,11 +2873,11 @@ msgstr "スライドショー(_C)"
 msgid "Magnifying _lens"
 msgstr "拡大レンズ(_L)"
 
-msgid "_Stretch small images"
-msgstr "小さな画像を引きのばす(_S)"
+msgid "St_retch small images"
+msgstr "小さな画像を引きのばす(_R)"
 
-msgid "Crop _borders"
-msgstr "余白を切り取る(_B)"
+msgid "Cro_p borders"
+msgstr "余白を切り取る(_P)"
 
 msgid "_Best fit mode"
 msgstr "ベストフィットモード(_B)"
@@ -2893,6 +2893,17 @@ msgstr "フィットサイズモード(_S)"
 
 msgid "M_anual zoom mode"
 msgstr "手動でズームを調整する(_A)"
+
+msgid "_Never"
+msgstr "しない(_N)"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "右回りに90度回転(_C)"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "左回りに90度回転(_A)"
 
 msgid "_About MComix"
 msgstr "MComix について(_B)"
@@ -3781,6 +3792,27 @@ msgstr "含める(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "ライブラリーを初めて表示したとき新しい本を探す(_L)"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "小さな画像を引きのばす(_S)"
+
+#~ msgid "Crop _borders"
+#~ msgstr "余白を切り取る(_B)"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "幅に応じて自動回転"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "高さに応じて自動回転"
+
+#~ msgid "Never autorotate"
+#~ msgstr "自動回転しない"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…幅が高さを超えるとき(_W)"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…高さが幅を超えるとき(_H)"
 
 #~ msgid "Copy page"
 #~ msgstr "ページをコピー"

@@ -3,6 +3,7 @@
 
 from gi.repository import Gdk, Gio, GLib, Gtk
 
+import dataclasses
 import weakref
 
 from collections.abc import Callable, Sequence
@@ -325,9 +326,22 @@ class Actions:
             on_change(Action(action))
 
 
+@dataclasses.dataclass(frozen=True)
+class _Heading:
+
+    """In a menu layout, in place of None: the start of a section with a
+    heading over it, by the name of its text in MainUI._headings.  GTK
+    draws a section's label as a heading, where a greyed item had read as
+    one more choice, with a letter that did nothing.  Not a tuple, which
+    a layout's submenus are."""
+
+    heading: str
+
+
 #: A menu layout: the names of the actions its items run, None where a
-#: separator goes, and a (name, sub-layout) pair for a submenu.
-type _Layout = "Sequence[str | None | tuple[str, _Layout]]"
+#: separator goes, a _Heading where a section with a heading starts, and
+#: a (name, sub-layout) pair for a submenu.
+type _Layout = "Sequence[str | None | _Heading | tuple[str, _Layout]]"
 
 
 #: What turns or flips the page, and the rest of what is done to how it
@@ -335,10 +349,10 @@ type _Layout = "Sequence[str | None | tuple[str, _Layout]]"
 #: of the same name.
 _IMAGE = ('rotate_90', 'rotate_270', 'rotate_180', None,
           'flip_horiz', 'flip_vert', None,
-          ('menu_autorotate', ('no_autorotation', None,
-                               'menu_autorotate_height', None,
-                               'rotate_90_height', 'rotate_270_height', None,
-                               'menu_autorotate_width', None,
+          ('menu_autorotate', ('no_autorotation',
+                               _Heading('height'),
+                               'rotate_90_height', 'rotate_270_height',
+                               _Heading('width'),
                                'rotate_90_width', 'rotate_270_width')),
           'keep_transformation', None,
           'invert_color', 'enhance_image')
@@ -751,6 +765,10 @@ class MainUI:
         self._rebuild_pending: int | None = None
         #: The tool bar's buttons, by the name of their action.
         self._tool_buttons: dict[str, Gtk.Button] = {}
+        #: The headings of the menus' sections that have one (_Heading).
+        self._headings = {
+            'height': _('When height exceeds width'),
+            'width': _('When width exceeds height')}
         #: What a tool button says other than its action's name: the
         #: slideshow's says whether it starts or stops one, where its
         #: menu item, a tick, is "Slideshow".
@@ -889,8 +907,6 @@ class MainUI:
             _Entry('manual', 'help-browser', _('_Manual'),
                    _action_lambda(self._open_manual)),
             _Entry('menu_autorotate', None, _('_Auto-rotate image')),
-            _Entry('menu_autorotate_width', None, _('…when _width exceeds height')),
-            _Entry('menu_autorotate_height', None, _('…when _height exceeds width')),
             _Entry('expander', None, None, None)])
 
         self._actions.add_toggle([
@@ -920,9 +936,9 @@ class MainUI:
                    window.change_keep_transformation),
             _Entry('slideshow', 'media-playback-start-symbolic', _('Slid_eshow'), window.slideshow.toggle),
             _Entry('lens', 'mcomix-lens-symbolic', _('Magnifying _lens'), window.lens.toggle),
-            _Entry('stretch', None, _('_Stretch small images'),
+            _Entry('stretch', None, _('St_retch small images'),
                    window.change_stretch),
-            _Entry('crop_borders', None, _('Crop _borders'),
+            _Entry('crop_borders', None, _('Cro_p borders'),
                    window.change_crop_borders),
             _Entry('invert_color', None, _('_Invert image colours'), window.change_invert_color)])
 
@@ -938,9 +954,17 @@ class MainUI:
 
         # Automatically rotate image if width>height or height>width
         self._actions.add_radio('autorotation', [
-            _Choice('no_autorotation', None, _('Never'), constants.AUTOROTATE_NEVER),
-            _Choice('rotate_90_width', 'mcomix-rotate-90', _('_Rotate 90° clockwise'), constants.AUTOROTATE_WIDTH_90),
-            _Choice('rotate_270_width', 'mcomix-rotate-270', _('Rotat_e 90° anticlockwise'), constants.AUTOROTATE_WIDTH_270),
+            _Choice('no_autorotation', None, _('_Never'), constants.AUTOROTATE_NEVER),
+            # The rotations are on one level of the menu under two
+            # headings, and each pair needs letters the other has not.
+            _Choice('rotate_90_width', 'mcomix-rotate-90',
+                    pgettext('auto-rotate, when width exceeds height',
+                             'Rotate 90° _clockwise'),
+                    constants.AUTOROTATE_WIDTH_90),
+            _Choice('rotate_270_width', 'mcomix-rotate-270',
+                    pgettext('auto-rotate, when width exceeds height',
+                             'Rotate 90° _anticlockwise'),
+                    constants.AUTOROTATE_WIDTH_270),
             _Choice('rotate_90_height', 'mcomix-rotate-90', _('_Rotate 90° clockwise'), constants.AUTOROTATE_HEIGHT_90),
             _Choice('rotate_270_height', 'mcomix-rotate-270', _('Rotat_e 90° anticlockwise'), constants.AUTOROTATE_HEIGHT_270)],
             prefs['auto rotate depending on size'], window.change_autorotation)
@@ -1235,11 +1259,14 @@ class MainUI:
         """
         model = Gio.Menu()
         section = Gio.Menu()
+        heading: str | None = None
         for item in layout:
-            if item is None:
+            if item is None or isinstance(item, _Heading):
                 if section.get_n_items():
-                    model.append_section(None, section)
+                    model.append_section(heading, section)
                 section = Gio.Menu()
+                heading = (self._headings[item.heading]
+                           if isinstance(item, _Heading) else None)
                 continue
             if isinstance(item, tuple):
                 name, contents = item
@@ -1270,7 +1297,7 @@ class MainUI:
                                           GLib.Variant('s', 'action-disabled'))
             section.append_item(entry)
         if section.get_n_items():
-            model.append_section(None, section)
+            model.append_section(heading, section)
         return model
 
     def _build_toolbar(self) -> _Toolbar:

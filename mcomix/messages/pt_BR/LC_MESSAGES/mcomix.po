@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -675,11 +675,11 @@ msgstr "Favoritos"
 msgid "Image"
 msgstr "Imagem"
 
-msgid "Autorotate by width"
-msgstr "Giro automático pela largura"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Giro automático pela altura"
+
+msgid "Auto-rotate by width"
+msgstr "Giro automático pela largura"
 
 msgid "External commands"
 msgstr "Comandos externos"
@@ -838,7 +838,7 @@ msgstr "Espelhar horizontalmente"
 msgid "Flip vertically"
 msgstr "Espelhar verticalmente"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "Nunca girar automaticamente"
 
 msgid "Double page mode"
@@ -2662,6 +2662,12 @@ msgstr "Ícone vetorial"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! Não foi possível salvar a miniatura \"%(thumbpath)s\": %(error)s"
 
+msgid "When height exceeds width"
+msgstr "Quando a altura exceder a largura"
+
+msgid "When width exceeds height"
+msgstr "Quando a largura exceder a altura"
+
 msgid "_Copy"
 msgstr "_Copiar"
 
@@ -2847,12 +2853,6 @@ msgstr "_Manual"
 msgid "_Auto-rotate image"
 msgstr "Girar a imagem a_utomaticamente"
 
-msgid "…when _width exceeds height"
-msgstr "…_quando a largura exceder a altura"
-
-msgid "…when _height exceeds width"
-msgstr "…quando _a altura exceder a largura"
-
 msgid "_Fullscreen"
 msgstr "_Tela cheia"
 
@@ -2893,7 +2893,7 @@ msgid "_Manga mode"
 msgstr "Modo ma_ngá"
 
 msgid "_Continuous mode"
-msgstr "M_odo contínuo"
+msgstr "Modo _contínuo"
 
 msgid "_Invert smart scroll"
 msgstr "Inver_são da rolagem inteligente"
@@ -2913,11 +2913,11 @@ msgstr "Apresentação de _slides"
 msgid "Magnifying _lens"
 msgstr "_Lente de aumento"
 
-msgid "_Stretch small images"
+msgid "St_retch small images"
 msgstr "_Esticamento das imagens pequenas"
 
-msgid "Crop _borders"
-msgstr "Recorte _das margens"
+msgid "Cro_p borders"
+msgstr "Recorte das mar_gens"
 
 msgid "_Best fit mode"
 msgstr "M_odo de melhor ajuste"
@@ -2933,6 +2933,17 @@ msgstr "Modo de a_juste ao tamanho"
 
 msgid "M_anual zoom mode"
 msgstr "Modo de _zoom manual"
+
+msgid "_Never"
+msgstr "_Nunca"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "Rotação de 90 graus _horários"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "Rotação de 90 graus _anti-horários"
 
 msgid "_About MComix"
 msgstr "S_obre o MComix"
@@ -3856,6 +3867,27 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Procurar novos livros na primeira vez que a biblioteca for exibida"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "_Esticamento das imagens pequenas"
+
+#~ msgid "Crop _borders"
+#~ msgstr "Recorte _das margens"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "Giro automático pela largura"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "Giro automático pela altura"
+
+#~ msgid "Never autorotate"
+#~ msgstr "Nunca girar automaticamente"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_quando a largura exceder a altura"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…quando _a altura exceder a largura"
 
 #~ msgid "Copy page"
 #~ msgstr "Copiar página"

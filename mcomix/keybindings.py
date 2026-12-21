@@ -102,12 +102,12 @@ BINDING_INFO: "dict[str, dict[str, str]]" = {
     'rotate_270': {'title': _('Rotate 90° anticlockwise'), 'group': _('Image')},
     'flip_horiz': {'title': _('Flip horizontally'), 'group': _('Image')},
     'flip_vert': {'title': _('Flip vertically'), 'group': _('Image')},
-    'no_autorotation': {'title': _('Never autorotate'), 'group': _('Image')},
+    'no_autorotation': {'title': _('Never auto-rotate'), 'group': _('Image')},
 
-    'rotate_90_width': {'title': _('Rotate 90° clockwise'), 'group': _('Autorotate by width')},
-    'rotate_270_width': {'title': _('Rotate 90° anticlockwise'), 'group': _('Autorotate by width')},
-    'rotate_90_height': {'title': _('Rotate 90° clockwise'), 'group': _('Autorotate by height')},
-    'rotate_270_height': {'title': _('Rotate 90° anticlockwise'), 'group': _('Autorotate by height')},
+    'rotate_90_width': {'title': _('Rotate 90° clockwise'), 'group': _('Auto-rotate by width')},
+    'rotate_270_width': {'title': _('Rotate 90° anticlockwise'), 'group': _('Auto-rotate by width')},
+    'rotate_90_height': {'title': _('Rotate 90° clockwise'), 'group': _('Auto-rotate by height')},
+    'rotate_270_height': {'title': _('Rotate 90° anticlockwise'), 'group': _('Auto-rotate by height')},
 
     'double_page': {'title': _('Double page mode'), 'group': _('View mode')},
     'title_page_alone': {'title': _('Title page alone'), 'group': _('View mode')},

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -777,11 +777,11 @@ msgstr "Záložky"
 msgid "Image"
 msgstr "Obrázek"
 
-msgid "Autorotate by width"
-msgstr "Automatické otočení podle šířky"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Automatické otočení podle výšky"
+
+msgid "Auto-rotate by width"
+msgstr "Automatické otočení podle šířky"
 
 #
 # File: src/bookmark.py, line: 229
@@ -970,7 +970,7 @@ msgstr "Převrátit vodorovně"
 msgid "Flip vertically"
 msgstr "Převrátit svisle"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "Nikdy neotáčet automaticky"
 
 #
@@ -3009,6 +3009,12 @@ msgstr "Vektorová ikona"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! Nepodařilo se uložit náhled „%(thumbpath)s“: %(error)s"
 
+msgid "When height exceeds width"
+msgstr "Když výška přesahuje šířku"
+
+msgid "When width exceeds height"
+msgstr "Když šířka přesahuje výšku"
+
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
@@ -3229,12 +3235,6 @@ msgstr "_Příručka"
 msgid "_Auto-rotate image"
 msgstr "_Automaticky otočit obrázek"
 
-msgid "…when _width exceeds height"
-msgstr "…_když šířka přesahuje výšku"
-
-msgid "…when _height exceeds width"
-msgstr "…když _výška přesahuje šířku"
-
 #
 # File: src/ui.py, line: 75
 msgid "_Fullscreen"
@@ -3317,16 +3317,16 @@ msgstr "Promítání _snímků"
 msgid "Magnifying _lens"
 msgstr "_Lupa"
 
-msgid "_Stretch small images"
-msgstr "_Roztahování malých obrázků"
+msgid "St_retch small images"
+msgstr "Ro_ztahování malých obrázků"
 
-msgid "Crop _borders"
+msgid "Cro_p borders"
 msgstr "Oř_íznutí okrajů"
 
 #
 # File: src/ui.py, line: 101
 msgid "_Best fit mode"
-msgstr "_Optimální přiblížení"
+msgstr "Optim_ální přiblížení"
 
 #
 # File: src/ui.py, line: 103
@@ -3347,6 +3347,17 @@ msgstr "_Režim přizpůsobení velikosti"
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "Režim ručního _přiblížení"
+
+msgid "_Never"
+msgstr "_Nikdy"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "Pootočit o 90° ve směru hodinových _ručiček"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "Pootočit o 90° proti _směru hodinových ručiček"
 
 #
 # File: src/ui.py, line: 113
@@ -4346,6 +4357,27 @@ msgstr "_Zahrnout"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "_Roztahování malých obrázků"
+
+#~ msgid "Crop _borders"
+#~ msgstr "Oř_íznutí okrajů"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "Automatické otočení podle šířky"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "Automatické otočení podle výšky"
+
+#~ msgid "Never autorotate"
+#~ msgstr "Nikdy neotáčet automaticky"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_když šířka přesahuje výšku"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…když _výška přesahuje šířku"
 
 #~ msgid "Copy page"
 #~ msgstr "Kopírovat stránku"

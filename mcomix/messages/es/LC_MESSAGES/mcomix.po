@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -771,11 +771,11 @@ msgstr "Marcadores"
 msgid "Image"
 msgstr "Imagen"
 
-msgid "Autorotate by width"
-msgstr "Rotación automática por anchura"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Rotación automática por altura"
+
+msgid "Auto-rotate by width"
+msgstr "Rotación automática por anchura"
 
 msgid "External commands"
 msgstr "Órdenes externas"
@@ -958,7 +958,7 @@ msgstr "Voltear horizontalmente"
 msgid "Flip vertically"
 msgstr "Voltear verticalmente"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "No rotar nunca automáticamente"
 
 #
@@ -3022,6 +3022,12 @@ msgstr "Icono vectorial"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! No se puedo guardar la miniatura \"%(thumbpath)s\": %(error)s"
 
+msgid "When height exceeds width"
+msgstr "Cuando la altura supere a la anchura"
+
+msgid "When width exceeds height"
+msgstr "Cuando la anchura supere a la altura"
+
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
@@ -3240,12 +3246,6 @@ msgstr "Ma_nual"
 msgid "_Auto-rotate image"
 msgstr "Rotación _automática de la imagen"
 
-msgid "…when _width exceeds height"
-msgstr "…_cuando la anchura supere a la altura"
-
-msgid "…when _height exceeds width"
-msgstr "…cuando _la altura supere a la anchura"
-
 #
 # File: src/ui.py, line: 75
 msgid "_Fullscreen"
@@ -3304,7 +3304,7 @@ msgid "_Manga mode"
 msgstr "Modo _manga"
 
 msgid "_Continuous mode"
-msgstr "M_odo continuo"
+msgstr "Modo _continuo"
 
 msgid "_Invert smart scroll"
 msgstr "In_vertir desplazamiento inteligente"
@@ -3328,10 +3328,10 @@ msgstr "Muestra de d_iapositivas"
 msgid "Magnifying _lens"
 msgstr "L_upa"
 
-msgid "_Stretch small images"
-msgstr "_Estirar imágenes pequeñas"
+msgid "St_retch small images"
+msgstr "E_stirar imágenes pequeñas"
 
-msgid "Crop _borders"
+msgid "Cro_p borders"
 msgstr "_Recortar márgenes"
 
 #
@@ -3358,6 +3358,17 @@ msgstr "Modo d_e ajuste al tamaño"
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "Modo de ampliación m_anual"
+
+msgid "_Never"
+msgstr "_Nunca"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "Rotar 90 grados en sentido _horario"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "Rotar 90 grados en sentido _antihorario"
 
 #
 # File: src/ui.py, line: 113
@@ -4336,6 +4347,27 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Buscar libros nuevos la primera vez que se muestra la biblioteca"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "_Estirar imágenes pequeñas"
+
+#~ msgid "Crop _borders"
+#~ msgstr "_Recortar márgenes"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "Rotación automática por anchura"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "Rotación automática por altura"
+
+#~ msgid "Never autorotate"
+#~ msgstr "No rotar nunca automáticamente"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_cuando la anchura supere a la altura"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…cuando _la altura supere a la anchura"
 
 #~ msgid "Copy page"
 #~ msgstr "Copiar página"

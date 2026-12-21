@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -785,11 +785,11 @@ msgstr "Zakładki"
 msgid "Image"
 msgstr "Obraz"
 
-msgid "Autorotate by width"
-msgstr "Obracaj automatycznie według szerokości"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Obracaj automatycznie według wysokości"
+
+msgid "Auto-rotate by width"
+msgstr "Obracaj automatycznie według szerokości"
 
 #
 # File: src/bookmark.py, line: 229
@@ -978,7 +978,7 @@ msgstr "Odbij w poziomie"
 msgid "Flip vertically"
 msgstr "Odbij w pionie"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "Nigdy nie obracaj automatycznie"
 
 #
@@ -3040,6 +3040,12 @@ msgstr "Ikona wektorowa"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! Nie udało się zapisać miniatury \"%(thumbpath)s\": %(error)s"
 
+msgid "When height exceeds width"
+msgstr "Gdy wysokość przekracza szerokość"
+
+msgid "When width exceeds height"
+msgstr "Gdy szerokość przekracza wysokość"
+
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
@@ -3260,12 +3266,6 @@ msgstr "Pod_ręcznik"
 msgid "_Auto-rotate image"
 msgstr "Obracaj obraz _automatycznie"
 
-msgid "…when _width exceeds height"
-msgstr "…_gdy szerokość przekracza wysokość"
-
-msgid "…when _height exceeds width"
-msgstr "…gdy _wysokość przekracza szerokość"
-
 #
 # File: src/ui.py, line: 75
 msgid "_Fullscreen"
@@ -3348,16 +3348,16 @@ msgstr "Pokaz _slajdów"
 msgid "Magnifying _lens"
 msgstr "_Lupa"
 
-msgid "_Stretch small images"
+msgid "St_retch small images"
 msgstr "Roz_ciąganie małych obrazów"
 
-msgid "Crop _borders"
+msgid "Cro_p borders"
 msgstr "Pr_zycinanie marginesów"
 
 #
 # File: src/ui.py, line: 101
 msgid "_Best fit mode"
-msgstr "Tryb _optymalnego przybliżenia"
+msgstr "Try_b optymalnego przybliżenia"
 
 #
 # File: src/ui.py, line: 103
@@ -3372,12 +3372,23 @@ msgstr "_Dopasuj na wysokość"
 #
 # File: src/ui.py, line: 103
 msgid "Fit _size mode"
-msgstr "Tryb dopasowania _rozmiaru"
+msgstr "Tryb dopasowania rozmiar_u"
 
 #
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "Tr_yb ręcznego przybliżenia"
+
+msgid "_Never"
+msgstr "_Nigdy"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "Obróć o 90° w _kierunku ruchu wskazówek zegara"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "Obróć o 90° _przeciwnie do ruchu wskazówek zegara"
 
 #
 # File: src/ui.py, line: 113
@@ -4386,6 +4397,27 @@ msgstr "_Włącz"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "Roz_ciąganie małych obrazów"
+
+#~ msgid "Crop _borders"
+#~ msgstr "Pr_zycinanie marginesów"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "Obracaj automatycznie według szerokości"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "Obracaj automatycznie według wysokości"
+
+#~ msgid "Never autorotate"
+#~ msgstr "Nigdy nie obracaj automatycznie"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_gdy szerokość przekracza wysokość"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…gdy _wysokość przekracza szerokość"
 
 #~ msgid "Copy page"
 #~ msgstr "Skopiuj stronę"

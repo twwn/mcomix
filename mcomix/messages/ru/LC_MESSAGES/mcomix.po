@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -801,11 +801,11 @@ msgstr "Закладки"
 msgid "Image"
 msgstr "Изображение"
 
-msgid "Autorotate by width"
-msgstr "Автоповорот по ширине"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Автоповорот по высоте"
+
+msgid "Auto-rotate by width"
+msgstr "Автоповорот по ширине"
 
 #
 # File: src/bookmark.py, line: 229
@@ -993,7 +993,7 @@ msgstr "Отразить по _горизонтали"
 msgid "Flip vertically"
 msgstr "Отразить по _вертикали"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "Никогда не разворачивать автоматически"
 
 #
@@ -3057,6 +3057,12 @@ msgstr "Векторный значок"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! Не удалось сохранить миниатюру «%(thumbpath)s»: %(error)s"
 
+msgid "When height exceeds width"
+msgstr "Когда высота больше ширины"
+
+msgid "When width exceeds height"
+msgstr "Когда ширина больше высоты"
+
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
@@ -3280,12 +3286,6 @@ msgstr "_Руководство"
 msgid "_Auto-rotate image"
 msgstr "_Автоповорот изображения"
 
-msgid "…when _width exceeds height"
-msgstr "… _когда ширина больше высоты"
-
-msgid "…when _height exceeds width"
-msgstr "… когда _высота больше ширины"
-
 #
 # File: src/ui.py, line: 75
 msgid "_Fullscreen"
@@ -3368,16 +3368,16 @@ msgstr "_Слайдшоу"
 msgid "Magnifying _lens"
 msgstr "_Лупа"
 
-msgid "_Stretch small images"
-msgstr "_Растягивать маленькие изображения"
+msgid "St_retch small images"
+msgstr "Раст_ягивать маленькие изображения"
 
-msgid "Crop _borders"
+msgid "Cro_p borders"
 msgstr "_Обрезать поля"
 
 #
 # File: src/ui.py, line: 101
 msgid "_Best fit mode"
-msgstr "_Наилучший масштаб"
+msgstr "Наил_учший масштаб"
 
 #
 # File: src/ui.py, line: 103
@@ -3398,6 +3398,17 @@ msgstr "Режим подгонки под _размер"
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "Ру_чное масштабирование"
+
+msgid "_Never"
+msgstr "_Никогда"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "Повернуть на 90 градусов по часовой _стрелке"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "Повернуть на 90 _градусов против часовой стрелки"
 
 #
 # File: src/ui.py, line: 113
@@ -4417,6 +4428,27 @@ msgstr "_Включить"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Находить новые книги при первом показе библиотеки"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "_Растягивать маленькие изображения"
+
+#~ msgid "Crop _borders"
+#~ msgstr "_Обрезать поля"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "Автоповорот по ширине"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "Автоповорот по высоте"
+
+#~ msgid "Never autorotate"
+#~ msgstr "Никогда не разворачивать автоматически"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "… _когда ширина больше высоты"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "… когда _высота больше ширины"
 
 #~ msgid "Copy page"
 #~ msgstr "Копировать страницу"

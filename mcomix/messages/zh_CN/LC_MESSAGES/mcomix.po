@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -658,11 +658,11 @@ msgstr "书签"
 msgid "Image"
 msgstr "图像"
 
-msgid "Autorotate by width"
-msgstr "根据宽度自动旋转"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "根据高度自动旋转"
+
+msgid "Auto-rotate by width"
+msgstr "根据宽度自动旋转"
 
 msgid "External commands"
 msgstr "外部命令"
@@ -821,7 +821,7 @@ msgstr "水平翻转"
 msgid "Flip vertically"
 msgstr "垂直翻转"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "永不自动旋转"
 
 msgid "Double page mode"
@@ -2543,6 +2543,12 @@ msgstr "矢量图标"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "！ 无法保存缩略图 “%(thumbpath)s”：%(error)s"
 
+msgid "When height exceeds width"
+msgstr "当高度大于宽度时"
+
+msgid "When width exceeds height"
+msgstr "当宽度大于高度时"
+
 msgid "_Copy"
 msgstr "复制(_P)"
 
@@ -2730,12 +2736,6 @@ msgstr "手册(_M)"
 msgid "_Auto-rotate image"
 msgstr "自动旋转图像(_A)"
 
-msgid "…when _width exceeds height"
-msgstr "…当宽度大于高度时(_W)"
-
-msgid "…when _height exceeds width"
-msgstr "…当高度大于宽度时(_H)"
-
 msgid "_Fullscreen"
 msgstr "全屏(_F)"
 
@@ -2796,11 +2796,11 @@ msgstr "幻灯片放映(_C)"
 msgid "Magnifying _lens"
 msgstr "放大镜(_G)"
 
-msgid "_Stretch small images"
-msgstr "伸展小图片(_S)"
+msgid "St_retch small images"
+msgstr "伸展小图片(_R)"
 
-msgid "Crop _borders"
-msgstr "裁剪边缘(_B)"
+msgid "Cro_p borders"
+msgstr "裁剪边缘(_P)"
 
 msgid "_Best fit mode"
 msgstr "最佳适应模式(_B)"
@@ -2816,6 +2816,17 @@ msgstr "适应尺寸模式(_S)"
 
 msgid "M_anual zoom mode"
 msgstr "手动缩放模式(_A)"
+
+msgid "_Never"
+msgstr "从不(_N)"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "顺时针旋转90度(_C)"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "逆时针旋转90度(_A)"
 
 msgid "_About MComix"
 msgstr "关于 MComix(_B)"
@@ -3680,6 +3691,27 @@ msgstr "包含(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次显示收藏库时查找新书(_L)"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "伸展小图片(_S)"
+
+#~ msgid "Crop _borders"
+#~ msgstr "裁剪边缘(_B)"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "根据宽度自动旋转"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "根据高度自动旋转"
+
+#~ msgid "Never autorotate"
+#~ msgstr "永不自动旋转"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…当宽度大于高度时(_W)"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…当高度大于宽度时(_H)"
 
 #~ msgid "Copy page"
 #~ msgstr "复制页面"

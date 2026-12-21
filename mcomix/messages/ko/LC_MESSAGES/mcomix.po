@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -650,11 +650,11 @@ msgstr "책갈피"
 msgid "Image"
 msgstr "이미지"
 
-msgid "Autorotate by width"
-msgstr "가로 길이에 따라 자동 회전"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "세로 길이에 따라 자동 회전"
+
+msgid "Auto-rotate by width"
+msgstr "가로 길이에 따라 자동 회전"
 
 msgid "External commands"
 msgstr "외부 명령"
@@ -813,7 +813,7 @@ msgstr "좌우 뒤집기"
 msgid "Flip vertically"
 msgstr "상하 뒤집기"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "자동 회전 하지 않음"
 
 msgid "Double page mode"
@@ -2595,6 +2595,12 @@ msgstr "벡터 아이콘"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! 섬네일 저장 실패 \"%(thumbpath)s\": %(error)s"
 
+msgid "When height exceeds width"
+msgstr "세로가 가로보다 길 경우"
+
+msgid "When width exceeds height"
+msgstr "가로가 세로보다 길 경우"
+
 msgid "_Copy"
 msgstr "복사(_P)"
 
@@ -2780,12 +2786,6 @@ msgstr "설명서(_M)"
 msgid "_Auto-rotate image"
 msgstr "이미지 자동 회전(_A)"
 
-msgid "…when _width exceeds height"
-msgstr "…가로가 세로보다 길 경우(_W)"
-
-msgid "…when _height exceeds width"
-msgstr "…세로가 가로보다 길 경우(_H)"
-
 msgid "_Fullscreen"
 msgstr "전체화면(_F)"
 
@@ -2846,11 +2846,11 @@ msgstr "슬라이드쇼(_C)"
 msgid "Magnifying _lens"
 msgstr "돋보기(_L)"
 
-msgid "_Stretch small images"
-msgstr "작은 이미지 늘려서 표시(_S)"
+msgid "St_retch small images"
+msgstr "작은 이미지 늘려서 표시(_R)"
 
-msgid "Crop _borders"
-msgstr "여백 자르기(_B)"
+msgid "Cro_p borders"
+msgstr "여백 자르기(_E)"
 
 msgid "_Best fit mode"
 msgstr "최적 맞춤(_B)"
@@ -2866,6 +2866,17 @@ msgstr "고정 크기 맞춤(_S)"
 
 msgid "M_anual zoom mode"
 msgstr "수동 확대/축소 조절(_A)"
+
+msgid "_Never"
+msgstr "하지 않음(_N)"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "우측으로 90도 회전(_C)"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "좌측으로 90도 회전(_A)"
 
 msgid "_About MComix"
 msgstr "MComix에 대하여(_B)"
@@ -3746,6 +3757,27 @@ msgstr "포함(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "작은 이미지 늘려서 표시(_S)"
+
+#~ msgid "Crop _borders"
+#~ msgstr "여백 자르기(_B)"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "가로 길이에 따라 자동 회전"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "세로 길이에 따라 자동 회전"
+
+#~ msgid "Never autorotate"
+#~ msgstr "자동 회전 하지 않음"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…가로가 세로보다 길 경우(_W)"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…세로가 가로보다 길 경우(_H)"
 
 #~ msgid "Copy page"
 #~ msgstr "쪽 복사"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -779,11 +779,11 @@ msgstr "Oznake"
 msgid "Image"
 msgstr "Slika"
 
-msgid "Autorotate by width"
-msgstr "Automatska rotacija prema širini"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Automatska rotacija prema visini"
+
+msgid "Auto-rotate by width"
+msgstr "Automatska rotacija prema širini"
 
 #
 # File: src/bookmark.py, line: 229
@@ -972,7 +972,7 @@ msgstr "Zrcali vodoravno"
 msgid "Flip vertically"
 msgstr "Zrcali okomito"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "Nikad ne rotiraj automatski"
 
 #
@@ -3026,6 +3026,12 @@ msgstr "Vektorska ikona"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! Nije moguće spremiti sličicu „%(thumbpath)s”: %(error)s"
 
+msgid "When height exceeds width"
+msgstr "Kad visina premaši širinu"
+
+msgid "When width exceeds height"
+msgstr "Kad širina premaši visinu"
+
 #
 # File: src/librarybackend.py, line: 272
 # File: src/librarybackend.py, line: 274
@@ -3246,12 +3252,6 @@ msgstr "_Priručnik"
 msgid "_Auto-rotate image"
 msgstr "_Automatski rotiraj sliku"
 
-msgid "…when _width exceeds height"
-msgstr "…_kad širina premaši visinu"
-
-msgid "…when _height exceeds width"
-msgstr "…kad _visina premaši širinu"
-
 #
 # File: src/ui.py, line: 75
 msgid "_Fullscreen"
@@ -3263,7 +3263,7 @@ msgid "_Double page mode"
 msgstr "Prikaz _dvostrukih stranica"
 
 msgid "_Title page alone"
-msgstr "_Naslovnica zasebno"
+msgstr "Naslovnica _zasebno"
 
 msgid "S_kip this page"
 msgstr "_Preskoči ovu stranicu"
@@ -3327,17 +3327,17 @@ msgid "_Keep transformation"
 msgstr "_Zadrži transformaciju"
 
 msgid "Slid_eshow"
-msgstr "Prezentacij_a"
+msgstr "Prezenta_cija"
 
 #
 # File: src/ui.py, line: 97
 msgid "Magnifying _lens"
 msgstr "Pov_ećalo"
 
-msgid "_Stretch small images"
+msgid "St_retch small images"
 msgstr "Rastezanje malih _slika"
 
-msgid "Crop _borders"
+msgid "Cro_p borders"
 msgstr "_Obrezivanje rubova"
 
 #
@@ -3364,6 +3364,17 @@ msgstr "N_ačin prilagodbe veličini"
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "R_učno uvećanje"
+
+msgid "_Never"
+msgstr "N_ikad"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "Okreni za 90 stupnjeva u _smjeru kazaljke na satu"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "Okreni za 90 stupnjeva obrnuto od smjera _kazaljke na satu"
 
 #
 # File: src/ui.py, line: 113
@@ -4366,6 +4377,27 @@ msgstr "U_ključi"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "Rastezanje malih _slika"
+
+#~ msgid "Crop _borders"
+#~ msgstr "_Obrezivanje rubova"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "Automatska rotacija prema širini"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "Automatska rotacija prema visini"
+
+#~ msgid "Never autorotate"
+#~ msgstr "Nikad ne rotiraj automatski"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_kad širina premaši visinu"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…kad _visina premaši širinu"
 
 #~ msgid "Copy page"
 #~ msgstr "Kopiraj stranicu"

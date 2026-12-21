@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -758,13 +758,11 @@ msgstr "Σελιδοδείκτες"
 msgid "Image"
 msgstr "Εικόνα"
 
-#
-msgid "Autorotate by width"
-msgstr "Αυτόματη περιστροφή κατά πλάτος"
-
-#
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Αυτόματη περιστροφή καθ’ ύψος"
+
+msgid "Auto-rotate by width"
+msgstr "Αυτόματη περιστροφή κατά πλάτος"
 
 #
 # File: src/bookmark.py, line: 229
@@ -951,7 +949,7 @@ msgstr "Οριζόντια αναστροφή"
 msgid "Flip vertically"
 msgstr "Κατακόρυφη αναστροφή"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "Ποτέ αυτόματη περιστροφή"
 
 #
@@ -2982,6 +2980,12 @@ msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr ""
 "! Δεν ήταν δυνατή η αποθήκευση της προεπισκόπησης «%(thumbpath)s»: %(error)s"
 
+msgid "When height exceeds width"
+msgstr "Όταν το ύψος ξεπερνά το πλάτος"
+
+msgid "When width exceeds height"
+msgstr "Όταν το πλάτος ξεπερνά το ύψος"
+
 msgid "_Copy"
 msgstr "_Αντιγραφή"
 
@@ -3200,12 +3204,6 @@ msgstr "Ε_γχειρίδιο"
 msgid "_Auto-rotate image"
 msgstr "_Αυτόματη περιστροφή εικόνας"
 
-msgid "…when _width exceeds height"
-msgstr "…_όταν το πλάτος ξεπερνά το ύψος"
-
-msgid "…when _height exceeds width"
-msgstr "…όταν _το ύψος ξεπερνά το πλάτος"
-
 #
 # File: src/ui.py, line: 75
 msgid "_Fullscreen"
@@ -3288,10 +3286,10 @@ msgstr "Προβολή _εναλλαγής εικόνων"
 msgid "Magnifying _lens"
 msgstr "Μεγενθυτικοί _φακοί"
 
-msgid "_Stretch small images"
-msgstr "Τέντωμα _μικρών εικόνων"
+msgid "St_retch small images"
+msgstr "Τ_έντωμα μικρών εικόνων"
 
-msgid "Crop _borders"
+msgid "Cro_p borders"
 msgstr "Πε_ρικοπή περιθωρίων"
 
 #
@@ -3318,6 +3316,17 @@ msgstr "Λειτουργία προσαρμογής στο _μέγεθος"
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "Λειτουργία _χειροκίνητου ζουμ"
+
+msgid "_Never"
+msgstr "Π_οτέ"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "Περιστροφή 90° _δεξιόστροφα"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "Περιστροφή 90° _αριστερόστροφα"
 
 #
 # File: src/ui.py, line: 113
@@ -4306,6 +4315,29 @@ msgstr "Συ_μπερίληψη"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "Τέντωμα _μικρών εικόνων"
+
+#~ msgid "Crop _borders"
+#~ msgstr "Πε_ρικοπή περιθωρίων"
+
+#
+#~ msgid "Autorotate by width"
+#~ msgstr "Αυτόματη περιστροφή κατά πλάτος"
+
+#
+#~ msgid "Autorotate by height"
+#~ msgstr "Αυτόματη περιστροφή καθ’ ύψος"
+
+#~ msgid "Never autorotate"
+#~ msgstr "Ποτέ αυτόματη περιστροφή"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_όταν το πλάτος ξεπερνά το ύψος"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…όταν _το ύψος ξεπερνά το πλάτος"
 
 #~ msgid "Copy page"
 #~ msgstr "Αντιγραφή σελίδας"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -753,13 +753,11 @@ msgstr "Bladwijzers"
 msgid "Image"
 msgstr "Afbeelding"
 
-#
-msgid "Autorotate by width"
-msgstr "Automatisch draaien op breedte"
-
-#
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Automatisch draaien op hoogte"
+
+msgid "Auto-rotate by width"
+msgstr "Automatisch draaien op breedte"
 
 #
 # File: src/bookmark.py, line: 229
@@ -946,7 +944,7 @@ msgstr "Horizontaal spiegelen"
 msgid "Flip vertically"
 msgstr "Verticaal spiegelen"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "Nooit automatisch draaien"
 
 #
@@ -2974,6 +2972,12 @@ msgstr "Vectorpictogram"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! Kon voorbeeld \"%(thumbpath)s\" niet opslaan: %(error)s"
 
+msgid "When height exceeds width"
+msgstr "Wanneer de hoogte de breedte overtreft"
+
+msgid "When width exceeds height"
+msgstr "Wanneer de breedte de hoogte overtreft"
+
 msgid "_Copy"
 msgstr "_Kopiëren"
 
@@ -3192,12 +3196,6 @@ msgstr "_Handleiding"
 msgid "_Auto-rotate image"
 msgstr "Afbeelding _automatisch draaien"
 
-msgid "…when _width exceeds height"
-msgstr "…_wanneer de breedte de hoogte overtreft"
-
-msgid "…when _height exceeds width"
-msgstr "…wanneer _de hoogte de breedte overtreft"
-
 #
 # File: src/ui.py, line: 75
 msgid "_Fullscreen"
@@ -3280,16 +3278,16 @@ msgstr "_Slideshow"
 msgid "Magnifying _lens"
 msgstr "Vergr_ootglas"
 
-msgid "_Stretch small images"
+msgid "St_retch small images"
 msgstr "_Kleine afbeeldingen uitrekken"
 
-msgid "Crop _borders"
+msgid "Cro_p borders"
 msgstr "Randen _bijsnijden"
 
 #
 # File: src/ui.py, line: 101
 msgid "_Best fit mode"
-msgstr "_Best passend"
+msgstr "Best _passend"
 
 #
 # File: src/ui.py, line: 103
@@ -3299,7 +3297,7 @@ msgstr "Rek _naar breedte modus"
 #
 # File: src/ui.py, line: 105
 msgid "Fit _height mode"
-msgstr "_Rek naar hoogte modus"
+msgstr "Rek naar _hoogte modus"
 
 #
 # File: src/ui.py, line: 103
@@ -3310,6 +3308,17 @@ msgstr "Passend op _grootte"
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "H_andmatig zoomen"
+
+msgid "_Never"
+msgstr "_Nooit"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "Roteer 90 graden _MKM"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "Roteer 90 graden _TKI"
 
 #
 # File: src/ui.py, line: 113
@@ -4292,6 +4301,29 @@ msgstr "Op_nemen"
 msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Nieuwe _boeken zoeken wanneer de bibliotheek voor het eerst wordt getoond"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "_Kleine afbeeldingen uitrekken"
+
+#~ msgid "Crop _borders"
+#~ msgstr "Randen _bijsnijden"
+
+#
+#~ msgid "Autorotate by width"
+#~ msgstr "Automatisch draaien op breedte"
+
+#
+#~ msgid "Autorotate by height"
+#~ msgstr "Automatisch draaien op hoogte"
+
+#~ msgid "Never autorotate"
+#~ msgstr "Nooit automatisch draaien"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_wanneer de breedte de hoogte overtreft"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…wanneer _de hoogte de breedte overtreft"
 
 #~ msgid "Copy page"
 #~ msgstr "Pagina kopiëren"

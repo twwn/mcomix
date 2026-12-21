@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -749,13 +749,11 @@ msgstr "نشانک‌ها"
 msgid "Image"
 msgstr "تصویر"
 
-#
-msgid "Autorotate by width"
-msgstr "چرخش خودکار بر پایهٔ پهنا"
-
-#
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "چرخش خودکار بر پایهٔ بلندا"
+
+msgid "Auto-rotate by width"
+msgstr "چرخش خودکار بر پایهٔ پهنا"
 
 #
 # File: src/bookmark.py, line: 229
@@ -942,7 +940,7 @@ msgstr "وارونگی افقی"
 msgid "Flip vertically"
 msgstr "وارونگی عمودی"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "هرگز به‌طور خودکار نچرخان"
 
 #
@@ -2921,6 +2919,12 @@ msgstr "نقشک برداری"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! ذخیرهٔ مسطورهٔ «%(thumbpath)s» ممکن نشد: %(error)s"
 
+msgid "When height exceeds width"
+msgstr "وقتی بلندا از پهنا بیشتر باشد"
+
+msgid "When width exceeds height"
+msgstr "وقتی پهنا از بلندا بیشتر باشد"
+
 msgid "_Copy"
 msgstr "_رونوشت"
 
@@ -3138,12 +3142,6 @@ msgstr "_راهنمای برنامه"
 msgid "_Auto-rotate image"
 msgstr "چرخش _خودکار تصویر"
 
-msgid "…when _width exceeds height"
-msgstr "…_وقتی پهنا از بلندا بیشتر باشد"
-
-msgid "…when _height exceeds width"
-msgstr "…وقتی _بلندا از پهنا بیشتر باشد"
-
 #
 # File: src/ui.py, line: 75
 msgid "_Fullscreen"
@@ -3226,11 +3224,11 @@ msgstr "_نمایش اسلایدی"
 msgid "Magnifying _lens"
 msgstr "_عدسی بزرگ‌نما"
 
-msgid "_Stretch small images"
+msgid "St_retch small images"
 msgstr "_کشیدن تصاویر کوچک"
 
-msgid "Crop _borders"
-msgstr "_بریدن حاشیه‌ها"
+msgid "Cro_p borders"
+msgstr "بریدن حاشیه‌_ها"
 
 #
 # File: src/ui.py, line: 101
@@ -3250,12 +3248,23 @@ msgstr "حالت منطبق با _ارتفاع صفحه"
 #
 # File: src/ui.py, line: 103
 msgid "Fit _size mode"
-msgstr "_حالت جا شدن در اندازه"
+msgstr "حالت جا _شدن در اندازه"
 
 #
 # File: src/ui.py, line: 107
 msgid "M_anual zoom mode"
 msgstr "حا_لت بزرگ‌نمایی دستی"
+
+msgid "_Never"
+msgstr "_هرگز"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "چرخاندن ۹۰ درجه‌ای در جهت _ساعت"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "چرخاندن ۹۰ درجه‌ای در _خلاف جهت ساعت"
 
 #
 # File: src/ui.py, line: 113
@@ -4214,6 +4223,29 @@ msgstr "شامل _کردن"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نمایش کتاب‌خانه"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "_کشیدن تصاویر کوچک"
+
+#~ msgid "Crop _borders"
+#~ msgstr "_بریدن حاشیه‌ها"
+
+#
+#~ msgid "Autorotate by width"
+#~ msgstr "چرخش خودکار بر پایهٔ پهنا"
+
+#
+#~ msgid "Autorotate by height"
+#~ msgstr "چرخش خودکار بر پایهٔ بلندا"
+
+#~ msgid "Never autorotate"
+#~ msgstr "هرگز به‌طور خودکار نچرخان"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_وقتی پهنا از بلندا بیشتر باشد"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…وقتی _بلندا از پهنا بیشتر باشد"
 
 #~ msgid "Copy page"
 #~ msgstr "رونوشت صفحه"

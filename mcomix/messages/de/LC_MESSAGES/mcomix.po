@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -690,11 +690,11 @@ msgstr "Lesezeichen"
 msgid "Image"
 msgstr "Bild"
 
-msgid "Autorotate by width"
-msgstr "Auto-Drehung nach Breite"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Auto-Drehung nach Höhe"
+
+msgid "Auto-rotate by width"
+msgstr "Auto-Drehung nach Breite"
 
 msgid "External commands"
 msgstr "Externe Programme"
@@ -853,7 +853,7 @@ msgstr "Horizontal spiegeln"
 msgid "Flip vertically"
 msgstr "Vertikal spiegeln"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "Niemals automatisch rotieren"
 
 msgid "Double page mode"
@@ -2700,6 +2700,12 @@ msgstr "Vektor-Symbol"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! Konnte Vorschaubild \"%(thumbpath)s\" nicht speichern: %(error)s"
 
+msgid "When height exceeds width"
+msgstr "Wenn Höhe Breite übersteigt"
+
+msgid "When width exceeds height"
+msgstr "Wenn Breite Höhe übersteigt"
+
 msgid "_Copy"
 msgstr "Ko_pieren"
 
@@ -2885,12 +2891,6 @@ msgstr "_Handbuch"
 msgid "_Auto-rotate image"
 msgstr "_Automatisch rotieren"
 
-msgid "…when _width exceeds height"
-msgstr "…_wenn Breite Höhe übersteigt"
-
-msgid "…when _height exceeds width"
-msgstr "…wenn _Höhe Breite übersteigt"
-
 msgid "_Fullscreen"
 msgstr "_Vollbild"
 
@@ -2951,10 +2951,10 @@ msgstr "D_iaschau"
 msgid "Magnifying _lens"
 msgstr "_Lupe"
 
-msgid "_Stretch small images"
+msgid "St_retch small images"
 msgstr "_Kleine Bilder strecken"
 
-msgid "Crop _borders"
+msgid "Cro_p borders"
 msgstr "_Ränder abschneiden"
 
 msgid "_Best fit mode"
@@ -2972,6 +2972,17 @@ msgstr "Modus mit fester Grö_sse"
 
 msgid "M_anual zoom mode"
 msgstr "M_anueller Vergrößerungsmodus"
+
+msgid "_Never"
+msgstr "_Niemals"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "Um 90° im Uhrzeigersinn _drehen"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "Um 90° _gegen den Uhrzeigersinn drehen"
 
 msgid "_About MComix"
 msgstr "_Über MComix"
@@ -3917,6 +3928,27 @@ msgstr "Ein_beziehen"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Neue Bücher suchen, wenn die Bibliothek zum ersten Mal angezeigt wird"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "_Kleine Bilder strecken"
+
+#~ msgid "Crop _borders"
+#~ msgstr "_Ränder abschneiden"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "Auto-Drehung nach Breite"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "Auto-Drehung nach Höhe"
+
+#~ msgid "Never autorotate"
+#~ msgstr "Niemals automatisch rotieren"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_wenn Breite Höhe übersteigt"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…wenn _Höhe Breite übersteigt"
 
 #~ msgid "Copy page"
 #~ msgstr "Seite kopieren"

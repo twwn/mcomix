@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 07:10+0100\n"
+"POT-Creation-Date: 2026-12-21 08:14+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -670,11 +670,11 @@ msgstr "Könyvjelzők"
 msgid "Image"
 msgstr "Kép"
 
-msgid "Autorotate by width"
-msgstr "Automatikus forgatás szélesség szerint"
-
-msgid "Autorotate by height"
+msgid "Auto-rotate by height"
 msgstr "Automatikus forgatás magasság szerint"
+
+msgid "Auto-rotate by width"
+msgstr "Automatikus forgatás szélesség szerint"
 
 msgid "External commands"
 msgstr "Külső parancsok"
@@ -833,7 +833,7 @@ msgstr "Tükrözés vízszintesen"
 msgid "Flip vertically"
 msgstr "Tükrözés függőlegesen"
 
-msgid "Never autorotate"
+msgid "Never auto-rotate"
 msgstr "Soha ne forgassa automatikusan"
 
 msgid "Double page mode"
@@ -2664,6 +2664,12 @@ msgstr "Vektoros ikon"
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr "! Nem sikerült menteni a(z) „%(thumbpath)s” bélyegképet: %(error)s"
 
+msgid "When height exceeds width"
+msgstr "Ha a magasság meghaladja a szélességet"
+
+msgid "When width exceeds height"
+msgstr "Ha a szélesség meghaladja a magasságot"
+
 msgid "_Copy"
 msgstr "Má_solás"
 
@@ -2849,12 +2855,6 @@ msgstr "_Kézikönyv"
 msgid "_Auto-rotate image"
 msgstr "Kép a_utomatikus forgatása"
 
-msgid "…when _width exceeds height"
-msgstr "…_ha a szélesség meghaladja a magasságot"
-
-msgid "…when _height exceeds width"
-msgstr "…ha _a magasság meghaladja a szélességet"
-
 msgid "_Fullscreen"
 msgstr "_Teljes képernyő"
 
@@ -2915,11 +2915,11 @@ msgstr "Dia_vetítés"
 msgid "Magnifying _lens"
 msgstr "N_agyító"
 
-msgid "_Stretch small images"
+msgid "St_retch small images"
 msgstr "_Kis képek nyújtása"
 
-msgid "Crop _borders"
-msgstr "_Szegélyek levágása"
+msgid "Cro_p borders"
+msgstr "Sze_gélyek levágása"
 
 msgid "_Best fit mode"
 msgstr "_Legjobb illeszkedés"
@@ -2935,6 +2935,17 @@ msgstr "Mérethez _igazítás módja"
 
 msgid "M_anual zoom mode"
 msgstr "Ké_zi nagyítás"
+
+msgid "_Never"
+msgstr "_Soha"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _clockwise"
+msgstr "A kép elforgatása 90 _fokkal"
+
+msgctxt "auto-rotate, when width exceeds height"
+msgid "Rotate 90° _anticlockwise"
+msgstr "A _kép elforgatása -90 fokkal"
 
 msgid "_About MComix"
 msgstr "A MComix _névjegye"
@@ -3867,6 +3878,27 @@ msgstr "_Visszavétel"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Új könyvek keresése a könyvtár első megjelenítésekor"
+
+#~ msgid "_Stretch small images"
+#~ msgstr "_Kis képek nyújtása"
+
+#~ msgid "Crop _borders"
+#~ msgstr "_Szegélyek levágása"
+
+#~ msgid "Autorotate by width"
+#~ msgstr "Automatikus forgatás szélesség szerint"
+
+#~ msgid "Autorotate by height"
+#~ msgstr "Automatikus forgatás magasság szerint"
+
+#~ msgid "Never autorotate"
+#~ msgstr "Soha ne forgassa automatikusan"
+
+#~ msgid "…when _width exceeds height"
+#~ msgstr "…_ha a szélesség meghaladja a magasságot"
+
+#~ msgid "…when _height exceeds width"
+#~ msgstr "…ha _a magasság meghaladja a szélességet"
 
 #~ msgid "Copy page"
 #~ msgstr "Oldal másolása"
