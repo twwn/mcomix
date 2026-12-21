@@ -329,6 +329,26 @@ class ThumbnailGridViewTest(MComixTest):
         self._remove_at([0, 2, 4])
         self.assertEqual(self._order(), ['two', 'four'])
 
+    def test_entries_side_by_side_go_in_one_change(self):
+        """Each entry went in a change of its own, which the grid and its
+        selection answer one by one: 2,000 covers of 8,000 took 9.6 s to
+        remove in the library.  Entries next to each other go at once,
+        the runs from the end, so that each position still holds."""
+        changes = []
+        self.view.store.connect(
+            'items-changed', lambda store, *change: changes.append(change))
+        self._remove_at([4, 1, 2, 3])
+        self.assertEqual(self._order(), ['one'])
+        self.assertEqual([(1, 4, 0)], changes)
+
+    def test_runs_apart_go_from_the_last_one_back(self):
+        changes = []
+        self.view.store.connect(
+            'items-changed', lambda store, *change: changes.append(change))
+        self._remove_at([0, 2, 3])
+        self.assertEqual(self._order(), ['two', 'five'])
+        self.assertEqual([(2, 2, 0), (0, 1, 0)], changes)
+
     def test_removing_nothing_removes_nothing(self):
         self.view.remove_items([])
         self.assertEqual(self._order(), list(self.NAMES))

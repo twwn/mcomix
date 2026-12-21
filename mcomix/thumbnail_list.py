@@ -946,11 +946,21 @@ class _ThumbnailViewBase(widgets.Releasable):
         focus = root.get_focus() if root is not None else None
         had_focus = focus is not None and focus.is_ancestor(
             cast(Gtk.Widget, self))
-        for item in items:
-            self._stale.discard(item)
-            found, position = self.store.find(item)
-            if found:
-                self.store.remove(position)
+        gone = set(items)
+        self._stale.difference_update(gone)
+        # Each change is answered by the view and its selection one by
+        # one, a few milliseconds each at thousands of entries: entries
+        # side by side go in one, the runs from the end back so that the
+        # positions before them still hold.
+        positions = [position for position, item in enumerate(self.store)
+                     if item in gone]
+        end = len(positions)
+        while end:
+            start = end - 1
+            while start and positions[start - 1] == positions[start] - 1:
+                start -= 1
+            self.store.splice(positions[start], end - start, [])
+            end = start
         if neighbour is None or not isinstance(self, widgets.Selecting):
             return
         count = self.model.get_n_items()
