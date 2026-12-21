@@ -1264,6 +1264,30 @@ class ViewSearchTest(_ViewWindowTest):
                                    'show statusbar'):
                     prefs[preference] = False
 
+    def test_in_fullscreen_it_brings_them_back_until_fullscreen_ends(self):
+        """There the press ends the hiding fullscreen asked for, and
+        leaves the window's own Hide all as it was."""
+        for preference in ('show menubar', 'show toolbar', 'show statusbar'):
+            prefs[preference] = False
+        prefs['hide all'] = False
+        prefs['hide all in fullscreen'] = True
+        hide_all = self.window.actiongroup.get_action('hide_all')
+        with unittest.mock.patch.object(type(self.window), 'is_fullscreen',
+                                        return_value=True):
+            self.window.event_handler.window_state_event(self.window, None)
+            pump()
+            self.assertTrue(hide_all.get_active())
+            self._press_over_covers(Gdk.KEY_m, Gdk.ModifierType.CONTROL_MASK)
+            pump()
+            self.assertFalse(hide_all.get_active())
+            for bar in (self.window.menubar, self.window.toolbar,
+                        self.window.statusbar):
+                self.assertTrue(bar.get_visible())
+        self.assertFalse(prefs['hide all'])
+        self.assertTrue(prefs['hide all in fullscreen'])
+        for preference in ('show menubar', 'show toolbar', 'show statusbar'):
+            self.assertTrue(prefs[preference], preference)
+
     def _reveal_the_field(self):
         """Open the search field and wait until it is laid out.  Where
         animations are off, as on the Windows runner, the revealer says

@@ -980,6 +980,31 @@ class MainWindowTest(MComixTest):
                          self._toggles_ticked())
         self._state_changes_to(False)
 
+    def test_filling_the_screen_leaves_bars_turned_off_as_they_are(self):
+        """With the menubar, toolbar and statusbar each turned off and
+        no thumbnails, going fullscreen where "hide all in fullscreen"
+        is on turned all three on and showed them: Hide all ticked
+        there was taken for a press of its key that would change
+        nothing on screen."""
+        prefs['hide all in fullscreen'] = True
+        prefs['hide all'] = False
+        prefs['show thumbnails'] = False
+        bars = ('show menubar', 'show toolbar', 'show statusbar')
+        for preference in bars:
+            prefs[preference] = False
+        self.window.draw_image()
+        self._pump()
+        self._state_changes_to(True)
+        self._pump()
+        self.assertTrue(
+            self.window.actiongroup.get_action('hide_all').get_active())
+        self.assertEqual([False] * 3, [prefs[name] for name in bars])
+        self.assertFalse(self.window.toolbar.get_visible())
+        self._state_changes_to(False)
+        self._pump()
+        self.assertEqual([False] * 3, [prefs[name] for name in bars])
+        self.assertFalse(prefs['hide all'])
+
     def test_filling_the_screen_hides_all_where_that_is_asked_for(self):
         prefs['hide all in fullscreen'] = True
         with unittest.mock.patch.object(self.window, 'draw_image') as drawn:

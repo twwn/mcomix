@@ -2334,10 +2334,17 @@ class MainWindow(Gtk.Window):
         with neither the menubar nor the toolbar to right-click and no
         page menu, nothing else brought them back.  The scrollbars do
         not count, since they show only where the page overflows.
+
+        Only a press is asked that: one sets the toggle against what
+        the bars do, where follow_hiding() and the start set it to
+        what they already do, and turned the three bars on for each
+        fullscreen.
         """
-        if not any(self._shown_without_hiding(preference) for preference
-                   in ('show menubar', 'show toolbar', 'show statusbar',
-                       'show thumbnails')):
+        pressed = toggleaction.get_active() != self._hides_all()
+        if pressed and not any(
+                self._shown_without_hiding(preference) for preference
+                in ('show menubar', 'show toolbar', 'show statusbar',
+                    'show thumbnails')):
             for preference in ('show menubar', 'show toolbar',
                                'show statusbar'):
                 preferences.set_by_name(preference, True)
