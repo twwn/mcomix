@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:36+0100\n"
+"POT-Creation-Date: 2026-12-21 08:40+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -2393,11 +2393,11 @@ msgstr "頁面檔案大小(_S)"
 msgid "_Date modified"
 msgstr "修改日期(_D)"
 
-msgid "_Copy file name"
-msgstr "複製檔案名稱(_C)"
+msgid "_Copy page file name"
+msgstr "複製頁面檔案名稱(_C)"
 
-msgid "Copy pa_th"
-msgstr "複製路徑(_T)"
+msgid "Copy book pa_th"
+msgstr "複製書籍路徑(_T)"
 
 msgid "ZIP archive"
 msgstr "ZIP 壓縮檔"
@@ -3689,6 +3689,12 @@ msgstr "納入(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次顯示書庫時尋找新書(_L)"
+
+#~ msgid "_Copy file name"
+#~ msgstr "複製檔案名稱(_C)"
+
+#~ msgid "Copy pa_th"
+#~ msgstr "複製路徑(_T)"
 
 #~ msgid "Find _duplicates…"
 #~ msgstr "尋找重複(_F)…"

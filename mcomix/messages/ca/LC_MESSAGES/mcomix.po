@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:36+0100\n"
+"POT-Creation-Date: 2026-12-21 08:40+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -2823,11 +2823,11 @@ msgstr "M_ida del fitxer de la pàgina"
 msgid "_Date modified"
 msgstr "D_ata de modificació"
 
-msgid "_Copy file name"
-msgstr "_Copia el nom del fitxer"
+msgid "_Copy page file name"
+msgstr "_Copia el nom del fitxer de la pàgina"
 
-msgid "Copy pa_th"
-msgstr "Co_pia el camí"
+msgid "Copy book pa_th"
+msgstr "Co_pia el camí del llibre"
 
 #
 # File: src/archive.py, line: 301
@@ -4365,6 +4365,12 @@ msgstr "_Inclou"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
+
+#~ msgid "_Copy file name"
+#~ msgstr "_Copia el nom del fitxer"
+
+#~ msgid "Copy pa_th"
+#~ msgstr "Co_pia el camí"
 
 #~ msgid "Find _duplicates…"
 #~ msgstr "Cerca e_xemplars duplicats…"

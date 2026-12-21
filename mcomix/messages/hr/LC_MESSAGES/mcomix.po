@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:36+0100\n"
+"POT-Creation-Date: 2026-12-21 08:40+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -2829,11 +2829,11 @@ msgstr "V_eličina datoteke stranice"
 msgid "_Date modified"
 msgstr "_Datum izmjene"
 
-msgid "_Copy file name"
-msgstr "_Kopiraj naziv datoteke"
+msgid "_Copy page file name"
+msgstr "_Kopiraj naziv datoteke stranice"
 
-msgid "Copy pa_th"
-msgstr "K_opiraj putanju"
+msgid "Copy book pa_th"
+msgstr "K_opiraj putanju knjige"
 
 #
 # File: src/archive.py, line: 301
@@ -4389,6 +4389,12 @@ msgstr "U_ključi"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
+
+#~ msgid "_Copy file name"
+#~ msgstr "_Kopiraj naziv datoteke"
+
+#~ msgid "Copy pa_th"
+#~ msgstr "K_opiraj putanju"
 
 #~ msgid "Find _duplicates…"
 #~ msgstr "Pronađi d_uplikate…"

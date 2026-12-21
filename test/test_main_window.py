@@ -3300,6 +3300,16 @@ class MainWindowTest(MComixTest):
     def _shown(self):
         return self.window.imagehandler.get_path_to_page()
 
+    def test_the_status_bar_copies_a_folder_book_s_folder(self):
+        """"Copy path" copied the picture on screen in a folder, and the
+        archive for an archive: "Copy book path" copies the book's, as
+        the bar's "Book name" names the folder."""
+        paths = self._folder_book(2)
+        bar = self.window.statusbar
+        with unittest.mock.patch.object(bar, '_put_on_clipboard') as put:
+            bar._field_actions.activate_action('copy-path', None)
+        put.assert_called_once_with(os.path.dirname(paths[0]))
+
     def test_deleting_a_picture_of_a_folder_goes_on_to_the_next(self):
         paths = self._folder_book(4)
         self.window.set_page(2)

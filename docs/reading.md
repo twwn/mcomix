@@ -34,7 +34,7 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 - In a narrow window the names are cut short in the middle. Where they would keep fewer than about 20 characters, whole fields are left out first: the date, then the page file size, the page file name and the book number.
 - A double page's page stretched to the other's size has ", stretched" after its scale.
 - The date is the picture's own, as the archive records it. A PDF or MOBI book records none, and shows the file's date.
-- Right-clicking the status bar picks the fields too, and copies the file name or path of the page shown, except while the library or the archive editor covers the pages.
+- Right-clicking the status bar picks the fields too, and copies the page's file name or the book's path: the archive's, or the folder's for a folder of pictures. Not while the library or the archive editor covers the pages.
 
 ### Fullscreen
 

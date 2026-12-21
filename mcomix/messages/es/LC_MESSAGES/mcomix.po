@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:36+0100\n"
+"POT-Creation-Date: 2026-12-21 08:40+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -2825,11 +2825,11 @@ msgstr "T_amaño de archivo de la página"
 msgid "_Date modified"
 msgstr "_Fecha de modificación"
 
-msgid "_Copy file name"
-msgstr "_Copiar nombre de archivo"
+msgid "_Copy page file name"
+msgstr "_Copiar nombre de archivo de la página"
 
-msgid "Copy pa_th"
-msgstr "Co_piar ruta"
+msgid "Copy book pa_th"
+msgstr "Co_piar ruta del libro"
 
 #
 # File: src/archive.py, line: 301
@@ -4359,6 +4359,12 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Buscar libros nuevos la primera vez que se muestra la biblioteca"
+
+#~ msgid "_Copy file name"
+#~ msgstr "_Copiar nombre de archivo"
+
+#~ msgid "Copy pa_th"
+#~ msgstr "Co_piar ruta"
 
 #~ msgid "Find _duplicates…"
 #~ msgstr "Buscar e_jemplares duplicados…"

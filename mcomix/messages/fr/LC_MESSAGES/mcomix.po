@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:36+0100\n"
+"POT-Creation-Date: 2026-12-21 08:40+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -2559,11 +2559,11 @@ msgstr "T_aille du fichier de la page"
 msgid "_Date modified"
 msgstr "_Date de modification"
 
-msgid "_Copy file name"
-msgstr "_Copier le nom de fichier"
+msgid "_Copy page file name"
+msgstr "_Copier le nom de fichier de la page"
 
-msgid "Copy pa_th"
-msgstr "Co_pier le chemin"
+msgid "Copy book pa_th"
+msgstr "Co_pier le chemin du livre"
 
 msgid "ZIP archive"
 msgstr "Archive ZIP"
@@ -3935,6 +3935,12 @@ msgstr "_Inclure"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Chercher les nouveaux livres au premier affichage de la bibliothèque"
+
+#~ msgid "_Copy file name"
+#~ msgstr "_Copier le nom de fichier"
+
+#~ msgid "Copy pa_th"
+#~ msgstr "Co_pier le chemin"
 
 #~ msgid "Find _duplicates…"
 #~ msgstr "Rec_hercher les doublons…"

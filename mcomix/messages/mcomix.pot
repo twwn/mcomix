@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:36+0100\n"
+"POT-Creation-Date: 2026-12-21 08:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3110,12 +3110,12 @@ msgstr ""
 msgid "_Date modified"
 msgstr ""
 
-#: mcomix/status.py:561
-msgid "_Copy file name"
+#: mcomix/status.py:562
+msgid "_Copy page file name"
 msgstr ""
 
-#: mcomix/status.py:562
-msgid "Copy pa_th"
+#: mcomix/status.py:563
+msgid "Copy book pa_th"
 msgstr ""
 
 #: mcomix/strings.py:9 mcomix/strings.py:18

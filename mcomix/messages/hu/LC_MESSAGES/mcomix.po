@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:36+0100\n"
+"POT-Creation-Date: 2026-12-21 08:40+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -2525,11 +2525,11 @@ msgstr "Oldal _fájlmérete"
 msgid "_Date modified"
 msgstr "_Módosítás dátuma"
 
-msgid "_Copy file name"
-msgstr "F_ájlnév másolása"
+msgid "_Copy page file name"
+msgstr "Oldal f_ájlnevének másolása"
 
-msgid "Copy pa_th"
-msgstr "_Útvonal másolása"
+msgid "Copy book pa_th"
+msgstr "A könyv _útvonalának másolása"
 
 msgid "ZIP archive"
 msgstr "Zip archívum"
@@ -3890,6 +3890,12 @@ msgstr "_Visszavétel"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Új könyvek keresése a könyvtár első megjelenítésekor"
+
+#~ msgid "_Copy file name"
+#~ msgstr "F_ájlnév másolása"
+
+#~ msgid "Copy pa_th"
+#~ msgstr "_Útvonal másolása"
 
 #~ msgid "Find _duplicates…"
 #~ msgstr "_Duplikátumok keresése…"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:36+0100\n"
+"POT-Creation-Date: 2026-12-21 08:40+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -2480,11 +2480,11 @@ msgstr "ג_ודל קובץ העמוד"
 msgid "_Date modified"
 msgstr "_תאריך שינוי"
 
-msgid "_Copy file name"
-msgstr "_העתק שם קובץ"
+msgid "_Copy page file name"
+msgstr "_העתק שם קובץ העמוד"
 
-msgid "Copy pa_th"
-msgstr "ה_עתק נתיב"
+msgid "Copy book pa_th"
+msgstr "ה_עתק נתיב החוברת"
 
 msgid "ZIP archive"
 msgstr "ארכיון ZIP"
@@ -3830,6 +3830,12 @@ msgstr "_כלול"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
+
+#~ msgid "_Copy file name"
+#~ msgstr "_העתק שם קובץ"
+
+#~ msgid "Copy pa_th"
+#~ msgstr "ה_עתק נתיב"
 
 #~ msgid "Find _duplicates…"
 #~ msgstr "חיפוש _כפילויות…"

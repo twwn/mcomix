@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:36+0100\n"
+"POT-Creation-Date: 2026-12-21 08:40+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -2528,11 +2528,11 @@ msgstr "Роз_мір файла сторінки"
 msgid "_Date modified"
 msgstr "_Дата зміни"
 
-msgid "_Copy file name"
-msgstr "_Копіювати назву файла"
+msgid "_Copy page file name"
+msgstr "_Копіювати назву файла сторінки"
 
-msgid "Copy pa_th"
-msgstr "Ко_піювати шлях"
+msgid "Copy book pa_th"
+msgstr "Ко_піювати шлях до книжки"
 
 msgid "ZIP archive"
 msgstr "ZIP архів"
@@ -3907,6 +3907,12 @@ msgstr "_Урахувати"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Знаходити нові книжки при першому показі бібліотеки"
+
+#~ msgid "_Copy file name"
+#~ msgstr "_Копіювати назву файла"
+
+#~ msgid "Copy pa_th"
+#~ msgstr "Ко_піювати шлях"
 
 #~ msgid "Find _duplicates…"
 #~ msgstr "Знайт_и дублікати…"

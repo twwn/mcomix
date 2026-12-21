@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:36+0100\n"
+"POT-Creation-Date: 2026-12-21 08:40+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -2812,11 +2812,11 @@ msgstr "V_elikost souboru strany"
 msgid "_Date modified"
 msgstr "_Datum změny"
 
-msgid "_Copy file name"
-msgstr "_Kopírovat název souboru"
+msgid "_Copy page file name"
+msgstr "_Kopírovat název souboru strany"
 
-msgid "Copy pa_th"
-msgstr "K_opírovat cestu"
+msgid "Copy book pa_th"
+msgstr "K_opírovat cestu ke knize"
 
 #
 # File: src/archive.py, line: 301
@@ -4369,6 +4369,12 @@ msgstr "_Zahrnout"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
+
+#~ msgid "_Copy file name"
+#~ msgstr "_Kopírovat název souboru"
+
+#~ msgid "Copy pa_th"
+#~ msgstr "K_opírovat cestu"
 
 #~ msgid "Find _duplicates…"
 #~ msgstr "Najít _duplicity…"

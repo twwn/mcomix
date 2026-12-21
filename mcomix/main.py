@@ -1128,7 +1128,7 @@ class MainWindow(Gtk.Window):
         self.statusbar.set_filename(filename)
         self.statusbar.set_root(self.filehandler.get_base_filename())
         self.statusbar.set_filesize(filesize)
-        self.statusbar.set_path(self.imagehandler.get_real_path())
+        self.statusbar.set_path(self.filehandler.get_path_to_base())
         self.statusbar.set_date(self._modified_status(double))
         self.page_counter.update()
         self.statusbar.update()

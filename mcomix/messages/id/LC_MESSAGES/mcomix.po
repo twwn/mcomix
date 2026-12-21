@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:36+0100\n"
+"POT-Creation-Date: 2026-12-21 08:40+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -2808,11 +2808,11 @@ msgstr "U_kuran berkas halaman"
 msgid "_Date modified"
 msgstr "_Tanggal diubah"
 
-msgid "_Copy file name"
-msgstr "_Salin nama berkas"
+msgid "_Copy page file name"
+msgstr "_Salin nama berkas halaman"
 
-msgid "Copy pa_th"
-msgstr "Sa_lin lokasi"
+msgid "Copy book pa_th"
+msgstr "Sa_lin lokasi buku"
 
 #
 # File: src/archive.py, line: 301
@@ -4307,6 +4307,12 @@ msgstr "_Sertakan"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
+
+#~ msgid "_Copy file name"
+#~ msgstr "_Salin nama berkas"
+
+#~ msgid "Copy pa_th"
+#~ msgstr "Sa_lin lokasi"
 
 #~ msgid "Find _duplicates…"
 #~ msgstr "Te_mukan duplikat…"

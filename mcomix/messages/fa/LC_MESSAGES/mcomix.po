@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:36+0100\n"
+"POT-Creation-Date: 2026-12-21 08:40+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -2722,11 +2722,11 @@ msgstr "ان_دازهٔ پروندهٔ صفحه"
 msgid "_Date modified"
 msgstr "_تاریخ تغییر"
 
-msgid "_Copy file name"
-msgstr "_رونوشت نام پرونده"
+msgid "_Copy page file name"
+msgstr "_رونوشت نام پروندهٔ صفحه"
 
-msgid "Copy pa_th"
-msgstr "ر_ونوشت مسیر"
+msgid "Copy book pa_th"
+msgstr "ر_ونوشت مسیر کتاب"
 
 #
 # File: src/archive.py, line: 301
@@ -4235,6 +4235,12 @@ msgstr "شامل _کردن"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نمایش کتاب‌خانه"
+
+#~ msgid "_Copy file name"
+#~ msgstr "_رونوشت نام پرونده"
+
+#~ msgid "Copy pa_th"
+#~ msgstr "ر_ونوشت مسیر"
 
 #~ msgid "Find _duplicates…"
 #~ msgstr "یا_فتن نسخه‌های تکراری…"

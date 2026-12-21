@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:36+0100\n"
+"POT-Creation-Date: 2026-12-21 08:40+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -2782,11 +2782,11 @@ msgstr "Μ_έγεθος αρχείου σελίδας"
 msgid "_Date modified"
 msgstr "_Ημερομηνία τροποποίησης"
 
-msgid "_Copy file name"
-msgstr "Αν_τιγραφή ονόματος αρχείου"
+msgid "_Copy page file name"
+msgstr "Αν_τιγραφή ονόματος αρχείου σελίδας"
 
-msgid "Copy pa_th"
-msgstr "Αντ_ιγραφή διαδρομής"
+msgid "Copy book pa_th"
+msgstr "Αντ_ιγραφή διαδρομής βιβλίου"
 
 #
 # File: src/archive.py, line: 301
@@ -4327,6 +4327,12 @@ msgstr "Συ_μπερίληψη"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
+
+#~ msgid "_Copy file name"
+#~ msgstr "Αν_τιγραφή ονόματος αρχείου"
+
+#~ msgid "Copy pa_th"
+#~ msgstr "Αντ_ιγραφή διαδρομής"
 
 #~ msgid "Find _duplicates…"
 #~ msgstr "Εύ_ρεση διπλοτύπων…"

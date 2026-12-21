@@ -334,8 +334,8 @@ class Statusbar(Gtk.Box, widgets.Releasable):
         self._filename = ''
         self._filesize = ''
         self._date = ''
-        #: The full path of the file being read, which no field shows
-        #: whole; "Copy path" copies it.
+        #: The full path of the book being read, which no field shows
+        #: whole; "Copy book path" copies it.
         self._path = ''
         self._update_sensitivity()
 
@@ -436,8 +436,8 @@ class Statusbar(Gtk.Box, widgets.Releasable):
         self._filename = i18n.to_display_string(i18n.to_unicode(filename))
 
     def set_path(self, path: str | None) -> None:
-        """Note the full path of the file being read: the archive, or
-        the picture on screen in a folder."""
+        """Note the full path of the book being read: the archive, or
+        the folder of pictures, as "Book name" names it."""
         self._path = path or ''
 
     def set_date(self, date: str) -> None:
@@ -557,13 +557,15 @@ class Statusbar(Gtk.Box, widgets.Releasable):
         window holds too for the menus it shows (ui.py)."""
         return self._field_actions
 
-    #: The entries that copy what the bar knows of the file being read.
-    COPIES = (('copy-filename', _('_Copy file name')),
-              ('copy-path', _('Copy pa_th')))
+    #: The entries that copy what the bar knows of the book being read,
+    #: named after the fields they copy from.
+    COPIES = (('copy-filename', _('_Copy page file name')),
+              ('copy-path', _('Copy book pa_th')))
 
     def _copied_text(self, name: str) -> str:
-        """What the entry <name> of COPIES copies: the file name as the
-        bar shows it, both of a double page's, or the full path."""
+        """What the entry <name> of COPIES copies: the page's file name
+        as the bar shows it, both of a double page's, or the book's full
+        path."""
         return self._filename if name == 'copy-filename' else self._path
 
     def _copy(self, action: Gio.SimpleAction, parameter: object,
