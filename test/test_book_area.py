@@ -1422,10 +1422,9 @@ class DeleteFromDiskTest(MComixTest):
         self.assertEqual('1 book could not be moved to the trash.',
                          self.library.messages[-1])
 
-    def test_a_book_the_trash_refuses_can_be_deleted_for_good(self):
-        """GLib keeps no trash on a bind-mounted folder, and the library
-        could then only say the book had not gone."""
-        path = self._deletable()
+    def _removed_where_the_trash_refuses(self):
+        """Remove the books selected from disk as well, where the trash
+        refuses each, and answer with the one offer that follows."""
 
         def refuse(path):
             raise GLib.Error('Trashing on system internal mounts is not '
@@ -1437,6 +1436,13 @@ class DeleteFromDiskTest(MComixTest):
         pump()
         offers = prompts_over(self.library)
         self.assertEqual(1, len(offers), 'nothing was offered')
+        return offers
+
+    def test_a_book_the_trash_refuses_can_be_deleted_for_good(self):
+        """GLib keeps no trash on a bind-mounted folder, and the library
+        could then only say the book had not gone."""
+        path = self._deletable()
+        offers = self._removed_where_the_trash_refuses()
         self.assertTrue(os.path.isfile(path), 'the book went unasked')
         self.assertEqual('Could not move "deletable.cbz" to the trash',
                          offers[0]._primary.get_text())
@@ -1446,6 +1452,29 @@ class DeleteFromDiskTest(MComixTest):
         self.assertEqual([], [message for message in self.library.messages
                               if 'trash' in message])
         self.assertIn(path, self.library.recent.removed)
+
+    def test_books_the_trash_refuses_are_asked_about_together(self):
+        paths = []
+        for number in (1, 2):
+            path = os.path.join(self.tmp_dir, 'deletable%d.cbz' % number)
+            with open(path, 'wb') as handle:
+                handle.write(b'not really a book')
+            paths.append(path)
+        self.area._covers.set_items([
+            book_area._BookItem(_Book(number, path))
+            for number, path in enumerate(paths, 1)])
+        self.area._covers.selection.select_all()
+        offers = self._removed_where_the_trash_refuses()
+        self.assertEqual('2 books could not be moved to the trash.',
+                         offers[0]._primary.get_text())
+        self.assertIn('Delete them permanently instead? They cannot be '
+                      'restored.', offers[0]._secondary.get_text())
+        for path in paths:
+            self.assertTrue(os.path.isfile(path), 'a book went unasked')
+        offers[0].get_widget_for_response(Response.OK).emit('clicked')
+        pump()
+        for path in paths:
+            self.assertFalse(os.path.exists(path))
 
     def _bookmark_store(self):
         # MComixTest redirects DATA_DIR without creating it, and the
