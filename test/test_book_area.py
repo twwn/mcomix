@@ -287,6 +287,21 @@ class CoversGroundTest(MComixTest):
         self.assertTrue(wait_for(lambda: self.area._covers.get_width() > 0))
         self.assertEqual('rgb(0,0,0)', background_of(self.area._covers))
 
+    def test_the_ground_keeps_room_round_the_covers(self):
+        """The first row's mark met the tool bar, and the first column's
+        the collection list: the covers' ground kept no room round
+        them."""
+        covers = self._covers((64, 64), (64, 64))
+        ok, ground = covers.compute_bounds(self.window)
+        self.assertTrue(ok)
+        for cell in covers._each_cell():
+            ok, bounds = cell.get_parent().compute_bounds(self.window)
+            self.assertTrue(ok)
+            self.assertGreaterEqual(bounds.get_x() - ground.get_x(), 6)
+            self.assertGreaterEqual(bounds.get_y() - ground.get_y(), 6)
+            self.assertLessEqual(bounds.get_x() + bounds.get_width(),
+                                 ground.get_x() + ground.get_width() - 6)
+
     def test_the_theme_fills_no_selected_cell(self):
         """The theme marks a selected cell by filling it with a quarter
         of its accent colour, which on black was rgb(13,33,57), 1.3 to 1

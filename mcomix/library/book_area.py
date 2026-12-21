@@ -98,12 +98,16 @@ def _paint_ground(display: Gdk.Display, css_class: str) -> None:
     would draw the mark white on the light scheme's white.  A
     theme without these colours, such as plain GTK4's, is given its own
     under their names (theme.define_fallback_colours()).
+
+    The ground keeps 6 pixels round the covers, as the archive editor's
+    frame does round its own: the first row's mark met the tool bar, and
+    the first column's the collection list.
     """
     theme.define_fallback_colours(display)
     provider = Gtk.CssProvider()
     provider.load_from_string(
         '.%(name)s { background-color: @view_bg_color;'
-        ' color: @view_fg_color; }'
+        ' color: @view_fg_color; padding: 6px; }'
         '.%(name)s > child:selected { background-color: transparent;'
         ' color: inherit; }'
         % {'name': css_class})
