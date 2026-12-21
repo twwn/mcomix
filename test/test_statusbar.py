@@ -8,7 +8,7 @@ and now is a label per field.  These pin what the labels carry.
 
 from gi.repository import Gsk, Gtk, Pango
 
-from . import MComixTest, remove_own_styles, wait_for
+from . import MComixTest, pump, remove_own_styles, wait_for
 
 from mcomix import constants
 from mcomix import status
@@ -222,11 +222,13 @@ class StatusbarLayoutTest(MComixTest):
 
     def _laid_out(self):
         """Whether every field shown has been given the room it asks
-        for, which happens at the next frame."""
+        for, which happens at the next frame; one the bar has no room
+        for is left out whole."""
         return all(
             field.get_width() == field.measure(
                 Gtk.Orientation.HORIZONTAL, -1)[1]
-            for field in self.bar._fields.values() if field.get_visible())
+            for field in self.bar._fields.values()
+            if field.get_visible() and field.get_child_visible())
 
     def _x(self, bit):
         found, bounds = self.bar._fields[bit].compute_bounds(self.bar)
@@ -289,6 +291,65 @@ class StatusbarLayoutTest(MComixTest):
         self.bar.update()
         minimum, natural = self.bar.measure(Gtk.Orientation.HORIZONTAL, -1)[:2]
         self.assertLess(minimum, natural / 2)
+
+    def test_a_narrow_bar_leaves_out_whole_fields_first(self):
+        """Short of room, every long field was cut and none left out: the
+        page's scale went from 640 pixels down, and at 480 the book's
+        name and the page's file name kept a few letters of each end.
+        The date, the page's file size, its file name and the book's
+        number now go whole, in that order, before the rest is cut."""
+        prefs['statusbar fields'] = 127
+        self.bar.set_file_number(3, 12)
+        self.bar.set_resolution(((1200, 1800, 0.453, False),))
+        self.bar.set_date('2024-05-06, 07:08:09')
+        self.bar.set_root('A book with a long name.cbz')
+        self.bar.set_page_number([1], 120)
+        self.bar.set_filename('a very long file name of a page.jpg')
+        self.bar.set_filesize('1.2 MiB')
+        self.bar.update()
+        pump()
+        box = self.bar._field_box
+        horizontal = Gtk.Orientation.HORIZONTAL
+        height = box.measure(Gtk.Orientation.VERTICAL, -1)[1]
+        order = (constants.STATUS_DATE, constants.STATUS_FILESIZE,
+                 constants.STATUS_FILENAME, constants.STATUS_FILENUMBER)
+
+        def placed(width):
+            box.allocate(width, height, -1, None)
+            gone = [bit for bit, field in self.bar._fields.items()
+                    if not field.get_child_visible()]
+            # Until those that give way have gone, a number is whole and
+            # a name is cut to no fewer than about twenty characters.
+            for bit, field in self.bar._fields.items():
+                if bit not in gone and set(gone) != set(order):
+                    self.assertGreaterEqual(field.get_width(),
+                                            field.needs(), (width, bit))
+                    if bit not in (constants.STATUS_PATH,
+                                   constants.STATUS_FILENAME):
+                        self.assertEqual(field.measure(horizontal, -1)[1],
+                                         field.get_width(), (width, bit))
+            return gone
+
+        natural = box.measure(horizontal, -1)[1]
+        self.assertEqual([], placed(natural))
+        # A name is cut before a field goes: the file name keeps about
+        # twenty characters.
+        name = self.bar._fields[constants.STATUS_FILENAME]
+        self.assertLess(name.needs(), name.measure(horizontal, -1)[1])
+        self.assertEqual([], placed(natural - 40))
+        gone = []
+        for width in range(natural, 0, -10):
+            gone = sorted(placed(width), key=order.index)
+            self.assertEqual(list(order[:len(gone)]), gone, width)
+            if len(gone) == len(order):
+                break
+        self.assertEqual(list(order), gone)
+        # A separator goes with the field after it.
+        shown = [bit for bit, separator in self.bar._separators.items()
+                 if separator.get_child_visible()
+                 and separator.get_visible()]
+        self.assertEqual([constants.STATUS_RESOLUTION,
+                          constants.STATUS_PATH], shown)
 
     def test_every_digit_is_as_wide_as_any_other(self):
         """In the interface font "1111" was 24 pixels wide and "8888"

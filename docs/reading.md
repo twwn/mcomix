@@ -31,6 +31,7 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 
 - "View → Toolbars → Statusbar fields" picks the fields it shows: page number, book number in folder, page size and scale, book name, page file name, page file size and date modified.
 - Hovering over a field names it. The fields keep their place from page to page.
+- In a narrow window the names are cut short in the middle. Where they would keep fewer than about 20 characters, whole fields are left out first: the date, then the page file size, the page file name and the book number.
 - A double page's page stretched to the other's size has ", stretched" after its scale.
 - The date is the picture's own, as the archive records it. A PDF or MOBI book records none, and shows the file's date.
 - Right-clicking the status bar picks the fields too, and copies the file name or path of the page shown, except while the library or the archive editor covers the pages.

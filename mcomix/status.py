@@ -1,5 +1,7 @@
 """status.py - Statusbar for main window."""
 
+import weakref
+
 from gi.repository import Gdk, Gio, GLib, Gtk, Pango
 
 from mcomix import i18n
@@ -82,7 +84,25 @@ class _Field(Gtk.Label):
         self.set_xalign(0.5)
         self.set_ellipsize(Pango.EllipsizeMode.MIDDLE if name
                            else Pango.EllipsizeMode.END)
+        self._name = name
         self._held = 0
+
+    #: The characters a name keeps where it is cut short, about: enough
+    #: of either end to tell one page or book from the next, such as
+    #: "Pepper-and-C…-of-Flight.cbz".
+    LEGIBLE = 20
+
+    def needs(self) -> int:
+        """The least room this field is shown in where the bar is short
+        of room: a number whole, a name cut to about LEGIBLE characters
+        if it is longer."""
+        natural = self.measure(Gtk.Orientation.HORIZONTAL, -1)[1]
+        if not self._name:
+            return natural
+        metrics = self.get_pango_context().get_metrics(None, None)
+        legible = (metrics.get_approximate_char_width() * self.LEGIBLE
+                   // Pango.SCALE)
+        return min(natural, legible)
 
     def hold(self, text: str) -> None:
         """Keep room for <text>, from now until let_go()."""
@@ -114,6 +134,115 @@ class _Field(Gtk.Label):
         return minimum, natural, minimum_baseline, natural_baseline
 
 
+#: The fields that give way where the bar is too narrow for the rest, in
+#: the order they go: before a number is cut, or a name cut to fewer
+#: than about _Field.LEGIBLE characters.  Cut to a few letters of each
+#: end, a name identified nothing, and the page's scale was cut off.
+_GIVE_WAY = (constants.STATUS_DATE, constants.STATUS_FILESIZE,
+             constants.STATUS_FILENAME, constants.STATUS_FILENUMBER)
+
+
+class _FieldsLayout(Gtk.BoxLayout):
+    """The fields' layout: a box's, but at allocation it hides with
+    set_child_visible() the fields in _GIVE_WAY, in that order, until
+    the rest fit in the room each needs (_Field.needs()), as the tool
+    bar does its buttons; a separator goes with the field after it.
+    What is left is cut short as a box would cut it, the fields
+    furthest from their width first.
+    """
+
+    def __init__(self, bar: 'Statusbar') -> None:
+        super().__init__(orientation=Gtk.Orientation.HORIZONTAL)
+        self._bar = weakref.ref(bar)
+
+    def _shown(self, hidden: "set[Gtk.Widget]") -> list[Gtk.Widget]:
+        """The fields shown and not <hidden>, each but the first after
+        its separator."""
+        bar = self._bar()
+        shown: list[Gtk.Widget] = []
+        if bar is None:
+            return shown
+        for _name, _label, bit in bar.FIELDS:
+            field = bar._fields[bit]
+            if not field.get_visible() or field in hidden:
+                continue
+            if shown:
+                shown.append(bar._separators[bit])
+            shown.append(field)
+        return shown
+
+    @staticmethod
+    def _width(shown: list[Gtk.Widget], which: int) -> int:
+        return sum(child.measure(Gtk.Orientation.HORIZONTAL, -1)[which]
+                   for child in shown)
+
+    @staticmethod
+    def _needed(shown: list[Gtk.Widget]) -> int:
+        return sum(child.needs() if isinstance(child, _Field)
+                   else child.measure(Gtk.Orientation.HORIZONTAL, -1)[1]
+                   for child in shown)
+
+    # pygobject-stubs 2.19 widens the orientation to its nick strings as
+    # well, which GTK never hands a vfunc; older stubs do not.
+    def do_measure(self, box: Gtk.Widget,
+                   orientation: Gtk.Orientation,  # type: ignore[override, unused-ignore]
+                   for_size: int) -> tuple[int, int, int, int]:
+        if orientation != Gtk.Orientation.HORIZONTAL:
+            return Gtk.BoxLayout.do_measure(self, box, orientation,
+                                            for_size)
+        shown = self._shown(set())
+        return self._width(shown, 0), self._width(shown, 1), -1, -1
+
+    def do_allocate(self, box: Gtk.Widget, width: int, height: int,
+                    baseline: int) -> None:
+        bar = self._bar()
+        if bar is None:
+            return
+        hidden: set[Gtk.Widget] = set()
+        shown = self._shown(hidden)
+        for bit in _GIVE_WAY:
+            if self._needed(shown) <= width:
+                break
+            field = bar._fields[bit]
+            if field in shown:
+                hidden.add(field)
+                shown = self._shown(hidden)
+        child = box.get_first_child()
+        while child is not None:
+            if child.get_child_visible() != (child in shown):
+                child.set_child_visible(child in shown)
+            child = child.get_next_sibling()
+        # Each the room it needs, and what is left to the fields nearest
+        # their width first, in even shares; with less room than that,
+        # each its least first, as Gtk.Box gives it.
+        natural = {child: child.measure(Gtk.Orientation.HORIZONTAL, -1)[1]
+                   for child in shown}
+        given = {child: child.needs() if isinstance(child, _Field)
+                 else natural[child] for child in shown}
+        if sum(given.values()) > width:
+            given = {child: child.measure(Gtk.Orientation.HORIZONTAL, -1)[0]
+                     for child in shown}
+        left = max(0, width - sum(given.values()))
+        wanting = sorted(shown, key=lambda child: natural[child]
+                         - given[child])
+        for index, child in enumerate(wanting):
+            share = left // (len(wanting) - index)
+            more = min(share, natural[child] - given[child])
+            given[child] += more
+            left -= more
+        right_to_left = box.get_direction() == Gtk.TextDirection.RTL
+        x = 0
+        for child in shown:
+            allocation = Gdk.Rectangle()
+            allocation.width = given[child]
+            allocation.x = (width - x - allocation.width if right_to_left
+                            else x)
+            allocation.y = 0
+            allocation.height = height
+            child.size_allocate(allocation, -1)
+            x += allocation.width
+
+
 class Statusbar(Gtk.Box, widgets.Releasable):
 
     """The status bar along the bottom of the window.
@@ -122,8 +251,9 @@ class Statusbar(Gtk.Box, widgets.Releasable):
     line of text joining them with "|", which moved every field after
     one whose text changed width, and cut off the last fields first
     where it was too long.  Each field keeps the width of the widest
-    text it has shown in the book, its text centred in it, and the
-    window gives way in the longest of them.
+    text it has shown in the book, its text centred in it.  Where the
+    window is too narrow for all of them, whole fields give way first
+    (_GIVE_WAY), and then the longest of the rest is cut short.
     """
 
     #: The room, in pixels, at either end of the bar and either side
@@ -174,6 +304,7 @@ class Statusbar(Gtk.Box, widgets.Releasable):
             field.set_visible(False)
             fields.append(field)
             self._fields[bit] = field
+        fields.set_layout_manager(_FieldsLayout(self))
         self._field_box = fields
         self.append(fields)
         self.connect('realize', self._keep_one_height)
