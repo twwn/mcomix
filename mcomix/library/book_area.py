@@ -1481,8 +1481,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
 
     def _selection_changed(self, selection: Gtk.MultiSelection,
                            position: int, count: int) -> None:
-        """Update the displayed info in the _ControlArea when a new book
-        is selected.  One the reader selects ends select_open_book()'s.
+        """Have the library's status line say what is selected now
+        (LibraryView.update_info()).  One the reader selects ends
+        select_open_book()'s.
         """
         if not self._selecting:
             self._open_book = None
