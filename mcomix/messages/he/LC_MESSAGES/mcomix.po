@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:48+0100\n"
+"POT-Creation-Date: 2026-12-21 10:18+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -285,7 +285,7 @@ msgid "_Logarithmic scale"
 msgstr "סולם _לוגריתמי"
 
 msgid ""
-"Draw the histogram on a logarithmic scale, where colours few pixels have "
+"Draw the histogram on a logarithmic scale, where colors few pixels have "
 "still show."
 msgstr "ציור ההיסטוגרמה בסולם לוגריתמי, שבו גם צבעים של מעט פיקסלים נראים."
 
@@ -307,17 +307,16 @@ msgstr "_גאמה:"
 msgid "_Automatically adjust contrast"
 msgstr "_התאם ניגודיות אוטומטית"
 
-# עבור כל ערוץ/רצועת
 msgid ""
 "Automatically adjust contrast (both lightness and darkness), separately for "
-"each colour band."
+"each color band."
 msgstr ""
 "התאם ניגודיות (הן אפילה והן בהירות) אוטומטית, באופן נפרד עבור כל פס צבע."
 
-msgid "_Invert image colours"
+msgid "_Invert image colors"
 msgstr "היפוך _צבעי התמונה"
 
-msgid "Invert (negate) image colours."
+msgid "Invert (negate) image colors."
 msgstr "הופך (מנגיד) את צבעי התמונה."
 
 msgid "R_eset"
@@ -818,7 +817,7 @@ msgstr "סיבוב 90 מעלות עם כיוון השעון"
 msgid "Rotate 180°"
 msgstr "סיבוב 180 מעלות"
 
-msgid "Rotate 90° anticlockwise"
+msgid "Rotate 90° counterclockwise"
 msgstr "סיבוב 90 מעלות נגד כיוון השעון"
 
 msgid "Flip horizontally"
@@ -985,7 +984,7 @@ msgstr "ספרייה"
 msgid "Search the library's covers"
 msgstr "חיפוש בכריכות הספרייה"
 
-msgid "Invert image colours"
+msgid "Invert image colors"
 msgstr "היפוך צבעי התמונה"
 
 msgid "Add bookmark"
@@ -1289,7 +1288,7 @@ msgstr "פרק"
 msgid "Appearance"
 msgstr "מראה"
 
-msgid "Behaviour"
+msgid "Behavior"
 msgstr "התנהגות"
 
 msgid "Display"
@@ -1320,39 +1319,36 @@ msgstr ""
 msgid "Background"
 msgstr "רקע"
 
-msgid "Use this colour as background:"
+msgid "Use this color as background:"
 msgstr "השתמש בצבע זה כרקע:"
 
-msgid "Always use this selected colour as the background colour."
+msgid "Always use this selected color as the background color."
 msgstr "השתמש תמיד בצבע הנבחר כצבע הרקע."
 
-msgid "Use dynamic background colour"
+msgid "Use dynamic background color"
 msgstr "השתמש בצבע רקע משתנה (דינמי)"
 
-# שמוצגת
-msgid "Automatically pick a background colour that fits the viewed image."
+msgid "Automatically pick a background color that fits the viewed image."
 msgstr "קטוף אוטומטית צבע רקע שמתאים לתמונה שנצפית."
 
 msgid "Use checkered background for transparent images"
 msgstr "השתמש ברקע משובץ עבור תמונות שקופות"
 
-# Omitted: instead
 msgid ""
-"Use a grey checkered background for transparent images. If this preference "
+"Use a gray checkered background for transparent images. If this preference "
 "is unset, the background is plain white instead."
 msgstr ""
 "השתמש ברקע אפור משובץ עבור תמונות שקופות. במידה והעדפה זו אינה מוגדרת, צבע "
 "הרקע יהיה לבן."
 
-msgid "Use this colour as the thumbnail background:"
+msgid "Use this color as the thumbnail background:"
 msgstr "השתמש בצבע זה כרקע עבור תמונות־ציפורן:"
 
-msgid "Always use this selected colour as the thumbnail background colour."
+msgid "Always use this selected color as the thumbnail background color."
 msgstr "השתמש תמיד בצבע הנבחר כצבע רקע תמונות־ציפורן."
 
-# למרקע
 msgid ""
-"Automatically use the colour that fits the viewed image for the thumbnail "
+"Automatically use the color that fits the viewed image for the thumbnail "
 "background."
 msgstr "בחר אוטומטית צבע רקע שמתאים לרקע תמונות־ציפורן."
 
@@ -1456,7 +1452,7 @@ msgstr "הקטנת עמודים ללא אובדן בעת שמירת ארכיון
 
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
-"and each JPEG page with optimised tables, where that is smaller and keeps "
+"and each JPEG page with optimized tables, where that is smaller and keeps "
 "every pixel. Some other comic readers cannot show WebP."
 msgstr ""
 "לכתוב כל עמוד PNG או GIF של ארכיון ש־MComix שומר כ־WebP ללא אובדן, וכל עמוד "
@@ -1745,10 +1741,10 @@ msgstr "מצב הנפשה:"
 msgid "Scaling quality:"
 msgstr "מצב סילומיות:"
 
-msgid "Colour profiles"
+msgid "Color profiles"
 msgstr "פרופילי צבע"
 
-msgid "Screen colour profile:"
+msgid "Screen color profile:"
 msgstr "פרופיל צבע של המסך:"
 
 msgid "No such file: the pages are not converted."
@@ -2078,8 +2074,8 @@ msgid "Absolute colorimetric"
 msgstr "טבלת צבע מוחלטת"
 
 msgid ""
-"How colours the screen cannot show are brought within its range, when a "
-"screen colour profile is set. Perceptual keeps the colours in proportion; "
+"How colors the screen cannot show are brought within its range, when a "
+"screen color profile is set. Perceptual keeps the colors in proportion; "
 "relative colorimetric keeps those the screen can show exact."
 msgstr ""
 "כיצד צבעים שהמסך אינו יכול להציג מובאים לטווח שלו, כאשר מוגדר פרופיל צבע של "
@@ -2750,7 +2746,7 @@ msgstr "סיבוב 90 מעלות _עם כיוון השעון"
 msgid "Rotate _180°"
 msgstr "_סיבוב 180 מעלות"
 
-msgid "Rotat_e 90° anticlockwise"
+msgid "Rotat_e 90° counterclockwise"
 msgstr "סיבוב 90 מעלות _נגד כיוון השעון"
 
 msgid "Fli_p horizontally"
@@ -2903,7 +2899,7 @@ msgid "Rotate 90° _clockwise"
 msgstr "סיבוב 90 מעלות עם כיוון _השעון"
 
 msgctxt "auto-rotate, when width exceeds height"
-msgid "Rotate 90° _anticlockwise"
+msgid "Rot_ate 90° counterclockwise"
 msgstr "_סיבוב 90 מעלות נגד כיוון השעון"
 
 msgid "_About MComix"
@@ -3045,7 +3041,7 @@ msgstr[1] "להקטין את העמודים של %d חוברות?"
 
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimised without loss. Some other comic "
+"lossless WebP and every JPEG page optimized without loss. Some other comic "
 "readers cannot show WebP pages."
 msgstr ""
 "כל חוברת נכתבת מחדש: כל עמוד PNG או GIF שקטן כך יותר כ־WebP ללא אובדן, וכל "
@@ -3831,6 +3827,106 @@ msgstr "_כלול"
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
 
+#~ msgid ""
+#~ "Draw the histogram on a logarithmic scale, where colours few pixels have "
+#~ "still show."
+#~ msgstr "ציור ההיסטוגרמה בסולם לוגריתמי, שבו גם צבעים של מעט פיקסלים נראים."
+
+# עבור כל ערוץ/רצועת
+#~ msgid ""
+#~ "Automatically adjust contrast (both lightness and darkness), separately "
+#~ "for each colour band."
+#~ msgstr ""
+#~ "התאם ניגודיות (הן אפילה והן בהירות) אוטומטית, באופן נפרד עבור כל פס צבע."
+
+#~ msgid "_Invert image colours"
+#~ msgstr "היפוך _צבעי התמונה"
+
+#~ msgid "Invert (negate) image colours."
+#~ msgstr "הופך (מנגיד) את צבעי התמונה."
+
+#~ msgid "Rotate 90° anticlockwise"
+#~ msgstr "סיבוב 90 מעלות נגד כיוון השעון"
+
+#~ msgid "Invert image colours"
+#~ msgstr "היפוך צבעי התמונה"
+
+#~ msgid "Behaviour"
+#~ msgstr "התנהגות"
+
+#~ msgid "Use this colour as background:"
+#~ msgstr "השתמש בצבע זה כרקע:"
+
+#~ msgid "Always use this selected colour as the background colour."
+#~ msgstr "השתמש תמיד בצבע הנבחר כצבע הרקע."
+
+#~ msgid "Use dynamic background colour"
+#~ msgstr "השתמש בצבע רקע משתנה (דינמי)"
+
+# שמוצגת
+#~ msgid "Automatically pick a background colour that fits the viewed image."
+#~ msgstr "קטוף אוטומטית צבע רקע שמתאים לתמונה שנצפית."
+
+# Omitted: instead
+#~ msgid ""
+#~ "Use a grey checkered background for transparent images. If this "
+#~ "preference is unset, the background is plain white instead."
+#~ msgstr ""
+#~ "השתמש ברקע אפור משובץ עבור תמונות שקופות. במידה והעדפה זו אינה מוגדרת, "
+#~ "צבע הרקע יהיה לבן."
+
+#~ msgid "Use this colour as the thumbnail background:"
+#~ msgstr "השתמש בצבע זה כרקע עבור תמונות־ציפורן:"
+
+#~ msgid "Always use this selected colour as the thumbnail background colour."
+#~ msgstr "השתמש תמיד בצבע הנבחר כצבע רקע תמונות־ציפורן."
+
+# למרקע
+#~ msgid ""
+#~ "Automatically use the colour that fits the viewed image for the thumbnail "
+#~ "background."
+#~ msgstr "בחר אוטומטית צבע רקע שמתאים לרקע תמונות־ציפורן."
+
+#~ msgid ""
+#~ "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
+#~ "and each JPEG page with optimised tables, where that is smaller and keeps "
+#~ "every pixel. Some other comic readers cannot show WebP."
+#~ msgstr ""
+#~ "לכתוב כל עמוד PNG או GIF של ארכיון ש־MComix שומר כ־WebP ללא אובדן, וכל "
+#~ "עמוד JPEG עם טבלאות מיטביות, היכן שכך הוא קטן יותר ושומר על כל פיקסל. חלק "
+#~ "מקוראי הקומיקס האחרים אינם יכולים להציג WebP."
+
+#~ msgid "Colour profiles"
+#~ msgstr "פרופילי צבע"
+
+#~ msgid "Screen colour profile:"
+#~ msgstr "פרופיל צבע של המסך:"
+
+#~ msgid ""
+#~ "How colours the screen cannot show are brought within its range, when a "
+#~ "screen colour profile is set. Perceptual keeps the colours in proportion; "
+#~ "relative colorimetric keeps those the screen can show exact."
+#~ msgstr ""
+#~ "כיצד צבעים שהמסך אינו יכול להציג מובאים לטווח שלו, כאשר מוגדר פרופיל צבע "
+#~ "של המסך. תפיסתי שומר על יחס הצבעים; טבלת צבע יחסית שומרת במדויק על אלה "
+#~ "שהמסך יכול להציג."
+
+#~ msgid "Rotat_e 90° anticlockwise"
+#~ msgstr "סיבוב 90 מעלות _נגד כיוון השעון"
+
+#~ msgctxt "auto-rotate, when width exceeds height"
+#~ msgid "Rotate 90° _anticlockwise"
+#~ msgstr "_סיבוב 90 מעלות נגד כיוון השעון"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimised without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "כל חוברת נכתבת מחדש: כל עמוד PNG או GIF שקטן כך יותר כ־WebP ללא אובדן, "
+#~ "וכל עמוד JPEG ממוטב ללא אובדן. חלק מקוראי הקומיקס האחרים אינם יכולים "
+#~ "להציג עמודי WebP."
+
 #~ msgid "Automatically hide all toolbars in fullscreen"
 #~ msgstr "הסתר אוטומטית את כל סרגלי הכלים במסך מלא"
 
@@ -4237,12 +4333,6 @@ msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונ�
 #~ "again."
 #~ msgstr "איפוס כל ברירות דו שיח שבעבר בחרת שלא להישאל עליהם בשנית."
 
-#~ msgid "_Invert image colors"
-#~ msgstr "היפוך _צבעי התמונה"
-
-#~ msgid "Invert (negate) image colors."
-#~ msgstr "הופך (מנגיד) את צבעי התמונה."
-
 #~ msgid "Show the pages as they are, without enhancement."
 #~ msgstr "הצגת הדפים כפי שהם, ללא שיפור."
 
@@ -4251,9 +4341,6 @@ msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונ�
 
 #~ msgid "Save the selected values as default for future files."
 #~ msgstr "שמור את הערך הנבחר כערך משתמט (ברירת מחדל) עבור קבצים עתידיים."
-
-#~ msgid "Invert image colors"
-#~ msgstr "היפוך צבעי התמונה"
 
 #~ msgid "_Create"
 #~ msgstr "_יצירה"

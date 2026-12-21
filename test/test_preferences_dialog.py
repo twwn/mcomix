@@ -113,7 +113,7 @@ class PreferencesDialogTest(MainWindowOpenTest):
         zones = self._labelled('Where a click lands:')
         intent = self._labelled('Rendering intent:')
         clock = self._labelled('Show the time beside the page number')
-        fixed = self._labelled('Use this colour as background:')
+        fixed = self._labelled('Use this color as background:')
         colours = [widget for widget in descendants(self.dialog)
                    if isinstance(widget, Gtk.ColorDialogButton)]
         self.assertEqual([False, False, True, False, False],
@@ -183,7 +183,7 @@ class PreferencesDialogTest(MainWindowOpenTest):
                 self.assertEqual(home if kind == 'open'
                                  else os.path.join(home, 'ram'),
                                  asked.folder)
-                self.assertEqual(['Colour profiles'] if kind == 'open'
+                self.assertEqual(['Color profiles'] if kind == 'open'
                                  else [], [each.get_name()
                                            for each in asked.filters])
                 chosen = os.path.join(home, os.path.basename(right))
@@ -352,9 +352,9 @@ class PreferencesDialogTest(MainWindowOpenTest):
                  in descendants(self.dialog.notebook.get_nth_page(0))
                  if isinstance(widget, Gtk.CheckButton)]
         fixed = [button for button in found
-                 if button.get_label() == 'Use this colour as background:']
+                 if button.get_label() == 'Use this color as background:']
         dynamic = [button for button in found
-                   if button.get_label() == 'Use dynamic background colour']
+                   if button.get_label() == 'Use dynamic background color']
         self.assertTrue(fixed and dynamic, 'the pair was not built')
         return fixed[0], dynamic[0]
 
@@ -505,7 +505,7 @@ class PreferencesDialogTest(MainWindowOpenTest):
                  if isinstance(widget, Gtk.CheckButton)]
         fixed = [button for button in found
                  if button.get_label()
-                 == 'Use this colour as the thumbnail background:']
+                 == 'Use this color as the thumbnail background:']
         self.assertTrue(fixed and fixed[0].get_active())
 
     # -- Taking back a "Do not ask again" ----------------------------------

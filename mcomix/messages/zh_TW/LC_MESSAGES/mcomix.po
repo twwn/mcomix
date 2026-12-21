@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:48+0100\n"
+"POT-Creation-Date: 2026-12-21 10:18+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -282,7 +282,7 @@ msgid "_Logarithmic scale"
 msgstr "對數刻度(_L)"
 
 msgid ""
-"Draw the histogram on a logarithmic scale, where colours few pixels have "
+"Draw the histogram on a logarithmic scale, where colors few pixels have "
 "still show."
 msgstr "以對數刻度繪製直方圖，像素很少的顏色也能看到。"
 
@@ -306,13 +306,13 @@ msgstr "自動調整對比(_A)"
 
 msgid ""
 "Automatically adjust contrast (both lightness and darkness), separately for "
-"each colour band."
+"each color band."
 msgstr "分別為每個色頻自動調整明暗對比。"
 
-msgid "_Invert image colours"
+msgid "_Invert image colors"
 msgstr "反轉圖片色彩(_I)"
 
-msgid "Invert (negate) image colours."
+msgid "Invert (negate) image colors."
 msgstr "反轉（負片）圖片的色彩。"
 
 msgid "R_eset"
@@ -800,7 +800,7 @@ msgstr "順時針旋轉 90 度"
 msgid "Rotate 180°"
 msgstr "旋轉 180 度"
 
-msgid "Rotate 90° anticlockwise"
+msgid "Rotate 90° counterclockwise"
 msgstr "逆時針旋轉 90 度"
 
 msgid "Flip horizontally"
@@ -965,7 +965,7 @@ msgstr "書庫"
 msgid "Search the library's covers"
 msgstr "搜尋書庫封面"
 
-msgid "Invert image colours"
+msgid "Invert image colors"
 msgstr "反轉圖片色彩"
 
 msgid "Add bookmark"
@@ -1268,7 +1268,7 @@ msgstr "章節"
 msgid "Appearance"
 msgstr "外觀"
 
-msgid "Behaviour"
+msgid "Behavior"
 msgstr "行為"
 
 msgid "Display"
@@ -1297,34 +1297,34 @@ msgstr "滑鼠在頁面上靜止時。「離開全螢幕模式」按鈕隨之隱
 msgid "Background"
 msgstr "背景"
 
-msgid "Use this colour as background:"
+msgid "Use this color as background:"
 msgstr "用這個顏色當背景："
 
-msgid "Always use this selected colour as the background colour."
+msgid "Always use this selected color as the background color."
 msgstr "永遠使用選取的顏色當背景顏色。"
 
-msgid "Use dynamic background colour"
+msgid "Use dynamic background color"
 msgstr "使用動態背景顏色"
 
-msgid "Automatically pick a background colour that fits the viewed image."
+msgid "Automatically pick a background color that fits the viewed image."
 msgstr "自動挑選適合觀看中圖片的背景顏色。"
 
 msgid "Use checkered background for transparent images"
 msgstr "透明色圖片使用方格背景"
 
 msgid ""
-"Use a grey checkered background for transparent images. If this preference "
+"Use a gray checkered background for transparent images. If this preference "
 "is unset, the background is plain white instead."
 msgstr "透明色圖片使用灰色方格背景。如果未設定這個項目，則將使用白色背景。"
 
-msgid "Use this colour as the thumbnail background:"
+msgid "Use this color as the thumbnail background:"
 msgstr "用這個顏色當預覽縮圖背景："
 
-msgid "Always use this selected colour as the thumbnail background colour."
+msgid "Always use this selected color as the thumbnail background color."
 msgstr "永遠使用選取的顏色當預覽縮圖的背景顏色。"
 
 msgid ""
-"Automatically use the colour that fits the viewed image for the thumbnail "
+"Automatically use the color that fits the viewed image for the thumbnail "
 "background."
 msgstr "自動挑選適合的顏色當觀看中圖片的預覽縮圖背景顏色。"
 
@@ -1419,7 +1419,7 @@ msgstr "儲存封存檔時無損縮小頁面"
 
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
-"and each JPEG page with optimised tables, where that is smaller and keeps "
+"and each JPEG page with optimized tables, where that is smaller and keeps "
 "every pixel. Some other comic readers cannot show WebP."
 msgstr ""
 "將 MComix 儲存的封存檔中的每個 PNG 或 GIF 頁面寫為無損 WebP，每個 JPEG 頁面以"
@@ -1688,10 +1688,10 @@ msgstr "動畫模式："
 msgid "Scaling quality:"
 msgstr "縮放模式："
 
-msgid "Colour profiles"
+msgid "Color profiles"
 msgstr "色彩設定檔"
 
-msgid "Screen colour profile:"
+msgid "Screen color profile:"
 msgstr "螢幕色彩描述檔："
 
 msgid "No such file: the pages are not converted."
@@ -2006,8 +2006,8 @@ msgid "Absolute colorimetric"
 msgstr "絕對色度轉換"
 
 msgid ""
-"How colours the screen cannot show are brought within its range, when a "
-"screen colour profile is set. Perceptual keeps the colours in proportion; "
+"How colors the screen cannot show are brought within its range, when a "
+"screen color profile is set. Perceptual keeps the colors in proportion; "
 "relative colorimetric keeps those the screen can show exact."
 msgstr ""
 "設定螢幕色彩描述檔時，螢幕無法顯示的顏色如何納入其範圍。感知轉換保持顏色之間"
@@ -2662,7 +2662,7 @@ msgstr "順時針旋轉 90 度(_R)"
 msgid "Rotate _180°"
 msgstr "旋轉 180 度(_G)"
 
-msgid "Rotat_e 90° anticlockwise"
+msgid "Rotat_e 90° counterclockwise"
 msgstr "逆時針旋轉 90 度(_E)"
 
 msgid "Fli_p horizontally"
@@ -2812,7 +2812,7 @@ msgid "Rotate 90° _clockwise"
 msgstr "順時針旋轉 90 度(_C)"
 
 msgctxt "auto-rotate, when width exceeds height"
-msgid "Rotate 90° _anticlockwise"
+msgid "Rot_ate 90° counterclockwise"
 msgstr "逆時針旋轉 90 度(_A)"
 
 msgid "_About MComix"
@@ -2951,7 +2951,7 @@ msgstr[0] "要縮小 %d 本書的頁面嗎？"
 
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimised without loss. Some other comic "
+"lossless WebP and every JPEG page optimized without loss. Some other comic "
 "readers cannot show WebP pages."
 msgstr ""
 "每本書都會重新寫入：更小的 PNG 或 GIF 頁面存為無損 WebP，JPEG 頁面無損最佳"
@@ -3690,6 +3690,97 @@ msgstr "納入(_I)"
 msgid "_Look for new books when the library is first shown"
 msgstr "首次顯示書庫時尋找新書(_L)"
 
+#~ msgid ""
+#~ "Draw the histogram on a logarithmic scale, where colours few pixels have "
+#~ "still show."
+#~ msgstr "以對數刻度繪製直方圖，像素很少的顏色也能看到。"
+
+#~ msgid ""
+#~ "Automatically adjust contrast (both lightness and darkness), separately "
+#~ "for each colour band."
+#~ msgstr "分別為每個色頻自動調整明暗對比。"
+
+#~ msgid "_Invert image colours"
+#~ msgstr "反轉圖片色彩(_I)"
+
+#~ msgid "Invert (negate) image colours."
+#~ msgstr "反轉（負片）圖片的色彩。"
+
+#~ msgid "Rotate 90° anticlockwise"
+#~ msgstr "逆時針旋轉 90 度"
+
+#~ msgid "Invert image colours"
+#~ msgstr "反轉圖片色彩"
+
+#~ msgid "Behaviour"
+#~ msgstr "行為"
+
+#~ msgid "Use this colour as background:"
+#~ msgstr "用這個顏色當背景："
+
+#~ msgid "Always use this selected colour as the background colour."
+#~ msgstr "永遠使用選取的顏色當背景顏色。"
+
+#~ msgid "Use dynamic background colour"
+#~ msgstr "使用動態背景顏色"
+
+#~ msgid "Automatically pick a background colour that fits the viewed image."
+#~ msgstr "自動挑選適合觀看中圖片的背景顏色。"
+
+#~ msgid ""
+#~ "Use a grey checkered background for transparent images. If this "
+#~ "preference is unset, the background is plain white instead."
+#~ msgstr "透明色圖片使用灰色方格背景。如果未設定這個項目，則將使用白色背景。"
+
+#~ msgid "Use this colour as the thumbnail background:"
+#~ msgstr "用這個顏色當預覽縮圖背景："
+
+#~ msgid "Always use this selected colour as the thumbnail background colour."
+#~ msgstr "永遠使用選取的顏色當預覽縮圖的背景顏色。"
+
+#~ msgid ""
+#~ "Automatically use the colour that fits the viewed image for the thumbnail "
+#~ "background."
+#~ msgstr "自動挑選適合的顏色當觀看中圖片的預覽縮圖背景顏色。"
+
+#~ msgid ""
+#~ "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
+#~ "and each JPEG page with optimised tables, where that is smaller and keeps "
+#~ "every pixel. Some other comic readers cannot show WebP."
+#~ msgstr ""
+#~ "將 MComix 儲存的封存檔中的每個 PNG 或 GIF 頁面寫為無損 WebP，每個 JPEG 頁"
+#~ "面以最佳化的表寫入，前提是這樣更小且保留每個像素。有些其他漫畫閱讀器無法顯"
+#~ "示 WebP。"
+
+#~ msgid "Colour profiles"
+#~ msgstr "色彩設定檔"
+
+#~ msgid "Screen colour profile:"
+#~ msgstr "螢幕色彩描述檔："
+
+#~ msgid ""
+#~ "How colours the screen cannot show are brought within its range, when a "
+#~ "screen colour profile is set. Perceptual keeps the colours in proportion; "
+#~ "relative colorimetric keeps those the screen can show exact."
+#~ msgstr ""
+#~ "設定螢幕色彩描述檔時，螢幕無法顯示的顏色如何納入其範圍。感知轉換保持顏色之"
+#~ "間的比例；相對色度轉換準確保留螢幕能顯示的顏色。"
+
+#~ msgid "Rotat_e 90° anticlockwise"
+#~ msgstr "逆時針旋轉 90 度(_E)"
+
+#~ msgctxt "auto-rotate, when width exceeds height"
+#~ msgid "Rotate 90° _anticlockwise"
+#~ msgstr "逆時針旋轉 90 度(_A)"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimised without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "每本書都會重新寫入：更小的 PNG 或 GIF 頁面存為無損 WebP，JPEG 頁面無損最佳"
+#~ "化。有些其他漫畫閱讀器無法顯示 WebP 頁面。"
+
 #~ msgid "Automatically hide all toolbars in fullscreen"
 #~ msgstr "全螢幕時模式自動隱藏所有工具列"
 
@@ -4074,12 +4165,6 @@ msgstr "首次顯示書庫時尋找新書(_L)"
 #~ "again."
 #~ msgstr "清除你之前已選過的確認選項，不要再重問。"
 
-#~ msgid "_Invert image colors"
-#~ msgstr "反轉圖片色彩(_I)"
-
-#~ msgid "Invert (negate) image colors."
-#~ msgstr "反轉（負片）圖片的色彩。"
-
 #~ msgid "Show the pages as they are, without enhancement."
 #~ msgstr "依原樣顯示頁面，不做增強。"
 
@@ -4088,9 +4173,6 @@ msgstr "首次顯示書庫時尋找新書(_L)"
 
 #~ msgid "Save the selected values as default for future files."
 #~ msgstr "儲存選取的數值當以後檔案的預設值。"
-
-#~ msgid "Invert image colors"
-#~ msgstr "反轉圖片色彩"
 
 #~ msgid "_Create"
 #~ msgstr "建立(_N)"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:48+0100\n"
+"POT-Creation-Date: 2026-12-21 10:18+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -331,7 +331,7 @@ msgid "_Logarithmic scale"
 msgstr "_Logaritmická stupnice"
 
 msgid ""
-"Draw the histogram on a logarithmic scale, where colours few pixels have "
+"Draw the histogram on a logarithmic scale, where colors few pixels have "
 "still show."
 msgstr ""
 "Vykreslit histogram v logaritmické stupnici, kde jsou vidět i barvy s málo "
@@ -365,19 +365,17 @@ msgstr "_Gama:"
 msgid "_Automatically adjust contrast"
 msgstr "_Automaticky upravit kontrast"
 
-#
-# File: src/enhance.py, line: 128
 msgid ""
 "Automatically adjust contrast (both lightness and darkness), separately for "
-"each colour band."
+"each color band."
 msgstr ""
 "Automaticky upravit kontrast (světlost i tmavost) odděleně pro každý rozsah "
 "barev."
 
-msgid "_Invert image colours"
+msgid "_Invert image colors"
 msgstr "_Invertovat barvy obrázku"
 
-msgid "Invert (negate) image colours."
+msgid "Invert (negate) image colors."
 msgstr "Invertuje (neguje) barvy obrázku."
 
 msgid "R_eset"
@@ -957,7 +955,7 @@ msgstr "Otočit o 90° po směru hodinových ručiček"
 msgid "Rotate 180°"
 msgstr "Otočit o 180°"
 
-msgid "Rotate 90° anticlockwise"
+msgid "Rotate 90° counterclockwise"
 msgstr "Otočit o 90° proti směru hodinových ručiček"
 
 #
@@ -1175,7 +1173,7 @@ msgstr "Knihovna"
 msgid "Search the library's covers"
 msgstr "Hledat v obálkách knihovny"
 
-msgid "Invert image colours"
+msgid "Invert image colors"
 msgstr "Inverze barev obrázku"
 
 #
@@ -1517,9 +1515,7 @@ msgstr "Kapitola"
 msgid "Appearance"
 msgstr "Vzhled"
 
-#
-# File: src/preferences.py, line: 237
-msgid "Behaviour"
+msgid "Behavior"
 msgstr "Chování"
 
 #
@@ -1554,24 +1550,16 @@ msgstr ""
 msgid "Background"
 msgstr "Pozadí"
 
-#
-# File: src/preferences.py, line: 95
-msgid "Use this colour as background:"
+msgid "Use this color as background:"
 msgstr "Použít tuto barvu jako pozadí:"
 
-#
-# File: src/preferences.py, line: 97
-msgid "Always use this selected colour as the background colour."
+msgid "Always use this selected color as the background color."
 msgstr "Vždy používat vybranou barvu jako barvu pozadí."
 
-#
-# File: src/preferences.py, line: 102
-msgid "Use dynamic background colour"
+msgid "Use dynamic background color"
 msgstr "Používat dynamickou barvu pozadí"
 
-#
-# File: src/preferences.py, line: 106
-msgid "Automatically pick a background colour that fits the viewed image."
+msgid "Automatically pick a background color that fits the viewed image."
 msgstr "Automaticky vybírat barvu hodící se k prohlíženému obrázku."
 
 #
@@ -1579,29 +1567,21 @@ msgstr "Automaticky vybírat barvu hodící se k prohlíženému obrázku."
 msgid "Use checkered background for transparent images"
 msgstr "Používat šachovnicové pozadí pro průhledné obrázky"
 
-#
-# File: src/preferences.py, line: 159
 msgid ""
-"Use a grey checkered background for transparent images. If this preference "
+"Use a gray checkered background for transparent images. If this preference "
 "is unset, the background is plain white instead."
 msgstr ""
 "Používat šedé šachovnicové pozadí pro průhledné obrázky. Není-li tato volba "
 "nastavena, je použito prosté bílé pozadí."
 
-#
-# File: src/preferences.py, line: 95
-msgid "Use this colour as the thumbnail background:"
+msgid "Use this color as the thumbnail background:"
 msgstr "Použít tuto barvu jako pozadí náhledů:"
 
-#
-# File: src/preferences.py, line: 97
-msgid "Always use this selected colour as the thumbnail background colour."
+msgid "Always use this selected color as the thumbnail background color."
 msgstr "Vždy použít zvolenou barvu jako barvu pozadí náhledů."
 
-#
-# File: src/preferences.py, line: 106
 msgid ""
-"Automatically use the colour that fits the viewed image for the thumbnail "
+"Automatically use the color that fits the viewed image for the thumbnail "
 "background."
 msgstr ""
 "Automaticky použít pro pozadí náhledů barvu, která se hodí k prohlíženému "
@@ -1714,7 +1694,7 @@ msgstr "Při ukládání archivu zmenšit stránky bez ztráty"
 
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
-"and each JPEG page with optimised tables, where that is smaller and keeps "
+"and each JPEG page with optimized tables, where that is smaller and keeps "
 "every pixel. Some other comic readers cannot show WebP."
 msgstr ""
 "Každou stránku PNG nebo GIF archivu, který MComix ukládá, zapsat jako "
@@ -2025,10 +2005,10 @@ msgstr "Režim animace:"
 msgid "Scaling quality:"
 msgstr "Režim škálování:"
 
-msgid "Colour profiles"
+msgid "Color profiles"
 msgstr "Barevné profily"
 
-msgid "Screen colour profile:"
+msgid "Screen color profile:"
 msgstr "Barevný profil obrazovky:"
 
 msgid "No such file: the pages are not converted."
@@ -2381,8 +2361,8 @@ msgid "Absolute colorimetric"
 msgstr "Absolutní kolorimetrický"
 
 msgid ""
-"How colours the screen cannot show are brought within its range, when a "
-"screen colour profile is set. Perceptual keeps the colours in proportion; "
+"How colors the screen cannot show are brought within its range, when a "
+"screen color profile is set. Perceptual keeps the colors in proportion; "
 "relative colorimetric keeps those the screen can show exact."
 msgstr ""
 "Jak se barvy, které obrazovka nedokáže zobrazit, převedou do jejího rozsahu, "
@@ -3154,7 +3134,7 @@ msgstr "Pootočit o 90° _ve směru hodinových ručiček"
 msgid "Rotate _180°"
 msgstr "Pootočit _o 180°"
 
-msgid "Rotat_e 90° anticlockwise"
+msgid "Rotat_e 90° counterclockwise"
 msgstr "Pootočit o 90° _proti směru hodinových ručiček"
 
 #
@@ -3350,7 +3330,7 @@ msgid "Rotate 90° _clockwise"
 msgstr "Pootočit o 90° ve směru hodinových _ručiček"
 
 msgctxt "auto-rotate, when width exceeds height"
-msgid "Rotate 90° _anticlockwise"
+msgid "Rot_ate 90° counterclockwise"
 msgstr "Pootočit o 90° proti _směru hodinových ručiček"
 
 #
@@ -3501,7 +3481,7 @@ msgstr[2] "Zmenšit stránky %d knih?"
 
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimised without loss. Some other comic "
+"lossless WebP and every JPEG page optimized without loss. Some other comic "
 "readers cannot show WebP pages."
 msgstr ""
 "Každá kniha se zapíše znovu: každá stránka PNG nebo GIF, která je tak menší, "
@@ -4364,6 +4344,129 @@ msgstr "_Zahrnout"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
 
+#~ msgid ""
+#~ "Draw the histogram on a logarithmic scale, where colours few pixels have "
+#~ "still show."
+#~ msgstr ""
+#~ "Vykreslit histogram v logaritmické stupnici, kde jsou vidět i barvy s "
+#~ "málo pixely."
+
+#
+# File: src/enhance.py, line: 128
+#~ msgid ""
+#~ "Automatically adjust contrast (both lightness and darkness), separately "
+#~ "for each colour band."
+#~ msgstr ""
+#~ "Automaticky upravit kontrast (světlost i tmavost) odděleně pro každý "
+#~ "rozsah barev."
+
+#~ msgid "_Invert image colours"
+#~ msgstr "_Invertovat barvy obrázku"
+
+#~ msgid "Invert (negate) image colours."
+#~ msgstr "Invertuje (neguje) barvy obrázku."
+
+#~ msgid "Rotate 90° anticlockwise"
+#~ msgstr "Otočit o 90° proti směru hodinových ručiček"
+
+#~ msgid "Invert image colours"
+#~ msgstr "Inverze barev obrázku"
+
+#
+# File: src/preferences.py, line: 237
+#~ msgid "Behaviour"
+#~ msgstr "Chování"
+
+#
+# File: src/preferences.py, line: 95
+#~ msgid "Use this colour as background:"
+#~ msgstr "Použít tuto barvu jako pozadí:"
+
+#
+# File: src/preferences.py, line: 97
+#~ msgid "Always use this selected colour as the background colour."
+#~ msgstr "Vždy používat vybranou barvu jako barvu pozadí."
+
+#
+# File: src/preferences.py, line: 102
+#~ msgid "Use dynamic background colour"
+#~ msgstr "Používat dynamickou barvu pozadí"
+
+#
+# File: src/preferences.py, line: 106
+#~ msgid "Automatically pick a background colour that fits the viewed image."
+#~ msgstr "Automaticky vybírat barvu hodící se k prohlíženému obrázku."
+
+#
+# File: src/preferences.py, line: 159
+#~ msgid ""
+#~ "Use a grey checkered background for transparent images. If this "
+#~ "preference is unset, the background is plain white instead."
+#~ msgstr ""
+#~ "Používat šedé šachovnicové pozadí pro průhledné obrázky. Není-li tato "
+#~ "volba nastavena, je použito prosté bílé pozadí."
+
+#
+# File: src/preferences.py, line: 95
+#~ msgid "Use this colour as the thumbnail background:"
+#~ msgstr "Použít tuto barvu jako pozadí náhledů:"
+
+#
+# File: src/preferences.py, line: 97
+#~ msgid "Always use this selected colour as the thumbnail background colour."
+#~ msgstr "Vždy použít zvolenou barvu jako barvu pozadí náhledů."
+
+#
+# File: src/preferences.py, line: 106
+#~ msgid ""
+#~ "Automatically use the colour that fits the viewed image for the thumbnail "
+#~ "background."
+#~ msgstr ""
+#~ "Automaticky použít pro pozadí náhledů barvu, která se hodí k prohlíženému "
+#~ "obrázku."
+
+#~ msgid ""
+#~ "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
+#~ "and each JPEG page with optimised tables, where that is smaller and keeps "
+#~ "every pixel. Some other comic readers cannot show WebP."
+#~ msgstr ""
+#~ "Každou stránku PNG nebo GIF archivu, který MComix ukládá, zapsat jako "
+#~ "bezeztrátové WebP a každou stránku JPEG s optimalizovanými tabulkami, "
+#~ "pokud je tak menší a zachová každý pixel. Některé jiné čtečky komiksů "
+#~ "WebP zobrazit neumí."
+
+#~ msgid "Colour profiles"
+#~ msgstr "Barevné profily"
+
+#~ msgid "Screen colour profile:"
+#~ msgstr "Barevný profil obrazovky:"
+
+#~ msgid ""
+#~ "How colours the screen cannot show are brought within its range, when a "
+#~ "screen colour profile is set. Perceptual keeps the colours in proportion; "
+#~ "relative colorimetric keeps those the screen can show exact."
+#~ msgstr ""
+#~ "Jak se barvy, které obrazovka nedokáže zobrazit, převedou do jejího "
+#~ "rozsahu, je-li nastaven barevný profil obrazovky. Perceptuální zachová "
+#~ "poměry barev; relativní kolorimetrický zachová přesně ty, které obrazovka "
+#~ "zobrazit dokáže."
+
+#~ msgid "Rotat_e 90° anticlockwise"
+#~ msgstr "Pootočit o 90° _proti směru hodinových ručiček"
+
+#~ msgctxt "auto-rotate, when width exceeds height"
+#~ msgid "Rotate 90° _anticlockwise"
+#~ msgstr "Pootočit o 90° proti _směru hodinových ručiček"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimised without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "Každá kniha se zapíše znovu: každá stránka PNG nebo GIF, která je tak "
+#~ "menší, jako bezeztrátové WebP a každá stránka JPEG bezeztrátově "
+#~ "optimalizovaná. Některé jiné čtečky komiksů stránky WebP zobrazit neumí."
+
 #
 # File: src/preferences.py, line: 273
 #~ msgid "Automatically hide all toolbars in fullscreen"
@@ -4809,12 +4912,6 @@ msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
 #~ "Vymaže všechny odpovědi v dialozích, u kterých jste zvolili, že se MComix "
 #~ "už nemá ptát."
 
-#~ msgid "_Invert image colors"
-#~ msgstr "_Invertovat barvy obrázku"
-
-#~ msgid "Invert (negate) image colors."
-#~ msgstr "Invertuje (neguje) barvy obrázku."
-
 #~ msgid "Show the pages as they are, without enhancement."
 #~ msgstr "Zobrazit stránky tak, jak jsou, bez úprav."
 
@@ -4823,9 +4920,6 @@ msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
 
 #~ msgid "Save the selected values as default for future files."
 #~ msgstr "Uložit vybrané hodnoty jako výchozí pro další soubory."
-
-#~ msgid "Invert image colors"
-#~ msgstr "Inverze barev obrázku"
 
 #~ msgid "_Create"
 #~ msgstr "_Vytvořit"

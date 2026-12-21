@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:48+0100\n"
+"POT-Creation-Date: 2026-12-21 10:18+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -289,7 +289,7 @@ msgid "_Logarithmic scale"
 msgstr "_Логарифмічна шкала"
 
 msgid ""
-"Draw the histogram on a logarithmic scale, where colours few pixels have "
+"Draw the histogram on a logarithmic scale, where colors few pixels have "
 "still show."
 msgstr ""
 "Малювати гістограму в логарифмічній шкалі, де видно й кольори небагатьох "
@@ -315,15 +315,15 @@ msgstr "_Автоматично налаштовувати контраст"
 
 msgid ""
 "Automatically adjust contrast (both lightness and darkness), separately for "
-"each colour band."
+"each color band."
 msgstr ""
 "Автоматично підлаштувати контраст (світлі та темні ділянки), окремо для "
 "кожної колірної смуги."
 
-msgid "_Invert image colours"
+msgid "_Invert image colors"
 msgstr "_Інвертувати кольори зображення"
 
-msgid "Invert (negate) image colours."
+msgid "Invert (negate) image colors."
 msgstr "Інвертує (обертає) кольори зображення."
 
 msgid "R_eset"
@@ -831,7 +831,7 @@ msgstr "Обернути на 90° за годинниковою стрілко�
 msgid "Rotate 180°"
 msgstr "Обернути на 180°"
 
-msgid "Rotate 90° anticlockwise"
+msgid "Rotate 90° counterclockwise"
 msgstr "Обернути на 90° проти годинникової стрілки"
 
 msgid "Flip horizontally"
@@ -996,7 +996,7 @@ msgstr "Бібліотека"
 msgid "Search the library's covers"
 msgstr "Пошук серед обкладинок бібліотеки"
 
-msgid "Invert image colours"
+msgid "Invert image colors"
 msgstr "Інвертування кольорів зображення"
 
 msgid "Add bookmark"
@@ -1304,7 +1304,7 @@ msgstr "Розділ"
 msgid "Appearance"
 msgstr "Вигляд"
 
-msgid "Behaviour"
+msgid "Behavior"
 msgstr "Поведінка"
 
 msgid "Display"
@@ -1335,16 +1335,16 @@ msgstr ""
 msgid "Background"
 msgstr "Тло"
 
-msgid "Use this colour as background:"
+msgid "Use this color as background:"
 msgstr "Вживати цей колір як тло:"
 
-msgid "Always use this selected colour as the background colour."
+msgid "Always use this selected color as the background color."
 msgstr "Завжди використовувати обраний колір, як колір тла."
 
-msgid "Use dynamic background colour"
+msgid "Use dynamic background color"
 msgstr "Вживати динамічний колір тла"
 
-msgid "Automatically pick a background colour that fits the viewed image."
+msgid "Automatically pick a background color that fits the viewed image."
 msgstr ""
 "Автоматично обирати колір тла, який підходить до зображення, що "
 "відображається."
@@ -1353,20 +1353,20 @@ msgid "Use checkered background for transparent images"
 msgstr "Вживати шахове тло для прозорих зображень"
 
 msgid ""
-"Use a grey checkered background for transparent images. If this preference "
+"Use a gray checkered background for transparent images. If this preference "
 "is unset, the background is plain white instead."
 msgstr ""
 "Використовувати сірий клітчастий фон для прозорих зображень. Якщо цей "
 "параметр не встановленно, для тла буде використовуватися білий колір."
 
-msgid "Use this colour as the thumbnail background:"
+msgid "Use this color as the thumbnail background:"
 msgstr "Вживати цей колір як тло мініатюр:"
 
-msgid "Always use this selected colour as the thumbnail background colour."
+msgid "Always use this selected color as the thumbnail background color."
 msgstr "Завжди вживати вибраний колір як колір тла мініатюр."
 
 msgid ""
-"Automatically use the colour that fits the viewed image for the thumbnail "
+"Automatically use the color that fits the viewed image for the thumbnail "
 "background."
 msgstr ""
 "Автоматично вживати для тла мініатюр колір, що пасує до переглядуваного "
@@ -1471,7 +1471,7 @@ msgstr "Зменшувати сторінки без втрат під час з
 
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
-"and each JPEG page with optimised tables, where that is smaller and keeps "
+"and each JPEG page with optimized tables, where that is smaller and keeps "
 "every pixel. Some other comic readers cannot show WebP."
 msgstr ""
 "Записувати кожну сторінку PNG або GIF архіву, який зберігає MComix, як WebP "
@@ -1775,10 +1775,10 @@ msgstr "Режим анімації:"
 msgid "Scaling quality:"
 msgstr "Режим масштабування:"
 
-msgid "Colour profiles"
+msgid "Color profiles"
 msgstr "Колірні профілі"
 
-msgid "Screen colour profile:"
+msgid "Screen color profile:"
 msgstr "Колірний профіль екрана:"
 
 msgid "No such file: the pages are not converted."
@@ -2110,8 +2110,8 @@ msgid "Absolute colorimetric"
 msgstr "Абсолютне колориметричне"
 
 msgid ""
-"How colours the screen cannot show are brought within its range, when a "
-"screen colour profile is set. Perceptual keeps the colours in proportion; "
+"How colors the screen cannot show are brought within its range, when a "
+"screen color profile is set. Perceptual keeps the colors in proportion; "
 "relative colorimetric keeps those the screen can show exact."
 msgstr ""
 "Як кольори, яких екран не може показати, приводяться до його діапазону, коли "
@@ -2797,7 +2797,7 @@ msgstr "Обернути на 90° _за годинниковою стрілко
 msgid "Rotate _180°"
 msgstr "_Обернути на 180°"
 
-msgid "Rotat_e 90° anticlockwise"
+msgid "Rotat_e 90° counterclockwise"
 msgstr "Обернути на 90° п_роти годинникової стрілки"
 
 msgid "Fli_p horizontally"
@@ -2947,7 +2947,7 @@ msgid "Rotate 90° _clockwise"
 msgstr "Обернути на 90° за _годинниковою стрілкою"
 
 msgctxt "auto-rotate, when width exceeds height"
-msgid "Rotate 90° _anticlockwise"
+msgid "Rot_ate 90° counterclockwise"
 msgstr "Обернути на 90° _проти годинникової стрілки"
 
 msgid "_About MComix"
@@ -3092,7 +3092,7 @@ msgstr[2] "Зменшити сторінки %d книжок?"
 
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimised without loss. Some other comic "
+"lossless WebP and every JPEG page optimized without loss. Some other comic "
 "readers cannot show WebP pages."
 msgstr ""
 "Кожна книжка записується заново: кожна сторінка PNG або GIF, яка так менша, "
@@ -3908,6 +3908,112 @@ msgstr "_Урахувати"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Знаходити нові книжки при першому показі бібліотеки"
 
+#~ msgid ""
+#~ "Draw the histogram on a logarithmic scale, where colours few pixels have "
+#~ "still show."
+#~ msgstr ""
+#~ "Малювати гістограму в логарифмічній шкалі, де видно й кольори небагатьох "
+#~ "пікселів."
+
+#~ msgid ""
+#~ "Automatically adjust contrast (both lightness and darkness), separately "
+#~ "for each colour band."
+#~ msgstr ""
+#~ "Автоматично підлаштувати контраст (світлі та темні ділянки), окремо для "
+#~ "кожної колірної смуги."
+
+#~ msgid "_Invert image colours"
+#~ msgstr "_Інвертувати кольори зображення"
+
+#~ msgid "Invert (negate) image colours."
+#~ msgstr "Інвертує (обертає) кольори зображення."
+
+#~ msgid "Rotate 90° anticlockwise"
+#~ msgstr "Обернути на 90° проти годинникової стрілки"
+
+#~ msgid "Invert image colours"
+#~ msgstr "Інвертування кольорів зображення"
+
+#~ msgid "Behaviour"
+#~ msgstr "Поведінка"
+
+#~ msgid "Use this colour as background:"
+#~ msgstr "Вживати цей колір як тло:"
+
+#~ msgid "Always use this selected colour as the background colour."
+#~ msgstr "Завжди використовувати обраний колір, як колір тла."
+
+#~ msgid "Use dynamic background colour"
+#~ msgstr "Вживати динамічний колір тла"
+
+#~ msgid "Automatically pick a background colour that fits the viewed image."
+#~ msgstr ""
+#~ "Автоматично обирати колір тла, який підходить до зображення, що "
+#~ "відображається."
+
+#~ msgid ""
+#~ "Use a grey checkered background for transparent images. If this "
+#~ "preference is unset, the background is plain white instead."
+#~ msgstr ""
+#~ "Використовувати сірий клітчастий фон для прозорих зображень. Якщо цей "
+#~ "параметр не встановленно, для тла буде використовуватися білий колір."
+
+#~ msgid "Use this colour as the thumbnail background:"
+#~ msgstr "Вживати цей колір як тло мініатюр:"
+
+#~ msgid "Always use this selected colour as the thumbnail background colour."
+#~ msgstr "Завжди вживати вибраний колір як колір тла мініатюр."
+
+#~ msgid ""
+#~ "Automatically use the colour that fits the viewed image for the thumbnail "
+#~ "background."
+#~ msgstr ""
+#~ "Автоматично вживати для тла мініатюр колір, що пасує до переглядуваного "
+#~ "зображення."
+
+#~ msgid ""
+#~ "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
+#~ "and each JPEG page with optimised tables, where that is smaller and keeps "
+#~ "every pixel. Some other comic readers cannot show WebP."
+#~ msgstr ""
+#~ "Записувати кожну сторінку PNG або GIF архіву, який зберігає MComix, як "
+#~ "WebP без втрат, а кожну сторінку JPEG — з оптимізованими таблицями, якщо "
+#~ "так вона менша і зберігає кожен піксель. Деякі інші програми для читання "
+#~ "коміксів не вміють показувати WebP."
+
+#~ msgid "Colour profiles"
+#~ msgstr "Колірні профілі"
+
+#~ msgid "Screen colour profile:"
+#~ msgstr "Колірний профіль екрана:"
+
+#~ msgid ""
+#~ "How colours the screen cannot show are brought within its range, when a "
+#~ "screen colour profile is set. Perceptual keeps the colours in proportion; "
+#~ "relative colorimetric keeps those the screen can show exact."
+#~ msgstr ""
+#~ "Як кольори, яких екран не може показати, приводяться до його діапазону, "
+#~ "коли задано колірний профіль екрана. Придатне для сприйняття зберігає "
+#~ "співвідношення кольорів; відносне колориметричне точно зберігає ті, які "
+#~ "екран може показати."
+
+#~ msgid "Rotat_e 90° anticlockwise"
+#~ msgstr "Обернути на 90° п_роти годинникової стрілки"
+
+#~ msgctxt "auto-rotate, when width exceeds height"
+#~ msgid "Rotate 90° _anticlockwise"
+#~ msgstr "Обернути на 90° _проти годинникової стрілки"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimised without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "Кожна книжка записується заново: кожна сторінка PNG або GIF, яка так "
+#~ "менша, — як WebP без втрат, а кожна сторінка JPEG оптимізується без "
+#~ "втрат. Деякі інші програми для читання коміксів не вміють показувати "
+#~ "сторінки WebP."
+
 #~ msgid "Automatically hide all toolbars in fullscreen"
 #~ msgstr "Автоматично ховати всі панелі в повноекранному режимі"
 
@@ -4314,12 +4420,6 @@ msgstr "_Знаходити нові книжки при першому пока
 #~ msgstr ""
 #~ "Очищає всі відповіді у вікнах, про які ви вирішили більше не питати."
 
-#~ msgid "_Invert image colors"
-#~ msgstr "_Інвертувати кольори зображення"
-
-#~ msgid "Invert (negate) image colors."
-#~ msgstr "Інвертує (обертає) кольори зображення."
-
 #~ msgid "Show the pages as they are, without enhancement."
 #~ msgstr "Показати сторінки такими, як вони є, без покращень."
 
@@ -4328,9 +4428,6 @@ msgstr "_Знаходити нові книжки при першому пока
 
 #~ msgid "Save the selected values as default for future files."
 #~ msgstr "Зберегти вибрані значення як типові для наступних файлів."
-
-#~ msgid "Invert image colors"
-#~ msgstr "Інвертування кольорів зображення"
 
 #~ msgid "_Create"
 #~ msgstr "_Створити"

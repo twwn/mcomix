@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:48+0100\n"
+"POT-Creation-Date: 2026-12-21 10:18+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -339,7 +339,7 @@ msgid "_Logarithmic scale"
 msgstr "_Логарифмическая шкала"
 
 msgid ""
-"Draw the histogram on a logarithmic scale, where colours few pixels have "
+"Draw the histogram on a logarithmic scale, where colors few pixels have "
 "still show."
 msgstr ""
 "Рисовать гистограмму в логарифмической шкале, где видны и цвета немногих "
@@ -373,19 +373,17 @@ msgstr "_Гамма:"
 msgid "_Automatically adjust contrast"
 msgstr "Ав_томатически подстроить контрастность"
 
-#
-# File: src/enhance.py, line: 128
 msgid ""
 "Automatically adjust contrast (both lightness and darkness), separately for "
-"each colour band."
+"each color band."
 msgstr ""
 "Автоматически подстраивать контрастность (светлые и темные участки), "
 "отдельно для каждой цветовой полосы."
 
-msgid "_Invert image colours"
+msgid "_Invert image colors"
 msgstr "_Инвертировать цвета изображения"
 
-msgid "Invert (negate) image colours."
+msgid "Invert (negate) image colors."
 msgstr "Инвертирует (обращает) цвета изображения."
 
 msgid "R_eset"
@@ -980,7 +978,7 @@ msgstr "Повернуть на 90 градусов по _часовой стр�
 msgid "Rotate 180°"
 msgstr "П_овернуть на 180 градусов"
 
-msgid "Rotate 90° anticlockwise"
+msgid "Rotate 90° counterclockwise"
 msgstr "Повернуть на 90 градусов _против часовой стрелки"
 
 #
@@ -1198,7 +1196,7 @@ msgstr "Библиотека"
 msgid "Search the library's covers"
 msgstr "Поиск по обложкам библиотеки"
 
-msgid "Invert image colours"
+msgid "Invert image colors"
 msgstr "Инвертировать цвета изображения"
 
 #
@@ -1545,9 +1543,7 @@ msgstr "Глава"
 msgid "Appearance"
 msgstr "Внешний вид"
 
-#
-# File: src/preferences.py, line: 237
-msgid "Behaviour"
+msgid "Behavior"
 msgstr "Поведение"
 
 #
@@ -1582,24 +1578,16 @@ msgstr ""
 msgid "Background"
 msgstr "Фон"
 
-#
-# File: src/preferences.py, line: 95
-msgid "Use this colour as background:"
+msgid "Use this color as background:"
 msgstr "Использовать этот цвет в качестве фона:"
 
-#
-# File: src/preferences.py, line: 97
-msgid "Always use this selected colour as the background colour."
+msgid "Always use this selected color as the background color."
 msgstr "Всегда использовать выбранный цвет в качестве фона."
 
-#
-# File: src/preferences.py, line: 102
-msgid "Use dynamic background colour"
+msgid "Use dynamic background color"
 msgstr "Использовать динамический фоновый цвет"
 
-#
-# File: src/preferences.py, line: 106
-msgid "Automatically pick a background colour that fits the viewed image."
+msgid "Automatically pick a background color that fits the viewed image."
 msgstr ""
 "Автоматически подбирать цвет фона, который подходит к показываемому "
 "изображению."
@@ -1609,29 +1597,21 @@ msgstr ""
 msgid "Use checkered background for transparent images"
 msgstr "Использовать клетчатый фон для прозрачных изображений."
 
-#
-# File: src/preferences.py, line: 159
 msgid ""
-"Use a grey checkered background for transparent images. If this preference "
+"Use a gray checkered background for transparent images. If this preference "
 "is unset, the background is plain white instead."
 msgstr ""
 "Использовать серый клетчатый фон для прозрачных изображений. Если это опция "
 "отключена, в качестве фона будет использоваться сплошной белый цвет."
 
-#
-# File: src/preferences.py, line: 95
-msgid "Use this colour as the thumbnail background:"
+msgid "Use this color as the thumbnail background:"
 msgstr "Использовать этот цвет как фон для миниатюр:"
 
-#
-# File: src/preferences.py, line: 97
-msgid "Always use this selected colour as the thumbnail background colour."
+msgid "Always use this selected color as the thumbnail background color."
 msgstr "Всегда использовать выбранный цвет, как цвет фона для миниатюр."
 
-#
-# File: src/preferences.py, line: 106
 msgid ""
-"Automatically use the colour that fits the viewed image for the thumbnail "
+"Automatically use the color that fits the viewed image for the thumbnail "
 "background."
 msgstr ""
 "Автоматически подбирать цвет фона миниатюр, который подходит к показываемому "
@@ -1744,7 +1724,7 @@ msgstr "Уменьшать страницы без потерь при сохр�
 
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
-"and each JPEG page with optimised tables, where that is smaller and keeps "
+"and each JPEG page with optimized tables, where that is smaller and keeps "
 "every pixel. Some other comic readers cannot show WebP."
 msgstr ""
 "Записывать каждую страницу PNG или GIF архива, сохраняемого MComix, как WebP "
@@ -2057,10 +2037,10 @@ msgstr "Режим анимации:"
 msgid "Scaling quality:"
 msgstr "Режим масштабирования:"
 
-msgid "Colour profiles"
+msgid "Color profiles"
 msgstr "Цветовые профили"
 
-msgid "Screen colour profile:"
+msgid "Screen color profile:"
 msgstr "Цветовой профиль экрана:"
 
 msgid "No such file: the pages are not converted."
@@ -2415,8 +2395,8 @@ msgid "Absolute colorimetric"
 msgstr "Абсолютная колориметрическая"
 
 msgid ""
-"How colours the screen cannot show are brought within its range, when a "
-"screen colour profile is set. Perceptual keeps the colours in proportion; "
+"How colors the screen cannot show are brought within its range, when a "
+"screen color profile is set. Perceptual keeps the colors in proportion; "
 "relative colorimetric keeps those the screen can show exact."
 msgstr ""
 "Как цвета, которые экран не может показать, приводятся в его диапазон, когда "
@@ -3202,7 +3182,7 @@ msgstr "Повернуть на 90 градусов по _часовой стр�
 msgid "Rotate _180°"
 msgstr "П_овернуть на 180 градусов"
 
-msgid "Rotat_e 90° anticlockwise"
+msgid "Rotat_e 90° counterclockwise"
 msgstr "Повернуть на 90 градусов _против часовой стрелки"
 
 #
@@ -3401,7 +3381,7 @@ msgid "Rotate 90° _clockwise"
 msgstr "Повернуть на 90 градусов по часовой _стрелке"
 
 msgctxt "auto-rotate, when width exceeds height"
-msgid "Rotate 90° _anticlockwise"
+msgid "Rot_ate 90° counterclockwise"
 msgstr "Повернуть на 90 _градусов против часовой стрелки"
 
 #
@@ -3554,7 +3534,7 @@ msgstr[2] "Уменьшить страницы %d книг?"
 
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimised without loss. Some other comic "
+"lossless WebP and every JPEG page optimized without loss. Some other comic "
 "readers cannot show WebP pages."
 msgstr ""
 "Каждая книга записывается заново: каждая страница PNG или GIF, которая так "
@@ -4435,6 +4415,132 @@ msgstr "_Включить"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Находить новые книги при первом показе библиотеки"
 
+#~ msgid ""
+#~ "Draw the histogram on a logarithmic scale, where colours few pixels have "
+#~ "still show."
+#~ msgstr ""
+#~ "Рисовать гистограмму в логарифмической шкале, где видны и цвета немногих "
+#~ "пикселей."
+
+#
+# File: src/enhance.py, line: 128
+#~ msgid ""
+#~ "Automatically adjust contrast (both lightness and darkness), separately "
+#~ "for each colour band."
+#~ msgstr ""
+#~ "Автоматически подстраивать контрастность (светлые и темные участки), "
+#~ "отдельно для каждой цветовой полосы."
+
+#~ msgid "_Invert image colours"
+#~ msgstr "_Инвертировать цвета изображения"
+
+#~ msgid "Invert (negate) image colours."
+#~ msgstr "Инвертирует (обращает) цвета изображения."
+
+#~ msgid "Rotate 90° anticlockwise"
+#~ msgstr "Повернуть на 90 градусов _против часовой стрелки"
+
+#~ msgid "Invert image colours"
+#~ msgstr "Инвертировать цвета изображения"
+
+#
+# File: src/preferences.py, line: 237
+#~ msgid "Behaviour"
+#~ msgstr "Поведение"
+
+#
+# File: src/preferences.py, line: 95
+#~ msgid "Use this colour as background:"
+#~ msgstr "Использовать этот цвет в качестве фона:"
+
+#
+# File: src/preferences.py, line: 97
+#~ msgid "Always use this selected colour as the background colour."
+#~ msgstr "Всегда использовать выбранный цвет в качестве фона."
+
+#
+# File: src/preferences.py, line: 102
+#~ msgid "Use dynamic background colour"
+#~ msgstr "Использовать динамический фоновый цвет"
+
+#
+# File: src/preferences.py, line: 106
+#~ msgid "Automatically pick a background colour that fits the viewed image."
+#~ msgstr ""
+#~ "Автоматически подбирать цвет фона, который подходит к показываемому "
+#~ "изображению."
+
+#
+# File: src/preferences.py, line: 159
+#~ msgid ""
+#~ "Use a grey checkered background for transparent images. If this "
+#~ "preference is unset, the background is plain white instead."
+#~ msgstr ""
+#~ "Использовать серый клетчатый фон для прозрачных изображений. Если это "
+#~ "опция отключена, в качестве фона будет использоваться сплошной белый цвет."
+
+#
+# File: src/preferences.py, line: 95
+#~ msgid "Use this colour as the thumbnail background:"
+#~ msgstr "Использовать этот цвет как фон для миниатюр:"
+
+#
+# File: src/preferences.py, line: 97
+#~ msgid "Always use this selected colour as the thumbnail background colour."
+#~ msgstr "Всегда использовать выбранный цвет, как цвет фона для миниатюр."
+
+#
+# File: src/preferences.py, line: 106
+#~ msgid ""
+#~ "Automatically use the colour that fits the viewed image for the thumbnail "
+#~ "background."
+#~ msgstr ""
+#~ "Автоматически подбирать цвет фона миниатюр, который подходит к "
+#~ "показываемому изображению."
+
+#~ msgid ""
+#~ "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
+#~ "and each JPEG page with optimised tables, where that is smaller and keeps "
+#~ "every pixel. Some other comic readers cannot show WebP."
+#~ msgstr ""
+#~ "Записывать каждую страницу PNG или GIF архива, сохраняемого MComix, как "
+#~ "WebP без потерь, а каждую страницу JPEG — с оптимизированными таблицами, "
+#~ "если так она меньше и сохраняет каждый пиксель. Некоторые другие "
+#~ "программы для чтения комиксов не умеют показывать WebP."
+
+#~ msgid "Colour profiles"
+#~ msgstr "Цветовые профили"
+
+#~ msgid "Screen colour profile:"
+#~ msgstr "Цветовой профиль экрана:"
+
+#~ msgid ""
+#~ "How colours the screen cannot show are brought within its range, when a "
+#~ "screen colour profile is set. Perceptual keeps the colours in proportion; "
+#~ "relative colorimetric keeps those the screen can show exact."
+#~ msgstr ""
+#~ "Как цвета, которые экран не может показать, приводятся в его диапазон, "
+#~ "когда задан цветовой профиль экрана. Воспринимаемая сохраняет соотношение "
+#~ "цветов; относительная колориметрическая точно сохраняет те, которые экран "
+#~ "может показать."
+
+#~ msgid "Rotat_e 90° anticlockwise"
+#~ msgstr "Повернуть на 90 градусов _против часовой стрелки"
+
+#~ msgctxt "auto-rotate, when width exceeds height"
+#~ msgid "Rotate 90° _anticlockwise"
+#~ msgstr "Повернуть на 90 _градусов против часовой стрелки"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimised without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "Каждая книга записывается заново: каждая страница PNG или GIF, которая "
+#~ "так меньше, — как WebP без потерь, а каждая страница JPEG оптимизируется "
+#~ "без потерь. Некоторые другие программы для чтения комиксов не умеют "
+#~ "показывать страницы WebP."
+
 #
 # File: src/preferences.py, line: 273
 #~ msgid "Automatically hide all toolbars in fullscreen"
@@ -4887,12 +4993,6 @@ msgstr "_Находить новые книги при первом показе
 #~ msgstr ""
 #~ "Очищает все ответы в диалогах, которые вы решили больше не показывать."
 
-#~ msgid "_Invert image colors"
-#~ msgstr "_Инвертировать цвета изображения"
-
-#~ msgid "Invert (negate) image colors."
-#~ msgstr "Инвертирует (обращает) цвета изображения."
-
 #~ msgid "Show the pages as they are, without enhancement."
 #~ msgstr "Показать страницы как есть, без улучшений."
 
@@ -4903,9 +5003,6 @@ msgstr "_Находить новые книги при первом показе
 #~ msgstr ""
 #~ "Сохранить выбранные значения как значения по умолчанию для следующих "
 #~ "файлов."
-
-#~ msgid "Invert image colors"
-#~ msgstr "Инвертировать цвета изображения"
 
 #~ msgid "_Create"
 #~ msgstr "_Создать"

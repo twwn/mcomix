@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:48+0100\n"
+"POT-Creation-Date: 2026-12-21 10:18+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -286,7 +286,7 @@ msgid "_Logarithmic scale"
 msgstr "対数目盛(_L)"
 
 msgid ""
-"Draw the histogram on a logarithmic scale, where colours few pixels have "
+"Draw the histogram on a logarithmic scale, where colors few pixels have "
 "still show."
 msgstr "ヒストグラムを対数目盛で描きます。ピクセル数の少ない色も見えます。"
 
@@ -310,13 +310,13 @@ msgstr "コントラストを自動調節する(_A)"
 
 msgid ""
 "Automatically adjust contrast (both lightness and darkness), separately for "
-"each colour band."
+"each color band."
 msgstr "各々のカラーバンド毎にコントラスト（明度と暗度）を自動調節します。"
 
-msgid "_Invert image colours"
+msgid "_Invert image colors"
 msgstr "画像の色を反転(_I)"
 
-msgid "Invert (negate) image colours."
+msgid "Invert (negate) image colors."
 msgstr "画像の色を反転（ネガ）します。"
 
 msgid "R_eset"
@@ -809,7 +809,7 @@ msgstr "右回りに90度回転"
 msgid "Rotate 180°"
 msgstr "180度回転"
 
-msgid "Rotate 90° anticlockwise"
+msgid "Rotate 90° counterclockwise"
 msgstr "左回りに90度回転"
 
 msgid "Flip horizontally"
@@ -974,7 +974,7 @@ msgstr "ライブラリー"
 msgid "Search the library's covers"
 msgstr "ライブラリーのカバーを検索"
 
-msgid "Invert image colours"
+msgid "Invert image colors"
 msgstr "画像の色を反転"
 
 msgid "Add bookmark"
@@ -1283,7 +1283,7 @@ msgstr "章"
 msgid "Appearance"
 msgstr "外観"
 
-msgid "Behaviour"
+msgid "Behavior"
 msgstr "挙動"
 
 msgid "Display"
@@ -1314,36 +1314,36 @@ msgstr ""
 msgid "Background"
 msgstr "背景"
 
-msgid "Use this colour as background:"
+msgid "Use this color as background:"
 msgstr "この色を背景に用いる:"
 
-msgid "Always use this selected colour as the background colour."
+msgid "Always use this selected color as the background color."
 msgstr "選択された色を常に背景色に用います。"
 
-msgid "Use dynamic background colour"
+msgid "Use dynamic background color"
 msgstr "背景色を自動選択する"
 
-msgid "Automatically pick a background colour that fits the viewed image."
+msgid "Automatically pick a background color that fits the viewed image."
 msgstr "画像に合う背景色を自動選択します。"
 
 msgid "Use checkered background for transparent images"
 msgstr "透過画像の背景に格子模様を用いる"
 
 msgid ""
-"Use a grey checkered background for transparent images. If this preference "
+"Use a gray checkered background for transparent images. If this preference "
 "is unset, the background is plain white instead."
 msgstr ""
 "透過画像の背景にグレーの格子模様を使用します。もし、この項目が設定されていな"
 "い場合は、代わりの背景は単色の白色となります。"
 
-msgid "Use this colour as the thumbnail background:"
+msgid "Use this color as the thumbnail background:"
 msgstr "この色をサムネイルの背景に用いる:"
 
-msgid "Always use this selected colour as the thumbnail background colour."
+msgid "Always use this selected color as the thumbnail background color."
 msgstr "選択された色を常にサムネイルの背景色に用います。"
 
 msgid ""
-"Automatically use the colour that fits the viewed image for the thumbnail "
+"Automatically use the color that fits the viewed image for the thumbnail "
 "background."
 msgstr "閲覧している画像のサムネイルの背景に合う色を自動的に用います。"
 
@@ -1444,7 +1444,7 @@ msgstr "アーカイブの保存時にページを劣化なしで縮小"
 
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
-"and each JPEG page with optimised tables, where that is smaller and keeps "
+"and each JPEG page with optimized tables, where that is smaller and keeps "
 "every pixel. Some other comic readers cannot show WebP."
 msgstr ""
 "MComix が保存するアーカイブの各 PNG・GIF ページを可逆 WebP で、各 JPEG ページ"
@@ -1744,10 +1744,10 @@ msgstr "アニメーションのモード:"
 msgid "Scaling quality:"
 msgstr "スケーリングモード:"
 
-msgid "Colour profiles"
+msgid "Color profiles"
 msgstr "カラープロファイル"
 
-msgid "Screen colour profile:"
+msgid "Screen color profile:"
 msgstr "画面のカラープロファイル:"
 
 msgid "No such file: the pages are not converted."
@@ -2078,8 +2078,8 @@ msgid "Absolute colorimetric"
 msgstr "絶対的な色域を維持"
 
 msgid ""
-"How colours the screen cannot show are brought within its range, when a "
-"screen colour profile is set. Perceptual keeps the colours in proportion; "
+"How colors the screen cannot show are brought within its range, when a "
+"screen color profile is set. Perceptual keeps the colors in proportion; "
 "relative colorimetric keeps those the screen can show exact."
 msgstr ""
 "画面のカラープロファイルが設定されているとき、画面で表示できない色をどのよう"
@@ -2752,7 +2752,7 @@ msgstr "右回りに90度回転(_R)"
 msgid "Rotate _180°"
 msgstr "180度回転(_G)"
 
-msgid "Rotat_e 90° anticlockwise"
+msgid "Rotat_e 90° counterclockwise"
 msgstr "左回りに90度回転(_E)"
 
 msgid "Fli_p horizontally"
@@ -2902,7 +2902,7 @@ msgid "Rotate 90° _clockwise"
 msgstr "右回りに90度回転(_C)"
 
 msgctxt "auto-rotate, when width exceeds height"
-msgid "Rotate 90° _anticlockwise"
+msgid "Rot_ate 90° counterclockwise"
 msgstr "左回りに90度回転(_A)"
 
 msgid "_About MComix"
@@ -3042,7 +3042,7 @@ msgstr[0] "%d 冊の本のページを縮小しますか?"
 
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimised without loss. Some other comic "
+"lossless WebP and every JPEG page optimized without loss. Some other comic "
 "readers cannot show WebP pages."
 msgstr ""
 "各本を書き直します。小さくなる PNG・GIF ページは可逆 WebP に、JPEG ページは劣"
@@ -3805,6 +3805,101 @@ msgstr "含める(_I)"
 msgid "_Look for new books when the library is first shown"
 msgstr "ライブラリーを初めて表示したとき新しい本を探す(_L)"
 
+#~ msgid ""
+#~ "Draw the histogram on a logarithmic scale, where colours few pixels have "
+#~ "still show."
+#~ msgstr "ヒストグラムを対数目盛で描きます。ピクセル数の少ない色も見えます。"
+
+#~ msgid ""
+#~ "Automatically adjust contrast (both lightness and darkness), separately "
+#~ "for each colour band."
+#~ msgstr "各々のカラーバンド毎にコントラスト（明度と暗度）を自動調節します。"
+
+#~ msgid "_Invert image colours"
+#~ msgstr "画像の色を反転(_I)"
+
+#~ msgid "Invert (negate) image colours."
+#~ msgstr "画像の色を反転（ネガ）します。"
+
+#~ msgid "Rotate 90° anticlockwise"
+#~ msgstr "左回りに90度回転"
+
+#~ msgid "Invert image colours"
+#~ msgstr "画像の色を反転"
+
+#~ msgid "Behaviour"
+#~ msgstr "挙動"
+
+#~ msgid "Use this colour as background:"
+#~ msgstr "この色を背景に用いる:"
+
+#~ msgid "Always use this selected colour as the background colour."
+#~ msgstr "選択された色を常に背景色に用います。"
+
+#~ msgid "Use dynamic background colour"
+#~ msgstr "背景色を自動選択する"
+
+#~ msgid "Automatically pick a background colour that fits the viewed image."
+#~ msgstr "画像に合う背景色を自動選択します。"
+
+#~ msgid ""
+#~ "Use a grey checkered background for transparent images. If this "
+#~ "preference is unset, the background is plain white instead."
+#~ msgstr ""
+#~ "透過画像の背景にグレーの格子模様を使用します。もし、この項目が設定されてい"
+#~ "ない場合は、代わりの背景は単色の白色となります。"
+
+#~ msgid "Use this colour as the thumbnail background:"
+#~ msgstr "この色をサムネイルの背景に用いる:"
+
+#~ msgid "Always use this selected colour as the thumbnail background colour."
+#~ msgstr "選択された色を常にサムネイルの背景色に用います。"
+
+#~ msgid ""
+#~ "Automatically use the colour that fits the viewed image for the thumbnail "
+#~ "background."
+#~ msgstr "閲覧している画像のサムネイルの背景に合う色を自動的に用います。"
+
+#~ msgid ""
+#~ "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
+#~ "and each JPEG page with optimised tables, where that is smaller and keeps "
+#~ "every pixel. Some other comic readers cannot show WebP."
+#~ msgstr ""
+#~ "MComix が保存するアーカイブの各 PNG・GIF ページを可逆 WebP で、各 JPEG "
+#~ "ページを最適化したテーブルで書き込みます。小さくなり、すべてのピクセルが保"
+#~ "たれる場合に限ります。WebP を表示できないコミックリーダーもあります。"
+
+#~ msgid "Colour profiles"
+#~ msgstr "カラープロファイル"
+
+#~ msgid "Screen colour profile:"
+#~ msgstr "画面のカラープロファイル:"
+
+#~ msgid ""
+#~ "How colours the screen cannot show are brought within its range, when a "
+#~ "screen colour profile is set. Perceptual keeps the colours in proportion; "
+#~ "relative colorimetric keeps those the screen can show exact."
+#~ msgstr ""
+#~ "画面のカラープロファイルが設定されているとき、画面で表示できない色をどのよ"
+#~ "うに範囲内に収めるか。知覚的は色の比率を保ち、相対的な色域を維持は画面で表"
+#~ "示できる色を正確に保ちます。"
+
+#~ msgid "Rotat_e 90° anticlockwise"
+#~ msgstr "左回りに90度回転(_E)"
+
+#~ msgctxt "auto-rotate, when width exceeds height"
+#~ msgid "Rotate 90° _anticlockwise"
+#~ msgstr "左回りに90度回転(_A)"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimised without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "各本を書き直します。小さくなる PNG・GIF ページは可逆 WebP に、JPEG ページ"
+#~ "は劣化なしで最適化されます。WebP ページを表示できないコミックリーダーもあ"
+#~ "ります。"
+
 #~ msgid "Automatically hide all toolbars in fullscreen"
 #~ msgstr "全画面表示時に自動的に全てのツールバーを隠す"
 
@@ -4212,12 +4307,6 @@ msgstr "ライブラリーを初めて表示したとき新しい本を探す(_L
 #~ msgstr ""
 #~ "以前に再度聞かれないようにしたダイアログ選択のすべてをクリアします。"
 
-#~ msgid "_Invert image colors"
-#~ msgstr "画像の色を反転(_I)"
-
-#~ msgid "Invert (negate) image colors."
-#~ msgstr "画像の色を反転（ネガ）します。"
-
 #~ msgid "Show the pages as they are, without enhancement."
 #~ msgstr "ページを補正せずにそのまま表示します。"
 
@@ -4226,9 +4315,6 @@ msgstr "ライブラリーを初めて表示したとき新しい本を探す(_L
 
 #~ msgid "Save the selected values as default for future files."
 #~ msgstr "将来のファイルのデフォルトとして選択された値を保存します。"
-
-#~ msgid "Invert image colors"
-#~ msgstr "画像の色を反転"
 
 #~ msgid "_Create"
 #~ msgstr "作成(_E)"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:48+0100\n"
+"POT-Creation-Date: 2026-12-21 10:18+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -316,7 +316,7 @@ msgid "_Logarithmic scale"
 msgstr "_Logaritmische schaal"
 
 msgid ""
-"Draw the histogram on a logarithmic scale, where colours few pixels have "
+"Draw the histogram on a logarithmic scale, where colors few pixels have "
 "still show."
 msgstr ""
 "Het histogram op een logaritmische schaal tekenen, waarop kleuren met weinig "
@@ -349,19 +349,17 @@ msgstr "_Gamma:"
 msgid "_Automatically adjust contrast"
 msgstr "Contrast _automatisch aanpassen"
 
-#
-# File: src/enhance.py, line: 128
 msgid ""
 "Automatically adjust contrast (both lightness and darkness), separately for "
-"each colour band."
+"each color band."
 msgstr ""
 "Past het contrast (zowel licht als donker) automatisch aan, apart voor elk "
 "kleurkanaal."
 
-msgid "_Invert image colours"
+msgid "_Invert image colors"
 msgstr "Afbeeldings_kleuren omkeren"
 
-msgid "Invert (negate) image colours."
+msgid "Invert (negate) image colors."
 msgstr "Keert de kleuren van de afbeelding om."
 
 msgid "R_eset"
@@ -931,7 +929,7 @@ msgstr "90° met de klok mee draaien"
 msgid "Rotate 180°"
 msgstr "180° draaien"
 
-msgid "Rotate 90° anticlockwise"
+msgid "Rotate 90° counterclockwise"
 msgstr "90° tegen de klok in draaien"
 
 #
@@ -1148,7 +1146,7 @@ msgstr "Bibliotheek"
 msgid "Search the library's covers"
 msgstr "Zoeken in de omslagen van de bibliotheek"
 
-msgid "Invert image colours"
+msgid "Invert image colors"
 msgstr "Afbeeldingskleuren omkeren"
 
 #
@@ -1477,9 +1475,7 @@ msgstr "Hoofdstuk"
 msgid "Appearance"
 msgstr "Uiterlijk"
 
-#
-# File: src/preferences.py, line: 237
-msgid "Behaviour"
+msgid "Behavior"
 msgstr "Gedrag"
 
 #
@@ -1515,48 +1511,38 @@ msgstr ""
 msgid "Background"
 msgstr "Achtergrond"
 
-msgid "Use this colour as background:"
+msgid "Use this color as background:"
 msgstr "Deze kleur als achtergrond gebruiken:"
 
-#
-# File: src/preferences.py, line: 97
-msgid "Always use this selected colour as the background colour."
+msgid "Always use this selected color as the background color."
 msgstr "Gebruik altijd de gekozen kleur als achtergrondkleur."
 
-#
-msgid "Use dynamic background colour"
+msgid "Use dynamic background color"
 msgstr "Dynamische achtergrondkleur gebruiken"
 
-#
-# File: src/preferences.py, line: 106
-msgid "Automatically pick a background colour that fits the viewed image."
+msgid "Automatically pick a background color that fits the viewed image."
 msgstr ""
 "Kies automatisch een achtergrondkleur die bij de getoonde afbeelding past."
 
 msgid "Use checkered background for transparent images"
 msgstr "Geblokte achtergrond voor transparante afbeeldingen"
 
-#
-# File: src/preferences.py, line: 159
 msgid ""
-"Use a grey checkered background for transparent images. If this preference "
+"Use a gray checkered background for transparent images. If this preference "
 "is unset, the background is plain white instead."
 msgstr ""
 "Gebruik een grijs geblokte achtergrond voor transparante afbeeldingen. Staat "
 "deze voorkeur uit, dan is de achtergrond effen wit."
 
-#
-msgid "Use this colour as the thumbnail background:"
+msgid "Use this color as the thumbnail background:"
 msgstr "Deze kleur als achtergrond van de voorbeelden gebruiken:"
 
-#
-msgid "Always use this selected colour as the thumbnail background colour."
+msgid "Always use this selected color as the thumbnail background color."
 msgstr ""
 "Gebruik altijd de gekozen kleur als achtergrondkleur van de voorbeelden."
 
-#
 msgid ""
-"Automatically use the colour that fits the viewed image for the thumbnail "
+"Automatically use the color that fits the viewed image for the thumbnail "
 "background."
 msgstr ""
 "Gebruik voor de achtergrond van de voorbeelden automatisch de kleur die bij "
@@ -1667,7 +1653,7 @@ msgstr "Pagina's verliesloos verkleinen bij het opslaan van een archief"
 
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
-"and each JPEG page with optimised tables, where that is smaller and keeps "
+"and each JPEG page with optimized tables, where that is smaller and keeps "
 "every pixel. Some other comic readers cannot show WebP."
 msgstr ""
 "Elke PNG- of GIF-pagina van een archief dat MComix opslaat als verliesloze "
@@ -1979,10 +1965,10 @@ msgstr "Animatiemodus:"
 msgid "Scaling quality:"
 msgstr "Schaalmethode:"
 
-msgid "Colour profiles"
+msgid "Color profiles"
 msgstr "Kleurprofielen"
 
-msgid "Screen colour profile:"
+msgid "Screen color profile:"
 msgstr "Kleurprofiel van het scherm:"
 
 msgid "No such file: the pages are not converted."
@@ -2337,8 +2323,8 @@ msgid "Absolute colorimetric"
 msgstr "Absoluut colorimetrisch"
 
 msgid ""
-"How colours the screen cannot show are brought within its range, when a "
-"screen colour profile is set. Perceptual keeps the colours in proportion; "
+"How colors the screen cannot show are brought within its range, when a "
+"screen color profile is set. Perceptual keeps the colors in proportion; "
 "relative colorimetric keeps those the screen can show exact."
 msgstr ""
 "Hoe kleuren die het scherm niet kan tonen binnen zijn bereik worden "
@@ -3116,7 +3102,7 @@ msgstr "_Roteer 90 graden MKM"
 msgid "Rotate _180°"
 msgstr "R_oteer 180 graden"
 
-msgid "Rotat_e 90° anticlockwise"
+msgid "Rotat_e 90° counterclockwise"
 msgstr "Rot_eer 90 graden TKI"
 
 #
@@ -3312,7 +3298,7 @@ msgid "Rotate 90° _clockwise"
 msgstr "Roteer 90 graden _MKM"
 
 msgctxt "auto-rotate, when width exceeds height"
-msgid "Rotate 90° _anticlockwise"
+msgid "Rot_ate 90° counterclockwise"
 msgstr "Roteer 90 graden _TKI"
 
 #
@@ -3463,7 +3449,7 @@ msgstr[1] "De pagina's van %d boeken verkleinen?"
 
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimised without loss. Some other comic "
+"lossless WebP and every JPEG page optimized without loss. Some other comic "
 "readers cannot show WebP pages."
 msgstr ""
 "Elk boek wordt opnieuw geschreven: elke PNG- of GIF-pagina die zo kleiner "
@@ -4309,6 +4295,126 @@ msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Nieuwe _boeken zoeken wanneer de bibliotheek voor het eerst wordt getoond"
 
+#~ msgid ""
+#~ "Draw the histogram on a logarithmic scale, where colours few pixels have "
+#~ "still show."
+#~ msgstr ""
+#~ "Het histogram op een logaritmische schaal tekenen, waarop kleuren met "
+#~ "weinig pixels zichtbaar blijven."
+
+#
+# File: src/enhance.py, line: 128
+#~ msgid ""
+#~ "Automatically adjust contrast (both lightness and darkness), separately "
+#~ "for each colour band."
+#~ msgstr ""
+#~ "Past het contrast (zowel licht als donker) automatisch aan, apart voor "
+#~ "elk kleurkanaal."
+
+#~ msgid "_Invert image colours"
+#~ msgstr "Afbeeldings_kleuren omkeren"
+
+#~ msgid "Invert (negate) image colours."
+#~ msgstr "Keert de kleuren van de afbeelding om."
+
+#~ msgid "Rotate 90° anticlockwise"
+#~ msgstr "90° tegen de klok in draaien"
+
+#~ msgid "Invert image colours"
+#~ msgstr "Afbeeldingskleuren omkeren"
+
+#
+# File: src/preferences.py, line: 237
+#~ msgid "Behaviour"
+#~ msgstr "Gedrag"
+
+#~ msgid "Use this colour as background:"
+#~ msgstr "Deze kleur als achtergrond gebruiken:"
+
+#
+# File: src/preferences.py, line: 97
+#~ msgid "Always use this selected colour as the background colour."
+#~ msgstr "Gebruik altijd de gekozen kleur als achtergrondkleur."
+
+#
+#~ msgid "Use dynamic background colour"
+#~ msgstr "Dynamische achtergrondkleur gebruiken"
+
+#
+# File: src/preferences.py, line: 106
+#~ msgid "Automatically pick a background colour that fits the viewed image."
+#~ msgstr ""
+#~ "Kies automatisch een achtergrondkleur die bij de getoonde afbeelding past."
+
+#
+# File: src/preferences.py, line: 159
+#~ msgid ""
+#~ "Use a grey checkered background for transparent images. If this "
+#~ "preference is unset, the background is plain white instead."
+#~ msgstr ""
+#~ "Gebruik een grijs geblokte achtergrond voor transparante afbeeldingen. "
+#~ "Staat deze voorkeur uit, dan is de achtergrond effen wit."
+
+#
+#~ msgid "Use this colour as the thumbnail background:"
+#~ msgstr "Deze kleur als achtergrond van de voorbeelden gebruiken:"
+
+#
+#~ msgid "Always use this selected colour as the thumbnail background colour."
+#~ msgstr ""
+#~ "Gebruik altijd de gekozen kleur als achtergrondkleur van de voorbeelden."
+
+#
+#~ msgid ""
+#~ "Automatically use the colour that fits the viewed image for the thumbnail "
+#~ "background."
+#~ msgstr ""
+#~ "Gebruik voor de achtergrond van de voorbeelden automatisch de kleur die "
+#~ "bij de getoonde afbeelding past."
+
+#~ msgid ""
+#~ "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
+#~ "and each JPEG page with optimised tables, where that is smaller and keeps "
+#~ "every pixel. Some other comic readers cannot show WebP."
+#~ msgstr ""
+#~ "Elke PNG- of GIF-pagina van een archief dat MComix opslaat als "
+#~ "verliesloze WebP schrijven, en elke JPEG-pagina met geoptimaliseerde "
+#~ "tabellen, waar dat kleiner is en elke pixel behoudt. Sommige andere "
+#~ "stripboeklezers kunnen geen WebP tonen."
+
+#~ msgid "Colour profiles"
+#~ msgstr "Kleurprofielen"
+
+#~ msgid "Screen colour profile:"
+#~ msgstr "Kleurprofiel van het scherm:"
+
+#~ msgid ""
+#~ "How colours the screen cannot show are brought within its range, when a "
+#~ "screen colour profile is set. Perceptual keeps the colours in proportion; "
+#~ "relative colorimetric keeps those the screen can show exact."
+#~ msgstr ""
+#~ "Hoe kleuren die het scherm niet kan tonen binnen zijn bereik worden "
+#~ "gebracht, als een kleurprofiel van het scherm is ingesteld. Perceptueel "
+#~ "houdt de kleuren in verhouding; relatief colorimetrisch houdt de kleuren "
+#~ "die het scherm kan tonen exact."
+
+#~ msgid "Rotat_e 90° anticlockwise"
+#~ msgstr "Rot_eer 90 graden TKI"
+
+#~ msgctxt "auto-rotate, when width exceeds height"
+#~ msgid "Rotate 90° _anticlockwise"
+#~ msgstr "Roteer 90 graden _TKI"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimised without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "Elk boek wordt opnieuw geschreven: elke PNG- of GIF-pagina die zo kleiner "
+#~ "wordt als verliesloze WebP, en elke JPEG-pagina verliesloos "
+#~ "geoptimaliseerd. Sommige andere stripboeklezers kunnen geen WebP-pagina's "
+#~ "tonen."
+
 #
 #~ msgid "Automatically hide all toolbars in fullscreen"
 #~ msgstr "Alle balken automatisch verbergen in volledig scherm"
@@ -4769,12 +4875,6 @@ msgstr ""
 #~ "Wist alle antwoorden in dialoogvensters waarvan u eerder hebt gekozen ze "
 #~ "niet meer te krijgen."
 
-#~ msgid "_Invert image colors"
-#~ msgstr "Afbeeldings_kleuren omkeren"
-
-#~ msgid "Invert (negate) image colors."
-#~ msgstr "Keert de kleuren van de afbeelding om."
-
 #~ msgid "Show the pages as they are, without enhancement."
 #~ msgstr "De pagina's tonen zoals ze zijn, zonder verbetering."
 
@@ -4783,9 +4883,6 @@ msgstr ""
 
 #~ msgid "Save the selected values as default for future files."
 #~ msgstr "Sla de gekozen waarden op als standaard voor volgende bestanden."
-
-#~ msgid "Invert image colors"
-#~ msgstr "Afbeeldingskleuren omkeren"
 
 #~ msgid "_Create"
 #~ msgstr "_Aanmaken"

@@ -216,7 +216,7 @@ class ManualTest(unittest.TestCase):
     QUOTED_MENU_ITEMS = ('Toolbar', 'Menubar', 'Statusbar', 'Scrollbars',
                          'Hide all', 'Stretch small images',
                          'Edit archive', 'Delete page', 'Undo',
-                         'Enhance image', 'Invert image colours',
+                         'Enhance image', 'Invert image colors',
                          'Keep transformation', 'Auto-rotate image')
 
     #: The labels of the dialogs the page describes, which live in the
@@ -230,7 +230,7 @@ class ManualTest(unittest.TestCase):
         edit_image_area: ('Remove pages',),
         edit_comment_area: ('Remove files',),
         enhance_panel: ('Automatically adjust contrast',
-                         'Invert image colours', 'Revert'),
+                         'Invert image colors', 'Revert'),
     }
 
     #: The preferences the page names, as the dialog labels them.

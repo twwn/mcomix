@@ -138,7 +138,7 @@ def offer(parent: Gtk.Window, books: Sequence[str],
             ngettext('Make the pages of %d book smaller?',
                      'Make the pages of %d books smaller?', count) % count,
             _('Each book is written again, with every PNG or GIF page that '
-              'is smaller as a lossless WebP and every JPEG page optimised '
+              'is smaller as a lossless WebP and every JPEG page optimized '
               'without loss. Some other comic readers cannot show WebP '
               'pages.'))
         do = _('_Make smaller')

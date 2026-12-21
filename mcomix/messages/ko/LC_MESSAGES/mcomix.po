@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:48+0100\n"
+"POT-Creation-Date: 2026-12-21 10:18+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -280,7 +280,7 @@ msgid "_Logarithmic scale"
 msgstr "로그 눈금(_L)"
 
 msgid ""
-"Draw the histogram on a logarithmic scale, where colours few pixels have "
+"Draw the histogram on a logarithmic scale, where colors few pixels have "
 "still show."
 msgstr "히스토그램을 로그 눈금으로 그려 픽셀 수가 적은 색도 보이게 합니다."
 
@@ -304,13 +304,13 @@ msgstr "자동으로 명암 조정(_A)"
 
 msgid ""
 "Automatically adjust contrast (both lightness and darkness), separately for "
-"each colour band."
+"each color band."
 msgstr "각 색 대역마다 따로 자동으로 명암 대비를 조정합니다."
 
-msgid "_Invert image colours"
+msgid "_Invert image colors"
 msgstr "이미지 색 반전(_I)"
 
-msgid "Invert (negate) image colours."
+msgid "Invert (negate) image colors."
 msgstr "이미지 색을 반전(음화)합니다."
 
 msgid "R_eset"
@@ -804,7 +804,7 @@ msgstr "시계방향 90도 회전"
 msgid "Rotate 180°"
 msgstr "180도 회전"
 
-msgid "Rotate 90° anticlockwise"
+msgid "Rotate 90° counterclockwise"
 msgstr "반시계방향 90도 회전"
 
 msgid "Flip horizontally"
@@ -969,7 +969,7 @@ msgstr "라이브러리"
 msgid "Search the library's covers"
 msgstr "라이브러리 커버 검색"
 
-msgid "Invert image colours"
+msgid "Invert image colors"
 msgstr "이미지 색 반전"
 
 msgid "Add bookmark"
@@ -1274,7 +1274,7 @@ msgstr "장"
 msgid "Appearance"
 msgstr "보기"
 
-msgid "Behaviour"
+msgid "Behavior"
 msgstr "일반"
 
 msgid "Display"
@@ -1305,36 +1305,36 @@ msgstr ""
 msgid "Background"
 msgstr "배경색"
 
-msgid "Use this colour as background:"
+msgid "Use this color as background:"
 msgstr "배경색:"
 
-msgid "Always use this selected colour as the background colour."
+msgid "Always use this selected color as the background color."
 msgstr "이 색을 항상 배경색으로 사용합니다."
 
-msgid "Use dynamic background colour"
+msgid "Use dynamic background color"
 msgstr "배경색을 자동으로 선택"
 
-msgid "Automatically pick a background colour that fits the viewed image."
+msgid "Automatically pick a background color that fits the viewed image."
 msgstr "자동으로 이미지에 맞는 배경색을 선택."
 
 msgid "Use checkered background for transparent images"
 msgstr "투명한 이미지에 체크무늬 이미지를 사용"
 
 msgid ""
-"Use a grey checkered background for transparent images. If this preference "
+"Use a gray checkered background for transparent images. If this preference "
 "is unset, the background is plain white instead."
 msgstr ""
 "투명한 이미지에 회색 체크무늬 이미지를 배경으로 사용합니다. \n"
 "설정되지 않을 경우 흰색을 배경으로 사용합니다."
 
-msgid "Use this colour as the thumbnail background:"
+msgid "Use this color as the thumbnail background:"
 msgstr "썸네일 배경으로 사용할 색:"
 
-msgid "Always use this selected colour as the thumbnail background colour."
+msgid "Always use this selected color as the thumbnail background color."
 msgstr "이 색을 항상 미리보기 배경색으로 사용합니다."
 
 msgid ""
-"Automatically use the colour that fits the viewed image for the thumbnail "
+"Automatically use the color that fits the viewed image for the thumbnail "
 "background."
 msgstr "자동으로 미리보기에 맞는 배경색을 선택."
 
@@ -1430,7 +1430,7 @@ msgstr "아카이브를 저장할 때 페이지를 손실 없이 줄이기"
 
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
-"and each JPEG page with optimised tables, where that is smaller and keeps "
+"and each JPEG page with optimized tables, where that is smaller and keeps "
 "every pixel. Some other comic readers cannot show WebP."
 msgstr ""
 "MComix가 저장하는 아카이브의 각 PNG 또는 GIF 페이지를 무손실 WebP로, 각 JPEG "
@@ -1728,10 +1728,10 @@ msgstr "애니메이션 모드:"
 msgid "Scaling quality:"
 msgstr "스케일링 모드:"
 
-msgid "Colour profiles"
+msgid "Color profiles"
 msgstr "색 프로필"
 
-msgid "Screen colour profile:"
+msgid "Screen color profile:"
 msgstr "화면 색상 프로파일:"
 
 msgid "No such file: the pages are not converted."
@@ -2063,8 +2063,8 @@ msgid "Absolute colorimetric"
 msgstr "절대 비색계"
 
 msgid ""
-"How colours the screen cannot show are brought within its range, when a "
-"screen colour profile is set. Perceptual keeps the colours in proportion; "
+"How colors the screen cannot show are brought within its range, when a "
+"screen color profile is set. Perceptual keeps the colors in proportion; "
 "relative colorimetric keeps those the screen can show exact."
 msgstr ""
 "화면 색상 프로파일이 설정되어 있을 때 화면이 표시할 수 없는 색을 범위 안으로 "
@@ -2725,7 +2725,7 @@ msgstr "우측으로 90도 회전(_R)"
 msgid "Rotate _180°"
 msgstr "180도 회전(_G)"
 
-msgid "Rotat_e 90° anticlockwise"
+msgid "Rotat_e 90° counterclockwise"
 msgstr "좌측으로 90도 회전(_E)"
 
 msgid "Fli_p horizontally"
@@ -2875,7 +2875,7 @@ msgid "Rotate 90° _clockwise"
 msgstr "우측으로 90도 회전(_C)"
 
 msgctxt "auto-rotate, when width exceeds height"
-msgid "Rotate 90° _anticlockwise"
+msgid "Rot_ate 90° counterclockwise"
 msgstr "좌측으로 90도 회전(_A)"
 
 msgid "_About MComix"
@@ -3015,7 +3015,7 @@ msgstr[0] "책 %d권의 페이지를 줄이시겠습니까?"
 
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimised without loss. Some other comic "
+"lossless WebP and every JPEG page optimized without loss. Some other comic "
 "readers cannot show WebP pages."
 msgstr ""
 "각 책을 다시 씁니다. 더 작아지는 PNG 또는 GIF 페이지는 무손실 WebP로, JPEG 페"
@@ -3770,6 +3770,101 @@ msgstr "포함(_I)"
 msgid "_Look for new books when the library is first shown"
 msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
 
+#~ msgid ""
+#~ "Draw the histogram on a logarithmic scale, where colours few pixels have "
+#~ "still show."
+#~ msgstr "히스토그램을 로그 눈금으로 그려 픽셀 수가 적은 색도 보이게 합니다."
+
+#~ msgid ""
+#~ "Automatically adjust contrast (both lightness and darkness), separately "
+#~ "for each colour band."
+#~ msgstr "각 색 대역마다 따로 자동으로 명암 대비를 조정합니다."
+
+#~ msgid "_Invert image colours"
+#~ msgstr "이미지 색 반전(_I)"
+
+#~ msgid "Invert (negate) image colours."
+#~ msgstr "이미지 색을 반전(음화)합니다."
+
+#~ msgid "Rotate 90° anticlockwise"
+#~ msgstr "반시계방향 90도 회전"
+
+#~ msgid "Invert image colours"
+#~ msgstr "이미지 색 반전"
+
+#~ msgid "Behaviour"
+#~ msgstr "일반"
+
+#~ msgid "Use this colour as background:"
+#~ msgstr "배경색:"
+
+#~ msgid "Always use this selected colour as the background colour."
+#~ msgstr "이 색을 항상 배경색으로 사용합니다."
+
+#~ msgid "Use dynamic background colour"
+#~ msgstr "배경색을 자동으로 선택"
+
+#~ msgid "Automatically pick a background colour that fits the viewed image."
+#~ msgstr "자동으로 이미지에 맞는 배경색을 선택."
+
+#~ msgid ""
+#~ "Use a grey checkered background for transparent images. If this "
+#~ "preference is unset, the background is plain white instead."
+#~ msgstr ""
+#~ "투명한 이미지에 회색 체크무늬 이미지를 배경으로 사용합니다. \n"
+#~ "설정되지 않을 경우 흰색을 배경으로 사용합니다."
+
+#~ msgid "Use this colour as the thumbnail background:"
+#~ msgstr "썸네일 배경으로 사용할 색:"
+
+#~ msgid "Always use this selected colour as the thumbnail background colour."
+#~ msgstr "이 색을 항상 미리보기 배경색으로 사용합니다."
+
+#~ msgid ""
+#~ "Automatically use the colour that fits the viewed image for the thumbnail "
+#~ "background."
+#~ msgstr "자동으로 미리보기에 맞는 배경색을 선택."
+
+#~ msgid ""
+#~ "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
+#~ "and each JPEG page with optimised tables, where that is smaller and keeps "
+#~ "every pixel. Some other comic readers cannot show WebP."
+#~ msgstr ""
+#~ "MComix가 저장하는 아카이브의 각 PNG 또는 GIF 페이지를 무손실 WebP로, 각 "
+#~ "JPEG 페이지를 최적화된 테이블로 씁니다. 더 작아지고 모든 픽셀이 유지될 때"
+#~ "만입니다. 일부 다른 만화 뷰어는 WebP를 표시하지 못합니다."
+
+#~ msgid "Colour profiles"
+#~ msgstr "색 프로필"
+
+#~ msgid "Screen colour profile:"
+#~ msgstr "화면 색상 프로파일:"
+
+#~ msgid ""
+#~ "How colours the screen cannot show are brought within its range, when a "
+#~ "screen colour profile is set. Perceptual keeps the colours in proportion; "
+#~ "relative colorimetric keeps those the screen can show exact."
+#~ msgstr ""
+#~ "화면 색상 프로파일이 설정되어 있을 때 화면이 표시할 수 없는 색을 범위 안으"
+#~ "로 가져오는 방식입니다. 지각적은 색의 비율을 유지하고, 상대 비색계는 화면"
+#~ "이 표시할 수 있는 색을 정확히 유지합니다."
+
+#~ msgid "Rotat_e 90° anticlockwise"
+#~ msgstr "좌측으로 90도 회전(_E)"
+
+#~ msgctxt "auto-rotate, when width exceeds height"
+#~ msgid "Rotate 90° _anticlockwise"
+#~ msgstr "좌측으로 90도 회전(_A)"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimised without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "각 책을 다시 씁니다. 더 작아지는 PNG 또는 GIF 페이지는 무손실 WebP로, "
+#~ "JPEG 페이지는 손실 없이 최적화됩니다. 일부 다른 만화 뷰어는 WebP 페이지를 "
+#~ "표시하지 못합니다."
+
 #~ msgid "Automatically hide all toolbars in fullscreen"
 #~ msgstr "전체화면 상태에서 도구모음 숨김"
 
@@ -4167,12 +4262,6 @@ msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
 #~ "again."
 #~ msgstr "다이얼로그에서 선택한 것을 모두 취소합니다. 다시 묻지 않습니다."
 
-#~ msgid "_Invert image colors"
-#~ msgstr "이미지 색 반전(_I)"
-
-#~ msgid "Invert (negate) image colors."
-#~ msgstr "이미지 색을 반전(음화)합니다."
-
 #~ msgid "Show the pages as they are, without enhancement."
 #~ msgstr "보정 없이 페이지를 그대로 표시합니다."
 
@@ -4181,9 +4270,6 @@ msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
 
 #~ msgid "Save the selected values as default for future files."
 #~ msgstr "앞으로를 위해 선택한 값을 기본값으로 저장."
-
-#~ msgid "Invert image colors"
-#~ msgstr "이미지 색 반전"
 
 #~ msgid "_Create"
 #~ msgstr "만들기(_N)"

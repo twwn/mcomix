@@ -148,7 +148,7 @@ class _PreferencesDialog(Dialog):
 
         page_inits = (
             (_('Appearance'), self._init_appearance_tab),
-            (_('Behaviour'), self._init_behaviour_tab),
+            (_('Behavior'), self._init_behaviour_tab),
             (_('Navigation'), self._init_navigation_tab),
             (_('Display'), self._init_display_tab),
             (_('Advanced'), self._init_advanced_tab),
@@ -196,11 +196,11 @@ class _PreferencesDialog(Dialog):
         page.new_section(_('Background'))
 
         fixed_bg_button, dynamic_bg_button = self._create_binary_pref_radio_buttons(
-            _('Use this colour as background:'),
-            _('Always use this selected colour as the background colour.'),
-            _('Use dynamic background colour'),
+            _('Use this color as background:'),
+            _('Always use this selected color as the background color.'),
+            _('Use dynamic background color'),
             'smart bg',
-            _('Automatically pick a background colour that fits the viewed image.'))
+            _('Automatically pick a background color that fits the viewed image.'))
         bg_colour = self._create_color_button('bg colour')
         _applies_while(fixed_bg_button, 'active', fixed_bg_button.get_active,
                        bg_colour)
@@ -210,16 +210,16 @@ class _PreferencesDialog(Dialog):
         page.add_row(self._create_pref_check_button(
             _('Use checkered background for transparent images'),
             'checkered bg for transparent images',
-            _('Use a grey checkered background for transparent images. If this preference is unset, the background is plain white instead.')))
+            _('Use a gray checkered background for transparent images. If this preference is unset, the background is plain white instead.')))
 
         page.new_section(_('Thumbnails'))
 
         thumb_fixed_bg_button, thumb_dynamic_bg_button = self._create_binary_pref_radio_buttons(
-            _('Use this colour as the thumbnail background:'),
-            _('Always use this selected colour as the thumbnail background colour.'),
-            _('Use dynamic background colour'),
+            _('Use this color as the thumbnail background:'),
+            _('Always use this selected color as the thumbnail background color.'),
+            _('Use dynamic background color'),
             'smart thumb bg',
-            _('Automatically use the colour that fits the viewed image for the thumbnail background.'))
+            _('Automatically use the color that fits the viewed image for the thumbnail background.'))
         thumb_bg_colour = self._create_color_button('thumb bg colour')
         _applies_while(thumb_fixed_bg_button, 'active',
                        thumb_fixed_bg_button.get_active, thumb_bg_colour)
@@ -313,7 +313,7 @@ class _PreferencesDialog(Dialog):
         page.add_row(self._create_pref_check_button(
             _('Make pages smaller without loss when saving an archive'),
             'png pages as webp when saving',
-            _('Write each PNG or GIF page of an archive MComix saves as a lossless WebP, and each JPEG page with optimised tables, where that is smaller and keeps every pixel. Some other comic readers cannot show WebP.')))
+            _('Write each PNG or GIF page of an archive MComix saves as a lossless WebP, and each JPEG page with optimized tables, where that is smaller and keeps every pixel. Some other comic readers cannot show WebP.')))
 
         page.add_row(self._create_pref_check_button(
             _('Keep the original dates when saving an archive'),
@@ -557,9 +557,9 @@ class _PreferencesDialog(Dialog):
                      self._create_scaling_quality_combobox())
 
         profile = self._create_screen_profile_entry()
-        profiles = Gtk.FileFilter(name=_('Colour profiles'))
+        profiles = Gtk.FileFilter(name=_('Color profiles'))
         file_dialogs.add_extensions(profiles, ('icc', 'icm'))
-        page.add_row(Gtk.Label(label=_('Screen colour profile:')),
+        page.add_row(Gtk.Label(label=_('Screen color profile:')),
                      self._path_row(
                          profile, file_dialogs.OPEN, os.path.isfile,
                          _('No such file: the pages are not converted.'),
@@ -1081,7 +1081,7 @@ class _PreferencesDialog(Dialog):
 
         box = self._create_combobox(items, prefs['rendering intent'], changed)
         box.set_tooltip_text(
-            _('How colours the screen cannot show are brought within its range, when a screen colour profile is set. Perceptual keeps the colours in proportion; relative colorimetric keeps those the screen can show exact.'))
+            _('How colors the screen cannot show are brought within its range, when a screen color profile is set. Perceptual keeps the colors in proportion; relative colorimetric keeps those the screen can show exact.'))
         return box
 
     def _create_animation_mode_combobox(self) -> "widgets.Chooser[int]":

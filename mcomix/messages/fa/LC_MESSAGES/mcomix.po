@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:48+0100\n"
+"POT-Creation-Date: 2026-12-21 10:18+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -317,7 +317,7 @@ msgid "_Logarithmic scale"
 msgstr "مقیاس _لگاریتمی"
 
 msgid ""
-"Draw the histogram on a logarithmic scale, where colours few pixels have "
+"Draw the histogram on a logarithmic scale, where colors few pixels have "
 "still show."
 msgstr ""
 "رسم بافت‌نگار در مقیاس لگاریتمی، که رنگ‌های با پیکسل‌های اندک هم دیده شوند."
@@ -349,19 +349,17 @@ msgstr "گ_اما:"
 msgid "_Automatically adjust contrast"
 msgstr "تنظیم _خودکار کنتراست"
 
-#
-# File: src/enhance.py, line: 128
 msgid ""
 "Automatically adjust contrast (both lightness and darkness), separately for "
-"each colour band."
+"each color band."
 msgstr ""
 "کنتراست (هم روشنی و هم تیرگی) را برای هر باند رنگی جداگانه به‌طور خودکار "
 "تنظیم می‌کند."
 
-msgid "_Invert image colours"
+msgid "_Invert image colors"
 msgstr "_وارونه کردن رنگ‌های تصویر"
 
-msgid "Invert (negate) image colours."
+msgid "Invert (negate) image colors."
 msgstr "رنگ‌های تصویر را وارونه می‌کند."
 
 msgid "R_eset"
@@ -927,7 +925,7 @@ msgstr "چرخش ۹۰ درجه ساعت‌گرد"
 msgid "Rotate 180°"
 msgstr "چرخش ۱۸۰ درجه"
 
-msgid "Rotate 90° anticlockwise"
+msgid "Rotate 90° counterclockwise"
 msgstr "چرخش ۹۰ درجه پادساعت‌گرد"
 
 #
@@ -1144,7 +1142,7 @@ msgstr "کتاب‌خانه"
 msgid "Search the library's covers"
 msgstr "جست‌وجو در جلدهای کتاب‌خانه"
 
-msgid "Invert image colours"
+msgid "Invert image colors"
 msgstr "وارونه کردن رنگ‌های تصویر"
 
 #
@@ -1468,9 +1466,7 @@ msgstr "فصل"
 msgid "Appearance"
 msgstr "ظاهر"
 
-#
-# File: src/preferences.py, line: 237
-msgid "Behaviour"
+msgid "Behavior"
 msgstr "رفتار"
 
 #
@@ -1505,47 +1501,37 @@ msgstr ""
 msgid "Background"
 msgstr "پس‌زمینه"
 
-msgid "Use this colour as background:"
+msgid "Use this color as background:"
 msgstr "این رنگ به عنوان پس‌زمینه به کار رود:"
 
-#
-# File: src/preferences.py, line: 97
-msgid "Always use this selected colour as the background colour."
+msgid "Always use this selected color as the background color."
 msgstr "همیشه رنگ برگزیده را به عنوان رنگ پس‌زمینه به کار ببر."
 
-#
-msgid "Use dynamic background colour"
+msgid "Use dynamic background color"
 msgstr "استفاده از رنگ پس‌زمینهٔ پویا"
 
-#
-# File: src/preferences.py, line: 106
-msgid "Automatically pick a background colour that fits the viewed image."
+msgid "Automatically pick a background color that fits the viewed image."
 msgstr ""
 "رنگ پس‌زمینه‌ای را که با تصویر نمایش‌داده‌شده هماهنگ است به‌طور خودکار برمی‌گزیند."
 
 msgid "Use checkered background for transparent images"
 msgstr "استفاده از پس‌زمینهٔ شطرنجی برای تصاویر شفاف"
 
-#
-# File: src/preferences.py, line: 159
 msgid ""
-"Use a grey checkered background for transparent images. If this preference "
+"Use a gray checkered background for transparent images. If this preference "
 "is unset, the background is plain white instead."
 msgstr ""
 "برای تصاویر شفاف پس‌زمینهٔ شطرنجی خاکستری به کار می‌برد. اگر این ترجیح خاموش "
 "باشد، پس‌زمینه سفید ساده خواهد بود."
 
-#
-msgid "Use this colour as the thumbnail background:"
+msgid "Use this color as the thumbnail background:"
 msgstr "این رنگ به عنوان پس‌زمینهٔ مسطوره‌ها به کار رود:"
 
-#
-msgid "Always use this selected colour as the thumbnail background colour."
+msgid "Always use this selected color as the thumbnail background color."
 msgstr "همیشه رنگ برگزیده را به عنوان رنگ پس‌زمینهٔ مسطوره‌ها به کار ببر."
 
-#
 msgid ""
-"Automatically use the colour that fits the viewed image for the thumbnail "
+"Automatically use the color that fits the viewed image for the thumbnail "
 "background."
 msgstr ""
 "برای پس‌زمینهٔ مسطوره‌ها به‌طور خودکار رنگی را به کار می‌برد که با تصویر "
@@ -1651,7 +1637,7 @@ msgstr "کوچک‌کردن صفحه‌ها بدون افت هنگام ذخیر�
 
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
-"and each JPEG page with optimised tables, where that is smaller and keeps "
+"and each JPEG page with optimized tables, where that is smaller and keeps "
 "every pixel. Some other comic readers cannot show WebP."
 msgstr ""
 "هر صفحهٔ PNG یا GIF بایگانی‌ای که MComix ذخیره می‌کند به‌صورت WebP بدون افت، و "
@@ -1948,10 +1934,10 @@ msgstr "حالت پویانمایی:"
 msgid "Scaling quality:"
 msgstr "حالت مقیاس‌بندی:"
 
-msgid "Colour profiles"
+msgid "Color profiles"
 msgstr "نمایه‌های رنگ"
 
-msgid "Screen colour profile:"
+msgid "Screen color profile:"
 msgstr "نمایهٔ رنگی صفحه‌نمایش:"
 
 msgid "No such file: the pages are not converted."
@@ -2299,8 +2285,8 @@ msgid "Absolute colorimetric"
 msgstr "سنجش رنگ مطلق"
 
 msgid ""
-"How colours the screen cannot show are brought within its range, when a "
-"screen colour profile is set. Perceptual keeps the colours in proportion; "
+"How colors the screen cannot show are brought within its range, when a "
+"screen color profile is set. Perceptual keeps the colors in proportion; "
 "relative colorimetric keeps those the screen can show exact."
 msgstr ""
 "رنگ‌هایی که صفحه‌نمایش نمی‌تواند نشان دهد چگونه به محدودهٔ آن آورده شوند، وقتی "
@@ -3063,7 +3049,7 @@ msgstr "_چرخاندن ۹۰ درجه‌ای در جهت ساعت"
 msgid "Rotate _180°"
 msgstr "چرخاندن ۱۸۰ در_جه‌ای"
 
-msgid "Rotat_e 90° anticlockwise"
+msgid "Rotat_e 90° counterclockwise"
 msgstr "چرخان_دن ۹۰ درجه‌ای در خلاف جهت ساعت"
 
 #
@@ -3258,7 +3244,7 @@ msgid "Rotate 90° _clockwise"
 msgstr "چرخاندن ۹۰ درجه‌ای در جهت _ساعت"
 
 msgctxt "auto-rotate, when width exceeds height"
-msgid "Rotate 90° _anticlockwise"
+msgid "Rot_ate 90° counterclockwise"
 msgstr "چرخاندن ۹۰ درجه‌ای در _خلاف جهت ساعت"
 
 #
@@ -3408,7 +3394,7 @@ msgstr[1] "صفحه‌های %d کتاب کوچک شود؟"
 
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimised without loss. Some other comic "
+"lossless WebP and every JPEG page optimized without loss. Some other comic "
 "readers cannot show WebP pages."
 msgstr ""
 "هر کتاب دوباره نوشته می‌شود: هر صفحهٔ PNG یا GIF که کوچک‌تر شود به‌صورت WebP "
@@ -4231,6 +4217,123 @@ msgstr "شامل _کردن"
 msgid "_Look for new books when the library is first shown"
 msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نمایش کتاب‌خانه"
 
+#~ msgid ""
+#~ "Draw the histogram on a logarithmic scale, where colours few pixels have "
+#~ "still show."
+#~ msgstr ""
+#~ "رسم بافت‌نگار در مقیاس لگاریتمی، که رنگ‌های با پیکسل‌های اندک هم دیده شوند."
+
+#
+# File: src/enhance.py, line: 128
+#~ msgid ""
+#~ "Automatically adjust contrast (both lightness and darkness), separately "
+#~ "for each colour band."
+#~ msgstr ""
+#~ "کنتراست (هم روشنی و هم تیرگی) را برای هر باند رنگی جداگانه به‌طور خودکار "
+#~ "تنظیم می‌کند."
+
+#~ msgid "_Invert image colours"
+#~ msgstr "_وارونه کردن رنگ‌های تصویر"
+
+#~ msgid "Invert (negate) image colours."
+#~ msgstr "رنگ‌های تصویر را وارونه می‌کند."
+
+#~ msgid "Rotate 90° anticlockwise"
+#~ msgstr "چرخش ۹۰ درجه پادساعت‌گرد"
+
+#~ msgid "Invert image colours"
+#~ msgstr "وارونه کردن رنگ‌های تصویر"
+
+#
+# File: src/preferences.py, line: 237
+#~ msgid "Behaviour"
+#~ msgstr "رفتار"
+
+#~ msgid "Use this colour as background:"
+#~ msgstr "این رنگ به عنوان پس‌زمینه به کار رود:"
+
+#
+# File: src/preferences.py, line: 97
+#~ msgid "Always use this selected colour as the background colour."
+#~ msgstr "همیشه رنگ برگزیده را به عنوان رنگ پس‌زمینه به کار ببر."
+
+#
+#~ msgid "Use dynamic background colour"
+#~ msgstr "استفاده از رنگ پس‌زمینهٔ پویا"
+
+#
+# File: src/preferences.py, line: 106
+#~ msgid "Automatically pick a background colour that fits the viewed image."
+#~ msgstr ""
+#~ "رنگ پس‌زمینه‌ای را که با تصویر نمایش‌داده‌شده هماهنگ است به‌طور خودکار "
+#~ "برمی‌گزیند."
+
+#
+# File: src/preferences.py, line: 159
+#~ msgid ""
+#~ "Use a grey checkered background for transparent images. If this "
+#~ "preference is unset, the background is plain white instead."
+#~ msgstr ""
+#~ "برای تصاویر شفاف پس‌زمینهٔ شطرنجی خاکستری به کار می‌برد. اگر این ترجیح خاموش "
+#~ "باشد، پس‌زمینه سفید ساده خواهد بود."
+
+#
+#~ msgid "Use this colour as the thumbnail background:"
+#~ msgstr "این رنگ به عنوان پس‌زمینهٔ مسطوره‌ها به کار رود:"
+
+#
+#~ msgid "Always use this selected colour as the thumbnail background colour."
+#~ msgstr "همیشه رنگ برگزیده را به عنوان رنگ پس‌زمینهٔ مسطوره‌ها به کار ببر."
+
+#
+#~ msgid ""
+#~ "Automatically use the colour that fits the viewed image for the thumbnail "
+#~ "background."
+#~ msgstr ""
+#~ "برای پس‌زمینهٔ مسطوره‌ها به‌طور خودکار رنگی را به کار می‌برد که با تصویر "
+#~ "نمایش‌داده‌شده هماهنگ است."
+
+#~ msgid ""
+#~ "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
+#~ "and each JPEG page with optimised tables, where that is smaller and keeps "
+#~ "every pixel. Some other comic readers cannot show WebP."
+#~ msgstr ""
+#~ "هر صفحهٔ PNG یا GIF بایگانی‌ای که MComix ذخیره می‌کند به‌صورت WebP بدون افت، "
+#~ "و هر صفحهٔ JPEG با جدول‌های بهینه نوشته شود، هر جا که کوچک‌تر شود و همهٔ "
+#~ "پیکسل‌ها بمانند. برخی دیگر از نمایشگرهای کمیک WebP را نشان نمی‌دهند."
+
+#~ msgid "Colour profiles"
+#~ msgstr "نمایه‌های رنگ"
+
+#~ msgid "Screen colour profile:"
+#~ msgstr "نمایهٔ رنگی صفحه‌نمایش:"
+
+#~ msgid ""
+#~ "How colours the screen cannot show are brought within its range, when a "
+#~ "screen colour profile is set. Perceptual keeps the colours in proportion; "
+#~ "relative colorimetric keeps those the screen can show exact."
+#~ msgstr ""
+#~ "رنگ‌هایی که صفحه‌نمایش نمی‌تواند نشان دهد چگونه به محدودهٔ آن آورده شوند، "
+#~ "وقتی نمایهٔ رنگی صفحه‌نمایش تنظیم شده است. ادراکی تناسب رنگ‌ها را نگه "
+#~ "می‌دارد؛ سنجش رنگ نسبی رنگ‌هایی را که صفحه‌نمایش می‌تواند نشان دهد دقیق نگه "
+#~ "می‌دارد."
+
+#~ msgid "Rotat_e 90° anticlockwise"
+#~ msgstr "چرخان_دن ۹۰ درجه‌ای در خلاف جهت ساعت"
+
+#~ msgctxt "auto-rotate, when width exceeds height"
+#~ msgid "Rotate 90° _anticlockwise"
+#~ msgstr "چرخاندن ۹۰ درجه‌ای در _خلاف جهت ساعت"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimised without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "هر کتاب دوباره نوشته می‌شود: هر صفحهٔ PNG یا GIF که کوچک‌تر شود به‌صورت WebP "
+#~ "بدون افت، و هر صفحهٔ JPEG بهینه‌شده بدون افت. برخی دیگر از نمایشگرهای کمیک "
+#~ "صفحه‌های WebP را نشان نمی‌دهند."
+
 #
 #~ msgid "Automatically hide all toolbars in fullscreen"
 #~ msgstr "نهفتن خودکار همهٔ نوارها در تمام‌صفحه"
@@ -4671,12 +4774,6 @@ msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نما�
 #~ msgstr ""
 #~ "همهٔ پاسخ‌های محاوره‌هایی را که پیش‌تر خواسته‌اید دیگر پرسیده نشوند پاک می‌کند."
 
-#~ msgid "_Invert image colors"
-#~ msgstr "_وارونه کردن رنگ‌های تصویر"
-
-#~ msgid "Invert (negate) image colors."
-#~ msgstr "رنگ‌های تصویر را وارونه می‌کند."
-
 #~ msgid "Show the pages as they are, without enhancement."
 #~ msgstr "نمایش صفحه‌ها همان‌طور که هستند، بدون بهبود."
 
@@ -4685,9 +4782,6 @@ msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نما�
 
 #~ msgid "Save the selected values as default for future files."
 #~ msgstr "ذخیرهٔ مقادیر انتخاب‌شده به عنوان پیش‌فرض برای پرونده‌های بعدی."
-
-#~ msgid "Invert image colors"
-#~ msgstr "وارونه کردن رنگ‌های تصویر"
 
 #~ msgid "_Create"
 #~ msgstr "ای_جاد"

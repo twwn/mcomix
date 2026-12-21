@@ -1,6 +1,6 @@
 # Preferences
 
-F12 or CTRL+comma opens the dialog. Six tabs: Appearance, Behaviour, Navigation, Display, Advanced, and Shortcuts, the keybinding editor ([Keyboard and mouse](shortcuts.md#changing-keys)).
+F12 or CTRL+comma opens the dialog. Six tabs: Appearance, Behavior, Navigation, Display, Advanced, and Shortcuts, the keybinding editor ([Keyboard and mouse](shortcuts.md#changing-keys)).
 
 - A preference that does nothing while another is off is greyed, such as the click zones while left clicks turn no page.
 - A path that leads nowhere is marked with a warning sign in its field. "~" is the home folder.
@@ -16,10 +16,10 @@ Option | Explanation
 Language (needs restart) | "Auto-detect (default)" follows the system.
 Theme | "Follow the system", "Light", "Dark", or "Pitch black", dark with black backgrounds, for OLED screens. The library's covers are shown on the scheme's ground.
 Hide the pointer after (in seconds) | Once the mouse rests over the page in fullscreen; in a window it stays. The Leave fullscreen button goes with it. 2 by default; 0 keeps both.
-Use this colour as background | The colour behind the page.
-Use dynamic background colour | A colour taken from the page's edges instead: a page with a white border is shown on white. The default, for the page and for the thumbnails.
+Use this color as background | The colour behind the page.
+Use dynamic background color | A colour taken from the page's edges instead: a page with a white border is shown on white. The default, for the page and for the thumbnails.
 Use checkered background for transparent images | A grey checkerboard behind transparent parts, instead of white.
-Use this colour as the thumbnail background | The colour behind the sidebar's thumbnails.
+Use this color as the thumbnail background | The colour behind the sidebar's thumbnails.
 Show page numbers on thumbnails |
 Thumbnail size (in pixels) | 80 by default.
 Thumbnail border width (in pixels) | The frame round the sidebar's thumbnails and the library's covers. 1 by default; 0 draws none.
@@ -28,7 +28,7 @@ Automatically hide all bars in fullscreen | Menu bar, toolbar, status bar, thumb
 Page number in fullscreen | The pages on screen and their number, lower right: "Never" (the default), "Always", or "For a few seconds after a page turn".
 Show the time beside the page number | The hour and minute after the page number, for reading in fullscreen without the desktop's clock. Off by default.
 
-## Behaviour tab
+## Behavior tab
 
 What opens at start, and how books are remembered and saved.
 
@@ -96,7 +96,7 @@ Zoom steps to double the size | Steps of the zoom keys, of CTRL and the mouse wh
 Automatically rotate images according to their metadata | Such as an Exif orientation tag. Thumbnails, the file chooser's preview and library covers turn the same way. Thumbnails in the desktop's shared store stay upright, as other programs expect.
 Animation mode | "Normal" plays an animated image; "Never" shows its first frame. P pauses; ] and [ change the speed.
 Scaling quality | "Nearest (pixel art)", "Normal (fast)", "Bilinear", "Bicubic" or "Lanczos (slow)", the default. Slower means sharper. Lanczos keeps fine lines and draws no moiré from screentones.
-Screen colour profile | The screen's ICC profile, typed or chosen with the button beside it. Pages are converted into it from sRGB. Empty, the default, converts nothing.
+Screen color profile | The screen's ICC profile, typed or chosen with the button beside it. Pages are converted into it from sRGB. Empty, the default, converts nothing.
 Rendering intent | How colours the screen cannot show are fitted in: "Perceptual" (the default), "Relative colorimetric", "Saturation" or "Absolute colorimetric". Only with a screen colour profile.
 Lens size (in pixels) | The side of the square lens. 200 by default.
 Magnification factor | 2 by default.

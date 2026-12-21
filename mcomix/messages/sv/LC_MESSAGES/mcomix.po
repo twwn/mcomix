@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:48+0100\n"
+"POT-Creation-Date: 2026-12-21 10:18+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -333,7 +333,7 @@ msgid "_Logarithmic scale"
 msgstr "Loga_ritmisk skala"
 
 msgid ""
-"Draw the histogram on a logarithmic scale, where colours few pixels have "
+"Draw the histogram on a logarithmic scale, where colors few pixels have "
 "still show."
 msgstr ""
 "Rita histogrammet på en logaritmisk skala, där färger med få bildpunkter "
@@ -367,19 +367,17 @@ msgstr "_Gamma:"
 msgid "_Automatically adjust contrast"
 msgstr "Justera kontrast _automatiskt"
 
-#
-# File: src/enhance.py, line: 128
 msgid ""
 "Automatically adjust contrast (both lightness and darkness), separately for "
-"each colour band."
+"each color band."
 msgstr ""
 "Justera kontrast automatiskt (både ljushet och mörkhet), separat för varje "
 "färgkomponent."
 
-msgid "_Invert image colours"
+msgid "_Invert image colors"
 msgstr "_Invertera bildfärger"
 
-msgid "Invert (negate) image colours."
+msgid "Invert (negate) image colors."
 msgstr "Invertera (negera) bildfärgerna."
 
 msgid "R_eset"
@@ -967,7 +965,7 @@ msgstr "Rotera 90 grader medurs"
 msgid "Rotate 180°"
 msgstr "Rotera 180 grader"
 
-msgid "Rotate 90° anticlockwise"
+msgid "Rotate 90° counterclockwise"
 msgstr "Rotera 90 grader moturs"
 
 #
@@ -1185,7 +1183,7 @@ msgstr "Bibliotek"
 msgid "Search the library's covers"
 msgstr "Sök bland bibliotekets omslag"
 
-msgid "Invert image colours"
+msgid "Invert image colors"
 msgstr "Invertera bildfärger"
 
 #
@@ -1526,9 +1524,7 @@ msgstr "Kapitel"
 msgid "Appearance"
 msgstr "Utseende"
 
-#
-# File: src/preferences.py, line: 237
-msgid "Behaviour"
+msgid "Behavior"
 msgstr "Beteende"
 
 #
@@ -1563,24 +1559,16 @@ msgstr ""
 msgid "Background"
 msgstr "Bakgrundsfärg"
 
-#
-# File: src/preferences.py, line: 95
-msgid "Use this colour as background:"
+msgid "Use this color as background:"
 msgstr "Använd denna färg som bakgrund:"
 
-#
-# File: src/preferences.py, line: 97
-msgid "Always use this selected colour as the background colour."
+msgid "Always use this selected color as the background color."
 msgstr "Använd alltid denna valda färg som bakgrundsfärg."
 
-#
-# File: src/preferences.py, line: 102
-msgid "Use dynamic background colour"
+msgid "Use dynamic background color"
 msgstr "Använd dynamisk bakgrundsfärg"
 
-#
-# File: src/preferences.py, line: 106
-msgid "Automatically pick a background colour that fits the viewed image."
+msgid "Automatically pick a background color that fits the viewed image."
 msgstr "Välj automatiskt en bakgrundsfärg som passar den visade bilden."
 
 #
@@ -1588,29 +1576,21 @@ msgstr "Välj automatiskt en bakgrundsfärg som passar den visade bilden."
 msgid "Use checkered background for transparent images"
 msgstr "Använd rutig bakgrund för transparenta bilder"
 
-#
-# File: src/preferences.py, line: 159
 msgid ""
-"Use a grey checkered background for transparent images. If this preference "
+"Use a gray checkered background for transparent images. If this preference "
 "is unset, the background is plain white instead."
 msgstr ""
 "Använd en grårutig bakgrund till transparenta bilder. Om den här "
 "inställningen är avaktiverad så används en helvit bakgrund istället."
 
-#
-# File: src/preferences.py, line: 95
-msgid "Use this colour as the thumbnail background:"
+msgid "Use this color as the thumbnail background:"
 msgstr "Använd denna färg som bakgrund för miniatyrbilder:"
 
-#
-# File: src/preferences.py, line: 97
-msgid "Always use this selected colour as the thumbnail background colour."
+msgid "Always use this selected color as the thumbnail background color."
 msgstr "Använd alltid denna valda färg som bakgrundsfärg till miniatyrbilder."
 
-#
-# File: src/preferences.py, line: 106
 msgid ""
-"Automatically use the colour that fits the viewed image for the thumbnail "
+"Automatically use the color that fits the viewed image for the thumbnail "
 "background."
 msgstr ""
 "Välj automatiskt en bakgrundsfärg som passar den visade miniatyrbilden."
@@ -1723,7 +1703,7 @@ msgstr "Gör sidorna mindre utan förlust när ett arkiv sparas"
 
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
-"and each JPEG page with optimised tables, where that is smaller and keeps "
+"and each JPEG page with optimized tables, where that is smaller and keeps "
 "every pixel. Some other comic readers cannot show WebP."
 msgstr ""
 "Skriv varje PNG- eller GIF-sida i ett arkiv som MComix sparar som förlustfri "
@@ -2032,10 +2012,10 @@ msgstr "Animeringsläge:"
 msgid "Scaling quality:"
 msgstr "Skaleringsläge:"
 
-msgid "Colour profiles"
+msgid "Color profiles"
 msgstr "Färgprofiler"
 
-msgid "Screen colour profile:"
+msgid "Screen color profile:"
 msgstr "Skärmens färgprofil:"
 
 msgid "No such file: the pages are not converted."
@@ -2391,8 +2371,8 @@ msgid "Absolute colorimetric"
 msgstr "Absolut kolorimetri"
 
 msgid ""
-"How colours the screen cannot show are brought within its range, when a "
-"screen colour profile is set. Perceptual keeps the colours in proportion; "
+"How colors the screen cannot show are brought within its range, when a "
+"screen color profile is set. Perceptual keeps the colors in proportion; "
 "relative colorimetric keeps those the screen can show exact."
 msgstr ""
 "Hur färger som skärmen inte kan visa förs in i dess omfång, när en "
@@ -3166,7 +3146,7 @@ msgstr "_Rotera 90 grader medsols"
 msgid "Rotate _180°"
 msgstr "Rotera 180 _grader"
 
-msgid "Rotat_e 90° anticlockwise"
+msgid "Rotat_e 90° counterclockwise"
 msgstr "Rot_era 90 grader motsols"
 
 #
@@ -3365,7 +3345,7 @@ msgid "Rotate 90° _clockwise"
 msgstr "Rotera 90 grader _medsols"
 
 msgctxt "auto-rotate, when width exceeds height"
-msgid "Rotate 90° _anticlockwise"
+msgid "Rot_ate 90° counterclockwise"
 msgstr "Rotera 90 _grader motsols"
 
 #
@@ -3516,7 +3496,7 @@ msgstr[1] "Göra sidorna i %d böcker mindre?"
 
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimised without loss. Some other comic "
+"lossless WebP and every JPEG page optimized without loss. Some other comic "
 "readers cannot show WebP pages."
 msgstr ""
 "Varje bok skrivs om: varje PNG- eller GIF-sida som blir mindre så som "
@@ -4365,6 +4345,129 @@ msgstr "_Inkludera"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hitta nya böcker första gången biblioteket visas"
 
+#~ msgid ""
+#~ "Draw the histogram on a logarithmic scale, where colours few pixels have "
+#~ "still show."
+#~ msgstr ""
+#~ "Rita histogrammet på en logaritmisk skala, där färger med få bildpunkter "
+#~ "ändå syns."
+
+#
+# File: src/enhance.py, line: 128
+#~ msgid ""
+#~ "Automatically adjust contrast (both lightness and darkness), separately "
+#~ "for each colour band."
+#~ msgstr ""
+#~ "Justera kontrast automatiskt (både ljushet och mörkhet), separat för "
+#~ "varje färgkomponent."
+
+#~ msgid "_Invert image colours"
+#~ msgstr "_Invertera bildfärger"
+
+#~ msgid "Invert (negate) image colours."
+#~ msgstr "Invertera (negera) bildfärgerna."
+
+#~ msgid "Rotate 90° anticlockwise"
+#~ msgstr "Rotera 90 grader moturs"
+
+#~ msgid "Invert image colours"
+#~ msgstr "Invertera bildfärger"
+
+#
+# File: src/preferences.py, line: 237
+#~ msgid "Behaviour"
+#~ msgstr "Beteende"
+
+#
+# File: src/preferences.py, line: 95
+#~ msgid "Use this colour as background:"
+#~ msgstr "Använd denna färg som bakgrund:"
+
+#
+# File: src/preferences.py, line: 97
+#~ msgid "Always use this selected colour as the background colour."
+#~ msgstr "Använd alltid denna valda färg som bakgrundsfärg."
+
+#
+# File: src/preferences.py, line: 102
+#~ msgid "Use dynamic background colour"
+#~ msgstr "Använd dynamisk bakgrundsfärg"
+
+#
+# File: src/preferences.py, line: 106
+#~ msgid "Automatically pick a background colour that fits the viewed image."
+#~ msgstr "Välj automatiskt en bakgrundsfärg som passar den visade bilden."
+
+#
+# File: src/preferences.py, line: 159
+#~ msgid ""
+#~ "Use a grey checkered background for transparent images. If this "
+#~ "preference is unset, the background is plain white instead."
+#~ msgstr ""
+#~ "Använd en grårutig bakgrund till transparenta bilder. Om den här "
+#~ "inställningen är avaktiverad så används en helvit bakgrund istället."
+
+#
+# File: src/preferences.py, line: 95
+#~ msgid "Use this colour as the thumbnail background:"
+#~ msgstr "Använd denna färg som bakgrund för miniatyrbilder:"
+
+#
+# File: src/preferences.py, line: 97
+#~ msgid "Always use this selected colour as the thumbnail background colour."
+#~ msgstr ""
+#~ "Använd alltid denna valda färg som bakgrundsfärg till miniatyrbilder."
+
+#
+# File: src/preferences.py, line: 106
+#~ msgid ""
+#~ "Automatically use the colour that fits the viewed image for the thumbnail "
+#~ "background."
+#~ msgstr ""
+#~ "Välj automatiskt en bakgrundsfärg som passar den visade miniatyrbilden."
+
+#~ msgid ""
+#~ "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
+#~ "and each JPEG page with optimised tables, where that is smaller and keeps "
+#~ "every pixel. Some other comic readers cannot show WebP."
+#~ msgstr ""
+#~ "Skriv varje PNG- eller GIF-sida i ett arkiv som MComix sparar som "
+#~ "förlustfri WebP, och varje JPEG-sida med optimerade tabeller, där det "
+#~ "blir mindre och behåller varje pixel. Vissa andra serieläsare kan inte "
+#~ "visa WebP."
+
+#~ msgid "Colour profiles"
+#~ msgstr "Färgprofiler"
+
+#~ msgid "Screen colour profile:"
+#~ msgstr "Skärmens färgprofil:"
+
+#~ msgid ""
+#~ "How colours the screen cannot show are brought within its range, when a "
+#~ "screen colour profile is set. Perceptual keeps the colours in proportion; "
+#~ "relative colorimetric keeps those the screen can show exact."
+#~ msgstr ""
+#~ "Hur färger som skärmen inte kan visa förs in i dess omfång, när en "
+#~ "färgprofil för skärmen är angiven. Perceptuell behåller färgernas "
+#~ "proportioner; relativ kolorimetri behåller de färger skärmen kan visa "
+#~ "exakt."
+
+#~ msgid "Rotat_e 90° anticlockwise"
+#~ msgstr "Rot_era 90 grader motsols"
+
+#~ msgctxt "auto-rotate, when width exceeds height"
+#~ msgid "Rotate 90° _anticlockwise"
+#~ msgstr "Rotera 90 _grader motsols"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimised without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "Varje bok skrivs om: varje PNG- eller GIF-sida som blir mindre så som "
+#~ "förlustfri WebP, och varje JPEG-sida optimerad utan förlust. Vissa andra "
+#~ "serieläsare kan inte visa WebP-sidor."
+
 #
 # File: src/preferences.py, line: 273
 #~ msgid "Automatically hide all toolbars in fullscreen"
@@ -4816,12 +4919,6 @@ msgstr "_Hitta nya böcker första gången biblioteket visas"
 #~ msgstr ""
 #~ "Rensar alla dialogval som du tidigare valt att inte bli ombedd igen."
 
-#~ msgid "_Invert image colors"
-#~ msgstr "_Invertera bildfärger"
-
-#~ msgid "Invert (negate) image colors."
-#~ msgstr "Invertera (negera) bildfärgerna."
-
 #~ msgid "Show the pages as they are, without enhancement."
 #~ msgstr "Visa sidorna som de är, utan förbättring."
 
@@ -4830,9 +4927,6 @@ msgstr "_Hitta nya böcker första gången biblioteket visas"
 
 #~ msgid "Save the selected values as default for future files."
 #~ msgstr "Spara de valda värdena som standard för framtida filer."
-
-#~ msgid "Invert image colors"
-#~ msgstr "Invertera bildfärger"
 
 #~ msgid "_Create"
 #~ msgstr "_Skapa"

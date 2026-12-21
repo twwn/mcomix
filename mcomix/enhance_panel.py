@@ -132,7 +132,7 @@ class EnhancePanel(page_panel.PagePanel):
         self._logarithmic_button = \
             Gtk.CheckButton.new_with_mnemonic(_('_Logarithmic scale'))
         self._logarithmic_button.set_tooltip_text(
-            _('Draw the histogram on a logarithmic scale, where colours few pixels have still show.'))
+            _('Draw the histogram on a logarithmic scale, where colors few pixels have still show.'))
         self._logarithmic_button.set_active(prefs['histogram logarithmic'])
         self._logarithmic_button.connect('toggled', self._logarithmic_toggled)
         widgets.pack(vbox, self._logarithmic_button, False, False, 0)
@@ -170,14 +170,14 @@ class EnhancePanel(page_panel.PagePanel):
         self._autocontrast_button = \
             Gtk.CheckButton.new_with_mnemonic(_('_Automatically adjust contrast'))
         self._autocontrast_button.set_tooltip_text(
-            _('Automatically adjust contrast (both lightness and darkness), separately for each colour band.'))
+            _('Automatically adjust contrast (both lightness and darkness), separately for each color band.'))
         widgets.pack(vbox, self._autocontrast_button, False, False, 2)
         self._autocontrast_button.connect('toggled', self._change_values)
 
         self._invert_color_button = \
-            Gtk.CheckButton.new_with_mnemonic(_('_Invert image colours'))
+            Gtk.CheckButton.new_with_mnemonic(_('_Invert image colors'))
         self._invert_color_button.set_tooltip_text(
-            _('Invert (negate) image colours.'))
+            _('Invert (negate) image colors.'))
         widgets.pack(vbox, self._invert_color_button, False, False, 2)
         self._invert_color_button.connect('toggled', self._change_values)
 

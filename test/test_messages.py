@@ -28,6 +28,41 @@ MESSAGES_PATH = os.path.join(constants.BASE_PATH, 'mcomix', 'messages')
 TEMPLATE_PATH = os.path.join(MESSAGES_PATH, 'mcomix.pot')
 
 
+#: British spellings, which MComix' English does not use: it is spelled
+#: in American English, as GTK's and GNOME's own English is.  Each
+#: alternative is a British form whose American one differs:
+#: -our for -or, -ise for -ize, -re for -er, grey, licence as a noun,
+#: a consonant doubled before -ed or -ing, and words of their own.
+BRITISH = re.compile(r"""\b(?:
+    \w*(?:colo|behavio|favo|hono|humo|labo|neighbo|flavo|harbo|rumo|armo
+        |odo|vapo|savo|endeavo)ur\w*
+  | \w*(?:organi|recogni|optimi|minimi|maximi|customi|normali|initiali
+        |seriali|synchroni|prioriti|summari|visuali|finali|authori|categori
+        |capitali|speciali|standardi|memori|apologi|utili|reali|personali)
+      s(?:e|ed|es|ing|ation|ations|er|ers)\b
+  | (?:cent|met|lit|theat|fib|calib)res?\b | (?:cent|met|lit)red\b
+  | gre(?:y|yed|ys|yish|yscale)\b
+  | licences?\b
+  | (?:cancel|label|model|signal|level|total|fuel|channel|tunnel|dial
+        |marshal|funnel|jewel|panel|pedal|rival|equal|travel)
+      l(?:ed|ing|er|ers)\b
+  | catalogues?\b | dialogues?\b | analogue\b
+  | anti-?clockwise\b | whilst\b | amongst\b | judgement\b | programmes?\b
+  | analys(?:e|ed|es|ing)\b | defence\b | offence\b | manoeuvre\w*
+  | artefacts?\b | ageing\b | learnt\b | spelt\b
+)""", re.IGNORECASE | re.VERBOSE)
+
+#: Words BRITISH takes for British that are names: calibre, the e-book
+#: program, is spelled so by its makers.
+BRITISH_EXCEPTIONS = frozenset(('calibre',))
+
+
+def british_forms(text):
+    """The British spellings in <text>, but the names spelled so."""
+    return [found.group(0) for found in BRITISH.finditer(text)
+            if found.group(0).lower() not in BRITISH_EXCEPTIONS]
+
+
 def read_msgids(path):
     """The set of msgids <path> defines, ignoring obsolete entries and
     the header, whose msgid is empty."""
@@ -146,15 +181,29 @@ class TemplateTest(MComixTest):
                             if '...' in text)
             self.assertEqual([], dotted, language)
 
-    def test_colour_is_spelled_one_way(self):
-        """The source spells British English: "colour", as the
-        Preferences dialog's background and colour-management rows do.
-        "Invert image colors" stood among them in the Image menu, the
-        Enhance card and the Shortcuts tab."""
-        american = sorted(
-            msgid for msgid in read_msgids(TEMPLATE_PATH)
-            if re.search(r'\bcolors?\b', msgid, re.IGNORECASE))
-        self.assertEqual([], american)
+    def test_the_template_is_spelled_in_american_english(self):
+        """Every string MComix shows is in American English: "colour",
+        "Behaviour", "grey" and "anticlockwise" stood in the
+        Preferences dialog, the menus, the Enhance card and the
+        Shortcuts tab, where GTK's own labels are American."""
+        british = sorted((form, msgid) for msgid in read_msgids(TEMPLATE_PATH)
+                         for form in british_forms(msgid))
+        self.assertEqual([], british)
+
+    def test_the_british_spellings_are_found_and_names_are_not(self):
+        for text, found in (
+                ('Background colour', ['colour']),
+                ('Behaviour', ['Behaviour']),
+                ('Organised by the centre', ['Organised', 'centre']),
+                ('A grey licence, cancelled', ['grey', 'licence',
+                                               'cancelled']),
+                ('Rotate 90° anticlockwise', ['anticlockwise']),
+                ('Background color, behavior, gray, centered', []),
+                ('Installed and called, our four tours', []),
+                ('Comics from Calibre', []),
+                ('Otherwise, a precise rise', [])):
+            with self.subTest(text):
+                self.assertEqual(found, british_forms(text))
 
     #: Words a label capitalizes past its first word: proper names, the
     #: names of keys, and the names MComix gives its own places.
@@ -496,7 +545,7 @@ class DialogMnemonicTest(MComixTest):
         'enhance dialog': ('R_eset', '_Revert', '_Save', '_OK', '_Brightness:',
                            '_Contrast:', 'Sat_uration:', 'S_harpness:',
                            '_Automatically adjust contrast',
-                           '_Invert image colours'),
+                           '_Invert image colors'),
         'file chooser, opening': ('_Cancel', '_Open'),
         'file chooser, saving': ('_Cancel', '_Save'),
         'library file chooser': ('_Cancel', '_Add'),

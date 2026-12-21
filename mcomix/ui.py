@@ -862,7 +862,7 @@ class MainUI:
                    window.save_and_terminate_program),
             _Entry('rotate_90', 'mcomix-rotate-90', _('_Rotate 90° clockwise'), window.rotate_90),
             _Entry('rotate_180', 'mcomix-rotate-180', _('Rotate _180°'), window.rotate_180),
-            _Entry('rotate_270', 'mcomix-rotate-270', _('Rotat_e 90° anticlockwise'), window.rotate_270),
+            _Entry('rotate_270', 'mcomix-rotate-270', _('Rotat_e 90° counterclockwise'), window.rotate_270),
             _Entry('flip_horiz', 'mcomix-flip-horizontal', _('Fli_p horizontally'), window.flip_horizontally),
             _Entry('flip_vert', 'mcomix-flip-vertical', _('Flip _vertically'), window.flip_vertically),
             _Entry('save_book', 'document-save', pgettext('File menu', '_Save'),
@@ -941,7 +941,7 @@ class MainUI:
                    window.change_stretch),
             _Entry('crop_borders', None, _('Cro_p borders'),
                    window.change_crop_borders),
-            _Entry('invert_color', None, _('_Invert image colours'), window.change_invert_color)])
+            _Entry('invert_color', None, _('_Invert image colors'), window.change_invert_color)])
 
         # Note: Don't change the default value for the radio buttons unless
         # also fixing the code for setting the correct one on start-up in main.py.
@@ -964,10 +964,10 @@ class MainUI:
                     constants.AUTOROTATE_WIDTH_90),
             _Choice('rotate_270_width', 'mcomix-rotate-270',
                     pgettext('auto-rotate, when width exceeds height',
-                             'Rotate 90° _anticlockwise'),
+                             'Rot_ate 90° counterclockwise'),
                     constants.AUTOROTATE_WIDTH_270),
             _Choice('rotate_90_height', 'mcomix-rotate-90', _('_Rotate 90° clockwise'), constants.AUTOROTATE_HEIGHT_90),
-            _Choice('rotate_270_height', 'mcomix-rotate-270', _('Rotat_e 90° anticlockwise'), constants.AUTOROTATE_HEIGHT_270)],
+            _Choice('rotate_270_height', 'mcomix-rotate-270', _('Rotat_e 90° counterclockwise'), constants.AUTOROTATE_HEIGHT_270)],
             prefs['auto rotate depending on size'], window.change_autorotation)
 
         self._actions.add_with_data([

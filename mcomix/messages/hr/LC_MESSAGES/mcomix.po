@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:48+0100\n"
+"POT-Creation-Date: 2026-12-21 10:18+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -331,7 +331,7 @@ msgid "_Logarithmic scale"
 msgstr "_Logaritamska ljestvica"
 
 msgid ""
-"Draw the histogram on a logarithmic scale, where colours few pixels have "
+"Draw the histogram on a logarithmic scale, where colors few pixels have "
 "still show."
 msgstr ""
 "Iscrtaj histogram na logaritamskoj ljestvici, gdje se vide i boje s malo "
@@ -365,19 +365,17 @@ msgstr "_Gama:"
 msgid "_Automatically adjust contrast"
 msgstr "_Automatski prilagodi kontrast"
 
-#
-# File: src/enhance.py, line: 128
 msgid ""
 "Automatically adjust contrast (both lightness and darkness), separately for "
-"each colour band."
+"each color band."
 msgstr ""
 "Automatski prilagodi kontrast (osvjetljenje i crninu), posebno za svaki skup "
 "boja."
 
-msgid "_Invert image colours"
+msgid "_Invert image colors"
 msgstr "_Invertiraj boje slike"
 
-msgid "Invert (negate) image colours."
+msgid "Invert (negate) image colors."
 msgstr "Invertira (negira) boje slike."
 
 msgid "R_eset"
@@ -959,7 +957,7 @@ msgstr "Rotiraj 90° u smjeru kazaljke na satu"
 msgid "Rotate 180°"
 msgstr "Rotiraj 180°"
 
-msgid "Rotate 90° anticlockwise"
+msgid "Rotate 90° counterclockwise"
 msgstr "Rotiraj 90° suprotno od kazaljke na satu"
 
 #
@@ -1177,7 +1175,7 @@ msgstr "Biblioteka"
 msgid "Search the library's covers"
 msgstr "Traži među naslovnicama biblioteke"
 
-msgid "Invert image colours"
+msgid "Invert image colors"
 msgstr "Invertiranje boja slike"
 
 #
@@ -1519,9 +1517,7 @@ msgstr "Poglavlje"
 msgid "Appearance"
 msgstr "Izgled"
 
-#
-# File: src/preferences.py, line: 237
-msgid "Behaviour"
+msgid "Behavior"
 msgstr "Ponašanje"
 
 #
@@ -1556,24 +1552,16 @@ msgstr ""
 msgid "Background"
 msgstr "Pozadina"
 
-#
-# File: src/preferences.py, line: 95
-msgid "Use this colour as background:"
+msgid "Use this color as background:"
 msgstr "Koristi ovu boju kao pozadinu:"
 
-#
-# File: src/preferences.py, line: 97
-msgid "Always use this selected colour as the background colour."
+msgid "Always use this selected color as the background color."
 msgstr "Uvijek koristi označenu boju kao boju pozadine."
 
-#
-# File: src/preferences.py, line: 102
-msgid "Use dynamic background colour"
+msgid "Use dynamic background color"
 msgstr "Koristi dinamičnu boju pozadine"
 
-#
-# File: src/preferences.py, line: 106
-msgid "Automatically pick a background colour that fits the viewed image."
+msgid "Automatically pick a background color that fits the viewed image."
 msgstr "Automatski izaberi boju pozadine koja se slaže sa prikazanom slikom."
 
 #
@@ -1581,29 +1569,21 @@ msgstr "Automatski izaberi boju pozadine koja se slaže sa prikazanom slikom."
 msgid "Use checkered background for transparent images"
 msgstr "Koristi kockastu pozadinu za prozirne slike"
 
-#
-# File: src/preferences.py, line: 159
 msgid ""
-"Use a grey checkered background for transparent images. If this preference "
+"Use a gray checkered background for transparent images. If this preference "
 "is unset, the background is plain white instead."
 msgstr ""
 "Koristi sivu kvadratnu pozadinu za transparentne slike. Ukoliko nije "
 "postavljeno pozadina će biti čisto bijela."
 
-#
-# File: src/preferences.py, line: 95
-msgid "Use this colour as the thumbnail background:"
+msgid "Use this color as the thumbnail background:"
 msgstr "Koristi ovu boju kao pozadinu sličica:"
 
-#
-# File: src/preferences.py, line: 97
-msgid "Always use this selected colour as the thumbnail background colour."
+msgid "Always use this selected color as the thumbnail background color."
 msgstr "Uvijek koristi odabranu boju kao boju pozadine sličica."
 
-#
-# File: src/preferences.py, line: 106
 msgid ""
-"Automatically use the colour that fits the viewed image for the thumbnail "
+"Automatically use the color that fits the viewed image for the thumbnail "
 "background."
 msgstr ""
 "Za pozadinu sličica automatski koristi boju koja odgovara prikazanoj slici."
@@ -1715,7 +1695,7 @@ msgstr "Smanji stranice bez gubitka pri spremanju arhive"
 
 msgid ""
 "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
-"and each JPEG page with optimised tables, where that is smaller and keeps "
+"and each JPEG page with optimized tables, where that is smaller and keeps "
 "every pixel. Some other comic readers cannot show WebP."
 msgstr ""
 "Svaku PNG ili GIF stranicu arhive koju MComix sprema zapiši kao WebP bez "
@@ -2027,10 +2007,10 @@ msgstr "Način animacije:"
 msgid "Scaling quality:"
 msgstr "Način skaliranja:"
 
-msgid "Colour profiles"
+msgid "Color profiles"
 msgstr "Profili boja"
 
-msgid "Screen colour profile:"
+msgid "Screen color profile:"
 msgstr "Profil boje zaslona:"
 
 msgid "No such file: the pages are not converted."
@@ -2387,8 +2367,8 @@ msgid "Absolute colorimetric"
 msgstr "Apsolutno kolorimetrijski"
 
 msgid ""
-"How colours the screen cannot show are brought within its range, when a "
-"screen colour profile is set. Perceptual keeps the colours in proportion; "
+"How colors the screen cannot show are brought within its range, when a "
+"screen color profile is set. Perceptual keeps the colors in proportion; "
 "relative colorimetric keeps those the screen can show exact."
 msgstr ""
 "Kako se boje koje zaslon ne može prikazati dovode u njegov raspon, kad je "
@@ -3171,7 +3151,7 @@ msgstr "_Okreni za 90 stupnjeva u smjeru kazaljke na satu"
 msgid "Rotate _180°"
 msgstr "Okreni za 180 _stupnjeva"
 
-msgid "Rotat_e 90° anticlockwise"
+msgid "Rotat_e 90° counterclockwise"
 msgstr "Okre_ni za 90 stupnjeva obrnuto od smjera kazaljke na satu"
 
 #
@@ -3367,7 +3347,7 @@ msgid "Rotate 90° _clockwise"
 msgstr "Okreni za 90 stupnjeva u _smjeru kazaljke na satu"
 
 msgctxt "auto-rotate, when width exceeds height"
-msgid "Rotate 90° _anticlockwise"
+msgid "Rot_ate 90° counterclockwise"
 msgstr "Okreni za 90 stupnjeva obrnuto od smjera _kazaljke na satu"
 
 #
@@ -3518,7 +3498,7 @@ msgstr[2] "Smanjiti stranice %d knjiga?"
 
 msgid ""
 "Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimised without loss. Some other comic "
+"lossless WebP and every JPEG page optimized without loss. Some other comic "
 "readers cannot show WebP pages."
 msgstr ""
 "Svaka se knjiga ponovno zapisuje: svaka PNG ili GIF stranica koja je tako "
@@ -4384,6 +4364,129 @@ msgstr "U_ključi"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
 
+#~ msgid ""
+#~ "Draw the histogram on a logarithmic scale, where colours few pixels have "
+#~ "still show."
+#~ msgstr ""
+#~ "Iscrtaj histogram na logaritamskoj ljestvici, gdje se vide i boje s malo "
+#~ "piksela."
+
+#
+# File: src/enhance.py, line: 128
+#~ msgid ""
+#~ "Automatically adjust contrast (both lightness and darkness), separately "
+#~ "for each colour band."
+#~ msgstr ""
+#~ "Automatski prilagodi kontrast (osvjetljenje i crninu), posebno za svaki "
+#~ "skup boja."
+
+#~ msgid "_Invert image colours"
+#~ msgstr "_Invertiraj boje slike"
+
+#~ msgid "Invert (negate) image colours."
+#~ msgstr "Invertira (negira) boje slike."
+
+#~ msgid "Rotate 90° anticlockwise"
+#~ msgstr "Rotiraj 90° suprotno od kazaljke na satu"
+
+#~ msgid "Invert image colours"
+#~ msgstr "Invertiranje boja slike"
+
+#
+# File: src/preferences.py, line: 237
+#~ msgid "Behaviour"
+#~ msgstr "Ponašanje"
+
+#
+# File: src/preferences.py, line: 95
+#~ msgid "Use this colour as background:"
+#~ msgstr "Koristi ovu boju kao pozadinu:"
+
+#
+# File: src/preferences.py, line: 97
+#~ msgid "Always use this selected colour as the background colour."
+#~ msgstr "Uvijek koristi označenu boju kao boju pozadine."
+
+#
+# File: src/preferences.py, line: 102
+#~ msgid "Use dynamic background colour"
+#~ msgstr "Koristi dinamičnu boju pozadine"
+
+#
+# File: src/preferences.py, line: 106
+#~ msgid "Automatically pick a background colour that fits the viewed image."
+#~ msgstr ""
+#~ "Automatski izaberi boju pozadine koja se slaže sa prikazanom slikom."
+
+#
+# File: src/preferences.py, line: 159
+#~ msgid ""
+#~ "Use a grey checkered background for transparent images. If this "
+#~ "preference is unset, the background is plain white instead."
+#~ msgstr ""
+#~ "Koristi sivu kvadratnu pozadinu za transparentne slike. Ukoliko nije "
+#~ "postavljeno pozadina će biti čisto bijela."
+
+#
+# File: src/preferences.py, line: 95
+#~ msgid "Use this colour as the thumbnail background:"
+#~ msgstr "Koristi ovu boju kao pozadinu sličica:"
+
+#
+# File: src/preferences.py, line: 97
+#~ msgid "Always use this selected colour as the thumbnail background colour."
+#~ msgstr "Uvijek koristi odabranu boju kao boju pozadine sličica."
+
+#
+# File: src/preferences.py, line: 106
+#~ msgid ""
+#~ "Automatically use the colour that fits the viewed image for the thumbnail "
+#~ "background."
+#~ msgstr ""
+#~ "Za pozadinu sličica automatski koristi boju koja odgovara prikazanoj "
+#~ "slici."
+
+#~ msgid ""
+#~ "Write each PNG or GIF page of an archive MComix saves as a lossless WebP, "
+#~ "and each JPEG page with optimised tables, where that is smaller and keeps "
+#~ "every pixel. Some other comic readers cannot show WebP."
+#~ msgstr ""
+#~ "Svaku PNG ili GIF stranicu arhive koju MComix sprema zapiši kao WebP bez "
+#~ "gubitka, a svaku JPEG stranicu s optimiziranim tablicama, gdje je tako "
+#~ "manja i zadržava svaki piksel. Neki drugi čitači stripova ne mogu "
+#~ "prikazati WebP."
+
+#~ msgid "Colour profiles"
+#~ msgstr "Profili boja"
+
+#~ msgid "Screen colour profile:"
+#~ msgstr "Profil boje zaslona:"
+
+#~ msgid ""
+#~ "How colours the screen cannot show are brought within its range, when a "
+#~ "screen colour profile is set. Perceptual keeps the colours in proportion; "
+#~ "relative colorimetric keeps those the screen can show exact."
+#~ msgstr ""
+#~ "Kako se boje koje zaslon ne može prikazati dovode u njegov raspon, kad je "
+#~ "postavljen profil boje zaslona. Osjetilno čuva omjere boja; relativno "
+#~ "kolorimetrijski točno čuva one koje zaslon može prikazati."
+
+#~ msgid "Rotat_e 90° anticlockwise"
+#~ msgstr "Okre_ni za 90 stupnjeva obrnuto od smjera kazaljke na satu"
+
+#~ msgctxt "auto-rotate, when width exceeds height"
+#~ msgid "Rotate 90° _anticlockwise"
+#~ msgstr "Okreni za 90 stupnjeva obrnuto od smjera _kazaljke na satu"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimised without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "Svaka se knjiga ponovno zapisuje: svaka PNG ili GIF stranica koja je tako "
+#~ "manja kao WebP bez gubitka, a svaka JPEG stranica optimizirana bez "
+#~ "gubitka. Neki drugi čitači stripova ne mogu prikazati WebP stranice."
+
 #
 # File: src/preferences.py, line: 273
 #~ msgid "Automatically hide all toolbars in fullscreen"
@@ -4838,12 +4941,6 @@ msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
 #~ "Čisti sve odgovore u dijalozima za koje ste ranije odabrali da vas se "
 #~ "više ne pita."
 
-#~ msgid "_Invert image colors"
-#~ msgstr "_Invertiraj boje slike"
-
-#~ msgid "Invert (negate) image colors."
-#~ msgstr "Invertira (negira) boje slike."
-
 #~ msgid "Show the pages as they are, without enhancement."
 #~ msgstr "Prikaži stranice kakve jesu, bez poboljšanja."
 
@@ -4852,9 +4949,6 @@ msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
 
 #~ msgid "Save the selected values as default for future files."
 #~ msgstr "Spremi odabrane vrijednosti kao zadane za sljedeće datoteke."
-
-#~ msgid "Invert image colors"
-#~ msgstr "Invertiranje boja slike"
 
 #~ msgid "_Create"
 #~ msgstr "_Stvori"

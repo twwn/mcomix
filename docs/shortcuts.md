@@ -86,9 +86,9 @@ Zoom in | Plus, KeyPadAdd, Equal, CTRL+Plus, CTRL+Equal, CTRL+KeyPadAdd, CTRL+Mo
 Zoom out | Minus, KeyPadSubtract, CTRL+Minus, CTRL+KeyPadSubtract, CTRL+MouseWheelDown
 Normal size | CTRL+0, KeyPad0, CTRL+KeyPad0
 Rotate 90° clockwise | R
-Rotate 90° anticlockwise | SHIFT+R
+Rotate 90° counterclockwise | SHIFT+R
 Keep transformation | K
-Invert image colours | CTRL+I
+Invert image colors | CTRL+I
 Thumbnails | F9
 Hide all | I, CTRL+M
 
@@ -149,8 +149,8 @@ View mode | Title page alone
 User interface | Minimize, Toolbar, Menubar, Statusbar, Scrollbars
 Navigation | Random page, Random book in the folder, Shuffle books
 Image | Rotate 180°, Flip horizontally, Flip vertically, Never auto-rotate, Remove bookmark, Skip this page, Show this page alone, Cover in the library, Save rotation to file
-Auto-rotate by height | Rotate 90° clockwise, Rotate 90° anticlockwise
-Auto-rotate by width | Rotate 90° clockwise, Rotate 90° anticlockwise
+Auto-rotate by height | Rotate 90° clockwise, Rotate 90° counterclockwise
+Auto-rotate by width | Rotate 90° clockwise, Rotate 90° counterclockwise
 
 Remove bookmark, Skip this page, Show this page alone, Cover in the library, Save rotation to file and Delete page do what the page's right-click menu does, for the page on screen.
 
