@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -3687,8 +3687,8 @@ msgstr "برداشتن و انتقال به _زباله‌دان"
 msgid "Clean _up"
 msgstr "_پاک‌سازی"
 
-msgid "Find _duplicates…"
-msgstr "یا_فتن نسخه‌های تکراری…"
+msgid "Find _duplicates"
+msgstr "یا_فتن نسخه‌های تکراری"
 
 msgid "Add to collection"
 msgstr "افزودن به مجموعه"
@@ -3755,8 +3755,8 @@ msgstr "کتاب‌های بدون صفحه"
 msgid "Books whose file is not there"
 msgstr "کتاب‌هایی که پرونده‌شان آنجا نیست"
 
-msgid "Books that cannot be read in full…"
-msgstr "کتاب‌هایی که کامل خوانده نمی‌شوند…"
+msgid "Books that cannot be read in full"
+msgstr "کتاب‌هایی که کامل خوانده نمی‌شوند"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -3822,9 +3822,6 @@ msgstr "کتاب‌های دارای خطا"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "افزودن مجموعهٔ تازه‌ای با نام «%s» ممکن نشد."
-
-msgid "Books that cannot be read in full"
-msgstr "کتاب‌هایی که کامل خوانده نمی‌شوند"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -4238,6 +4235,12 @@ msgstr "شامل _کردن"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نمایش کتاب‌خانه"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "یا_فتن نسخه‌های تکراری…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "کتاب‌هایی که کامل خوانده نمی‌شوند…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "شاخه‌های زیر نظر…"

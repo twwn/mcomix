@@ -230,7 +230,7 @@ Right-click the books for these entries:
 | "Move to" | Moves the selected books into another folder: see below |
 | "Rename…" (F2 or SHIFT+F2) | Renames a single book's file: see below |
 | "Remove" | Takes books out: see below |
-| "Free up space" | "Make pages smaller without loss…", "Shrink oversized pages…", "Repack as ZIP…" and "Find duplicates…": see [Free up space](free-up-space.md) and [Find duplicates](duplicates.md) |
+| "Free up space" | "Make pages smaller without loss…", "Shrink oversized pages…", "Repack as ZIP…" and "Find duplicates": see [Free up space](free-up-space.md) and [Find duplicates](duplicates.md) |
 | "Open with" | Where [external commands](external-commands.md) are set up |
 | "Open containing folder" | Shows a single book in the file manager |
 | "Properties" (ALT+Return) | Describes the selected books: see below |
@@ -281,7 +281,7 @@ Then move or remove them together.
 
 ### Check books for damage
 
-"Select books → Books that cannot be read in full…" reads every file of each book on show, a few books at once.
+"Select books → Books that cannot be read in full" reads every file of each book on show, a few books at once.
 It lists the books that cannot be read:
 
 - damaged, with how many of its files cannot be read (their names are in the row's tooltip)

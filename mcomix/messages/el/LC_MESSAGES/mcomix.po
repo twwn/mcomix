@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -3768,8 +3768,8 @@ msgstr "Αφαίρεση και _μετακίνηση στα απορρίμμα�
 msgid "Clean _up"
 msgstr "_Καθαρισμός"
 
-msgid "Find _duplicates…"
-msgstr "Εύ_ρεση διπλοτύπων…"
+msgid "Find _duplicates"
+msgstr "Εύ_ρεση διπλοτύπων"
 
 msgid "Add to collection"
 msgstr "Προσθήκη σε συλλογή"
@@ -3836,8 +3836,8 @@ msgstr "Βιβλία χωρίς σελίδες"
 msgid "Books whose file is not there"
 msgstr "Βιβλία των οποίων το αρχείο δεν υπάρχει εκεί"
 
-msgid "Books that cannot be read in full…"
-msgstr "Βιβλία που δεν διαβάζονται ολόκληρα…"
+msgid "Books that cannot be read in full"
+msgstr "Βιβλία που δεν διαβάζονται ολόκληρα"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -3906,9 +3906,6 @@ msgstr "Βιβλία με σφάλματα"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Δεν ήταν δυνατή η προσθήκη νέας συλλογής με το όνομα «%s»."
-
-msgid "Books that cannot be read in full"
-msgstr "Βιβλία που δεν διαβάζονται ολόκληρα"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -4330,6 +4327,12 @@ msgstr "Συ_μπερίληψη"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "Εύ_ρεση διπλοτύπων…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "Βιβλία που δεν διαβάζονται ολόκληρα…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Παρακολουθούμενοι κατάλογοι…"

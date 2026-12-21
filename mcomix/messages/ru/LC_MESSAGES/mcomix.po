@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -3870,8 +3870,8 @@ msgstr "_Убрать и переместить в корзину"
 msgid "Clean _up"
 msgstr "О_чистить"
 
-msgid "Find _duplicates…"
-msgstr "Н_айти дубликаты…"
+msgid "Find _duplicates"
+msgstr "Н_айти дубликаты"
 
 msgid "Add to collection"
 msgstr "Добавить в коллекцию"
@@ -3938,8 +3938,8 @@ msgstr "Книги без страниц"
 msgid "Books whose file is not there"
 msgstr "Книги, файла которых нет на месте"
 
-msgid "Books that cannot be read in full…"
-msgstr "Книги, которые не читаются целиком…"
+msgid "Books that cannot be read in full"
+msgstr "Книги, которые не читаются целиком"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -4011,9 +4011,6 @@ msgstr "Книги с ошибками"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Не удалось добавить новую коллекцию '%s'."
-
-msgid "Books that cannot be read in full"
-msgstr "Книги, которые не читаются целиком"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -4443,6 +4440,12 @@ msgstr "_Включить"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Находить новые книги при первом показе библиотеки"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "Н_айти дубликаты…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "Книги, которые не читаются целиком…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Отслеживаемые каталоги…"

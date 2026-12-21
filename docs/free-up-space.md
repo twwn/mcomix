@@ -9,7 +9,7 @@ They are under "Free up space" in the library's right-click menu, for the select
 | "Shrink oversized pages…" | Scales pages taller than a limit down, as WebP | Yes |
 | "Repack as ZIP…" | Writes the book again as ZIP, every file as it was | No |
 
-"Find duplicates…" is in the same submenu: see [Find duplicates](duplicates.md).
+"Find duplicates" is in the same submenu: see [Find duplicates](duplicates.md).
 
 ## Make pages smaller without loss…
 

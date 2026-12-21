@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -3362,8 +3362,8 @@ msgstr "Eltávolítás és át_helyezés a Kukába"
 msgid "Clean _up"
 msgstr "T_isztítás"
 
-msgid "Find _duplicates…"
-msgstr "_Duplikátumok keresése…"
+msgid "Find _duplicates"
+msgstr "_Duplikátumok keresése"
 
 msgid "Add to collection"
 msgstr "Hozzáadás gyűjteményhez"
@@ -3430,8 +3430,8 @@ msgstr "Oldalak nélküli könyvek"
 msgid "Books whose file is not there"
 msgstr "Könyvek, amelyek fájlja nincs meg"
 
-msgid "Books that cannot be read in full…"
-msgstr "Nem teljesen olvasható könyvek…"
+msgid "Books that cannot be read in full"
+msgstr "Nem teljesen olvasható könyvek"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -3495,9 +3495,6 @@ msgstr "Hibás könyvek"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Nem lehetett hozzáadni a '%s' nevű gyűjteményt."
-
-msgid "Books that cannot be read in full"
-msgstr "Nem teljesen olvasható könyvek"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -3893,6 +3890,12 @@ msgstr "_Visszavétel"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Új könyvek keresése a könyvtár első megjelenítésekor"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "_Duplikátumok keresése…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "Nem teljesen olvasható könyvek…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Figyelt mappák…"

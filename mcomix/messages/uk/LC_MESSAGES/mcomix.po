@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -3370,8 +3370,8 @@ msgstr "Вилучити і перемістити у _смітник"
 msgid "Clean _up"
 msgstr "_Очистити"
 
-msgid "Find _duplicates…"
-msgstr "Знайт_и дублікати…"
+msgid "Find _duplicates"
+msgstr "Знайт_и дублікати"
 
 msgid "Add to collection"
 msgstr "Додати до збірки"
@@ -3438,8 +3438,8 @@ msgstr "Книжки без сторінок"
 msgid "Books whose file is not there"
 msgstr "Книжки, файлу яких немає на місці"
 
-msgid "Books that cannot be read in full…"
-msgstr "Книжки, які не читаються повністю…"
+msgid "Books that cannot be read in full"
+msgstr "Книжки, які не читаються повністю"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -3505,9 +3505,6 @@ msgstr "Книжки з помилками"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Не можу додати нову колекцію з ім’ям '%s'."
-
-msgid "Books that cannot be read in full"
-msgstr "Книжки, які не читаються повністю"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -3910,6 +3907,12 @@ msgstr "_Урахувати"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Знаходити нові книжки при першому показі бібліотеки"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "Знайт_и дублікати…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "Книжки, які не читаються повністю…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Відстежувані каталоги…"

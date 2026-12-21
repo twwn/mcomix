@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -3818,8 +3818,8 @@ msgstr "Ukloni i _premjesti u smeće"
 msgid "Clean _up"
 msgstr "Očis_ti"
 
-msgid "Find _duplicates…"
-msgstr "Pronađi d_uplikate…"
+msgid "Find _duplicates"
+msgstr "Pronađi d_uplikate"
 
 msgid "Add to collection"
 msgstr "Dodaj u zbirku"
@@ -3886,8 +3886,8 @@ msgstr "Knjige bez stranica"
 msgid "Books whose file is not there"
 msgstr "Knjige čija datoteka nije tamo"
 
-msgid "Books that cannot be read in full…"
-msgstr "Knjige koje se ne mogu pročitati u cijelosti…"
+msgid "Books that cannot be read in full"
+msgstr "Knjige koje se ne mogu pročitati u cijelosti"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -3959,9 +3959,6 @@ msgstr "Knjige s greškama"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Nemoguće dodati novu kolekciju imena '%s'."
-
-msgid "Books that cannot be read in full"
-msgstr "Knjige koje se ne mogu pročitati u cijelosti"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -4392,6 +4389,12 @@ msgstr "U_ključi"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "Pronađi d_uplikate…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "Knjige koje se ne mogu pročitati u cijelosti…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Praćeni direktoriji…"

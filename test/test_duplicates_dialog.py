@@ -1,4 +1,4 @@
-""""Find duplicates..." in the library (mcomix.library.duplicates_dialog),
+""""Find duplicates" in the library (mcomix.library.duplicates_dialog),
 from the command to what is done with the copies it finds."""
 
 import os

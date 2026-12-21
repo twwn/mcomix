@@ -4,7 +4,7 @@
 
 <sub>The pages are from "The Potion of Flight", episode 1 of [Pepper&Carrot](https://www.peppercarrot.com/) by David Revoy, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled down.</sub>
 
-"Find duplicates…" looks for copies among the books on show, whatever is selected.
+"Find duplicates" looks for copies among the books on show, whatever is selected.
 It is in the library's right-click menu under "Free up space".
 The books on show are the whole library under "All books", or a collection, or what a search found.
 

@@ -1,4 +1,4 @@
-"""duplicates_dialog.py - "Find duplicates...", in the library.
+"""duplicates_dialog.py - "Find duplicates", in the library.
 
 Looks for copies among the books the library shows - the whole library
 under "All books", or a collection, or what a search found - and lists

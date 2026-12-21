@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -3217,8 +3217,8 @@ msgstr "删除并移动到回收站(_R)"
 msgid "Clean _up"
 msgstr "清除(_U)"
 
-msgid "Find _duplicates…"
-msgstr "查找重复(_F)…"
+msgid "Find _duplicates"
+msgstr "查找重复(_F)"
 
 msgid "Add to collection"
 msgstr "添加到收藏"
@@ -3285,8 +3285,8 @@ msgstr "没有页面的书籍"
 msgid "Books whose file is not there"
 msgstr "文件不在原处的书籍"
 
-msgid "Books that cannot be read in full…"
-msgstr "无法完整读取的书…"
+msgid "Books that cannot be read in full"
+msgstr "无法完整读取的书"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -3343,9 +3343,6 @@ msgstr "有错误的书籍"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "无法添加名为“%s”的新收藏。"
-
-msgid "Books that cannot be read in full"
-msgstr "无法完整读取的书"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -3706,6 +3703,12 @@ msgstr "包含(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次显示收藏库时查找新书(_L)"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "查找重复(_F)…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "无法完整读取的书…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "监视的目录…"

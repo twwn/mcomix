@@ -531,8 +531,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             ('repack-zip', _('Repack as _ZIP…'), self.repack_as_zip),
         ), (
             # Of the books on show, not those selected: what it finds
-            # is selected afterwards.
-            ('find-duplicates', _('Find _duplicates…'),
+            # is selected afterwards.  No ellipsis: it asks nothing
+            # before it starts.
+            ('find-duplicates', _('Find _duplicates'),
              self.find_duplicates),
         ))}
 
@@ -688,7 +689,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         select_menu.append_item(widgets.menu_item(
             _('Books whose file is not there'), 'books.select-absent'))
         select_menu.append_item(widgets.menu_item(
-            _('Books that cannot be read in full…'),
+            _('Books that cannot be read in full'),
             'books.select-unreadable'))
 
         submenus = Gio.Menu()

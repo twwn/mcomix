@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -3817,8 +3817,8 @@ msgstr "_Radera och flytta till papperskorgen"
 msgid "Clean _up"
 msgstr "Städa _upp"
 
-msgid "Find _duplicates…"
-msgstr "_Hitta dubbletter…"
+msgid "Find _duplicates"
+msgstr "_Hitta dubbletter"
 
 msgid "Add to collection"
 msgstr "Lägg till i samling"
@@ -3885,8 +3885,8 @@ msgstr "Böcker utan sidor"
 msgid "Books whose file is not there"
 msgstr "Böcker vars fil inte finns där"
 
-msgid "Books that cannot be read in full…"
-msgstr "Böcker som inte kan läsas helt…"
+msgid "Books that cannot be read in full"
+msgstr "Böcker som inte kan läsas helt"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -3955,9 +3955,6 @@ msgstr "Böcker med fel"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Kunde inte lägga till en ny samling med namnet '%s'."
-
-msgid "Books that cannot be read in full"
-msgstr "Böcker som inte kan läsas helt"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -4373,6 +4370,12 @@ msgstr "_Inkludera"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hitta nya böcker första gången biblioteket visas"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "_Hitta dubbletter…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "Böcker som inte kan läsas helt…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Bevakade kataloger…"

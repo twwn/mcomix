@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -3308,8 +3308,8 @@ msgstr "הסרה וה_עברה לאשפה"
 msgid "Clean _up"
 msgstr "_טיהור"
 
-msgid "Find _duplicates…"
-msgstr "חיפוש _כפילויות…"
+msgid "Find _duplicates"
+msgstr "חיפוש _כפילויות"
 
 msgid "Add to collection"
 msgstr "הוספה לאוסף"
@@ -3377,8 +3377,8 @@ msgstr "חוברות ללא עמודים"
 msgid "Books whose file is not there"
 msgstr "חוברות שהקובץ שלהן אינו שם"
 
-msgid "Books that cannot be read in full…"
-msgstr "ספרים שלא ניתן לקרוא במלואם…"
+msgid "Books that cannot be read in full"
+msgstr "ספרים שלא ניתן לקרוא במלואם"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -3442,9 +3442,6 @@ msgstr "חוברות עם שגיאות"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "לא ניתן להוסיף אוסף חדש בשם '%s'."
-
-msgid "Books that cannot be read in full"
-msgstr "ספרים שלא ניתן לקרוא במלואם"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -3833,6 +3830,12 @@ msgstr "_כלול"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "חיפוש _כפילויות…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "ספרים שלא ניתן לקרוא במלואם…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "מדורים נצפים…"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -3356,8 +3356,8 @@ msgstr "_Remover e mover para a lixeira"
 msgid "Clean _up"
 msgstr "L_impar"
 
-msgid "Find _duplicates…"
-msgstr "Bu_scar duplicados…"
+msgid "Find _duplicates"
+msgstr "Bu_scar duplicados"
 
 msgid "Add to collection"
 msgstr "Adicionar a uma coleção"
@@ -3424,8 +3424,8 @@ msgstr "Livros sem páginas"
 msgid "Books whose file is not there"
 msgstr "Livros cujo arquivo não está lá"
 
-msgid "Books that cannot be read in full…"
-msgstr "Livros que não podem ser lidos por inteiro…"
+msgid "Books that cannot be read in full"
+msgstr "Livros que não podem ser lidos por inteiro"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -3489,9 +3489,6 @@ msgstr "Livros com erros"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Impossível adicionar uma nova coleção chamada '%s'."
-
-msgid "Books that cannot be read in full"
-msgstr "Livros que não podem ser lidos por inteiro"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -3882,6 +3879,12 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Procurar novos livros na primeira vez que a biblioteca for exibida"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "Bu_scar duplicados…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "Livros que não podem ser lidos por inteiro…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Diretórios observados…"

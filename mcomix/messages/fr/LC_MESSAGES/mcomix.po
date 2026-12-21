@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -3402,8 +3402,8 @@ msgstr "_Effacer et mettre à la corbeille"
 msgid "Clean _up"
 msgstr "_Nettoyer"
 
-msgid "Find _duplicates…"
-msgstr "Rec_hercher les doublons…"
+msgid "Find _duplicates"
+msgstr "Rec_hercher les doublons"
 
 msgid "Add to collection"
 msgstr "Ajouter à une collection"
@@ -3470,8 +3470,8 @@ msgstr "Livres sans pages"
 msgid "Books whose file is not there"
 msgstr "Livres dont le fichier n'est pas là"
 
-msgid "Books that cannot be read in full…"
-msgstr "Livres illisibles en entier…"
+msgid "Books that cannot be read in full"
+msgstr "Livres illisibles en entier"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -3536,9 +3536,6 @@ msgstr "Livres en erreur"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Impossible d'ajouter une nouvelle collection appelée '%s'."
-
-msgid "Books that cannot be read in full"
-msgstr "Livres illisibles en entier"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -3938,6 +3935,12 @@ msgstr "_Inclure"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Chercher les nouveaux livres au premier affichage de la bibliothèque"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "Rec_hercher les doublons…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "Livres illisibles en entier…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Répertoires surveillés…"

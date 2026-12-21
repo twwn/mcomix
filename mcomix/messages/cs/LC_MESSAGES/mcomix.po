@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -3798,8 +3798,8 @@ msgstr "Odebrat a přes_unout do koše"
 msgid "Clean _up"
 msgstr "_Vyčistit"
 
-msgid "Find _duplicates…"
-msgstr "Najít _duplicity…"
+msgid "Find _duplicates"
+msgstr "Najít _duplicity"
 
 msgid "Add to collection"
 msgstr "Přidat do sbírky"
@@ -3866,8 +3866,8 @@ msgstr "Knihy bez stránek"
 msgid "Books whose file is not there"
 msgstr "Knihy, jejichž soubor tam není"
 
-msgid "Books that cannot be read in full…"
-msgstr "Knihy, které nelze přečíst celé…"
+msgid "Books that cannot be read in full"
+msgstr "Knihy, které nelze přečíst celé"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -3939,9 +3939,6 @@ msgstr "Knihy s chybami"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Nelze přidat novou sbírku jménem „%s“."
-
-msgid "Books that cannot be read in full"
-msgstr "Knihy, které nelze přečíst celé"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -4372,6 +4369,12 @@ msgstr "_Zahrnout"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "Najít _duplicity…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "Knihy, které nelze přečíst celé…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Sledované adresáře…"

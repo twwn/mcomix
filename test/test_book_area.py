@@ -2086,8 +2086,8 @@ class StorePagesAsWebpEntryTest(_FourCoversTest):
 
 class BooksOnShowEntriesTest(_FourCoversTest):
 
-    """"Find duplicates..." and "Select books > Books that cannot be
-    read in full..." look among the books on show, so they are offered
+    """"Find duplicates" and "Select books > Books that cannot be read
+    in full" look among the books on show, so they are offered
     whatever is selected, where any are shown."""
 
     ACTIONS = ('find-duplicates', 'select-unreadable')
@@ -2107,23 +2107,39 @@ class BooksOnShowEntriesTest(_FourCoversTest):
             self.assertEqual([False, False],
                              [action.get_enabled() for action in actions])
 
-    def test_the_check_is_in_select_books(self):
-        def submenus(model):
+    def _labels(self):
+        """{action: label} for the items of the menu's submenus and
+        their sections."""
+        def items(model):
             for index in range(model.get_n_items()):
-                label = model.get_item_attribute_value(index, 'label', None)
                 links = model.iterate_item_links(index)
                 while links.next():
-                    if links.get_name() == 'submenu':
-                        yield label.get_string(), links.get_value()
-                    yield from submenus(links.get_value())
+                    yield links.get_value()
+                    yield from items(links.get_value())
 
-        select, = [menu for label, menu in
-                   submenus(self.area._book_menu.get_menu_model())
-                   if label.replace('_', '') == 'Select books']
+        return {menu.get_item_attribute_value(index, 'action', None)
+                .get_string(): menu.get_item_attribute_value(
+                    index, 'label', None).get_string()
+                for menu in items(self.area._book_menu.get_menu_model())
+                for index in range(menu.get_n_items())
+                if menu.get_item_attribute_value(index, 'action', None)}
+
+    def test_the_check_is_in_select_books(self):
+        select = _submenu(self.area._book_menu.get_menu_model(),
+                          'Select books')
         self.assertEqual(
             'books.select-unreadable',
             select.get_item_attribute_value(
                 select.get_n_items() - 1, 'action', None).get_string())
+
+    def test_neither_promises_a_question(self):
+        """Both ended in an ellipsis, which says the item asks for more
+        before it acts, as "Repack as ZIP…" asks where to: each starts
+        its work as its window opens."""
+        labels = self._labels()
+        for name in self.ACTIONS:
+            with self.subTest(name):
+                self.assertFalse(labels['books.' + name].endswith('…'))
 
 
 class MiddleClickTest(_FourCoversTest):

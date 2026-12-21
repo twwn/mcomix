@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -3362,8 +3362,8 @@ msgstr "Pašalinti ir perkelti į _šiukšlinę"
 msgid "Clean _up"
 msgstr "Iš_valyti"
 
-msgid "Find _duplicates…"
-msgstr "_Ieškoti dublikatų…"
+msgid "Find _duplicates"
+msgstr "_Ieškoti dublikatų"
 
 msgid "Add to collection"
 msgstr "Pridėti į kolekciją"
@@ -3430,8 +3430,8 @@ msgstr "Knygos be puslapių"
 msgid "Books whose file is not there"
 msgstr "Knygos, kurių failo nėra"
 
-msgid "Books that cannot be read in full…"
-msgstr "Knygos, kurių nepavyksta perskaityti visų…"
+msgid "Books that cannot be read in full"
+msgstr "Knygos, kurių nepavyksta perskaityti visų"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -3498,9 +3498,6 @@ msgstr "Knygos su klaidomis"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Nepavyko pridėti naujos kolekcijos pavadinimu „%s“."
-
-msgid "Books that cannot be read in full"
-msgstr "Knygos, kurių nepavyksta perskaityti visų"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -3902,6 +3899,12 @@ msgstr "Įt_raukti"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Ieškoti naujų _knygų pirmą kartą parodžius biblioteką"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "_Ieškoti dublikatų…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "Knygos, kurių nepavyksta perskaityti visų…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Stebimi aplankai…"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -3837,8 +3837,8 @@ msgstr "_Usuń i przenieś do kosza"
 msgid "Clean _up"
 msgstr "_Wyczyść"
 
-msgid "Find _duplicates…"
-msgstr "Zn_ajdź duplikaty…"
+msgid "Find _duplicates"
+msgstr "Zn_ajdź duplikaty"
 
 msgid "Add to collection"
 msgstr "Dodaj do kolekcji"
@@ -3905,8 +3905,8 @@ msgstr "Książki bez stron"
 msgid "Books whose file is not there"
 msgstr "Książki, których pliku nie ma"
 
-msgid "Books that cannot be read in full…"
-msgstr "Książki, których nie da się odczytać w całości…"
+msgid "Books that cannot be read in full"
+msgstr "Książki, których nie da się odczytać w całości"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -3978,9 +3978,6 @@ msgstr "Książki z błędami"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Nie można dodać nowej kolekcji o nazwie „%s“."
-
-msgid "Books that cannot be read in full"
-msgstr "Książki, których nie da się odczytać w całości"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -4412,6 +4409,12 @@ msgstr "_Włącz"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "Zn_ajdź duplikaty…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "Książki, których nie da się odczytać w całości…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Obserwowane katalogi…"

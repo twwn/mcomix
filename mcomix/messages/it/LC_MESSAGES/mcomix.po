@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:28+0100\n"
+"POT-Creation-Date: 2026-12-21 08:36+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -3386,8 +3386,8 @@ msgstr "_Rimuovi e sposta nel cestino"
 msgid "Clean _up"
 msgstr "P_ulisci"
 
-msgid "Find _duplicates…"
-msgstr "Trova _duplicati…"
+msgid "Find _duplicates"
+msgstr "Trova _duplicati"
 
 msgid "Add to collection"
 msgstr "Aggiungi a una collezione"
@@ -3454,8 +3454,8 @@ msgstr "Libri senza pagine"
 msgid "Books whose file is not there"
 msgstr "Libri il cui file non c'è"
 
-msgid "Books that cannot be read in full…"
-msgstr "Libri che non si leggono per intero…"
+msgid "Books that cannot be read in full"
+msgstr "Libri che non si leggono per intero"
 
 msgctxt "Library covers menu"
 msgid "Select boo_ks"
@@ -3519,9 +3519,6 @@ msgstr "Libri con errori"
 #, python-format
 msgid "Could not add a new collection called '%s'."
 msgstr "Impossibile aggiungere una nuova collezione chiamata '%s'."
-
-msgid "Books that cannot be read in full"
-msgstr "Libri che non si leggono per intero"
 
 #, python-format
 msgid "Checking %(done)d of %(count)d book"
@@ -3915,6 +3912,12 @@ msgstr "_Includi"
 msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Cerca _nuovi libri quando la libreria viene mostrata per la prima volta"
+
+#~ msgid "Find _duplicates…"
+#~ msgstr "Trova _duplicati…"
+
+#~ msgid "Books that cannot be read in full…"
+#~ msgstr "Libri che non si leggono per intero…"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Cartelle sorvegliate…"
