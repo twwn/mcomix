@@ -1,3 +1,218 @@
+# MComix 26.12.1
+## Release date: 2026-12-21
+
+The library now shows in the main window, so Hide all and fullscreen apply to it too. Hide all also puts away the library's new bar above the covers. Keys to know:
+
+- CTRL+M is now a second key for "Hide all", beside I. It no longer shows or hides the menu bar alone; "Menubar" has no key until one is given in the Shortcuts tab. Each bar is under "View → Bars", and in the right-click menu of the menu bar or the toolbar.
+- In fullscreen, Hide all (I, CTRL+M) now shows or hides the bars too, until fullscreen is left. "Automatically hide all bars in fullscreen" (Preferences, Appearance) decides only how each fullscreen starts.
+- Over the library's covers, letters type into the search, F and I among them. There, use CTRL+M for Hide all and F11 for fullscreen.
+- Over the library, Escape goes back to the open book; without one, it leaves fullscreen.
+- The covers' right-click menu starts with "Back to the book" over a book, "Leave fullscreen" in fullscreen, and "Hide all" while the bars are put away. The button in the upper right corner that leaves fullscreen now shows over the covers too.
+
+Feature ideas and requests are welcome in the [issues](https://github.com/twwn/mcomix/issues): I am out of ideas myself.
+
+### New
+
+- "File → Print…" prints the view, the current page or a range of pages: a Print window chooses one page, two facing pages or the spread on each sheet, the whole page, the width filled or the actual size, with a preview of the first sheet, before the desktop's print dialog ([feature request 77](https://sourceforge.net/p/mcomix/feature-requests/77/)).
+- How many steps of zoom double a page is a preference, "Zoom steps to double the size" in the Display tab: 4 by default, 1 to 16. Contributed by julienmn.
+- Properties shows the ComicBookInfo tags ComicTagger writes into a ZIP's comment, in a book without a ComicInfo.xml.
+
+### Library
+
+- The library is a view over the pages in the main window, not a window of its own: "Library…" (CTRL+L) shows it over the book, Escape gives the pages back.
+- Its list of collections stands beside the covers ("Collection list" or F9); what it says goes to the main window's status bar, and its messages lie on the covers, where they can be selected and copied and stay while the pointer is on them.
+- "Open without closing library", CTRL+W and the library window's size preferences are gone; the collection shown last is kept, the one the main window's covers showed.
+- The library's search field has a clear button.
+- "Copy" puts the books selected, one or many, on the clipboard as files a file manager pastes, with their paths; it was offered for one book alone, as its path and cover.
+- A new built-in collection, "Bookmarks", lists the books that have bookmarks.
+- Books can be dragged onto a main window to open there, also in another running MComix.
+- Opened while a book is open, the library selects that book's cover; with none open, the cover of the book closed last.
+- A selected cover is marked by a ring round it and an accent line on its edge, easy to find among small or colored covers.
+- The covers are shown on the color scheme's ground, no longer on black in every scheme.
+- Stored covers of books no longer in the library are removed, once a day.
+- The collection list has a Folders section, the watched folders and the folders in them, each showing the books it holds.
+- Watched folders can leave folders out: the dialog lists them, with Exclude and Include, and its Add takes several folders at once.
+- An empty library offers to open a book and says where books come from; an empty collection or a search that finds nothing says so.
+- A bar above the covers holds "Collection list", "Add…", "Watched folders…", the search and "View options" (collection, reading state, "Select books", "Sort", "Cover size"); CTRL+M hides it with the other bars. The covers' right-click menu acts on the selected books alone, offers only the Mark item that would change one, and ends with the book's file: Open with, Open containing folder and Properties.
+- A symbolic link or hard link to a book in the library no longer adds it again, and the page last read is found through either path. Clean up offers to join books already held twice.
+
+### Free up space
+
+- The File menu's "Free up space" submenu shrinks oversized pages and repacks the open book as ZIP, as the library does.
+- "Shrink oversized pages…" says before it starts that some books have no trash, and asks what to do with their originals.
+- The summary after shrinking, converting or repacking books puts the books with errors into a collection, "Books with errors", and shows it, instead of only selecting them.
+- "Repack as ZIP…" keeps a ZIP's comments and its empty folders: "Keep empty folders and comments when repacking as ZIP" in Preferences, on by default.
+- "Shrink oversized pages…" lists the books that save the largest share first.
+
+### Editing and saving
+
+- "Edit archive" (CTRL+E) opens the archive editor in the main window over the pages, not in a dialog of its own.
+- There is no Apply: edits go into the open book as they are made, and Undo takes them back with the book's other changes.
+- Close, Escape or CTRL+E again leaves the editor.
+- Each page is named under its thumbnail, the whole name in the tooltip; "Import…" is in the page grid's right-click menu too.
+- A double click, or Enter, on a page shows it in the window and leaves the editor.
+- Ctrl+Left and Ctrl+Right move the selected pages one place, Ctrl+Up and Ctrl+Down one row, Ctrl+Home and Ctrl+End to the first or last place.
+- The comment list takes several files at once; Remove takes them all out as one change.
+- "Undo all", in the Edit menu and in the archive editor's Undo menu and right-click menus, takes back every change to the pages at once; Redo makes them again one by one. In the editor it asks first when it would take back changes the main window made.
+- The editor's row has Save, which writes the book in place, and its Undo takes back one change at a click. Its lists say "Remove pages" and "Remove files", its first tab "Pages", and its menus follow the window's: Save page as, Undo, Redo, Undo all.
+- "File → Save" (CTRL+S) writes the changes to the pages into the book; the window's title starts with an asterisk while there are changes not written.
+- A failed save says where and why, and that the open book keeps its changes; "Save as" to another file says where it went.
+- "Keep the original dates when saving an archive" (Preferences, Behavior) gives a saved archive the dates of the one it was made from. Off by default.
+
+### Changes
+
+- "Enhance image" (E) is a card over the top end corner of the pages, moved by its title, not a window over the page it changes; the pages stay in view and the window's keys work.
+- The slideshow starts on F5, no longer on CTRL+S, and is a tick, "Slideshow". Refresh moved from F5 to CTRL+R. Minimize has no key of its own, no longer N. Preferences opens on CTRL+comma as well as F12.
+- CTRL+M hides and shows the bars, as I does ("Hide all"); View → Bars, the page's right-click menu and a right click on the menubar or the toolbar offer each bar, the status bar's fields among them.
+- The status bar's fields are named for what they show, name themselves on hover, and can be copied, each by an access key.
+- The View menu has "Page information" (Tab's overlay, which was "OSD panel"); the Go menu has Random page and Random book; the page menu has Animation over an animated page.
+- The window's title names the book first, then the page.
+- Labels are in sentence case, dialog buttons say what they do instead of Yes, No or OK, every menu item has an access key, a tool button's tooltip names its key, and an ellipsis marks only items that ask for more.
+- Every label is in American English: "color", "behavior", "gray", "Rotate 90° counterclockwise".
+- Preferences: tooltips say what each setting does; a setting that does nothing while another is off is grayed; the color profile and the unpack folder are chosen in a dialog; the thread and cache spinners say "Auto" and "All"; the button row holds Close alone, each reset in its tab.
+- The Shortcuts tab has a search field and its groups open; a key can be reset for one function alone; a key taken from another function says so, and "Reset keys" asks first.
+- A cover's tooltip names its book; covers, pages and buttons that show only an icon have accessible names.
+- "Go to page" lists the folders a book's pages lie in as its chapters, in a book that names none.
+- Skip this page, Show this page alone, Cover in the library, Save rotation to file, Remove bookmark and Put back pages picked out can be given keys in Preferences, Shortcuts; a key acts on the page on screen.
+- The installed translations take 0.7 MB where they took 2.3 MB.
+- A book moved to another disk shows its progress and can be canceled; the window no longer freezes while it is copied.
+- In "Go to page", typing in the chapter list finds a chapter by any part of its title.
+- Requires GTK 4.14, GLib 2.80, PyGObject 3.48.2, pycairo 1.25.1 and Pillow 10.2.0 or newer, the versions of Ubuntu 24.04.
+- The password of an encrypted archive is typed into GTK's password entry, which warns of Caps Lock and can show what was typed.
+- Labels and messages write an ellipsis as one character, "…", in every language.
+- "Make pages smaller without loss", "Shrink oversized pages" and "Repack as ZIP" can be given keys in the Shortcuts tab.
+- The Shortcuts tab names a key that has no sign of its own as the tooltip does, "Ä" rather than "adiaeresis".
+- Properties name the file a symbolic link leads to.
+- Properties show the genre, tags, characters, age rating and summary a ComicInfo.xml gives.
+- The page's right-click menu offers Properties.
+- The Flatpak comes with 7-Zip 26.06.
+- Troubleshooting names where the Flatpak keeps settings, data and thumbnails.
+- An installed MComix takes about 6 MB less: the translations are stored compressed, and their sources are no longer installed.
+- The thumbnails' background follows the page's color by default.
+- The page number in fullscreen can show the time beside it (Preferences, Display). Off by default.
+- In double page mode the first page stands alone as a title page in a folder of images too, not only in an archive.
+- "File → Open" and the library's "Add…" show a file browser of MComix' own beside the preview, in place of GTK's deprecated file chooser, with GTK's keys and settings: places, folder buttons, Back and Forward by ALT+Left and ALT+Right or the mouse's side buttons, a typed path or pasted file:// location with Tab, files dropped on it or dragged out of it, folders dropped on the places as bookmarks, a search word by word through the folders below, recent files newest first, names in the order pages are sorted, Size, Type and Time columns to choose from the headings, a band to select with, and right-click menus, also from the keyboard, on places and files to copy a path, show hidden files, rename, delete or move to the trash.
+- Saving a page, the editor's "Save as" and "Import", "Move to → Other folder…" and choosing a folder ask the desktop's own file dialog, and say so when the desktop cannot show it.
+
+### Faster
+
+- The archive editor opened again shows its thumbnails at once, where it made each page's again.
+- The library sorts its covers faster: by date added, 10,000 books in 19 ms where it took 32.
+- "Repack as ZIP…" writes as many books at once as there are processors, where it wrote two.
+
+- "Shrink oversized pages…" finds the books to shrink several at once, many times faster.
+- Selecting many covers at once no longer holds up the window.
+- "Repack as ZIP…" leaves a ZIP packed that way already without writing it again.
+- Moving many books from the library no longer sorts the covers again for each book: 800 books among 8,000 covers took 15 s, now 4 s.
+- Removing many books that stand together in the library takes a moment: 2,000 of 8,000 covers in 0.1 s, where it took 5.5 s.
+- Each book a scan adds while the library is shown appears without a walk over every cover, which took 4.8 ms a book at 8,000 covers.
+- Selecting many books in the library is quicker: the status line reads their pages and sizes from the library in one go (all of 10,000 in 27 ms, where it took 65 ms).
+- The space-saving commands write two books at once, up to a quarter faster.
+- PDF and DjVu covers come about four times faster: their pages are drawn at the cover's size, not the page's, and every PDF after the first starts its worker with PyMuPDF already loaded (not on Windows).
+
+### Windows
+
+- The Windows packages build again with UnRAR.dll 7.30, which moved its DLLs.
+- A read-only book, such as one copied off a CD, moves to another drive instead of staying in both places.
+- A program beside the book opened, such as a 7z.exe or unrar.exe downloaded with it, is no longer run in place of the one installed.
+- A read-only page copied or dragged out of the archive editor no longer stays behind in the temporary folder.
+- Closing a book no longer leaves its pages in the temporary folder when one was still being read.
+- Thumbnails and drawn library covers are kept in `%LOCALAPPDATA%\MComix`, outside the roaming profile.
+- Deleting the open book from the library works where the library holds its path in another case than the folder spells it.
+- A folder junction is passed over as a symbolic link is: the library's scan no longer walks through one, nor does the next and previous book's walk or "Open folder tree as one book".
+- A KFX page in JPEG XR or from an embedded PDF, and a page read by 7z, no longer fail while a virus scanner reads the file written for them.
+- Shrinking pages and saving PNG pages as WebP no longer fail a page whose WebP was not kept while a virus scanner read it.
+- Check books and the shrink survey no longer fail a sound book while a virus scanner reads a page taken out of it.
+
+### Fixes
+
+- The zoom set with the keys, the wheel or a pinch is kept for the next start, as the zoom mode is.
+- The slideshow turns the page where the page ends, even with "Turn the page when scrolling past its edge" off, and without waiting at each page's end.
+- The slideshow ends at the end of the last book it can go on to, instead of running on and keeping the screen on.
+- A slideshow no longer turns pages while a question about the book is up.
+- With "Use smart scrolling" off, Space scrolls straight down, as the mouse wheel does, instead of reading each row across.
+- In double page mode, End shows the last two pages together where turning forward does, instead of the last page alone, and going back from the next book shows the last page alone where turning forward does.
+- In double page mode, a turn of one page next to a wide page brings in the next page beside the one beyond it, instead of showing a page alone that was on screen already or that could be paired.
+- In a folder of images, a folder or pipe named like a picture is no longer a page that cannot be read; a pipe froze the window.
+- A page of a TIFF book in gray with a premultiplied alpha channel shows, instead of failing to be read.
+- The date in the status bar and in Properties no longer stops a page from showing, or Properties from listing its rows, for a date the system cannot write, such as one before 1970 on Windows.
+- The page marked to be swapped (Ctrl+Shift+click) stays marked when pages in front of it are taken out, put back or reordered, instead of the mark passing to another page.
+- An animated page dropped without being cleared no longer goes on decoding its frames until MComix quits, and is no longer freed on that thread, which could abort the program on X11.
+- The mouse's forward thumb button turns to the next page, no longer showing the information panel.
+- The pointer hides over a page in a window too, not only in fullscreen.
+- CTRL+? and other keys typed with Shift reach their action.
+- The page menu shows its keys, and Delete page can be given one.
+- CTRL+I no longer keeps the inverted colors for the next start.
+- "Repack as ZIP…" keeps each file's date, no longer giving every file the time of the repack.
+- "Repack as ZIP…" and saving with "Always a ZIP" take a RAR, 7z or tar named .cbz, writing the ZIP in its place, instead of saying the book's own name is taken.
+- PDFs open with `mutool` when PyMuPDF is installed but cannot load, instead of failing.
+- A tar book holding a link to a file outside it shows the pages after the link, which stayed missing.
+- The Windows packages carry chardet, as the manual says they do, and guess the encoding of file names and comments that are not UTF-8 with it.
+- "File name (GLib)" and "GLib order" sort a folder or archive whose names hold letters from r to z on Windows, and a file name in another encoding anywhere; they stopped with an error.
+- The "._" files macOS writes beside each file are no longer listed as pages of a folder book, as books by Next and Previous archive, or as new books by a watched folder.
+- The archive editor's page menu offers "Rename page…" and "Save page as…" only over one page, Rename only over one of the book's own, and "Copy pages" and "Remove from archive" only with pages selected, and its comment menu Rename and Remove only over a file, instead of entries that did nothing.
+- "Save page as…" in the archive editor saves a page not yet unpacked, instead of saying it could not be saved.
+- In the archive editor, dragging one of several selected pages moves all of them, not that page alone.
+- On Wayland, dragging pages into another order in the archive editor moves them, where most drags were refused.
+- The archive editor's "Save as" over the open book replaces a change the main window had not written, which closing the book no longer offers to write back over it.
+- The "Write again now?" offer after a change to the pages goes when its book closes, as when another MComix hands over a book: its Save wrote the book opened in its place.
+- The editor's "Import" offers a filter for comment files, which it took but could not be picked there.
+- Pages selected in the archive editor are no longer picked out for removal in the main window, on closing or after "Save As"; the window's own picks stay on their pages.
+- "Not now" for good on the save offer no longer closes edited books without asking; Escape on "Write … again before closing it?" keeps the book and its changes; Next book at the last book no longer asks to write a book that stays open.
+- Deleting a book no longer replaces another book opened while the question was up.
+- Deleting a book whose library cannot be written to still offers to remove its bookmarks.
+- Replace or Rename in the "Could not move" question after another MComix has handed over a book moves nothing, instead of moving the book opened in its place.
+- A folder picked in "Move to → Other folder…" after a slideshow went on to the next book, or another MComix handed one over, moves nothing, instead of moving the book open by then.
+- Moving a book into the folder it is in no longer says a file of that name is there.
+- In the Flatpak, deleting a book on another disk moves it to the trash instead of first offering to delete it permanently.
+- Deleting a book in a folder bind-mounted from another partition moves it to the trash where the mount has the option `x-gvfs-trash`, instead of offering only to delete it permanently.
+- A book MComix deletes, moves or renames no longer leaves its thumbnails in the store other programs share.
+- A library database that cannot be written is reported, in the status bar, when books are removed, filed in a collection or scanned for, instead of the change failing silently.
+- SHIFT+F2 renames the selected book over the library's covers, as F2 does.
+- Watched folders and added folders no longer pick up books from a trash folder.
+- Quitting during a scan of a slow watched folder no longer waits for the scan to finish.
+- A book moved from one watched folder to another keeps its collections and reading place, and is no longer kept twice when its old folder was left empty.
+- Books dragged from another running MComix onto a collection no longer file the wrong books.
+- After books are removed in the library, the next book is selected and keeps the keyboard focus, which also stays on the covers when Clean up draws them anew.
+- A book moved to the trash or deleted in the main window leaves the library at once.
+- ALT+Left and ALT+Right over the covers the main window shows no longer reorder a collection sorted by hand.
+- The covers the main window shows at start or once a book closes have the keyboard, the book just closed picked out, or else the first: Page Down and the arrow keys did nothing there until a cover was clicked.
+- ALT+Enter opens a library book's Properties on keyboards whose Enter sends ISO Enter, as CTRL+Enter opens the book.
+- Collecting books with errors or duplicates from the main window's covers files them and shows the collection, where it stopped with an error.
+- The menu key, Delete, F2, CTRL+C and ALT+Enter over the main window's covers act on the covers alone, no longer first on the page behind them.
+- Remove over a collection asks before it throws away the collection's books and order.
+- A book opened from a file manager while the library is shown opens in front of it.
+- "Select in library" no longer selects covers out of sight.
+- The library's messages say in plain words what failed and what to do, a scan of several watched folders no longer hides each message behind the next, and the Watched folders dialog shows the folders' whole names and says when the scan runs.
+- "Find duplicates" no longer offers another name of a hard-linked book as a copy.
+- "Find duplicates" no longer takes chapters of a series that share their credits pages for copies, nor two books for copies when one repeats the other's cover.
+- "Find duplicates" no longer puts two books unlike each other in one group because a book of only a cover matches a page of each.
+- "Find duplicates" finds a book scanned again with its pages cut a little differently or tagged by a scanner.
+- "Find duplicates" finds a copy with pages put in after its cover, as a translator's, and no longer counts blank pages among those it reads; the first search reads every book again.
+- "Find duplicates" finds the copy of a book of one picture and blank pages.
+- "Find duplicates" finds the copies of books scanned in 16-bit gray.
+- "Find duplicates" finds the copies of pages mostly white, as pages of text, in a large library.
+- "Find duplicates" no longer says it was stopped when a book could not be read.
+- "Find duplicates" no longer removes a book added to the library while its window was open in place of a copy removed meanwhile.
+- "Find duplicates" can be stopped while it compares the books, and lists the copies found so far.
+- "Find duplicates" can also list books whose covers alone look the same, as a copy whose credits or notes pages were taken out: a tick above the list, off by default; none of those books is ticked for removal.
+- Enter in a dialog presses its default button, not its first: on the question about forgetting recent files it deleted them.
+- Escape on the "Open with" commands editor's closing question no longer throws every edit away; its buttons are in the order a book's are.
+- The bookmarks window keeps Remove away from Close.
+- "Shrink oversized pages" no longer ignores a number typed just before pressing Alt+F for Find Books.
+- "Go to page" goes to the last page for a number past it given with Alt+G, as it does with Enter.
+- View → "Title page alone" updates an open Preferences window, which went on showing the old value.
+- The About dialog names MComix' license, GPL 2.0 or later.
+- "Page" and its number can be put in either order by a translation.
+- Rows can be dragged into another order again in "Edit bookmarks" and in the "Open with" commands editor.
+- A recent file or bookmark picked with the keys after a middle click on a menu entry that does nothing opens in this window, no longer in a new one.
+- File → Recent tells books of one name in different folders apart by their folders, as the Bookmarks menu does.
+- A book opened while the data folder is read-only or full is added to the recent list, instead of the open stopping short.
+- A damaged file of page turns, page marks or reading directions is kept as `<name>.broken`, instead of being written over by the next change.
+- A preference that cannot be saved, in a settings folder that cannot be written, is reported in a dialog instead of being lost silently at the next start.
+- A closed window, the library's Properties of a book among them, is no longer freed on a worker thread, which could abort the program.
+- MComix starts where its data or settings folder cannot be made, such as in a home folder that cannot be written, instead of quitting without a word.
+
 # MComix 26.12
 ## Release date: 2026-12-01
 
