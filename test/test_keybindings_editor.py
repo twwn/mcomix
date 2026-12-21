@@ -10,9 +10,9 @@ backspace, and taking a shortcut away from wherever it was bound before
 import os
 import unittest.mock
 
-from gi.repository import Gdk, GLib, Gtk
+from gi.repository import Gdk, GLib, Graphene, Gtk
 
-from . import MComixTest, pump
+from . import MComixTest, descendants, pump, wait_for
 
 from mcomix import column_list
 from mcomix import constants
@@ -167,6 +167,65 @@ class KeybindingEditorTest(MComixTest):
         self.assertIn((self.OTHER, ''), self.window.uimanager.announced)
         with open(constants.KEYBINDINGS_CONF_PATH) as stored:
             self.assertIn('<Control>n', stored.read())
+
+    def _right_click_on(self, row):
+        """Right-click the cell that shows <row>, in a window of its own,
+        and answer what was offered: the labels of the menu that popped
+        up, or None where none did.  A row out of sight has no cell."""
+        window = Gtk.Window(child=self.editor, default_width=900,
+                            default_height=700)
+        self.addCleanup(window.destroy)
+        window.present()
+
+        # On a shortcut's cell, which holds widgets of its own, the
+        # first of which the click lands on; a heading has none.
+        kind = (column_list._AccelCell if row.action is not None
+                else column_list._TextCell)
+
+        def cell():
+            return next((widget for widget in descendants(self.editor._list)
+                         if getattr(widget, 'row', None) is row
+                         and isinstance(widget, kind)
+                         and widget.get_width() > 0), None)
+        self.assertTrue(wait_for(lambda: cell() is not None))
+        ok, point = cell().compute_point(
+            self.editor._list, Graphene.Point().init(
+                cell().get_width() / 2, cell().get_height() / 2))
+        self.assertTrue(ok)
+        with unittest.mock.patch('mcomix.widgets.popup_at') as popped:
+            self.editor._right_clicked(None, 1, point.x, point.y)
+        if not popped.called:
+            return None
+        menu = popped.call_args.args[0].get_menu_model()
+        return [menu.get_item_attribute_value(
+            index, 'label', None).get_string()
+            for index in range(menu.get_n_items())]
+
+    def test_a_right_click_on_an_action_offers_its_reset(self):
+        # The first group's first action: on screen without scrolling.
+        row = self.editor._list.get_row(1)
+        self.assertIsNotNone(row.action)
+        self.editor._list.select_row(self.editor._list.get_row(0))
+        self.assertEqual(['Reset to default keys'],
+                         self._right_click_on(row))
+        self.assertIs(row, self.editor._list.get_selected_row())
+
+    def test_a_right_click_on_a_group_heading_offers_nothing(self):
+        self.assertIsNone(self._right_click_on(self.editor._list.get_row(0)))
+
+    def test_the_menu_key_offers_nothing_without_an_action_selected(self):
+        """Nothing selected, or a group's heading: the key is left to
+        the list."""
+        for row in (None, self.editor._list.get_row(0)):
+            with self.subTest(row=row):
+                if row is None:
+                    self.editor._list.selection.unselect_all()
+                else:
+                    self.editor._list.select_row(row)
+                with unittest.mock.patch('mcomix.widgets.popup_at') as popped:
+                    self.assertFalse(self.editor._menu_key_pressed(
+                        None, Gdk.KEY_Menu, 0, Gdk.ModifierType(0)))
+                popped.assert_not_called()
 
     def test_the_actions_of_a_group_are_under_it(self):
         group = keybindings.BINDING_INFO[self.ACTION]['group']
