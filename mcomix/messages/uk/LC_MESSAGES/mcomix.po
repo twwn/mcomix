@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -1391,7 +1391,7 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "Типово вживати повноекранний режим"
 
-msgid "Automatically hide all toolbars in fullscreen"
+msgid "Automatically hide all bars in fullscreen"
 msgstr "Автоматично ховати всі панелі в повноекранному режимі"
 
 msgid "Page number in fullscreen:"
@@ -2819,7 +2819,7 @@ msgstr "_Нещодавні"
 msgid "_Bookmarks"
 msgstr "_Закладки"
 
-msgid "T_oolbars"
+msgid "B_ars"
 msgstr "П_анелі"
 
 msgid "Statusbar _fields"
@@ -2936,7 +2936,7 @@ msgstr "Пришалтувати за _висотою"
 msgid "Fit _size mode"
 msgstr "Режим припасування _розміру"
 
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "Р_учне масштабування"
 
 msgid "_Never"
@@ -3907,6 +3907,15 @@ msgstr "_Урахувати"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Знаходити нові книжки при першому показі бібліотеки"
+
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "Автоматично ховати всі панелі в повноекранному режимі"
+
+#~ msgid "T_oolbars"
+#~ msgstr "П_анелі"
+
+#~ msgid "M_anual zoom mode"
+#~ msgstr "Р_учне масштабування"
 
 #~ msgid "_Copy file name"
 #~ msgstr "_Копіювати назву файла"

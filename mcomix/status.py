@@ -502,10 +502,10 @@ class Statusbar(Gtk.Box, widgets.Releasable):
 
     #: The fields the popup offers, and the bit each one stands for.
     #: Each is named for what it shows, as the bars beside them in
-    #: View > Toolbars are, and the name is its tooltip too: "Show path"
+    #: View > Bars are, and the name is its tooltip too: "Show path"
     #: showed the book's name, and "Show file numbers" its place among
     #: the books of its folder.  Each has an access key, as every item
-    #: of the Toolbars submenu has.
+    #: of the Bars submenu has.
     FIELDS = (('pagenumber', _('_Page number'), constants.STATUS_PAGE),
               ('filenumber', _('_Book number in folder'), constants.STATUS_FILENUMBER),
               ('resolution', _('Page si_ze and scale'), constants.STATUS_RESOLUTION),
@@ -534,7 +534,7 @@ class Statusbar(Gtk.Box, widgets.Releasable):
             self._field_actions.add_action(action)
             self._field_toggles[name] = action
             fields.append(label, 'statusbar.%s' % name)
-        #: The fields' ticks, which the View menu's Toolbars submenu
+        #: The fields' ticks, which the View menu's Bars submenu
         #: offers too, so that the keyboard reaches them (ui.py).
         self.fields_model = fields
         # What the bar shows, to paste elsewhere (upstream feature

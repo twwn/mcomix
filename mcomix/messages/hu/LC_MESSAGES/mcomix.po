@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -1386,8 +1386,8 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "Teljes képernyő használata alapértelmezetten"
 
-msgid "Automatically hide all toolbars in fullscreen"
-msgstr "Minden eszköztár automatikus elrejtése teljes képernyőn"
+msgid "Automatically hide all bars in fullscreen"
+msgstr "Minden sáv automatikus elrejtése teljes képernyőn"
 
 msgid "Page number in fullscreen:"
 msgstr "Oldalszám teljes képernyőn:"
@@ -2816,8 +2816,8 @@ msgstr "_Legutóbbiak"
 msgid "_Bookmarks"
 msgstr "_Könyvjelzők"
 
-msgid "T_oolbars"
-msgstr "_Eszköztárak"
+msgid "B_ars"
+msgstr "S_ávok"
 
 msgid "Statusbar _fields"
 msgstr "Állapotsor me_zői"
@@ -2933,7 +2933,7 @@ msgstr "Magasság_hoz igazítás"
 msgid "Fit _size mode"
 msgstr "Mérethez _igazítás módja"
 
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "Ké_zi nagyítás"
 
 msgid "_Never"
@@ -3890,6 +3890,15 @@ msgstr "_Visszavétel"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Új könyvek keresése a könyvtár első megjelenítésekor"
+
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "Minden eszköztár automatikus elrejtése teljes képernyőn"
+
+#~ msgid "T_oolbars"
+#~ msgstr "_Eszköztárak"
+
+#~ msgid "M_anual zoom mode"
+#~ msgstr "Ké_zi nagyítás"
 
 #~ msgid "_Copy file name"
 #~ msgstr "F_ájlnév másolása"

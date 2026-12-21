@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -1637,9 +1637,7 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "Domyślnie używaj trybu pełnoekranowego"
 
-#
-# File: src/preferences.py, line: 273
-msgid "Automatically hide all toolbars in fullscreen"
+msgid "Automatically hide all bars in fullscreen"
 msgstr "Automatycznie ukrywaj wszystkie paski w trybie pełnoekranowym"
 
 msgid "Page number in fullscreen:"
@@ -3215,10 +3213,8 @@ msgstr "Os_tatnie"
 msgid "_Bookmarks"
 msgstr "_Zakładki"
 
-#
-# File: src/ui.py, line: 65
-msgid "T_oolbars"
-msgstr "Paski _narzędziowe"
+msgid "B_ars"
+msgstr "Pas_ki"
 
 msgid "Statusbar _fields"
 msgstr "P_ola paska stanu"
@@ -3374,9 +3370,7 @@ msgstr "_Dopasuj na wysokość"
 msgid "Fit _size mode"
 msgstr "Tryb dopasowania rozmiar_u"
 
-#
-# File: src/ui.py, line: 107
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "Tr_yb ręcznego przybliżenia"
 
 msgid "_Never"
@@ -4409,6 +4403,21 @@ msgstr "_Włącz"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
+
+#
+# File: src/preferences.py, line: 273
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "Automatycznie ukrywaj wszystkie paski w trybie pełnoekranowym"
+
+#
+# File: src/ui.py, line: 65
+#~ msgid "T_oolbars"
+#~ msgstr "Paski _narzędziowe"
+
+#
+# File: src/ui.py, line: 107
+#~ msgid "M_anual zoom mode"
+#~ msgstr "Tr_yb ręcznego przybliżenia"
 
 #~ msgid "_Copy file name"
 #~ msgstr "_Kopiuj nazwę pliku"

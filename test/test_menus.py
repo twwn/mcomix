@@ -112,6 +112,25 @@ def _submenu_model(model, label):
     return None
 
 
+class BarsMenuTest(MainWindowLaterTest):
+
+    """View -> Toolbars held the menu bar, the toolbar, the status bar,
+    its fields, the scrollbars, the thumbnails and Hide all: one of its
+    seven items was a toolbar, so the status bar and the scrollbars were
+    not looked for there."""
+
+    def test_the_submenu_of_the_bars_is_named_for_them(self):
+        self.open_main_window()
+        menu = _submenu_model(self.window.menubar.get_menu_model(), 'B_ars')
+        self.assertIsNotNone(menu)
+        sections = [menu.get_item_link(index, 'section')
+                    for index in range(menu.get_n_items())]
+        self.assertIn('St_atusbar', [
+            section.get_item_attribute_value(index, 'label', None)
+            .get_string() for section in sections
+            for index in range(section.get_n_items())])
+
+
 class AutoRotateMenuTest(MainWindowLaterTest):
 
     """Image -> Auto-rotate image put its two conditions in as greyed

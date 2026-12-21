@@ -18,9 +18,9 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 
 ### Bars
 
-- "View → Toolbars" shows or hides the menubar, toolbar, statusbar, scrollbars and thumbnails. A right click on the menubar or the toolbar opens the same items.
+- "View → Bars" shows or hides each bar: "Menubar", "Toolbar", "Statusbar", "Scrollbars" and "Thumbnails". A right click on the menu bar or the toolbar opens the same items.
 - "Hide all", in the same menu, the I key or CTRL+M, puts them all away at once; the same again brings back each bar whose own item is ticked.
-  - With the menubar, toolbar and statusbar each unticked and no thumbnails shown, it ticks those three instead.
+  - With the menu bar, toolbar and status bar each unticked and no thumbnails shown, it ticks those three instead.
   - Over the library's covers, where I is search text, CTRL+M does it.
   - Meanwhile each bar's item keeps its own tick, so the menu shows which bars come back.
   - Choosing a bar while they are away changes its tick and ends "Hide all".
@@ -29,7 +29,7 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 
 ### Status bar
 
-- "View → Toolbars → Statusbar fields" picks the fields it shows: page number, book number in folder, page size and scale, book name, page file name, page file size and date modified.
+- "View → Bars → Statusbar fields" picks the fields it shows: page number, book number in folder, page size and scale, book name, page file name, page file size and date modified.
 - Hovering over a field names it. The fields keep their place from page to page.
 - In a narrow window the names are cut short in the middle. Where they would keep fewer than about 20 characters, whole fields are left out first: the date, then the page file size, the page file name and the book number.
 - A double page's page stretched to the other's size has ", stretched" after its scale.
@@ -38,7 +38,7 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 
 ### Fullscreen
 
-- The F key enters fullscreen. It hides the bars too while "Automatically hide all toolbars in fullscreen" is set; there "Hide all", the I key or CTRL+M shows them again, or puts them away, until fullscreen is left.
+- The F key enters fullscreen. It hides the bars too while "Automatically hide all bars in fullscreen" is set; there "Hide all", the I key or CTRL+M shows them again, or puts them away, until fullscreen is left.
 - Escape leaves fullscreen. So does "Leave fullscreen" at the top of the right-click menu.
 - Moving the mouse in fullscreen, over the pages or the library's covers, shows a button in the upper right corner that leaves it.
 - The button goes again with the pointer when the mouse rests, after "Hide the pointer after" in [Preferences](preferences.md#appearance-tab).

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -1660,9 +1660,7 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "Использовать полноэкранный режим по умолчанию"
 
-#
-# File: src/preferences.py, line: 273
-msgid "Automatically hide all toolbars in fullscreen"
+msgid "Automatically hide all bars in fullscreen"
 msgstr "Автоматически скрывать все панели в полноэкранном режиме"
 
 msgid "Page number in fullscreen:"
@@ -3234,9 +3232,7 @@ msgstr "Пос_ледние открытые"
 msgid "_Bookmarks"
 msgstr "_Закладки"
 
-#
-# File: src/ui.py, line: 65
-msgid "T_oolbars"
+msgid "B_ars"
 msgstr "_Панели"
 
 msgid "Statusbar _fields"
@@ -3394,9 +3390,7 @@ msgstr "Растянуть по _высоте"
 msgid "Fit _size mode"
 msgstr "Режим подгонки под _размер"
 
-#
-# File: src/ui.py, line: 107
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "Ру_чное масштабирование"
 
 msgid "_Never"
@@ -4440,6 +4434,21 @@ msgstr "_Включить"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Находить новые книги при первом показе библиотеки"
+
+#
+# File: src/preferences.py, line: 273
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "Автоматически скрывать все панели в полноэкранном режиме"
+
+#
+# File: src/ui.py, line: 65
+#~ msgid "T_oolbars"
+#~ msgstr "_Панели"
+
+#
+# File: src/ui.py, line: 107
+#~ msgid "M_anual zoom mode"
+#~ msgstr "Ру_чное масштабирование"
 
 #~ msgid "_Copy file name"
 #~ msgstr "_Копировать имя файла"

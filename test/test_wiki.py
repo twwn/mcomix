@@ -272,7 +272,7 @@ class ManualTest(unittest.TestCase):
         self.assertEqual([], missing)
 
     def test_the_bars_are_under_the_submenu_the_page_names(self):
-        """The page sends the reader to "View -> Toolbars" for the bars
+        """The page sends the reader to "View -> Bars" for the bars
         and for "Hide all".  A revision of the page, and of this class'
         docstring, once said there is no such submenu, which the label
         checks above could not catch: "Toolbar" is in ui.py either way."""

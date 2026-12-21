@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -1408,8 +1408,8 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "Als Vorgabe Vollbild benutzen"
 
-msgid "Automatically hide all toolbars in fullscreen"
-msgstr "Bei Vollbild automatisch alle Werkzeugleisten ausblenden"
+msgid "Automatically hide all bars in fullscreen"
+msgstr "Bei Vollbild automatisch alle Leisten ausblenden"
 
 msgid "Page number in fullscreen:"
 msgstr "Seitenzahl im Vollbild:"
@@ -2852,8 +2852,8 @@ msgstr "_Zuletzt geöffnet"
 msgid "_Bookmarks"
 msgstr "Lesezei_chen"
 
-msgid "T_oolbars"
-msgstr "_Werkzeugleisten"
+msgid "B_ars"
+msgstr "L_eisten"
 
 msgid "Statusbar _fields"
 msgstr "_Felder der Statusleiste"
@@ -2970,7 +2970,7 @@ msgstr "Modus mit angepasster _Höhe"
 msgid "Fit _size mode"
 msgstr "Modus mit fester Grö_sse"
 
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "M_anueller Vergrößerungsmodus"
 
 msgid "_Never"
@@ -3940,6 +3940,15 @@ msgstr "Ein_beziehen"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Neue Bücher suchen, wenn die Bibliothek zum ersten Mal angezeigt wird"
+
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "Bei Vollbild automatisch alle Werkzeugleisten ausblenden"
+
+#~ msgid "T_oolbars"
+#~ msgstr "_Werkzeugleisten"
+
+#~ msgid "M_anual zoom mode"
+#~ msgstr "M_anueller Vergrößerungsmodus"
 
 #~ msgid "_Copy file name"
 #~ msgstr "Da_teinamen kopieren"

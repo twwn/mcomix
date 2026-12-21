@@ -248,7 +248,7 @@ class _PreferencesDialog(Dialog):
             'default fullscreen', None))
 
         page.add_row(self._create_pref_check_button(
-            _('Automatically hide all toolbars in fullscreen'),
+            _('Automatically hide all bars in fullscreen'),
             'hide all in fullscreen', None))
 
         page_counter = self._create_page_counter_combobox()

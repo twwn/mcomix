@@ -509,7 +509,7 @@ class LibraryViewTest(_ViewWindowTest):
         self.assertEqual(thumbnails, prefs['show thumbnails'])
 
     def test_the_thumbnails_item_is_greyed_over_it(self):
-        """View > Toolbars > Thumbnails named the thumbnails, which the
+        """View > Bars > Thumbnails named the thumbnails, which the
         library hides, kept their tick, and toggled the collections: F9
         is the covers' "Collection list" there, and the item is greyed,
         with no book under the library or with one."""

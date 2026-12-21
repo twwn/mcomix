@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -1638,10 +1638,8 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "Använd helskärm som standard"
 
-#
-# File: src/preferences.py, line: 273
-msgid "Automatically hide all toolbars in fullscreen"
-msgstr "Göm automatiskt alla verktygsrader i helskärmsläge"
+msgid "Automatically hide all bars in fullscreen"
+msgstr "Göm automatiskt alla rader och lister i helskärmsläge"
 
 msgid "Page number in fullscreen:"
 msgstr "Sidnummer i helskärmsläge:"
@@ -3198,10 +3196,8 @@ msgstr "Senaste f_iler"
 msgid "_Bookmarks"
 msgstr "_Bokmärken"
 
-#
-# File: src/ui.py, line: 65
-msgid "T_oolbars"
-msgstr "_Verktygsrader"
+msgid "B_ars"
+msgstr "_Rader och lister"
 
 msgid "Statusbar _fields"
 msgstr "Statusradens _fält"
@@ -3358,9 +3354,7 @@ msgstr "H_öjdanpassningsläge"
 msgid "Fit _size mode"
 msgstr "_Passa storleksläge"
 
-#
-# File: src/ui.py, line: 107
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "M_anuellt zoomläge"
 
 msgid "_Never"
@@ -4370,6 +4364,21 @@ msgstr "_Inkludera"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hitta nya böcker första gången biblioteket visas"
+
+#
+# File: src/preferences.py, line: 273
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "Göm automatiskt alla verktygsrader i helskärmsläge"
+
+#
+# File: src/ui.py, line: 65
+#~ msgid "T_oolbars"
+#~ msgstr "_Verktygsrader"
+
+#
+# File: src/ui.py, line: 107
+#~ msgid "M_anual zoom mode"
+#~ msgstr "M_anuellt zoomläge"
 
 #~ msgid "_Copy file name"
 #~ msgstr "_Kopiera filnamn"

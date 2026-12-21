@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -1631,9 +1631,7 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "Zadano koristi cijeli zaslon"
 
-#
-# File: src/preferences.py, line: 273
-msgid "Automatically hide all toolbars in fullscreen"
+msgid "Automatically hide all bars in fullscreen"
 msgstr "Automatski sakrij sve trake u cijelom zaslonu"
 
 msgid "Page number in fullscreen:"
@@ -3201,10 +3199,8 @@ msgstr "_Nedavno"
 msgid "_Bookmarks"
 msgstr "_Oznake"
 
-#
-# File: src/ui.py, line: 65
-msgid "T_oolbars"
-msgstr "Alatne _trake"
+msgid "B_ars"
+msgstr "_Trake"
 
 msgid "Statusbar _fields"
 msgstr "_Polja stanja"
@@ -3360,9 +3356,7 @@ msgstr "Prilagodi _visini"
 msgid "Fit _size mode"
 msgstr "N_ačin prilagodbe veličini"
 
-#
-# File: src/ui.py, line: 107
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "R_učno uvećanje"
 
 msgid "_Never"
@@ -4389,6 +4383,21 @@ msgstr "U_ključi"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
+
+#
+# File: src/preferences.py, line: 273
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "Automatski sakrij sve trake u cijelom zaslonu"
+
+#
+# File: src/ui.py, line: 65
+#~ msgid "T_oolbars"
+#~ msgstr "Alatne _trake"
+
+#
+# File: src/ui.py, line: 107
+#~ msgid "M_anual zoom mode"
+#~ msgstr "R_učno uvećanje"
 
 #~ msgid "_Copy file name"
 #~ msgstr "_Kopiraj naziv datoteke"

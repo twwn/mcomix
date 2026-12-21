@@ -24,7 +24,7 @@ Show page numbers on thumbnails |
 Thumbnail size (in pixels) | 80 by default.
 Thumbnail border width (in pixels) | The frame round the sidebar's thumbnails and the library's covers. 1 by default; 0 draws none.
 Start in fullscreen |
-Automatically hide all toolbars in fullscreen | Menu bar, toolbar, status bar, thumbnails and scrollbars go away in fullscreen.
+Automatically hide all bars in fullscreen | Menu bar, toolbar, status bar, thumbnails and scrollbars go away in fullscreen.
 Page number in fullscreen | The pages on screen and their number, lower right: "Never" (the default), "Always", or "For a few seconds after a page turn".
 Show the time beside the page number | The hour and minute after the page number, for reading in fullscreen without the desktop's clock. Off by default.
 

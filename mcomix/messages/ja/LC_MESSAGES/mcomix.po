@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -1366,8 +1366,8 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "デフォルトで全画面表示にする"
 
-msgid "Automatically hide all toolbars in fullscreen"
-msgstr "全画面表示時に自動的に全てのツールバーを隠す"
+msgid "Automatically hide all bars in fullscreen"
+msgstr "全画面表示時に自動的に全てのバーを隠す"
 
 msgid "Page number in fullscreen:"
 msgstr "全画面表示時のページ番号:"
@@ -2774,8 +2774,8 @@ msgstr "最近のファイルを開く(_R)"
 msgid "_Bookmarks"
 msgstr "ブックマーク(_B)"
 
-msgid "T_oolbars"
-msgstr "ツールバー(_O)"
+msgid "B_ars"
+msgstr "各種バー(_O)"
 
 msgid "Statusbar _fields"
 msgstr "ステータスバーの項目(_F)"
@@ -2891,7 +2891,7 @@ msgstr "高さに合わせる(_H)"
 msgid "Fit _size mode"
 msgstr "フィットサイズモード(_S)"
 
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "手動でズームを調整する(_A)"
 
 msgid "_Never"
@@ -3804,6 +3804,15 @@ msgstr "含める(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "ライブラリーを初めて表示したとき新しい本を探す(_L)"
+
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "全画面表示時に自動的に全てのツールバーを隠す"
+
+#~ msgid "T_oolbars"
+#~ msgstr "ツールバー(_O)"
+
+#~ msgid "M_anual zoom mode"
+#~ msgstr "手動でズームを調整する(_A)"
 
 #~ msgid "_Copy file name"
 #~ msgstr "ファイル名をコピー(_C)"

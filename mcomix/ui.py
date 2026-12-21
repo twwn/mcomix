@@ -357,8 +357,9 @@ _IMAGE = ('rotate_90', 'rotate_270', 'rotate_180', None,
           'keep_transformation', None,
           'invert_color', 'enhance_image')
 
-#: The bars: the View menu's Toolbars submenu, and the menu a right
-#: click on the menu bar or the tool bar opens.
+#: The bars: the View menu's Bars submenu, and the menu a right click
+#: on the menu bar or the toolbar opens.  Named Bars, not Toolbars:
+#: one of its items is a toolbar.
 _BARS = ('menubar', 'toolbar', 'statusbar', 'menu_statusbar_fields',
          'scrollbar', 'thumbnails', None, 'hide_all')
 
@@ -874,7 +875,7 @@ class MainUI:
             _Entry('menu_recent', 'text-x-generic', _('_Recent')),
             _Entry('menu_bookmarks_popup', 'mcomix-add-bookmark', _('_Bookmarks')),
             _Entry('menu_bookmarks', None, _('_Bookmarks')),
-            _Entry('menu_toolbars', None, _('T_oolbars')),
+            _Entry('menu_toolbars', None, _('B_ars')),
             # The fields a right click on the status bar picks, there
             # for the keyboard too.
             _Entry('menu_statusbar_fields', None, _('Statusbar _fields')),
@@ -949,7 +950,7 @@ class MainUI:
             _Choice('fit_width_mode', 'mcomix-fit-width-symbolic', _('Fit _width mode'), constants.ZoomMode.WIDTH),
             _Choice('fit_height_mode', 'mcomix-fit-height-symbolic', _('Fit _height mode'), constants.ZoomMode.HEIGHT),
             _Choice('fit_size_mode', 'mcomix-fit-size-symbolic', _('Fit _size mode'), constants.ZoomMode.SIZE),
-            _Choice('fit_manual_mode', 'mcomix-fit-manual-symbolic', _('M_anual zoom mode'), constants.ZoomMode.MANUAL)],
+            _Choice('fit_manual_mode', 'mcomix-fit-manual-symbolic', _('Ma_nual zoom mode'), constants.ZoomMode.MANUAL)],
             3, window.change_zoom_mode)
 
         # Automatically rotate image if width>height or height>width

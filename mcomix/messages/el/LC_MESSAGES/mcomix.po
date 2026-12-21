@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -1588,8 +1588,7 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "Χρήση πλήρους οθόνης από προεπιλογή"
 
-#
-msgid "Automatically hide all toolbars in fullscreen"
+msgid "Automatically hide all bars in fullscreen"
 msgstr "Αυτόματη απόκρυψη όλων των γραμμών σε πλήρη οθόνη"
 
 msgid "Page number in fullscreen:"
@@ -3154,10 +3153,8 @@ msgstr "Π_ρόσφατα"
 msgid "_Bookmarks"
 msgstr "_Σελιδοδείκτες"
 
-#
-# File: src/ui.py, line: 65
-msgid "T_oolbars"
-msgstr "_Γραμμές εργαλείων"
+msgid "B_ars"
+msgstr "_Γραμμές"
 
 msgid "Statusbar _fields"
 msgstr "_Πεδία γραμμής κατάστασης"
@@ -3312,9 +3309,7 @@ msgstr "Προσαρμοζμένη κατά _ύψος προβολή"
 msgid "Fit _size mode"
 msgstr "Λειτουργία προσαρμογής στο _μέγεθος"
 
-#
-# File: src/ui.py, line: 107
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "Λειτουργία _χειροκίνητου ζουμ"
 
 msgid "_Never"
@@ -4327,6 +4322,20 @@ msgstr "Συ_μπερίληψη"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
+
+#
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "Αυτόματη απόκρυψη όλων των γραμμών σε πλήρη οθόνη"
+
+#
+# File: src/ui.py, line: 65
+#~ msgid "T_oolbars"
+#~ msgstr "_Γραμμές εργαλείων"
+
+#
+# File: src/ui.py, line: 107
+#~ msgid "M_anual zoom mode"
+#~ msgstr "Λειτουργία _χειροκίνητου ζουμ"
 
 #~ msgid "_Copy file name"
 #~ msgstr "Αν_τιγραφή ονόματος αρχείου"

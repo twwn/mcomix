@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -1356,8 +1356,8 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "전체화면을 기본으로 사용"
 
-msgid "Automatically hide all toolbars in fullscreen"
-msgstr "전체화면 상태에서 도구모음 숨김"
+msgid "Automatically hide all bars in fullscreen"
+msgstr "전체화면 상태에서 모든 표시줄 숨김"
 
 msgid "Page number in fullscreen:"
 msgstr "전체화면의 페이지 번호:"
@@ -2747,8 +2747,8 @@ msgstr "최근 파일(_R)"
 msgid "_Bookmarks"
 msgstr "책갈피(_B)"
 
-msgid "T_oolbars"
-msgstr "도구 모음(_O)"
+msgid "B_ars"
+msgstr "표시줄(_O)"
 
 msgid "Statusbar _fields"
 msgstr "상태바 항목(_F)"
@@ -2864,7 +2864,7 @@ msgstr "세로길이 맞춤(_H)"
 msgid "Fit _size mode"
 msgstr "고정 크기 맞춤(_S)"
 
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "수동 확대/축소 조절(_A)"
 
 msgid "_Never"
@@ -3769,6 +3769,15 @@ msgstr "포함(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
+
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "전체화면 상태에서 도구모음 숨김"
+
+#~ msgid "T_oolbars"
+#~ msgstr "도구 모음(_O)"
+
+#~ msgid "M_anual zoom mode"
+#~ msgstr "수동 확대/축소 조절(_A)"
 
 #~ msgid "_Copy file name"
 #~ msgstr "파일명 복사(_C)"

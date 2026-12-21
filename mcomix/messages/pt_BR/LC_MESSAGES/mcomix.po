@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -1390,7 +1390,7 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "Usar tela cheia por padrão"
 
-msgid "Automatically hide all toolbars in fullscreen"
+msgid "Automatically hide all bars in fullscreen"
 msgstr "Ocultar automaticamente todas as barras em tela cheia"
 
 msgid "Page number in fullscreen:"
@@ -2814,8 +2814,8 @@ msgstr "_Recentes"
 msgid "_Bookmarks"
 msgstr "Fa_voritos"
 
-msgid "T_oolbars"
-msgstr "_Barra de ferramentas"
+msgid "B_ars"
+msgstr "_Barras"
 
 msgid "Statusbar _fields"
 msgstr "_Campos da barra de status"
@@ -2931,7 +2931,7 @@ msgstr "Modo _ajuste de altura"
 msgid "Fit _size mode"
 msgstr "Modo de a_juste ao tamanho"
 
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "Modo de _zoom manual"
 
 msgid "_Never"
@@ -3879,6 +3879,15 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Procurar novos livros na primeira vez que a biblioteca for exibida"
+
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "Ocultar automaticamente todas as barras em tela cheia"
+
+#~ msgid "T_oolbars"
+#~ msgstr "_Barra de ferramentas"
+
+#~ msgid "M_anual zoom mode"
+#~ msgstr "Modo de _zoom manual"
 
 #~ msgid "_Copy file name"
 #~ msgstr "_Copiar o nome do arquivo"

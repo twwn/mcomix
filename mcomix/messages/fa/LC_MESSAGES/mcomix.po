@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -1571,8 +1571,7 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "استفادهٔ پیش‌فرض از تمام‌صفحه"
 
-#
-msgid "Automatically hide all toolbars in fullscreen"
+msgid "Automatically hide all bars in fullscreen"
 msgstr "نهفتن خودکار همهٔ نوارها در تمام‌صفحه"
 
 msgid "Page number in fullscreen:"
@@ -3092,10 +3091,8 @@ msgstr "_اخیر"
 msgid "_Bookmarks"
 msgstr "نشان_ک‌ها"
 
-#
-# File: src/ui.py, line: 65
-msgid "T_oolbars"
-msgstr "ن_وارهای ابزار"
+msgid "B_ars"
+msgstr "ن_وارها"
 
 msgid "Statusbar _fields"
 msgstr "فی_لدهای نوار وضعیت"
@@ -3250,9 +3247,7 @@ msgstr "حالت منطبق با _ارتفاع صفحه"
 msgid "Fit _size mode"
 msgstr "حالت جا _شدن در اندازه"
 
-#
-# File: src/ui.py, line: 107
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "حا_لت بزرگ‌نمایی دستی"
 
 msgid "_Never"
@@ -4235,6 +4230,20 @@ msgstr "شامل _کردن"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نمایش کتاب‌خانه"
+
+#
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "نهفتن خودکار همهٔ نوارها در تمام‌صفحه"
+
+#
+# File: src/ui.py, line: 65
+#~ msgid "T_oolbars"
+#~ msgstr "ن_وارهای ابزار"
+
+#
+# File: src/ui.py, line: 107
+#~ msgid "M_anual zoom mode"
+#~ msgstr "حا_لت بزرگ‌نمایی دستی"
 
 #~ msgid "_Copy file name"
 #~ msgstr "_رونوشت نام پرونده"

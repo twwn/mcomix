@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -1345,8 +1345,8 @@ msgstr "頁面預覽縮圖與書庫封面周圍的邊框。設為 0 則不繪製
 msgid "Start in fullscreen"
 msgstr "預設使用全螢幕模式"
 
-msgid "Automatically hide all toolbars in fullscreen"
-msgstr "全螢幕時模式自動隱藏所有工具列"
+msgid "Automatically hide all bars in fullscreen"
+msgstr "全螢幕模式時自動隱藏所有列與捲軸"
 
 msgid "Page number in fullscreen:"
 msgstr "全螢幕時的頁碼："
@@ -2684,8 +2684,8 @@ msgstr "最近開啟過的(_R)"
 msgid "_Bookmarks"
 msgstr "書籤(_B)"
 
-msgid "T_oolbars"
-msgstr "工具列(_O)"
+msgid "B_ars"
+msgstr "列與捲軸(_O)"
 
 msgid "Statusbar _fields"
 msgstr "狀態列欄位(_F)"
@@ -2801,7 +2801,7 @@ msgstr "符合高度模式(_H)"
 msgid "Fit _size mode"
 msgstr "符合大小模式(_S)"
 
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "手動縮放模式(_A)"
 
 msgid "_Never"
@@ -3689,6 +3689,15 @@ msgstr "納入(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次顯示書庫時尋找新書(_L)"
+
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "全螢幕時模式自動隱藏所有工具列"
+
+#~ msgid "T_oolbars"
+#~ msgstr "工具列(_O)"
+
+#~ msgid "M_anual zoom mode"
+#~ msgstr "手動縮放模式(_A)"
 
 #~ msgid "_Copy file name"
 #~ msgstr "複製檔案名稱(_C)"

@@ -166,7 +166,7 @@ class EditorModeTest(_EditorBookTest):
                          [self._sensitive(name) for name in waiting])
 
     def test_f9_waits_under_the_panel(self):
-        """F9 and View > Toolbars > Thumbnails changed the sidebar of
+        """F9 and View > Bars > Thumbnails changed the sidebar of
         thumbnails the editor hides, to show only once it had gone."""
         shown = prefs['show thumbnails']
         self.panel = self.window.show_editor()

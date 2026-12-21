@@ -842,7 +842,7 @@ class MainWindowTest(MComixTest):
         """The tool bar had no key and no item but in the View menu,
         which with the menu bar hidden took CTRL+M, the menu and CTRL+M
         again.  A right click on the menu bar or the tool bar opens the
-        bars' menu, the Toolbars submenu's items, where it was clicked."""
+        bars' menu, the Bars submenu's items, where it was clicked."""
         popup = self.window.uimanager.bars_popup
         for bar in (self.window.menubar, self.window.toolbar):
             clicks = [controller for controller in bar.observe_controllers()
@@ -866,7 +866,7 @@ class MainWindowTest(MComixTest):
 
     def test_the_status_bar_fields_are_under_view_toolbars(self):
         """The fields the status bar shows were picked only by a right
-        click on the bar, which no key reaches.  View -> Toolbars offers
+        click on the bar, which no key reaches.  View -> Bars offers
         them too, ticked as the preference says, and a tick there turns
         the field on as one in the bar's own menu does."""
         view = [model for model in self._submenus(

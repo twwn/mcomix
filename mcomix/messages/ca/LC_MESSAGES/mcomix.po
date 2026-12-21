@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -1621,9 +1621,7 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "Usa la pantalla completa per defecte"
 
-#
-# File: src/preferences.py, line: 273
-msgid "Automatically hide all toolbars in fullscreen"
+msgid "Automatically hide all bars in fullscreen"
 msgstr "Amaga automàticament totes les barres en pantalla completa"
 
 msgid "Page number in fullscreen:"
@@ -3195,10 +3193,8 @@ msgstr "_Recents"
 msgid "_Bookmarks"
 msgstr "_Marcadors"
 
-#
-# File: src/ui.py, line: 65
-msgid "T_oolbars"
-msgstr "Barres d'_eines"
+msgid "B_ars"
+msgstr "_Barres"
 
 msgid "Statusbar _fields"
 msgstr "_Camps de la barra d'estat"
@@ -3354,9 +3350,7 @@ msgstr "Ajusta a l'al_çada"
 msgid "Fit _size mode"
 msgstr "Mode d'ajust a _la mida"
 
-#
-# File: src/ui.py, line: 107
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "_Zoom manual"
 
 msgid "_Never"
@@ -4365,6 +4359,21 @@ msgstr "_Inclou"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
+
+#
+# File: src/preferences.py, line: 273
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "Amaga automàticament totes les barres en pantalla completa"
+
+#
+# File: src/ui.py, line: 65
+#~ msgid "T_oolbars"
+#~ msgstr "Barres d'_eines"
+
+#
+# File: src/ui.py, line: 107
+#~ msgid "M_anual zoom mode"
+#~ msgstr "_Zoom manual"
 
 #~ msgid "_Copy file name"
 #~ msgstr "_Copia el nom del fitxer"

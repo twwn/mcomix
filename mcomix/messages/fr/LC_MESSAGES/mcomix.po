@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -1405,8 +1405,8 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "Utiliser le mode plein écran par défaut"
 
-msgid "Automatically hide all toolbars in fullscreen"
-msgstr "Masquer automatiquement les barres d'outils en plein écran"
+msgid "Automatically hide all bars in fullscreen"
+msgstr "Masquer automatiquement toutes les barres en plein écran"
 
 msgid "Page number in fullscreen:"
 msgstr "Numéro de page en plein écran :"
@@ -2852,8 +2852,8 @@ msgstr "Fichiers _récents"
 msgid "_Bookmarks"
 msgstr "_Signets"
 
-msgid "T_oolbars"
-msgstr "Barre d'ou_tils"
+msgid "B_ars"
+msgstr "_Barres"
 
 msgid "Statusbar _fields"
 msgstr "_Champs de la barre d'état"
@@ -2970,7 +2970,7 @@ msgstr "Adapter à la _hauteur"
 msgid "Fit _size mode"
 msgstr "Adapter _à une taille fixe"
 
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "Zoom m_anuel"
 
 msgid "_Never"
@@ -3935,6 +3935,15 @@ msgstr "_Inclure"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Chercher les nouveaux livres au premier affichage de la bibliothèque"
+
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "Masquer automatiquement les barres d'outils en plein écran"
+
+#~ msgid "T_oolbars"
+#~ msgstr "Barre d'ou_tils"
+
+#~ msgid "M_anual zoom mode"
+#~ msgstr "Zoom m_anuel"
 
 #~ msgid "_Copy file name"
 #~ msgstr "_Copier le nom de fichier"

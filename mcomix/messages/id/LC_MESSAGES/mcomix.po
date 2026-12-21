@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -1623,9 +1623,7 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "Gunakan layar penuh secara bawaan"
 
-#
-# File: src/preferences.py, line: 273
-msgid "Automatically hide all toolbars in fullscreen"
+msgid "Automatically hide all bars in fullscreen"
 msgstr "Sembunyikan semua bilah secara otomatis dalam layar penuh"
 
 msgid "Page number in fullscreen:"
@@ -3180,10 +3178,8 @@ msgstr "Te_rkini"
 msgid "_Bookmarks"
 msgstr "B_ookmark"
 
-#
-# File: src/ui.py, line: 65
-msgid "T_oolbars"
-msgstr "Batan_g alat"
+msgid "B_ars"
+msgstr "_Bilah"
 
 msgid "Statusbar _fields"
 msgstr "Bi_dang batang status"
@@ -3339,9 +3335,7 @@ msgstr "Mo_de sesuai tinggi"
 msgid "Fit _size mode"
 msgstr "Mode penye_suaian ukuran"
 
-#
-# File: src/ui.py, line: 107
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "Mode pembesaran m_anual"
 
 msgid "_Never"
@@ -4307,6 +4301,21 @@ msgstr "_Sertakan"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
+
+#
+# File: src/preferences.py, line: 273
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "Sembunyikan semua bilah secara otomatis dalam layar penuh"
+
+#
+# File: src/ui.py, line: 65
+#~ msgid "T_oolbars"
+#~ msgstr "Batan_g alat"
+
+#
+# File: src/ui.py, line: 107
+#~ msgid "M_anual zoom mode"
+#~ msgstr "Mode pembesaran m_anual"
 
 #~ msgid "_Copy file name"
 #~ msgstr "_Salin nama berkas"

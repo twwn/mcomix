@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 08:48+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -1629,9 +1629,7 @@ msgstr ""
 msgid "Start in fullscreen"
 msgstr "Ve výchozím stavu používat celou obrazovku"
 
-#
-# File: src/preferences.py, line: 273
-msgid "Automatically hide all toolbars in fullscreen"
+msgid "Automatically hide all bars in fullscreen"
 msgstr "Automaticky skrýt všechny lišty v režimu celé obrazovky"
 
 msgid "Page number in fullscreen:"
@@ -3184,10 +3182,8 @@ msgstr "_Nedávné"
 msgid "_Bookmarks"
 msgstr "Zálož_ky"
 
-#
-# File: src/ui.py, line: 65
-msgid "T_oolbars"
-msgstr "Lišty _nástrojů"
+msgid "B_ars"
+msgstr "Lišt_y"
 
 msgid "Statusbar _fields"
 msgstr "P_ole stavové lišty"
@@ -3343,9 +3339,7 @@ msgstr "Přizpůsobit na _výšku"
 msgid "Fit _size mode"
 msgstr "_Režim přizpůsobení velikosti"
 
-#
-# File: src/ui.py, line: 107
-msgid "M_anual zoom mode"
+msgid "Ma_nual zoom mode"
 msgstr "Režim ručního _přiblížení"
 
 msgid "_Never"
@@ -4369,6 +4363,21 @@ msgstr "_Zahrnout"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
+
+#
+# File: src/preferences.py, line: 273
+#~ msgid "Automatically hide all toolbars in fullscreen"
+#~ msgstr "Automaticky skrýt všechny lišty v režimu celé obrazovky"
+
+#
+# File: src/ui.py, line: 65
+#~ msgid "T_oolbars"
+#~ msgstr "Lišty _nástrojů"
+
+#
+# File: src/ui.py, line: 107
+#~ msgid "M_anual zoom mode"
+#~ msgstr "Režim ručního _přiblížení"
 
 #~ msgid "_Copy file name"
 #~ msgstr "_Kopírovat název souboru"

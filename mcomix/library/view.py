@@ -704,7 +704,7 @@ class LibraryView(page_panel.PagePanel):
     def _sidebar_item(self) -> Gio.MenuItem:
         """Collection list, with the window's key for its thumbnails
         beside it, which the library takes for the list (take_action()).
-        A tick named for what it shows, as View > Toolbars' are: "Show
+        A tick named for what it shows, as View > Bars' are: "Show
         sidebar" read as the thumbnails' sidebar of the pages."""
         return widgets.menu_item(
             _('Collection list'), 'library.sidebar',
