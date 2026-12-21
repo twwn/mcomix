@@ -828,6 +828,24 @@ class MainWindowTest(MComixTest):
         self._state_changes_to(False)
         self.assertFalse(leave.get_sensitive())
 
+    def test_each_bar_s_item_turns_its_preference_off_and_on(self):
+        prefs['hide all'] = False
+        for name in self._TOGGLES:
+            preferences.set_by_name('show ' + name, True)
+        self.window.draw_image()
+        self._pump()
+        for name in self._TOGGLES:
+            with self.subTest(name=name):
+                action = self.window.actiongroup.get_action(name)
+                action.activate()
+                self._pump()
+                self.assertFalse(preferences.by_name('show ' + name))
+                self.assertFalse(action.get_active())
+                action.activate()
+                self._pump()
+                self.assertTrue(preferences.by_name('show ' + name))
+                self.assertTrue(action.get_active())
+
     def test_a_bar_chosen_while_hide_all_is_on_ends_it(self):
         """Hidden by "hide all", a bar's own item was greyed until "hide
         all" was turned off again; over the library's covers, where the
