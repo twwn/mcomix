@@ -8234,6 +8234,18 @@ class StartUpOptionsTest(MComixTest):
             with self.subTest(preference=name):
                 self.assertNotIn(name, written)
 
+    def test_the_modes_kept_are_on_again_at_the_start(self):
+        kept = {'stretch': 'stretch', 'crop borders': 'crop_borders',
+                'invert smart scroll': 'invert_scroll',
+                'shuffle books': 'shuffle_books'}
+        for preference in kept:
+            prefs[preference] = True
+        self._start()
+        for preference, name in kept.items():
+            with self.subTest(name=name):
+                self.assertTrue(self._active(name))
+                self.assertTrue(prefs[preference])
+
     def test_a_mode_changed_after_the_start_is_kept(self):
         self._start(zoom_mode=constants.ZoomMode.WIDTH)
         self.window.actiongroup.get_action('fit_height_mode').activate()
