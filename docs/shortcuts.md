@@ -92,7 +92,9 @@ Invert image colours | CTRL+I
 Show/hide thumbnails | F9
 Hide/show all UI elements | I, CTRL+M
 
-Over the library, F9 and "View → Thumbnails" show and hide the list of collections instead of the thumbnails, and Escape gives the pages back; so do CTRL+W and "File → Close" over a book, which stays open.
+- Over the library, F9 shows and hides the list of collections, as the covers' "Collection list" does.
+- "View → Toolbars → Thumbnails" is greyed while the library or the archive editor has the pages' place, since the thumbnails are hidden there.
+- Over a book, Escape, CTRL+W and "File → Close" give the pages back, and the book stays open.
 
 To quit with Escape, give it to Quit in the editor below. While pages are picked out, Escape first puts them all back, whatever it is bound to; then, while the Enhance image card is up, it closes the card.
 

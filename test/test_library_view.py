@@ -442,18 +442,27 @@ class LibraryViewTest(_ViewWindowTest):
         self.assertFalse(prefs['show library sidebar'])
         self.assertEqual(thumbnails, prefs['show thumbnails'])
 
-    def test_the_thumbnails_item_over_it_is_the_collections_too(self):
-        """View > Thumbnails, which shows F9 beside it, toggled the
-        hidden thumbnails' preference over the library, which the key
-        does not: the panel answered for the key only."""
+    def test_the_thumbnails_item_is_greyed_over_it(self):
+        """View > Toolbars > Thumbnails named the thumbnails, which the
+        library hides, kept their tick, and toggled the collections: F9
+        is the covers' "Collection list" there, and the item is greyed,
+        with no book under the library or with one."""
         found = self._shown_without_its_sidebar()
-        thumbnails = prefs['show thumbnails']
+        thumbnails = self.window.actiongroup.get_action('thumbnails')
+        self.assertFalse(thumbnails.get_sensitive())
         self.window.activate_action('win.thumbnails', None)
+        self.assertFalse(found.collection_area.get_visible())
+        self.window.filehandler.open_file(self.books[0])
+        self.assertTrue(wait_for(lambda: self.window.filehandler.file_loaded))
+        self.window.show_library()
+        pump()
+        self.assertTrue(self._shown())
+        self.assertFalse(thumbnails.get_sensitive())
+        press_over_library(self.window, Gdk.KEY_F9)
         self.assertTrue(found.collection_area.get_visible())
-        self.assertEqual(thumbnails, prefs['show thumbnails'])
-        self.assertEqual(
-            thumbnails,
-            self.window.actiongroup.get_action('thumbnails').get_active())
+        self.window.leave_library()
+        pump()
+        self.assertTrue(thumbnails.get_sensitive())
 
     def test_show_sidebar_shows_the_key_that_toggles_it(self):
         self._window()

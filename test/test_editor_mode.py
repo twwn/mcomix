@@ -165,6 +165,19 @@ class EditorModeTest(_EditorBookTest):
         self.assertEqual([True] * len(waiting),
                          [self._sensitive(name) for name in waiting])
 
+    def test_f9_waits_under_the_panel(self):
+        """F9 and View > Toolbars > Thumbnails changed the sidebar of
+        thumbnails the editor hides, to show only once it had gone."""
+        shown = prefs['show thumbnails']
+        self.panel = self.window.show_editor()
+        pump()
+        self.assertFalse(self._sensitive('thumbnails'))
+        self.assertIn('thumbnails', self.window.panels_wait())
+        self.window.activate_action('win.thumbnails', None)
+        self.assertEqual(shown, prefs['show thumbnails'])
+        self.window.hide_editor()
+        self.assertTrue(self._sensitive('thumbnails'))
+
     def test_the_wheel_does_not_turn_the_pages_under_the_panel(self):
         """The page area's wheel turns the book.  The panel covers the page
         area, but a turn must not come from the wheel while the panel has

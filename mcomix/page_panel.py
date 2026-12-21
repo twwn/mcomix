@@ -34,7 +34,11 @@ COVERED_GREYS = frozenset((
     'enhance_image', 'copy_page', 'extract_page', 'print_page', 'delete',
     'osd_panel',
     'delete_permanently', 'menu_move_to', 'menu_move_to_popup', 'lens',
-    'invert_color'))
+    'invert_color',
+    # The sidebar of thumbnails is hidden under such a panel: F9 changed
+    # it out of sight, to show only once the panel had gone, and over
+    # the library the key is the list of collections' (take_action()).
+    'thumbnails'))
 
 
 

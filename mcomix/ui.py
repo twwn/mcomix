@@ -1316,7 +1316,7 @@ class MainUI:
     #: greys them (page_panel.COVERED_GREYS and the panels' own).
     _GREYED_ONLY_BY_PANELS = ('lens', 'invert_color', 'zoom_in', 'zoom_out',
                               'zoom_original', 'menu_move_to',
-                              'menu_open_with')
+                              'menu_open_with', 'thumbnails')
 
     def set_sensitivities(self) -> None:
         """Sets the main UI's widget's sensitivities appropriately."""

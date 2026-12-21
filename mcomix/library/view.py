@@ -74,6 +74,10 @@ _MID_READ_GREYS = page_panel.COVERED_GREYS | frozenset((
 #: keys that turn and scroll the page on screen.
 _MID_READ_WAITS = (page_panel.COVERED_WAITS
                    | page_panel.keys_of(_MID_READ_GREYS))
+#: The window's actions greyed while no book is open under the library:
+#: the thumbnails', whose key F9 shows and hides the list of collections
+#: there (take_action()), as the covers' "Collection list" says.
+_NO_BOOK_GREYS = frozenset(('thumbnails',))
 #: The window's zoom actions, which over the library step the covers'
 #: size (take_action()), and their steps.
 _ZOOM_STEPS = {'zoom_in': 1, 'zoom_out': -1, 'zoom_original': 0}
@@ -613,9 +617,10 @@ class LibraryView(page_panel.PagePanel):
     def follow_book(self) -> None:
         """Grey the window's actions on the pages and let their keys
         wait while a book lies under the library, and neither while none
-        does: Back and Forward then open the books gone through."""
+        does: Back and Forward then open the books gone through.  The
+        thumbnails' item is greyed either way."""
         loaded = self.main_window.filehandler.file_loaded
-        self.greys = _MID_READ_GREYS if loaded else frozenset()
+        self.greys = _MID_READ_GREYS if loaded else _NO_BOOK_GREYS
         self.waits = _MID_READ_WAITS if loaded else frozenset()
 
     def take_action(self, action: str | None) -> bool:
