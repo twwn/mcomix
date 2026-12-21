@@ -7,7 +7,7 @@ A folder of images cannot be added as a book.
 - While no book is open, the main window shows the library: see [below](#while-no-book-is-open).
 - Over a book, "File → Library", CTRL+L or the toolbar's first button shows the library; the item is ticked while it is shown.
 - Escape, CTRL+L again, CTRL+W, "Back to the book" at the top of the covers' menu or a book opened gives the pages back. CTRL+W leaves the book open there.
-- Meanwhile the menu bar's commands on the book or page out of sight are greyed, their keys with them: turning and transforming the page, "Copy", "Save page as…", "Print…", "Delete", "Move to", "Rename archive…", "Properties", comments, "Open with" and "Open containing folder". "Free up space" is left out of "File", as for a book none of its commands is offered for. The covers' menu has these for the selected books.
+- Meanwhile the menu bar's commands on the book or page out of sight are grayed, their keys with them: turning and transforming the page, "Copy", "Save page as…", "Print…", "Delete", "Move to", "Rename archive…", "Properties", comments, "Open with" and "Open containing folder". "Free up space" is left out of "File", as for a book none of its commands is offered for. The covers' menu has these for the selected books.
 - Over the covers the F and I keys type into the search. So in fullscreen the top of the covers' menu also offers "Leave fullscreen" (F11), and while the bars are put away, "Hide all" (CTRL+M), ticked, to bring them back. F11 and CTRL+M work over the covers too.
 - In the search field, Escape first empties the search.
 
@@ -74,7 +74,7 @@ Each lists every collection but the one on show and "Recent", one under another 
 "New collection…" asks for a name and files the books in the collection made.
 A name refused is said in a message over the covers.
 
-### Organise collections
+### Organize collections
 
 Drag a collection onto another to file it there, to any depth.
 Dropped on the edge of a row, it goes beside that collection.
@@ -117,7 +117,7 @@ A folder moved or renamed outside MComix leaves its books without their files.
 
 ![The covers in the main window while no book is open](images/mcomix-covers.png)
 
-<sub>Covers drawn for this picture, one selected, in the pitch-black colour scheme.</sub>
+<sub>Covers drawn for this picture, one selected, in the pitch-black color scheme.</sub>
 
 While no book is open, the main window shows the library.
 [Preferences](preferences.md) turns this off; CTRL+L then shows it.
@@ -129,7 +129,7 @@ While no book is open, the main window shows the library.
 
 - The search field shows the books whose name or path contains every word typed, case aside.
 - It searches as soon as the typing pauses, or at once on Enter. Its clear button shows every book again.
-- CTRL+F opens the field over the top of the covers, centred, where it moves no cover.
+- CTRL+F opens the field over the top of the covers, centered, where it moves no cover.
 - Typing over the covers opens it too, and searches for what is typed. Keys with CTRL or ALT, the function keys, Escape, Enter and the arrows keep their meaning there.
 - Over "Recent" it looks among every book, and "Recent" comes back once the search is emptied.
 - The choice beside the field shows all books, or only the unread, started or finished ones. "Reading state" in the covers' right-click menu is the same choice.
@@ -151,9 +151,9 @@ Untick it there to go back.
 ### What a cover shows
 
 - A book read to its last page has a tick on its cover.
-- A selected cover has a ring round it and a line of the accent colour over its edge.
-- The covers are shown on the ground of the colour scheme (Preferences, Theme).
-- A book whose file is not there, as on a drive not connected, has its cover drawn in grey and faded.
+- A selected cover has a ring round it and a line of the accent color over its edge.
+- The covers are shown on the ground of the color scheme (Preferences, Theme).
+- A book whose file is not there, as on a drive not connected, has its cover drawn in gray and faded.
 - Showing the covers looks again. A book that has come back is drawn as before.
 
 ### Mark books read or unread

@@ -2,24 +2,24 @@
 
 F12 or CTRL+comma opens the dialog. Six tabs: Appearance, Behavior, Navigation, Display, Advanced, and Shortcuts, the keybinding editor ([Keyboard and mouse](shortcuts.md#changing-keys)).
 
-- A preference that does nothing while another is off is greyed, such as the click zones while left clicks turn no page.
+- A preference that does nothing while another is off is grayed, such as the click zones while left clicks turn no page.
 - A path that leads nowhere is marked with a warning sign in its field. "~" is the home folder.
 - Changes apply at once, except the language, the number of thumbnail threads and "Open files in the window that is already open", which are read at start.
 - Picking a language offers to restart MComix, keeping the book, page and window size. Declining keeps the choice for the next start.
 
 ## Appearance tab
 
-Language, colours, thumbnails and fullscreen.
+Language, colors, thumbnails and fullscreen.
 
 Option | Explanation
 -------|------------
 Language (needs restart) | "Auto-detect (default)" follows the system.
 Theme | "Follow the system", "Light", "Dark", or "Pitch black", dark with black backgrounds, for OLED screens. The library's covers are shown on the scheme's ground.
 Hide the pointer after (in seconds) | Once the mouse rests over the page in fullscreen; in a window it stays. The Leave fullscreen button goes with it. 2 by default; 0 keeps both.
-Use this color as background | The colour behind the page.
-Use dynamic background color | A colour taken from the page's edges instead: a page with a white border is shown on white. The default, for the page and for the thumbnails.
-Use checkered background for transparent images | A grey checkerboard behind transparent parts, instead of white.
-Use this color as the thumbnail background | The colour behind the sidebar's thumbnails.
+Use this color as background | The color behind the page.
+Use dynamic background color | A color taken from the page's edges instead: a page with a white border is shown on white. The default, for the page and for the thumbnails.
+Use checkered background for transparent images | A gray checkerboard behind transparent parts, instead of white.
+Use this color as the thumbnail background | The color behind the sidebar's thumbnails.
 Show page numbers on thumbnails |
 Thumbnail size (in pixels) | 80 by default.
 Thumbnail border width (in pixels) | The frame round the sidebar's thumbnails and the library's covers. 1 by default; 0 draws none.
@@ -79,7 +79,7 @@ Let the slideshow go on to the next book |
 
 ## Display tab
 
-Double page mode, page sizes, scaling, colour and the lens.
+Double page mode, page sizes, scaling, color and the lens.
 
 Option | Explanation
 -------|------------
@@ -97,7 +97,7 @@ Automatically rotate images according to their metadata | Such as an Exif orient
 Animation mode | "Normal" plays an animated image; "Never" shows its first frame. P pauses; ] and [ change the speed.
 Scaling quality | "Nearest (pixel art)", "Normal (fast)", "Bilinear", "Bicubic" or "Lanczos (slow)", the default. Slower means sharper. Lanczos keeps fine lines and draws no moiré from screentones.
 Screen color profile | The screen's ICC profile, typed or chosen with the button beside it. Pages are converted into it from sRGB. Empty, the default, converts nothing.
-Rendering intent | How colours the screen cannot show are fitted in: "Perceptual" (the default), "Relative colorimetric", "Saturation" or "Absolute colorimetric". Only with a screen colour profile.
+Rendering intent | How colors the screen cannot show are fitted in: "Perceptual" (the default), "Relative colorimetric", "Saturation" or "Absolute colorimetric". Only with a screen color profile.
 Lens size (in pixels) | The side of the square lens. 200 by default.
 Magnification factor | 2 by default.
 

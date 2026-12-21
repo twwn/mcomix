@@ -7,7 +7,7 @@ Versions are year and month: `26.10` for October 2026. A second release that mon
 1. Give the release its section in `ChangeLog.md`: a `# MComix <version>` heading, a `## Release date:` line below it. Each entry on one line, however long: the release notes keep every line break.
 2. Set `VERSION` in `mcomix/constants.py`, and the version and month in the first line of the man page, `share/man/man1/mcomix.1.gz` (unpack, edit, pack with `gzip -9n`).
 3. Regenerate the translation files, as in [Development](development.md#translations). The template's header carries the version.
-4. Add the release to `share/metainfo/mcomix.metainfo.xml`, with its release page as `<url type="details">`, which software centres link to for what changed.
+4. Add the release to `share/metainfo/mcomix.metainfo.xml`, with its release page as `<url type="details">`, which software centers link to for what changed.
 5. Commit as "MComix 26.10", tag the commit, push both:
 
 ```bash
@@ -29,7 +29,7 @@ The tag starts the release workflow. The rest is automatic.
    A Flatpak that failed to build is left out with a warning; the release goes out without it.
 5. Attests each file's build provenance: `gh attestation verify <file> --repo twwn/mcomix` proves it was built there, from the tag.
    Both attestations go out with the release too, as `mcomix-<version>.sigstore.json` and `sbom-win64-<version>.sigstore.json`: `gh attestation verify <file> --repo twwn/mcomix --bundle mcomix-<version>.sigstore.json` checks a file against the bundle.
-   The SPDX file lists what the Windows packages carry - the MSYS2 packages whose files are in the bundle, UnRAR.dll and 7-Zip, with versions and licences - and is attested as their SBOM (`--predicate-type https://spdx.dev/Document/v2.3`).
+   The SPDX file lists what the Windows packages carry - the MSYS2 packages whose files are in the bundle, UnRAR.dll and 7-Zip, with versions and licenses - and is attested as their SBOM (`--predicate-type https://spdx.dev/Document/v2.3`).
 6. Runs `.github/workflows/publish.yml`: the [packages](#packages).
 7. Uploads the sdist and wheel to [PyPI](#pypi), once it is set up.
 
@@ -159,7 +159,7 @@ Folder | Files | From
 
 `win32/fetch_unrar.ps1 -Destination ../mcomix-other/unrar` fetches the newest UnRAR.dll that is not a beta, as the release workflow does, and prints its version.
 
-`JxrDecApp.exe`, which shows the pictures a KFX book keeps in JPEG XR, comes from MSYS2's jxrlib with its two DLLs, and goes beside `MComix.exe`; its licence is `win32/jxrlib-license.txt`, since the package carries none.
+`JxrDecApp.exe`, which shows the pictures a KFX book keeps in JPEG XR, comes from MSYS2's jxrlib with its two DLLs, and goes beside `MComix.exe`; its license is `win32/jxrlib-license.txt`, since the package carries none.
 
 `jpegtran.exe`, which turns a JPEG page's file without loss, comes from MSYS2's libjpeg-turbo with `libjpeg-8.dll`, and goes beside `MComix.exe` too: a program MComix starts does not find the copy in `_internal`.
 

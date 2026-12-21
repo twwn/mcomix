@@ -13,7 +13,7 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 
 - In a narrow window the toolbar leaves out its least used buttons, the magnifying lens first.
   - Previous book and Next book go together, and so do First page and Last page.
-  - Buttons greyed for as long as the library or the archive editor is shown, or the pages are read as a strip, go before the others.
+  - Buttons grayed for as long as the library or the archive editor is shown, or the pages are read as a strip, go before the others.
 - Previous page and Next page always stay, and every button is also in the menu bar and the page's right-click menu.
 
 ### Bars
@@ -89,7 +89,7 @@ The File menu and the right-click menu act on the file being read.
 - "Properties" describes the page and its archive.
 - It lists series, volume, issue, title, year, writer, artist, publisher, genre, tags, characters, age rating and summary from a ComicInfo.xml, or from the ComicBookInfo tags ComicTagger writes into a ZIP's comment.
 - For a file opened through a symbolic link, "Link target" names the file it leads to.
-- "File → Comments" (C) shows the archive's text files, such as an info.txt, one tab each; it is greyed for a book without any. Left open as another book opens, it shows that book's, or says it has none.
+- "File → Comments" (C) shows the archive's text files, such as an info.txt, one tab each; it is grayed for a book without any. Left open as another book opens, it shows that book's, or says it has none.
 - "File → Open containing folder" shows the open file in the file manager.
 
 ### Move to
@@ -315,18 +315,18 @@ On a screen scaled above 100 per cent, such as 200 or 150 per cent, pages, the m
 - Its arrow keys move the slider that has the keyboard. The window's other keys still work, Page Up and Down, Home and End, plus, minus and Space among them.
 
 - Gamma runs from 0.5 to 2. Above 1 it lightens the middle tones, below 1 it darkens them. Black and white stay as they are.
-- "Automatically adjust contrast" stretches each colour band to the page.
+- "Automatically adjust contrast" stretches each color band to the page.
 - "Invert image colors", also CTRL+I and in the "Image" menu, shows the negative; like the other changes, it is kept for the next start only by "Save".
 - Changes show at once on the pages, thumbnails, magnifying lens and library covers, for every book, until MComix closes.
 - "Reset" takes every enhancement off, without saving.
-- "Logarithmic scale" draws the histogram so that colours few pixels have still show.
+- "Logarithmic scale" draws the histogram so that colors few pixels have still show.
 - "Save" keeps the values for the next start; "Revert" goes back to the saved ones.
 
 ## Rotating and flipping
 
 The "Image" menu, which the right-click menu has too:
 
-- Turns the page 90° clockwise (R), anticlockwise (SHIFT+R) or 180°, and flips it horizontally or vertically.
+- Turns the page 90° clockwise (R), counterclockwise (SHIFT+R) or 180°, and flips it horizontally or vertically.
 - In double page mode both pages turn together.
 - A page turned by hand is shown turned again whenever it comes round, also after a restart.
 - Turning it back upright forgets it.

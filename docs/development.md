@@ -90,7 +90,7 @@ Class or helper | For
 `stop_on_the_second(window, reads, go)` | Press Stop on a dialog of the library that reads books, once the second book read is held, and wait for what it shows then.
 `damage_member(path, name)` | A file of a ZIP damaged in place, so that its checksum fails.
 `described_book(path, comicinfo)` | A CBZ of two of them, with a `ComicInfo.xml` where one is given.
-`solid_pixbuf(width, height, colour, has_alpha)` | A pixbuf all of one colour, `0xRRGGBBAA`.
+`solid_pixbuf(width, height, colour, has_alpha)` | A pixbuf all of one color, `0xRRGGBBAA`.
 `pixel(pixbuf, x, y)` | One pixel's channels.
 `get_testfile_path(...)` | A file under `test/files/`.
 `NORMAL_ZIP` | `test/files/archives/01-ZIP-Normal.zip`, the book most tests open.
@@ -120,7 +120,7 @@ A test that leaves a thread running that is not a daemon fails with "left runnin
 
 What earlier refactors and speed-ups taught, so it is not written again.
 
-- GTK 4 sets these already: a widget is visible from the start (windows and popovers aside), a window is resizable, a label is centred both ways, a scrolled window shows its scroll bars as needed. Set them only to undo something.
+- GTK 4 sets these already: a widget is visible from the start (windows and popovers aside), a window is resizable, a label is centered both ways, a scrolled window shows its scroll bars as needed. Set them only to undo something.
 - A `Gio.Menu` item shows no tooltip.
 - `test/test_copies.py` fails on a function body written twice. Make one function and pass the difference.
 - Leave out what nothing reads: a parameter only MComix passes, a method that only calls the one it overrides, a constant. A value read only in the method that sets it is a local, not an attribute.
@@ -172,7 +172,7 @@ An AI assistant finds candidates quickly, and about half of them do not hold. Ch
 >
 > Leave out style and naming.
 > For each finding give file:line with the code quoted and the simpler form.
-> Give the oldest version it needs (the floors under "Dependency floors") and the test that holds the behaviour, or say none does.
+> Give the oldest version it needs (the floors under "Dependency floors") and the test that holds the behavior, or say none does.
 > Report only what you have traced in the code.
 
 ## Dependency floors
@@ -190,7 +190,7 @@ Where a check of the version or of what the library can do gives users of a newe
 Floor | What changes | Where
 ------|--------------|------
 Pillow 11.3 | AVIF pages need pillow-avif-plugin only where Pillow was built without libavif. | `image_tools.py`: `_avif_through_plugin()`, [Requirements](install.md#requirements)
-GTK 4.20 | The colour scheme is set only through `Gtk.InterfaceColorScheme`. | `theme.py`: `_prefer_dark()`
+GTK 4.20 | The color scheme is set only through `Gtk.InterfaceColorScheme`. | `theme.py`: `_prefer_dark()`
 GTK 4.22 | `Gtk.SingleSelection.unselect_all()`, `Gtk.DropTargetAsync.get_formats()` and `Gdk.PaintableFlags.STATIC_SIZE` work, and the stand-ins for them go. | `widgets.py`: `unselect_all()`, `formats_match()`; `page_image.py`: `do_get_flags()`
 GLib 2.84 | The mount calls are only those renamed in 2.84. | `tools.py`: `_mount_has_no_trash()`
 Python 3.13 | The processors MComix may use come from `os.process_cpu_count()` alone. | `tools.py`: `thread_count()`
@@ -202,7 +202,7 @@ Where things are in the repository.
 Path | What
 -----|-----
 `mcomix/` | The program. `mcomix/archive/` reads and writes archives; `mcomix/library/` is the library.
-`mcomix/messages/` | Translations: the template and a `.po` catalogue per language, which `mcomix/catalogues.py` compiles.
+`mcomix/messages/` | Translations: the template and a `.po` catalog per language, which `mcomix/catalogues.py` compiles.
 `test/` | The tests; `test/files/` the books they open.
 `share/` | Desktop file, icons, MIME types, AppStream metadata, man page.
 `artwork/` | The icon's source, and the Makefile that draws every size from it: see its [README](../artwork/README.md).
@@ -210,18 +210,18 @@ Path | What
 `flatpak/` | The Flatpak's manifest, and the scripts that write the Flathub manifest from it and keep its format: see [Releasing](releasing.md#flatpak).
 `fuzz/` | The [fuzz targets](#fuzzing) and their seeds.
 `mcomixstarter.py` | The script the Windows build freezes into `MComix.exe`.
-`setup.py` | Compiles the catalogues into the wheel; the rest of the build is in `pyproject.toml`.
+`setup.py` | Compiles the catalogs into the wheel; the rest of the build is in `pyproject.toml`.
 `tools/` | `source_archive.py`, which builds the source archive, `release_notes.py`, which makes a `ChangeLog.md` section the release notes (see [Releasing](releasing.md)), and `pages_site.py`, which stages the manual for GitHub Pages.
 `.github/` | The [workflows](#continuous-integration), issue forms, pull request template and Dependabot's settings.
 `docs/` | This documentation. `test/test_wiki.py` checks it against the code.
 
 ## Translations
 
-Keep the catalogues in step with the source, and add a language.
+Keep the catalogs in step with the source, and add a language.
 
-A new or changed translatable string needs two kinds of file updated: the template `mcomix/messages/mcomix.pot`, and every catalogue, `mcomix/messages/*/LC_MESSAGES/mcomix.po`.
+A new or changed translatable string needs two kinds of file updated: the template `mcomix/messages/mcomix.pot`, and every catalog, `mcomix/messages/*/LC_MESSAGES/mcomix.po`.
 `test/test_messages.py` fails until they agree with the source.
-Git carries no compiled `.mo`: `mcomix/catalogues.py` compiles each catalogue when MComix is built, and stores it xz-compressed as `mcomix.mo.xz` (`setup.py`, and `win32/mcomix.spec` for the Windows packages). It also compiles them when MComix starts from a checkout. It writes what `msgfmt --no-hash` writes, which the tests check.
+Git carries no compiled `.mo`: `mcomix/catalogues.py` compiles each catalog when MComix is built, and stores it xz-compressed as `mcomix.mo.xz` (`setup.py`, and `win32/mcomix.spec` for the Windows packages). It also compiles them when MComix starts from a checkout. It writes what `msgfmt --no-hash` writes, which the tests check.
 From the repository's root, with GNU gettext:
 
 ```bash
@@ -245,7 +245,7 @@ done
 ```
 
 A new language: copy the template to `mcomix/messages/<code>/LC_MESSAGES/mcomix.po`, translate it, run the script, and add the language to the list in `mcomix/preferences_dialog.py`.
-Translate the desktop entry's `GenericName`, `Comment` and `Keywords` in `share/applications/mcomix.desktop`, and the summary and each paragraph of the description in `share/metainfo/mcomix.metainfo.xml`, too: `test/test_desktop_entry.py` checks that both speak every language there is a catalogue for.
+Translate the desktop entry's `GenericName`, `Comment` and `Keywords` in `share/applications/mcomix.desktop`, and the summary and each paragraph of the description in `share/metainfo/mcomix.metainfo.xml`, too: `test/test_desktop_entry.py` checks that both speak every language there is a catalog for.
 
 ## Fuzzing
 

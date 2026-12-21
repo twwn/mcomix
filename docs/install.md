@@ -89,7 +89,7 @@ JPEG, PNG, GIF, WebP, BMP and TIFF open everywhere; JPEG XL, HEIF and others nee
 A file of several pictures that is no animation, such as a camera's JPEG with a preview behind it, shows its first.
 A TIFF of several pages is a book when it is the file opened ([Reading](reading.md)).
 In a folder of images or inside an archive, it shows its first page.
-A page with a colour profile, a CMYK scan included, is shown in sRGB, or in the screen's profile where the preferences name one.
+A page with a color profile, a CMYK scan included, is shown in sRGB, or in the screen's profile where the preferences name one.
 
 Optional; programs are found on the `PATH`:
 

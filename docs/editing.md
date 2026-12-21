@@ -77,14 +77,14 @@ CTRL+E again closes it, as "Close" does, and keeps its changes.
 - The arrow beside it holds "Undo all" and "Redo" (CTRL+Y or CTRL+SHIFT+Z). The two lists' right-click menus have all three.
 - In a window too narrow for the whole row, the arrow also holds what the row has no room for: "Import…" first, then "Save as…", then "Close". "Undo" and "Save" stay in the row.
 - "Undo all" takes back every change to the book that can be undone; Redo makes them again. Where changes made before the editor opened, in the main window or in the editor open before, would go too, it asks first and says how many there are.
-- Undo and "Undo all" are greyed while there is nothing to take back, Redo while nothing taken back can be made again, here and in the main window's Edit menu.
+- Undo and "Undo all" are grayed while there is nothing to take back, Redo while nothing taken back can be made again, here and in the main window's Edit menu.
 
 ### Save and leave
 
 - A change made in the editor is a change to the book, as one made in the main window is: nothing is written until it is saved, and leaving the book offers to write it.
 - Undo in the main window takes it back; "Edit → Undo all" takes back every change to the pages at once.
 - After a reordering or a removal the main window stays on the page it showed, at its new place, or on the page after it where that page was removed. The pages picked out there stay picked out.
-- "Save", at the end of the row, writes the changes over the book's own archive, as "File → Save" does; it is greyed while there is nothing to write.
+- "Save", at the end of the row, writes the changes over the book's own archive, as "File → Save" does; it is grayed while there is nothing to write.
 - "Save as…" writes pages and comment files as a new archive, and says on the page where it went. The book it was made from stays, except under "Always a ZIP" (below).
   - Saved over the book itself, it is what the main window shows from then on, with no page picked out, and a change the window had not written is not offered again.
 - "Close" and Escape leave the editor without a question: nothing is written, and the book keeps the changes made in it.
@@ -103,7 +103,7 @@ CTRL+E again closes it, as "Close" does, and keeps its changes.
 
 ## Writing the changes
 
-- "File → Save" (CTRL+S) writes the changes to the archive at any time. It is greyed while there is nothing to write, or the book cannot be written back.
+- "File → Save" (CTRL+S) writes the changes to the archive at any time. It is grayed while there is nothing to write, or the book cannot be written back.
 - While a change is not written, the window title starts with an asterisk.
 - MComix offers to write the archive after any change made to the pages in the main window, and when a book with pages picked out is left.
 - A change not yet written, one made in the archive editor too, is offered on the way out: closing the book, opening another (also by turning past the last page), and quitting.
@@ -143,13 +143,13 @@ PNG or GIF | A WebP, where it decodes to exactly the same pixels and is smaller.
 PNG that WebP cannot hold exactly | Stays a PNG: 16 bits a channel, wider or higher than 16383 pixels, or a gamma other than sRGB's.
 Animated PNG or GIF | An animated WebP, where every frame keeps its pixels and its time, and the loop count is the same. A GIF without a count plays once.
 Animated PNG that does not fit | Stays a PNG: its own picture is not a frame, or its frames would need over a sixteenth of the memory at once.
-JPEG | Stays a JPEG, with its Huffman tables optimised by `jpegtran` where that is smaller. Pixels, Exif and name stay.
+JPEG | Stays a JPEG, with its Huffman tables optimized by `jpegtran` where that is smaller. Pixels, Exif and name stay.
 Other formats | Left as they are.
 
-- A colour profile and Exif go along with a page.
-  The colour under a wholly transparent pixel, which nothing shows, is not kept.
+- A color profile and Exif go along with a page.
+  The color under a wholly transparent pixel, which nothing shows, is not kept.
 - A GIF's comment is not carried over.
-- Most JPEGs from cameras and editors are optimised already; scans written with standard tables shrink by a few percent.
+- Most JPEGs from cameras and editors are optimized already; scans written with standard tables shrink by a few percent.
 - The pages are converted on all processors at once, as far as memory allows, and the save's progress counts them.
 - Some other comic readers and older devices cannot show WebP.
 

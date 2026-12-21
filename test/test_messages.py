@@ -16,6 +16,7 @@ import re
 import shutil
 import subprocess
 import unittest
+from xml.etree import ElementTree
 
 from . import MComixTest
 
@@ -188,6 +189,36 @@ class TemplateTest(MComixTest):
         Shortcuts tab, where GTK's own labels are American."""
         british = sorted((form, msgid) for msgid in read_msgids(TEMPLATE_PATH)
                          for form in british_forms(msgid))
+        self.assertEqual([], british)
+
+    def test_the_manual_and_the_metadata_are_in_american_english(self):
+        """As the strings are: the pages under docs/, the README, and
+        the English of the desktop file and the AppStream metainfo.
+        Code, in a block or between backticks, is not prose: a
+        parameter or a module may keep its name."""
+        root = constants.BASE_PATH
+        texts = {}
+        for path in sorted(glob.glob(os.path.join(root, 'docs', '**', '*.md'),
+                                     recursive=True)) + [
+                os.path.join(root, 'README.md')]:
+            with open(path, encoding='utf-8') as page:
+                text = re.sub(r'(?ms)^```.*?^```', '', page.read())
+            texts[os.path.relpath(path, root)] = re.sub(r'`[^`\n]*`', '',
+                                                         text)
+        desktop = os.path.join(root, 'share', 'applications', 'mcomix.desktop')
+        with open(desktop, encoding='utf-8') as entries:
+            # Name[de]= and the like are the translators'.
+            texts['mcomix.desktop'] = '\n'.join(
+                line for line in entries if re.match(r'[A-Za-z]+=', line))
+        metainfo = os.path.join(root, 'share', 'metainfo',
+                                'mcomix.metainfo.xml')
+        english = [element.text or '' for element
+                   in ElementTree.parse(metainfo).iter()
+                   if '{http://www.w3.org/XML/1998/namespace}lang'
+                   not in element.attrib]
+        texts['mcomix.metainfo.xml'] = '\n'.join(english)
+        british = sorted((name, form) for name, text in texts.items()
+                         for form in british_forms(text))
         self.assertEqual([], british)
 
     def test_the_british_spellings_are_found_and_names_are_not(self):

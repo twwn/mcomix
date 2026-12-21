@@ -5,7 +5,7 @@ They are under "Free up space" in the library's right-click menu, for the select
 
 | Command | What it does | Loses detail |
 |---|---|---|
-| "Make pages smaller without loss…" | Writes PNG and GIF pages as lossless WebP, optimises JPEG pages | No |
+| "Make pages smaller without loss…" | Writes PNG and GIF pages as lossless WebP, optimizes JPEG pages | No |
 | "Shrink oversized pages…" | Scales pages taller than a limit down, as WebP | Yes |
 | "Repack as ZIP…" | Writes the book again as ZIP, every file as it was | No |
 
@@ -14,7 +14,7 @@ They are under "Free up space" in the library's right-click menu, for the select
 ## Make pages smaller without loss…
 
 The command writes the selected books again.
-Each PNG or GIF page becomes a lossless WebP, and each JPEG page is optimised without loss.
+Each PNG or GIF page becomes a lossless WebP, and each JPEG page is optimized without loss.
 It does so only where every pixel is kept and the page gets smaller (the same test as in [Saved archives](editing.md#make-pages-smaller-without-loss)).
 
 - Nothing else changes: every other file stays as it was.
@@ -107,7 +107,7 @@ Books left out are counted by reason, as in the summary above, with one more: no
 
 - Each page over the limit becomes a WebP of the same name but for the extension.
 - A page that would come out no smaller is left as it was.
-- So is an animated page, and one whose colours a WebP would not keep (CMYK, 16 bits a channel, a gamma of its own).
+- So is an animated page, and one whose colors a WebP would not keep (CMYK, 16 bits a channel, a gamma of its own).
 - Every other file stays as it was.
 - Each book written goes to the trash as it was, from where it can be restored.
 

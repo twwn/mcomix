@@ -69,4 +69,4 @@ The "Remove" button's menu holds the covers' own three removals:
 - "Remove and move to the trash" moves their files to the trash as well.
 - "Delete permanently" deletes them for good.
 
-The rows of the books removed are greyed out.
+The rows of the books removed are grayed out.

@@ -93,7 +93,7 @@ Thumbnails | F9
 Hide all | I, CTRL+M
 
 - Over the library, F9 shows and hides the list of collections, as the covers' "Collection list" does.
-- "View → Bars → Thumbnails" is greyed while the library or the archive editor has the pages' place, since the thumbnails are hidden there.
+- "View → Bars → Thumbnails" is grayed while the library or the archive editor has the pages' place, since the thumbnails are hidden there.
 - Over a book, Escape, CTRL+W and "File → Close" give the pages back, and the book stays open.
 
 To quit with Escape, give Escape to Quit in the Shortcuts tab (see [Changing keys](#changing-keys)). While pages are picked out, Escape first puts them all back, whatever it is bound to; then, while the Enhance image card is up, it closes the card.

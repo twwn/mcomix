@@ -15,7 +15,7 @@ File | Shown by
 `mcomix-preferences-navigation.avif` | [Preferences](../preferences.md#navigation-tab)
 `mcomix-external-commands.avif` | [External commands](../external-commands.md)
 
-They show MComix on GTK 4. Screenshots are AVIF, except the two README.md shows, which stay PNG reduced to 256 colours: README.md is also the package description on PyPI, and the AppStream metainfo names the main window, and AppStream takes only PNG and JPEG. The main window and the covers are from after 26.12, the AVIF screenshots from December 2026. The covers are in the pitch-black colour scheme, with one selected; the others are in the light one.
+They show MComix on GTK 4. Screenshots are AVIF, except the two README.md shows, which stay PNG reduced to 256 colors: README.md is also the package description on PyPI, and the AppStream metainfo names the main window, and AppStream takes only PNG and JPEG. The main window and the covers are from after 26.12, the AVIF screenshots from December 2026. The covers are in the pitch-black color scheme, with one selected; the others are in the light one.
 
 The pages and covers in every screenshot but `mcomix-covers.png`, `mcomix-preferences-navigation.avif` and `mcomix-external-commands.avif` are from "The Potion of Flight", episode 1 of [Pepper&Carrot](https://www.peppercarrot.com/) by David Revoy, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and scaled down; the book is `test/files/pepper-and-carrot`. The pages that show them credit it under the screenshots. Wherever one of these images is shown on its own, as a project screenshot or in the AppStream metainfo, give the same credit with it.
 
