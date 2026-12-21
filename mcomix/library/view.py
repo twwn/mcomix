@@ -668,11 +668,12 @@ class LibraryView(page_panel.PagePanel):
             self.main_window.uimanager.accelerator('search_library'))
 
     def _sidebar_item(self) -> Gio.MenuItem:
-        """Show sidebar, with the window's key for its thumbnails
-        beside it, which the library takes for the sidebar
-        (take_action())."""
+        """Collection list, with the window's key for its thumbnails
+        beside it, which the library takes for the list (take_action()).
+        A tick named for what it shows, as View > Toolbars' are: "Show
+        sidebar" read as the thumbnails' sidebar of the pages."""
         return widgets.menu_item(
-            _('Show sidebar'), 'library.sidebar',
+            _('Collection list'), 'library.sidebar',
             self.main_window.uimanager.accelerator('thumbnails'))
 
     def _ways_out(self) -> list[Gio.MenuItem]:

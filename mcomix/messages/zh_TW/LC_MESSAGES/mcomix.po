@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:22+0100\n"
+"POT-Creation-Date: 2026-12-21 01:28+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -3569,8 +3569,8 @@ msgstr "顯示名稱或路徑包含所輸入每個詞的書，不分大小寫。
 msgid "Search…"
 msgstr "搜尋…"
 
-msgid "Show sidebar"
-msgstr "顯示側邊欄"
+msgid "Collection list"
+msgstr "書集清單"
 
 msgid "Back to the book"
 msgstr "返回書本"
@@ -3615,6 +3615,9 @@ msgstr "納入(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次顯示書庫時尋找新書(_L)"
+
+#~ msgid "Show sidebar"
+#~ msgstr "顯示側邊欄"
 
 #~ msgid "New"
 #~ msgstr "新增"

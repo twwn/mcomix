@@ -20,7 +20,7 @@ Other pages on books in the library:
 
 ## Collections
 
-The list of collections shows on the left. F9, or "Show sidebar" in the covers' right-click menu, hides it and shows it again.
+The list of collections shows on the left. F9, or "Collection list" in the covers' right-click menu, hides it and shows it again.
 "Collection" in the same menu picks one without it.
 The selected one's books are shown, with those of the collections under it.
 
@@ -220,7 +220,7 @@ Right-click the books for these entries:
 | "Properties" (ALT+Return) | Describes the selected books: see below |
 | "Open with" | Where [external commands](external-commands.md) are set up |
 | "Search…" (CTRL+F), "Reading state" | The search field, and which books it shows by how far they were read: see [Find a book](#find-a-book) |
-| "Show sidebar" (F9), "Collection" | The list of collections, and the collection on show: see above |
+| "Collection list" (F9), "Collection" | The list of collections, and the collection on show: see above |
 | "Sort", "Cover size" | See above |
 
 ### Rename a book

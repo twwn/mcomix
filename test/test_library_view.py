@@ -1101,7 +1101,7 @@ class ViewSearchTest(_ViewWindowTest):
         menu = self.view.book_area._view_menu
         labels = [menu.get_item_attribute_value(index, 'label', None)
                   .get_string() for index in range(menu.get_n_items())]
-        self.assertEqual(['Search…', 'Show sidebar', 'Collection',
+        self.assertEqual(['Search…', 'Collection list', 'Collection',
                           'Reading state'], labels[:4])
         self.assertEqual('<Control>f', menu.get_item_attribute_value(
             0, 'accel', None).get_string())
