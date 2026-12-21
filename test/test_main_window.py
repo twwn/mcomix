@@ -5352,6 +5352,34 @@ class MainWindowTest(MComixTest):
         self.assertIsNotNone(library.get_book_by_path(
             os.path.join(destination, 'Movable.cbz')))
 
+    def test_a_book_moved_over_one_the_library_holds_takes_its_row(self):
+        """The book moved, not in the library, is the one the library's
+        row for that path stands for now: kept, with the size of the
+        file there now."""
+        source = self._movable_book()
+        destination = self._destination()
+        taken = os.path.join(destination, 'Movable.cbz')
+        images = os.path.join(os.path.dirname(__file__), 'files', 'images')
+        picture = sorted(name for name in os.listdir(images)
+                         if name.lower().endswith('.png'))[0]
+        with zipfile.ZipFile(taken, 'w') as archive:
+            archive.write(os.path.join(images, picture), picture)
+        library = backend.LibraryBackend()
+        self.assertTrue(library.add_book(taken))
+        row = library.get_book_by_path(taken)
+        self.assertNotEqual(os.path.getsize(source), row.size)
+        message = self._replace_offered(
+            lambda: self.window.file_actions.move_current_file(destination),
+            destination)
+
+        message.get_widget_for_response(Response.OK).emit('clicked')
+        self._pump()
+
+        self.assertFalse(os.path.exists(source))
+        moved = library.get_book_by_path(taken)
+        self.assertEqual(row.id, moved.id)
+        self.assertEqual(os.path.getsize(taken), moved.size)
+
     def test_a_book_moved_to_the_folder_it_is_in_stays_and_says_nothing(self):
         """Other folder... offers the folder the book is in, which the
         menu does not, and the move was refused there: "A file of that
