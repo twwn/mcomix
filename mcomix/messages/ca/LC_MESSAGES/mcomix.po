@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -200,7 +200,9 @@ msgstr "Treu _els fitxers"
 msgid ""
 "Text files in the book whose names end in %s. Saving keeps them with the "
 "pages."
-msgstr "Fitxers de text del llibre amb el nom acabat en %s. En desar es conserven amb les pàgines."
+msgstr ""
+"Fitxers de text del llibre amb el nom acabat en %s. En desar es conserven "
+"amb les pàgines."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -210,11 +212,8 @@ msgstr "Un altre fitxer de l’arxiu ja es diu «%s»."
 msgid "A page of the book is called \"%s\" already."
 msgstr "Una pàgina del llibre ja es diu «%s»."
 
-msgid "Rename file?"
-msgstr "Voleu reanomenar el fitxer?"
-
-msgid "Please enter a new name for this file."
-msgstr "Introduïu un nom nou per a aquest fitxer."
+msgid "Rename file"
+msgstr "Reanomena el fitxer"
 
 msgid "Re_name page…"
 msgstr "Rea_nomena la pàgina…"
@@ -396,11 +395,8 @@ msgstr "No s'ha pogut canviar el nom de «%s»"
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "La pàgina %(number)d ja es diu «%(name)s»."
 
-msgid "Rename page?"
-msgstr "Voleu reanomenar la pàgina?"
-
-msgid "Please enter a new name for this page."
-msgstr "Introduïu un nom nou per a aquesta pàgina."
+msgid "Rename page"
+msgstr "Reanomena la pàgina"
 
 #, python-format
 msgid ""
@@ -557,11 +553,8 @@ msgstr[1] "El fitxer ja no hi és, i els seus %d marcadors no es poden obrir."
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! No s'ha pogut moure %(file)s a %(directory)s: %(error)s"
 
-msgid "Rename archive?"
-msgstr "Voleu reanomenar l'arxiu?"
-
-msgid "Please enter a new name for this archive."
-msgstr "Introduïu un nom nou per a aquest arxiu."
+msgid "Rename archive"
+msgstr "Reanomena l'arxiu"
 
 msgid "Re_name"
 msgstr "Canvia el _nom"
@@ -1090,12 +1083,6 @@ msgstr "Suprimeix"
 
 msgid "Delete permanently"
 msgstr "Suprimeix definitivament"
-
-msgid "Rename page"
-msgstr "Reanomena la pàgina"
-
-msgid "Rename archive"
-msgstr "Reanomena l'arxiu"
 
 msgid "Make pages smaller without loss"
 msgstr "Optimitza les pàgines sense pèrdua"
@@ -3984,15 +3971,8 @@ msgstr ""
 "passen al nivell superior. Quins llibres contenia, i en quin ordre, no es "
 "pot recuperar."
 
-#
-# File: src/library.py, line: 251
-msgid "Rename collection?"
-msgstr "Voleu reanomenar la col·lecció?"
-
-#
-# File: src/library.py, line: 253
-msgid "Please enter a new name for the selected collection."
-msgstr "Introduïu un nom nou per a la col·lecció seleccionada."
+msgid "Rename collection"
+msgstr "Reanomena la col·lecció"
 
 #
 # File: src/library.py, line: 271
@@ -4302,6 +4282,34 @@ msgstr "_Inclou"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
+
+#~ msgid "Rename file?"
+#~ msgstr "Voleu reanomenar el fitxer?"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "Introduïu un nom nou per a aquest fitxer."
+
+#~ msgid "Rename page?"
+#~ msgstr "Voleu reanomenar la pàgina?"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "Introduïu un nom nou per a aquesta pàgina."
+
+#~ msgid "Rename archive?"
+#~ msgstr "Voleu reanomenar l'arxiu?"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "Introduïu un nom nou per a aquest arxiu."
+
+#
+# File: src/library.py, line: 251
+#~ msgid "Rename collection?"
+#~ msgstr "Voleu reanomenar la col·lecció?"
+
+#
+# File: src/library.py, line: 253
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "Introduïu un nom nou per a la col·lecció seleccionada."
 
 #
 # File: src/edit.py, line: 255

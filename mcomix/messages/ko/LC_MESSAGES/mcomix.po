@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -169,7 +169,9 @@ msgstr "파일 제거(_M)"
 msgid ""
 "Text files in the book whose names end in %s. Saving keeps them with the "
 "pages."
-msgstr "이름이 %s(으)로 끝나는 책 속 텍스트 파일입니다. 저장하면 페이지와 함께 유지됩니다."
+msgstr ""
+"이름이 %s(으)로 끝나는 책 속 텍스트 파일입니다. 저장하면 페이지와 함께 유지됩"
+"니다."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -179,11 +181,8 @@ msgstr "압축 파일 안의 다른 파일 이름이 이미 \"%s\"입니다."
 msgid "A page of the book is called \"%s\" already."
 msgstr "책의 한 쪽 이름이 이미 \"%s\"입니다."
 
-msgid "Rename file?"
-msgstr "파일 이름을 변경하시겠습니까?"
-
-msgid "Please enter a new name for this file."
-msgstr "이 파일의 새 이름을 입력하세요."
+msgid "Rename file"
+msgstr "파일 이름 변경"
 
 msgid "Re_name page…"
 msgstr "쪽 이름 변경(_N)…"
@@ -332,11 +331,8 @@ msgstr "\"%s\"의 이름을 바꿀 수 없습니다"
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "%(number)d쪽의 이름이 이미 \"%(name)s\"입니다."
 
-msgid "Rename page?"
-msgstr "쪽 이름을 변경하시겠습니까?"
-
-msgid "Please enter a new name for this page."
-msgstr "이 페이지에 대한 새 이름을 입력하세요."
+msgid "Rename page"
+msgstr "쪽 이름 변경"
 
 #, python-format
 msgid ""
@@ -485,11 +481,8 @@ msgstr[0] "파일이 사라져 그 안의 책갈피 %d개를 더 이상 열 수 
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! %(file)s을(를) %(directory)s(으)로 이동할 수 없습니다: %(error)s"
 
-msgid "Rename archive?"
-msgstr "압축파일 이름을 변경하시겠습니까?"
-
-msgid "Please enter a new name for this archive."
-msgstr "이 압축파일에 대한 새 이름을 입력하세요."
+msgid "Rename archive"
+msgstr "압축파일 이름 변경"
 
 msgid "Re_name"
 msgstr "이름 변경(_N)"
@@ -911,12 +904,6 @@ msgstr "삭제"
 
 msgid "Delete permanently"
 msgstr "영구히 삭제"
-
-msgid "Rename page"
-msgstr "쪽 이름 변경"
-
-msgid "Rename archive"
-msgstr "압축파일 이름 변경"
 
 msgid "Make pages smaller without loss"
 msgstr "페이지를 손실 없이 줄이기"
@@ -3423,11 +3410,8 @@ msgstr ""
 "책은 서재에 남고, 그 안의 모음집은 맨 위로 옮겨집니다. 어떤 책을 어떤 순서로 "
 "담고 있었는지는 되돌릴 수 없습니다."
 
-msgid "Rename collection?"
-msgstr "모음집 이름을 변경하시겠습니까?"
-
-msgid "Please enter a new name for the selected collection."
-msgstr "선택된 모음집에 대한 새 이름을 입력하세요."
+msgid "Rename collection"
+msgstr "모음집 이름 변경"
 
 #, python-format
 msgid "Could not change the name to '%s'."
@@ -3703,6 +3687,30 @@ msgstr "포함(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
+
+#~ msgid "Rename file?"
+#~ msgstr "파일 이름을 변경하시겠습니까?"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "이 파일의 새 이름을 입력하세요."
+
+#~ msgid "Rename page?"
+#~ msgstr "쪽 이름을 변경하시겠습니까?"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "이 페이지에 대한 새 이름을 입력하세요."
+
+#~ msgid "Rename archive?"
+#~ msgstr "압축파일 이름을 변경하시겠습니까?"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "이 압축파일에 대한 새 이름을 입력하세요."
+
+#~ msgid "Rename collection?"
+#~ msgstr "모음집 이름을 변경하시겠습니까?"
+
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "선택된 모음집에 대한 새 이름을 입력하세요."
 
 #~ msgid ""
 #~ "Please note that the only files that are automatically added to this list "

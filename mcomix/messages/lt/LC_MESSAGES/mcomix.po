@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -175,7 +175,9 @@ msgstr "_Pašalinti failus"
 msgid ""
 "Text files in the book whose names end in %s. Saving keeps them with the "
 "pages."
-msgstr "Knygos tekstiniai failai, kurių pavadinimai baigiasi %s. Įrašant jie išlieka kartu su puslapiais."
+msgstr ""
+"Knygos tekstiniai failai, kurių pavadinimai baigiasi %s. Įrašant jie išlieka "
+"kartu su puslapiais."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -185,11 +187,8 @@ msgstr "Kitas failas archyve jau vadinasi „%s“."
 msgid "A page of the book is called \"%s\" already."
 msgstr "Knygos puslapis jau vadinasi „%s“."
 
-msgid "Rename file?"
-msgstr "Pervadinti failą?"
-
-msgid "Please enter a new name for this file."
-msgstr "Įveskite naują šio failo pavadinimą."
+msgid "Rename file"
+msgstr "Pervadinti failą"
 
 msgid "Re_name page…"
 msgstr "Pervad_inti puslapį…"
@@ -350,11 +349,8 @@ msgstr "Nepavyko pervadinti „%s“"
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "Puslapis %(number)d jau vadinasi „%(name)s“."
 
-msgid "Rename page?"
-msgstr "Pervadinti puslapį?"
-
-msgid "Please enter a new name for this page."
-msgstr "Įveskite naują šio puslapio pavadinimą."
+msgid "Rename page"
+msgstr "Pervadinti puslapį"
 
 #, python-format
 msgid ""
@@ -512,11 +508,8 @@ msgstr[2] "Failo nebėra, o %d jo žymelių nebegalima atverti."
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! Nepavyko perkelti %(file)s į %(directory)s: %(error)s"
 
-msgid "Rename archive?"
-msgstr "Pervadinti archyvą?"
-
-msgid "Please enter a new name for this archive."
-msgstr "Įveskite naują šio archyvo pavadinimą."
+msgid "Rename archive"
+msgstr "Pervadinti archyvą"
 
 msgid "Re_name"
 msgstr "Perva_dinti"
@@ -940,12 +933,6 @@ msgstr "Ištrinti"
 
 msgid "Delete permanently"
 msgstr "Ištrinti negrįžtamai"
-
-msgid "Rename page"
-msgstr "Pervadinti puslapį"
-
-msgid "Rename archive"
-msgstr "Pervadinti archyvą"
 
 msgid "Make pages smaller without loss"
 msgstr "Sumažinti puslapius be nuostolių"
@@ -3534,11 +3521,8 @@ msgstr ""
 "Jos knygos lieka bibliotekoje, o joje esančios kolekcijos perkeliamos į "
 "viršų. Kokias knygas ir kokia tvarka ji turėjo, atkurti nebus galima."
 
-msgid "Rename collection?"
-msgstr "Pervadinti kolekciją?"
-
-msgid "Please enter a new name for the selected collection."
-msgstr "Įveskite naują pasirinktos kolekcijos pavadinimą."
+msgid "Rename collection"
+msgstr "Pervadinti kolekciją"
 
 #, python-format
 msgid "Could not change the name to '%s'."
@@ -3831,6 +3815,30 @@ msgstr "Įt_raukti"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Ieškoti naujų _knygų pirmą kartą parodžius biblioteką"
+
+#~ msgid "Rename file?"
+#~ msgstr "Pervadinti failą?"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "Įveskite naują šio failo pavadinimą."
+
+#~ msgid "Rename page?"
+#~ msgstr "Pervadinti puslapį?"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "Įveskite naują šio puslapio pavadinimą."
+
+#~ msgid "Rename archive?"
+#~ msgstr "Pervadinti archyvą?"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "Įveskite naują šio archyvo pavadinimą."
+
+#~ msgid "Rename collection?"
+#~ msgstr "Pervadinti kolekciją?"
+
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "Įveskite naują pasirinktos kolekcijos pavadinimą."
 
 #~ msgid ""
 #~ "Please note that the only files that are automatically added to this list "

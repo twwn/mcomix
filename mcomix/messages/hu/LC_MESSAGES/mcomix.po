@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -170,7 +170,9 @@ msgstr "Fájlok _eltávolítása"
 msgid ""
 "Text files in the book whose names end in %s. Saving keeps them with the "
 "pages."
-msgstr "A könyv szövegfájljai, amelyek neve így végződik: %s. Mentéskor az oldalakkal együtt megmaradnak."
+msgstr ""
+"A könyv szövegfájljai, amelyek neve így végződik: %s. Mentéskor az "
+"oldalakkal együtt megmaradnak."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -180,11 +182,8 @@ msgstr "Az archívum egy másik fájljának neve már „%s”."
 msgid "A page of the book is called \"%s\" already."
 msgstr "A könyv egyik oldalának neve már „%s”."
 
-msgid "Rename file?"
-msgstr "Átnevezi a fájlt?"
-
-msgid "Please enter a new name for this file."
-msgstr "Adja meg a fájl új nevét."
+msgid "Rename file"
+msgstr "Fájl átnevezése"
 
 msgid "Re_name page…"
 msgstr "Új név me_gadása…"
@@ -342,11 +341,8 @@ msgstr "Nem sikerült átnevezni: „%s”"
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "A(z) %(number)d. oldal neve már „%(name)s”."
 
-msgid "Rename page?"
-msgstr "Átnevezi az oldalt?"
-
-msgid "Please enter a new name for this page."
-msgstr "Adja meg az oldal új nevét."
+msgid "Rename page"
+msgstr "Új név megadása"
 
 #, python-format
 msgid ""
@@ -503,11 +499,8 @@ msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr ""
 "! Nem sikerült áthelyezni a(z) %(file)s fájlt ide: %(directory)s: %(error)s"
 
-msgid "Rename archive?"
-msgstr "Átnevezi az archívumot?"
-
-msgid "Please enter a new name for this archive."
-msgstr "Adja meg az archívum új nevét."
+msgid "Rename archive"
+msgstr "Archívum átnevezése"
 
 msgid "Re_name"
 msgstr "Át_nevezés"
@@ -930,12 +923,6 @@ msgstr "Törlés"
 
 msgid "Delete permanently"
 msgstr "Végleges törlés"
-
-msgid "Rename page"
-msgstr "Új név megadása"
-
-msgid "Rename archive"
-msgstr "Archívum átnevezése"
 
 msgid "Make pages smaller without loss"
 msgstr "Oldalak kicsinyítése veszteség nélkül"
@@ -3529,11 +3516,8 @@ msgstr ""
 "szintre kerülnek. Hogy mely könyveket és milyen sorrendben tartalmazta, nem "
 "állítható vissza."
 
-msgid "Rename collection?"
-msgstr "Átnevezi a gyűjteményt?"
-
-msgid "Please enter a new name for the selected collection."
-msgstr "Adja meg a kiválasztott gyűjtemény új nevét."
+msgid "Rename collection"
+msgstr "Gyűjtemény átnevezése"
 
 #, python-format
 msgid "Could not change the name to '%s'."
@@ -3823,6 +3807,30 @@ msgstr "_Visszavétel"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Új könyvek keresése a könyvtár első megjelenítésekor"
+
+#~ msgid "Rename file?"
+#~ msgstr "Átnevezi a fájlt?"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "Adja meg a fájl új nevét."
+
+#~ msgid "Rename page?"
+#~ msgstr "Átnevezi az oldalt?"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "Adja meg az oldal új nevét."
+
+#~ msgid "Rename archive?"
+#~ msgstr "Átnevezi az archívumot?"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "Adja meg az archívum új nevét."
+
+#~ msgid "Rename collection?"
+#~ msgstr "Átnevezi a gyűjteményt?"
+
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "Adja meg a kiválasztott gyűjtemény új nevét."
 
 #~ msgid ""
 #~ "Please note that the only files that are automatically added to this list "

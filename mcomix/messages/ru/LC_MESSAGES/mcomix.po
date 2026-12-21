@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -209,7 +209,9 @@ msgstr "_Убрать файлы"
 msgid ""
 "Text files in the book whose names end in %s. Saving keeps them with the "
 "pages."
-msgstr "Текстовые файлы книги, имена которых оканчиваются на %s. При сохранении они остаются вместе со страницами."
+msgstr ""
+"Текстовые файлы книги, имена которых оканчиваются на %s. При сохранении они "
+"остаются вместе со страницами."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -219,11 +221,8 @@ msgstr "Другой файл в архиве уже называется «%s»
 msgid "A page of the book is called \"%s\" already."
 msgstr "Страница книги уже называется «%s»."
 
-msgid "Rename file?"
-msgstr "Переименовать файл?"
-
-msgid "Please enter a new name for this file."
-msgstr "Пожалуйста, введите новое имя для этого файла."
+msgid "Rename file"
+msgstr "Переименовать файл"
 
 msgid "Re_name page…"
 msgstr "Переименовать _страницу…"
@@ -409,11 +408,8 @@ msgstr "Не удалось переименовать «%s»"
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "Страница %(number)d уже называется «%(name)s»."
 
-msgid "Rename page?"
-msgstr "Переименовать страницу?"
-
-msgid "Please enter a new name for this page."
-msgstr "Пожалуйста, введите новое имя для этой страницы."
+msgid "Rename page"
+msgstr "Переименовать страницу"
 
 #, python-format
 msgid ""
@@ -584,11 +580,8 @@ msgstr[2] "Файла больше нет, и %d его закладок уже 
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! Не удалось переместить %(file)s в %(directory)s: %(error)s"
 
-msgid "Rename archive?"
-msgstr "Переименовать архив?"
-
-msgid "Please enter a new name for this archive."
-msgstr "Пожалуйста, введите новое имя для этого архива."
+msgid "Rename archive"
+msgstr "Переименовать архив"
 
 msgid "Re_name"
 msgstr "Пере_именовать"
@@ -1122,12 +1115,6 @@ msgstr "Удалить"
 
 msgid "Delete permanently"
 msgstr "Удалить безвозвратно"
-
-msgid "Rename page"
-msgstr "Переименовать страницу"
-
-msgid "Rename archive"
-msgstr "Переименовать архив"
 
 msgid "Make pages smaller without loss"
 msgstr "Уменьшить страницы без потерь"
@@ -4054,15 +4041,8 @@ msgstr ""
 "верхний уровень. Какие книги в ней были и в каком порядке, восстановить "
 "нельзя."
 
-#
-# File: src/library.py, line: 251
-msgid "Rename collection?"
-msgstr "Переименовать коллекцию?"
-
-#
-# File: src/library.py, line: 253
-msgid "Please enter a new name for the selected collection."
-msgstr "Пожалуйста, введите новое имя для выбранной коллекции."
+msgid "Rename collection"
+msgstr "Переименовать коллекцию"
 
 #
 # File: src/library.py, line: 271
@@ -4376,6 +4356,34 @@ msgstr "_Включить"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Находить новые книги при первом показе библиотеки"
+
+#~ msgid "Rename file?"
+#~ msgstr "Переименовать файл?"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "Пожалуйста, введите новое имя для этого файла."
+
+#~ msgid "Rename page?"
+#~ msgstr "Переименовать страницу?"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "Пожалуйста, введите новое имя для этой страницы."
+
+#~ msgid "Rename archive?"
+#~ msgstr "Переименовать архив?"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "Пожалуйста, введите новое имя для этого архива."
+
+#
+# File: src/library.py, line: 251
+#~ msgid "Rename collection?"
+#~ msgstr "Переименовать коллекцию?"
+
+#
+# File: src/library.py, line: 253
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "Пожалуйста, введите новое имя для выбранной коллекции."
 
 #
 # File: src/edit.py, line: 255

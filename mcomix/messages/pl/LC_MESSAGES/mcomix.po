@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -203,7 +203,9 @@ msgstr "_Usuń pliki"
 msgid ""
 "Text files in the book whose names end in %s. Saving keeps them with the "
 "pages."
-msgstr "Pliki tekstowe w książce, których nazwy kończą się na %s. Zapis zachowuje je razem ze stronami."
+msgstr ""
+"Pliki tekstowe w książce, których nazwy kończą się na %s. Zapis zachowuje je "
+"razem ze stronami."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -213,11 +215,8 @@ msgstr "Inny plik w archiwum już nazywa się „%s”."
 msgid "A page of the book is called \"%s\" already."
 msgstr "Strona książki już nazywa się „%s”."
 
-msgid "Rename file?"
-msgstr "Zmienić nazwę pliku?"
-
-msgid "Please enter a new name for this file."
-msgstr "Wpisz nową nazwę dla tego pliku."
+msgid "Rename file"
+msgstr "Zmień nazwę pliku"
 
 msgid "Re_name page…"
 msgstr "Z_mień nazwę strony…"
@@ -404,11 +403,8 @@ msgstr "Nie udało się zmienić nazwy \"%s\""
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "Strona %(number)d już nazywa się „%(name)s”."
 
-msgid "Rename page?"
-msgstr "Zmienić nazwę strony?"
-
-msgid "Please enter a new name for this page."
-msgstr "Wpisz nową nazwę dla tej strony."
+msgid "Rename page"
+msgstr "Zmień nazwę strony"
 
 #, python-format
 msgid ""
@@ -573,11 +569,8 @@ msgstr[2] "Pliku już nie ma, a %d zakładek w nim nie można już otworzyć."
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! Nie udało się przenieść %(file)s do %(directory)s: %(error)s"
 
-msgid "Rename archive?"
-msgstr "Zmienić nazwę archiwum?"
-
-msgid "Please enter a new name for this archive."
-msgstr "Wpisz nową nazwę dla tego archiwum."
+msgid "Rename archive"
+msgstr "Zmień nazwę archiwum"
 
 msgid "Re_name"
 msgstr "Zmień _nazwę"
@@ -1107,12 +1100,6 @@ msgstr "Usuń"
 
 msgid "Delete permanently"
 msgstr "Usuń trwale"
-
-msgid "Rename page"
-msgstr "Zmień nazwę strony"
-
-msgid "Rename archive"
-msgstr "Zmień nazwę archiwum"
 
 msgid "Make pages smaller without loss"
 msgstr "Zmniejsz strony bez strat"
@@ -4024,15 +4011,8 @@ msgstr ""
 "poziom. Których książek zawierała i w jakiej kolejności, nie da się "
 "przywrócić."
 
-#
-# File: src/library.py, line: 251
-msgid "Rename collection?"
-msgstr "Zmienić nazwę kolekcji?"
-
-#
-# File: src/library.py, line: 253
-msgid "Please enter a new name for the selected collection."
-msgstr "Wpisz nową nazwę dla wybranej kolekcji. "
+msgid "Rename collection"
+msgstr "Zmień nazwę kolekcji"
 
 #
 # File: src/library.py, line: 271
@@ -4345,6 +4325,34 @@ msgstr "_Włącz"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
+
+#~ msgid "Rename file?"
+#~ msgstr "Zmienić nazwę pliku?"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "Wpisz nową nazwę dla tego pliku."
+
+#~ msgid "Rename page?"
+#~ msgstr "Zmienić nazwę strony?"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "Wpisz nową nazwę dla tej strony."
+
+#~ msgid "Rename archive?"
+#~ msgstr "Zmienić nazwę archiwum?"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "Wpisz nową nazwę dla tego archiwum."
+
+#
+# File: src/library.py, line: 251
+#~ msgid "Rename collection?"
+#~ msgstr "Zmienić nazwę kolekcji?"
+
+#
+# File: src/library.py, line: 253
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "Wpisz nową nazwę dla wybranej kolekcji. "
 
 #
 # File: src/edit.py, line: 255

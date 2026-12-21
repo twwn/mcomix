@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -174,7 +174,9 @@ msgstr "ファイルを削除(_M)"
 msgid ""
 "Text files in the book whose names end in %s. Saving keeps them with the "
 "pages."
-msgstr "名前が %s で終わる本の中のテキストファイルです。保存するとページと一緒に残ります。"
+msgstr ""
+"名前が %s で終わる本の中のテキストファイルです。保存するとページと一緒に残り"
+"ます。"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -184,11 +186,8 @@ msgstr "書庫内の別のファイルがすでに「%s」という名前です�
 msgid "A page of the book is called \"%s\" already."
 msgstr "本のページがすでに「%s」という名前です。"
 
-msgid "Rename file?"
-msgstr "ファイルの名前を変更しますか?"
-
-msgid "Please enter a new name for this file."
-msgstr "このファイルの新しい名前を入力してください。"
+msgid "Rename file"
+msgstr "ファイルの名前を変更"
 
 msgid "Re_name page…"
 msgstr "ページの名前を変更(_N)…"
@@ -337,11 +336,8 @@ msgstr "\"%s\" の名前を変更できませんでした"
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "%(number)d ページ目はすでに「%(name)s」という名前です。"
 
-msgid "Rename page?"
-msgstr "ページの名前を変更しますか?"
-
-msgid "Please enter a new name for this page."
-msgstr "このページの新しい名前を入力してください。"
+msgid "Rename page"
+msgstr "ページの名前を変更"
 
 #, python-format
 msgid ""
@@ -489,11 +485,8 @@ msgstr[0] "ファイルは削除され、その %d 個のブックマークは�
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! %(file)s を %(directory)s に移動できませんでした: %(error)s"
 
-msgid "Rename archive?"
-msgstr "アーカイブファイルの名前を変更しますか?"
-
-msgid "Please enter a new name for this archive."
-msgstr "このアーカイブファイルの新しい名前を入力してください。"
+msgid "Rename archive"
+msgstr "アーカイブファイルの名前を変更"
 
 msgid "Re_name"
 msgstr "名称変更(_N)"
@@ -915,12 +908,6 @@ msgstr "削除"
 
 msgid "Delete permanently"
 msgstr "完全に削除"
-
-msgid "Rename page"
-msgstr "ページの名前を変更"
-
-msgid "Rename archive"
-msgstr "アーカイブファイルの名前を変更"
 
 msgid "Make pages smaller without loss"
 msgstr "ページを劣化なしで縮小"
@@ -3449,11 +3436,8 @@ msgstr ""
 "本はライブラリーに残り、中のコレクションは最上位に移ります。どの本をどの順番"
 "で含んでいたかは元に戻せません。"
 
-msgid "Rename collection?"
-msgstr "コレクションの名前を変更しますか?"
-
-msgid "Please enter a new name for the selected collection."
-msgstr "選択されたコレクションの新しい名前を入力してください。"
+msgid "Rename collection"
+msgstr "コレクションの名前を変更"
 
 #, python-format
 msgid "Could not change the name to '%s'."
@@ -3737,6 +3721,30 @@ msgstr "含める(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "ライブラリーを初めて表示したとき新しい本を探す(_L)"
+
+#~ msgid "Rename file?"
+#~ msgstr "ファイルの名前を変更しますか?"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "このファイルの新しい名前を入力してください。"
+
+#~ msgid "Rename page?"
+#~ msgstr "ページの名前を変更しますか?"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "このページの新しい名前を入力してください。"
+
+#~ msgid "Rename archive?"
+#~ msgstr "アーカイブファイルの名前を変更しますか?"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "このアーカイブファイルの新しい名前を入力してください。"
+
+#~ msgid "Rename collection?"
+#~ msgstr "コレクションの名前を変更しますか?"
+
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "選択されたコレクションの新しい名前を入力してください。"
 
 #~ msgid ""
 #~ "Please note that the only files that are automatically added to this list "

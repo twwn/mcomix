@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -193,7 +193,9 @@ msgstr "Bestanden _verwijderen"
 msgid ""
 "Text files in the book whose names end in %s. Saving keeps them with the "
 "pages."
-msgstr "Tekstbestanden in het boek waarvan de naam eindigt op %s. Bij opslaan blijven ze bij de pagina’s."
+msgstr ""
+"Tekstbestanden in het boek waarvan de naam eindigt op %s. Bij opslaan "
+"blijven ze bij de pagina’s."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -203,11 +205,8 @@ msgstr "Een ander bestand in het archief heet al \"%s\"."
 msgid "A page of the book is called \"%s\" already."
 msgstr "Een pagina van het boek heet al \"%s\"."
 
-msgid "Rename file?"
-msgstr "Bestand hernoemen?"
-
-msgid "Please enter a new name for this file."
-msgstr "Voer een nieuwe naam in voor dit bestand."
+msgid "Rename file"
+msgstr "Bestand hernoemen"
 
 msgid "Re_name page…"
 msgstr "Pagina _hernoemen…"
@@ -383,11 +382,8 @@ msgstr "Kon de naam van \"%s\" niet wijzigen"
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "Pagina %(number)d heet al \"%(name)s\"."
 
-msgid "Rename page?"
-msgstr "Pagina hernoemen?"
-
-msgid "Please enter a new name for this page."
-msgstr "Voer een nieuwe naam in voor deze pagina."
+msgid "Rename page"
+msgstr "Pagina hernoemen"
 
 #, python-format
 msgid ""
@@ -548,11 +544,8 @@ msgstr[1] ""
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! Kon %(file)s niet naar %(directory)s verplaatsen: %(error)s"
 
-msgid "Rename archive?"
-msgstr "Archief hernoemen?"
-
-msgid "Please enter a new name for this archive."
-msgstr "Voer een nieuwe naam in voor dit archief."
+msgid "Rename archive"
+msgstr "Archief hernoemen"
 
 msgid "Re_name"
 msgstr "Her_noemen"
@@ -1077,12 +1070,6 @@ msgstr "Verwijderen"
 
 msgid "Delete permanently"
 msgstr "Definitief verwijderen"
-
-msgid "Rename page"
-msgstr "Pagina hernoemen"
-
-msgid "Rename archive"
-msgstr "Archief hernoemen"
 
 msgid "Make pages smaller without loss"
 msgstr "Paginabestanden verliesloos verkleinen"
@@ -3933,15 +3920,8 @@ msgstr ""
 "bovenste niveau. Welke boeken erin zaten, en in welke volgorde, kan niet "
 "worden hersteld."
 
-#
-# File: src/library.py, line: 251
-msgid "Rename collection?"
-msgstr "Collectie hernoemen?"
-
-#
-# File: src/library.py, line: 253
-msgid "Please enter a new name for the selected collection."
-msgstr "Voer een nieuwe naam in voor de gekozen collectie."
+msgid "Rename collection"
+msgstr "Collectie hernoemen"
 
 #
 # File: src/library.py, line: 271
@@ -4252,6 +4232,34 @@ msgstr "Op_nemen"
 msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Nieuwe _boeken zoeken wanneer de bibliotheek voor het eerst wordt getoond"
+
+#~ msgid "Rename file?"
+#~ msgstr "Bestand hernoemen?"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "Voer een nieuwe naam in voor dit bestand."
+
+#~ msgid "Rename page?"
+#~ msgstr "Pagina hernoemen?"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "Voer een nieuwe naam in voor deze pagina."
+
+#~ msgid "Rename archive?"
+#~ msgstr "Archief hernoemen?"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "Voer een nieuwe naam in voor dit archief."
+
+#
+# File: src/library.py, line: 251
+#~ msgid "Rename collection?"
+#~ msgstr "Collectie hernoemen?"
+
+#
+# File: src/library.py, line: 253
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "Voer een nieuwe naam in voor de gekozen collectie."
 
 #~ msgid ""
 #~ "Please note that the only files that are automatically added to this list "

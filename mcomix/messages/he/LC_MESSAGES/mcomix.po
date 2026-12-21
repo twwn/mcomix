@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -185,11 +185,8 @@ msgstr "קובץ אחר בארכיון כבר נקרא „%s”."
 msgid "A page of the book is called \"%s\" already."
 msgstr "עמוד בספר כבר נקרא „%s”."
 
-msgid "Rename file?"
-msgstr "לשנות שם קובץ?"
-
-msgid "Please enter a new name for this file."
-msgstr "נא להזין שם חדש עבור קובץ זה."
+msgid "Rename file"
+msgstr "שינוי שם קובץ"
 
 msgid "Re_name page…"
 msgstr "_שינוי שם עמוד…"
@@ -340,11 +337,8 @@ msgstr "לא ניתן היה לשנות את השם של \"%s\""
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "עמוד %(number)d כבר נקרא „%(name)s”."
 
-msgid "Rename page?"
-msgstr "לשנות שם עמוד?"
-
-msgid "Please enter a new name for this page."
-msgstr "נא להזין שם חדש עבור עמוד זה."
+msgid "Rename page"
+msgstr "שינוי שם עמוד"
 
 #, python-format
 msgid ""
@@ -495,11 +489,8 @@ msgstr[1] "הקובץ נמחק, ולא ניתן עוד לפתוח את %d הסי
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! לא ניתן היה להעביר את %(file)s אל %(directory)s: %(error)s"
 
-msgid "Rename archive?"
-msgstr "לשנות שם ארכיון?"
-
-msgid "Please enter a new name for this archive."
-msgstr "נא להזין שם חדש עבור ארכיון זה."
+msgid "Rename archive"
+msgstr "שינוי שם ארכיון"
 
 msgid "Re_name"
 msgstr "_שינוי שם"
@@ -928,12 +919,6 @@ msgstr "מחיקה"
 
 msgid "Delete permanently"
 msgstr "מחיקה לצמיתות"
-
-msgid "Rename page"
-msgstr "שינוי שם עמוד"
-
-msgid "Rename archive"
-msgstr "שינוי שם ארכיון"
 
 msgid "Make pages smaller without loss"
 msgstr "הקטנת עמודים ללא אובדן"
@@ -3475,11 +3460,8 @@ msgstr ""
 "הספרים שבו נשארים בספרייה, והאוספים שבתוכו עוברים לרמה העליונה. אילו ספרים "
 "היו בו, ובאיזה סדר, לא ניתן לשחזר."
 
-msgid "Rename collection?"
-msgstr "לשנות שם אוסף?"
-
-msgid "Please enter a new name for the selected collection."
-msgstr "נא להזין שם חדש עבור האוסף הנוכחי."
+msgid "Rename collection"
+msgstr "שינוי שם אוסף"
 
 #, python-format
 msgid "Could not change the name to '%s'."
@@ -3765,6 +3747,30 @@ msgstr "_כלול"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
+
+#~ msgid "Rename file?"
+#~ msgstr "לשנות שם קובץ?"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "נא להזין שם חדש עבור קובץ זה."
+
+#~ msgid "Rename page?"
+#~ msgstr "לשנות שם עמוד?"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "נא להזין שם חדש עבור עמוד זה."
+
+#~ msgid "Rename archive?"
+#~ msgstr "לשנות שם ארכיון?"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "נא להזין שם חדש עבור ארכיון זה."
+
+#~ msgid "Rename collection?"
+#~ msgstr "לשנות שם אוסף?"
+
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "נא להזין שם חדש עבור האוסף הנוכחי."
 
 # מזהם = מזהה אותם
 #~ msgid ""

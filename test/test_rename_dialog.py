@@ -23,7 +23,7 @@ class AnswersToATakenNameTest(MComixTest):
         """The dialog asking to rename "one.txt", where "two.txt" is
         taken with <answers>."""
         rename_dialog.ask(
-            self.parent, title='Rename', prompt='New name:', name='one.txt',
+            self.parent, title='Rename', name='one.txt',
             clash=lambda typed: rename_dialog.Clash('Taken.', answers)
             if typed == 'two.txt' else None,
             answered=lambda response, typed: None, swaps=swaps)

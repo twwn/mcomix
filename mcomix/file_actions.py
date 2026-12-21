@@ -655,8 +655,7 @@ class FileActions:
 
         rename_dialog.ask(
             parent or self._window,
-            title=_('Rename page?'),
-            prompt=_('Please enter a new name for this page.'),
+            title=_('Rename page'),
             name=self.page_name(page), clash=clash,
             answered=lambda response, typed: self._rename_answered(
                 response, page, typed))
@@ -2304,8 +2303,7 @@ class FileActions:
 
         rename_dialog.ask(
             parent,
-            title=_('Rename archive?'),
-            prompt=_('Please enter a new name for this archive.'),
+            title=_('Rename archive'),
             name=name, clash=clash,
             answered=lambda response, typed: self._book_rename_answered(
                 response, path, typed, parent))
@@ -2517,14 +2515,10 @@ class FileActions:
                 again(name, response == rename_dialog.REPLACE)
 
         # A loose image is moved as a file, where a book is an archive.
-        if archive_tools.is_archive_file(path):
-            title = _('Rename archive?')
-            prompt = _('Please enter a new name for this archive.')
-        else:
-            title = _('Rename file?')
-            prompt = _('Please enter a new name for this file.')
+        title = (_('Rename archive') if archive_tools.is_archive_file(path)
+                 else _('Rename file'))
         rename_dialog.ask(
-            parent, title=title, prompt=prompt,
+            parent, title=title,
             name=file_mover.free_name(path, directory), clash=clash,
             answered=answered, swaps=False)
 

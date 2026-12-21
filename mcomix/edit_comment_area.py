@@ -195,8 +195,7 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
             return None
 
         rename_dialog.ask(
-            self._window, title=_('Rename file?'),
-            prompt=_('Please enter a new name for this file.'),
+            self._window, title=_('Rename file'),
             name=row.name, clash=clash,
             answered=lambda response, typed: self._rename_answered(
                 row, response, typed))

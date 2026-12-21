@@ -75,12 +75,15 @@ def read(current: str, typed: str) -> "str | None":
     return None if name == current else name
 
 
-def ask(parent: Gtk.Window, *, title: str, prompt: str, name: str,
+def ask(parent: Gtk.Window, *, title: str, name: str,
         clash: Callable[[str], "Clash | None"],
         answered: Callable[[int, str], None], swaps: bool = True) -> None:
     """Ask what to call the file called <name>, under <parent>.
 
-    <title> and <prompt> are what the dialog says above the entry, which
+    <title> is what the dialog says above the entry, as a file manager's
+    rename says "Rename file" and nothing more: a question mark and a
+    "Please enter a new name" under it were what the entry already says.
+    The entry
     opens with <name> in it and everything but the extension picked out,
     as a file manager picks a name out.
 
@@ -99,7 +102,7 @@ def ask(parent: Gtk.Window, *, title: str, prompt: str, name: str,
     """
     dialog = message_dialog.MessageDialog(parent)
     dialog.ask(message_dialog.Question.RENAME)
-    dialog.set_text(title, prompt)
+    dialog.set_text(title)
     dialog.set_default_response(Response.OK)
 
     entry = Gtk.Entry()

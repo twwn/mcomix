@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -200,7 +200,9 @@ msgstr "_Ukloni datoteke"
 msgid ""
 "Text files in the book whose names end in %s. Saving keeps them with the "
 "pages."
-msgstr "Tekstne datoteke u knjizi čiji nazivi završavaju na %s. Spremanje ih zadržava uz stranice."
+msgstr ""
+"Tekstne datoteke u knjizi čiji nazivi završavaju na %s. Spremanje ih "
+"zadržava uz stranice."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -210,11 +212,8 @@ msgstr "Druga datoteka u arhivi već se zove „%s“."
 msgid "A page of the book is called \"%s\" already."
 msgstr "Stranica knjige već se zove „%s“."
 
-msgid "Rename file?"
-msgstr "Preimenuj datoteku?"
-
-msgid "Please enter a new name for this file."
-msgstr "Unesite novo ime za ovu datoteku."
+msgid "Rename file"
+msgstr "Preimenuj datoteku"
 
 msgid "Re_name page…"
 msgstr "Pr_eimenuj stranicu…"
@@ -401,11 +400,8 @@ msgstr "Nije moguće preimenovati „%s”"
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "Stranica %(number)d već se zove „%(name)s“."
 
-msgid "Rename page?"
-msgstr "Preimenuj stranicu?"
-
-msgid "Please enter a new name for this page."
-msgstr "Unesite novo ime za ovu stranicu."
+msgid "Rename page"
+msgstr "Preimenuj stranicu"
 
 #, python-format
 msgid ""
@@ -567,11 +563,8 @@ msgstr[2] "Datoteke više nema i njezinih %d oznaka se više ne može otvoriti."
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! Nije moguće premjestiti %(file)s u %(directory)s: %(error)s"
 
-msgid "Rename archive?"
-msgstr "Preimenuj arhivu?"
-
-msgid "Please enter a new name for this archive."
-msgstr "Unesite novo ime za ovu arhivu."
+msgid "Rename archive"
+msgstr "Preimenuj arhivu"
 
 msgid "Re_name"
 msgstr "Pre_imenuj"
@@ -1101,12 +1094,6 @@ msgstr "Obriši"
 
 msgid "Delete permanently"
 msgstr "Obriši trajno"
-
-msgid "Rename page"
-msgstr "Preimenuj stranicu"
-
-msgid "Rename archive"
-msgstr "Preimenuj arhivu"
 
 msgid "Make pages smaller without loss"
 msgstr "Smanji stranice bez gubitka"
@@ -4004,15 +3991,8 @@ msgstr ""
 "Njezine knjige ostaju u knjižnici, a kolekcije u njoj premještaju se na vrh. "
 "Koje je knjige sadržavala i kojim redom, ne može se vratiti."
 
-#
-# File: src/library.py, line: 251
-msgid "Rename collection?"
-msgstr "Preimenuj kolekciju?"
-
-#
-# File: src/library.py, line: 253
-msgid "Please enter a new name for the selected collection."
-msgstr "Unesite novo ime za označenu kolekciju."
+msgid "Rename collection"
+msgstr "Preimenuj kolekciju"
 
 #
 # File: src/library.py, line: 271
@@ -4325,6 +4305,34 @@ msgstr "U_ključi"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
+
+#~ msgid "Rename file?"
+#~ msgstr "Preimenuj datoteku?"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "Unesite novo ime za ovu datoteku."
+
+#~ msgid "Rename page?"
+#~ msgstr "Preimenuj stranicu?"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "Unesite novo ime za ovu stranicu."
+
+#~ msgid "Rename archive?"
+#~ msgstr "Preimenuj arhivu?"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "Unesite novo ime za ovu arhivu."
+
+#
+# File: src/library.py, line: 251
+#~ msgid "Rename collection?"
+#~ msgstr "Preimenuj kolekciju?"
+
+#
+# File: src/library.py, line: 253
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "Unesite novo ime za označenu kolekciju."
 
 #
 # File: src/edit.py, line: 255

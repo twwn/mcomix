@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -197,7 +197,9 @@ msgstr "_Αφαίρεση αρχείων"
 msgid ""
 "Text files in the book whose names end in %s. Saving keeps them with the "
 "pages."
-msgstr "Αρχεία κειμένου του βιβλίου με όνομα που τελειώνει σε %s. Η αποθήκευση τα κρατά μαζί με τις σελίδες."
+msgstr ""
+"Αρχεία κειμένου του βιβλίου με όνομα που τελειώνει σε %s. Η αποθήκευση τα "
+"κρατά μαζί με τις σελίδες."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -207,11 +209,8 @@ msgstr "Ένα άλλο αρχείο μέσα στο αρχείο ονομάζε
 msgid "A page of the book is called \"%s\" already."
 msgstr "Μια σελίδα του βιβλίου ονομάζεται ήδη «%s»."
 
-msgid "Rename file?"
-msgstr "Μετονομασία αρχείου;"
-
-msgid "Please enter a new name for this file."
-msgstr "Δώστε ένα νέο όνομα για αυτό το αρχείο."
+msgid "Rename file"
+msgstr "Μετονομασία αρχείου"
 
 msgid "Re_name page…"
 msgstr "Μετονομασ_ία σελίδας…"
@@ -388,11 +387,8 @@ msgstr "Δεν ήταν δυνατή η μετονομασία του «%s»"
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "Η σελίδα %(number)d ονομάζεται ήδη «%(name)s»."
 
-msgid "Rename page?"
-msgstr "Μετονομασία σελίδας;"
-
-msgid "Please enter a new name for this page."
-msgstr "Δώστε ένα νέο όνομα για αυτήν τη σελίδα."
+msgid "Rename page"
+msgstr "Μετονομασία σελίδας"
 
 #, python-format
 msgid ""
@@ -553,11 +549,8 @@ msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr ""
 "! Δεν ήταν δυνατή η μετακίνηση του %(file)s στο %(directory)s: %(error)s"
 
-msgid "Rename archive?"
-msgstr "Μετονομασία αρχείου;"
-
-msgid "Please enter a new name for this archive."
-msgstr "Δώστε ένα νέο όνομα για αυτό το αρχείο."
+msgid "Rename archive"
+msgstr "Μετονομασία αρχείου"
 
 msgid "Re_name"
 msgstr "Μετ_ονομασία"
@@ -1082,12 +1075,6 @@ msgstr "Διαγραφή"
 
 msgid "Delete permanently"
 msgstr "Οριστική διαγραφή"
-
-msgid "Rename page"
-msgstr "Μετονομασία σελίδας"
-
-msgid "Rename archive"
-msgstr "Μετονομασία αρχείου"
 
 msgid "Make pages smaller without loss"
 msgstr "Σμίκρυνση σελίδων χωρίς απώλειες"
@@ -3947,15 +3934,8 @@ msgstr ""
 "στην κορυφή. Ποια βιβλία περιείχε, και με ποια σειρά, δεν μπορεί να "
 "επανέλθει."
 
-#
-# File: src/library.py, line: 251
-msgid "Rename collection?"
-msgstr "Μετονομασία συλλογής;"
-
-#
-# File: src/library.py, line: 253
-msgid "Please enter a new name for the selected collection."
-msgstr "Δώστε ένα νέο όνομα για την επιλεγμένη συλλογή."
+msgid "Rename collection"
+msgstr "Μετονομασία συλλογής"
 
 #
 # File: src/library.py, line: 271
@@ -4266,6 +4246,34 @@ msgstr "Συ_μπερίληψη"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
+
+#~ msgid "Rename file?"
+#~ msgstr "Μετονομασία αρχείου;"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "Δώστε ένα νέο όνομα για αυτό το αρχείο."
+
+#~ msgid "Rename page?"
+#~ msgstr "Μετονομασία σελίδας;"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "Δώστε ένα νέο όνομα για αυτήν τη σελίδα."
+
+#~ msgid "Rename archive?"
+#~ msgstr "Μετονομασία αρχείου;"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "Δώστε ένα νέο όνομα για αυτό το αρχείο."
+
+#
+# File: src/library.py, line: 251
+#~ msgid "Rename collection?"
+#~ msgstr "Μετονομασία συλλογής;"
+
+#
+# File: src/library.py, line: 253
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "Δώστε ένα νέο όνομα για την επιλεγμένη συλλογή."
 
 #~ msgid ""
 #~ "Please note that the only files that are automatically added to this list "

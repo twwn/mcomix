@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -200,7 +200,9 @@ msgstr "_Hapus berkas"
 msgid ""
 "Text files in the book whose names end in %s. Saving keeps them with the "
 "pages."
-msgstr "Berkas teks dalam buku yang namanya berakhiran %s. Menyimpan tetap menyertakannya bersama halaman."
+msgstr ""
+"Berkas teks dalam buku yang namanya berakhiran %s. Menyimpan tetap "
+"menyertakannya bersama halaman."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -210,11 +212,8 @@ msgstr "Berkas lain dalam arsip sudah bernama \"%s\"."
 msgid "A page of the book is called \"%s\" already."
 msgstr "Halaman buku sudah bernama \"%s\"."
 
-msgid "Rename file?"
-msgstr "Ganti nama berkas?"
-
-msgid "Please enter a new name for this file."
-msgstr "Silakan masukkan nama baru untuk berkas ini."
+msgid "Rename file"
+msgstr "Ganti nama berkas"
 
 msgid "Re_name page…"
 msgstr "_Ganti nama halaman…"
@@ -395,11 +394,8 @@ msgstr "Tidak dapat mengganti nama \"%s\""
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "Halaman %(number)d sudah bernama \"%(name)s\"."
 
-msgid "Rename page?"
-msgstr "Ganti nama halaman?"
-
-msgid "Please enter a new name for this page."
-msgstr "Silakan masukkan nama baru untuk halaman ini."
+msgid "Rename page"
+msgstr "Ganti nama halaman"
 
 #, python-format
 msgid ""
@@ -557,11 +553,8 @@ msgstr[0] ""
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! Tidak dapat memindahkan %(file)s ke %(directory)s: %(error)s"
 
-msgid "Rename archive?"
-msgstr "Ganti nama arsip?"
-
-msgid "Please enter a new name for this archive."
-msgstr "Silakan masukkan nama baru untuk arsip ini."
+msgid "Rename archive"
+msgstr "Ganti nama arsip"
 
 msgid "Re_name"
 msgstr "Ganti _nama"
@@ -1089,12 +1082,6 @@ msgstr "Hapus"
 
 msgid "Delete permanently"
 msgstr "Hapus permanen"
-
-msgid "Rename page"
-msgstr "Ganti nama halaman"
-
-msgid "Rename archive"
-msgstr "Ganti nama arsip"
 
 msgid "Make pages smaller without loss"
 msgstr "Perkecil halaman tanpa kehilangan"
@@ -3938,15 +3925,8 @@ msgstr ""
 "tingkat teratas. Buku apa saja yang dimuatnya, dan urutannya, tidak dapat "
 "dikembalikan."
 
-#
-# File: src/library.py, line: 251
-msgid "Rename collection?"
-msgstr "Ganti nama koleksi?"
-
-#
-# File: src/library.py, line: 253
-msgid "Please enter a new name for the selected collection."
-msgstr "Silakan masukkan nama baru untuk koleksi terpilih."
+msgid "Rename collection"
+msgstr "Ganti nama koleksi"
 
 #
 # File: src/library.py, line: 271
@@ -4245,6 +4225,34 @@ msgstr "_Sertakan"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
+
+#~ msgid "Rename file?"
+#~ msgstr "Ganti nama berkas?"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "Silakan masukkan nama baru untuk berkas ini."
+
+#~ msgid "Rename page?"
+#~ msgstr "Ganti nama halaman?"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "Silakan masukkan nama baru untuk halaman ini."
+
+#~ msgid "Rename archive?"
+#~ msgstr "Ganti nama arsip?"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "Silakan masukkan nama baru untuk arsip ini."
+
+#
+# File: src/library.py, line: 251
+#~ msgid "Rename collection?"
+#~ msgstr "Ganti nama koleksi?"
+
+#
+# File: src/library.py, line: 253
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "Silakan masukkan nama baru untuk koleksi terpilih."
 
 #
 # File: src/edit.py, line: 255

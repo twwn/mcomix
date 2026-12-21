@@ -5388,7 +5388,11 @@ class MainWindowTest(MComixTest):
             pass
         dialog = self._move_name_asked(self._move_message(
             lambda: self.window.file_actions.move_current_file(destination)))
-        self.assertEqual('Rename file?', dialog._primary.get_text())
+        # A title, as a file manager's rename has, with nothing under
+        # it: it was a question, over "Please enter a new name for this
+        # file."
+        self.assertEqual('Rename file', dialog._primary.get_text())
+        self.assertFalse(dialog._secondary.get_visible())
         self.assertEqual('0 (1).png', self._entry_of(dialog).get_text())
 
     def _movable_changed_book(self):
@@ -5447,7 +5451,7 @@ class MainWindowTest(MComixTest):
         pressed, and answer with the clash the dialog was handed."""
         asked = {}
 
-        def ask(parent, *, title, prompt, name, clash, answered):
+        def ask(parent, *, title, name, clash, answered):
             asked['name'] = name
             asked['clash'] = clash
             answered(Response.OK, typed)
@@ -5613,7 +5617,7 @@ class MainWindowTest(MComixTest):
         self.assertTrue(wait_for(lambda: recent._manager.has_item(
             Gio.File.new_for_path(other).get_uri())))
 
-        def ask(parent, *, title, prompt, name, clash, answered):
+        def ask(parent, *, title, name, clash, answered):
             self.assertEqual(name, 'Other.cbz')
             answered(Response.OK, 'Renamed')
 

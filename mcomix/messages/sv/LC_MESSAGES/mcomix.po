@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -206,7 +206,9 @@ msgstr "_Ta bort filer"
 msgid ""
 "Text files in the book whose names end in %s. Saving keeps them with the "
 "pages."
-msgstr "Textfiler i boken vars namn slutar på %s. När boken sparas följer de med sidorna."
+msgstr ""
+"Textfiler i boken vars namn slutar på %s. När boken sparas följer de med "
+"sidorna."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -216,11 +218,8 @@ msgstr "En annan fil i arkivet heter redan \"%s\"."
 msgid "A page of the book is called \"%s\" already."
 msgstr "En sida i boken heter redan \"%s\"."
 
-msgid "Rename file?"
-msgstr "Döp om filen?"
-
-msgid "Please enter a new name for this file."
-msgstr "Ange ett nytt namn för den här filen."
+msgid "Rename file"
+msgstr "Döp om filen"
 
 msgid "Re_name page…"
 msgstr "Dö_p om sidan…"
@@ -402,11 +401,8 @@ msgstr "Kunde inte byta namn på \"%s\""
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "Sida %(number)d heter redan \"%(name)s\"."
 
-msgid "Rename page?"
-msgstr "Döp om sidan?"
-
-msgid "Please enter a new name for this page."
-msgstr "Ange ett nytt namn för den här sidan."
+msgid "Rename page"
+msgstr "Döp om sidan"
 
 #, python-format
 msgid ""
@@ -573,11 +569,8 @@ msgstr[1] "Filen är borta, och dess %d bokmärken kan inte längre öppnas."
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! Kunde inte flytta %(file)s till %(directory)s: %(error)s"
 
-msgid "Rename archive?"
-msgstr "Döp om arkivet?"
-
-msgid "Please enter a new name for this archive."
-msgstr "Ange ett nytt namn för det här arkivet."
+msgid "Rename archive"
+msgstr "Döp om arkivet"
 
 msgid "Re_name"
 msgstr "Dö_pa om"
@@ -1110,12 +1103,6 @@ msgstr "Ta bort"
 
 msgid "Delete permanently"
 msgstr "Ta bort permanent"
-
-msgid "Rename page"
-msgstr "Döp om sidan"
-
-msgid "Rename archive"
-msgstr "Döp om arkivet"
 
 msgid "Make pages smaller without loss"
 msgstr "Gör sidorna mindre utan förlust"
@@ -3993,15 +3980,8 @@ msgstr ""
 "översta nivån. Vilka böcker den höll, och i vilken ordning, kan inte "
 "återställas."
 
-#
-# File: src/library.py, line: 251
-msgid "Rename collection?"
-msgstr "Döp om samling?"
-
-#
-# File: src/library.py, line: 253
-msgid "Please enter a new name for the selected collection."
-msgstr "Ange ett nytt namn för den markerade samlingen."
+msgid "Rename collection"
+msgstr "Döp om samling"
 
 #
 # File: src/library.py, line: 271
@@ -4307,6 +4287,34 @@ msgstr "_Inkludera"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hitta nya böcker första gången biblioteket visas"
+
+#~ msgid "Rename file?"
+#~ msgstr "Döp om filen?"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "Ange ett nytt namn för den här filen."
+
+#~ msgid "Rename page?"
+#~ msgstr "Döp om sidan?"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "Ange ett nytt namn för den här sidan."
+
+#~ msgid "Rename archive?"
+#~ msgstr "Döp om arkivet?"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "Ange ett nytt namn för det här arkivet."
+
+#
+# File: src/library.py, line: 251
+#~ msgid "Rename collection?"
+#~ msgstr "Döp om samling?"
+
+#
+# File: src/library.py, line: 253
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "Ange ett nytt namn för den markerade samlingen."
 
 #
 # File: src/edit.py, line: 255

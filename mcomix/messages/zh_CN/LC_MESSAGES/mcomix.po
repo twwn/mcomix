@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -192,11 +192,8 @@ msgstr "压缩包中的另一个文件已经叫“%s”。"
 msgid "A page of the book is called \"%s\" already."
 msgstr "书中的一页已经叫“%s”。"
 
-msgid "Rename file?"
-msgstr "重命名文件？"
-
-msgid "Please enter a new name for this file."
-msgstr "请输入这个文件的新名称。"
+msgid "Rename file"
+msgstr "重命名文件"
 
 msgid "Re_name page…"
 msgstr "重命名页面(_N)…"
@@ -346,11 +343,8 @@ msgstr "无法重命名 \"%s\""
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "第 %(number)d 页已经叫“%(name)s”。"
 
-msgid "Rename page?"
-msgstr "重命名页面？"
-
-msgid "Please enter a new name for this page."
-msgstr "请输入这个页面的新名称。"
+msgid "Rename page"
+msgstr "重命名页面"
 
 #, python-format
 msgid ""
@@ -497,11 +491,8 @@ msgstr[0] "文件已删除，其中的 %d 个书签无法再打开。"
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! 无法将 %(file)s 移动到 %(directory)s：%(error)s"
 
-msgid "Rename archive?"
-msgstr "重命名文件包？"
-
-msgid "Please enter a new name for this archive."
-msgstr "请输入这个文件包的新名称。"
+msgid "Rename archive"
+msgstr "重命名文件包"
 
 msgid "Re_name"
 msgstr "重命名(_N)"
@@ -921,12 +912,6 @@ msgstr "删除"
 
 msgid "Delete permanently"
 msgstr "永久删除"
-
-msgid "Rename page"
-msgstr "重命名页面"
-
-msgid "Rename archive"
-msgstr "重命名文件包"
 
 msgid "Make pages smaller without loss"
 msgstr "无损缩小页面"
@@ -3367,11 +3352,8 @@ msgstr ""
 "其中的书仍留在书库中，其中的子收藏移到顶层。它包含哪些书以及顺序如何，将无法"
 "恢复。"
 
-msgid "Rename collection?"
-msgstr "重命名收藏？"
-
-msgid "Please enter a new name for the selected collection."
-msgstr "请输入选中的收藏的新名称。"
+msgid "Rename collection"
+msgstr "重命名收藏"
 
 #, python-format
 msgid "Could not change the name to '%s'."
@@ -3639,6 +3621,30 @@ msgstr "包含(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次显示收藏库时查找新书(_L)"
+
+#~ msgid "Rename file?"
+#~ msgstr "重命名文件？"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "请输入这个文件的新名称。"
+
+#~ msgid "Rename page?"
+#~ msgstr "重命名页面？"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "请输入这个页面的新名称。"
+
+#~ msgid "Rename archive?"
+#~ msgstr "重命名文件包？"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "请输入这个文件包的新名称。"
+
+#~ msgid "Rename collection?"
+#~ msgstr "重命名收藏？"
+
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "请输入选中的收藏的新名称。"
 
 #~ msgid ""
 #~ "Please note that the only files that are automatically added to this list "

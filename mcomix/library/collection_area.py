@@ -387,10 +387,7 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         old_name = self._collection_name(collection)
         rename_dialog = message_dialog.MessageDialog(self._library.window)
         rename_dialog.ask(message_dialog.Question.RENAME)
-        rename_dialog.set_text(
-            _('Rename collection?'),
-            _('Please enter a new name for the selected collection.')
-        )
+        rename_dialog.set_text(_('Rename collection'))
         rename_dialog.set_default_response(Response.OK)
 
         # To get nice line-ups with the padding.

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -194,7 +194,9 @@ msgstr "_حذف پرونده‌ها"
 msgid ""
 "Text files in the book whose names end in %s. Saving keeps them with the "
 "pages."
-msgstr "پرونده‌های متنی کتاب که نامشان به %s ختم می‌شود. ذخیره کردن آن‌ها را کنار صفحه‌ها نگه می‌دارد."
+msgstr ""
+"پرونده‌های متنی کتاب که نامشان به %s ختم می‌شود. ذخیره کردن آن‌ها را کنار "
+"صفحه‌ها نگه می‌دارد."
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -204,11 +206,8 @@ msgstr "پروندهٔ دیگری در بایگانی از پیش «%s» نام 
 msgid "A page of the book is called \"%s\" already."
 msgstr "صفحه‌ای از کتاب از پیش «%s» نام دارد."
 
-msgid "Rename file?"
-msgstr "نام پرونده تغییر کند؟"
-
-msgid "Please enter a new name for this file."
-msgstr "برای این پرونده نام تازه‌ای وارد کنید."
+msgid "Rename file"
+msgstr "تغییر نام پرونده"
 
 msgid "Re_name page…"
 msgstr "ت_غییر نام صفحه…"
@@ -384,11 +383,8 @@ msgstr "تغییر نام «%s» ممکن نشد"
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "صفحهٔ %(number)d از پیش «%(name)s» نام دارد."
 
-msgid "Rename page?"
-msgstr "نام صفحه تغییر کند؟"
-
-msgid "Please enter a new name for this page."
-msgstr "برای این صفحه نام تازه‌ای وارد کنید."
+msgid "Rename page"
+msgstr "تغییر نام صفحه"
 
 #, python-format
 msgid ""
@@ -543,11 +539,8 @@ msgstr[1] "پرونده از بین رفته و %d نشانک آن دیگر گش
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "! انتقال %(file)s به %(directory)s ممکن نشد: %(error)s"
 
-msgid "Rename archive?"
-msgstr "نام بایگانی تغییر کند؟"
-
-msgid "Please enter a new name for this archive."
-msgstr "برای این بایگانی نام تازه‌ای وارد کنید."
+msgid "Rename archive"
+msgstr "تغییر نام بایگانی"
 
 msgid "Re_name"
 msgstr "_تغییر نام"
@@ -1073,12 +1066,6 @@ msgstr "حذف"
 
 msgid "Delete permanently"
 msgstr "حذف همیشگی"
-
-msgid "Rename page"
-msgstr "تغییر نام صفحه"
-
-msgid "Rename archive"
-msgstr "تغییر نام بایگانی"
 
 msgid "Make pages smaller without loss"
 msgstr "کوچک‌کردن صفحه‌ها بدون افت"
@@ -3861,15 +3848,8 @@ msgstr ""
 "کتاب‌هایش در کتابخانه می‌مانند و مجموعه‌های درون آن به بالاترین سطح می‌روند. "
 "اینکه چه کتاب‌هایی و به چه ترتیبی در آن بودند بازگرداندنی نیست."
 
-#
-# File: src/library.py, line: 251
-msgid "Rename collection?"
-msgstr "نام مجموعه تغییر کند؟"
-
-#
-# File: src/library.py, line: 253
-msgid "Please enter a new name for the selected collection."
-msgstr "برای مجموعهٔ برگزیده نام تازه‌ای وارد کنید."
+msgid "Rename collection"
+msgstr "تغییر نام مجموعه"
 
 #
 # File: src/library.py, line: 271
@@ -4174,6 +4154,34 @@ msgstr "شامل _کردن"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نمایش کتاب‌خانه"
+
+#~ msgid "Rename file?"
+#~ msgstr "نام پرونده تغییر کند؟"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "برای این پرونده نام تازه‌ای وارد کنید."
+
+#~ msgid "Rename page?"
+#~ msgstr "نام صفحه تغییر کند؟"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "برای این صفحه نام تازه‌ای وارد کنید."
+
+#~ msgid "Rename archive?"
+#~ msgstr "نام بایگانی تغییر کند؟"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "برای این بایگانی نام تازه‌ای وارد کنید."
+
+#
+# File: src/library.py, line: 251
+#~ msgid "Rename collection?"
+#~ msgstr "نام مجموعه تغییر کند؟"
+
+#
+# File: src/library.py, line: 253
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "برای مجموعهٔ برگزیده نام تازه‌ای وارد کنید."
 
 #~ msgid ""
 #~ "Please note that the only files that are automatically added to this list "

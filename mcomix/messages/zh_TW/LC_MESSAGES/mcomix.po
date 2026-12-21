@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:45+0100\n"
+"POT-Creation-Date: 2026-12-21 01:47+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -184,11 +184,8 @@ msgstr "壓縮檔中的另一個檔案已經叫「%s」。"
 msgid "A page of the book is called \"%s\" already."
 msgstr "書中的一頁已經叫「%s」。"
 
-msgid "Rename file?"
-msgstr "重新命名檔案？"
-
-msgid "Please enter a new name for this file."
-msgstr "請輸入這個檔案的新名稱。"
+msgid "Rename file"
+msgstr "重新命名檔案"
 
 msgid "Re_name page…"
 msgstr "重新命名頁面(_N)…"
@@ -336,11 +333,8 @@ msgstr "無法重新命名 \"%s\""
 msgid "Page %(number)d is called \"%(name)s\" already."
 msgstr "第 %(number)d 頁已經叫「%(name)s」。"
 
-msgid "Rename page?"
-msgstr "重新命名頁面？"
-
-msgid "Please enter a new name for this page."
-msgstr "請輸入這一頁的新名稱。"
+msgid "Rename page"
+msgstr "重新命名頁面"
 
 #, python-format
 msgid ""
@@ -485,11 +479,8 @@ msgstr[0] "檔案已刪除，其中的 %d 個書籤無法再開啟。"
 msgid "! Could not move %(file)s to %(directory)s: %(error)s"
 msgstr "！ 無法將 %(file)s 移動到 %(directory)s：%(error)s"
 
-msgid "Rename archive?"
-msgstr "重新命名壓縮檔？"
-
-msgid "Please enter a new name for this archive."
-msgstr "請輸入這個壓縮檔的新名稱。"
+msgid "Rename archive"
+msgstr "重新命名壓縮檔"
 
 msgid "Re_name"
 msgstr "重新命名(_N)"
@@ -909,12 +900,6 @@ msgstr "刪除"
 
 msgid "Delete permanently"
 msgstr "永久刪除"
-
-msgid "Rename page"
-msgstr "重新命名頁面"
-
-msgid "Rename archive"
-msgstr "重新命名壓縮檔"
 
 msgid "Make pages smaller without loss"
 msgstr "無損縮小頁面"
@@ -3352,11 +3337,8 @@ msgstr ""
 "其中的書仍留在書庫中，其中的子書集移到最上層。它包含哪些書以及順序如何，將無"
 "法復原。"
 
-msgid "Rename collection?"
-msgstr "重新命名書集？"
-
-msgid "Please enter a new name for the selected collection."
-msgstr "請輸入這個書集的新名稱。"
+msgid "Rename collection"
+msgstr "重新命名書集"
 
 #, python-format
 msgid "Could not change the name to '%s'."
@@ -3625,6 +3607,30 @@ msgstr "納入(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次顯示書庫時尋找新書(_L)"
+
+#~ msgid "Rename file?"
+#~ msgstr "重新命名檔案？"
+
+#~ msgid "Please enter a new name for this file."
+#~ msgstr "請輸入這個檔案的新名稱。"
+
+#~ msgid "Rename page?"
+#~ msgstr "重新命名頁面？"
+
+#~ msgid "Please enter a new name for this page."
+#~ msgstr "請輸入這一頁的新名稱。"
+
+#~ msgid "Rename archive?"
+#~ msgstr "重新命名壓縮檔？"
+
+#~ msgid "Please enter a new name for this archive."
+#~ msgstr "請輸入這個壓縮檔的新名稱。"
+
+#~ msgid "Rename collection?"
+#~ msgstr "重新命名書集？"
+
+#~ msgid "Please enter a new name for the selected collection."
+#~ msgstr "請輸入這個書集的新名稱。"
 
 #~ msgid ""
 #~ "Please note that the only files that are automatically added to this list "
