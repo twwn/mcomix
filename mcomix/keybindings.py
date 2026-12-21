@@ -345,6 +345,10 @@ class _KeybindingManager:
             if name:
                 self._binding_to_action[binding] = name
                 self._action_to_bindings[name].append(binding)
+                if self._action_to_bindings[name][0] == binding:
+                    # Its first key now, so the one the menus show.
+                    self.announce_accelerator(name, Gtk.accelerator_name(
+                        *binding))
             elif holder is not None:
                 del self._binding_to_action[binding]
             else:

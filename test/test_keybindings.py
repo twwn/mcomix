@@ -232,6 +232,27 @@ class StoredKeybindingsTest(MComixTest):
                  for accelerator in accelerators],
                 manager.get_bindings_for_action(name), name)
 
+    def test_the_menus_show_the_keys_an_old_key_file_moves(self):
+        """The menus learn a moved key from both ends: File > Save
+        shows CTRL+S and Slideshow F5 in the first session after the
+        upgrade, not only after the next start."""
+        self.addCleanup(preferences.keybinding_moves.clear)
+        preferences.keybinding_moves.clear()
+        preferences._migrate_preferences(
+            {preferences._FORMAT_VERSION_KEY: 14})
+        self._stored_manager(
+            {'slideshow': ['<Control>S'], 'refresh_archive': ['F5']},
+            (('save_book', '<Control>S'), ('slideshow', 'F5'),
+             ('refresh_archive', '<Control>R')),
+            list(preferences.keybinding_moves))
+        shown = self.window.uimanager.accelerators
+        for name, accelerator in (('save_book', '<Control>S'),
+                                  ('slideshow', 'F5'),
+                                  ('refresh_archive', '<Control>R')):
+            self.assertEqual(Gtk.accelerator_name(
+                *keybindings.parse_accelerator(accelerator)),
+                shown.get(name), name)
+
     def test_an_old_key_file_gives_ctrl_m_to_hide_all(self):
         """CTRL+M went from the menubar to Hide all: off the menubar
         where it still had it, onto Hide all where it was free, and left
@@ -252,6 +273,9 @@ class StoredKeybindingsTest(MComixTest):
                     stored, [(name, key) for name, key in defaults if key],
                     list(preferences.keybinding_moves))
                 self.assertEqual(holder, manager._binding_to_action[ctrl_m])
+                if holder == 'hide_all':
+                    self.assertEqual(
+                        'i', self.window.uimanager.accelerators['hide_all'])
                 self.assertNotIn(
                     ctrl_m, manager.get_bindings_for_action('menubar'))
                 self.assertEqual(keybindings.parse_accelerator('i'),
