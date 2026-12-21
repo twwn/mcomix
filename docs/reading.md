@@ -56,7 +56,7 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 
 ### The right-click menu
 
-- It leads with "Page": what can be done to the page it was opened on.
+- It leads with "Page", what can be done to the page it was opened on; in fullscreen "Leave fullscreen" comes first.
 - The menu and that submenu leave out what cannot be done there.
 - "Delete page" stands apart, below the rest.
 - "Skip this page" passes an advertisement or a blank page over when the pages are turned. The book is not changed; the page keeps its thumbnail, drawn faint. Untick it to read the page again.
@@ -227,11 +227,11 @@ Page turns past either end of a book do too.
 
 Mode | Key | What it does
 -----|-----|-------------
-Best fit | B | Scales a page down to fit the window.
-Fit to width | W | Scales a page down to the window's width; a taller page scrolls up and down.
-Fit to height | H | Scales a page down to the window's height; a wider page scrolls sideways.
-Fit to size | S | Scales pages to the sizes set in the preferences: one for wide pages such as spreads, one for the rest. By default 3790x960 and 1450x1800.
-Manual zoom | A | No scaling.
+Best fit mode | B | Scales a page down to fit the window.
+Fit width mode | W | Scales a page down to the window's width; a taller page scrolls up and down.
+Fit height mode | H | Scales a page down to the window's height; a wider page scrolls sideways.
+Fit size mode | S | Scales pages to the sizes set in the preferences: one for wide pages such as spreads, one for the rest. By default 3790x960 and 1450x1800.
+Manual zoom mode | A | No scaling.
 
 No mode scales a small page up unless "View → Stretch small images" is on.
 

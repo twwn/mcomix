@@ -11,27 +11,27 @@
 
 Function | Binding
 ---------|--------
-Open file | CTRL+O
-Show the library, or give the pages back | CTRL+L
-Search the library's covers, while the library is shown | CTRL+F
-Close file | CTRL+W
+Open | CTRL+O
+Library: shows it, or gives the pages back | CTRL+L
+Search the library's covers (while the library is shown) | CTRL+F
+Close | CTRL+W
 Next page | PageDown, KeyPadPageDown, LeftMouse, ForwardMouse
 Previous page | PageUp, KeyPadPageUp, Backspace, BackMouse, ALT+RightMouse
 Page to the right | ALT+Right, ALT+KeyPadRight
 Page to the left | ALT+Left, ALT+KeyPadLeft
-Forward ten pages | SHIFT+PageDown, SHIFT+KeyPadPageDown, SHIFT+LeftMouse
-Back ten pages | SHIFT+PageUp, SHIFT+KeyPadPageUp, SHIFT+Backspace, SHIFT+RightMouse
-Ten pages to the right | SHIFT+ALT+Right, SHIFT+ALT+KeyPadRight
-Ten pages to the left | SHIFT+ALT+Left, SHIFT+ALT+KeyPadLeft
-Forward only one page (in double page mode) | CTRL+PageDown, CTRL+KeyPadPageDown
-Go back only one page (in double page mode) | CTRL+PageUp, CTRL+KeyPadPageUp, CTRL+Backspace
-One page to the right (in double page mode) | CTRL+Right, CTRL+KeyPadRight
-One page to the left (in double page mode) | CTRL+Left, CTRL+KeyPadLeft
+Forward 10 pages | SHIFT+PageDown, SHIFT+KeyPadPageDown, SHIFT+LeftMouse
+Back 10 pages | SHIFT+PageUp, SHIFT+KeyPadPageUp, SHIFT+Backspace, SHIFT+RightMouse
+10 pages to the right | SHIFT+ALT+Right, SHIFT+ALT+KeyPadRight
+10 pages to the left | SHIFT+ALT+Left, SHIFT+ALT+KeyPadLeft
+Next single page (in double page mode) | CTRL+PageDown, CTRL+KeyPadPageDown
+Previous single page (in double page mode) | CTRL+PageUp, CTRL+KeyPadPageUp, CTRL+Backspace
+Single page to the right (in double page mode) | CTRL+Right, CTRL+KeyPadRight
+Single page to the left (in double page mode) | CTRL+Left, CTRL+KeyPadLeft
 First page | Home, KeyPadHome
 Last page | End, KeyPadEnd
 Go to page | G
-Back to the page a jump left | CTRL+[, BackKey
-Forward again to the page Back left | CTRL+], ForwardKey
+Back: to the page a jump left | CTRL+[, BackKey
+Forward: again to the page Back left | CTRL+], ForwardKey
 Next book | CTRL+SHIFT+N
 Previous book | CTRL+SHIFT+P
 Books in library order | CTRL+SHIFT+L
@@ -53,10 +53,10 @@ Scroll right | Right, KeyPadRight, MouseWheelRight
 Scroll by dragging the page | LeftMouse
 Smart scroll down | Space, MouseWheelDown
 Smart scroll up | SHIFT+Space, MouseWheelUp
-Inverse direction of smart scrolling | X
-Align the page to a corner, an edge or the centre | KeyPad1 to KeyPad9, as the keys lie
-Show magnifying lens | L, MiddleMouse
-Show page information | TAB
+Invert smart scroll | X
+Align top left to Align bottom right: the page to a corner, an edge or the center, as the keys lie | KeyPad1 to KeyPad9
+Magnifying lens | L, MiddleMouse
+Page information | TAB
 
 - The wheel scrolls smartly only with "Use smart scrolling" on; otherwise by a fixed number of pixels.
 - Two pages side by side that scroll down only: smart scrolling reads the first to its bottom, then the second from its top. The wheel waits there as it does before a page turn. A wide page shown alone in double page mode is read the same way.
@@ -66,15 +66,15 @@ Show page information | TAB
 
 Function | Binding
 ---------|--------
-Toggle fullscreen mode | F, F11
-Leave fullscreen mode | Escape
-Toggle double page mode | D
-Toggle manga mode | M
-Toggle continuous mode | V
-Toggle slideshow mode | F5
-Pause or resume an animated page | P
-Play an animated page faster | ]
-Play an animated page slower | [
+Fullscreen | F, F11
+Leave fullscreen | Escape
+Double page mode | D
+Manga mode | M
+Continuous mode | V
+Slideshow | F5
+Pause or resume animation | P
+Play animation faster | ]
+Play animation slower | [
 Best fit mode | B
 Fit width mode | W
 Fit height mode | H
@@ -84,19 +84,19 @@ Stretch small images | Y
 Crop borders | O
 Zoom in | Plus, KeyPadAdd, Equal, CTRL+Plus, CTRL+Equal, CTRL+KeyPadAdd, CTRL+MouseWheelUp
 Zoom out | Minus, KeyPadSubtract, CTRL+Minus, CTRL+KeyPadSubtract, CTRL+MouseWheelDown
-Reset zoom | CTRL+0, KeyPad0, CTRL+KeyPad0
-Rotate 90 degrees clockwise | R
-Rotate 90 degrees anticlockwise | SHIFT+R
-Keep transformation between pages | K
+Normal size | CTRL+0, KeyPad0, CTRL+KeyPad0
+Rotate 90° clockwise | R
+Rotate 90° anticlockwise | SHIFT+R
+Keep transformation | K
 Invert image colours | CTRL+I
-Show/hide thumbnails | F9
-Hide/show all UI elements | I, CTRL+M
+Thumbnails | F9
+Hide all | I, CTRL+M
 
 - Over the library, F9 shows and hides the list of collections, as the covers' "Collection list" does.
 - "View → Bars → Thumbnails" is greyed while the library or the archive editor has the pages' place, since the thumbnails are hidden there.
 - Over a book, Escape, CTRL+W and "File → Close" give the pages back, and the book stays open.
 
-To quit with Escape, give it to Quit in the editor below. While pages are picked out, Escape first puts them all back, whatever it is bound to; then, while the Enhance image card is up, it closes the card.
+To quit with Escape, give Escape to Quit in the Shortcuts tab (see [Changing keys](#changing-keys)). While pages are picked out, Escape first puts them all back, whatever it is bound to; then, while the Enhance image card is up, it closes the card.
 
 ## Other functions
 
@@ -108,26 +108,26 @@ Keyboard shortcuts | CTRL+?
 Archive comments | C
 Properties | ALT+Return, ALT+KeyPadEnter
 Enhance image | E
-Write the changes to the pages into the archive | CTRL+S
-Save currently opened image | CTRL+SHIFT+S
-Reload currently opened directory or archive | CTRL+R, CTRL+SHIFT+R
+Save: writes the changes to the pages into the archive | CTRL+S
+Save page as | CTRL+SHIFT+S
+Refresh: reads the book again from its folder or archive | CTRL+R, CTRL+SHIFT+R
 Pick a page out, or put it back | CTRL+LeftMouse
 Mark a page to swap, or swap it with the marked one | CTRL+SHIFT+LeftMouse
 Swap two pages side by side | CTRL+SHIFT+LeftMouse dragged onto the other page
-Delete the page or the file | Delete, KeyPadDelete
-Delete the file permanently | SHIFT+Delete, SHIFT+KeyPadDelete
+Delete: the pages picked out, or the file | Delete, KeyPadDelete
+Delete permanently | SHIFT+Delete, SHIFT+KeyPadDelete
 Rename page | F2
 Rename archive | SHIFT+F2
 Edit archive | CTRL+E
 Undo | CTRL+Z
 Redo | CTRL+Y, CTRL+SHIFT+Z
-Copy the page, or both pages in double page mode | CTRL+C
+Copy: the page, or both pages in double page mode | CTRL+C
 Add bookmark | CTRL+D
 Edit bookmarks | CTRL+B
-Open the page's menu | RightMouse, Menu, SHIFT+F10
-Quit program | CTRL+Q
+Context menu: the page's menu | RightMouse, Menu, SHIFT+F10
+Quit | CTRL+Q
 Quit and resume later | CTRL+SHIFT+Q
-Execute first, second, … external command (see [External commands](external-commands.md)) | 1 to 9
+Command 1 to Command 9: the [external commands](external-commands.md) | 1 to 9
 
 - Delete removes the pages picked out with CTRL+LeftMouse; with none picked out, it asks before moving the file to the trash.
 - SHIFT+Delete, or "File → Delete permanently", asks before deleting the file permanently, without the trash; pages picked out are removed as Delete removes them.
@@ -143,14 +143,16 @@ These functions have no key until you give them one (see the last section):
 
 Group | Functions
 ------|----------
-Rotate and flip | Rotate 180°, Flip horizontally, Flip vertically
-Auto-rotate | Never auto-rotate, the two rotations under "Auto-rotate by height", the two under "Auto-rotate by width"
-Bars | Menubar, Toolbar, Statusbar, Scrollbars
-Pages | Title page alone, Print page, Random page
-Books | Open containing folder, Random book in the folder, Shuffle books
-Free up space | Make pages smaller without loss…, Shrink oversized pages…, Repack as ZIP…
-Page on screen | Skip this page, Show this page alone, Cover in the library, Save rotation to file, Remove bookmark, Delete page: what the page's right-click menu does, for the page on screen
-Edit | Undo all, Put back pages picked out (Escape also puts them back)
+File | Make pages smaller without loss, Shrink oversized pages, Repack as ZIP, Print page, Open containing folder
+Edit | Undo all, Delete page, Put back pages picked out (Escape also puts them back)
+View mode | Title page alone
+User interface | Minimize, Toolbar, Menubar, Statusbar, Scrollbars
+Navigation | Random page, Random book in the folder, Shuffle books
+Image | Rotate 180°, Flip horizontally, Flip vertically, Never auto-rotate, Remove bookmark, Skip this page, Show this page alone, Cover in the library, Save rotation to file
+Auto-rotate by height | Rotate 90° clockwise, Rotate 90° anticlockwise
+Auto-rotate by width | Rotate 90° clockwise, Rotate 90° anticlockwise
+
+Remove bookmark, Skip this page, Show this page alone, Cover in the library, Save rotation to file and Delete page do what the page's right-click menu does, for the page on screen.
 
 ## The archive editor
 
@@ -159,9 +161,9 @@ The editor (CTRL+E) uses the main window's keys for its commands, so a key chang
 Editor command | Default key | Takes the key of
 ---------------|-------------|-----------------
 Rename the selected page or comment file | F2 | Rename page
-Remove what is selected | Delete, KeyPadDelete | Delete the page or the file
-Copy the selected pages, as files | CTRL+C | Copy the page
-Save the selected page as… | CTRL+SHIFT+S | Save currently opened image
+Remove what is selected | Delete, KeyPadDelete | Delete
+Copy the selected pages, as files | CTRL+C | Copy
+Save the selected page as… | CTRL+SHIFT+S | Save page as
 Undo, Redo | CTRL+Z; CTRL+Y, CTRL+SHIFT+Z | Undo, Redo
 Undo all | none | Undo all
 

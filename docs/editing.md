@@ -99,7 +99,7 @@ CTRL+E again closes it, as "Close" does, and keeps its changes.
 - So does "Rename archive…", which would rename the archive under the editor's changes. "Free up space", which would rewrite it, is left out of "File".
 - The book's "Properties", comments, "Open with" and "Open containing folder" stay, and the window's other keys work as usual, such as F11 or CTRL+Q.
 - "Edit → Undo", "Undo all" and "Redo" act on the editor's changes; "Undo all" asks first as the editor's does.
-- The editor's keys for undoing, renaming (F2), removing (Delete), copying (CTRL+C) and saving a page (CTRL+SHIFT+S) are the main window's keys for "Undo", "Redo", "Rename page…", "Delete", "Copy" and "Save page as…". A key given one of those in Preferences works in the editor too, and the editor's menus show it.
+- The editor's keys for undoing, renaming (F2), removing (Delete), copying (CTRL+C) and saving a page (CTRL+SHIFT+S) are the main window's keys for "Undo", "Redo", "Rename page", "Delete", "Copy" and "Save page as", as the Shortcuts tab names them. A key given one of those in Preferences works in the editor too, and the editor's menus show it.
 
 ## Writing the changes
 

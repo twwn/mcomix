@@ -667,21 +667,21 @@ class DocumentedKeyBindingsTest(MComixTest):
     #: which is why "Scroll to left, right, bottom, top" and the two
     #: rows naming a whole-page turn beside a ten-page one are absent.
     ROWS = {
-        'Open file': 'open',
-        'Show the library, or give the pages back': 'library',
-        'Close file': 'close',
+        'Open': 'open',
+        'Library: shows it, or gives the pages back': 'library',
+        'Close': 'close',
         'Previous page': 'previous_page',
         'Page to the right': 'next_page_dynamic',
         'Page to the left': 'previous_page_dynamic',
-        'Back ten pages': 'previous_page_ff',
-        'Ten pages to the right': 'next_page_ff_dynamic',
-        'Ten pages to the left': 'previous_page_ff_dynamic',
-        'Forward only one page (in double page mode)': 'next_page_singlestep',
-        'One page to the right (in double page mode)':
+        'Back 10 pages': 'previous_page_ff',
+        '10 pages to the right': 'next_page_ff_dynamic',
+        '10 pages to the left': 'previous_page_ff_dynamic',
+        'Next single page (in double page mode)': 'next_page_singlestep',
+        'Single page to the right (in double page mode)':
             'next_page_singlestep_dynamic',
-        'One page to the left (in double page mode)':
+        'Single page to the left (in double page mode)':
             'previous_page_singlestep_dynamic',
-        'Go back only one page (in double page mode)':
+        'Previous single page (in double page mode)':
             'previous_page_singlestep',
         'First page': 'first_page',
         'Last page': 'last_page',
@@ -694,15 +694,15 @@ class DocumentedKeyBindingsTest(MComixTest):
         'Scroll up': 'scroll_up',
         'Scroll left': 'scroll_left',
         'Scroll right': 'scroll_right',
-        'Inverse direction of smart scrolling': 'invert_scroll',
-        'Show page information': 'osd_panel',
-        'Toggle fullscreen mode': 'fullscreen',
-        'Leave fullscreen mode': 'exit_fullscreen',
-        'Toggle double page mode': 'double_page',
-        'Toggle manga mode': 'manga_mode',
-        'Toggle continuous mode': 'continuous_mode',
-        'Toggle slideshow mode': 'slideshow',
-        'Pause or resume an animated page': 'pause_animation',
+        'Invert smart scroll': 'invert_scroll',
+        'Page information': 'osd_panel',
+        'Fullscreen': 'fullscreen',
+        'Leave fullscreen': 'exit_fullscreen',
+        'Double page mode': 'double_page',
+        'Manga mode': 'manga_mode',
+        'Continuous mode': 'continuous_mode',
+        'Slideshow': 'slideshow',
+        'Pause or resume animation': 'pause_animation',
         'Best fit mode': 'best_fit_mode',
         'Fit width mode': 'fit_width_mode',
         'Fit height mode': 'fit_height_mode',
@@ -712,29 +712,31 @@ class DocumentedKeyBindingsTest(MComixTest):
         'Crop borders': 'crop_borders',
         'Zoom in': 'zoom_in',
         'Zoom out': 'zoom_out',
-        'Reset zoom': 'zoom_original',
-        'Rotate 90 degrees clockwise': 'rotate_90',
-        'Rotate 90 degrees anticlockwise': 'rotate_270',
-        'Keep transformation between pages': 'keep_transformation',
+        'Normal size': 'zoom_original',
+        'Rotate 90° clockwise': 'rotate_90',
+        'Rotate 90° anticlockwise': 'rotate_270',
+        'Keep transformation': 'keep_transformation',
         'Invert image colours': 'invert_color',
-        'Show/hide thumbnails': 'thumbnails',
-        'Hide/show all UI elements': 'hide_all',
+        'Thumbnails': 'thumbnails',
+        'Hide all': 'hide_all',
         'Preferences': 'preferences',
         'Manual': 'manual',
         'Keyboard shortcuts': 'shortcuts',
         'Archive comments': 'comments',
         'Properties': 'properties',
         'Enhance image': 'enhance_image',
-        'Save currently opened image': 'extract_page',
-        'Reload currently opened directory or archive': 'refresh_archive',
-        'Write the changes to the pages into the archive': 'save_book',
-        'Delete the page or the file': 'delete',
+        'Save page as': 'extract_page',
+        'Refresh: reads the book again from its folder or archive':
+            'refresh_archive',
+        'Save: writes the changes to the pages into the archive':
+            'save_book',
+        'Delete: the pages picked out, or the file': 'delete',
         'Undo': 'undo',
         'Redo': 'redo',
         'Add bookmark': 'add_bookmark',
         'Edit archive': 'edit_archive',
         'Edit bookmarks': 'edit_bookmarks',
-        'Quit program': 'quit',
+        'Quit': 'quit',
         'Quit and resume later': 'save_and_quit',
     }
 
@@ -827,5 +829,94 @@ class DocumentedKeyBindingsTest(MComixTest):
                  for label, action in self.ROWS.items()
                  if documented[label] != registered[action]}
         self.assertEqual({}, wrong)
+
+
+class DocumentedTitlesTest(MComixTest):
+
+    """Whether docs/shortcuts.md names each function as the Shortcuts
+    tab does.
+
+    The page tells the reader to find a function by typing its name into
+    the tab's search field, and 29 of its rows named one in words the
+    tab does not use ("Open file" for Open, "Reset zoom" for Normal
+    size), so the field found nothing.  A row starts with the tab's
+    title, word for word; an explanation follows after a colon or in
+    brackets.
+    """
+
+    #: Rows of what the mouse does with no function in the tab behind
+    #: it.
+    GESTURES = {
+        'Scroll by dragging the page',
+        'Pick a page out, or put it back',
+        'Mark a page to swap, or swap it with the marked one',
+        'Swap two pages side by side',
+    }
+
+    _page = DocumentedKeyBindingsTest._page
+    _registered = DocumentedKeyBindingsTest._registered
+
+    def _titles(self, group=None):
+        return {info['title'] for info in keybindings.BINDING_INFO.values()
+                if group is None or info['group'] == group}
+
+    def _names_titles(self, label, titles):
+        """Whether <label>, up to its explanation, is one title or a
+        range "<title> to <title>"."""
+        head = re.split(r': | \(', label, maxsplit=1)[0]
+        return head in titles or all(
+            part in titles for part in head.split(' to '))
+
+    def _table(self, header):
+        """Return the cells of the rows of every table under <header>."""
+        rows, inside = [], False
+        for line in self._page().splitlines():
+            if line == header:
+                inside = True
+            elif inside and not line.strip():
+                inside = False
+            elif inside and not line.startswith('-'):
+                rows.append([cell.strip() for cell in line.split(' | ')])
+        return rows
+
+    def test_every_function_row_starts_with_the_tab_s_title(self):
+        rows = self._table('Function | Binding')
+        self.assertGreater(len(rows), 80)
+        titles = self._titles()
+        self.assertEqual([], [
+            row[0] for row in rows if row[0] not in self.GESTURES
+            and not self._names_titles(row[0], titles)])
+
+    def test_the_keyless_table_files_each_function_under_its_tab_group(self):
+        rows = self._table('Group | Functions')
+        self.assertTrue(rows)
+        wrong = []
+        for group, functions in rows:
+            titles = self._titles(group)
+            wrong += [(group, name) for name in
+                      re.sub(r' \(.*?\)', '', functions).split(', ')
+                      if name not in titles]
+        self.assertEqual([], wrong)
+
+    def test_the_keyless_table_lists_every_function_without_a_key(self):
+        registered = self._registered()
+        listed = {(group, name) for group, functions
+                  in self._table('Group | Functions')
+                  for name in re.sub(r' \(.*?\)', '', functions).split(', ')}
+        keyless = {(info['group'], info['title'])
+                   for action, info in keybindings.BINDING_INFO.items()
+                   if not registered.get(action)
+                   # Registered in a loop, which _registered() does
+                   # not read; the table above gives them 1 to 9.
+                   and info['group'] != 'External commands'}
+        self.assertEqual(set(), keyless - listed)
+
+    def test_the_editor_table_names_the_functions_whose_keys_it_takes(self):
+        rows = self._table('Editor command | Default key | Takes the key of')
+        self.assertTrue(rows)
+        titles = self._titles()
+        self.assertEqual([], [
+            name for row in rows for name in row[2].split(', ')
+            if name not in titles])
 
 # vim: expandtab:sw=4:ts=4

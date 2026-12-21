@@ -165,7 +165,7 @@ Untick it there to go back.
 
 What the library says of its books is in the main window's status bar, while that is shown:
 
-- With one book selected: its folder, size, page count, and the page it was left on or when it was finished.
+- With one book selected: its name; the page it was left on, or its page count; its size; when it was finished, if it was; its folder.
 - With several selected: how many, their pages and size together, and how many are started and finished.
 - With none selected, it counts the books on show: how many, how many started and finished, the pages read, and when the last was read.
 - While books are dragged over the collections, it says what the drop would do.
@@ -231,7 +231,7 @@ Right-click the books for these entries:
 | "Rename…" (F2 or SHIFT+F2) | Renames a single book's file: see below |
 | "Remove" | Takes books out: see below |
 | "Free up space" | "Make pages smaller without loss…", "Shrink oversized pages…", "Repack as ZIP…" and "Find duplicates": see [Free up space](free-up-space.md) and [Find duplicates](duplicates.md) |
-| "Open with" | Where [external commands](external-commands.md) are set up |
+| "Open with" | Runs an [external command](external-commands.md) on the selected books; shown once commands are set up |
 | "Open containing folder" | Shows a single book in the file manager |
 | "Properties" (ALT+Return) | Describes the selected books: see below |
 | "Select books" | Selects books by what is wrong with them: see below |
