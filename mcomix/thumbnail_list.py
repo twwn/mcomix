@@ -1411,14 +1411,4 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
     def select_all(self) -> None:
         self.selection.select_all()
 
-    def remove_positions(self, positions: Iterable[int]) -> None:
-        """Drop the entries shown at <positions>.
-
-        The items are collected before any of them goes, because
-        removing one moves everything after it.
-        """
-        self.remove_items([item for item in
-                           (self.get_item(position) for position in positions)
-                           if item is not None])
-
 # vim: expandtab:sw=4:ts=4

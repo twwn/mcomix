@@ -57,6 +57,12 @@ class ThumbnailGridViewTest(MComixTest):
     def _order(self):
         return [item.uid for item in self.view.each_item()]
 
+    def _remove_at(self, positions):
+        """Remove the entries shown at <positions>, collected first, as
+        the library and the editor collect what they remove."""
+        self.view.remove_items([self.view.get_item(position)
+                                for position in positions])
+
     # -- What is in it ----------------------------------------------------
 
     def test_the_entries_are_the_ones_that_were_set(self):
@@ -270,14 +276,14 @@ class ThumbnailGridViewTest(MComixTest):
         so a position remembered from the last bind was as many places
         along as there were entries removed - which is where the archive
         editor's right click and its reordering drag both landed."""
-        self.view.remove_positions([0, 1])
+        self._remove_at([0, 1])
         self._settle()
         self.assertEqual(self._order(), ['three', 'four', 'five'])
         self.assertEqual([cell.position for cell in self.view._each_cell()],
                          [0, 1, 2])
 
     def test_a_drop_after_a_removal_lands_on_the_cell_it_was_made_on(self):
-        self.view.remove_positions([0, 1])
+        self._remove_at([0, 1])
         self._settle()
         cell = next(iter(self.view._each_cell()))
         self.assertTrue(self.view._reorder_drop(
@@ -320,20 +326,12 @@ class ThumbnailGridViewTest(MComixTest):
     # -- Removal ----------------------------------------------------------
 
     def test_removing_several_entries_removes_those_and_no_others(self):
-        # remove_positions() collects the items before it drops any of
-        # them: removing the first would otherwise shift every position
-        # after it and take the wrong ones.
-        self.view.remove_positions([0, 2, 4])
+        self._remove_at([0, 2, 4])
         self.assertEqual(self._order(), ['two', 'four'])
 
     def test_removing_nothing_removes_nothing(self):
-        self.view.remove_positions([])
+        self.view.remove_items([])
         self.assertEqual(self._order(), list(self.NAMES))
-
-    def test_removing_a_position_that_is_not_there_is_ignored(self):
-        self.view.remove_positions([99, -1, 1])
-        self.assertEqual(self._order(),
-                         ['one', 'three', 'four', 'five'])
 
     def test_clearing_empties_the_grid(self):
         self.view.clear()
@@ -364,7 +362,7 @@ class ThumbnailGridViewTest(MComixTest):
     def test_removing_by_position_removes_what_is_shown_there(self):
         self.view.set_sorter(self._by_uid())
         # Sorted: five, four, one, three, two.
-        self.view.remove_positions([0, 2])
+        self._remove_at([0, 2])
         self.assertEqual(self._order(), ['four', 'three', 'two'])
 
     def test_the_selected_entries_are_read_in_shown_order_too(self):

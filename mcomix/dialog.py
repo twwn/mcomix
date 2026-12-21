@@ -163,19 +163,6 @@ class Dialog(Gtk.Window):
             assert isinstance(label, str) and isinstance(response, int)
             self.add_button(label, response)
 
-    def add_action_widget(self, widget: Gtk.Widget, response: int) -> None:
-        """Put <widget> in the button row, answering with <response>.
-
-        Whatever it is, it answers when it is activated: a Gtk.Button
-        when it is clicked, anything else through its 'activate' signal,
-        which is what Gtk.Dialog did with it.
-        """
-        if isinstance(widget, Gtk.Button):
-            widget.connect('clicked', lambda _w: self.response(response))
-        else:
-            widget.connect('activate', lambda _w: self.response(response))
-        self._button_row.append(widget)
-
     def add_confirmation_buttons(self, keep: str, keep_response: int,
                                  act: str, act_response: int) -> None:
         """Add the button that changes nothing, which Enter presses, and

@@ -183,12 +183,6 @@ class DialogTest(MComixTest):
         save.emit('clicked')
         self.assertEqual(self.answers, [Response.OK])
 
-    def test_a_widget_in_the_button_row_answers_when_it_is_clicked(self):
-        button = Gtk.Button(label='Reset')
-        self.dialog.add_action_widget(button, Response.REJECT)
-        button.emit('clicked')
-        self.assertEqual(self.answers, [Response.REJECT])
-
     def test_escape_answers_the_dialog_the_way_closing_it_does(self):
         """Escape closed a Gtk.Dialog, so what it answered with is what
         its delete event answered with. Anything written against that -
