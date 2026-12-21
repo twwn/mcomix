@@ -508,6 +508,26 @@ class LibraryViewTest(_ViewWindowTest):
         self.assertFalse(prefs['show library sidebar'])
         self.assertEqual(thumbnails, prefs['show thumbnails'])
 
+    def test_the_list_keeps_the_width_it_was_given(self):
+        """Not one it is moved to while hidden, nor none at all: shown
+        again with none, it would be out of sight."""
+        backend.LibraryBackend().add_book(self.books[0])
+        self._window()
+        found = self._shown()
+        found._paned.set_position(260)
+        pump()
+        self.assertEqual(260, prefs['library sidebar width'])
+        press_over_library(self.window, Gdk.KEY_F9)
+        self.assertFalse(found.collection_area.get_visible())
+        wait_frames(found)
+        found._paned.set_position(150)
+        pump()
+        self.assertEqual(260, prefs['library sidebar width'])
+        press_over_library(self.window, Gdk.KEY_F9)
+        found._paned.set_position(0)
+        pump()
+        self.assertEqual(260, prefs['library sidebar width'])
+
     def test_the_thumbnails_item_is_greyed_over_it(self):
         """View > Bars > Thumbnails named the thumbnails, which the
         library hides, kept their tick, and toggled the collections: F9
