@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -2701,30 +2701,37 @@ msgstr "توقف نمایش اسلایدی"
 msgid "Start slideshow"
 msgstr "آغاز نمایش اسلایدی"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s، کشیده‌شده"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "صفحهٔ %(pages)s از %(total)d"
 
-msgid "Show page numbers"
-msgstr "نمایش شمارهٔ صفحه"
+msgid "Page number"
+msgstr "شمارهٔ صفحه"
 
-msgid "Show file numbers"
-msgstr "نمایش شمارهٔ پرونده"
+msgid "Book number in folder"
+msgstr "شمارهٔ کتاب در پوشه"
 
-msgid "Show resolution"
-msgstr "نمایش تفکیک‌پذیری"
+msgid "Page size and scale"
+msgstr "اندازه و مقیاس صفحه"
 
-msgid "Show path"
-msgstr "نمایش مسیر"
+msgid "Book name"
+msgstr "نام کتاب"
 
-msgid "Show filename"
-msgstr "نمایش نام پرونده"
+msgid "Page file name"
+msgstr "نام پروندهٔ صفحه"
 
-msgid "Show filesize"
-msgstr "نمایش اندازهٔ پرونده"
+msgid "Page file size"
+msgstr "اندازهٔ پروندهٔ صفحه"
 
-msgid "Show date modified"
-msgstr "نمایش تاریخ تغییر"
+msgid "Date modified"
+msgstr "تاریخ تغییر"
 
 msgid "Copy file name"
 msgstr "رونوشت نام پرونده"
@@ -3657,9 +3664,6 @@ msgstr "کتاب‌های کتاب‌خانه"
 msgid "Remove"
 msgstr "برداشتن"
 
-msgid "Book name"
-msgstr "نام کتاب"
-
 msgid "Full path"
 msgstr "مسیر کامل"
 
@@ -3668,9 +3672,6 @@ msgstr "صفحه‌ها"
 
 msgid "Date added"
 msgstr "تاریخ افزودن"
-
-msgid "Date modified"
-msgstr "تاریخ تغییر"
 
 msgid "Last read"
 msgstr "آخرین خواندن"
@@ -4173,6 +4174,27 @@ msgstr "شامل _کردن"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "پویش خودکار کتاب‌های تازه هنگام _گشودن کتاب‌خانه"
+
+#~ msgid "Show page numbers"
+#~ msgstr "نمایش شمارهٔ صفحه"
+
+#~ msgid "Show file numbers"
+#~ msgstr "نمایش شمارهٔ پرونده"
+
+#~ msgid "Show resolution"
+#~ msgstr "نمایش تفکیک‌پذیری"
+
+#~ msgid "Show path"
+#~ msgstr "نمایش مسیر"
+
+#~ msgid "Show filename"
+#~ msgstr "نمایش نام پرونده"
+
+#~ msgid "Show filesize"
+#~ msgstr "نمایش اندازهٔ پرونده"
+
+#~ msgid "Show date modified"
+#~ msgstr "نمایش تاریخ تغییر"
 
 #
 # File: src/main.py, line: 666

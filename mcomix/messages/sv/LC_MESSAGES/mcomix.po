@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -2801,30 +2801,37 @@ msgstr "Stoppa bildspel"
 msgid "Start slideshow"
 msgstr "Starta bildspel"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s, utsträckt"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Sida %(pages)s av %(total)d"
 
-msgid "Show page numbers"
-msgstr "Visa sidnummer"
+msgid "Page number"
+msgstr "Sidnummer"
 
-msgid "Show file numbers"
-msgstr "Visa filnummer"
+msgid "Book number in folder"
+msgstr "Boknummer i mappen"
 
-msgid "Show resolution"
-msgstr "Visa upplösning"
+msgid "Page size and scale"
+msgstr "Sidstorlek och skala"
 
-msgid "Show path"
-msgstr "Visa sökväg"
+msgid "Book name"
+msgstr "Boknamn"
 
-msgid "Show filename"
-msgstr "Visa filnamn"
+msgid "Page file name"
+msgstr "Sidans filnamn"
 
-msgid "Show filesize"
-msgstr "Visa filstorlek"
+msgid "Page file size"
+msgstr "Sidans filstorlek"
 
-msgid "Show date modified"
-msgstr "Visa ändringsdatum"
+msgid "Date modified"
+msgstr "Ändringsdatum"
 
 msgid "Copy file name"
 msgstr "Kopiera filnamn"
@@ -3787,9 +3794,6 @@ msgstr "Biblioteksböcker"
 msgid "Remove"
 msgstr "Ta bort"
 
-msgid "Book name"
-msgstr "Boknamn"
-
 msgid "Full path"
 msgstr "Fullständig sökväg"
 
@@ -3798,9 +3802,6 @@ msgstr "Sidor"
 
 msgid "Date added"
 msgstr "Datum tillagd"
-
-msgid "Date modified"
-msgstr "Ändringsdatum"
 
 msgid "Last read"
 msgstr "Senast läst"
@@ -4310,6 +4311,27 @@ msgstr "_Inkludera"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Skanna automatiskt efter nya böcker när biblioteket _öppnas"
+
+#~ msgid "Show page numbers"
+#~ msgstr "Visa sidnummer"
+
+#~ msgid "Show file numbers"
+#~ msgstr "Visa filnummer"
+
+#~ msgid "Show resolution"
+#~ msgstr "Visa upplösning"
+
+#~ msgid "Show path"
+#~ msgstr "Visa sökväg"
+
+#~ msgid "Show filename"
+#~ msgstr "Visa filnamn"
+
+#~ msgid "Show filesize"
+#~ msgstr "Visa filstorlek"
+
+#~ msgid "Show date modified"
+#~ msgstr "Visa ändringsdatum"
 
 #
 # File: src/main.py, line: 666

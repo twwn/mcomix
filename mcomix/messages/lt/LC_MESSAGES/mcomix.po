@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -2489,30 +2489,37 @@ msgstr "Stabdyti skaidrių rodymą"
 msgid "Start slideshow"
 msgstr "Pradėti skaidrių rodymą"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s, ištempta"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Puslapis %(pages)s iš %(total)d"
 
-msgid "Show page numbers"
-msgstr "Rodyti puslapių numerius"
+msgid "Page number"
+msgstr "Puslapio numeris"
 
-msgid "Show file numbers"
-msgstr "Rodyti failų numerius"
+msgid "Book number in folder"
+msgstr "Knygos numeris aplanke"
 
-msgid "Show resolution"
-msgstr "Rodyti skiriamąją gebą"
+msgid "Page size and scale"
+msgstr "Puslapio dydis ir mastelis"
 
-msgid "Show path"
-msgstr "Rodyti kelią"
+msgid "Book name"
+msgstr "Knygos pavadinimas"
 
-msgid "Show filename"
-msgstr "Rodyti failo pavadinimą"
+msgid "Page file name"
+msgstr "Puslapio failo pavadinimas"
 
-msgid "Show filesize"
-msgstr "Rodyti failo dydį"
+msgid "Page file size"
+msgstr "Puslapio failo dydis"
 
-msgid "Show date modified"
-msgstr "Rodyti keitimo datą"
+msgid "Date modified"
+msgstr "Pakeitimo data"
 
 msgid "Copy file name"
 msgstr "Kopijuoti failo pavadinimą"
@@ -3322,9 +3329,6 @@ msgstr "Bibliotekos knygos"
 msgid "Remove"
 msgstr "Pašalinti"
 
-msgid "Book name"
-msgstr "Knygos pavadinimas"
-
 msgid "Full path"
 msgstr "Pilnas kelias"
 
@@ -3333,9 +3337,6 @@ msgstr "Puslapiai"
 
 msgid "Date added"
 msgstr "Pridėjimo data"
-
-msgid "Date modified"
-msgstr "Pakeitimo data"
 
 msgid "Last read"
 msgstr "Paskutinį kartą skaityta"
@@ -3821,6 +3822,27 @@ msgstr "Įt_raukti"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatiškai ieškoti naujų knygų kai yra _atidaroma biblioteka"
+
+#~ msgid "Show page numbers"
+#~ msgstr "Rodyti puslapių numerius"
+
+#~ msgid "Show file numbers"
+#~ msgstr "Rodyti failų numerius"
+
+#~ msgid "Show resolution"
+#~ msgstr "Rodyti skiriamąją gebą"
+
+#~ msgid "Show path"
+#~ msgstr "Rodyti kelią"
+
+#~ msgid "Show filename"
+#~ msgstr "Rodyti failo pavadinimą"
+
+#~ msgid "Show filesize"
+#~ msgstr "Rodyti failo dydį"
+
+#~ msgid "Show date modified"
+#~ msgstr "Rodyti keitimo datą"
 
 #~ msgid "SLIDESHOW"
 #~ msgstr "SKAIDRIŲ RODYMAS"

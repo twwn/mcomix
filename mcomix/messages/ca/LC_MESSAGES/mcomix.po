@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -2802,30 +2802,37 @@ msgstr "Atura la projecció"
 msgid "Start slideshow"
 msgstr "Inicia la projecció"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s, estirada"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Pàgina %(pages)s de %(total)d"
 
-msgid "Show page numbers"
-msgstr "Mostra els números de pàgina"
+msgid "Page number"
+msgstr "Número de pàgina"
 
-msgid "Show file numbers"
-msgstr "Mostra els números de fitxer"
+msgid "Book number in folder"
+msgstr "Número de llibre a la carpeta"
 
-msgid "Show resolution"
-msgstr "Mostra la resolució"
+msgid "Page size and scale"
+msgstr "Mida i escala de la pàgina"
 
-msgid "Show path"
-msgstr "Mostra el camí"
+msgid "Book name"
+msgstr "Nom del llibre"
 
-msgid "Show filename"
-msgstr "Mostra el nom del fitxer"
+msgid "Page file name"
+msgstr "Nom del fitxer de la pàgina"
 
-msgid "Show filesize"
-msgstr "Mostra la mida del fitxer"
+msgid "Page file size"
+msgstr "Mida del fitxer de la pàgina"
 
-msgid "Show date modified"
-msgstr "Mostra la data de modificació"
+msgid "Date modified"
+msgstr "Data de modificació"
 
 msgid "Copy file name"
 msgstr "Copia el nom del fitxer"
@@ -3776,9 +3783,6 @@ msgstr "Llibres de la biblioteca"
 msgid "Remove"
 msgstr "Elimina"
 
-msgid "Book name"
-msgstr "Nom del llibre"
-
 msgid "Full path"
 msgstr "Camí complet"
 
@@ -3787,9 +3791,6 @@ msgstr "Pàgines"
 
 msgid "Date added"
 msgstr "Data d'afegiment"
-
-msgid "Date modified"
-msgstr "Data de modificació"
 
 msgid "Last read"
 msgstr "Última lectura"
@@ -4305,6 +4306,27 @@ msgstr "_Inclou"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca automàticament llibres nous en _obrir la biblioteca"
+
+#~ msgid "Show page numbers"
+#~ msgstr "Mostra els números de pàgina"
+
+#~ msgid "Show file numbers"
+#~ msgstr "Mostra els números de fitxer"
+
+#~ msgid "Show resolution"
+#~ msgstr "Mostra la resolució"
+
+#~ msgid "Show path"
+#~ msgstr "Mostra el camí"
+
+#~ msgid "Show filename"
+#~ msgstr "Mostra el nom del fitxer"
+
+#~ msgid "Show filesize"
+#~ msgstr "Mostra la mida del fitxer"
+
+#~ msgid "Show date modified"
+#~ msgstr "Mostra la data de modificació"
 
 #
 # File: src/main.py, line: 666

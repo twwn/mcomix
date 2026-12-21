@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -2495,30 +2495,37 @@ msgstr "Diavetítés leállítása"
 msgid "Start slideshow"
 msgstr "Diavetítés indítása"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s, nyújtva"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Oldal: %(pages)s / %(total)d"
 
-msgid "Show page numbers"
-msgstr "Oldalszámok megjelenítése"
+msgid "Page number"
+msgstr "Oldalszám"
 
-msgid "Show file numbers"
-msgstr "Fájlszámok megjelenítése"
+msgid "Book number in folder"
+msgstr "Könyv sorszáma a mappában"
 
-msgid "Show resolution"
-msgstr "Felbontás megjelenítése"
+msgid "Page size and scale"
+msgstr "Oldalméret és nagyítás"
 
-msgid "Show path"
-msgstr "Útvonal megjelenítése"
+msgid "Book name"
+msgstr "A könyv neve"
 
-msgid "Show filename"
-msgstr "Fájlnév megjelenítése"
+msgid "Page file name"
+msgstr "Oldal fájlneve"
 
-msgid "Show filesize"
-msgstr "Fájlméret megjelenítése"
+msgid "Page file size"
+msgstr "Oldal fájlmérete"
 
-msgid "Show date modified"
-msgstr "Módosítás dátumának megjelenítése"
+msgid "Date modified"
+msgstr "Módosítás dátuma"
 
 msgid "Copy file name"
 msgstr "Fájlnév másolása"
@@ -3323,9 +3330,6 @@ msgstr "A könyvtár könyvei"
 msgid "Remove"
 msgstr "Eltávolítás"
 
-msgid "Book name"
-msgstr "A könyv neve"
-
 msgid "Full path"
 msgstr "Teljes útvonal"
 
@@ -3334,9 +3338,6 @@ msgstr "Oldalak"
 
 msgid "Date added"
 msgstr "Hozzáadás dátuma"
-
-msgid "Date modified"
-msgstr "Módosítás dátuma"
 
 msgid "Last read"
 msgstr "Utoljára olvasva"
@@ -3813,6 +3814,27 @@ msgstr "_Visszavétel"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Új könyvek automatikus keresése a könyvtár _megnyitásakor"
+
+#~ msgid "Show page numbers"
+#~ msgstr "Oldalszámok megjelenítése"
+
+#~ msgid "Show file numbers"
+#~ msgstr "Fájlszámok megjelenítése"
+
+#~ msgid "Show resolution"
+#~ msgstr "Felbontás megjelenítése"
+
+#~ msgid "Show path"
+#~ msgstr "Útvonal megjelenítése"
+
+#~ msgid "Show filename"
+#~ msgstr "Fájlnév megjelenítése"
+
+#~ msgid "Show filesize"
+#~ msgstr "Fájlméret megjelenítése"
+
+#~ msgid "Show date modified"
+#~ msgstr "Módosítás dátumának megjelenítése"
 
 #~ msgid "SLIDESHOW"
 #~ msgstr "Diavetítés"

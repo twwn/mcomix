@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -2453,30 +2453,37 @@ msgstr "スライドショーを止める"
 msgid "Start slideshow"
 msgstr "スライドショーを動かす"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s、引き伸ばし"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "%(total)d ページ中 %(pages)s ページ"
 
-msgid "Show page numbers"
-msgstr "ページ数を表示"
+msgid "Page number"
+msgstr "ページ番号"
 
-msgid "Show file numbers"
-msgstr "ファイル数を表示"
+msgid "Book number in folder"
+msgstr "フォルダ内の本の番号"
 
-msgid "Show resolution"
-msgstr "解像度を表示"
+msgid "Page size and scale"
+msgstr "ページのサイズと倍率"
 
-msgid "Show path"
-msgstr "パスを表示"
+msgid "Book name"
+msgstr "本の名前"
 
-msgid "Show filename"
-msgstr "ファイル名を表示"
+msgid "Page file name"
+msgstr "ページのファイル名"
 
-msgid "Show filesize"
-msgstr "ファイルサイズを表示"
+msgid "Page file size"
+msgstr "ページのファイルサイズ"
 
-msgid "Show date modified"
-msgstr "更新日時を表示"
+msgid "Date modified"
+msgstr "更新日時"
 
 msgid "Copy file name"
 msgstr "ファイル名をコピー"
@@ -3261,9 +3268,6 @@ msgstr "ライブラリーの本"
 msgid "Remove"
 msgstr "削除"
 
-msgid "Book name"
-msgstr "本の名前"
-
 msgid "Full path"
 msgstr "フルパス"
 
@@ -3272,9 +3276,6 @@ msgstr "ページ数"
 
 msgid "Date added"
 msgstr "日付追加"
-
-msgid "Date modified"
-msgstr "更新日時"
 
 msgid "Last read"
 msgstr "最後に読んだ日時"
@@ -3727,6 +3728,27 @@ msgstr "含める(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "ライブラリーが開かれているとき自動的に新しい本をスキャン(_O)"
+
+#~ msgid "Show page numbers"
+#~ msgstr "ページ数を表示"
+
+#~ msgid "Show file numbers"
+#~ msgstr "ファイル数を表示"
+
+#~ msgid "Show resolution"
+#~ msgstr "解像度を表示"
+
+#~ msgid "Show path"
+#~ msgstr "パスを表示"
+
+#~ msgid "Show filename"
+#~ msgstr "ファイル名を表示"
+
+#~ msgid "Show filesize"
+#~ msgstr "ファイルサイズを表示"
+
+#~ msgid "Show date modified"
+#~ msgstr "更新日時を表示"
 
 #~ msgid "SLIDESHOW"
 #~ msgstr "SLIDESHOW"

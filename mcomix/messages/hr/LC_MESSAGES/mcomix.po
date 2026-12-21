@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -2807,30 +2807,37 @@ msgstr "Zaustavi prezentaciju"
 msgid "Start slideshow"
 msgstr "Pokreni prezentaciju"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s, rastegnuta"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Stranica %(pages)s od %(total)d"
 
-msgid "Show page numbers"
-msgstr "Prikaži brojeve stranica"
+msgid "Page number"
+msgstr "Broj stranice"
 
-msgid "Show file numbers"
-msgstr "Prikaži brojeve datoteka"
+msgid "Book number in folder"
+msgstr "Broj knjige u mapi"
 
-msgid "Show resolution"
-msgstr "Prikaži razlučivost"
+msgid "Page size and scale"
+msgstr "Veličina i mjerilo stranice"
 
-msgid "Show path"
-msgstr "Prikaži putanju"
+msgid "Book name"
+msgstr "Naziv knjige"
 
-msgid "Show filename"
-msgstr "Prikaži naziv datoteke"
+msgid "Page file name"
+msgstr "Naziv datoteke stranice"
 
-msgid "Show filesize"
-msgstr "Prikaži veličinu datoteke"
+msgid "Page file size"
+msgstr "Veličina datoteke stranice"
 
-msgid "Show date modified"
-msgstr "Prikaži datum izmjene"
+msgid "Date modified"
+msgstr "Datum izmjene"
 
 msgid "Copy file name"
 msgstr "Kopiraj naziv datoteke"
@@ -3787,9 +3794,6 @@ msgstr "Knjige biblioteke"
 msgid "Remove"
 msgstr "Ukloni"
 
-msgid "Book name"
-msgstr "Naziv knjige"
-
 msgid "Full path"
 msgstr "Puna putanja"
 
@@ -3798,9 +3802,6 @@ msgstr "Stranice"
 
 msgid "Date added"
 msgstr "Datum dodavanja"
-
-msgid "Date modified"
-msgstr "Datum izmjene"
 
 msgid "Last read"
 msgstr "Zadnje čitano"
@@ -4328,6 +4329,27 @@ msgstr "U_ključi"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automatski traži nove knjige pri _otvaranju biblioteke"
+
+#~ msgid "Show page numbers"
+#~ msgstr "Prikaži brojeve stranica"
+
+#~ msgid "Show file numbers"
+#~ msgstr "Prikaži brojeve datoteka"
+
+#~ msgid "Show resolution"
+#~ msgstr "Prikaži razlučivost"
+
+#~ msgid "Show path"
+#~ msgstr "Prikaži putanju"
+
+#~ msgid "Show filename"
+#~ msgstr "Prikaži naziv datoteke"
+
+#~ msgid "Show filesize"
+#~ msgstr "Prikaži veličinu datoteke"
+
+#~ msgid "Show date modified"
+#~ msgstr "Prikaži datum izmjene"
 
 #
 # File: src/main.py, line: 666

@@ -103,7 +103,7 @@ class StatusbarTextTest(StatusbarTest):
         text = self._text()
         self.assertIn('3 / 12', text)
         self.assertIn('page-003.jpg', text)
-        self.assertNotIn('800x600', text,
+        self.assertNotIn('800\u00d7600', text,
                          'the resolution field is off but was shown')
 
     def test_a_field_with_nothing_to_say_takes_no_room(self):
@@ -121,7 +121,7 @@ class StatusbarTextTest(StatusbarTest):
         "2024-05-01, 12:00:00, 2024-05-02, 12:00:00"."""
         self.bar.set_resolution(((800, 600, 1.0, False),
                                  (640, 480, 0.5, False)))
-        self.assertEqual('800x600 (100.0%) \u00b7 640x480 (50.0%)',
+        self.assertEqual('800\u00d7600 (100.0%) \u00b7 640\u00d7480 (50.0%)',
                          self.bar._resolution)
 
     def test_the_page_field_lists_the_pages_in_the_order_it_was_given(self):
@@ -146,8 +146,8 @@ class StatusbarTextTest(StatusbarTest):
         prefs['statusbar fields'] |= constants.STATUS_RESOLUTION
         self.bar.set_resolution(((800, 600, 1.0, True), (800, 600, 1.0, False)))
         self.bar.update()
-        self.assertIn('800x600 (100.0%*)', self._text())
-        self.assertIn('800x600 (100.0%)', self._text())
+        self.assertIn('800\u00d7600 (100.0%, stretched)', self._text())
+        self.assertIn('800\u00d7600 (100.0%)', self._text())
 
     def test_no_file_number_is_shown_where_there_are_no_files(self):
         prefs['statusbar fields'] |= constants.STATUS_FILENUMBER

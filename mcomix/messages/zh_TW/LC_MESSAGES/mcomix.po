@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -2365,30 +2365,37 @@ msgstr "停止投影片放映"
 msgid "Start slideshow"
 msgstr "開始投影片放映"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s,已拉伸"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "第 %(pages)s 頁，共 %(total)d 頁"
 
-msgid "Show page numbers"
-msgstr "顯示頁碼"
+msgid "Page number"
+msgstr "頁碼"
 
-msgid "Show file numbers"
-msgstr "顯示檔案號碼"
+msgid "Book number in folder"
+msgstr "資料夾中的書籍序號"
 
-msgid "Show resolution"
-msgstr "顯示解析度"
+msgid "Page size and scale"
+msgstr "頁面大小與縮放比例"
 
-msgid "Show path"
-msgstr "顯示路徑"
+msgid "Book name"
+msgstr "書籍名稱"
 
-msgid "Show filename"
-msgstr "顯示檔案名稱"
+msgid "Page file name"
+msgstr "頁面檔案名稱"
 
-msgid "Show filesize"
-msgstr "顯示檔案大小"
+msgid "Page file size"
+msgstr "頁面檔案大小"
 
-msgid "Show date modified"
-msgstr "顯示修改日期"
+msgid "Date modified"
+msgstr "修改日期"
 
 msgid "Copy file name"
 msgstr "複製檔案名稱"
@@ -3165,9 +3172,6 @@ msgstr "書庫的書"
 msgid "Remove"
 msgstr "移除"
 
-msgid "Book name"
-msgstr "書籍名稱"
-
 msgid "Full path"
 msgstr "完整路徑"
 
@@ -3176,9 +3180,6 @@ msgstr "頁數"
 
 msgid "Date added"
 msgstr "加入的時間"
-
-msgid "Date modified"
-msgstr "修改日期"
 
 msgid "Last read"
 msgstr "上次閱讀"
@@ -3614,6 +3615,27 @@ msgstr "納入(_I)"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "書庫開啟時自動搜尋新書(_O)"
+
+#~ msgid "Show page numbers"
+#~ msgstr "顯示頁碼"
+
+#~ msgid "Show file numbers"
+#~ msgstr "顯示檔案號碼"
+
+#~ msgid "Show resolution"
+#~ msgstr "顯示解析度"
+
+#~ msgid "Show path"
+#~ msgstr "顯示路徑"
+
+#~ msgid "Show filename"
+#~ msgstr "顯示檔案名稱"
+
+#~ msgid "Show filesize"
+#~ msgstr "顯示檔案大小"
+
+#~ msgid "Show date modified"
+#~ msgstr "顯示修改日期"
 
 #~ msgid "SLIDESHOW"
 #~ msgstr "投影片放映"

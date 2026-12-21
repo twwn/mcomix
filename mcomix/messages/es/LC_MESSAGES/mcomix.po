@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -2805,30 +2805,37 @@ msgstr "Detener diapositivas"
 msgid "Start slideshow"
 msgstr "Empezar diapositivas"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s, estirada"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Página %(pages)s de %(total)d"
 
-msgid "Show page numbers"
-msgstr "Mostrar números de página"
+msgid "Page number"
+msgstr "Número de página"
 
-msgid "Show file numbers"
-msgstr "Mostrar números de archivo"
+msgid "Book number in folder"
+msgstr "Número de libro en la carpeta"
 
-msgid "Show resolution"
-msgstr "Mostrar resolución"
+msgid "Page size and scale"
+msgstr "Tamaño y escala de la página"
 
-msgid "Show path"
-msgstr "Mostrar ruta"
+msgid "Book name"
+msgstr "Nombre del libro"
 
-msgid "Show filename"
-msgstr "Mostrar nombre de archivo"
+msgid "Page file name"
+msgstr "Nombre de archivo de la página"
 
-msgid "Show filesize"
-msgstr "Mostrar el tamaño del archivo"
+msgid "Page file size"
+msgstr "Tamaño de archivo de la página"
 
-msgid "Show date modified"
-msgstr "Mostrar la fecha de modificación"
+msgid "Date modified"
+msgstr "Fecha de modificación"
 
 msgid "Copy file name"
 msgstr "Copiar nombre de archivo"
@@ -3769,9 +3776,6 @@ msgstr "Libros de la bilbioteca"
 msgid "Remove"
 msgstr "Eliminar"
 
-msgid "Book name"
-msgstr "Nombre del libro"
-
 msgid "Full path"
 msgstr "Ruta completa"
 
@@ -3780,9 +3784,6 @@ msgstr "Páginas"
 
 msgid "Date added"
 msgstr "Fecha en la que fue añadido"
-
-msgid "Date modified"
-msgstr "Fecha de modificación"
 
 msgid "Last read"
 msgstr "Última lectura"
@@ -4300,6 +4301,27 @@ msgstr "_Incluir"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "_Buscar nuevos libros automáticamente al abrir la biblioteca"
+
+#~ msgid "Show page numbers"
+#~ msgstr "Mostrar números de página"
+
+#~ msgid "Show file numbers"
+#~ msgstr "Mostrar números de archivo"
+
+#~ msgid "Show resolution"
+#~ msgstr "Mostrar resolución"
+
+#~ msgid "Show path"
+#~ msgstr "Mostrar ruta"
+
+#~ msgid "Show filename"
+#~ msgstr "Mostrar nombre de archivo"
+
+#~ msgid "Show filesize"
+#~ msgstr "Mostrar el tamaño del archivo"
+
+#~ msgid "Show date modified"
+#~ msgstr "Mostrar la fecha de modificación"
 
 #
 # File: src/main.py, line: 666

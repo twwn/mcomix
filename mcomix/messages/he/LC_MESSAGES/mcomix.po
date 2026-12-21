@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -2454,30 +2454,37 @@ msgstr "הפסק מצגת"
 msgid "Start slideshow"
 msgstr "התחל מצגת"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s, מתוח"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "עמוד %(pages)s מתוך %(total)d"
 
-msgid "Show page numbers"
-msgstr "הצג מספרי עמוד"
+msgid "Page number"
+msgstr "מספר עמוד"
 
-msgid "Show file numbers"
-msgstr "הצג מספרי קבצים"
+msgid "Book number in folder"
+msgstr "מספר חוברת בתיקייה"
 
-msgid "Show resolution"
-msgstr "הצג רזולוציה"
+msgid "Page size and scale"
+msgstr "גודל וקנה מידה של העמוד"
 
-msgid "Show path"
-msgstr "הצג נתיב"
+msgid "Book name"
+msgstr "שם חוברת"
 
-msgid "Show filename"
-msgstr "הצג שם קובץ"
+msgid "Page file name"
+msgstr "שם קובץ העמוד"
 
-msgid "Show filesize"
-msgstr "הצגת גודל הקובץ"
+msgid "Page file size"
+msgstr "גודל קובץ העמוד"
 
-msgid "Show date modified"
-msgstr "הצגת תאריך השינוי"
+msgid "Date modified"
+msgstr "תאריך שינוי"
 
 msgid "Copy file name"
 msgstr "העתק שם קובץ"
@@ -3274,9 +3281,6 @@ msgstr "ספריית חוברות"
 msgid "Remove"
 msgstr "הסרה"
 
-msgid "Book name"
-msgstr "שם חוברת"
-
 msgid "Full path"
 msgstr "נתיב מלא"
 
@@ -3285,9 +3289,6 @@ msgstr "עמודים"
 
 msgid "Date added"
 msgstr "תאריך הוספה"
-
-msgid "Date modified"
-msgstr "תאריך שינוי"
 
 msgid "Last read"
 msgstr "קריאה אחרונה"
@@ -3758,6 +3759,27 @@ msgstr "_כלול"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "סרוק חוברות אוטומטית כאשר הספרייה הינה _פתוחה"
+
+#~ msgid "Show page numbers"
+#~ msgstr "הצג מספרי עמוד"
+
+#~ msgid "Show file numbers"
+#~ msgstr "הצג מספרי קבצים"
+
+#~ msgid "Show resolution"
+#~ msgstr "הצג רזולוציה"
+
+#~ msgid "Show path"
+#~ msgstr "הצג נתיב"
+
+#~ msgid "Show filename"
+#~ msgstr "הצג שם קובץ"
+
+#~ msgid "Show filesize"
+#~ msgstr "הצגת גודל הקובץ"
+
+#~ msgid "Show date modified"
+#~ msgstr "הצגת תאריך השינוי"
 
 #~ msgid "SLIDESHOW"
 #~ msgstr "מצגת"

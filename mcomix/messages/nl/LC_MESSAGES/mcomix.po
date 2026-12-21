@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2754,30 +2754,37 @@ msgstr "Slideshow stoppen"
 msgid "Start slideshow"
 msgstr "Slideshow starten"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s, uitgerekt"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Pagina %(pages)s van %(total)d"
 
-msgid "Show page numbers"
-msgstr "Paginanummers tonen"
+msgid "Page number"
+msgstr "Paginanummer"
 
-msgid "Show file numbers"
-msgstr "Bestandsnummers tonen"
+msgid "Book number in folder"
+msgstr "Boeknummer in de map"
 
-msgid "Show resolution"
-msgstr "Resolutie tonen"
+msgid "Page size and scale"
+msgstr "Paginagrootte en schaal"
 
-msgid "Show path"
-msgstr "Pad tonen"
+msgid "Book name"
+msgstr "Naam van het boek"
 
-msgid "Show filename"
-msgstr "Bestandsnaam tonen"
+msgid "Page file name"
+msgstr "Bestandsnaam van de pagina"
 
-msgid "Show filesize"
-msgstr "Bestandsgrootte tonen"
+msgid "Page file size"
+msgstr "Bestandsgrootte van de pagina"
 
-msgid "Show date modified"
-msgstr "Wijzigingsdatum tonen"
+msgid "Date modified"
+msgstr "Wijzigingsdatum"
 
 msgid "Copy file name"
 msgstr "Bestandsnaam kopiëren"
@@ -3724,9 +3731,6 @@ msgstr "Boeken in de bibliotheek"
 msgid "Remove"
 msgstr "Verwijderen"
 
-msgid "Book name"
-msgstr "Naam van het boek"
-
 msgid "Full path"
 msgstr "Volledig pad"
 
@@ -3735,9 +3739,6 @@ msgstr "Pagina's"
 
 msgid "Date added"
 msgstr "Datum toegevoegd"
-
-msgid "Date modified"
-msgstr "Wijzigingsdatum"
 
 msgid "Last read"
 msgstr "Laatst gelezen"
@@ -4251,6 +4252,27 @@ msgstr "Op_nemen"
 msgid "Automatically scan for new books when library is _opened"
 msgstr ""
 "Automatisch naar nieuwe boeken zoeken bij het _openen van de bibliotheek"
+
+#~ msgid "Show page numbers"
+#~ msgstr "Paginanummers tonen"
+
+#~ msgid "Show file numbers"
+#~ msgstr "Bestandsnummers tonen"
+
+#~ msgid "Show resolution"
+#~ msgstr "Resolutie tonen"
+
+#~ msgid "Show path"
+#~ msgstr "Pad tonen"
+
+#~ msgid "Show filename"
+#~ msgstr "Bestandsnaam tonen"
+
+#~ msgid "Show filesize"
+#~ msgstr "Bestandsgrootte tonen"
+
+#~ msgid "Show date modified"
+#~ msgstr "Wijzigingsdatum tonen"
 
 #
 # File: src/main.py, line: 666

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -2497,30 +2497,37 @@ msgstr "Зупинити слайдшоу"
 msgid "Start slideshow"
 msgstr "Почати слайдшоу"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s, розтягнуто"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Сторінка %(pages)s з %(total)d"
 
-msgid "Show page numbers"
-msgstr "Показувати номери сторінок"
+msgid "Page number"
+msgstr "Номер сторінки"
 
-msgid "Show file numbers"
-msgstr "Показувати номери файлів"
+msgid "Book number in folder"
+msgstr "Номер книжки в теці"
 
-msgid "Show resolution"
-msgstr "Показувати роздільність"
+msgid "Page size and scale"
+msgstr "Розмір і масштаб сторінки"
 
-msgid "Show path"
-msgstr "Показувати шлях"
+msgid "Book name"
+msgstr "Назва книжки"
 
-msgid "Show filename"
-msgstr "Показувати назву файла"
+msgid "Page file name"
+msgstr "Назва файла сторінки"
 
-msgid "Show filesize"
-msgstr "Показувати розмір файла"
+msgid "Page file size"
+msgstr "Розмір файла сторінки"
 
-msgid "Show date modified"
-msgstr "Показувати дату зміни"
+msgid "Date modified"
+msgstr "Дата зміни"
 
 msgid "Copy file name"
 msgstr "Копіювати назву файла"
@@ -3330,9 +3337,6 @@ msgstr "Книжки бібліотеки"
 msgid "Remove"
 msgstr "Вилучити"
 
-msgid "Book name"
-msgstr "Назва книжки"
-
 msgid "Full path"
 msgstr "Повний шлях"
 
@@ -3341,9 +3345,6 @@ msgstr "Сторінки"
 
 msgid "Date added"
 msgstr "Дата додавання"
-
-msgid "Date modified"
-msgstr "Дата зміни"
 
 msgid "Last read"
 msgstr "Останнє читання"
@@ -3829,6 +3830,27 @@ msgstr "_Урахувати"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Автоматично шукати нові книжки при _відкритті бібліотеки"
+
+#~ msgid "Show page numbers"
+#~ msgstr "Показувати номери сторінок"
+
+#~ msgid "Show file numbers"
+#~ msgstr "Показувати номери файлів"
+
+#~ msgid "Show resolution"
+#~ msgstr "Показувати роздільність"
+
+#~ msgid "Show path"
+#~ msgstr "Показувати шлях"
+
+#~ msgid "Show filename"
+#~ msgstr "Показувати назву файла"
+
+#~ msgid "Show filesize"
+#~ msgstr "Показувати розмір файла"
+
+#~ msgid "Show date modified"
+#~ msgstr "Показувати дату зміни"
 
 #~ msgid "SLIDESHOW"
 #~ msgstr "СЛАЙДШОУ"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -2790,30 +2790,37 @@ msgstr "Zastavit promítání"
 msgid "Start slideshow"
 msgstr "Spustit promítání"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s, natažená"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Strana %(pages)s z %(total)d"
 
-msgid "Show page numbers"
-msgstr "Zobrazovat čísla stran"
+msgid "Page number"
+msgstr "Číslo strany"
 
-msgid "Show file numbers"
-msgstr "Zobrazovat čísla souborů"
+msgid "Book number in folder"
+msgstr "Číslo knihy ve složce"
 
-msgid "Show resolution"
-msgstr "Zobrazovat rozlišení"
+msgid "Page size and scale"
+msgstr "Velikost a měřítko strany"
 
-msgid "Show path"
-msgstr "Zobrazovat cestu"
+msgid "Book name"
+msgstr "Název knihy"
 
-msgid "Show filename"
-msgstr "Zobrazovat název souboru"
+msgid "Page file name"
+msgstr "Název souboru strany"
 
-msgid "Show filesize"
-msgstr "Zobrazovat velikost souboru"
+msgid "Page file size"
+msgstr "Velikost souboru strany"
 
-msgid "Show date modified"
-msgstr "Zobrazovat datum změny"
+msgid "Date modified"
+msgstr "Datum změny"
 
 msgid "Copy file name"
 msgstr "Kopírovat název souboru"
@@ -3767,9 +3774,6 @@ msgstr "Knihy v knihovně"
 msgid "Remove"
 msgstr "Odstranit"
 
-msgid "Book name"
-msgstr "Název knihy"
-
 msgid "Full path"
 msgstr "Celá cesta"
 
@@ -3778,9 +3782,6 @@ msgstr "Stránky"
 
 msgid "Date added"
 msgstr "Datum přidání"
-
-msgid "Date modified"
-msgstr "Datum změny"
 
 msgid "Last read"
 msgstr "Naposledy čteno"
@@ -4308,6 +4309,27 @@ msgstr "_Zahrnout"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Automaticky hledat nové knihy při _otevření knihovny"
+
+#~ msgid "Show page numbers"
+#~ msgstr "Zobrazovat čísla stran"
+
+#~ msgid "Show file numbers"
+#~ msgstr "Zobrazovat čísla souborů"
+
+#~ msgid "Show resolution"
+#~ msgstr "Zobrazovat rozlišení"
+
+#~ msgid "Show path"
+#~ msgstr "Zobrazovat cestu"
+
+#~ msgid "Show filename"
+#~ msgstr "Zobrazovat název souboru"
+
+#~ msgid "Show filesize"
+#~ msgstr "Zobrazovat velikost souboru"
+
+#~ msgid "Show date modified"
+#~ msgstr "Zobrazovat datum změny"
 
 #
 # File: src/main.py, line: 666

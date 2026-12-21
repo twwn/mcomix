@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3072,44 +3072,52 @@ msgstr ""
 msgid "Start slideshow"
 msgstr ""
 
-#: mcomix/status.py:41
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#: mcomix/status.py:37
+#, python-format
+msgid "%s, stretched"
+msgstr ""
+
+#: mcomix/status.py:55
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr ""
 
-#: mcomix/status.py:359
-msgid "Show page numbers"
+#: mcomix/status.py:377
+msgid "Page number"
 msgstr ""
 
-#: mcomix/status.py:360
-msgid "Show file numbers"
+#: mcomix/status.py:378
+msgid "Book number in folder"
 msgstr ""
 
-#: mcomix/status.py:361
-msgid "Show resolution"
+#: mcomix/status.py:379
+msgid "Page size and scale"
 msgstr ""
 
-#: mcomix/status.py:362
-msgid "Show path"
+#: mcomix/status.py:380 mcomix/library/book_area.py:631
+msgid "Book name"
 msgstr ""
 
-#: mcomix/status.py:363
-msgid "Show filename"
+#: mcomix/status.py:381
+msgid "Page file name"
 msgstr ""
 
-#: mcomix/status.py:364
-msgid "Show filesize"
+#: mcomix/status.py:382
+msgid "Page file size"
 msgstr ""
 
-#: mcomix/status.py:365
-msgid "Show date modified"
+#: mcomix/status.py:383 mcomix/library/book_area.py:636
+msgid "Date modified"
 msgstr ""
 
-#: mcomix/status.py:411
+#: mcomix/status.py:429
 msgid "Copy file name"
 msgstr ""
 
-#: mcomix/status.py:412
+#: mcomix/status.py:430
 msgid "Copy path"
 msgstr ""
 
@@ -4121,10 +4129,6 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: mcomix/library/book_area.py:631
-msgid "Book name"
-msgstr ""
-
 #: mcomix/library/book_area.py:632
 msgid "Full path"
 msgstr ""
@@ -4135,10 +4139,6 @@ msgstr ""
 
 #: mcomix/library/book_area.py:635 mcomix/library/book_properties.py:122
 msgid "Date added"
-msgstr ""
-
-#: mcomix/library/book_area.py:636
-msgid "Date modified"
 msgstr ""
 
 #: mcomix/library/book_area.py:637 mcomix/library/book_properties.py:126

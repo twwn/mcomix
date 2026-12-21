@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -2521,30 +2521,37 @@ msgstr "Ferma la presentazione"
 msgid "Start slideshow"
 msgstr "Avvia la presentazione"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s, allungata"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Pagina %(pages)s di %(total)d"
 
-msgid "Show page numbers"
-msgstr "Mostra i numeri delle pagine"
+msgid "Page number"
+msgstr "Numero di pagina"
 
-msgid "Show file numbers"
-msgstr "Mostra i numeri dei file"
+msgid "Book number in folder"
+msgstr "Numero del libro nella cartella"
 
-msgid "Show resolution"
-msgstr "Mostra la risoluzione"
+msgid "Page size and scale"
+msgstr "Dimensione e scala della pagina"
 
-msgid "Show path"
-msgstr "Mostra il percorso"
+msgid "Book name"
+msgstr "Nome del libro"
 
-msgid "Show filename"
-msgstr "Mostra il nome del file"
+msgid "Page file name"
+msgstr "Nome file della pagina"
 
-msgid "Show filesize"
-msgstr "Mostra la dimensione del file"
+msgid "Page file size"
+msgstr "Dimensione file della pagina"
 
-msgid "Show date modified"
-msgstr "Mostra la data di modifica"
+msgid "Date modified"
+msgstr "Data di modifica"
 
 msgid "Copy file name"
 msgstr "Copia il nome del file"
@@ -3347,9 +3354,6 @@ msgstr "Libri della libreria"
 msgid "Remove"
 msgstr "Rimuovi"
 
-msgid "Book name"
-msgstr "Nome del libro"
-
 msgid "Full path"
 msgstr "Percorso completo"
 
@@ -3358,9 +3362,6 @@ msgstr "Pagine"
 
 msgid "Date added"
 msgstr "Data di inserimento"
-
-msgid "Date modified"
-msgstr "Data di modifica"
 
 msgid "Last read"
 msgstr "Ultima lettura"
@@ -3834,6 +3835,27 @@ msgstr "_Includi"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cerca a_utomaticamente nuovi libri quando la libreria è aperta"
+
+#~ msgid "Show page numbers"
+#~ msgstr "Mostra i numeri delle pagine"
+
+#~ msgid "Show file numbers"
+#~ msgstr "Mostra i numeri dei file"
+
+#~ msgid "Show resolution"
+#~ msgstr "Mostra la risoluzione"
+
+#~ msgid "Show path"
+#~ msgstr "Mostra il percorso"
+
+#~ msgid "Show filename"
+#~ msgstr "Mostra il nome del file"
+
+#~ msgid "Show filesize"
+#~ msgstr "Mostra la dimensione del file"
+
+#~ msgid "Show date modified"
+#~ msgstr "Mostra la data di modifica"
 
 #~ msgid "SLIDESHOW"
 #~ msgstr "PRESENTAZIONE"

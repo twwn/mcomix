@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -2788,30 +2788,37 @@ msgstr "Hentikan presentasi"
 msgid "Start slideshow"
 msgstr "Mulai presentasi"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s, direntangkan"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Halaman %(pages)s dari %(total)d"
 
-msgid "Show page numbers"
-msgstr "Tampilkan nomor halaman"
+msgid "Page number"
+msgstr "Nomor halaman"
 
-msgid "Show file numbers"
-msgstr "Tampilkan nomor berkas"
+msgid "Book number in folder"
+msgstr "Nomor buku dalam folder"
 
-msgid "Show resolution"
-msgstr "Tampilkan resolusi"
+msgid "Page size and scale"
+msgstr "Ukuran dan skala halaman"
 
-msgid "Show path"
-msgstr "Tampilkan lokasi"
+msgid "Book name"
+msgstr "Nama buku"
 
-msgid "Show filename"
-msgstr "Tampilkan nama berkas"
+msgid "Page file name"
+msgstr "Nama berkas halaman"
 
-msgid "Show filesize"
-msgstr "Tampilkan ukuran berkas"
+msgid "Page file size"
+msgstr "Ukuran berkas halaman"
 
-msgid "Show date modified"
-msgstr "Tampilkan tanggal diubah"
+msgid "Date modified"
+msgstr "Tanggal diubah"
 
 msgid "Copy file name"
 msgstr "Salin nama berkas"
@@ -3743,9 +3750,6 @@ msgstr "Buku perpustakaan"
 msgid "Remove"
 msgstr "Hapus"
 
-msgid "Book name"
-msgstr "Nama buku"
-
 msgid "Full path"
 msgstr "Lokasi lengkap"
 
@@ -3754,9 +3758,6 @@ msgstr "Halaman"
 
 msgid "Date added"
 msgstr "Tanggal ditambahkan"
-
-msgid "Date modified"
-msgstr "Tanggal diubah"
 
 msgid "Last read"
 msgstr "Terakhir dibaca"
@@ -4248,6 +4249,27 @@ msgstr "_Sertakan"
 # File: src/filechooser.py, line: 195
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Cari buku baru secara otomatis saat perpustakaan di_buka"
+
+#~ msgid "Show page numbers"
+#~ msgstr "Tampilkan nomor halaman"
+
+#~ msgid "Show file numbers"
+#~ msgstr "Tampilkan nomor berkas"
+
+#~ msgid "Show resolution"
+#~ msgstr "Tampilkan resolusi"
+
+#~ msgid "Show path"
+#~ msgstr "Tampilkan lokasi"
+
+#~ msgid "Show filename"
+#~ msgstr "Tampilkan nama berkas"
+
+#~ msgid "Show filesize"
+#~ msgstr "Tampilkan ukuran berkas"
+
+#~ msgid "Show date modified"
+#~ msgstr "Tampilkan tanggal diubah"
 
 #
 # File: src/main.py, line: 666

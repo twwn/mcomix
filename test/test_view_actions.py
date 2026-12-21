@@ -160,10 +160,10 @@ class ViewActionsTest(MainWindowOpenTest):
         # The status bar goes on giving the picture's size, at the scale
         # what is left of it is drawn at.
         resolution = self.window.statusbar._resolution
-        self.assertTrue(resolution.startswith('800x800 ('), resolution)
+        self.assertTrue(resolution.startswith('800\u00d7800 ('), resolution)
         self.assertAlmostEqual(
             100 * (width * height / (504 * 704)) ** 0.5,
-            float(resolution[len('800x800 ('):-2]), delta=1)
+            float(resolution[len('800\u00d7800 ('):-2]), delta=1)
         self._activate('crop_borders')
         self.assertFalse(prefs['crop borders'])
         self.assertEqual((400, 400), self._shown_size())
@@ -180,10 +180,10 @@ class ViewActionsTest(MainWindowOpenTest):
         self.wait_for_pages(2)
         self._drawn()
         self.assertTrue(self.window.statusbar._resolution.startswith(
-            '600x800 ('), self.window.statusbar._resolution)
+            '600\u00d7800 ('), self.window.statusbar._resolution)
         self._activate('rotate_90')
         self.assertTrue(self.window.statusbar._resolution.startswith(
-            '800x600 ('), self.window.statusbar._resolution)
+            '800\u00d7600 ('), self.window.statusbar._resolution)
 
     def test_the_borders_are_found_as_a_page_is_cached(self):
         """With "crop borders" on, the caching thread looks at each page

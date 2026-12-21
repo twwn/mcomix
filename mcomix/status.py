@@ -23,6 +23,20 @@ def join_pages(texts: Iterable[str]) -> str:
     return ' \u00b7 '.join(texts)
 
 
+def _scale_text(scale: float, distorted: bool) -> str:
+    """"45.2%": the scale a page is drawn at, which says so where the
+    page was stretched out of its proportions to the other page's size
+    (zoom.py's _force_one_size()); an asterisk said it, and nothing
+    said what the asterisk meant."""
+    text = '%.1f%%' % (scale * 100.0)
+    if not distorted:
+        return text
+    # TRANSLATORS: The status bar's scale of a page that was stretched
+    # out of its proportions to match the other page's size, such as
+    # "45.2%, stretched".
+    return _('%s, stretched') % text
+
+
 def format_page_number(pages: Sequence[int], total: int) -> str:
     """"1,2 / 10": the pages on screen out of the whole book.
 
@@ -156,6 +170,7 @@ class Statusbar(Gtk.Box, widgets.Releasable):
             fields.append(separator)
             self._separators[bit] = separator
             field = _Field(name in self._NAMES, name in self._TABULAR)
+            field.set_tooltip_text(label)
             field.set_visible(False)
             fields.append(field)
             self._fields[bit] = field
@@ -270,8 +285,7 @@ class Statusbar(Gtk.Box, widgets.Releasable):
         resulting in a distorted image.
         """
         self._resolution = join_pages(
-            '%dx%d (%.1f%%%s)' % (width, height, scale * 100.0,
-                                  '*' if distorted else '')
+            '%d\u00d7%d (%s)' % (width, height, _scale_text(scale, bool(distorted)))
             for width, height, scale, distorted in dimensions)
 
     def set_root(self, root: str) -> None:
@@ -356,13 +370,17 @@ class Statusbar(Gtk.Box, widgets.Releasable):
                 (constants.STATUS_DATE, self._date)]
 
     #: The fields the popup offers, and the bit each one stands for.
-    FIELDS = (('pagenumber', _('Show page numbers'), constants.STATUS_PAGE),
-              ('filenumber', _('Show file numbers'), constants.STATUS_FILENUMBER),
-              ('resolution', _('Show resolution'), constants.STATUS_RESOLUTION),
-              ('rootpath', _('Show path'), constants.STATUS_PATH),
-              ('filename', _('Show filename'), constants.STATUS_FILENAME),
-              ('filesize', _('Show filesize'), constants.STATUS_FILESIZE),
-              ('date', _('Show date modified'), constants.STATUS_DATE))
+    #: Each is named for what it shows, as the bars beside them in
+    #: View > Toolbars are, and the name is its tooltip too: "Show path"
+    #: showed the book's name, and "Show file numbers" its place among
+    #: the books of its folder.
+    FIELDS = (('pagenumber', _('Page number'), constants.STATUS_PAGE),
+              ('filenumber', _('Book number in folder'), constants.STATUS_FILENUMBER),
+              ('resolution', _('Page size and scale'), constants.STATUS_RESOLUTION),
+              ('rootpath', _('Book name'), constants.STATUS_PATH),
+              ('filename', _('Page file name'), constants.STATUS_FILENAME),
+              ('filesize', _('Page file size'), constants.STATUS_FILESIZE),
+              ('date', _('Date modified'), constants.STATUS_DATE))
 
     #: The fields that hold a name rather than a number.
     _NAMES = ('rootpath', 'filename')

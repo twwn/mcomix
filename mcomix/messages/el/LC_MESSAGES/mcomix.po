@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:02+0100\n"
+"POT-Creation-Date: 2026-12-21 01:09+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -2761,30 +2761,37 @@ msgstr "Διακοπή προβολής εναλλαγής"
 msgid "Start slideshow"
 msgstr "Έναρξη προβολής εναλλαγής"
 
+#. TRANSLATORS: The status bar's scale of a page that was stretched
+#. out of its proportions to match the other page's size, such as
+#. "45.2%, stretched".
+#, python-format
+msgid "%s, stretched"
+msgstr "%s, τεντωμένη"
+
 #, python-format
 msgid "Page %(pages)s of %(total)d"
 msgstr "Σελίδα %(pages)s από %(total)d"
 
-msgid "Show page numbers"
-msgstr "Εμφάνιση αριθμών σελίδας"
+msgid "Page number"
+msgstr "Αριθμός σελίδας"
 
-msgid "Show file numbers"
-msgstr "Εμφάνιση αριθμών αρχείου"
+msgid "Book number in folder"
+msgstr "Αριθμός βιβλίου στον φάκελο"
 
-msgid "Show resolution"
-msgstr "Εμφάνιση ανάλυσης"
+msgid "Page size and scale"
+msgstr "Μέγεθος και κλίμακα σελίδας"
 
-msgid "Show path"
-msgstr "Εμφάνιση διαδρομής"
+msgid "Book name"
+msgstr "Όνομα βιβλίου"
 
-msgid "Show filename"
-msgstr "Εμφάνιση ονόματος αρχείου"
+msgid "Page file name"
+msgstr "Όνομα αρχείου σελίδας"
 
-msgid "Show filesize"
-msgstr "Εμφάνιση μεγέθους αρχείου"
+msgid "Page file size"
+msgstr "Μέγεθος αρχείου σελίδας"
 
-msgid "Show date modified"
-msgstr "Εμφάνιση ημερομηνίας τροποποίησης"
+msgid "Date modified"
+msgstr "Ημερομηνία τροποποίησης"
 
 msgid "Copy file name"
 msgstr "Αντιγραφή ονόματος αρχείου"
@@ -3738,9 +3745,6 @@ msgstr "Βιβλία της βιβλιοθήκης"
 msgid "Remove"
 msgstr "Αφαίρεση"
 
-msgid "Book name"
-msgstr "Όνομα βιβλίου"
-
 msgid "Full path"
 msgstr "Πλήρης διαδρομή"
 
@@ -3749,9 +3753,6 @@ msgstr "Σελίδες"
 
 msgid "Date added"
 msgstr "Ημερομηνία προσθήκης"
-
-msgid "Date modified"
-msgstr "Ημερομηνία τροποποίησης"
 
 msgid "Last read"
 msgstr "Τελευταία ανάγνωση"
@@ -4265,6 +4266,27 @@ msgstr "Συ_μπερίληψη"
 
 msgid "Automatically scan for new books when library is _opened"
 msgstr "Αυτόματη αναζήτηση νέων βιβλίων κατά το άν_οιγμα της βιβλιοθήκης"
+
+#~ msgid "Show page numbers"
+#~ msgstr "Εμφάνιση αριθμών σελίδας"
+
+#~ msgid "Show file numbers"
+#~ msgstr "Εμφάνιση αριθμών αρχείου"
+
+#~ msgid "Show resolution"
+#~ msgstr "Εμφάνιση ανάλυσης"
+
+#~ msgid "Show path"
+#~ msgstr "Εμφάνιση διαδρομής"
+
+#~ msgid "Show filename"
+#~ msgstr "Εμφάνιση ονόματος αρχείου"
+
+#~ msgid "Show filesize"
+#~ msgstr "Εμφάνιση μεγέθους αρχείου"
+
+#~ msgid "Show date modified"
+#~ msgstr "Εμφάνιση ημερομηνίας τροποποίησης"
 
 #
 # File: src/main.py, line: 666

@@ -32,21 +32,29 @@ class StatusbarFieldsMenuTest(StatusbarTest):
     def test_every_field_is_offered(self):
         self.assertEqual(len(self._ticks()), len(status.Statusbar.FIELDS))
 
+    def test_a_field_is_named_for_what_it_shows_and_says_so_on_hover(self):
+        """"Show path" showed the book's name, and no field said what it
+        was."""
+        labels = {name: label for name, label, bit in status.Statusbar.FIELDS}
+        self.assertEqual('Book name', labels['rootpath'])
+        for name, label, bit in status.Statusbar.FIELDS:
+            self.assertEqual(label, self.bar._fields[bit].get_tooltip_text())
+
     def test_the_ticks_start_from_the_preference(self):
         ticks = self._ticks()
-        self.assertTrue(ticks['Show page numbers'])
-        self.assertTrue(ticks['Show filename'])
-        self.assertFalse(ticks['Show resolution'])
+        self.assertTrue(ticks['Page number'])
+        self.assertTrue(ticks['Page file name'])
+        self.assertFalse(ticks['Page size and scale'])
 
     def test_ticking_a_field_turns_it_on(self):
         self._set('resolution', True)
         self.assertTrue(prefs['statusbar fields'] & constants.STATUS_RESOLUTION)
-        self.assertTrue(self._ticks()['Show resolution'])
+        self.assertTrue(self._ticks()['Page size and scale'])
 
     def test_unticking_a_field_turns_it_off(self):
         self._set('pagenumber', False)
         self.assertFalse(prefs['statusbar fields'] & constants.STATUS_PAGE)
-        self.assertFalse(self._ticks()['Show page numbers'])
+        self.assertFalse(self._ticks()['Page number'])
 
     def test_a_field_unticked_leaves_the_bar_at_once(self):
         self.bar.set_page_number([3], 12)
