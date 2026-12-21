@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:19+0100\n"
+"POT-Creation-Date: 2026-12-21 02:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -43,7 +43,7 @@ msgid "! Could not read %s"
 msgstr ""
 
 #: mcomix/archive_packer.py:754 mcomix/file_actions.py:2048
-#: mcomix/library/book_area.py:1765
+#: mcomix/library/book_area.py:1779
 #, python-format
 msgid "! Could not remove %(file)s: %(error)s"
 msgstr ""
@@ -120,7 +120,7 @@ msgstr ""
 
 #: mcomix/bookmark_dialog.py:32 mcomix/main.py:1844 mcomix/message_dialog.py:64
 #: mcomix/message_dialog.py:66 mcomix/openwith.py:429
-#: mcomix/library/collection_area.py:156 mcomix/library/collection_area.py:373
+#: mcomix/library/collection_area.py:174 mcomix/library/collection_area.py:445
 #: mcomix/library/duplicates_dialog.py:330 mcomix/library/watchlist.py:74
 msgid "_Remove"
 msgstr ""
@@ -593,11 +593,11 @@ msgstr ""
 msgid "Move to _trash"
 msgstr ""
 
-#: mcomix/file_actions.py:1880 mcomix/library/book_area.py:1688
+#: mcomix/file_actions.py:1880 mcomix/library/book_area.py:1702
 msgid "It does not go to the trash and cannot be restored."
 msgstr ""
 
-#: mcomix/file_actions.py:1888 mcomix/library/book_area.py:1680
+#: mcomix/file_actions.py:1888 mcomix/library/book_area.py:1694
 #, python-format
 msgid "Delete \"%s\" permanently?"
 msgstr ""
@@ -607,7 +607,7 @@ msgstr ""
 msgid "Could not move \"%s\" to the trash"
 msgstr ""
 
-#: mcomix/file_actions.py:2011 mcomix/library/book_area.py:1779
+#: mcomix/file_actions.py:2011 mcomix/library/book_area.py:1793
 #, python-format
 msgid "%d book could not be moved to the trash."
 msgid_plural "%d books could not be moved to the trash."
@@ -655,7 +655,7 @@ msgstr ""
 msgid "Rename archive"
 msgstr ""
 
-#: mcomix/file_actions.py:2462 mcomix/library/collection_area.py:152
+#: mcomix/file_actions.py:2462
 msgid "Re_name"
 msgstr ""
 
@@ -670,9 +670,9 @@ msgid "Could not move \"%(file)s\" to \"%(directory)s\""
 msgstr ""
 
 #: mcomix/file_browser.py:621 mcomix/file_browser.py:977
-#: mcomix/library/backend.py:705 mcomix/library/backend.py:777
-#: mcomix/library/backend.py:793 mcomix/library/backend.py:825
-#: mcomix/library/collection_area.py:709
+#: mcomix/library/backend.py:714 mcomix/library/backend.py:786
+#: mcomix/library/backend.py:802 mcomix/library/backend.py:834
+#: mcomix/library/collection_area.py:781
 msgid "Recent"
 msgstr ""
 
@@ -727,7 +727,7 @@ msgstr[1] ""
 msgid "Open"
 msgstr ""
 
-#: mcomix/file_chooser_base_dialog.py:232 mcomix/library/book_area.py:472
+#: mcomix/file_chooser_base_dialog.py:232 mcomix/library/book_area.py:474
 msgid "_Open"
 msgstr ""
 
@@ -771,7 +771,7 @@ msgstr ""
 msgid "! Could not unpack into %s; the temporary folder is used instead."
 msgstr ""
 
-#: mcomix/file_handler.py:724 mcomix/library/backend.py:960
+#: mcomix/file_handler.py:724 mcomix/library/backend.py:969
 #, python-format
 msgid "No images in '%s'"
 msgstr ""
@@ -906,8 +906,8 @@ msgstr ""
 
 #: mcomix/keybindings_editor.py:169 mcomix/keybindings.py:189
 #: mcomix/keybindings.py:190 mcomix/keybindings.py:192
-#: mcomix/library/backend.py:791 mcomix/library/backend_types.py:512
-#: mcomix/library/collection_area.py:710
+#: mcomix/library/backend.py:800 mcomix/library/backend_types.py:512
+#: mcomix/library/collection_area.py:782
 msgid "Bookmarks"
 msgstr ""
 
@@ -1272,7 +1272,7 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: mcomix/keybindings.py:155 mcomix/ui.py:646 mcomix/library/book_area.py:506
+#: mcomix/keybindings.py:155 mcomix/ui.py:646 mcomix/library/book_area.py:513
 #: mcomix/library/duplicates_dialog.py:77
 msgid "Delete permanently"
 msgstr ""
@@ -1342,7 +1342,7 @@ msgstr ""
 msgid "Edit archive"
 msgstr ""
 
-#: mcomix/keybindings.py:181 mcomix/ui.py:650 mcomix/library/book_area.py:487
+#: mcomix/keybindings.py:181 mcomix/ui.py:650 mcomix/library/book_area.py:496
 msgid "Open containing folder"
 msgstr ""
 
@@ -2455,7 +2455,7 @@ msgstr ""
 msgid "File name (GLib)"
 msgstr ""
 
-#: mcomix/preferences_dialog.py:892 mcomix/library/book_area.py:634
+#: mcomix/preferences_dialog.py:892 mcomix/library/book_area.py:648
 msgid "File size"
 msgstr ""
 
@@ -2490,11 +2490,11 @@ msgid ""
 "many other GTK applications."
 msgstr ""
 
-#: mcomix/preferences_dialog.py:923 mcomix/library/book_area.py:642
+#: mcomix/preferences_dialog.py:923 mcomix/library/book_area.py:656
 msgid "Ascending"
 msgstr ""
 
-#: mcomix/preferences_dialog.py:924 mcomix/library/book_area.py:643
+#: mcomix/preferences_dialog.py:924 mcomix/library/book_area.py:657
 msgid "Descending"
 msgstr ""
 
@@ -2624,7 +2624,7 @@ msgid ""
 "relative colorimetric keeps those the screen can show exact."
 msgstr ""
 
-#: mcomix/preferences_dialog.py:1091 mcomix/library/book_area.py:650
+#: mcomix/preferences_dialog.py:1091 mcomix/library/book_area.py:664
 msgid "Normal"
 msgstr ""
 
@@ -3094,7 +3094,7 @@ msgstr ""
 msgid "Page size and scale"
 msgstr ""
 
-#: mcomix/status.py:380 mcomix/library/book_area.py:632
+#: mcomix/status.py:380 mcomix/library/book_area.py:646
 msgid "Book name"
 msgstr ""
 
@@ -3106,7 +3106,7 @@ msgstr ""
 msgid "Page file size"
 msgstr ""
 
-#: mcomix/status.py:383 mcomix/library/book_area.py:637
+#: mcomix/status.py:383 mcomix/library/book_area.py:651
 msgid "Date modified"
 msgstr ""
 
@@ -3298,7 +3298,7 @@ msgstr ""
 msgid "! Could not save thumbnail \"%(thumbpath)s\": %(error)s"
 msgstr ""
 
-#: mcomix/ui.py:640 mcomix/library/book_area.py:486
+#: mcomix/ui.py:640 mcomix/library/book_area.py:488
 msgid "_Copy"
 msgstr ""
 
@@ -3318,15 +3318,15 @@ msgstr ""
 msgid "Rename arc_hive…"
 msgstr ""
 
-#: mcomix/ui.py:658 mcomix/library/book_area.py:514
+#: mcomix/ui.py:658 mcomix/library/book_area.py:521
 msgid "Make pages smaller _without loss…"
 msgstr ""
 
-#: mcomix/ui.py:660 mcomix/library/book_area.py:516
+#: mcomix/ui.py:660 mcomix/library/book_area.py:523
 msgid "Shrin_k oversized pages…"
 msgstr ""
 
-#: mcomix/ui.py:662 mcomix/library/book_area.py:518
+#: mcomix/ui.py:662 mcomix/library/book_area.py:525
 msgid "Repack as _ZIP…"
 msgstr ""
 
@@ -4006,80 +4006,80 @@ msgstr ""
 msgid "Adding '%s'…"
 msgstr ""
 
-#: mcomix/library/backend.py:502
+#: mcomix/library/backend.py:511
 #, python-format
 msgid "! Non-existent book #%i"
 msgstr ""
 
-#: mcomix/library/backend.py:566
+#: mcomix/library/backend.py:575
 #, python-format
 msgid "! Could not get cover for book \"%s\""
 msgstr ""
 
-#: mcomix/library/backend.py:830
+#: mcomix/library/backend.py:839 mcomix/library/collection_area.py:316
 msgid "Folders"
 msgstr ""
 
-#: mcomix/library/backend.py:935 mcomix/library/backend.py:948
-#: mcomix/library/backend.py:958 mcomix/library/backend.py:996
+#: mcomix/library/backend.py:944 mcomix/library/backend.py:957
+#: mcomix/library/backend.py:967 mcomix/library/backend.py:1005
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
 msgstr ""
 
-#: mcomix/library/backend.py:1027 mcomix/library/backend.py:1200
+#: mcomix/library/backend.py:1036 mcomix/library/backend.py:1209
 #, python-format
 msgid "! Could not move book \"%s\" in the library"
 msgstr ""
 
-#: mcomix/library/backend.py:1268
+#: mcomix/library/backend.py:1277
 #, python-format
 msgid "! Could not add collection \"%s\""
 msgstr ""
 
-#: mcomix/library/backend.py:1300
+#: mcomix/library/backend.py:1309
 #, python-format
 msgid "! Could not add book %(book)s to collection %(collection)s"
 msgstr ""
 
-#: mcomix/library/backend.py:1327
+#: mcomix/library/backend.py:1336
 #, python-format
 msgid "! Could not rename collection to \"%s\""
 msgstr ""
 
-#: mcomix/library/backend.py:1344 mcomix/library/backend.py:1346
+#: mcomix/library/backend.py:1353 mcomix/library/backend.py:1355
 msgid "(Copy)"
 msgstr ""
 
-#: mcomix/library/backend.py:1847
+#: mcomix/library/backend.py:1856
 msgid "Could not determine library database version!"
 msgstr ""
 
-#: mcomix/library/backend.py:1901
+#: mcomix/library/backend.py:1910
 #, python-format
 msgid "Upgrading library database version from %(from)d to %(to)d."
 msgstr ""
 
-#: mcomix/library/backend.py:2193
+#: mcomix/library/backend.py:2202
 msgid "Could not change the library: its file can only be read."
 msgstr ""
 
-#: mcomix/library/backend.py:2196
+#: mcomix/library/backend.py:2205
 msgid "Could not change the library: another program is using its file."
 msgstr ""
 
-#: mcomix/library/backend.py:2199
+#: mcomix/library/backend.py:2208
 msgid "Could not change the library: the disk it is on is full."
 msgstr ""
 
-#: mcomix/library/backend.py:2202
+#: mcomix/library/backend.py:2211
 msgid "Could not change the library: its file is damaged."
 msgstr ""
 
-#: mcomix/library/backend.py:2204
+#: mcomix/library/backend.py:2213
 msgid "Could not change the library: its file could not be read or written."
 msgstr ""
 
-#: mcomix/library/backend.py:2206
+#: mcomix/library/backend.py:2215
 #, python-format
 msgid "Could not change the library: %s"
 msgstr ""
@@ -4099,165 +4099,165 @@ msgstr ""
 msgid "last read on %(date)s, %(time)s"
 msgstr ""
 
-#: mcomix/library/backend_types.py:445 mcomix/library/book_area.py:662
-#: mcomix/library/collection_area.py:708
+#: mcomix/library/backend_types.py:445 mcomix/library/book_area.py:676
+#: mcomix/library/collection_area.py:780
 msgid "All books"
 msgstr ""
 
-#: mcomix/library/backend_types.py:764 mcomix/library/backend_types.py:777
+#: mcomix/library/backend_types.py:770 mcomix/library/backend_types.py:783
 #, python-format
 msgid "! Could not scan for new books: %s"
 msgstr ""
 
-#: mcomix/library/book_area.py:473
+#: mcomix/library/book_area.py:475
 msgid "Open among its fol_der's books"
 msgstr ""
 
-#: mcomix/library/book_area.py:475
+#: mcomix/library/book_area.py:477
 msgid "Open in a new w_indow"
 msgstr ""
 
-#: mcomix/library/book_area.py:478
+#: mcomix/library/book_area.py:480
 msgid "_Mark as read"
 msgstr ""
 
-#: mcomix/library/book_area.py:479
+#: mcomix/library/book_area.py:481
 msgid "Mark as u_nread"
 msgstr ""
 
-#: mcomix/library/book_area.py:481 mcomix/library/collection_area.py:148
+#: mcomix/library/book_area.py:483 mcomix/library/collection_area.py:165
 #: mcomix/library/view.py:358
 msgid "_Add…"
 msgstr ""
 
-#: mcomix/library/book_area.py:484
+#: mcomix/library/book_area.py:486
 msgid "Watched folders…"
 msgstr ""
 
-#: mcomix/library/book_area.py:490
-msgid "R_ename"
+#: mcomix/library/book_area.py:491
+msgid "R_ename…"
 msgstr ""
 
-#: mcomix/library/book_area.py:493
+#: mcomix/library/book_area.py:500
 msgid "_Properties"
 msgstr ""
 
-#: mcomix/library/book_area.py:498
+#: mcomix/library/book_area.py:505
 msgid "Remove _from this collection"
 msgstr ""
 
-#: mcomix/library/book_area.py:500 mcomix/library/duplicates_dialog.py:75
+#: mcomix/library/book_area.py:507 mcomix/library/duplicates_dialog.py:75
 msgid "Remove from the _library"
 msgstr ""
 
-#: mcomix/library/book_area.py:502 mcomix/library/duplicates_dialog.py:76
+#: mcomix/library/book_area.py:509 mcomix/library/duplicates_dialog.py:76
 msgid "_Remove and move to the trash"
 msgstr ""
 
-#: mcomix/library/book_area.py:509 mcomix/library/collection_area.py:154
+#: mcomix/library/book_area.py:516 mcomix/library/collection_area.py:172
 msgid "Clean _up"
 msgstr ""
 
-#: mcomix/library/book_area.py:522
+#: mcomix/library/book_area.py:529
 msgid "Find _duplicates…"
 msgstr ""
 
-#: mcomix/library/book_area.py:592
+#: mcomix/library/book_area.py:599
 msgid "Add to collection"
 msgstr ""
 
-#: mcomix/library/book_area.py:594
+#: mcomix/library/book_area.py:601
 msgid "Move to collection"
 msgstr ""
 
-#: mcomix/library/book_area.py:600
+#: mcomix/library/book_area.py:608
 msgid "Move _to"
 msgstr ""
 
-#: mcomix/library/book_area.py:610
+#: mcomix/library/book_area.py:618
 msgid "Library books"
 msgstr ""
 
-#: mcomix/library/book_area.py:621 mcomix/library/duplicates_dialog.py:511
+#: mcomix/library/book_area.py:629 mcomix/library/duplicates_dialog.py:511
 msgid "Remove"
 msgstr ""
 
-#: mcomix/library/book_area.py:622
+#: mcomix/library/book_area.py:630
 msgid "Free up space"
 msgstr ""
 
-#: mcomix/library/book_area.py:633
+#: mcomix/library/book_area.py:647
 msgid "Full path"
 msgstr ""
 
-#: mcomix/library/book_area.py:635
+#: mcomix/library/book_area.py:649
 msgid "Pages"
 msgstr ""
 
-#: mcomix/library/book_area.py:636 mcomix/library/book_properties.py:122
+#: mcomix/library/book_area.py:650 mcomix/library/book_properties.py:122
 msgid "Date added"
 msgstr ""
 
-#: mcomix/library/book_area.py:638 mcomix/library/book_properties.py:126
+#: mcomix/library/book_area.py:652 mcomix/library/book_properties.py:126
 msgid "Last read"
 msgstr ""
 
-#: mcomix/library/book_area.py:639
+#: mcomix/library/book_area.py:653
 msgid "By hand"
 msgstr ""
 
-#: mcomix/library/book_area.py:648
+#: mcomix/library/book_area.py:662
 msgid "Huge"
 msgstr ""
 
-#: mcomix/library/book_area.py:649
+#: mcomix/library/book_area.py:663
 msgid "Large"
 msgstr ""
 
-#: mcomix/library/book_area.py:651
+#: mcomix/library/book_area.py:665
 msgid "Small"
 msgstr ""
 
-#: mcomix/library/book_area.py:652
+#: mcomix/library/book_area.py:666
 msgid "Tiny"
 msgstr ""
 
-#: mcomix/library/book_area.py:656
+#: mcomix/library/book_area.py:670
 msgid "Custom…"
 msgstr ""
 
-#: mcomix/library/book_area.py:664
+#: mcomix/library/book_area.py:678
 msgid "Books with no pages"
 msgstr ""
 
-#: mcomix/library/book_area.py:667
+#: mcomix/library/book_area.py:681
 msgid "Books whose file is not there"
 msgstr ""
 
-#: mcomix/library/book_area.py:669
+#: mcomix/library/book_area.py:683
 msgid "Books that cannot be read in full…"
 msgstr ""
 
-#: mcomix/library/book_area.py:673
+#: mcomix/library/book_area.py:687
 msgid "Select books"
 msgstr ""
 
-#: mcomix/library/book_area.py:674
+#: mcomix/library/book_area.py:688
 msgid "_Sort"
 msgstr ""
 
-#: mcomix/library/book_area.py:675
+#: mcomix/library/book_area.py:689
 msgid "Cover si_ze"
 msgstr ""
 
-#: mcomix/library/book_area.py:1528
+#: mcomix/library/book_area.py:1542
 #, python-format
 msgid "Removed %(num)d book from '%(collection)s'."
 msgid_plural "Removed %(num)d books from '%(collection)s'."
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/library/book_area.py:1561 mcomix/library/collection_area.py:303
+#: mcomix/library/book_area.py:1575 mcomix/library/collection_area.py:375
 #: mcomix/library/view.py:136
 #, python-format
 msgid "Removed %d book from the library."
@@ -4265,48 +4265,48 @@ msgid_plural "Removed %d books from the library."
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/library/book_area.py:1621 mcomix/library/book_area.py:1643
+#: mcomix/library/book_area.py:1635 mcomix/library/book_area.py:1657
 msgid "Remove books from the library?"
 msgstr ""
 
-#: mcomix/library/book_area.py:1622
+#: mcomix/library/book_area.py:1636
 msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
 msgstr ""
 
-#: mcomix/library/book_area.py:1644
+#: mcomix/library/book_area.py:1658
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
 msgstr ""
 
-#: mcomix/library/book_area.py:1684
+#: mcomix/library/book_area.py:1698
 #, python-format
 msgid "Delete %d book permanently?"
 msgid_plural "Delete %d books permanently?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/library/book_area.py:1836
+#: mcomix/library/book_area.py:1850
 #, python-format
 msgid "Remove the bookmarks in the deleted book?"
 msgid_plural "Remove the bookmarks in the %(count)d deleted books?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/library/book_area.py:2095
+#: mcomix/library/book_area.py:2109
 msgid "New collection…"
 msgstr ""
 
-#: mcomix/library/book_area.py:2181
+#: mcomix/library/book_area.py:2198
 msgid "Open with"
 msgstr ""
 
-#: mcomix/library/book_area.py:2324
+#: mcomix/library/book_area.py:2342
 msgid "Books with errors"
 msgstr ""
 
-#: mcomix/library/book_area.py:2331 mcomix/library/collection_area.py:763
+#: mcomix/library/book_area.py:2349 mcomix/library/collection_area.py:835
 #: mcomix/library/duplicates_dialog.py:306
 #, python-format
 msgid "Could not add a new collection called '%s'."
@@ -4378,27 +4378,31 @@ msgid_plural "%d books"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/library/collection_area.py:76
+#: mcomix/library/collection_area.py:77
 msgid "Collections"
 msgstr ""
 
-#: mcomix/library/collection_area.py:151
+#: mcomix/library/collection_area.py:168
 msgid "Ne_w collection…"
 msgstr ""
 
-#: mcomix/library/collection_area.py:153
+#: mcomix/library/collection_area.py:170
+msgid "Re_name…"
+msgstr ""
+
+#: mcomix/library/collection_area.py:171
 msgid "_Duplicate"
 msgstr ""
 
-#: mcomix/library/collection_area.py:155
+#: mcomix/library/collection_area.py:173
 msgid "Re_locate…"
 msgstr ""
 
-#: mcomix/library/collection_area.py:168
+#: mcomix/library/collection_area.py:186
 msgid "Library collections"
 msgstr ""
 
-#: mcomix/library/collection_area.py:308
+#: mcomix/library/collection_area.py:380
 #, python-format
 msgid "Kept %d book whose folder is not there, as on a drive not connected."
 msgid_plural ""
@@ -4406,74 +4410,74 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/library/collection_area.py:329
+#: mcomix/library/collection_area.py:401
 #, python-format
 msgid "Joined %d book with the book of its file."
 msgid_plural "Joined %d books with the books of their files."
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/library/collection_area.py:368
+#: mcomix/library/collection_area.py:440
 #, python-format
 msgid "Remove the collection \"%s\"?"
 msgstr ""
 
-#: mcomix/library/collection_area.py:370
+#: mcomix/library/collection_area.py:442
 msgid ""
 "Its books stay in the library, and the collections in it move to the top. "
 "Which books it held, and in which order, cannot be brought back."
 msgstr ""
 
-#: mcomix/library/collection_area.py:390
+#: mcomix/library/collection_area.py:462
 msgid "Rename collection"
 msgstr ""
 
-#: mcomix/library/collection_area.py:416
+#: mcomix/library/collection_area.py:488
 #, python-format
 msgid "Could not change the name to '%s'."
 msgstr ""
 
-#: mcomix/library/collection_area.py:434
+#: mcomix/library/collection_area.py:506
 msgid "Could not duplicate collection."
 msgstr ""
 
-#: mcomix/library/collection_area.py:635
+#: mcomix/library/collection_area.py:707
 msgid "Root"
 msgstr ""
 
-#: mcomix/library/collection_area.py:638
+#: mcomix/library/collection_area.py:710
 #, python-format
 msgid ""
 "Put the collection '%(subcollection)s' in the collection "
 "'%(supercollection)s'."
 msgstr ""
 
-#: mcomix/library/collection_area.py:654
+#: mcomix/library/collection_area.py:726
 #, python-format
 msgid "Add books to '%s'."
 msgstr ""
 
-#: mcomix/library/collection_area.py:657
+#: mcomix/library/collection_area.py:729
 #, python-format
 msgid ""
 "Copy books from '%(source collection)s' to '%(destination collection)s'."
 msgstr ""
 
-#: mcomix/library/collection_area.py:664
+#: mcomix/library/collection_area.py:736
 #, python-format
 msgid ""
 "Move books from '%(source collection)s' to '%(destination collection)s'."
 msgstr ""
 
-#: mcomix/library/collection_area.py:726
+#: mcomix/library/collection_area.py:798
 msgid "Add new collection?"
 msgstr ""
 
-#: mcomix/library/collection_area.py:727
+#: mcomix/library/collection_area.py:799
 msgid "Please enter a name for the new collection."
 msgstr ""
 
-#: mcomix/library/collection_area.py:773
+#: mcomix/library/collection_area.py:845
 msgid "A collection by that name already exists."
 msgstr ""
 

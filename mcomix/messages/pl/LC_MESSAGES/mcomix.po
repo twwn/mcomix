@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:19+0100\n"
+"POT-Creation-Date: 2026-12-21 02:40+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -3808,8 +3808,8 @@ msgstr "_Dodaj…"
 msgid "Watched folders…"
 msgstr "Obserwowane katalogi…"
 
-msgid "R_ename"
-msgstr "Zm_ień nazwę"
+msgid "R_ename…"
+msgstr "Zm_ień nazwę…"
 
 #
 # File: src/ui.py, line: 121
@@ -4026,6 +4026,9 @@ msgstr "Kolekcje"
 
 msgid "Ne_w collection…"
 msgstr "Nowa _kolekcja…"
+
+msgid "Re_name…"
+msgstr "Zmień _nazwę…"
 
 msgid "_Duplicate"
 msgstr "_Powiel"
@@ -4380,6 +4383,9 @@ msgstr "_Włącz"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
+
+#~ msgid "R_ename"
+#~ msgstr "Zm_ień nazwę"
 
 #~ msgid "…when width exceeds height"
 #~ msgstr "…gdy szerokość przekracza wysokość"

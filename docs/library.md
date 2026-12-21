@@ -81,7 +81,7 @@ Right-click a collection for:
 |---|---|
 | "Add…" | Adds books to it |
 | "New collection…" | Makes a collection, asking its name |
-| "Rename" | Renames it (F2) |
+| "Rename…" | Renames it (F2) |
 | "Duplicate" | Makes a copy beside it, holding every book it shows |
 | "Clean up" | Drops books whose files are gone: see below |
 | "Relocate…" | Follows a folder of books that was moved: see below |
@@ -212,21 +212,21 @@ Right-click the books for these entries:
 | "Add…", "Add to collection", "Move to collection" | See above |
 | "Watched folders…" | Names folders to look in for new books: see below |
 | "Copy" (CTRL+C) | Puts the books on the clipboard, for a file manager to paste, with their paths; one book's cover too |
-| "Open containing folder" | Shows a single book in the file manager |
-| "Rename" (F2 or SHIFT+F2) | Renames a single book's file: see below |
 | "Move to" | Moves the selected books into another folder: see below |
-| "Free up space" | "Make pages smaller without loss…", "Shrink oversized pages…", "Repack as ZIP…" and "Find duplicates…": see [Free up space](free-up-space.md) and [Find duplicates](duplicates.md) |
+| "Rename…" (F2 or SHIFT+F2) | Renames a single book's file: see below |
 | "Remove" | Takes books out: see below |
-| "Select books" | Selects books by what is wrong with them: see below |
-| "Properties" (ALT+Return) | Describes the selected books: see below |
+| "Free up space" | "Make pages smaller without loss…", "Shrink oversized pages…", "Repack as ZIP…" and "Find duplicates…": see [Free up space](free-up-space.md) and [Find duplicates](duplicates.md) |
 | "Open with" | Where [external commands](external-commands.md) are set up |
+| "Open containing folder" | Shows a single book in the file manager |
+| "Properties" (ALT+Return) | Describes the selected books: see below |
+| "Select books" | Selects books by what is wrong with them: see below |
 | "Search…" (CTRL+F), "Reading state" | The search field, and which books it shows by how far they were read: see [Find a book](#find-a-book) |
 | "Collection list" (F9), "Collection" | The list of collections, and the collection on show: see above |
 | "Sort", "Cover size" | See above |
 
 ### Rename a book
 
-"Rename" renames a single book's file, as "Rename archive…" in the main window does.
+"Rename…" renames a single book's file, as "Rename archive…" in the main window does.
 
 - The library, bookmarks and the page it was left at follow it.
 - A bookmark named by the old name takes the new one.

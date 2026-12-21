@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:19+0100\n"
+"POT-Creation-Date: 2026-12-21 02:40+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -3375,8 +3375,8 @@ msgstr "_Ajouter…"
 msgid "Watched folders…"
 msgstr "Répertoires surveillés…"
 
-msgid "R_ename"
-msgstr "Chan_ger le nom"
+msgid "R_ename…"
+msgstr "Chan_ger le nom…"
 
 msgid "_Properties"
 msgstr "P_ropriétés"
@@ -3572,6 +3572,9 @@ msgstr "Collections"
 
 msgid "Ne_w collection…"
 msgstr "Nouvelle _collection…"
+
+msgid "Re_name…"
+msgstr "_Renommer…"
 
 msgid "_Duplicate"
 msgstr "Dupli_quer"
@@ -3906,6 +3909,9 @@ msgstr "_Inclure"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Chercher les nouveaux livres au premier affichage de la bibliothèque"
+
+#~ msgid "R_ename"
+#~ msgstr "Chan_ger le nom"
 
 #~ msgid "…when width exceeds height"
 #~ msgstr "… lorsque que la largeur est plus grande que la hauteur"

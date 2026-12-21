@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:19+0100\n"
+"POT-Creation-Date: 2026-12-21 02:40+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -3281,8 +3281,8 @@ msgstr "ה_וספה…"
 msgid "Watched folders…"
 msgstr "מדורים נצפים…"
 
-msgid "R_ename"
-msgstr "_שינוי שם"
+msgid "R_ename…"
+msgstr "_שינוי שם…"
 
 msgid "_Properties"
 msgstr "מאפייני_ם"
@@ -3478,6 +3478,9 @@ msgstr "אוספים"
 
 msgid "Ne_w collection…"
 msgstr "אוסף _חדש…"
+
+msgid "Re_name…"
+msgstr "_שינוי שם…"
 
 msgid "_Duplicate"
 msgstr "ש_כפול"
@@ -3801,6 +3804,9 @@ msgstr "_כלול"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
+
+#~ msgid "R_ename"
+#~ msgstr "_שינוי שם"
 
 #~ msgid "…when width exceeds height"
 #~ msgstr "…כאשר רוחב עובר גובה"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:19+0100\n"
+"POT-Creation-Date: 2026-12-21 02:40+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -3335,8 +3335,8 @@ msgstr "Hozzá_adás…"
 msgid "Watched folders…"
 msgstr "Figyelt mappák…"
 
-msgid "R_ename"
-msgstr "_Átnevezés"
+msgid "R_ename…"
+msgstr "_Átnevezés…"
 
 msgid "_Properties"
 msgstr "T_ulajdonságok"
@@ -3531,6 +3531,9 @@ msgstr "Gyűjtemények"
 
 msgid "Ne_w collection…"
 msgstr "Új _gyűjtemény…"
+
+msgid "Re_name…"
+msgstr "Át_nevezés…"
 
 msgid "_Duplicate"
 msgstr "_Duplikálás"
@@ -3861,6 +3864,9 @@ msgstr "_Visszavétel"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Új könyvek keresése a könyvtár első megjelenítésekor"
+
+#~ msgid "R_ename"
+#~ msgstr "_Átnevezés"
 
 #~ msgid "…when width exceeds height"
 #~ msgstr "…ha a szélesség meghaladja a magasságot"

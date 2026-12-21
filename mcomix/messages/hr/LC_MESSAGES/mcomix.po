@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:19+0100\n"
+"POT-Creation-Date: 2026-12-21 02:40+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -3789,8 +3789,8 @@ msgstr "_Dodaj…"
 msgid "Watched folders…"
 msgstr "Praćeni direktoriji…"
 
-msgid "R_ename"
-msgstr "Pre_imenuj"
+msgid "R_ename…"
+msgstr "Pre_imenuj…"
 
 #
 # File: src/ui.py, line: 121
@@ -4007,6 +4007,9 @@ msgstr "Zbirke"
 
 msgid "Ne_w collection…"
 msgstr "Nova _zbirka…"
+
+msgid "Re_name…"
+msgstr "Pre_imenuj…"
 
 msgid "_Duplicate"
 msgstr "Udvo_struči"
@@ -4360,6 +4363,9 @@ msgstr "U_ključi"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
+
+#~ msgid "R_ename"
+#~ msgstr "Pre_imenuj"
 
 #~ msgid "…when width exceeds height"
 #~ msgstr "…kad širina premaši visinu"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:19+0100\n"
+"POT-Creation-Date: 2026-12-21 02:40+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -3743,8 +3743,8 @@ msgstr "Tam_bah…"
 msgid "Watched folders…"
 msgstr "Direktori yang dipantau…"
 
-msgid "R_ename"
-msgstr "_Ganti nama"
+msgid "R_ename…"
+msgstr "_Ganti nama…"
 
 #
 # File: src/ui.py, line: 121
@@ -3943,6 +3943,9 @@ msgstr "Koleksi"
 
 msgid "Ne_w collection…"
 msgstr "_Koleksi baru…"
+
+msgid "Re_name…"
+msgstr "Ganti _nama…"
 
 msgid "_Duplicate"
 msgstr "_Duplikat"
@@ -4278,6 +4281,9 @@ msgstr "_Sertakan"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
+
+#~ msgid "R_ename"
+#~ msgstr "_Ganti nama"
 
 #~ msgid "…when width exceeds height"
 #~ msgstr "…bila lebar melebihi tinggi"

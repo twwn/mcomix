@@ -2887,9 +2887,9 @@ class OpenWithTest(_OneBookTest):
         """The submenu's sections, each the labels and actions of its
         entries; None without a submenu."""
         section = self.area._open_with_section
-        if not section.get_n_items():
-            return None
         submenu = section.get_item_link(0, Gio.MENU_LINK_SUBMENU)
+        if submenu is None:
+            return None
         found = []
         for index in range(submenu.get_n_items()):
             entries = submenu.get_item_link(index, Gio.MENU_LINK_SECTION)

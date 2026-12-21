@@ -467,7 +467,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
     def _menu_groups(self) -> "dict[str, tuple[tuple[tuple[str, str, Callable[..., None]], ...], ...]]":  # type: ignore[explicit-any]  # the menu items differ in what their handlers take
         """The popup's plain entries, (action name, label, handler) each,
         in the sections of the menu they are shown in: those of the menu
-        itself (''), and of its "Remove" and "Free up space" submenus."""
+        itself (''), of its "Remove" and "Free up space" submenus, and of
+        its section after them ('about'), where "Open with" joins them
+        while commands are set up."""
         return {'': ((
             ('open', _('_Open'), self.open_selected_book),
             ('open-by-hand', _("Open among its fol_der's books"),
@@ -484,14 +486,19 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             ('watch-list', _('Watched folders…'), self._open_watch_list),
         ), (
             ('copy-to-clipboard', _('_Copy'), self._copy_selected),
+            # Not the collections' "Re_name…": N is "Mark as u_nread"'s
+            # here.  The ellipsis: it asks for the name.
+            ('rename', _('R_ename…'), self.rename_selected),
+        )),
+        # As the page menu has them, after "Open with": what is about
+        # the book's file rather than done to it, Properties last.
+        'about': ((
             ('open-containing-folder', _('Open containing folder'),
              self._show_selected_in_folder),
-            # Not the collections' "Re_name": N is "Mark as u_nread"'s here.
-            ('rename', _('R_ename'), self.rename_selected),
             # Not the File menu's "Proper_ties": its letter is taken here
             # in several languages.
             ('properties', _('_Properties'), self.show_properties),
-        )),
+        ),),
         # Deleting for good and cleaning up stand apart from the three
         # that keep the file or the trash keeps.
         'remove': ((
@@ -593,10 +600,11 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                                                self._add_to_collection)
                         section.append_submenu(_('Move to collection'),
                                                self._move_to_collection)
-                    if name == 'rename':
-                        # The main window's, for the books selected; not
-                        # its "Mo_ve to", whose letter is taken here in
-                        # many languages.
+                    if name == 'copy-to-clipboard':
+                        # The main window's, for the books selected, before
+                        # Rename as the page menu has it; not its
+                        # "Mo_ve to", whose letter is taken here in many
+                        # languages.
                         section.append_submenu(_('Move _to'),
                                                self._move_to.model)
                 menu.append_section(heading, section)
@@ -622,9 +630,15 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         commands.append_submenu(_('Free up space'), smaller)
         model.append_section(None, commands)
 
-        # Filled each time the menu opens: the commands are edited in the
-        # main window, and which can run depends on the books selected.
+        # "Open with" is put first in it each time the menu opens: the
+        # commands are edited in the main window, and which can run
+        # depends on the books selected.
         self._open_with_section = Gio.Menu()
+        for name, label, _handler in groups['about'][0]:
+            self._open_with_section.append_item(widgets.menu_item(
+                label, 'books.' + name, self._MENU_KEYS.get(name)))
+        #: Whether the section starts with "Open with" now.
+        self._open_with_shown = False
         model.append_section(None, self._open_with_section)
 
         sort_menu = Gio.Menu()
@@ -2159,7 +2173,10 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         for name in self._command_actions:
             self._popup_actions.remove_action(name)
         self._command_actions = []
-        self._open_with_section.remove_all()
+        section = self._open_with_section
+        if self._open_with_shown:
+            section.remove(0)
+            self._open_with_shown = False
 
         commands = openwith.OpenWithManager().get_commands()
         if all(command.is_separator() for command in commands):
@@ -2178,7 +2195,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
 
         submenu = Gio.Menu()
         openwith_menu.append_commands(submenu, commands, address)
-        self._open_with_section.append_submenu(_('Open with'), submenu)
+        section.insert_submenu(0, _('Open with'), submenu)
+        self._open_with_shown = True
 
     def _run_command(self, action: Gio.SimpleAction, parameter: None,
                      command: openwith.OpenWithCommand) -> None:

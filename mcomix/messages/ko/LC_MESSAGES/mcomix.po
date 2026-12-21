@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:19+0100\n"
+"POT-Creation-Date: 2026-12-21 02:40+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -3246,8 +3246,8 @@ msgstr "추가(_A)"
 msgid "Watched folders…"
 msgstr "감시 중인 디렉토리…"
 
-msgid "R_ename"
-msgstr "이름 변경(_E)"
+msgid "R_ename…"
+msgstr "이름 변경(_E)…"
 
 msgid "_Properties"
 msgstr "등록정보(_T)"
@@ -3430,6 +3430,9 @@ msgstr "모음집"
 
 msgid "Ne_w collection…"
 msgstr "새 모음집(_W)…"
+
+msgid "Re_name…"
+msgstr "이름 변경(_N)…"
 
 msgid "_Duplicate"
 msgstr "복제(_D)"
@@ -3740,6 +3743,9 @@ msgstr "포함(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
+
+#~ msgid "R_ename"
+#~ msgstr "이름 변경(_E)"
 
 #~ msgid "…when width exceeds height"
 #~ msgstr "…가로가 세로보다 길 경우"

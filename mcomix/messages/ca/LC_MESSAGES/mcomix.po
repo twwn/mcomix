@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:19+0100\n"
+"POT-Creation-Date: 2026-12-21 02:40+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -3777,8 +3777,8 @@ msgstr "_Afegeix…"
 msgid "Watched folders…"
 msgstr "Directoris vigilats…"
 
-msgid "R_ename"
-msgstr "Can_via el nom"
+msgid "R_ename…"
+msgstr "Can_via el nom…"
 
 #
 # File: src/ui.py, line: 121
@@ -3986,6 +3986,9 @@ msgstr "Col·leccions"
 
 msgid "Ne_w collection…"
 msgstr "_Col·lecció nova…"
+
+msgid "Re_name…"
+msgstr "Canvia el _nom…"
 
 msgid "_Duplicate"
 msgstr "_Duplica"
@@ -4336,6 +4339,9 @@ msgstr "_Inclou"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
+
+#~ msgid "R_ename"
+#~ msgstr "Can_via el nom"
 
 #~ msgid "…when width exceeds height"
 #~ msgstr "…quan l'amplada superi l'alçada"

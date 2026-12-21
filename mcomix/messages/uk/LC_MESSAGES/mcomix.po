@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:19+0100\n"
+"POT-Creation-Date: 2026-12-21 02:40+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -3343,8 +3343,8 @@ msgstr "_Додати…"
 msgid "Watched folders…"
 msgstr "Відстежувані каталоги…"
 
-msgid "R_ename"
-msgstr "Пере_йменувати"
+msgid "R_ename…"
+msgstr "Пере_йменувати…"
 
 msgid "_Properties"
 msgstr "Вл_астивості"
@@ -3547,6 +3547,9 @@ msgstr "Збірки"
 
 msgid "Ne_w collection…"
 msgstr "Нова _збірка…"
+
+msgid "Re_name…"
+msgstr "Пере_йменувати…"
 
 msgid "_Duplicate"
 msgstr "Д_ублювати"
@@ -3878,6 +3881,9 @@ msgstr "_Урахувати"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Знаходити нові книжки при першому показі бібліотеки"
+
+#~ msgid "R_ename"
+#~ msgstr "Пере_йменувати"
 
 #~ msgid "…when width exceeds height"
 #~ msgstr "…коли ширина перевищує висоту"

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:19+0100\n"
+"POT-Creation-Date: 2026-12-21 02:40+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -3175,8 +3175,8 @@ msgstr "加入(_A)…"
 msgid "Watched folders…"
 msgstr "監視的目錄…"
 
-msgid "R_ename"
-msgstr "重新命名(_E)"
+msgid "R_ename…"
+msgstr "重新命名(_E)…"
 
 msgid "_Properties"
 msgstr "屬性(_T)"
@@ -3358,6 +3358,9 @@ msgstr "書集"
 
 msgid "Ne_w collection…"
 msgstr "新增書集(_W)…"
+
+msgid "Re_name…"
+msgstr "重新命名(_N)…"
 
 msgid "_Duplicate"
 msgstr "備份(_D)"
@@ -3660,6 +3663,9 @@ msgstr "納入(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次顯示書庫時尋找新書(_L)"
+
+#~ msgid "R_ename"
+#~ msgstr "重新命名(_E)"
 
 #~ msgid "…when width exceeds height"
 #~ msgstr "…寬度大於高度時"

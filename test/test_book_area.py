@@ -1963,6 +1963,39 @@ class SubmenusOpenBesideTheMenuTest(_FourCoversTest):
                         & Gtk.PopoverMenuFlags.NESTED)
 
 
+class MenuOrderTest(_FourCoversTest):
+
+    def test_the_file_s_own_entries_come_last_as_in_the_page_menu(self):
+        """"Open containing folder" and "Properties" sat between Copy and
+        Rename, and "Open with" in a section of its own after them; the
+        page menu has the three together, Properties last."""
+        model = self.area._book_menu.get_menu_model()
+        self.assertEqual(
+            [['books.copy-to-clipboard', 'books.rename'],
+             ['books.open-containing-folder', 'books.properties']],
+            [section for section in _section_actions(model)
+             if 'books.rename' in section
+             or 'books.properties' in section])
+
+    def test_open_with_heads_the_file_s_section(self):
+        self.library.collection_area = _CollectionArea()
+        self.library.main_window = _main_window()
+        prefs['openwith commands'] = [('View', 'viewer %F', '', False)]
+        self.area._covers.select_only(0)
+        with unittest.mock.patch.object(book_area.widgets, 'popup_at'):
+            for _time in range(2):
+                self.area._popup_book_menu()
+        section = self.area._open_with_section
+        self.assertEqual(3, section.get_n_items())
+        self.assertIsNotNone(
+            section.get_item_link(0, Gio.MENU_LINK_SUBMENU))
+        prefs['openwith commands'] = []
+        with unittest.mock.patch.object(book_area.widgets, 'popup_at'):
+            self.area._popup_book_menu()
+        self.assertEqual(2, section.get_n_items())
+        self.assertIsNone(section.get_item_link(0, Gio.MENU_LINK_SUBMENU))
+
+
 class StorePagesAsWebpEntryTest(_FourCoversTest):
 
     def test_offered_only_for_a_book_mcomix_can_write_back(self):

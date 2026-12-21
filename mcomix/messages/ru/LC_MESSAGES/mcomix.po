@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:19+0100\n"
+"POT-Creation-Date: 2026-12-21 02:40+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -3837,8 +3837,8 @@ msgstr "_Добавить…"
 msgid "Watched folders…"
 msgstr "Отслеживаемые каталоги…"
 
-msgid "R_ename"
-msgstr "Пере_именовать"
+msgid "R_ename…"
+msgstr "Пере_именовать…"
 
 #
 # File: src/ui.py, line: 121
@@ -4059,6 +4059,9 @@ msgstr "Коллекции"
 
 msgid "Ne_w collection…"
 msgstr "Новая _коллекция…"
+
+msgid "Re_name…"
+msgstr "Пере_именовать…"
 
 msgid "_Duplicate"
 msgstr "Дуб_лировать"
@@ -4411,6 +4414,9 @@ msgstr "_Включить"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Находить новые книги при первом показе библиотеки"
+
+#~ msgid "R_ename"
+#~ msgstr "Пере_именовать"
 
 #~ msgid "…when width exceeds height"
 #~ msgstr "… когда ширина больше высоты"

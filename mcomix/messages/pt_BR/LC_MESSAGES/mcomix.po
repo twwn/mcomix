@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 02:19+0100\n"
+"POT-Creation-Date: 2026-12-21 02:40+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -3329,8 +3329,8 @@ msgstr "_Adicionar…"
 msgid "Watched folders…"
 msgstr "Diretórios observados…"
 
-msgid "R_ename"
-msgstr "M_udar o nome"
+msgid "R_ename…"
+msgstr "M_udar o nome…"
 
 msgid "_Properties"
 msgstr "_Propriedades"
@@ -3525,6 +3525,9 @@ msgstr "Coleções"
 
 msgid "Ne_w collection…"
 msgstr "Nova _coleção…"
+
+msgid "Re_name…"
+msgstr "Re_nomear…"
 
 msgid "_Duplicate"
 msgstr "_Duplicar"
@@ -3850,6 +3853,9 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Procurar novos livros na primeira vez que a biblioteca for exibida"
+
+#~ msgid "R_ename"
+#~ msgstr "M_udar o nome"
 
 #~ msgid "…when width exceeds height"
 #~ msgstr "…quando a largura exceder a altura"
