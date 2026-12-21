@@ -24,6 +24,7 @@ on:
       - ".github/DISCUSSION_TEMPLATE/**"
       - ".github/dependabot.yml"
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths-ignore:
       - "artwork/**"
       - "docs/**"

@@ -37,6 +37,7 @@ on:
       - ".github/requirements/fuzz.txt"
       - ".github/workflows/fuzz.yml"
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "mcomix/archive/ion.py"
       - "mcomix/archive/kfx.py"

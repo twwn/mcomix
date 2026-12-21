@@ -110,7 +110,7 @@ The run's summary has what Flathub's linter, `flatpak-builder-lint`, says of the
   It needs the environment `flatpak-updates`, created as [above](#setting-up-the-environments), with the branch `main` in place of the tag rule.
   Without a secret there, the workflow's own token pushes the branch and starts the release workflow's test build on it.
   That token opens the pull request only once Settings, Actions, General allows GitHub Actions to create pull requests. Until then a notice links the branch, to open the pull request by hand.
-  The checks of a pull request that token opens fail at once, without a job: re-run them from the pull request before merging it. OpenSSF Scorecard's SAST check counts a merged pull request without a CodeQL result as one not analyzed.
+  The checks of a pull request that token opens fail at once, without a job, so it opens a draft: Ready for review starts them, as every workflow also runs on `ready_for_review`. OpenSSF Scorecard's SAST check counts a merged pull request without a CodeQL result as one not analyzed.
   With the secret `FLATPAK_UPDATES_TOKEN`, a fine-grained token for this repository alone with Contents and Pull requests, read and write, the pull request is that token's, and its checks run as on any other.
   An unrar beta, which RARLAB's page links as often as not, is left out until its release is there.
   The checker rewrites the whole manifest in its own style; `flatpak/keep_manifest_format.py` keeps only its new values.

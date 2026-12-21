@@ -41,6 +41,7 @@ on:
       - ".github/requirements/release.txt"
       - ".github/workflows/release.yml"
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "win32/**"
       - "flatpak/**"

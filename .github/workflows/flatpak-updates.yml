@@ -16,13 +16,15 @@ name: Flatpak updates
 # Contents and Pull requests read and write - the pull request is that
 # token's, and release.yml builds it as any other.  Without it, the
 # workflow's own token pushes the branch and has release.yml build it
-# there, since nothing that token pushes or opens starts a workflow.  It
-# opens the pull request only where the repository lets Actions open
-# pull requests (Settings, Actions, General); elsewhere a notice links
-# the branch, to open it by hand.  The checks of a pull request that
-# token opens fail at once, without a job, until someone re-runs them;
-# OpenSSF Scorecard counts one merged without CodeQL's check against
-# static analysis (codeql.yml).
+# there, since nothing that token pushes or opens starts a workflow: the
+# checks of a pull request it opens fail at once, without a job.  So it
+# opens a draft, and puts one it pushed to back into draft; marking it
+# ready for review is a person's event, which starts the checks
+# (ready_for_review in each workflow's pull_request types).  OpenSSF
+# Scorecard counts a merged pull request without CodeQL's check against
+# static analysis.  It opens the pull request only where the repository
+# lets Actions open pull requests (Settings, Actions, General); elsewhere
+# a notice links the branch, to open it by hand.
 
 on:
   schedule:
@@ -130,8 +132,19 @@ jobs:
           $(git diff -U0 -- "$MANIFEST" | grep '^[-+] ')
           EOF
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" flatpak-updates
-          if [ -z "$(gh pr list --repo "$GITHUB_REPOSITORY" --head flatpak-updates --state open --json number --jq '.[].number')" ]; then
-            if ! gh pr create --repo "$GITHUB_REPOSITORY" --base main --head flatpak-updates \
+          draft=()
+          if [ "$OWN_TOKEN" = true ]; then
+            draft=(--draft)
+            printf '\nMark it ready for review to start its checks.\n' >> changes.md
+          fi
+          read -r pr ready < <(gh pr list --repo "$GITHUB_REPOSITORY" --head flatpak-updates --state open \
+            --json number,isDraft --jq '.[] | "\(.number) \(.isDraft | not)"') || true
+          if [ -n "${pr:-}" ]; then
+            if [ "$OWN_TOKEN" = true ] && [ "$ready" = true ]; then
+              gh pr ready --undo "$pr" --repo "$GITHUB_REPOSITORY"
+            fi
+          else
+            if ! gh pr create --repo "$GITHUB_REPOSITORY" --base main --head flatpak-updates "${draft[@]}" \
                 --title "build: the Flatpak's modules move to their newest releases" --body-file changes.md; then
               echo "::notice::The branch flatpak-updates has the newer releases. Actions may not open pull requests here: open it from ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...flatpak-updates?expand=1"
             fi

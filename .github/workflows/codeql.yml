@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths: ["**.py", ".github/workflows/**"]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   schedule:
     - cron: "29 3 * * 1"
 
