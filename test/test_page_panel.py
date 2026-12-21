@@ -138,6 +138,16 @@ class PagePanelTest(MComixTest):
                         'the keyboard was taken from the open menu')
         menu.popdown()
 
+    def test_the_keyboard_f10_puts_on_the_menu_bar_stays(self):
+        """F10 puts the keyboard on the first item with no menu open:
+        only a menu that shuts gives it back."""
+        self.window.show_panel(_Covering)
+        pump()
+        item = self._menu_bar_popovers()[0].get_parent()
+        self.assertTrue(item.grab_focus())
+        pump()
+        self.assertIs(item, self.window.get_focus())
+
     def test_only_a_panel_in_the_pages_place_hides_the_sidebar(self):
         shown = self.window._should_toggle_be_visible('show thumbnails')
         self.assertTrue(shown, 'the sidebar is hidden already: no proof')

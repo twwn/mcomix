@@ -609,7 +609,7 @@ def _offer_bars(clicks: Gtk.GestureClick, _count: int, x: float, y: float,
 
 class MenubarKeyboard:
 
-    """Where the keyboard goes when the menu bar has no menu open.
+    """Where the keyboard goes when a menu of the menu bar shuts.
 
     GTK puts the focus on the menu bar's item once its menu shuts,
     whether the reader chose an item, pressed Escape or clicked away,
@@ -620,6 +620,11 @@ class MenubarKeyboard:
     the panel that covers the pages if that is where it was or the
     chosen item has opened one, as the right-click menus, which are
     popovers of the window, give it back by themselves.
+
+    F10 puts the keyboard on the first item with no menu open, as GTK
+    has it, so that Left and Right go along the bar and Down opens a
+    menu: that is left alone, and Escape there gives the keyboard back
+    (EventHandler.key_press_event()).
     """
 
     def __init__(self, window: "main.MainWindow",
@@ -634,16 +639,19 @@ class MenubarKeyboard:
                        weakref.ref(self))
 
     def holds_keyboard(self) -> bool:
-        """Whether the keyboard is on the menu bar with no menu open."""
+        """Whether the keyboard is in the menu bar or an open menu of
+        it."""
         window = self._window()
         focus = window.get_focus() if window is not None else None
-        return (focus is not None and focus.is_ancestor(self._menubar)
-                and focus.get_ancestor(Gtk.PopoverMenu) is None
-                and not any(
-                    isinstance(widget, Gtk.Popover) and widget.get_visible()
-                    for widget in widgets.descendants(
-                        self._menubar,
-                        lambda widget: not isinstance(widget, Gtk.Popover))))
+        return focus is not None and focus.is_ancestor(self._menubar)
+
+    def menu_open(self) -> bool:
+        """Whether a menu of the menu bar is open."""
+        return any(
+            isinstance(widget, Gtk.Popover) and widget.get_visible()
+            for widget in widgets.descendants(
+                self._menubar,
+                lambda widget: not isinstance(widget, Gtk.Popover)))
 
     def watch_menus(self) -> None:
         """Hear each menu of the menu bar shut: a menu that had the
@@ -662,31 +670,24 @@ class MenubarKeyboard:
                    held: "weakref.ref[MenubarKeyboard]") -> None:
         keyboard = held()
         if keyboard is not None:
-            keyboard._look_soon()
+            # Looked at once the menu bar is done, since the item the
+            # menu ran may move the keyboard itself, as a panel that
+            # opens takes it; and before the window's next events,
+            # which may hide the menu bar, as Fullscreen does.
+            GLib.idle_add(keyboard._give_back_if_left,
+                          priority=GLib.PRIORITY_HIGH)
 
     @staticmethod
     def _moved(window: Gtk.Window, pspec: object,
                held: "weakref.ref[MenubarKeyboard]") -> None:
         keyboard = held()
-        if keyboard is None:
-            return
         focus = window.get_focus()
-        if focus is None or not focus.is_ancestor(keyboard._menubar):
+        if keyboard is not None and (
+                focus is None or not focus.is_ancestor(keyboard._menubar)):
             keyboard._before = focus
-        elif focus.get_ancestor(Gtk.PopoverMenu) is None:
-            keyboard._look_soon()
-
-    def _look_soon(self) -> None:
-        """Give the keyboard back once the menu bar is done, if it has
-        it with no menu open then: F10 puts the keyboard on an item
-        before it opens the item's menu, and the item a menu ran may
-        move the keyboard itself, as a panel that opens takes it.
-        Before the window's next events, which may hide the menu bar,
-        as Fullscreen does."""
-        GLib.idle_add(self._give_back_if_left, priority=GLib.PRIORITY_HIGH)
 
     def _give_back_if_left(self) -> bool:
-        if self.holds_keyboard():
+        if self.holds_keyboard() and not self.menu_open():
             self.give_back()
         return GLib.SOURCE_REMOVE
 

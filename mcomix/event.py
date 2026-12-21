@@ -598,6 +598,20 @@ class EventHandler:
         # (page_panel.PagePanel).
         if self._window.panel_has_keyboard():
             return Gdk.EVENT_PROPAGATE
+        # The menu bar, reached by F10 or a click, is the same: the
+        # arrows go along it and through its menus, Return and Space
+        # open and choose, and a letter is the menu's, not a key that
+        # acts on the page under it.  A key with Control or Alt is a
+        # shortcut still, as Ctrl+Q is, or the access key of a menu.
+        # Escape with no menu open leaves the menu bar.
+        menubar = self._window.uimanager.menubar_keyboard
+        if menubar.holds_keyboard():
+            if keyval == Gdk.KEY_Escape and not menubar.menu_open():
+                menubar.give_back()
+                return Gdk.EVENT_STOP
+            if not state & (Gdk.ModifierType.CONTROL_MASK
+                            | Gdk.ModifierType.ALT_MASK):
+                return Gdk.EVENT_PROPAGATE
         return self.shortcut_key_press(controller, keyval, keycode, state)
 
     def shortcut_key_press(self, controller: Gtk.EventControllerKey,

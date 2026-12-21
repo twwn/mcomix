@@ -132,6 +132,9 @@ Execute first, second, … external command (see [External commands](external-co
 - Where the trash would refuse the file, Delete asks to delete it permanently instead.
   - GLib keeps no trash on a folder bind-mounted from another partition, or on a tmpfs such as /tmp, unless the mount has the option `x-gvfs-trash`.
   - In the Flatpak the desktop moves the file to the trash, so a refusal shows only once Delete has tried, with the same offer.
+- F10 puts the keyboard on the menu bar, which cannot be changed. Left and Right go along it, and Down, Return or Space open a menu.
+  - Meanwhile the other keys are the menu bar's, except those with CTRL or ALT.
+  - Escape goes back to the page, the library or the editor. So does a menu that closes, however it was opened.
 
 These functions have no key until you give them one (see the last section):
 

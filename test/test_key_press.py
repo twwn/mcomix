@@ -218,6 +218,41 @@ class EscapeTest(_BindingsRecordedTest):
         self.assertEqual([(Gdk.KEY_Escape, 0)], self.executed)
 
 
+class MenuBarKeysTest(_BindingsRecordedTest):
+
+    """F10 puts the keyboard on the menu bar's first item, as GTK has
+    it: the keys that go along the bar and open its menus are the bar's
+    then, not the page's, and Escape leaves it."""
+
+    def setUp(self):
+        super().setUp()
+        self.item = self.window.menubar.get_first_child()
+        while not self.item.get_focusable():
+            self.item = self.item.get_first_child()
+        self.assertTrue(self.item.grab_focus())
+        pump()
+
+    def test_the_keys_of_the_bar_are_left_to_it(self):
+        for keyval in (Gdk.KEY_Down, Gdk.KEY_Right, Gdk.KEY_Return,
+                       Gdk.KEY_space, Gdk.KEY_r):
+            with self.subTest(Gdk.keyval_name(keyval)):
+                self.assertEqual(Gdk.EVENT_PROPAGATE, self._press(keyval))
+        self.assertEqual([], self.executed)
+        self.assertIs(self.item, self.window.get_focus())
+
+    def test_a_shortcut_with_control_still_runs(self):
+        self._press(Gdk.KEY_q, Gdk.ModifierType.CONTROL_MASK)
+        self.assertEqual(
+            [(Gdk.KEY_q, int(Gdk.ModifierType.CONTROL_MASK))], self.executed)
+
+    def test_escape_leaves_the_bar(self):
+        self.assertEqual(Gdk.EVENT_STOP, self._press(Gdk.KEY_Escape))
+        self.assertEqual([], self.executed)
+        focus = self.window.get_focus()
+        self.assertFalse(focus is not None
+                         and focus.is_ancestor(self.window.menubar))
+
+
 class CopyKeyTest(_KeyPressWindowTest):
 
     """CTRL+C copies the view, as "Edit, Copy" does.  GTK 3 gave the
