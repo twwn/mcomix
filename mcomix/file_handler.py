@@ -1719,14 +1719,24 @@ class FileHandler:
 
         The walk moves the file provider on before anything is opened, so
         a book with changes that have not been written is asked about
-        first, and the walk waits for the answer.
+        first, and the walk waits for the answer; where no directory
+        ahead holds a book, nothing is asked, since nothing would close.
         """
         if self.wait_for_opening(self.open_next_directory):
             return True
+        return self._walk_to_directory(+1)
 
+    def _walk_to_directory(self, step: int) -> bool:
+        """open_next_directory() (<step> +1) or open_previous_directory()
+        (-1), once the book is dealt with, and only where a directory
+        that way holds a book."""
         if self._file_provider is None:
             return False
-        return self._once_dealt_with(lambda: self._open_directory_beside(+1))
+        listmode = self._directory_listmode
+        if not self._file_provider.has_directory_beside(
+                step, lambda: bool(self._books_in_directory(listmode))):
+            return False
+        return self._once_dealt_with(lambda: self._open_directory_beside(step))
 
     def _once_dealt_with(self, step: "Callable[[], bool]") -> bool:
         """Run <step> once the open book has been dealt with, and return
@@ -1798,10 +1808,7 @@ class FileHandler:
         open_next_directory() does."""
         if self.wait_for_opening(self.open_previous_directory):
             return True
-
-        if self._file_provider is None:
-            return False
-        return self._once_dealt_with(lambda: self._open_directory_beside(-1))
+        return self._walk_to_directory(-1)
 
     def file_is_available(self, filepath: str | None) -> bool:
         """ Returns True if the file specified by "filepath" is available

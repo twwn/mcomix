@@ -184,6 +184,14 @@ class FileProvider:
         was one, as next_directory() does."""
         return False
 
+    def has_directory_beside(self, step: int,
+                             accept: "Callable[[], bool] | None" = None
+                             ) -> bool:
+        """Whether next_directory() (<step> +1) or previous_directory()
+        (-1) would find a directory <accept> takes, staying where it
+        is."""
+        return False
+
     @staticmethod
     def sort_files(files: list[str]) -> None:
         """Sort <files> in place, the way the sort preferences say.
@@ -355,13 +363,23 @@ class OrderedFileProvider(FileProvider):
 
         return self.__switch_directory(-1, accept)
 
+    def has_directory_beside(self, step: int,
+                             accept: "Callable[[], bool] | None" = None
+                             ) -> bool:
+        """Whether the walk <step> finds a directory <accept> takes;
+        each is listed while <accept> is asked, and the walk then comes
+        back here."""
+        return self.__switch_directory(step, accept, stay=True)
+
     def __switch_directory(self, step: int,
-                           accept: "Callable[[], bool] | None") -> bool:
+                           accept: "Callable[[], bool] | None",
+                           stay: bool = False) -> bool:
         """Move along the shelf in the direction <step> gives, to the
         first directory <accept> takes, and say whether there was one.
 
         Nothing moves and False comes back at either end of the shelf,
-        or where this directory is not on it.
+        or where this directory is not on it; with <stay>, nothing moves
+        either way.
         """
 
         directories = self.__shelf_directories()
@@ -382,6 +400,8 @@ class OrderedFileProvider(FileProvider):
         while 0 <= index < len(directories):
             self.base_dir = directories[index]
             if accept is None or accept():
+                if stay:
+                    self.base_dir = start
                 return True
             index += step
         self.base_dir = start

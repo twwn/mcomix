@@ -107,6 +107,19 @@ class DirectoryWalkTest(MainWindowLaterTest):
         self.assertEqual(archive, self._opened_file())
         self.assertTrue(self.handler.file_loaded)
 
+    def test_with_no_book_ahead_or_behind_nothing_is_asked(self):
+        """The question about unwritten changes says the book will
+        close: where no other book would open, it is not asked."""
+        archive = self._put_archive('a')
+        self._open(archive)
+        with mock.patch.object(self.window.file_actions,
+                               'before_closing') as before_closing:
+            self.assertFalse(self.handler.open_next_directory())
+            self.assertFalse(self.handler.open_previous_directory())
+            self.assertFalse(self.handler.next_archive())
+        before_closing.assert_not_called()
+        self.assertEqual(archive, self._opened_file())
+
     def test_walking_on_past_an_empty_directory_finds_the_next_archive(self):
         archive = self._put_archive('a')
         last = self._put_archive('c')
