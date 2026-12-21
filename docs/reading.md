@@ -20,7 +20,8 @@ The menu bar and toolbar are at the top, page thumbnails on the left, the page i
 - "Hide all", in the same menu, the I key or CTRL+M, puts them all away at once; the same again brings back each bar whose own item is ticked.
   - With the menubar, toolbar and statusbar each unticked and no thumbnails shown, it ticks those three instead.
   - Over the library's covers, where I is search text, CTRL+M does it.
-  - Choosing a bar while they are away shows it and ends "Hide all".
+  - Meanwhile each bar's item keeps its own tick, so the menu shows which bars come back.
+  - Choosing a bar while they are away changes its tick and ends "Hide all".
 - The window's title names the book, then the page: "Book.cbz – 12 / 200", ending in "– Slideshow" while one runs.
 - "View → Page information" (Tab) lays the file's name, its number among the folder's books and the pages on screen over the page for a moment, in fullscreen too.
 

@@ -529,12 +529,12 @@ class MainWindow(Gtk.Window):
 
         Note: the widget visibility itself is left unchanged."""
         preferences.set_by_name(preference, toggleaction.get_active())
-        if preference != 'hide all' and toggleaction.get_active() \
-                and self._hides_all():
+        if preference != 'hide all' and self._hides_all():
             # A bar chosen while Hide all has them all put away: that
             # ends Hide all, rather than the item being greyed with
             # nothing to say why (over the library's covers, where the
-            # I key is search text, nothing else undid it).
+            # I key is search text, nothing else undid it).  The bars
+            # come back as their ticks say, the one chosen with them.
             if self.is_fullscreen():
                 self._hiding_in_fullscreen = False
             else:
@@ -581,13 +581,14 @@ class MainWindow(Gtk.Window):
         return bool(visible)
 
     def update_bar_ticks(self) -> None:
-        """Tick each bar's item as the bar is on screen: none while Hide
-        all has them put away, where choosing one shows it and ends Hide
-        all (_update_toggle_preference())."""
-        hidden = self._hides_all()
+        """Tick each bar's item as its own preference says, while Hide
+        all has the bars put away too: the ticks say which come back
+        when it ends.  Unticked then, the menu could not tell, and a
+        bar chosen, which ends Hide all, brought back the others with
+        it (_update_toggle_preference())."""
         for preference, action, widget_list in self._toggle_list:
             self.actiongroup.get_action(action).show_active(
-                not hidden and bool(preferences.by_name(preference)))
+                bool(preferences.by_name(preference)))
 
     def _update_toggles_visibility(self, *only: str) -> None:
         """Update each "toggle" widget visibility, or only that of the

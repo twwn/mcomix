@@ -727,16 +727,16 @@ class MainWindowTest(MComixTest):
         """Hidden by "hide all", a bar's own item was greyed until "hide
         all" was turned off again; over the library's covers, where the
         I key is search text and no menu offered Hide all, nothing did.
-        Each item stays usable, unticked while the bars are put away,
-        and choosing one shows its bar and ends Hide all."""
+        Each item stays usable, ticked as its own preference says while
+        the bars are put away, and choosing one shows its bar and ends
+        Hide all."""
         prefs['show menubar'] = False
         prefs['show toolbar'] = True
         prefs['show statusbar'] = False
         hide_all = self.window.actiongroup.get_action('hide_all')
         hide_all.set_active(True)
         self._pump()
-        self.assertEqual({name: False for name in self._TOGGLES},
-                         self._toggles_ticked())
+        self.assertEqual(self._bar_preferences(), self._toggles_ticked())
         for name in self._TOGGLES:
             self.assertTrue(
                 self.window.actiongroup.get_action(name).get_sensitive(),
@@ -749,6 +749,30 @@ class MainWindowTest(MComixTest):
         self.assertTrue(self.window.menubar.get_visible())
         self.assertTrue(self.window.toolbar.get_visible())
         self.assertFalse(self.window.statusbar.get_visible())
+        self.assertEqual(self._bar_preferences(), self._toggles_ticked())
+
+    def test_the_ticks_say_which_bars_come_back(self):
+        """While Hide all had the bars put away, every bar's item was
+        unticked, and ending it, by choosing one bar too, brought back
+        others the menu had not shown.  Each keeps its own tick, and a
+        ticked bar chosen then is left out of those that come back."""
+        prefs['show menubar'] = True
+        prefs['show toolbar'] = True
+        prefs['show statusbar'] = True
+        hide_all = self.window.actiongroup.get_action('hide_all')
+        hide_all.set_active(True)
+        self._pump()
+        ticked = self._toggles_ticked()
+        self.assertTrue(ticked['menubar'] and ticked['toolbar']
+                        and ticked['statusbar'])
+        self.assertFalse(self.window.toolbar.get_visible())
+        self.window.actiongroup.get_action('toolbar').activate()
+        self._pump()
+        self.assertFalse(hide_all.get_active())
+        self.assertFalse(prefs['show toolbar'])
+        self.assertFalse(self.window.toolbar.get_visible())
+        self.assertTrue(self.window.menubar.get_visible())
+        self.assertTrue(self.window.statusbar.get_visible())
         self.assertEqual(self._bar_preferences(), self._toggles_ticked())
 
     def test_a_right_click_on_a_bar_offers_the_bars(self):
@@ -804,7 +828,7 @@ class MainWindowTest(MComixTest):
     def test_a_bar_chosen_in_fullscreen_ends_hide_all_there(self):
         prefs['hide all in fullscreen'] = True
         prefs['hide all'] = False
-        prefs['show statusbar'] = True
+        prefs['show statusbar'] = False
         hide_all = self.window.actiongroup.get_action('hide_all')
         with unittest.mock.patch.object(type(self.window), 'is_fullscreen',
                                         return_value=True):
@@ -847,7 +871,7 @@ class MainWindowTest(MComixTest):
         # The next fullscreen starts as the preference says.
         self._state_changes_to(True)
         self.assertTrue(hide_all.get_active())
-        self.assertEqual({name: False for name in self._TOGGLES},
+        self.assertEqual(self._bar_preferences(),
                          self._toggles_ticked())
         self._state_changes_to(False)
 
@@ -856,7 +880,9 @@ class MainWindowTest(MComixTest):
         with unittest.mock.patch.object(self.window, 'draw_image') as drawn:
             self._state_changes_to(True)
         self.assertTrue(self.window.was_fullscreen)
-        self.assertEqual({name: False for name in self._TOGGLES},
+        self.assertTrue(
+            self.window.actiongroup.get_action('hide_all').get_active())
+        self.assertEqual(self._bar_preferences(),
                          self._toggles_ticked())
         drawn.assert_called_once_with()
         drawn = self._draws_on_going_back(restored=False)
