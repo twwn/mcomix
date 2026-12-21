@@ -1010,12 +1010,17 @@ class MainUI:
         <name>, if it has one."""
         return self._accelerators.get(name)
 
+    #: The menu items whose binding has another name: the page menu's
+    #: Leave fullscreen does what Escape, exit_fullscreen, does.
+    _BOUND_AS = {'leave_fullscreen': 'exit_fullscreen'}
+
     def menu_key(self, item: str) -> str | None:
         """The key the menu item <item> shows.  An item of the
         right-click menu, X_popup, does to the page or book the menu was
         opened over what the binding X does to the one on screen, so it
         shows X's key: the Page submenu showed none, F2 and Ctrl+Shift+S
         included."""
+        item = self._BOUND_AS.get(item, item)
         return (self._accelerators.get(item)
                 or self._accelerators.get(item.removesuffix('_popup')))
 
@@ -1062,6 +1067,8 @@ class MainUI:
         # The tool buttons name their keys as the menus do.
         for name, button in self._tool_buttons.items():
             button.set_tooltip_text(self.tool_tip(name))
+        self._window.leave_fullscreen_button.widget.set_tooltip_text(
+            self.tool_tip('exit_fullscreen'))
         # A middle click on a recent file or a bookmark opens it in an
         # MComix of its own, and a menu model says nothing about which
         # button reached an item.  A new model is a new set of popovers

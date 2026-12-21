@@ -1942,6 +1942,20 @@ class MainWindowTest(MComixTest):
         self.assertEqual('2024-05-02, 12:00:00 \u00b7 2024-05-01, 12:00:00',
                          self.window._modified_status(True))
 
+    def test_the_ways_out_of_fullscreen_name_their_key(self):
+        """The page menu's Leave fullscreen and the corner button showed
+        no key, though Escape does the same: the binding is named
+        exit_fullscreen, the item leave_fullscreen."""
+        ui = self.window.uimanager
+        ui.build_menus()
+        key = ui.accelerator('exit_fullscreen')
+        self.assertTrue(key)
+        self.assertEqual(key, ui.menu_key('leave_fullscreen'))
+        self.assertEqual(ui.tool_tip('exit_fullscreen'),
+                         self.window.leave_fullscreen_button.widget
+                         .get_tooltip_text())
+        self.assertIn('(', ui.tool_tip('exit_fullscreen'))
+
     def test_moving_the_mouse_in_fullscreen_offers_the_way_out(self):
         """The menu bar and the tool bar are hidden there, and the
         right-click menu was the only way out for a reader holding only
