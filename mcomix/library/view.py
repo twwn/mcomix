@@ -64,7 +64,10 @@ MESSAGE_SECONDS = 5
 #: archive editor (page_panel.COVERED_GREYS), and what acts on the book
 #: out of sight - its Properties and comments, Rename archive, Open
 #: with, Open containing folder and Free up space - whose like the
-#: covers' menu has for the books selected.
+#: covers' menu has for the books selected.  The File menu leaves Free
+#: up space out while it is disabled (MainUI._HIDDEN_WHILE_DISABLED),
+#: as for a book none of its commands applies to: its entries leave
+#: themselves out the same way, and greyed it would open empty.
 _MID_READ_GREYS = page_panel.COVERED_GREYS | frozenset((
     'properties', 'comments', 'rename_book', 'menu_open_with',
     'menu_open_with_popup', 'open_containing_folder',

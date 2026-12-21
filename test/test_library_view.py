@@ -18,6 +18,7 @@ from .test_key_press import _Controller, bindings_recorded
 from mcomix import bookmark_backend
 from mcomix import constants
 from mcomix import keybindings
+from mcomix import ui
 from mcomix.library import backend
 from mcomix.library import backend_types
 from mcomix.library import book_area
@@ -463,6 +464,28 @@ class LibraryViewTest(_ViewWindowTest):
         self.window.leave_library()
         pump()
         self.assertTrue(thumbnails.get_sensitive())
+
+    def test_free_up_space_is_left_out_over_it(self):
+        """docs/library.md called "Free up space" greyed over the
+        library with the rest of what acts on the book out of sight;
+        the File menu leaves it out while it is disabled, as for a book
+        none of its commands applies to, since its entries leave
+        themselves out the same way and it would open empty."""
+        self._window()
+        free_space = self.window.actiongroup.get_action('menu_free_space')
+        self.window.filehandler.open_file(self.books[0])
+        self.assertTrue(wait_for(lambda: self.window.filehandler.file_loaded))
+        self.assertTrue(free_space.get_sensitive())
+        self.window.show_library()
+        pump()
+        self.assertTrue(self._shown())
+        self.assertFalse(free_space.get_sensitive())
+        for name in ('menu_free_space', 'store_webp', 'shrink_pages',
+                     'repack_book'):
+            self.assertIn(name, ui.MainUI._HIDDEN_WHILE_DISABLED)
+        self.window.leave_library()
+        pump()
+        self.assertTrue(free_space.get_sensitive())
 
     def test_show_sidebar_shows_the_key_that_toggles_it(self):
         self._window()

@@ -76,7 +76,8 @@ class EditPanel(page_panel.PagePanel):
     #: What waits while the editor has the pages' place: what acts on
     #: the page out of sight (page_panel.COVERED_GREYS), zooming it, and
     #: what renames or rewrites the archive under the editor's unsaved
-    #: changes - Rename archive and Free up space.  Their keys wait too
+    #: changes - Rename archive and Free up space, which the File menu
+    #: leaves out while disabled.  Their keys wait too
     #: (waits below).  What is about the book being edited stays: its
     #: Properties and comments, Open with, Open containing folder, and
     #: Save, which writes the editor's changes.  So does the window's

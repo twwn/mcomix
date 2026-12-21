@@ -125,6 +125,7 @@ Command | Offered for
 "Repack as ZIP…" | Any archive of files, a RAR or 7z too, which becomes a .cbz
 
 - None is offered for a book opened with a password or split into volumes.
+- A command not offered is left out of the menu, and the whole submenu where none is. It is left out too while the library or the archive editor has the pages' place.
 - The three can be done in one go, through the ticks in their questions, as in the library.
 - Changes to the book's pages not yet written are offered to be saved first.
 - The book is then opened again at the page being read.
