@@ -10,7 +10,7 @@ import weakref
 from gi.repository import Gdk, Gio, GLib, Gtk
 
 from . import (MainWindowLaterTest, collect_garbage, descendants,
-               get_testfile_path, hold_open, key_typed, menu_keys, pump, visible_prompts,
+               get_testfile_path, hold_open, key_typed, keys_typing, menu_keys, pump, visible_prompts,
                wait_for,
                wait_frames)
 from . import test_messages
@@ -838,11 +838,11 @@ class CoverKeysTest(_ViewWindowTest):
                        Gdk.KEY_Page_Up, Gdk.KEY_Page_Down, Gdk.KEY_Return,
                        Gdk.KEY_KP_Enter, Gdk.KEY_space, Gdk.KEY_KP_Down):
             with self.subTest(key=Gdk.keyval_name(keyval)):
-                if self._key(keyval)[1] != keyval:
-                    # Windows' keymap has the keypad's 2 type "2", one of
-                    # the window's own shortcuts, rather than its Down.
-                    self.skipTest('the keymap types %s with this key'
-                                  % Gdk.keyval_name(self._key(keyval)[1]))
+                if not keys_typing(self.window, keyval):
+                    # Windows' keymap has the keypad's 2 type "2", and
+                    # its Enter type Return, never these keys.
+                    self.skipTest('the keymap has no key for %s'
+                                  % Gdk.keyval_name(keyval))
                 self.assertEqual(Gdk.EVENT_PROPAGATE, self._press(keyval))
                 self.assertEqual(
                     Gdk.EVENT_PROPAGATE,

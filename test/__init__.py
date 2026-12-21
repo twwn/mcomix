@@ -655,10 +655,10 @@ def refuse_passwords(test):
     return asked
 
 
-def key_typed(window, keyval, state=Gdk.ModifierType(0)):
-    """The keycode of the key that types <keyval> unshifted on <window>'s
-    display, and the keyval it types with <state> held: what a real key
-    press hands a key controller, out of the X server's own keymap."""
+def keys_typing(window, keyval):
+    """The keys of <window>'s display that type <keyval> unshifted, as
+    Gdk.KeymapKey entries; none where its keymap has no such key, as
+    Windows' has none for the keypad's Enter or Down."""
     display = window.get_display()
     found, keys = display.map_keyval(keyval)
     # The keymap may list keys that never type <keyval>: on Windows the
@@ -669,7 +669,15 @@ def key_typed(window, keyval, state=Gdk.ModifierType(0)):
         return any((entry.group, entry.level) == (key.group, key.level)
                    and typed == keyval
                    for entry, typed in zip(entries, keyvals))
-    keys = [key for key in keys if found and types_it(key)]
+    return [key for key in keys if found and types_it(key)]
+
+
+def key_typed(window, keyval, state=Gdk.ModifierType(0)):
+    """The keycode of the key that types <keyval> unshifted on <window>'s
+    display, and the keyval it types with <state> held: what a real key
+    press hands a key controller, out of the X server's own keymap."""
+    display = window.get_display()
+    keys = keys_typing(window, keyval)
     if not keys:
         raise AssertionError('the keymap has no key for %r' % keyval)
     key = min(keys, key=lambda key: (key.group, key.level))
