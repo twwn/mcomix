@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -175,8 +175,8 @@ msgstr "Dydis"
 msgid "Re_name file…"
 msgstr "Pervad_inti failą…"
 
-msgid "Remove from archive"
-msgstr "Pašalinti iš archyvo"
+msgid "Re_move files"
+msgstr "_Pašalinti failus"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -206,6 +206,9 @@ msgstr "Į_dėti"
 
 msgid "Import…"
 msgstr "Importuoti…"
+
+msgid "Re_move pages"
+msgstr "Pa_šalinti puslapius"
 
 msgid "Select _all"
 msgstr "_Pažymėti viską"
@@ -239,8 +242,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "_Atšaukti"
 
-msgid "Images"
-msgstr "Vaizdai"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "Puslapiai"
 
 msgid "Comment files"
 msgstr "Komentuoti failus"
@@ -425,15 +429,15 @@ msgid "_Cancel"
 msgstr "Atšau_kti"
 
 #, python-format
+msgid "Saved as %s"
+msgstr "Įrašyta kaip %s"
+
+#, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Nepavyko išsaugoti archyvo %(archivefile)s: %(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "Atverta knyga išlaiko savo pakeitimus."
-
-#, python-format
-msgid "Saved as %s"
-msgstr "Įrašyta kaip %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -1754,6 +1758,9 @@ msgid ""
 msgstr ""
 "Kiek mastelio klavišų, CTRL su pelės ratuku ar suspaudimo pirštais žingsnių "
 "padvigubina puslapių dydį. Daugiau žingsnių – mažesni žingsniai."
+
+msgid "Images"
+msgstr "Vaizdai"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -3825,6 +3832,9 @@ msgstr "Įt_raukti"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Ieškoti naujų _knygų pirmą kartą parodžius biblioteką"
+
+#~ msgid "Remove from archive"
+#~ msgstr "Pašalinti iš archyvo"
 
 #~ msgid "The new archive could not be saved!"
 #~ msgstr "Naujo archyvo išsaugoti nepavyko!"

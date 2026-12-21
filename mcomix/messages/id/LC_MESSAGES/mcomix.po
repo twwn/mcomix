@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -202,11 +202,8 @@ msgstr "Ukuran"
 msgid "Re_name file…"
 msgstr "_Ganti nama berkas…"
 
-#
-# File: src/edit.py, line: 168
-# File: src/edit.py, line: 285
-msgid "Remove from archive"
-msgstr "Hapus dari arsip"
+msgid "Re_move files"
+msgstr "_Hapus berkas"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -238,6 +235,9 @@ msgstr "Tem_pel"
 # File: src/edit.py, line: 36
 msgid "Import…"
 msgstr "Impor…"
+
+msgid "Re_move pages"
+msgstr "_Hapus halaman"
 
 msgid "Select _all"
 msgstr "Pilih Semu_a"
@@ -271,10 +271,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "_Tak jadi"
 
-#
-# File: src/edit.py, line: 50
-msgid "Images"
-msgstr "Citra"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "Halaman"
 
 #
 # File: src/comment.py, line: 16
@@ -480,6 +479,10 @@ msgstr ""
 msgid "_Cancel"
 msgstr "Ba_tal"
 
+#, python-format
+msgid "Saved as %s"
+msgstr "Disimpan sebagai %s"
+
 #
 # File: src/library.py, line: 271
 #, python-format
@@ -488,10 +491,6 @@ msgstr "! Tidak dapat menyimpan arsip %(archivefile)s: %(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "Buku yang terbuka tetap menyimpan perubahannya."
-
-#, python-format
-msgid "Saved as %s"
-msgstr "Disimpan sebagai %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -2013,6 +2012,11 @@ msgstr ""
 "Berapa langkah tombol zoom, CTRL dengan roda tetikus, atau cubitan yang "
 "menggandakan ukuran halaman. Makin banyak langkah, makin kecil tiap "
 "langkahnya."
+
+#
+# File: src/edit.py, line: 50
+msgid "Images"
+msgstr "Citra"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -4244,6 +4248,12 @@ msgstr "_Sertakan"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
+
+#
+# File: src/edit.py, line: 168
+# File: src/edit.py, line: 285
+#~ msgid "Remove from archive"
+#~ msgstr "Hapus dari arsip"
 
 #
 # File: src/edit.py, line: 99

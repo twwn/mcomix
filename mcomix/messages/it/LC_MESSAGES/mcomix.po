@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2013-04-26 18:00+0100\n"
 "Last-Translator: Giovanni Scafora <giovanni@archlinux.org>\n"
 "Language-Team: Arch Linux Italian Team <giovanni@archlinux.org>\n"
@@ -177,8 +177,8 @@ msgstr "Dimensione"
 msgid "Re_name file…"
 msgstr "Cam_bia nome file…"
 
-msgid "Remove from archive"
-msgstr "Rimuovi dall'archivio"
+msgid "Re_move files"
+msgstr "Rimuovi _file"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -208,6 +208,9 @@ msgstr "_Incolla"
 
 msgid "Import…"
 msgstr "Importa…"
+
+msgid "Re_move pages"
+msgstr "Rimuovi _pagine"
 
 msgid "Select _all"
 msgstr "_Seleziona tutto"
@@ -241,8 +244,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "_Annulla"
 
-msgid "Images"
-msgstr "Immagini"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "Pagine"
 
 msgid "Comment files"
 msgstr "File di commento"
@@ -425,15 +429,15 @@ msgid "_Cancel"
 msgstr "A_nnulla"
 
 #, python-format
+msgid "Saved as %s"
+msgstr "Salvato come %s"
+
+#, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Impossibile salvare l'archivio %(archivefile)s: %(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "Il libro aperto conserva le sue modifiche."
-
-#, python-format
-msgid "Saved as %s"
-msgstr "Salvato come %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -1773,6 +1777,9 @@ msgid ""
 msgstr ""
 "Quanti passi dei tasti di zoom, di CTRL con la rotella del mouse o di un "
 "pizzico raddoppiano la dimensione delle pagine. Più passi sono più piccoli."
+
+msgid "Images"
+msgstr "Immagini"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -3839,6 +3846,9 @@ msgstr "_Includi"
 msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Cerca _nuovi libri quando la libreria viene mostrata per la prima volta"
+
+#~ msgid "Remove from archive"
+#~ msgstr "Rimuovi dall'archivio"
 
 #~ msgid "The new archive could not be saved!"
 #~ msgstr "Il nuovo archivio non può essere salvato!"

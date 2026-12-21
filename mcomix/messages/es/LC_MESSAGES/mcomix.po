@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix.HEAD\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2012-09-06 18:00+0100\n"
 "Last-Translator: Carlos Feliu <carlos.feliu.holguera@gmail.com>\n"
 "Language-Team: Spanish <traductores@es.gnome.org>\n"
@@ -210,11 +210,8 @@ msgstr "Tamaño"
 msgid "Re_name file…"
 msgstr "Renombrar arc_hivo…"
 
-#
-# File: src/edit.py, line: 168
-# File: src/edit.py, line: 285
-msgid "Remove from archive"
-msgstr "Quitar del archivador"
+msgid "Re_move files"
+msgstr "_Quitar archivos"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -246,6 +243,9 @@ msgstr "_Pegar"
 # File: src/edit.py, line: 36
 msgid "Import…"
 msgstr "Importar…"
+
+msgid "Re_move pages"
+msgstr "_Quitar páginas"
 
 msgid "Select _all"
 msgstr "Seleccionar _todo"
@@ -279,10 +279,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "_Deshacer"
 
-#
-# File: src/edit.py, line: 50
-msgid "Images"
-msgstr "Imágenes"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "Páginas"
 
 #
 # File: src/comment.py, line: 16
@@ -490,6 +489,10 @@ msgstr ""
 msgid "_Cancel"
 msgstr "Ca_ncelar"
 
+#, python-format
+msgid "Saved as %s"
+msgstr "Guardado como %s"
+
 #
 # File: src/library.py, line: 271
 #, python-format
@@ -498,10 +501,6 @@ msgstr "! No se pudo guardar el archivador %(archivefile)s: %(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "El libro abierto conserva sus cambios."
-
-#, python-format
-msgid "Saved as %s"
-msgstr "Guardado como %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -2018,6 +2017,11 @@ msgid ""
 msgstr ""
 "Cuántos pasos de las teclas de zoom, de CTRL con la rueda del ratón o de un "
 "pellizco duplican el tamaño de las páginas. Más pasos son más pequeños."
+
+#
+# File: src/edit.py, line: 50
+msgid "Images"
+msgstr "Imágenes"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -4296,6 +4300,12 @@ msgstr "_Incluir"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Buscar libros nuevos la primera vez que se muestra la biblioteca"
+
+#
+# File: src/edit.py, line: 168
+# File: src/edit.py, line: 285
+#~ msgid "Remove from archive"
+#~ msgstr "Quitar del archivador"
 
 #
 # File: src/edit.py, line: 99

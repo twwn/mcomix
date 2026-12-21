@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix zh_TW\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2013-07-05 21:37+0800\n"
 "Last-Translator: Wayne Su <mstarmstar@hotmail.com>\n"
 "Language-Team: \n"
@@ -173,8 +173,8 @@ msgstr "大小"
 msgid "Re_name file…"
 msgstr "重新命名檔案(_N)…"
 
-msgid "Remove from archive"
-msgstr "從壓縮檔移除"
+msgid "Re_move files"
+msgstr "移除檔案(_M)"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -204,6 +204,9 @@ msgstr "貼上(_P)"
 
 msgid "Import…"
 msgstr "匯入…"
+
+msgid "Re_move pages"
+msgstr "移除頁面(_M)"
 
 msgid "Select _all"
 msgstr "全選(_A)"
@@ -237,8 +240,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "復原(_U)"
 
-msgid "Images"
-msgstr "圖片"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "頁面"
 
 msgid "Comment files"
 msgstr "註解檔"
@@ -405,15 +409,15 @@ msgid "_Cancel"
 msgstr "取消(_C)"
 
 #, python-format
+msgid "Saved as %s"
+msgstr "已另存為 %s"
+
+#, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "！ 無法儲存壓縮檔 %(archivefile)s：%(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "開啟的書仍保留其變更。"
-
-#, python-format
-msgid "Saved as %s"
-msgstr "已另存為 %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -1677,6 +1681,9 @@ msgid ""
 msgstr ""
 "縮放鍵、CTRL 加滑鼠滾輪或雙指捏合需要多少步才能使頁面大小加倍。步數越多，每步"
 "越小。"
+
+msgid "Images"
+msgstr "圖片"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -3618,6 +3625,9 @@ msgstr "納入(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次顯示書庫時尋找新書(_L)"
+
+#~ msgid "Remove from archive"
+#~ msgstr "從壓縮檔移除"
 
 #~ msgid "The new archive could not be saved!"
 #~ msgstr "無法儲存新壓縮檔！"

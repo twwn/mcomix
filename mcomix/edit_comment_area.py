@@ -105,7 +105,7 @@ class _CommentArea(Gtk.Box, widgets.Releasable):
         removal.append_item(edit_menus.item(
             window, _('Re_name file…'), 'commentarea.rename', 'rename_page'))
         removal.append_item(edit_menus.item(
-            window, _('Remove from archive'), 'commentarea.remove', 'delete'))
+            window, _('Re_move files'), 'commentarea.remove', 'delete'))
         model = Gio.Menu()
         model.append_section(None, removal)
         model.append_section(None, edit_menus.history(window))

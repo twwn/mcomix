@@ -202,7 +202,9 @@ class _ImageArea(Gtk.ScrolledWindow, widgets.Releasable):
                 # mnemonic would have to be free beside Paste's in every
                 # language, and none is.
                 (_('Import…'), 'editor.import', None, None),
-                (_('Remove from archive'), 'imagearea.remove', 'delete', None),
+                # Named for what it takes out, as Copy pages is: a folder
+                # book is no archive, and the item had no access key.
+                (_('Re_move pages'), 'imagearea.remove', 'delete', None),
                 (_('Select _all'), 'imagearea.select-all', None,
                  edit_menus.SELECT_ALL_KEY)):
             pages.append_item(edit_menus.item(window, label, action, key_of,

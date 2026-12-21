@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -180,8 +180,8 @@ msgstr "大小"
 msgid "Re_name file…"
 msgstr "重命名文件(_N)…"
 
-msgid "Remove from archive"
-msgstr "从文件包中删除"
+msgid "Re_move files"
+msgstr "移除文件(_M)"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -213,6 +213,9 @@ msgstr "粘贴(_P)"
 # File: src/edit.py, line: 36
 msgid "Import…"
 msgstr "导入…"
+
+msgid "Re_move pages"
+msgstr "移除页面(_M)"
 
 msgid "Select _all"
 msgstr "全选(_A)"
@@ -246,8 +249,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "撤消(_U)"
 
-msgid "Images"
-msgstr "图像文件"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "页面"
 
 msgid "Comment files"
 msgstr "注释文件"
@@ -413,6 +417,10 @@ msgstr ""
 msgid "_Cancel"
 msgstr "取消(_C)"
 
+#, python-format
+msgid "Saved as %s"
+msgstr "已另存为 %s"
+
 #
 # File: src/library.py, line: 271
 #, python-format
@@ -421,10 +429,6 @@ msgstr "! 无法保存文件包 %(archivefile)s：%(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "打开的书仍保留其更改。"
-
-#, python-format
-msgid "Saved as %s"
-msgstr "已另存为 %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -1692,6 +1696,9 @@ msgid ""
 msgstr ""
 "缩放键、CTRL 加鼠标滚轮或双指捏合需要多少步才能使页面大小翻倍。步数越多，每步"
 "越小。"
+
+msgid "Images"
+msgstr "图像文件"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -3631,6 +3638,9 @@ msgstr "包含(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "首次显示收藏库时查找新书(_L)"
+
+#~ msgid "Remove from archive"
+#~ msgstr "从文件包中删除"
 
 #~ msgid "The new archive could not be saved!"
 #~ msgstr "无法保存新的文件包！"

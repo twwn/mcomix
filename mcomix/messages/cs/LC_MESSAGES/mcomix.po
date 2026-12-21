@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -203,11 +203,8 @@ msgstr "Velikost"
 msgid "Re_name file…"
 msgstr "Př_ejmenovat soubor…"
 
-#
-# File: src/edit.py, line: 168
-# File: src/edit.py, line: 285
-msgid "Remove from archive"
-msgstr "Odstranit z archivu"
+msgid "Re_move files"
+msgstr "Odebrat _soubory"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -239,6 +236,9 @@ msgstr "V_ložit"
 # File: src/edit.py, line: 36
 msgid "Import…"
 msgstr "Importovat…"
+
+msgid "Re_move pages"
+msgstr "Odebrat _stránky"
 
 msgid "Select _all"
 msgstr "V_ybrat vše"
@@ -272,10 +272,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "_Zpět"
 
-#
-# File: src/edit.py, line: 50
-msgid "Images"
-msgstr "Obrázky"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "Stránky"
 
 #
 # File: src/comment.py, line: 16
@@ -482,6 +481,10 @@ msgstr ""
 msgid "_Cancel"
 msgstr "_Zrušit"
 
+#, python-format
+msgid "Saved as %s"
+msgstr "Uloženo jako %s"
+
 #
 # File: src/library.py, line: 271
 #, python-format
@@ -490,10 +493,6 @@ msgstr "! Nepodařilo se uložit archiv %(archivefile)s: %(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "Otevřená kniha si změny ponechává."
-
-#, python-format
-msgid "Saved as %s"
-msgstr "Uloženo jako %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -2016,6 +2015,11 @@ msgid ""
 msgstr ""
 "Kolik kroků kláves přiblížení, CTRL s kolečkem myši nebo sevření prsty "
 "zdvojnásobí velikost stránek. Více kroků znamená menší kroky."
+
+#
+# File: src/edit.py, line: 50
+msgid "Images"
+msgstr "Obrázky"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -4304,6 +4308,12 @@ msgstr "_Zahrnout"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
+
+#
+# File: src/edit.py, line: 168
+# File: src/edit.py, line: 285
+#~ msgid "Remove from archive"
+#~ msgstr "Odstranit z archivu"
 
 #
 # File: src/edit.py, line: 99

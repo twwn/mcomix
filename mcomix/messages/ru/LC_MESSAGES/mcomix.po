@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2016-01-10 18:09+0200\n"
 "Last-Translator: Ulyanich Michael <ulianich_mihail@ukr.net>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -211,11 +211,8 @@ msgstr "Размер"
 msgid "Re_name file…"
 msgstr "Переименовать _файл…"
 
-#
-# File: src/edit.py, line: 168
-# File: src/edit.py, line: 285
-msgid "Remove from archive"
-msgstr "Удалить из архива"
+msgid "Re_move files"
+msgstr "_Убрать файлы"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -247,6 +244,9 @@ msgstr "_Вставить"
 # File: src/edit.py, line: 36
 msgid "Import…"
 msgstr "Импортировать…"
+
+msgid "Re_move pages"
+msgstr "_Убрать страницы"
 
 msgid "Select _all"
 msgstr "Выделить вс_ё"
@@ -280,10 +280,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "_Отменить"
 
-#
-# File: src/edit.py, line: 50
-msgid "Images"
-msgstr "Изображения"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "Страницы"
 
 # File: src/comment.py, line: 16
 # File: src/preferences.py, line: 288
@@ -496,6 +495,13 @@ msgid "_Cancel"
 msgstr "О_тменить"
 
 #
+# File: src/library.py, line: 832
+# File: src/properties.py, line: 113
+#, python-format
+msgid "Saved as %s"
+msgstr "Сохранено как %s"
+
+#
 # File: src/library.py, line: 271
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -503,13 +509,6 @@ msgstr "! Не удалось сохранить архив %(archivefile)s: %(e
 
 msgid "The open book keeps its changes."
 msgstr "Открытая книга сохраняет свои изменения."
-
-#
-# File: src/library.py, line: 832
-# File: src/properties.py, line: 113
-#, python-format
-msgid "Saved as %s"
-msgstr "Сохранено как %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -2048,6 +2047,11 @@ msgid ""
 msgstr ""
 "Сколько шагов клавиш масштаба, CTRL с колёсиком мыши или щипка удваивают "
 "размер страниц. Чем больше шагов, тем они мельче."
+
+#
+# File: src/edit.py, line: 50
+msgid "Images"
+msgstr "Изображения"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -4375,6 +4379,12 @@ msgstr "_Включить"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Находить новые книги при первом показе библиотеки"
+
+#
+# File: src/edit.py, line: 168
+# File: src/edit.py, line: 285
+#~ msgid "Remove from archive"
+#~ msgstr "Удалить из архива"
 
 #
 # File: src/edit.py, line: 99

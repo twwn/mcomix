@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.93\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2015-04-05 08:54+0100\n"
 "Last-Translator: Benoit Pierre <benoit.pierre@gmail.com>\n"
 "Language-Team: \n"
@@ -173,8 +173,8 @@ msgstr "Taille"
 msgid "Re_name file…"
 msgstr "Reno_mmer le fichier…"
 
-msgid "Remove from archive"
-msgstr "Effacer de l'archive"
+msgid "Re_move files"
+msgstr "Retirer _les fichiers"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -204,6 +204,9 @@ msgstr "C_oller"
 
 msgid "Import…"
 msgstr "Importer…"
+
+msgid "Re_move pages"
+msgstr "Retirer _les pages"
 
 msgid "Select _all"
 msgstr "_Tout sélectionner"
@@ -237,8 +240,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "Ann_uler"
 
-msgid "Images"
-msgstr "Images"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "Pages"
 
 msgid "Comment files"
 msgstr "Fichiers de commentaires"
@@ -423,15 +427,15 @@ msgid "_Cancel"
 msgstr "_Annuler"
 
 #, python-format
+msgid "Saved as %s"
+msgstr "Enregistré sous %s"
+
+#, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Impossible d'enregistrer l'archive %(archivefile)s : %(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "Le livre ouvert conserve ses modifications."
-
-#, python-format
-msgid "Saved as %s"
-msgstr "Enregistré sous %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -1781,6 +1785,9 @@ msgstr ""
 "Combien de pas des touches de zoom, de CTRL avec la molette de la souris ou "
 "d'un pincement doublent la taille des pages. Plus il y a de pas, plus ils "
 "sont petits."
+
+msgid "Images"
+msgstr "Images"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -3862,6 +3869,9 @@ msgstr "_Inclure"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Chercher les nouveaux livres au premier affichage de la bibliothèque"
+
+#~ msgid "Remove from archive"
+#~ msgstr "Effacer de l'archive"
 
 #~ msgid "The new archive could not be saved!"
 #~ msgstr "Impossible d'enregistrer la nouvelle archive !"

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2009-01-25 22:33+0100\n"
 "Last-Translator: Carles Escrig i Royo <simkin@ono.com>\n"
 "Language-Team: CA <gentoo@softcatala.net>\n"
@@ -202,11 +202,8 @@ msgstr "Mida"
 msgid "Re_name file…"
 msgstr "Rea_nomena el fitxer…"
 
-#
-# File: src/edit.py, line: 168
-# File: src/edit.py, line: 285
-msgid "Remove from archive"
-msgstr "Suprimeix del fitxer"
+msgid "Re_move files"
+msgstr "Treu _els fitxers"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -238,6 +235,9 @@ msgstr "_Enganxa"
 # File: src/edit.py, line: 36
 msgid "Import…"
 msgstr "Importa…"
+
+msgid "Re_move pages"
+msgstr "Treu _les pàgines"
 
 msgid "Select _all"
 msgstr "Seleccion_a-ho tot"
@@ -271,10 +271,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "_Desfés"
 
-#
-# File: src/edit.py, line: 50
-msgid "Images"
-msgstr "Imatges"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "Pàgines"
 
 #
 # File: src/comment.py, line: 16
@@ -478,6 +477,10 @@ msgstr ""
 msgid "_Cancel"
 msgstr "_Cancel·la"
 
+#, python-format
+msgid "Saved as %s"
+msgstr "Desat com a %s"
+
 #
 # File: src/library.py, line: 271
 #, python-format
@@ -486,10 +489,6 @@ msgstr "! No s'ha pogut desar l'arxiu %(archivefile)s: %(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "El llibre obert conserva els canvis."
-
-#, python-format
-msgid "Saved as %s"
-msgstr "Desat com a %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -2016,6 +2015,11 @@ msgid ""
 msgstr ""
 "Quants passos de les tecles de zoom, de CTRL i la roda del ratolí o d'un "
 "pessic dupliquen la mida de les pàgines. Com més passos, més petits són."
+
+#
+# File: src/edit.py, line: 50
+msgid "Images"
+msgstr "Imatges"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -4301,6 +4305,12 @@ msgstr "_Inclou"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Cerca _nous llibres la primera vegada que es mostri la biblioteca"
+
+#
+# File: src/edit.py, line: 168
+# File: src/edit.py, line: 285
+#~ msgid "Remove from archive"
+#~ msgstr "Suprimeix del fitxer"
 
 #
 # File: src/edit.py, line: 99

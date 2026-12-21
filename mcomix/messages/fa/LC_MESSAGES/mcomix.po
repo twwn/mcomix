@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 3.6.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2008-05-21 12:40+0330\n"
 "Last-Translator: Meelad Zakaria <meelad@farsiweb.info>\n"
 "Language-Team: Persian \n"
@@ -194,11 +194,8 @@ msgstr "اندازه"
 msgid "Re_name file…"
 msgstr "ت_غییر نام پرونده…"
 
-#
-# File: src/edit.py, line: 168
-# File: src/edit.py, line: 285
-msgid "Remove from archive"
-msgstr "برداشتن از بایگانی"
+msgid "Re_move files"
+msgstr "_حذف پرونده‌ها"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -228,6 +225,9 @@ msgstr "_چسباندن"
 
 msgid "Import…"
 msgstr "درون‌ریزی…"
+
+msgid "Re_move pages"
+msgstr "_حذف صفحه‌ها"
 
 msgid "Select _all"
 msgstr "انتخاب _همه"
@@ -261,10 +261,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "_واگرد"
 
-#
-# File: src/edit.py, line: 50
-msgid "Images"
-msgstr "تصاویر"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "صفحه‌ها"
 
 #
 msgid "Comment files"
@@ -463,6 +462,10 @@ msgstr ""
 msgid "_Cancel"
 msgstr "_انصراف"
 
+#, python-format
+msgid "Saved as %s"
+msgstr "ذخیره شد به نام %s"
+
 #
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -470,10 +473,6 @@ msgstr "! ذخیرهٔ بایگانی %(archivefile)s ممکن نشد: %(error)s
 
 msgid "The open book keeps its changes."
 msgstr "کتاب باز تغییراتش را نگه می‌دارد."
-
-#, python-format
-msgid "Saved as %s"
-msgstr "ذخیره شد به نام %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -1939,6 +1938,11 @@ msgid ""
 msgstr ""
 "چند گام از کلیدهای بزرگ‌نمایی، CTRL با چرخ موشواره یا نیشگون، اندازهٔ صفحه‌ها "
 "را دو برابر می‌کند. گام‌های بیشتر کوچک‌ترند."
+
+#
+# File: src/edit.py, line: 50
+msgid "Images"
+msgstr "تصاویر"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -4171,6 +4175,12 @@ msgstr "شامل _کردن"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_جستجوی کتاب‌های تازه هنگام نخستین نمایش کتاب‌خانه"
+
+#
+# File: src/edit.py, line: 168
+# File: src/edit.py, line: 285
+#~ msgid "Remove from archive"
+#~ msgstr "برداشتن از بایگانی"
 
 #
 # File: src/edit.py, line: 99

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -197,11 +197,8 @@ msgstr "Μέγεθος"
 msgid "Re_name file…"
 msgstr "Μετονομασ_ία αρχείου…"
 
-#
-# File: src/edit.py, line: 168
-# File: src/edit.py, line: 285
-msgid "Remove from archive"
-msgstr "Αφαίρεση από το αρχείο"
+msgid "Re_move files"
+msgstr "_Αφαίρεση αρχείων"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -231,6 +228,9 @@ msgstr "_Επικόλληση"
 
 msgid "Import…"
 msgstr "Εισαγωγή…"
+
+msgid "Re_move pages"
+msgstr "Αφαίρεση _σελίδων"
 
 msgid "Select _all"
 msgstr "Επιλογή ό_λων"
@@ -264,10 +264,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "Α_ναίρεση"
 
-#
-# File: src/edit.py, line: 50
-msgid "Images"
-msgstr "Εικόνες"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "Σελίδες"
 
 #
 msgid "Comment files"
@@ -469,6 +468,10 @@ msgstr ""
 msgid "_Cancel"
 msgstr "_Ακύρωση"
 
+#, python-format
+msgid "Saved as %s"
+msgstr "Αποθηκεύτηκε ως %s"
+
 #
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -476,10 +479,6 @@ msgstr "! Δεν ήταν δυνατή η αποθήκευση του αρχεί
 
 msgid "The open book keeps its changes."
 msgstr "Το ανοιχτό βιβλίο διατηρεί τις αλλαγές του."
-
-#, python-format
-msgid "Saved as %s"
-msgstr "Αποθηκεύτηκε ως %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -1973,6 +1972,11 @@ msgstr ""
 "Πόσα βήματα των πλήκτρων μεγέθυνσης, του CTRL με τον τροχό του ποντικιού ή "
 "μιας κίνησης τσιμπήματος διπλασιάζουν το μέγεθος των σελίδων. Περισσότερα "
 "βήματα είναι μικρότερα."
+
+#
+# File: src/edit.py, line: 50
+msgid "Images"
+msgstr "Εικόνες"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -4263,6 +4267,12 @@ msgstr "Συ_μπερίληψη"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
+
+#
+# File: src/edit.py, line: 168
+# File: src/edit.py, line: 285
+#~ msgid "Remove from archive"
+#~ msgstr "Αφαίρεση από το αρχείο"
 
 #
 # File: src/edit.py, line: 99

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2024-01-21 19:55+0100\n"
 "Last-Translator: Moritz Brunner <oddegamra@gmx.org>\n"
 "Language-Team: \n"
@@ -180,8 +180,8 @@ msgstr "Größe"
 msgid "Re_name file…"
 msgstr "_Datei umbenennen…"
 
-msgid "Remove from archive"
-msgstr "Aus Archiv entfernen"
+msgid "Re_move files"
+msgstr "Dateien _entfernen"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -211,6 +211,9 @@ msgstr "E_infügen"
 
 msgid "Import…"
 msgstr "Importieren…"
+
+msgid "Re_move pages"
+msgstr "Seiten _entfernen"
 
 msgid "Select _all"
 msgstr "A_lles markieren"
@@ -244,8 +247,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "_Rückgängig"
 
-msgid "Images"
-msgstr "Bilder"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "Seiten"
 
 msgid "Comment files"
 msgstr "Kommentare"
@@ -431,15 +435,15 @@ msgid "_Cancel"
 msgstr "_Abbrechen"
 
 #, python-format
+msgid "Saved as %s"
+msgstr "Gespeichert als %s"
+
+#, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Konnte das Archiv %(archivefile)s nicht speichern: %(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "Das geöffnete Buch behält seine Änderungen."
-
-#, python-format
-msgid "Saved as %s"
-msgstr "Gespeichert als %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -1783,6 +1787,9 @@ msgstr ""
 "Wie viele Schritte der Zoomtasten, von STRG mit dem Mausrad oder einer "
 "Fingergeste die Seiten auf doppelte Größe bringen. Mehr Schritte sind "
 "kleiner."
+
+msgid "Images"
+msgstr "Bilder"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -3867,6 +3874,9 @@ msgstr "Ein_beziehen"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Neue Bücher suchen, wenn die Bibliothek zum ersten Mal angezeigt wird"
+
+#~ msgid "Remove from archive"
+#~ msgstr "Aus Archiv entfernen"
 
 #~ msgid "The new archive could not be saved!"
 #~ msgstr "Das neue Archiv konnte nicht gespeichert werden!"

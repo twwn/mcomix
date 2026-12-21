@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2009-05-04 23:52+0300\n"
 "Last-Translator: Oleksandr Zaiats <ai@eth0.net.ua>\n"
 "Language-Team: \n"
@@ -172,8 +172,8 @@ msgstr "Розмір"
 msgid "Re_name file…"
 msgstr "Перей_менувати файл…"
 
-msgid "Remove from archive"
-msgstr "Видалити з архіву"
+msgid "Re_move files"
+msgstr "_Прибрати файли"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -203,6 +203,9 @@ msgstr "Вст_авити"
 
 msgid "Import…"
 msgstr "Імпортувати…"
+
+msgid "Re_move pages"
+msgstr "_Прибрати сторінки"
 
 msgid "Select _all"
 msgstr "Виді_лити все"
@@ -236,8 +239,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "_Скасувати"
 
-msgid "Images"
-msgstr "Зображення"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "Сторінки"
 
 msgid "Comment files"
 msgstr "Файли коментарів"
@@ -421,15 +425,15 @@ msgid "_Cancel"
 msgstr "_Скасувати"
 
 #, python-format
+msgid "Saved as %s"
+msgstr "Збережено як %s"
+
+#, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Не вдалося зберегти архів %(archivefile)s: %(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "Відкрита книга зберігає свої зміни."
-
-#, python-format
-msgid "Saved as %s"
-msgstr "Збережено як %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -1759,6 +1763,9 @@ msgid ""
 msgstr ""
 "Скільки кроків клавіш масштабу, CTRL з коліщатком миші або щипка подвоюють "
 "розмір сторінок. Що більше кроків, то вони дрібніші."
+
+msgid "Images"
+msgstr "Зображення"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -3833,6 +3840,9 @@ msgstr "_Урахувати"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Знаходити нові книжки при першому показі бібліотеки"
+
+#~ msgid "Remove from archive"
+#~ msgstr "Видалити з архіву"
 
 #~ msgid "The new archive could not be saved!"
 #~ msgstr "Не можу зберегти новий архів!"

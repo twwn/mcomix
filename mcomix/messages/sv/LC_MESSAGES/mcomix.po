@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 0.90.4\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2018-02-24 08:43+0100\n"
 "Last-Translator: Jonatan Nyberg <jonatan@autistici.org>\n"
 "Language-Team: Swedish <LL@li.org>\n"
@@ -208,11 +208,8 @@ msgstr "Storlek"
 msgid "Re_name file…"
 msgstr "Dö_p om filen…"
 
-#
-# File: src/edit.py, line: 168
-# File: src/edit.py, line: 285
-msgid "Remove from archive"
-msgstr "Ta bort från arkiv"
+msgid "Re_move files"
+msgstr "_Ta bort filer"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -244,6 +241,9 @@ msgstr "Klistra _in"
 # File: src/edit.py, line: 36
 msgid "Import…"
 msgstr "Importera…"
+
+msgid "Re_move pages"
+msgstr "_Ta bort sidor"
 
 msgid "Select _all"
 msgstr "Markera _allt"
@@ -277,10 +277,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "Å_ngra"
 
-#
-# File: src/edit.py, line: 50
-msgid "Images"
-msgstr "Bilder"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "Sidor"
 
 #
 # File: src/comment.py, line: 16
@@ -488,6 +487,13 @@ msgid "_Cancel"
 msgstr "_Avbryt"
 
 #
+# File: src/library.py, line: 832
+# File: src/properties.py, line: 113
+#, python-format
+msgid "Saved as %s"
+msgstr "Sparad som %s"
+
+#
 # File: src/library.py, line: 271
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -495,13 +501,6 @@ msgstr "! Kunde inte spara arkivet %(archivefile)s: %(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "Den öppna boken behåller sina ändringar."
-
-#
-# File: src/library.py, line: 832
-# File: src/properties.py, line: 113
-#, python-format
-msgid "Saved as %s"
-msgstr "Sparad som %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -2024,6 +2023,11 @@ msgid ""
 msgstr ""
 "Hur många steg med zoomtangenterna, med CTRL och mushjulet eller med en "
 "nypning som fördubblar sidornas storlek. Fler steg är mindre."
+
+#
+# File: src/edit.py, line: 50
+msgid "Images"
+msgstr "Bilder"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -4306,6 +4310,12 @@ msgstr "_Inkludera"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hitta nya böcker första gången biblioteket visas"
+
+#
+# File: src/edit.py, line: 168
+# File: src/edit.py, line: 285
+#~ msgid "Remove from archive"
+#~ msgstr "Ta bort från arkiv"
 
 #
 # File: src/edit.py, line: 99

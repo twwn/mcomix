@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2009-02-02 14:19+0100\n"
 "Last-Translator: Dariusz Jakoniuk <pipaceliny@gmail.com>\n"
 "Language-Team: \n"
@@ -205,11 +205,8 @@ msgstr "Rozmiar"
 msgid "Re_name file…"
 msgstr "Z_mień nazwę pliku…"
 
-#
-# File: src/edit.py, line: 168
-# File: src/edit.py, line: 285
-msgid "Remove from archive"
-msgstr "Usuń z archiwum"
+msgid "Re_move files"
+msgstr "_Usuń pliki"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -241,6 +238,9 @@ msgstr "Wk_lej"
 # File: src/edit.py, line: 36
 msgid "Import…"
 msgstr "Importuj…"
+
+msgid "Re_move pages"
+msgstr "_Usuń strony"
 
 msgid "Select _all"
 msgstr "Z_aznacz wszystko"
@@ -274,10 +274,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "_Cofnij"
 
-#
-# File: src/edit.py, line: 50
-msgid "Images"
-msgstr "Obrazki"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "Strony"
 
 #
 # File: src/comment.py, line: 16
@@ -489,6 +488,10 @@ msgstr ""
 msgid "_Cancel"
 msgstr "_Anuluj"
 
+#, python-format
+msgid "Saved as %s"
+msgstr "Zapisano jako %s"
+
 #
 # File: src/library.py, line: 271
 #, python-format
@@ -497,10 +500,6 @@ msgstr "! Nie udało się zapisać archiwum %(archivefile)s: %(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "Otwarta książka zachowuje swoje zmiany."
-
-#, python-format
-msgid "Saved as %s"
-msgstr "Zapisano jako %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -2032,6 +2031,11 @@ msgid ""
 msgstr ""
 "Ile kroków klawiszy powiększenia, CTRL z kółkiem myszy lub gestu szczypania "
 "podwaja rozmiar stron. Więcej kroków oznacza mniejsze kroki."
+
+#
+# File: src/edit.py, line: 50
+msgid "Images"
+msgstr "Obrazki"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -4344,6 +4348,12 @@ msgstr "_Włącz"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "Szukaj _nowych książek przy pierwszym wyświetleniu biblioteki"
+
+#
+# File: src/edit.py, line: 168
+# File: src/edit.py, line: 285
+#~ msgid "Remove from archive"
+#~ msgstr "Usuń z archiwum"
 
 #
 # File: src/edit.py, line: 99

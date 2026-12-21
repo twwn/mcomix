@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.00-SVN\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2012-08-16 13:10+0900\n"
 "Last-Translator: Toshiharu Kudoh <toshi.kd2@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -174,8 +174,8 @@ msgstr "サイズ"
 msgid "Re_name file…"
 msgstr "ファイルの名前を変更(_N)…"
 
-msgid "Remove from archive"
-msgstr "アーカイブファイルから削除"
+msgid "Re_move files"
+msgstr "ファイルを削除(_M)"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -205,6 +205,9 @@ msgstr "貼り付け(_P)"
 
 msgid "Import…"
 msgstr "インポート…"
+
+msgid "Re_move pages"
+msgstr "ページを削除(_M)"
 
 msgid "Select _all"
 msgstr "すべて選択(_A)"
@@ -238,8 +241,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "元に戻す(_U)"
 
-msgid "Images"
-msgstr "画像"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "ページ"
 
 msgid "Comment files"
 msgstr "コメントファイル"
@@ -410,15 +414,15 @@ msgid "_Cancel"
 msgstr "キャンセル(_C)"
 
 #, python-format
+msgid "Saved as %s"
+msgstr "%s として保存しました"
+
+#, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! アーカイブファイル %(archivefile)s を保存できませんでした: %(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "開いている本の変更はそのまま残ります。"
-
-#, python-format
-msgid "Saved as %s"
-msgstr "%s として保存しました"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -1729,6 +1733,9 @@ msgid ""
 msgstr ""
 "ズームキー、CTRL とマウスホイール、ピンチ操作の何段でページのサイズが 2 倍に"
 "なるか。段数が多いほど 1 段は小さくなります。"
+
+msgid "Images"
+msgstr "画像"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -3731,6 +3738,9 @@ msgstr "含める(_I)"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "ライブラリーを初めて表示したとき新しい本を探す(_L)"
+
+#~ msgid "Remove from archive"
+#~ msgstr "アーカイブファイルから削除"
 
 #~ msgid "The new archive could not be saved!"
 #~ msgstr "新しいアーカイブファイルが保存できませんでした!"

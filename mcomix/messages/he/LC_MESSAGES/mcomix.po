@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -176,8 +176,8 @@ msgstr "גודל"
 msgid "Re_name file…"
 msgstr "_שינוי שם קובץ…"
 
-msgid "Remove from archive"
-msgstr "הסר מן ארכיון"
+msgid "Re_move files"
+msgstr "_הסרת קבצים"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -207,6 +207,9 @@ msgstr "ה_דבקה"
 
 msgid "Import…"
 msgstr "ייבוא…"
+
+msgid "Re_move pages"
+msgstr "_הסרת עמודים"
 
 msgid "Select _all"
 msgstr "בחירת ה_כול"
@@ -240,8 +243,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "_ביטול"
 
-msgid "Images"
-msgstr "תמונות"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "עמודים"
 
 msgid "Comment files"
 msgstr "קבצי הערות"
@@ -413,15 +417,15 @@ msgid "_Cancel"
 msgstr "בי_טול"
 
 #, python-format
+msgid "Saved as %s"
+msgstr "נשמר בשם %s"
+
+#, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! לא ניתן היה לשמור את הארכיון %(archivefile)s: %(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "הספר הפתוח שומר על השינויים שלו."
-
-#, python-format
-msgid "Saved as %s"
-msgstr "נשמר בשם %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -1733,6 +1737,9 @@ msgid ""
 msgstr ""
 "כמה צעדים של מקשי הזום, של CTRL עם גלגלת העכבר או של צביטה מכפילים את גודל "
 "העמודים. יותר צעדים הם קטנים יותר."
+
+msgid "Images"
+msgstr "תמונות"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -3760,6 +3767,9 @@ msgstr "_כלול"
 
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
+
+#~ msgid "Remove from archive"
+#~ msgstr "הסר מן ארכיון"
 
 # מאחר ונרשם שמירה (saved) בנטיה לעבר, יש הכרח לציין את המילה "היה" (לשמור) בהתאמה
 #~ msgid "The new archive could not be saved!"

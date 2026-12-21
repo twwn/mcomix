@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 01:37+0100\n"
+"POT-Creation-Date: 2026-12-21 01:42+0100\n"
 "PO-Revision-Date: 2006-10-15 21:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -193,11 +193,8 @@ msgstr "Grootte"
 msgid "Re_name file…"
 msgstr "Bestand _hernoemen…"
 
-#
-# File: src/edit.py, line: 168
-# File: src/edit.py, line: 285
-msgid "Remove from archive"
-msgstr "Uit archief verwijderen"
+msgid "Re_move files"
+msgstr "Bestanden _verwijderen"
 
 #, python-format
 msgid "Another file in the archive is called \"%s\" already."
@@ -227,6 +224,9 @@ msgstr "_Plakken"
 
 msgid "Import…"
 msgstr "Importeren…"
+
+msgid "Re_move pages"
+msgstr "Pagina's _verwijderen"
 
 msgid "Select _all"
 msgstr "_Alles selecteren"
@@ -260,10 +260,9 @@ msgctxt "archive editor"
 msgid "_Undo"
 msgstr "_Ongedaan maken"
 
-#
-# File: src/edit.py, line: 50
-msgid "Images"
-msgstr "Afbeeldingen"
+msgctxt "archive editor"
+msgid "Pages"
+msgstr "Pagina's"
 
 #
 msgid "Comment files"
@@ -464,6 +463,10 @@ msgstr ""
 msgid "_Cancel"
 msgstr "A_nnuleren"
 
+#, python-format
+msgid "Saved as %s"
+msgstr "Opgeslagen als %s"
+
 #
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
@@ -471,10 +474,6 @@ msgstr "! Kon archief %(archivefile)s niet opslaan: %(error)s"
 
 msgid "The open book keeps its changes."
 msgstr "Het geopende boek behoudt zijn wijzigingen."
-
-#, python-format
-msgid "Saved as %s"
-msgstr "Opgeslagen als %s"
 
 #, python-format
 msgid "Could not show the folder: %s"
@@ -1970,6 +1969,11 @@ msgid ""
 msgstr ""
 "Hoeveel stappen van de zoomtoetsen, van CTRL met het muiswiel of van een "
 "knijpgebaar de pagina's twee keer zo groot maken. Meer stappen zijn kleiner."
+
+#
+# File: src/edit.py, line: 50
+msgid "Images"
+msgstr "Afbeeldingen"
 
 msgid ""
 "Automatically rotate images when an orientation is specified in the image "
@@ -4249,6 +4253,12 @@ msgstr "Op_nemen"
 msgid "_Look for new books when the library is first shown"
 msgstr ""
 "Nieuwe _boeken zoeken wanneer de bibliotheek voor het eerst wordt getoond"
+
+#
+# File: src/edit.py, line: 168
+# File: src/edit.py, line: 285
+#~ msgid "Remove from archive"
+#~ msgstr "Uit archief verwijderen"
 
 #
 # File: src/edit.py, line: 99

@@ -176,7 +176,9 @@ class EditPanel(page_panel.PagePanel):
 
         notebook = Gtk.Notebook()
         widgets.set_border(notebook, 6)
-        notebook.append_page(self._image_area, Gtk.Label(label=_('Images')))
+        # What the reader calls them everywhere else.
+        notebook.append_page(self._image_area, Gtk.Label(
+            label=pgettext('archive editor', 'Pages')))
         notebook.append_page(self._comment_area, Gtk.Label(label=_('Comment files')))
         notebook.set_action_widget(self._import_button, Gtk.PackType.START)
         notebook.set_action_widget(ends, Gtk.PackType.END)
