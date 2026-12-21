@@ -1013,9 +1013,11 @@ class FileActions:
         is closed, when another is opened over it and when MComix
         quits - and the close waits for the answer.
 
-        The archive editor is asked about first, and is the one
-        question on the way out that can stop the close: what it holds
-        cannot be written from anywhere else once the book has gone.
+        Changes no archive can take (edits_pending()) are asked about
+        first, and that is the one question on the way out that can stop
+        the close: they cannot be written from anywhere else once the
+        book has gone.  A writeable book's changes are offered to be
+        written after it (_write_before_closing()).
 
         Both offers are made once for a set of changes: the answer
         stands for the whole of the close that follows it, which

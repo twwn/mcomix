@@ -2275,7 +2275,7 @@ class MainWindow(Gtk.Window):
         """Fit pages by width, by height, to the window, or not at all.
 
         Called with no action to put the zoom back to what the
-        preference says, which a change to the sizes Fit to size fits
+        preference says, which a change to the sizes Fit size mode fits
         to wants; any zooming the reader had done by hand is dropped
         either way.
         """

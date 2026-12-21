@@ -76,7 +76,8 @@ class EditPanel(page_panel.PagePanel):
 
     """The archive editor's lists and the work done on them: reordering
     images, removing and adding images or comment files, and saving the
-    result as a ZIP archive.
+    result, in the format the preference 'save archive format' names
+    or as a ZIP through Save as.
 
     The window builds one, the first time the editor opens, and keeps it:
     opened() and closed() follow each showing, and forget_book() lets go

@@ -853,8 +853,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         for item in redraw:
             self._covers.redraw_item(item)
         self._look_for_files(items)
-        # Nothing is selected in a collection just shown, and the info
-        # box speaks for the books on show.
+        # Nothing is selected in a collection just shown, and the
+        # library's line in the status bar speaks for the books on show.
         self._library.update_info(
             self._covers.get_selected_positions())
         # The page over an empty place says why, by the collection and
