@@ -1327,11 +1327,6 @@ class ThumbnailGridView(widgets.Selecting, Gtk.GridView, _ThumbnailViewBase,
             return cell.position
         return self.model.get_n_items()
 
-    def insert_item(self, position: int, item: ThumbnailItem) -> None:
-        """Add one entry at <position>, or at the end past it."""
-        self._updates_stopped = False
-        self.store.insert(min(position, self.store.get_n_items()), item)
-
     def _move_dragged(self, source: int, destination: int) -> bool:
         """Move what was dragged from <source> onto <destination>: every
         entry selected, where the one dragged is among them, or that

@@ -283,12 +283,6 @@ class ThumbnailGridViewTest(MComixTest):
         self.view._files_drop(None, files, 2.0, 399.0)
         self.assertEqual(len(self.NAMES), dropped[-1][1])
 
-    def test_an_entry_can_be_put_in_before_another(self):
-        self.view.insert_item(1, thumbnail_list.ThumbnailItem('new'))
-        self.view.insert_item(99, thumbnail_list.ThumbnailItem('last'))
-        self.assertEqual(['one', 'new', 'two', 'three', 'four', 'five',
-                          'last'], self._order())
-
     def test_a_cell_says_where_it_sits_now_not_where_it_was_bound(self):
         """GTK does not bind a cell again for entries removed before it,
         so a position remembered from the last bind was as many places
