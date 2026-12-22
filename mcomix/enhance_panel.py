@@ -71,6 +71,9 @@ class EnhancePanel(page_panel.PagePanel):
         #: and the top of the pages, kept as asked for while the pages
         #: are too small for it; None leaves it in its corner.
         self._place: tuple[float, float] | None = None
+        #: The page the histogram was last counted on, and that page cut
+        #: down for it.
+        self._small: tuple[GdkPixbuf.Pixbuf, GdkPixbuf.Pixbuf] | None = None
         #: The distances the card stood at as a drag began.
         self._dragged_from = (0, 0)
         #: Where the title row stood in the window as a drag began.
@@ -237,6 +240,7 @@ class EnhancePanel(page_panel.PagePanel):
         self._window.page_changed -= self._on_page_change
         self._enhancer.signal_update -= self._follow_enhancer
         self._window.page_area.disconnect(self._resized)
+        self._small = None
 
     def take_keyboard(self) -> None:
         """Put the keyboard on the first slider, which its arrow keys
@@ -374,11 +378,21 @@ class EnhancePanel(page_panel.PagePanel):
         # a page cut down to the histogram's own width first, since a
         # count of each colour hardly changes with the size and the
         # sliders redraw it as they move.
-        pixbuf = image_tools.fit_in_rectangle(
-            self._window.imagehandler.get_shown_pixbufs(1)[0],
-            self._HISTOGRAM_SOURCE_SIZE, self._HISTOGRAM_SOURCE_SIZE,
-            scaling_quality=GdkPixbuf.InterpType.BILINEAR)
-        self.draw_histogram(self._enhancer.enhanced(pixbuf))
+        self.draw_histogram(self._enhancer.enhanced(self._small_page()))
+
+    def _small_page(self) -> GdkPixbuf.Pixbuf:
+        """The current page as shown, cut down for the histogram.
+
+        Kept while that page is shown: every step of a slider asks for
+        it, and scaling a large page took a third of the step.
+        """
+        page = self._window.imagehandler.get_shown_pixbufs(1)[0]
+        if self._small is None or self._small[0] is not page:
+            self._small = (page, image_tools.fit_in_rectangle(
+                page, self._HISTOGRAM_SOURCE_SIZE,
+                self._HISTOGRAM_SOURCE_SIZE,
+                scaling_quality=GdkPixbuf.InterpType.BILINEAR))
+        return self._small[1]
 
     def _on_page_available(self, page_number: int) -> None:
         current_page_number = self._window.imagehandler.get_current_page()
@@ -394,6 +408,7 @@ class EnhancePanel(page_panel.PagePanel):
 
     def clear_histogram(self) -> None:
         """Clear the histogram in the card."""
+        self._small = None
         self._hist_image.set_paintable(None)
 
     def _change_values(self, *args: object) -> None:

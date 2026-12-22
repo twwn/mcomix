@@ -523,6 +523,30 @@ class EnhancePanelTest(MComixTest):
             pump()
         return drawn
 
+    def test_the_page_is_cut_down_once_for_all_steps_of_a_slider(self):
+        """Each step scaled the whole page down again for the histogram,
+        a third of what the step took on a large page."""
+        panel = self._opened()
+        with mock.patch.object(
+                enhance_panel.image_tools, 'fit_in_rectangle',
+                wraps=image_tools.fit_in_rectangle) as fitted:
+            def cut_down():
+                """Which pages were cut down for the histogram since."""
+                pages = [call.args[0] for call in fitted.call_args_list
+                         if call.args[1:] == (512, 512)]
+                fitted.reset_mock()
+                return pages
+
+            for value in (0.1, 0.2, 0.3):
+                panel._brightness_scale.set_value(value)
+            self.assertEqual([], cut_down())
+            self.window.set_page(2)
+            pump()
+            self.assertEqual(self.window.imagehandler.get_pixbufs(1),
+                             cut_down())
+        self._closed()
+        self.assertIsNone(panel._small, 'a hidden card holds a page')
+
     def test_moving_a_slider_draws_the_page_as_enhanced(self):
         drawn = self._drawn(
             lambda dialog: dialog._invert_color_button.set_active(True))
