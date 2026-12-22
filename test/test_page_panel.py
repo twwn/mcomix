@@ -3,6 +3,8 @@ what one greys and holds back while it is shown, where the keyboard goes,
 and how a panel that takes the pages' place stands to one that leaves
 them in view."""
 
+import unittest.mock
+
 from gi.repository import Gdk, Gtk
 
 from . import MComixTest, descendants, key_typed, pump
@@ -157,6 +159,33 @@ class PagePanelTest(MComixTest):
         self.assertTrue(item.grab_focus())
         pump()
         self.assertIs(item, self.window.get_focus())
+
+    def _put_the_menu_bar_away(self):
+        """Have fullscreen hide the menu bar while it has the keyboard, as
+        View > Fullscreen chosen with the mouse does."""
+        prefs['hide all in fullscreen'] = True
+        self.assertTrue(
+            self._menu_bar_popovers()[0].get_parent().grab_focus())
+        fullscreen = unittest.mock.patch.object(
+            self.window, 'is_fullscreen', return_value=True)
+        fullscreen.start()
+        self.addCleanup(fullscreen.stop)
+        self.window.follow_hiding()
+        self.window.draw_image()
+        pump()
+        self.assertFalse(self.window.menubar.get_visible())
+
+    def test_the_menu_bar_put_away_gives_a_panel_the_keyboard(self):
+        panel = self.window.show_panel(_Covering)
+        pump()
+        self._put_the_menu_bar_away()
+        self.assertIs(panel.button, self.window.get_focus())
+
+    def test_the_menu_bar_put_away_gives_the_pages_the_keyboard(self):
+        """Over the pages the window itself takes the keys, with nothing
+        in it focused."""
+        self._put_the_menu_bar_away()
+        self.assertIsNone(self.window.get_focus())
 
     def test_tab_goes_round_the_panel_and_shows_nothing(self):
         """Tab showed the page information at every press, and the walk
