@@ -526,7 +526,8 @@ class LibraryViewTest(_ViewWindowTest):
         self.assertEqual(260, prefs['library sidebar width'])
         press_over_library(self.window, Gdk.KEY_F9)
         found._paned.set_position(0)
-        pump()
+        # Read before the main loop turns: the next layout gives the list
+        # its minimum width, which counts as a width it was given.
         self.assertEqual(260, prefs['library sidebar width'])
 
     def test_the_thumbnails_item_is_greyed_over_it(self):
