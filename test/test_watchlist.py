@@ -18,6 +18,7 @@ from mcomix import constants
 from mcomix.dialog import Response
 from mcomix.preferences import prefs
 from mcomix.library import backend
+from mcomix.library import view as library_view
 from mcomix.library import watchlist
 
 
@@ -44,6 +45,8 @@ class _StubLibrary(Gtk.Window):
 
     def watch_folders(self):
         self.watches += 1
+
+    write = library_view.LibraryView.write
 
 
 class WatchListDialogTest(MComixTest):

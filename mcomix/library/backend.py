@@ -1219,7 +1219,7 @@ class _LibraryBackend:
         except dbapi2.Error:
             log.error(_('! Could not move book "%s" in the library'),
                       old_folder)
-            return 0
+            raise
         # In the same order, and for the same reason.
         covers = self._covers()
         for path, target in followed:
@@ -1314,11 +1314,12 @@ class _LibraryBackend:
             # row inserts happily; the listeners take a book, not a hole.
             if added is not None:
                 self.book_added_to_collection(added, collection)
-        except dbapi2.DatabaseError:  # E.g. book already in collection.
+        except dbapi2.IntegrityError:  # The book is in the collection.
             pass
         except dbapi2.Error:
             log.error(_('! Could not add book %(book)s to collection %(collection)s'),
                       {"book": book, "collection": collection})
+            raise
 
     def add_collection_to_collection(self, subcollection: int, supercollection: int | None) -> None:
         """Put <subcollection> into <supercollection>, or put

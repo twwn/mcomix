@@ -24,6 +24,7 @@ from mcomix import message_dialog
 from mcomix.library import backend
 from mcomix.library import book_area
 from mcomix.library import collection_area
+from mcomix.library import view as library_view
 from mcomix.preferences import prefs
 
 
@@ -74,6 +75,9 @@ class _Library(Gtk.Window):
 
     def tell_error(self, message):
         self.messages.append(message)
+
+    write = library_view.LibraryView.write
+    write_failed = library_view.LibraryView.write_failed
 
 
 class CollectionAreaTest(MComixTest):

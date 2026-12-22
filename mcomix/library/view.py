@@ -1021,6 +1021,28 @@ class LibraryView(page_panel.PagePanel):
         until it is closed (tell())."""
         self.tell(message, error=True)
 
+    def write(self, change: Callable[[], object]) -> bool:
+        """Run <change>, which writes to the library, as one
+        transaction, and say whether SQLite took it; where it did not,
+        the reader has been told (write_failed())."""
+        try:
+            with self.backend.transaction():
+                change()
+        except sqlite3.Error as error:
+            self.write_failed(error)
+            return False
+        return True
+
+    def write_failed(self, error: sqlite3.Error) -> None:
+        """Say that the library could not be changed.
+
+        A library SQLite may only read - a read-only file, or one on a
+        read-only share - refuses every write, and the error raised in
+        a menu's or a drop's handler showed nowhere but in the log.
+        """
+        log.error('Could not change the library: %s', error)
+        self.tell_error(library_backend.write_failure(error))
+
     def _show_message(self) -> None:
         if not self._showing or self._message is None:
             return
@@ -1154,14 +1176,20 @@ class LibraryView(page_panel.PagePanel):
         with the folders it watches and the covers it keeps, the
         bookmarks, the marks and turns given to pages, and the
         direction a book was set to read in.  The last four need not be
-        of a book the library holds.
+        of a book the library holds, and follow where the library itself
+        cannot be written.
         """
-        moved = self.backend.relocate(old_folder, new_folder)
+        moved = 0
+        try:
+            moved = self.backend.relocate(old_folder, new_folder)
+        except sqlite3.Error as error:
+            self.write_failed(error)
+        else:
+            self.tell(_('Books relocated: %d') % moved)
         bookmark_backend.BookmarksStore.relocate(old_folder, new_folder)
         page_marks.relocate(old_folder, new_folder)
         page_rotations.relocate(old_folder, new_folder)
         reading_directions.relocate(old_folder, new_folder)
-        self.tell(_('Books relocated: %d') % moved)
         if moved:
             GLib.idle_add(self.book_area.display_covers,
                           self.collection_area.get_current_collection())

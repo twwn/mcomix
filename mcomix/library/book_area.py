@@ -45,7 +45,6 @@ from mcomix import sorting
 from mcomix import thumbnail_tools
 from mcomix import webp_books
 from mcomix import webp_dialog
-from mcomix.library import backend as library_backend
 from mcomix.library import backend_types
 from mcomix.library import book_properties
 from mcomix.library import book_check_dialog
@@ -1186,7 +1185,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         counted has no last page to store, and is left as it is."""
         selected = self._selected_items()
         backend = self._library.backend
-        with backend.transaction():
+
+        def mark() -> None:
             for item in selected:
                 book = backend.get_book_by_id(item.uid)
                 if book is None:
@@ -1195,6 +1195,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                     book.set_last_read_page(None)
                 elif book.pages > 0:
                     book.set_last_read_page(book.pages)
+        if not self._library.write(mark):
+            return
         for item in selected:
             self._covers.redraw_item(item)
 
@@ -1560,7 +1562,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                 for item in gone:
                     self._cache.invalidate(item.path)
         except sqlite3.Error as error:
-            self._write_failed(error)
+            self._library.write_failed(error)
             return
 
         coll_name = self._library.backend.get_collection_name(collection)
@@ -1594,7 +1596,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                     self._removing = False
                 self.drop_books(wanted)
         except sqlite3.Error as error:
-            self._write_failed(error)
+            self._library.write_failed(error)
             return
 
         msg = i18n.get_translation().ngettext(
@@ -1602,16 +1604,6 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             'Removed %d books from the library.',
             len(book_ids))
         self._library.tell(msg % len(book_ids))
-
-    def _write_failed(self, error: sqlite3.Error) -> None:
-        """Say that the library could not be changed.
-
-        A library SQLite may only read - a read-only file, or one on a
-        read-only share - refuses every write, and the error raised in
-        a menu's or a drop's handler showed nowhere but in the log.
-        """
-        log.error('Could not change the library: %s', error)
-        self._library.tell_error(library_backend.write_failure(error))
 
     def drop_books(self, book_ids: Collection[int]) -> None:
         """Take the covers of the books with <book_ids>, gone from the
@@ -2180,7 +2172,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                     if move_from is not None:
                         backend.remove_book_from_collection(book, move_from)
         except sqlite3.Error as error:
-            self._write_failed(error)
+            self._library.write_failed(error)
             return
         # The covers on show are those of every collection under this
         # one as well: books moved into one of those are still among
@@ -2403,7 +2395,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
                     if book is not None:
                         backend.add_book_to_collection(book.id, collection)
         except sqlite3.Error as error:
-            self._write_failed(error)
+            self._library.write_failed(error)
             return
         self._library.show_collection(collection)
         self._select_paths(paths)
@@ -2572,7 +2564,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             return False
         if descending:
             placed.reverse()
-        backend.set_collection_order(collection, placed)
+        if not self._library.write(
+                lambda: backend.set_collection_order(collection, placed)):
+            return False
 
         self._place(self._each_item(), collection)
         self.set_sort_order()

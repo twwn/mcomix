@@ -15,7 +15,8 @@ import unittest.mock
 from gi.repository import GdkPixbuf, Gtk
 
 from . import (MainWindowOpenTest, NORMAL_ZIP, children, descendants,
-               file_dialog_standing, prompts_over, pump, visible_prompts)
+               file_dialog_standing, library_refusing_writes, prompts_over,
+               pump, visible_prompts)
 
 from mcomix import constants
 from mcomix import file_handler
@@ -765,6 +766,16 @@ class PreferencesDialogTest(MainWindowOpenTest):
         recent.remove_all.assert_called_once_with()
         self.assertEqual(0, self.window.filehandler.last_read_page.count())
         self.assertFalse(prefs['store recent file info'])
+
+    def test_a_library_that_refuses_to_forget_them_says_so(self):
+        _recent, questions = self._never_store_recent(2)
+        with library_refusing_writes(
+                self.window.filehandler.last_read_page.backend), \
+                unittest.mock.patch.object(self.window.osd, 'show') as shown:
+            questions[0].response(Response.YES)
+            pump()
+        shown.assert_called_once_with(
+            'Could not change the library: its file can only be read.')
 
     def test_keeping_them_forgets_nothing(self):
         recent, questions = self._never_store_recent(2)

@@ -37,6 +37,7 @@ from mcomix import tools
 from mcomix.dialog import Response
 from mcomix.library import backend, backend_types
 from mcomix.library import book_area
+from mcomix.library import view as library_view
 from mcomix.preferences import prefs
 
 
@@ -196,6 +197,9 @@ class _LibraryWindow(Gtk.Window):
 
     def tell_error(self, message):
         self.messages.append(message)
+
+    write = library_view.LibraryView.write
+    write_failed = library_view.LibraryView.write_failed
 
 
 class CoversGroundTest(MComixTest):
@@ -1221,6 +1225,9 @@ class _RecordingLibrary:
 
     def tell_error(self, message):
         self.messages.append(message)
+
+    write = library_view.LibraryView.write
+    write_failed = library_view.LibraryView.write_failed
 
     def get_current_collection(self):
         return 7
@@ -2610,6 +2617,8 @@ class _MarkingLibrary:
         self.backend = backend.LibraryBackend()
         self.update_info = _ControlArea().update_info
         self.collection_area = _CollectionArea()
+
+    write = library_view.LibraryView.write
 
 
 class _OneBookAreaTest(MComixTest):

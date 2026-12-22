@@ -224,8 +224,11 @@ class WatchListDialog(Dialog):
         if collection is None:
             # The collection was removed since the list was filled in.
             return
-        self.library.backend.watchlist.get_watchlist_entry(
-            row.directory).set_collection(collection)
+        entry = self.library.backend.watchlist.get_watchlist_entry(
+            row.directory)
+        if not self.library.write(lambda: entry.set_collection(collection)):
+            self._fill_model()
+            return
         row.collection_id = new_id
 
         self._changed = True
@@ -233,8 +236,11 @@ class WatchListDialog(Dialog):
     def _recursive_changed_cb(self, row: column_list.Row,
                               status: bool) -> None:
         """ Recursive reading was enabled or disabled. """
-        self.library.backend.watchlist.get_watchlist_entry(
-            row.directory).set_recursive(status)
+        entry = self.library.backend.watchlist.get_watchlist_entry(
+            row.directory)
+        if not self.library.write(lambda: entry.set_recursive(status)):
+            self._fill_model()
+            return
         row.recursive = status
 
         self._changed = True
@@ -259,13 +265,13 @@ class WatchListDialog(Dialog):
             return
         directories = [] if chosen is None else [
             cast(Gio.File, folder).get_path() or "" for folder in chosen]
-        added = False
-        for directory in directories:
-            if os.path.isdir(directory):
-                self.library.backend.watchlist.add_directory(directory)
-                added = True
+        directories = [path for path in directories if os.path.isdir(path)]
 
-        if added:
+        def add() -> None:
+            for directory in directories:
+                self.library.backend.watchlist.add_directory(directory)
+
+        if directories and self.library.write(add):
             self._fill_model()
             self._changed = True
             self.library.collection_area.follow_folders()
@@ -277,7 +283,8 @@ class WatchListDialog(Dialog):
             return
         entry = self.library.backend.watchlist.get_watchlist_entry(
             row.directory)
-        entry.remove()
+        if not self.library.write(entry.remove):
+            return
         self._list.remove_row(row)
         self._update_scan_button()
         self.library.collection_area.follow_folders()
@@ -307,12 +314,13 @@ class WatchListDialog(Dialog):
             return
         folders = [] if chosen is None else [
             cast(Gio.File, folder).get_path() or "" for folder in chosen]
-        excluded = False
-        for folder in folders:
-            if os.path.isdir(folder):
+        folders = [path for path in folders if os.path.isdir(path)]
+
+        def leave_out() -> None:
+            for folder in folders:
                 self.library.backend.watchlist.leave_out(folder)
-                excluded = True
-        if excluded:
+
+        if folders and self.library.write(leave_out):
             self._fill_excluded()
             # The folders watched for books arriving change too.
             self._changed = True
@@ -322,7 +330,10 @@ class WatchListDialog(Dialog):
         row = self._excluded.get_selected_row()
         if row is None:
             return
-        self.library.backend.watchlist.put_back(row.directory)
+        if not self.library.write(
+                lambda: self.library.backend.watchlist.put_back(
+                    row.directory)):
+            return
         self._excluded.remove_row(row)
         # Its books are found by the scan the dialog's closing starts.
         self._changed = True

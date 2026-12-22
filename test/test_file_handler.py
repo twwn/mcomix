@@ -1645,7 +1645,7 @@ class AReadOnlyLibraryTest(_RememberingTest):
         with self._refusal_logged() as logged:
             self._open(self.books[1], 1)
         self.assertEqual(self.books[1], self.handler.get_path_to_base())
-        self.assertIn('Could not change the library', logged.output[0])
+        self.assertIn('Could not change the library', logged.output[-1])
 
     def test_from_the_first_page_too(self):
         self.window.set_page(1)
@@ -1660,6 +1660,14 @@ class AReadOnlyLibraryTest(_RememberingTest):
             thread.name for thread in threading.enumerate()
             if thread is not threading.current_thread()
             and not thread.daemon])
+
+    def test_a_cover_not_chosen_says_so(self):
+        with self._refusal_logged(), \
+                mock.patch.object(self.window.osd, 'show') as shown:
+            self.window.change_library_cover(
+                mock.Mock(**{'get_active.return_value': True}))
+        shown.assert_called_once_with(
+            'Could not change the library: its file can only be read.')
 
     def test_a_book_written_again_is_followed_to_the_end(self):
         """After a save, and after a book was moved over another."""

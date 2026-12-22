@@ -23,9 +23,8 @@ from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 from .test_library_view import press_over_library
 from . import (FolderDialogStub, MComixTest, NORMAL_ZIP, children,
                descendants, file_dialog_standing,
-               get_testfile_path, line_art_png, mounted_at, pixel,
-               prompts_over, pump,
-               solid_pixbuf, visible_prompts, wait_for, wait_frames)
+               get_testfile_path, library_refusing_writes, line_art_png,
+               mounted_at, pixel, prompts_over, pump, solid_pixbuf, visible_prompts, wait_for, wait_frames)
 
 from mcomix import archive_packer
 from mcomix import archive_tools
@@ -1686,6 +1685,130 @@ class ReadOnlyLibraryTest(_OneBookTest):
         with self._refused('add_book_to_collection'):
             duplicates_dialog.DuplicatesDialog._collect(stand_in)
         self.assertEqual(self.SAID, status.get_text())
+
+
+class ReadOnlyLibraryCommandsTest(_OneBookTest):
+
+    """Every command that changes the library, SQLite refusing each
+    write.  Most raised out of their handlers and said nothing, and a
+    book put into a collection was not, without even an error."""
+
+    def setUp(self):
+        super().setUp()
+        library = self.dialog.backend
+        self.shelf = library.add_collection('Shelf')
+        self.other = library.add_collection('Other')
+        self.dialog.collection_area.display_collections()
+        self.watched = os.path.join(self.tmp_dir, 'watched')
+        self.left_out = os.path.join(self.watched, 'left out')
+        os.makedirs(self.left_out)
+        library.watchlist.add_directory(self.watched)
+        library.watchlist.leave_out(self.left_out)
+        self.dialog.book_area._covers.select_positions([0])
+
+    def _refused(self, command):
+        """Give <command> with every write refused, and check that the
+        library says so."""
+        self.dialog.tell('')
+        with library_refusing_writes(self.dialog.backend):
+            command()
+            pump()
+            self.assertEqual(ReadOnlyLibraryTest.SAID, self._told())
+
+    def test_books_marked_or_filed(self):
+        area = self.dialog.book_area
+        book = self._item().uid
+        for name, command in (
+                ('marked read', area._mark_read),
+                ('marked unread', area._mark_unread),
+                ('filed', lambda: area.file_books([book], self.shelf, False)),
+        ):
+            with self.subTest(name):
+                self._refused(command)
+
+    def test_a_book_filed_already_is_no_failure(self):
+        area = self.dialog.book_area
+        for _time in range(2):
+            area.file_books([self._item().uid], self.shelf, False)
+        self.assertNotIn('Could not', self._told())
+
+    def test_books_put_in_order(self):
+        library = self.dialog.backend
+        second = os.path.join(self.tmp_dir, 'second.cbz')
+        shutil.copy(NORMAL_ZIP, second)
+        library.add_book(second)
+        books = [library.get_book_by_path(path).id
+                 for path in (self.path, second)]
+        for book in books:
+            library.add_book_to_collection(book, self.shelf)
+        prefs['lib sort key'] = constants.SORT_HAND
+        self.dialog.show_collection(self.shelf)
+        pump()
+        order = library.get_collection_order(self.shelf)
+        self._refused(lambda: self.dialog.book_area._place_books(
+            order[1:], order[0]))
+        self.assertEqual(order, library.get_collection_order(self.shelf))
+
+    def test_collections_removed_or_nested(self):
+        area = self.dialog.collection_area
+        self._refused(lambda: area._removed(self.other))
+        area._list.select_row(area._list.get_row(
+            [row.collection for row in area._list.each_row()].index(
+                self.other)))
+        shelf, = [row for row in area._list.each_row()
+                  if row.collection == self.shelf]
+        with unittest.mock.patch.object(
+                area, '_drop_row_at',
+                return_value=(shelf, area._list.DROP_INTO)):
+            self._refused(lambda: area._drag_data_received(
+                None, '%s:%d' % (constants.LIBRARY_DRAG_COLLECTION,
+                                 self.other), 0, 0))
+        self.assertIsNone(
+            self.dialog.backend.get_supercollection(self.other))
+
+    def test_clean_up_joining_and_relocating(self):
+        area = self.dialog.collection_area
+        gone = os.path.join(self.tmp_dir, 'gone.cbz')
+        shutil.copy(NORMAL_ZIP, gone)
+        self.dialog.backend.add_book(gone)
+        os.remove(gone)
+        books = [self.dialog.backend.get_book_by_path(path).id
+                 for path in (self.path, gone)]
+        self._refused(area._clean_collection)
+        self._refused(lambda: area._join_books([books]))
+        self._refused(lambda: self.dialog.relocate_books(
+            self.tmp_dir, os.path.join(self.tmp_dir, 'elsewhere')))
+
+    def test_watched_folders(self):
+        window = watchlist.WatchListDialog(self.dialog)
+        self.addCleanup(window.destroy)
+        row = window._list.get_row(0)
+        window._list.select_row(row)
+        window._excluded.select_row(window._excluded.get_row(0))
+        chooser = unittest.mock.Mock()
+        chooser.select_multiple_folders_finish.return_value = [
+            Gio.File.new_for_path(self.tmp_dir)]
+        for name, command in (
+                ('collection', lambda: window._collection_chosen(
+                    window._list.get_row(0), 'Shelf')),
+                ('subfolders', lambda: window._recursive_changed_cb(
+                    window._list.get_row(0), True)),
+                ('added', lambda: window._directories_chosen(chooser, None)),
+                ('excluded', lambda: window._exclusions_chosen(
+                    chooser, None)),
+                ('included', lambda: window._include_cb(None))):
+            with self.subTest(name):
+                self._refused(command)
+        window._list.select_row(window._list.get_row(0))
+        self._refused(lambda: window._remove_cb(None))
+        # The lists show what the library still holds.
+        shown = window._list.get_row(0)
+        self.assertEqual((self.watched, -1, False),
+                         (shown.directory, shown.collection_id,
+                          shown.recursive))
+        self.assertEqual([self.left_out], [
+            row.directory for row in window._excluded.each_row()])
+        self.assertFalse(window._changed)
 
 
 class SortKeysKeptTest(_OneBookTest):

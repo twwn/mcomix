@@ -2,6 +2,7 @@
 
 import operator
 import os
+import sqlite3
 import typing
 from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING, Literal
@@ -960,7 +961,10 @@ class _PreferencesDialog(Dialog):
             def responded(response: int) -> None:
                 if response == Response.YES:
                     self._window.uimanager.recent.remove_all()
-                    self._window.filehandler.last_read_page.clear_all()
+                    try:
+                        self._window.filehandler.last_read_page.clear_all()
+                    except sqlite3.Error as error:
+                        self._window.library_refused(error)
 
             dialog.run_async(responded)
 

@@ -1,7 +1,7 @@
 """Joining the books the library holds twice, under two paths to one
 file, as Clean up offers."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING
 
 from gi.repository import Gtk
@@ -18,11 +18,11 @@ if TYPE_CHECKING:
 def offer_to_join(parent: Gtk.Window,
                   backend: "library_backend._LibraryBackend",
                   collection: int | None,
-                  joined: Callable[[int], None]) -> None:
+                  join: Callable[[Sequence[Sequence[int]]], None]) -> None:
     """Where <collection>, or the library where it is None, holds a book
     the library holds twice, under two paths to one file, ask over
-    <parent> to join each into the one stored first
-    (backend.join_books()), and hand <joined> how many left.  Nothing is
+    <parent> to join each into the one stored first, which <join> does,
+    given the groups as backend.join_books() takes them.  Nothing is
     asked where there is none, and nothing done where the dialog is
     cancelled.  Clean up offers it: such pairs are what the library
     kept before it took a link to a book for that book.
@@ -51,7 +51,7 @@ def offer_to_join(parent: Gtk.Window,
 
     def answered(response: int) -> None:
         if response == Response.OK:
-            joined(backend.join_books(groups))
+            join(groups)
 
     dialog.run_async(answered)
 

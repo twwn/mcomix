@@ -12,6 +12,7 @@ the library and filed in the collection they are dropped on.
 """
 
 import os
+import sqlite3
 import weakref
 from gi.repository import Gdk, Gio, GLib, Gtk
 from typing import TYPE_CHECKING
@@ -30,7 +31,7 @@ from mcomix.library import backend as library_backend
 from mcomix.library import join_dialog
 from mcomix.library import relocate_dialog
 
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 if TYPE_CHECKING:
     from mcomix.library.view import LibraryView
 
@@ -368,7 +369,11 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         how many were kept, their folder not there, and redraws the
         covers of the collection on show. """
 
-        removed, kept = self._library.backend.clean_collection(collection)
+        try:
+            removed, kept = self._library.backend.clean_collection(collection)
+        except sqlite3.Error as error:
+            self._library.write_failed(error)
+            return
 
         translation = i18n.get_translation()
         msg = translation.ngettext(
@@ -387,16 +392,22 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         # The covers drawn again by the backend's books_removed(), which
         # every library view on show listens to.
         join_dialog.offer_to_join(self._library.window, self._library.backend,
-                                  collection, self._books_joined)
+                                  collection, self._join_books)
 
     def _redraw_covers(self) -> None:
         """Draw again the covers of the collection on show."""
         collection = self._library.collection_area.get_current_collection()
         GLib.idle_add(self._library.book_area.display_covers, collection)
 
-    def _books_joined(self, joined: int) -> None:
-        """Say over the covers how many books Clean up joined with the
-        book of their file (join_dialog), and draw the covers again."""
+    def _join_books(self, books: Sequence[Sequence[int]]) -> None:
+        """Join each group of <books> Clean up found to be one file
+        (join_dialog), say over the covers how many were, and draw the
+        covers again."""
+        try:
+            joined = self._library.backend.join_books(books)
+        except sqlite3.Error as error:
+            self._library.write_failed(error)
+            return
         self._library.tell(i18n.get_translation().ngettext(
             'Joined %d book with the book of its file.',
             'Joined %d books with the books of their files.',
@@ -445,7 +456,9 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
             _('_Remove'), lambda: self._removed(collection))
 
     def _removed(self, collection: int) -> None:
-        self._library.backend.remove_collection(collection)
+        if not self._library.write(
+                lambda: self._library.backend.remove_collection(collection)):
+            return
         prefs['last library collection'] = constants.COLLECTION_ALL
         self.display_collections()
 
@@ -600,8 +613,10 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
             if pos != self._list.DROP_INTO:
                 dest_collection = self._library.backend.get_supercollection(
                     dest_collection)
-            self._library.backend.add_collection_to_collection(
-                src_collection, dest_collection)
+            if not self._library.write(
+                    lambda: self._library.backend.add_collection_to_collection(
+                        src_collection, dest_collection)):
+                return False
             self.display_collections()
         elif kind == constants.LIBRARY_DRAG_BOOKS:
             # All of them found before any is removed: removing them one

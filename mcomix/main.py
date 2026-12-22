@@ -3,6 +3,7 @@
 import math
 import os
 import random
+import sqlite3
 import threading
 import time
 import weakref
@@ -3089,8 +3090,17 @@ class MainWindow(Gtk.Window):
         chosen = self._popup_book_page()
         if chosen is not None:
             path, member = chosen
-            backend.LibraryBackend().set_chosen_cover(
-                path, member if toggleaction.get_active() else None)
+            try:
+                backend.LibraryBackend().set_chosen_cover(
+                    path, member if toggleaction.get_active() else None)
+            except sqlite3.Error as error:
+                self.library_refused(error)
+
+    def library_refused(self, error: sqlite3.Error) -> None:
+        """Say over the pages that the library could not be changed, for
+        <error>."""
+        log.error('Could not change the library: %s', error)
+        self.osd.show(backend.write_failure(error))
 
     def _popup_book_page(self) -> "tuple[str, str] | None":
         """The archive and the name within it of the page the
