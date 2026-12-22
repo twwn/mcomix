@@ -1,18 +1,20 @@
-"""Adding a batch of books to the library.
+"""Adding a batch of books to the library, a few at a time.
 
-The dialog is the only bulk write in the library that used to run
-outside a transaction, and the connection commits every statement by
-itself, so each of add_book()'s three writes was a journal write and an
-fsync of its own.
+The connection commits every statement by itself, so without a
+transaction each of add_book()'s three writes is a journal write and an
+fsync of its own; with one for the whole batch the database was locked
+while the windows answered.
 """
 
 import os
 import shutil
+import sqlite3
+import unittest.mock
 
-from gi.repository import Gtk
+from gi.repository import GLib, Gtk
 
 from . import (MComixTest, NORMAL_ZIP, copy_rar_set, descendants,
-               get_testfile_path, pump, skip_unless_rar_reads)
+               get_testfile_path, pump, skip_unless_rar_reads, wait_for)
 
 from mcomix import constants
 from mcomix.dialog import Response
@@ -66,13 +68,46 @@ class AddProgressDialogTest(MComixTest):
         backend_module._backend = None
         super().tearDown()
 
-    def _add(self, paths):
-        dialog = add_progress_dialog._AddLibraryProgressDialog(
-            self.library, paths, self.collection)
-        pump()
-        return dialog
+    def _start(self, paths):
+        """Start adding the books at <paths>; what the dialog says of
+        them once it is done goes into self.answers."""
+        self.answers = []
+        return add_progress_dialog._AddLibraryProgressDialog(
+            self.library, paths, self.collection,
+            lambda *answer: self.answers.append(answer))
 
-    def test_the_whole_batch_is_one_transaction(self):
+    def _add(self, paths):
+        self._start(paths)
+        self.assertTrue(wait_for(lambda: self.answers))
+
+    def _one_at_a_time(self):
+        """Have each stretch add one book."""
+        self.enterContext(unittest.mock.patch.multiple(
+            add_progress_dialog, _STRETCH=0, _PAUSE=1))
+
+    def _start_with_the_first(self, paths):
+        """Start adding the books at <paths>, and return in the pause
+        after the first, which outlasts the test."""
+        self._one_at_a_time()
+        self._start(paths)
+        add_progress_dialog._PAUSE = 60000
+        self.assertTrue(wait_for(lambda: self.isolation_levels))
+
+    def _good(self, name):
+        path = os.path.join(self.tmp_dir, name)
+        shutil.copy(NORMAL_ZIP, path)
+        return path
+
+    def test_the_books_of_a_stretch_are_one_transaction(self):
+        self.enterContext(unittest.mock.patch.object(
+            add_progress_dialog, '_STRETCH', 60))
+        statements = []
+        self.backend._con.set_trace_callback(statements.append)
+        self._add([self._good('one.cbz'), self._good('two.cbz')])
+        self.assertEqual(1, sum(statement.startswith('BEGIN')
+                                for statement in statements))
+
+    def test_every_book_is_added_in_a_transaction(self):
         self._add(self.paths)
 
         self.assertEqual(['IMMEDIATE'] * len(self.paths),
@@ -89,11 +124,7 @@ class AddProgressDialogTest(MComixTest):
     def test_the_books_are_committed(self):
         # The transaction has to be closed rather than left open or
         # rolled back, so the books are looked for afterwards.
-        archives = []
-        for name in ('one.cbz', 'two.cbz'):
-            path = os.path.join(self.tmp_dir, name)
-            shutil.copy(NORMAL_ZIP, path)
-            archives.append(path)
+        archives = [self._good('one.cbz'), self._good('two.cbz')]
 
         self._add(archives)
 
@@ -114,8 +145,7 @@ class AddProgressDialogTest(MComixTest):
         damaged = os.path.join(self.tmp_dir, 'damaged.tar')
         with open(damaged, 'wb') as book:
             book.write(data[:len(data) // 2])
-        after = os.path.join(self.tmp_dir, 'after.cbz')
-        shutil.copy(NORMAL_ZIP, after)
+        after = self._good('after.cbz')
 
         self._add([damaged, after])
 
@@ -132,8 +162,8 @@ class AddProgressDialogTest(MComixTest):
         """It followed the books added, so one that could not be added
         held it back: a folder of damaged books, or of a RAR set's later
         volumes, filled it a part of the way and no further."""
-        good = os.path.join(self.tmp_dir, 'good.cbz')
-        shutil.copy(NORMAL_ZIP, good)
+        self._one_at_a_time()
+        good = self._good('good.cbz')
         paths = [self._damaged('bad.cbz'), self._damaged('worse.cbz'), good,
                  self._damaged('worst.cbz')]
         real = self.backend.add_book
@@ -162,10 +192,7 @@ class AddProgressDialogTest(MComixTest):
         return path
 
     def test_the_reader_is_told_which_books_were_not_added(self):
-        good = os.path.join(self.tmp_dir, 'good.cbz')
-        shutil.copy(NORMAL_ZIP, good)
-
-        self._add([self._damaged('bad.cbz'), good])
+        self._add([self._damaged('bad.cbz'), self._good('good.cbz')])
 
         self.assertEqual(
             ['Could not add 1 book to the library: bad.cbz'],
@@ -179,10 +206,7 @@ class AddProgressDialogTest(MComixTest):
             self.library.messages)
 
     def test_books_all_added_leave_the_status_bar_alone(self):
-        good = os.path.join(self.tmp_dir, 'good.cbz')
-        shutil.copy(NORMAL_ZIP, good)
-
-        self._add([good])
+        self._add([self._good('good.cbz')])
 
         self.assertEqual([], self.library.messages)
 
@@ -197,21 +221,54 @@ class AddProgressDialogTest(MComixTest):
         self.assertEqual([], self.library.messages)
 
     def test_stopping_still_says_what_was_not_added(self):
-        real = self.backend.add_book
+        self._one_at_a_time()
         damaged, after = self._damaged('bad.cbz'), self._damaged('after.cbz')
+        dialog = self._start([damaged, after])
+        self.assertTrue(wait_for(lambda: self.isolation_levels))
 
-        def add_book_then_stop(path, collection=None):
-            added = real(path, collection)
-            for window in Gtk.Window.list_toplevels():
-                if isinstance(window,
-                              add_progress_dialog._AddLibraryProgressDialog):
-                    window.response(Response.CLOSE)
-            return added
+        dialog.response(Response.CLOSE)
+        wait_for(lambda: len(self.isolation_levels) > 1, seconds=0.2)
 
-        self.backend.add_book = add_book_then_stop
-
-        self._add([damaged, after])
-
+        self.assertEqual(1, len(self.isolation_levels))
         self.assertEqual(
             ['Could not add 1 book to the library: bad.cbz'],
             self.library.messages)
+        self.assertEqual([(0, [damaged])], self.answers)
+
+    def test_the_database_is_free_between_two_stretches(self):
+        """The whole batch was one transaction, with the main loop run
+        in the middle of it: another MComix waited for the lock."""
+        first = self._good('one.cbz')
+        self._start_with_the_first([first, self._good('two.cbz')])
+        self.assertFalse(self.backend._con.in_transaction)
+        self.assertIsNone(self.backend._con.isolation_level)
+        self.assertIsNotNone(self.backend.get_book_by_path(first))
+
+    def test_closing_a_book_does_not_wait_for_the_batch(self):
+        """FileHandler.close_file() runs the main loop until nothing is
+        due, which is never so while an idle callback is left."""
+        self._start_with_the_first(self.paths)
+        turns = 0
+        context = GLib.MainContext.default()
+        while context.pending() and turns < 4000:
+            context.iteration(False)
+            turns += 1
+        self.assertEqual(1, len(self.isolation_levels))
+
+    def test_a_name_that_is_not_utf8_is_shown_as_far_as_it_reads(self):
+        bad = os.path.join(self.tmp_dir, 'b\udce4d.cbz')
+        dialog = self._start([bad, self._good('good.cbz')])
+        self.assertIn('b\ufffdd.cbz', dialog._path_label.get_text())
+        self.assertTrue(wait_for(lambda: self.answers))
+        self.assertEqual([(1, [bad])], self.answers)
+
+    def test_a_library_that_cannot_be_written_says_so_and_ends(self):
+        error = sqlite3.OperationalError('database or disk is full')
+        error.sqlite_errorcode = sqlite3.SQLITE_FULL
+        with unittest.mock.patch.object(self.backend, 'end_transaction',
+                                        side_effect=error), \
+                self.assertLogs('mcomix', 'ERROR'):
+            self._add(self.paths[:1])
+        self.backend.end_transaction()
+        self.assertEqual('Could not change the library: the disk it is on '
+                         'is full.', self.library.messages[-1])

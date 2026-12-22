@@ -306,12 +306,18 @@ class MainWindowDialogsFreedTest(MComixTest):
         finally:
             self.window.leave_library()
 
+    def _add_a_book(self, library):
+        """Add the ZIP to <library>, and wait until it is in."""
+        over = []
+        library.add_books([NORMAL_ZIP], done=lambda *_: over.append(True))
+        self.assertTrue(wait_for(lambda: over))
+
     def test_the_progress_of_adding_books(self):
         """It closes itself once the books are in, so there is nothing
         to close; only to find it gone afterwards."""
         library = self._open_library()
         try:
-            library.add_books([NORMAL_ZIP])
+            self._add_a_book(library)
             pump()
             gc.collect()
             left = [dialog for dialog in gc.get_objects()
@@ -325,7 +331,7 @@ class MainWindowDialogsFreedTest(MComixTest):
     def test_the_properties_of_a_book_in_the_library(self):
         library = self._open_library()
         try:
-            library.add_books([NORMAL_ZIP])
+            self._add_a_book(library)
             book = library.backend.get_book_by_path(NORMAL_ZIP)
             self.assertFreedOnClose(
                 lambda: book_properties.BookPropertiesDialog(

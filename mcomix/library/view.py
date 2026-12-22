@@ -15,7 +15,7 @@ import functools
 import os
 import sqlite3
 import weakref
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from typing import TYPE_CHECKING
 
 from gi.repository import Gdk, Gio, GLib, GObject, Gtk, Pango
@@ -315,8 +315,12 @@ class LibraryView(page_panel.PagePanel):
         #: What the scans running have found so far, told in one message
         #: once the last of them is over.
         self._scan_report = _ScanReport()
-        #: How many folders' books are being added: adding runs the main
-        #: loop, which can deliver the finish of the scan meanwhile.
+        #: The windows of the batches being added, which close with the
+        #: library.
+        self._adding: set[
+            library_add_progress_dialog._AddLibraryProgressDialog] = set()
+        #: How many folders' books are being added, which can go on after
+        #: the finish of the scan.
         self._scan_adding = 0
         #: Watches the watched folders, once the library has been shown.
         self._watcher = folder_watcher.FolderWatcher(self.scan_for_new_files)
@@ -1111,10 +1115,12 @@ class LibraryView(page_panel.PagePanel):
                 listed=self.book_area.shown_paths() if among_shown else None)
 
     def add_books(self, paths: Sequence[str],
-                  collection: int | None = None) -> tuple[int, list[str]]:
-        """Add the books at <paths> to the library, and file them in
-        <collection>.  Say how many were added, and which of <paths>
-        could not be.
+                  collection: int | None = None,
+                  done: Callable[[int, list[str]], object] | None = None
+                  ) -> None:
+        """Start adding the books at <paths> to the library, and filing
+        them in <collection>.  Once that is over, <done> is called with
+        how many were added, and which of <paths> could not be.
 
         None files them in no collection, and so do the collections a
         book is not filed in by hand: "All books", which holds every
@@ -1124,11 +1130,15 @@ class LibraryView(page_panel.PagePanel):
         """
         if constants.is_built_in(collection):
             collection = None
-        adding = library_add_progress_dialog._AddLibraryProgressDialog(
-            self, paths, collection)
-        if adding.added:
-            self._show_empty_or_covers()
-        return adding.added, adding.not_added
+
+        def over(added: int, not_added: list[str]) -> None:
+            self._adding.discard(dialog)
+            if done is not None:
+                done(added, not_added)
+
+        dialog = library_add_progress_dialog._AddLibraryProgressDialog(
+            self, paths, collection, over)
+        self._adding.add(dialog)
 
     def clean_collection(self, collection: int | None) -> None:
         """Take the books of <collection> whose files have gone out of
@@ -1219,17 +1229,6 @@ class LibraryView(page_panel.PagePanel):
         followed, what was deleted from it removed, what is new added;
         the status bar says what came of it once the scans are over.
         """
-        self._scan_adding += 1
-        try:
-            self._take_found(filelist, watchentry)
-        finally:
-            self._scan_adding -= 1
-        self._report_scan()
-
-    def _take_found(self, filelist: Sequence[str],
-                    watchentry: "backend_types._WatchListEntry") -> None:
-        """The body of _new_files_found(), which tells what it did in
-        the scans' report."""
         report = self._scan_report
         report.folders.append(watchentry.directory)
         try:
@@ -1240,23 +1239,33 @@ class LibraryView(page_panel.PagePanel):
             # what a scan would add could not be added either.
             log.error('Could not change the library: %s', error)
             report.failed = library_backend.write_failure(error)
+            filelist, removed = [], 0
+        report.removed += removed
+        if not filelist:
+            self._report_scan()
             return
-        if filelist:
-            # A watch list entry that has been removed keeps its
-            # directory but no longer names a collection, and one that
-            # files its books in none names the default collection,
-            # whose id is None.
-            collection = watchentry.collection
-            added, not_added = self.add_books(
-                filelist, None if collection is None else collection.id)
-            self.backend.watchlist.refused(not_added)
+        # A watch list entry that has been removed keeps its directory but
+        # no longer names a collection, and one that files its books in
+        # none names the default collection, whose id is None.
+        collection = watchentry.collection
+        self._scan_adding += 1
+        self.add_books(
+            filelist, None if collection is None else collection.id,
+            functools.partial(self._found_added, filelist, watchentry))
+
+    def _found_added(self, filelist: Sequence[str],
+                     watchentry: "backend_types._WatchListEntry",
+                     added: int, not_added: list[str]) -> None:
+        """The books of <filelist>, which a scan found in <watchentry>'s
+        folder, have been added, <added> of them and not <not_added>: say
+        so in the scans' report."""
+        self.backend.watchlist.refused(not_added)
+        report = self._scan_report
+        if added:
             # A book that could not be added is new again at the next
             # scan, and was reported as added at every one of them.
             refused = frozenset(not_added)
             filelist = [path for path in filelist if path not in refused]
-        else:
-            added, not_added = 0, []
-        if added:
             if added == 1:
                 message = _("Added new book '%(bookname)s' "
                             "from folder '%(directory)s'.")
@@ -1272,7 +1281,8 @@ class LibraryView(page_panel.PagePanel):
                 'directory': watchentry.directory, 'count': added,
                 'bookname': os.path.basename(filelist[0])})
         report.not_added.extend(not_added)
-        report.removed += removed
+        self._scan_adding -= 1
+        self._report_scan()
 
     def _follow_moved(self, filelist: Sequence[str]) -> None:
         """Follow the books moved to <filelist>, the files a scan found
@@ -1354,6 +1364,9 @@ class LibraryView(page_panel.PagePanel):
         self._closed = True
         self._message_timer.stop()
         self._watcher.stop()
+        for dialog in self._adding:
+            dialog.destroy()
+        self._adding.clear()
         self.backend.watchlist.files_found -= self._follow_moved
         self.backend.watchlist.new_files_found -= self._new_files_found
         self.backend.watchlist.scan_finished -= self._scan_finished

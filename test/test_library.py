@@ -745,9 +745,9 @@ class LibraryDialogTest(_LibraryWindowTest):
         with open(damaged, 'wb') as book:
             book.write(b'not a book')
         dialog.add_books([damaged])
-        pump()
-        self.assertIn('Could not add 1 book to the library: bad.cbz',
-                      self._told())
+        self.assertTrue(wait_for(
+            lambda: 'Could not add 1 book to the library: bad.cbz'
+            in (self._told() or '')))
 
     def test_a_closed_library_is_not_told_about_books_filed_later(self):
         """The cover view stayed subscribed to the backend, which outlives
@@ -1123,15 +1123,16 @@ class FolderWatchTest(_LibraryWindowTest):
         dialog.backend.watchlist.add_directory(folder)
         entry = dialog.backend.watchlist.get_watchlist_entry(folder)
         dialog._new_files_found([damaged, good], entry)
+        # The report waits for the books, which are added after it.
         dialog._scan_finished()
-        pump()
+        self.assertTrue(wait_for(lambda: not dialog._scan_adding))
         self.assertEqual(
             "Added new book 'good.cbz' from folder '%s'. Could not add 1 "
             "book to the library: bad.cbz" % folder,
             self._told().strip())
         dialog._new_files_found([damaged], entry)
         dialog._scan_finished()
-        pump()
+        self.assertTrue(wait_for(lambda: not dialog._scan_adding))
         self.assertEqual('Could not add 1 book to the library: bad.cbz',
                          self._told().strip())
 
@@ -1161,7 +1162,8 @@ class FolderWatchTest(_LibraryWindowTest):
                 backend_types._WatchListEntry, 'get_new_files', unlisted), \
                 self.assertLogs('mcomix', 'ERROR'):
             dialog.scan_for_new_files()
-            self.assertTrue(wait_for(lambda: not dialog._scans_running,
+            self.assertTrue(wait_for(lambda: not (dialog._scans_running
+                                                  or dialog._scan_adding),
                                      seconds=20))
         self.assertEqual(
             "Added new book 'new.cbz' from folder '%s'. Could not read "
@@ -3209,20 +3211,14 @@ class NewBooksMessageTest(MComixTest):
         class _Library:
             backend = unittest.mock.Mock()
             _scan_report = library_view._ScanReport()
-
-            def add_books(self, paths, collection):
-                return len(paths), []
-
-            def tell(self, message, error=False):
-                self.message = message
-
-            def _follow_and_remove(self, filelist, entry):
-                return filelist, 0
+            _scan_adding = 1
+            _report_scan = unittest.mock.Mock()
 
         library = _Library()
         entry = types.SimpleNamespace(collection=None, directory='/comics')
-        library_view.LibraryView._take_found(
-            library, ['/comics/%d.cbz' % n for n in range(count)], entry)
+        library_view.LibraryView._found_added(
+            library, ['/comics/%d.cbz' % n for n in range(count)], entry,
+            count, [])
         return library._scan_report.message()
 
     def test_polish_counts_two_books_and_five_books_differently(self):

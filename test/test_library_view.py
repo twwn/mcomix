@@ -22,6 +22,7 @@ from mcomix import constants
 from mcomix import keybindings
 from mcomix import ui
 from mcomix.i18n import pgettext
+from mcomix.library import add_progress_dialog
 from mcomix.library import backend
 from mcomix.library import backend_types
 from mcomix.library import book_area
@@ -1284,6 +1285,23 @@ class LibraryBarTest(_ViewWindowTest):
         view.add_books([self.books[0]])
         self.assertTrue(wait_for(lambda: view.book_area.get_visible()))
         self.assertTrue(view._bar.get_visible())
+
+    def test_quitting_ends_the_adding_of_books(self):
+        """The batch went on into the database, closed by then."""
+        self._window()
+        view = self._shown()
+        with unittest.mock.patch.multiple(add_progress_dialog,
+                                          _STRETCH=0, _PAUSE=1), \
+                unittest.mock.patch.object(view.backend, 'add_book',
+                                           return_value=True) as add_book:
+            view.add_books(['/comics/%d.cbz' % n for n in range(1000)])
+            self.assertTrue(wait_for(lambda: add_book.called))
+            with self.assertNoLogs('mcomix', 'ERROR'):
+                self.close_main_window()
+                added = add_book.call_count
+                self.assertLess(added, 1000)
+                wait_for(lambda: add_book.call_count > added, seconds=0.2)
+            self.assertEqual(added, add_book.call_count)
 
     def test_hide_all_puts_the_bar_away_in_fullscreen_too(self):
         backend.LibraryBackend().add_book(self.books[0])
