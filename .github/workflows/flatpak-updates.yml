@@ -85,7 +85,9 @@ jobs:
       # until its release is there.
       - name: An unrar beta waits for its release
         run: |
-          if git diff -U0 -- "$MANIFEST" | grep -q '^+.*unrarsrc-'; then
+          # Not a pipe: grep leaves at the first match, and a git diff
+          # still writing then would fail the pipe, as if nothing matched.
+          if grep -q '^+.*unrarsrc-' <<< "$(git diff -U0 -- "$MANIFEST")"; then
             url=$(sed -n 's|^ *url: \(https://www\.rarlab\.com/rar/unrarsrc-[0-9.]*\.tar\.gz\)$|\1|p' "$MANIFEST")
             beta=$(curl -sSfL "$url" | tar -xzO --wildcards '*/version.hpp' | sed -n 's/^#define RARVER_BETA *//p')
             if [ "$beta" != 0 ]; then
