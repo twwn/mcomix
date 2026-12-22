@@ -72,7 +72,7 @@ Open the previous book at its first page | Instead of its last file, which is sh
 Open the previous folder at its first page | Instead of its last file.
 Open a folder with the folders in it as one book | A folder is read with the folders in it, two levels down: `Series/Volume/Chapter` opened at `Series` is one book. Off by default.
 Sort files in a folder by | "No sorting", "File name", "File name (GLib)", "File size" or "Last modified", and direction. Not the order inside an archive.
-Sort pages inside an archive by | Order of files inside an archive, and direction. "Natural order" reads numbers: Page1, Page3, Page20. "Literal order": Page1, Page20, Page3.
+Sort pages inside an archive by | Order of files inside an archive, and direction. "Natural order" reads numbers: Page1, Page3, Page20. "Literal order": Page1, Page20, Page3. "Descending" reads a book from its last page to its first.
 Slideshow delay (in seconds) | 3 by default.
 Slideshow step (in pixels) | How far each slideshow step scrolls: forward if positive, back if negative, a page turn if 0. 50 by default.
 Let the slideshow go on to the next book |
@@ -83,7 +83,7 @@ Double page mode, page sizes, scaling, color and the lens.
 
 Option | Explanation
 -------|------------
-Turn two pages at a time | Turn two pages at a time while two are shown. CTRL with PageUp or PageDown always turns one.
+Turn two pages at a time | Turn two pages at a time while two are shown. CTRL with PageUp or PageDown always turns one. Off, each turn moves one page, and End shows the last two together, unless one of them is shown alone.
 Show a page alone | When double page mode shows one page: "Never", "Only for title pages" (the cover), "Only for wide images", or "Always" (both).
 Page auto-resizing | How two pages of different sizes are fitted side by side: "Prefer same scale", "Prefer same size" or "Fit to same size".
 Space between two pages (in pixels) | 0 to 100; 2 by default.
