@@ -18,7 +18,7 @@ python -m mypy mcomix
 
 ## Change
 
-- One change per pull request. A fix comes with a test that fails without it.
+- One change per pull request. A fix comes with a test that fails without it, a new feature with tests of what it does.
 - Docs under `docs/` follow the change.
 - New strings go into every catalogue: [Translations](docs/development.md#translations).
 - Commit subjects start with a type (`fix:`, `feat:`, `perf:`, `refactor:`, `test:`, `docs:`, `i18n:`, `build:`, `chore:`) and say what was wrong.
