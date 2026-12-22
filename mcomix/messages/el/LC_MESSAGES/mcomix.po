@@ -487,7 +487,7 @@ msgstr "Το ανοιχτό βιβλίο διατηρεί τις αλλαγές 
 
 #, python-format
 msgid "Could not show the folder: %s"
-msgstr "Δεν ήταν δυνατή η εμφάνιση του καταλόγου: %s"
+msgstr "Δεν ήταν δυνατή η εμφάνιση του φακέλου: %s"
 
 msgid "Save page as"
 msgstr "Αποθήκευση σελίδας ως"
@@ -498,7 +498,7 @@ msgstr "Δεν υπάρχει αρκετός χώρος εκεί: το αρχε�
 
 msgid "There is no trash for this folder, so it cannot be restored."
 msgstr ""
-"Αυτός ο κατάλογος δεν έχει απορρίμματα, οπότε δεν θα μπορεί να ανακτηθεί."
+"Αυτός ο φάκελος δεν έχει απορρίμματα, οπότε δεν θα μπορεί να ανακτηθεί."
 
 #, python-format
 msgid "Delete \"%s\"?"
@@ -597,7 +597,7 @@ msgid "Modified"
 msgstr "Τροποποιήθηκε"
 
 msgid "Folder"
-msgstr "Κατάλογος"
+msgstr "Φάκελος"
 
 msgid "Search"
 msgstr "Αναζήτηση"
@@ -862,10 +862,10 @@ msgid "Books in library order"
 msgstr "Βιβλία με τη σειρά της βιβλιοθήκης"
 
 msgid "Next folder"
-msgstr "Επόμενος κατάλογος"
+msgstr "Επόμενος φάκελος"
 
 msgid "Previous folder"
-msgstr "Προηγούμενος κατάλογος"
+msgstr "Προηγούμενος φάκελος"
 
 msgid "Align bottom left"
 msgstr "Στοίχιση κάτω αριστερά"
@@ -1141,7 +1141,7 @@ msgid "Edit archive"
 msgstr "Επεξεργασία αρχείου"
 
 msgid "Open containing folder"
-msgstr "Άνοιγμα του καταλόγου που το περιέχει"
+msgstr "Άνοιγμα του φακέλου που το περιέχει"
 
 #
 # File: src/library.py, line: 38
@@ -1349,10 +1349,10 @@ msgid "Opened before"
 msgstr "Άνοιξαν πρόσφατα"
 
 msgid "Other folder…"
-msgstr "Άλλος κατάλογος…"
+msgstr "Άλλος φάκελος…"
 
 msgid "Move to folder"
-msgstr "Μετακίνηση σε κατάλογο"
+msgstr "Μετακίνηση σε φάκελο"
 
 #
 # File: src/bookmark.py, line: 229
@@ -1808,11 +1808,11 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"Ανοίγει αυτόματα το επόμενο αρχείο του καταλόγου όταν περνάτε την τελευταία "
+"Ανοίγει αυτόματα το επόμενο αρχείο του φακέλου όταν περνάτε την τελευταία "
 "σελίδα, ή το προηγούμενο όταν γυρίζετε πριν την πρώτη."
 
 msgid "Go on into the next folder"
-msgstr "Αυτόματο άνοιγμα του επόμενου καταλόγου"
+msgstr "Αυτόματο άνοιγμα του επόμενου φακέλου"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1830,11 +1830,11 @@ msgstr ""
 "αντί για το τελευταίο."
 
 msgid "Open the previous folder at its first page"
-msgstr "Άνοιγμα του πρώτου αρχείου κατά τη μετάβαση στον προηγούμενο κατάλογο"
+msgstr "Άνοιγμα του πρώτου αρχείου κατά τη μετάβαση στον προηγούμενο φάκελο"
 
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
-"Κατά τη μετάβαση στον προηγούμενο κατάλογο ανοίγει αυτόματα το πρώτο του "
+"Κατά τη μετάβαση στον προηγούμενο φάκελο ανοίγει αυτόματα το πρώτο του "
 "αρχείο αντί για το τελευταίο."
 
 msgid "Open a folder with the folders in it as one book"
@@ -1851,7 +1851,7 @@ msgid "File order"
 msgstr "Σειρά αρχείων"
 
 msgid "Sort files in a folder by:"
-msgstr "Ταξινόμηση αρχείων και καταλόγων κατά:"
+msgstr "Ταξινόμηση αρχείων και φακέλων κατά:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Ταξινόμηση σελίδων μέσα σε αρχείο κατά:"
@@ -2978,7 +2978,7 @@ msgid "_Copy page"
 msgstr "_Αντιγραφή σελίδας"
 
 msgid "Ope_n containing folder"
-msgstr "Ά_νοιγμα του καταλόγου που το περιέχει"
+msgstr "Ά_νοιγμα του φακέλου που το περιέχει"
 
 msgid "Save rotation to _file"
 msgstr "Αποθήκευση περ_ιστροφής στο αρχείο"
@@ -3069,10 +3069,10 @@ msgid "Previous b_ook"
 msgstr "Προηγούμενο β_ιβλίο"
 
 msgid "Ne_xt folder"
-msgstr "Επόμενος _κατάλογος"
+msgstr "Επόμενος φά_κελος"
 
 msgid "Pre_vious folder"
-msgstr "Προ_ηγούμενος κατάλογος"
+msgstr "Προ_ηγούμενος φάκελος"
 
 msgid "Zoom _in"
 msgstr "Μεγέ_θυνση"
@@ -3625,7 +3625,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "! Δεν ήταν δυνατή η λήψη του εξωφύλλου του βιβλίου «%s»"
 
 msgid "Folders"
-msgstr "Κατάλογοι"
+msgstr "Φάκελοι"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
@@ -3713,7 +3713,7 @@ msgid "! Could not scan for new books: %s"
 msgstr "! Δεν ήταν δυνατή η αναζήτηση νέων βιβλίων: %s"
 
 msgid "Open among its fol_der's books"
-msgstr "Άνοιγμα ανάμεσα στα βιβλία του κατα_λόγου του"
+msgstr "Άνοιγμα ανάμεσα στα βιβλία του φακέ_λου του"
 
 msgid "Open in a new w_indow"
 msgstr "Άνοιγμα σε νέο παρά_θυρο"
@@ -3845,7 +3845,7 @@ msgid ""
 "trash is deleted permanently and cannot be restored."
 msgstr ""
 "Τα επιλεγμένα βιβλία θα αφαιρεθούν από τη βιβλιοθήκη. Όσα βρίσκονται σε "
-"κατάλογο χωρίς απορρίμματα θα διαγραφούν οριστικά και δεν θα μπορούν να "
+"φάκελο χωρίς απορρίμματα θα διαγραφούν οριστικά και δεν θα μπορούν να "
 "ανακτηθούν."
 
 msgid ""
@@ -4170,7 +4170,7 @@ msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
-"Λέει στη βιβλιοθήκη πού μετακινήθηκε ένας κατάλογος με βιβλία. Τα βιβλία "
+"Λέει στη βιβλιοθήκη πού μετακινήθηκε ένας φάκελος με βιβλία. Τα βιβλία "
 "κρατούν τις συλλογές τους, τους σελιδοδείκτες τους και τις σελίδες μέχρι τις "
 "οποίες διαβάστηκαν."
 
@@ -4181,24 +4181,24 @@ msgid "They are now in:"
 msgstr "Τώρα είναι στο:"
 
 msgid "Select a folder"
-msgstr "Επιλογή καταλόγου"
+msgstr "Επιλογή φακέλου"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "Δεν βρέθηκαν νέα βιβλία στον κατάλογο «%s»."
+msgstr "Δεν βρέθηκαν νέα βιβλία στον φάκελο «%s»."
 
 msgid "No new books found in the watched folders."
-msgstr "Δεν βρέθηκαν νέα βιβλία στους παρακολουθούμενους καταλόγους."
+msgstr "Δεν βρέθηκαν νέα βιβλία στους παρακολουθούμενους φακέλους."
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "Δεν ήταν δυνατή η ανάγνωση του καταλόγου «%s»."
+msgstr "Δεν ήταν δυνατή η ανάγνωση του φακέλου «%s»."
 
 msgid "Collection list"
 msgstr "Λίστα συλλογών"
 
 msgid "_Watched folders…"
-msgstr "Παρακολουθούμενοι _κατάλογοι…"
+msgstr "Παρακολουθούμενοι φά_κελοι…"
 
 msgid "Search the library"
 msgstr "Αναζήτηση στη βιβλιοθήκη"
@@ -4276,25 +4276,25 @@ msgstr "Αναζήτηση νέων βιβλίων…"
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
 msgstr ""
-"Προστέθηκε το νέο βιβλίο «%(bookname)s» από τον κατάλογο «%(directory)s»."
+"Προστέθηκε το νέο βιβλίο «%(bookname)s» από τον φάκελο «%(directory)s»."
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Προστέθηκαν %(count)d νέα βιβλία από τον κατάλογο «%(directory)s»."
-msgstr[1] "Προστέθηκαν %(count)d νέα βιβλία από τον κατάλογο «%(directory)s»."
+msgstr[0] "Προστέθηκαν %(count)d νέα βιβλία από τον φάκελο «%(directory)s»."
+msgstr[1] "Προστέθηκαν %(count)d νέα βιβλία από τον φάκελο «%(directory)s»."
 
 msgid "Watched folders"
-msgstr "Παρακολουθούμενοι κατάλογοι"
+msgstr "Παρακολουθούμενοι φάκελοι"
 
 msgid "_Scan now"
 msgstr "_Σάρωση τώρα"
 
 msgid "With subfolders"
-msgstr "Με τους υποκαταλόγους"
+msgstr "Με τους υποφακέλους"
 
 msgid "Excluded folders"
-msgstr "Εξαιρούμενοι κατάλογοι"
+msgstr "Εξαιρούμενοι φάκελοι"
 
 msgid "_Exclude…"
 msgstr "_Εξαίρεση…"

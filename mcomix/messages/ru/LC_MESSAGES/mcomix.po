@@ -516,7 +516,7 @@ msgstr "Открытая книга сохраняет свои изменени
 
 #, python-format
 msgid "Could not show the folder: %s"
-msgstr "Не удалось показать каталог: %s"
+msgstr "Не удалось показать папку: %s"
 
 #
 # File: src/library.py, line: 832
@@ -529,7 +529,7 @@ msgid "There is not enough room there: the file is %s."
 msgstr "Там недостаточно места: файл занимает %s."
 
 msgid "There is no trash for this folder, so it cannot be restored."
-msgstr "У этого каталога нет корзины, поэтому восстановить файл будет нельзя."
+msgstr "У этой папки нет корзины, поэтому восстановить файл будет нельзя."
 
 #, python-format
 msgid "Delete \"%s\"?"
@@ -631,7 +631,7 @@ msgid "Modified"
 msgstr "Модифицирован"
 
 msgid "Folder"
-msgstr "Каталог"
+msgstr "Папка"
 
 msgid "Search"
 msgstr "Поиск"
@@ -906,10 +906,10 @@ msgid "Books in library order"
 msgstr "Книги в порядке библиотеки"
 
 msgid "Next folder"
-msgstr "Следующий каталог"
+msgstr "Следующая папка"
 
 msgid "Previous folder"
-msgstr "Предыдущий каталог"
+msgstr "Предыдущая папка"
 
 msgid "Align bottom left"
 msgstr "Выровнять по левому нижнему углу"
@@ -1186,7 +1186,7 @@ msgid "Edit archive"
 msgstr "Редактировать архив"
 
 msgid "Open containing folder"
-msgstr "Открыть содержащий каталог"
+msgstr "Открыть содержащую папку"
 
 #
 # File: src/library.py, line: 38
@@ -1402,10 +1402,10 @@ msgid "Opened before"
 msgstr "Недавно открытые"
 
 msgid "Other folder…"
-msgstr "Другой каталог…"
+msgstr "Другая папка…"
 
 msgid "Move to folder"
-msgstr "Переместить в каталог"
+msgstr "Переместить в папку"
 
 #
 # File: src/bookmark.py, line: 229
@@ -1879,12 +1879,12 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"Автоматически открывать следующий архив в текущем каталоге, при прокрутке "
-"вниз последней страницы, или предыдущий архив, при прокрутке вверх первой "
+"Автоматически открывать следующий архив в текущей папке, при прокрутке вниз "
+"последней страницы, или предыдущий архив, при прокрутке вверх первой "
 "страницы."
 
 msgid "Go on into the next folder"
-msgstr "Автоматически открывать следующую директорию"
+msgstr "Автоматически открывать следующую папку"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1902,12 +1902,12 @@ msgstr ""
 "не последний."
 
 msgid "Open the previous folder at its first page"
-msgstr "Открывать первый файл при переходе к предыдущему каталогу"
+msgstr "Открывать первый файл при переходе к предыдущей папке"
 
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
-"При переходе к предыдущему каталогу автоматически открывать его первый файл, "
-"а не последний."
+"При переходе к предыдущей папке автоматически открывать её первый файл, а не "
+"последний."
 
 msgid "Open a folder with the folders in it as one book"
 msgstr "Открывать папку вместе с вложенными папками как одну книгу"
@@ -1923,7 +1923,7 @@ msgid "File order"
 msgstr "Порядок файлов"
 
 msgid "Sort files in a folder by:"
-msgstr "Сортировать файлы и каталоги по:"
+msgstr "Сортировать файлы и папки по:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Сортировать страницы в архиве по:"
@@ -3052,7 +3052,7 @@ msgid "_Copy page"
 msgstr "Коп_ировать страницу"
 
 msgid "Ope_n containing folder"
-msgstr "Открыт_ь содержащий каталог"
+msgstr "Открыт_ь содержащую папку"
 
 msgid "Save rotation to _file"
 msgstr "Сохранить поворот в _файл"
@@ -3142,10 +3142,10 @@ msgid "Previous b_ook"
 msgstr "_Предыдущая книга"
 
 msgid "Ne_xt folder"
-msgstr "Сле_дующий каталог"
+msgstr "Сле_дующая папка"
 
 msgid "Pre_vious folder"
-msgstr "Пред_ыдущий каталог"
+msgstr "Пред_ыдущая папка"
 
 msgid "Zoom _in"
 msgstr "_Увеличить масштаб"
@@ -3716,7 +3716,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "! Не удалось загрузить обложку для книги \"%s\""
 
 msgid "Folders"
-msgstr "Каталоги"
+msgstr "Папки"
 
 #
 # File: src/comment.py, line: 53
@@ -3803,7 +3803,7 @@ msgid "! Could not scan for new books: %s"
 msgstr "! Невозможно выполнить поиск новых книг: %s"
 
 msgid "Open among its fol_der's books"
-msgstr "Открыть среди книг его ката_лога"
+msgstr "Открыть сре_ди книг её папки"
 
 msgid "Open in a new w_indow"
 msgstr "Открыть _в новом окне"
@@ -3944,8 +3944,8 @@ msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
 msgstr ""
-"Выбранные книги будут убраны из библиотеки. Книги из каталога без корзины "
-"будут удалены навсегда, и восстановить их будет нельзя."
+"Выбранные книги будут убраны из библиотеки. Книги из папки без корзины будут "
+"удалены навсегда, и восстановить их будет нельзя."
 
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
@@ -4278,7 +4278,7 @@ msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
-"Сообщает библиотеке, куда был перемещен каталог с книгами. Книги сохраняют "
+"Сообщает библиотеке, куда была перемещена папка с книгами. Книги сохраняют "
 "свои коллекции, закладки и страницы, до которых были прочитаны."
 
 msgid "The books were in:"
@@ -4288,24 +4288,24 @@ msgid "They are now in:"
 msgstr "Теперь они в:"
 
 msgid "Select a folder"
-msgstr "Выбрать каталог"
+msgstr "Выбрать папку"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "В каталоге «%s» новых книг не найдено."
+msgstr "В папке «%s» новых книг не найдено."
 
 msgid "No new books found in the watched folders."
-msgstr "В отслеживаемых каталогах новых книг не найдено."
+msgstr "В отслеживаемых папках новых книг не найдено."
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "Не удалось прочитать каталог «%s»."
+msgstr "Не удалось прочитать папку «%s»."
 
 msgid "Collection list"
 msgstr "Список коллекций"
 
 msgid "_Watched folders…"
-msgstr "Отслеживаемые _каталоги…"
+msgstr "Отслеживаемые пап_ки…"
 
 msgid "Search the library"
 msgstr "Поиск в библиотеке"
@@ -4382,26 +4382,26 @@ msgstr "Поиск новых книг…"
 
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Добавлена новая книга «%(bookname)s» из каталога «%(directory)s»."
+msgstr "Добавлена новая книга «%(bookname)s» из папки «%(directory)s»."
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Добавлено новых книг: %(count)d из каталога «%(directory)s»."
-msgstr[1] "Добавлено новых книг: %(count)d из каталога «%(directory)s»."
-msgstr[2] "Добавлено новых книг: %(count)d из каталога «%(directory)s»."
+msgstr[0] "Добавлено новых книг: %(count)d из папки «%(directory)s»."
+msgstr[1] "Добавлено новых книг: %(count)d из папки «%(directory)s»."
+msgstr[2] "Добавлено новых книг: %(count)d из папки «%(directory)s»."
 
 msgid "Watched folders"
-msgstr "Отслеживаемые каталоги"
+msgstr "Отслеживаемые папки"
 
 msgid "_Scan now"
 msgstr "_Искать сейчас"
 
 msgid "With subfolders"
-msgstr "С подкаталогами"
+msgstr "С подпапками"
 
 msgid "Excluded folders"
-msgstr "Исключённые каталоги"
+msgstr "Исключённые папки"
 
 msgid "_Exclude…"
 msgstr "Ис_ключить…"

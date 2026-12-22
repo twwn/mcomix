@@ -433,7 +433,7 @@ msgstr "開いている本の変更はそのまま残ります。"
 
 #, python-format
 msgid "Could not show the folder: %s"
-msgstr "ディレクトリーを表示できませんでした: %s"
+msgstr "フォルダーを表示できませんでした: %s"
 
 msgid "Save page as"
 msgstr "別名でページを保存"
@@ -443,7 +443,7 @@ msgid "There is not enough room there: the file is %s."
 msgstr "空き容量が足りません: ファイルサイズは %s です。"
 
 msgid "There is no trash for this folder, so it cannot be restored."
-msgstr "このディレクトリーにはゴミ箱がないため、元に戻すことはできません。"
+msgstr "このフォルダーにはゴミ箱がないため、元に戻すことはできません。"
 
 #, python-format
 msgid "Delete \"%s\"?"
@@ -530,7 +530,7 @@ msgid "Modified"
 msgstr "最終修正時"
 
 msgid "Folder"
-msgstr "ディレクトリー"
+msgstr "フォルダー"
 
 msgid "Search"
 msgstr "検索"
@@ -741,10 +741,10 @@ msgid "Books in library order"
 msgstr "ライブラリーの順番で本を開く"
 
 msgid "Next folder"
-msgstr "次のディレクトリー"
+msgstr "次のフォルダー"
 
 msgid "Previous folder"
-msgstr "前のディレクトリー"
+msgstr "前のフォルダー"
 
 msgid "Align bottom left"
 msgstr "左下に配置"
@@ -966,7 +966,7 @@ msgid "Edit archive"
 msgstr "アーカイブファイルを編集"
 
 msgid "Open containing folder"
-msgstr "ファイルのあるディレクトリーを開く"
+msgstr "ファイルのあるフォルダーを開く"
 
 msgid "Library"
 msgstr "ライブラリー"
@@ -1167,10 +1167,10 @@ msgid "Opened before"
 msgstr "最近開いた場所"
 
 msgid "Other folder…"
-msgstr "他のディレクトリー…"
+msgstr "他のフォルダー…"
 
 msgid "Move to folder"
-msgstr "ディレクトリーに移動"
+msgstr "フォルダーに移動"
 
 msgid "_Edit commands…"
 msgstr "コマンドの編集(_E)…"
@@ -1591,12 +1591,12 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"アーカイブファイルの最後のページの次に進もうとした時には同じディレクトリー内"
-"の次のアーカイブファイルを、或いは最初のページの前に進もうとした時には前の"
-"アーカイブファイルを自動的に開きます。"
+"アーカイブファイルの最後のページの次に進もうとした時には同じフォルダー内の次"
+"のアーカイブファイルを、或いは最初のページの前に進もうとした時には前のアーカ"
+"イブファイルを自動的に開きます。"
 
 msgid "Go on into the next folder"
-msgstr "自動的に次のディレクトリーを開く"
+msgstr "自動的に次のフォルダーを開く"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1614,12 +1614,12 @@ msgstr ""
 "ルを自動的に開きます。"
 
 msgid "Open the previous folder at its first page"
-msgstr "前のディレクトリーへ移動したとき最初のファイルを開く"
+msgstr "前のフォルダーへ移動したとき最初のファイルを開く"
 
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
-"前のディレクトリーへ移動したとき、その最後のファイルではなく最初のファイルを"
-"自動的に開きます。"
+"前のフォルダーへ移動したとき、その最後のファイルではなく最初のファイルを自動"
+"的に開きます。"
 
 msgid "Open a folder with the folders in it as one book"
 msgstr "フォルダーをその中のフォルダーとまとめて 1 冊の本として開く"
@@ -1635,7 +1635,7 @@ msgid "File order"
 msgstr "ファイルの順序"
 
 msgid "Sort files in a folder by:"
-msgstr "ファイルとディレクトリーの並び順:"
+msgstr "ファイルとフォルダーの並び順:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "アーカイブファイル内のページの並び順:"
@@ -2635,7 +2635,7 @@ msgid "_Copy page"
 msgstr "ページをコピー(_P)"
 
 msgid "Ope_n containing folder"
-msgstr "ファイルのあるディレクトリーを開く(_N)"
+msgstr "ファイルのあるフォルダーを開く(_N)"
 
 msgid "Save rotation to _file"
 msgstr "回転をファイルに保存(_S)"
@@ -2717,10 +2717,10 @@ msgid "Previous b_ook"
 msgstr "前の本(_O)"
 
 msgid "Ne_xt folder"
-msgstr "次のディレクトリー(_X)"
+msgstr "次のフォルダー(_X)"
 
 msgid "Pre_vious folder"
-msgstr "前のディレクトリー(_V)"
+msgstr "前のフォルダー(_V)"
 
 msgid "Zoom _in"
 msgstr "拡大(_I)"
@@ -3189,7 +3189,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "! 書籍 \"%s\" のカバーを取得できませんでした"
 
 msgid "Folders"
-msgstr "ディレクトリー"
+msgstr "フォルダー"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
@@ -3264,7 +3264,7 @@ msgid "! Could not scan for new books: %s"
 msgstr "! 新しい本を検索できませんでした: %s"
 
 msgid "Open among its fol_der's books"
-msgstr "ディレクトリーの本の中で開く(_D)"
+msgstr "フォルダーの本の中で開く(_D)"
 
 msgid "Open in a new w_indow"
 msgstr "新しいウィンドウで開く(_I)"
@@ -3391,8 +3391,8 @@ msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
 msgstr ""
-"選択された本はライブラリーから削除されます。ゴミ箱のないディレクトリーにある"
-"本は完全に削除され、元に戻すことはできません。"
+"選択された本はライブラリーから削除されます。ゴミ箱のないフォルダーにある本は"
+"完全に削除され、元に戻すことはできません。"
 
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
@@ -3664,8 +3664,8 @@ msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
-"本のディレクトリーの移動先をライブラリーに伝えます。本のコレクション、ブック"
-"マーク、読んだページはそのまま残ります。"
+"本のフォルダーの移動先をライブラリーに伝えます。本のコレクション、ブックマー"
+"ク、読んだページはそのまま残ります。"
 
 msgid "The books were in:"
 msgstr "本の元の場所:"
@@ -3674,24 +3674,24 @@ msgid "They are now in:"
 msgstr "現在の場所:"
 
 msgid "Select a folder"
-msgstr "ディレクトリーを選択"
+msgstr "フォルダーを選択"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "ディレクトリー '%s' に新しい本はありません。"
+msgstr "フォルダー '%s' に新しい本はありません。"
 
 msgid "No new books found in the watched folders."
-msgstr "監視中のディレクトリーに新しい本はありません。"
+msgstr "監視中のフォルダーに新しい本はありません。"
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "ディレクトリー '%s' を読み込めませんでした。"
+msgstr "フォルダー '%s' を読み込めませんでした。"
 
 msgid "Collection list"
 msgstr "コレクション一覧"
 
 msgid "_Watched folders…"
-msgstr "監視中のディレクトリー(_W)…"
+msgstr "監視中のフォルダー(_W)…"
 
 msgid "Search the library"
 msgstr "ライブラリーを検索"
@@ -3771,26 +3771,25 @@ msgstr "新しい本を検索中…"
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
 msgstr ""
-"新しい本 '%(bookname)s' が ディレクトリー '%(directory)s' から追加されまし"
-"た。"
+"新しい本 '%(bookname)s' が フォルダー '%(directory)s' から追加されました。"
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] ""
-"%(count)d 個の新しい本が ディレクトリー '%(directory)s' から追加されました。"
+"%(count)d 個の新しい本が フォルダー '%(directory)s' から追加されました。"
 
 msgid "Watched folders"
-msgstr "監視中のディレクトリー"
+msgstr "監視中のフォルダー"
 
 msgid "_Scan now"
 msgstr "直ちにスキャン(_S)"
 
 msgid "With subfolders"
-msgstr "サブディレクトリー含む"
+msgstr "サブフォルダー含む"
 
 msgid "Excluded folders"
-msgstr "除外するディレクトリー"
+msgstr "除外するフォルダー"
 
 msgid "_Exclude…"
 msgstr "除外(_E)…"

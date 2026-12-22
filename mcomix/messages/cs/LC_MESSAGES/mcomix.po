@@ -610,7 +610,7 @@ msgid "Modified"
 msgstr "Změněný"
 
 msgid "Folder"
-msgstr "Adresář"
+msgstr "Složka"
 
 msgid "Search"
 msgstr "Hledat"
@@ -883,10 +883,10 @@ msgid "Books in library order"
 msgstr "Knihy v pořadí knihovny"
 
 msgid "Next folder"
-msgstr "Následující adresář"
+msgstr "Následující složka"
 
 msgid "Previous folder"
-msgstr "Předchozí adresář"
+msgstr "Předchozí složka"
 
 msgid "Align bottom left"
 msgstr "Zarovnat vlevo dolů"
@@ -1851,7 +1851,7 @@ msgstr ""
 "strany, či naopak archiv předchozí při nalistování před první stranu."
 
 msgid "Go on into the next folder"
-msgstr "Automaticky otevírat následující adresář"
+msgstr "Automaticky otevírat následující složku"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1869,11 +1869,11 @@ msgstr ""
 "posledního."
 
 msgid "Open the previous folder at its first page"
-msgstr "Otevřít první soubor při přechodu na předchozí adresář"
+msgstr "Otevřít první soubor při přechodu na předchozí složku"
 
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
-"Při přechodu na předchozí adresář automaticky otevře jeho první soubor místo "
+"Při přechodu na předchozí složku automaticky otevře její první soubor místo "
 "posledního."
 
 msgid "Open a folder with the folders in it as one book"
@@ -1890,7 +1890,7 @@ msgid "File order"
 msgstr "Pořadí souborů"
 
 msgid "Sort files in a folder by:"
-msgstr "Řadit soubory a adresáře podle:"
+msgstr "Řadit soubory a složky podle:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Řadit strany v archivu podle:"
@@ -3093,10 +3093,10 @@ msgid "Previous b_ook"
 msgstr "P_ředchozí kniha"
 
 msgid "Ne_xt folder"
-msgstr "Následující _adresář"
+msgstr "Nás_ledující složka"
 
 msgid "Pre_vious folder"
-msgstr "Př_edchozí adresář"
+msgstr "Př_edchozí složka"
 
 msgid "Zoom _in"
 msgstr "Z_většit"
@@ -3657,7 +3657,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "! Nepodařilo se získat obálku knihy „%s“"
 
 msgid "Folders"
-msgstr "Adresáře"
+msgstr "Složky"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
@@ -4220,20 +4220,20 @@ msgstr "Výběr složky"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "V adresáři „%s“ nebyly nalezeny žádné nové knihy."
+msgstr "Ve složce „%s“ nebyly nalezeny žádné nové knihy."
 
 msgid "No new books found in the watched folders."
-msgstr "Ve sledovaných adresářích nebyly nalezeny žádné nové knihy."
+msgstr "Ve sledovaných složkách nebyly nalezeny žádné nové knihy."
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "Adresář „%s“ nelze přečíst."
+msgstr "Složku „%s“ nelze přečíst."
 
 msgid "Collection list"
 msgstr "Seznam sbírek"
 
 msgid "_Watched folders…"
-msgstr "Sledované _adresáře…"
+msgstr "Sledované _složky…"
 
 msgid "Search the library"
 msgstr "Hledat v knihovně"
@@ -4310,26 +4310,26 @@ msgstr "Hledání nových knih…"
 
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Přidána nová kniha „%(bookname)s“ z adresáře „%(directory)s“."
+msgstr "Přidána nová kniha „%(bookname)s“ ze složky „%(directory)s“."
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Přidána %(count)d nová kniha z adresáře „%(directory)s“."
-msgstr[1] "Přidány %(count)d nové knihy z adresáře „%(directory)s“."
-msgstr[2] "Přidáno %(count)d nových knih z adresáře „%(directory)s“."
+msgstr[0] "Přidána %(count)d nová kniha ze složky „%(directory)s“."
+msgstr[1] "Přidány %(count)d nové knihy ze složky „%(directory)s“."
+msgstr[2] "Přidáno %(count)d nových knih ze složky „%(directory)s“."
 
 msgid "Watched folders"
-msgstr "Sledované adresáře"
+msgstr "Sledované složky"
 
 msgid "_Scan now"
 msgstr "_Prohledat nyní"
 
 msgid "With subfolders"
-msgstr "S podadresáři"
+msgstr "S podsložkami"
 
 msgid "Excluded folders"
-msgstr "Vyloučené adresáře"
+msgstr "Vyloučené složky"
 
 msgid "_Exclude…"
 msgstr "_Vyloučit…"

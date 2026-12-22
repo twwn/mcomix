@@ -502,7 +502,7 @@ msgstr "Otvorena knjiga zadržava svoje promjene."
 
 #, python-format
 msgid "Could not show the folder: %s"
-msgstr "Nije moguće prikazati direktorij: %s"
+msgstr "Nije moguće prikazati mapu: %s"
 
 msgid "Save page as"
 msgstr "Spremi stranicu kao"
@@ -512,7 +512,7 @@ msgid "There is not enough room there: the file is %s."
 msgstr "Ondje nema dovoljno mjesta: datoteka je %s."
 
 msgid "There is no trash for this folder, so it cannot be restored."
-msgstr "Ovaj direktorij nema smeće pa se neće moći vratiti."
+msgstr "Ova mapa nema smeće pa se neće moći vratiti."
 
 #, python-format
 msgid "Delete \"%s\"?"
@@ -612,7 +612,7 @@ msgid "Modified"
 msgstr "Mijenjano"
 
 msgid "Folder"
-msgstr "Direktorij"
+msgstr "Mapa"
 
 msgid "Search"
 msgstr "Pretraži"
@@ -885,10 +885,10 @@ msgid "Books in library order"
 msgstr "Knjige redoslijedom biblioteke"
 
 msgid "Next folder"
-msgstr "Sljedeći direktorij"
+msgstr "Sljedeća mapa"
 
 msgid "Previous folder"
-msgstr "Prethodni direktorij"
+msgstr "Prethodna mapa"
 
 msgid "Align bottom left"
 msgstr "Poravnaj dolje lijevo"
@@ -1165,7 +1165,7 @@ msgid "Edit archive"
 msgstr "Uredi arhivu"
 
 msgid "Open containing folder"
-msgstr "Otvori sadržajni direktorij"
+msgstr "Otvori sadržajnu mapu"
 
 #
 # File: src/library.py, line: 38
@@ -1379,10 +1379,10 @@ msgid "Opened before"
 msgstr "Nedavno otvoreni"
 
 msgid "Other folder…"
-msgstr "Drugi direktorij…"
+msgstr "Druga mapa…"
 
 msgid "Move to folder"
-msgstr "Premjesti u direktorij"
+msgstr "Premjesti u mapu"
 
 #
 # File: src/bookmark.py, line: 229
@@ -1848,11 +1848,11 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"Automatski otvori sljedeću arhivu u direktoriju kod okretanja zadnje "
-"stranice, ili prošlu arhivu kod okretanja prve stranice."
+"Automatski otvori sljedeću arhivu u mapi kod okretanja zadnje stranice, ili "
+"prošlu arhivu kod okretanja prve stranice."
 
 msgid "Go on into the next folder"
-msgstr "Automatski otvori sljedeći direktorij"
+msgstr "Automatski otvori sljedeću mapu"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1870,12 +1870,12 @@ msgstr ""
 "ne posljednju."
 
 msgid "Open the previous folder at its first page"
-msgstr "Otvori prvu datoteku pri prelasku na prethodni direktorij"
+msgstr "Otvori prvu datoteku pri prelasku na prethodnu mapu"
 
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
-"Pri prelasku na prethodni direktorij automatski otvara njegovu prvu "
-"datoteku, a ne posljednju."
+"Pri prelasku na prethodnu mapu automatski otvara njezinu prvu datoteku, a ne "
+"posljednju."
 
 msgid "Open a folder with the folders in it as one book"
 msgstr "Otvori mapu s mapama u njoj kao jednu knjigu"
@@ -1891,7 +1891,7 @@ msgid "File order"
 msgstr "Redoslijed datoteka"
 
 msgid "Sort files in a folder by:"
-msgstr "Razvrstaj datoteke i direktorije prema:"
+msgstr "Razvrstaj datoteke i mape prema:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Razvrstaj stranice u arhivi prema:"
@@ -3020,7 +3020,7 @@ msgid "_Copy page"
 msgstr "Kopir_aj stranicu"
 
 msgid "Ope_n containing folder"
-msgstr "_Otvori sadržajni direktorij"
+msgstr "_Otvori sadržajnu mapu"
 
 msgid "Save rotation to _file"
 msgstr "Spremi okretan_je u datoteku"
@@ -3110,10 +3110,10 @@ msgid "Previous b_ook"
 msgstr "Pr_ethodna knjiga"
 
 msgid "Ne_xt folder"
-msgstr "Sljedeći _direktorij"
+msgstr "Slje_deća mapa"
 
 msgid "Pre_vious folder"
-msgstr "Pre_thodni direktorij"
+msgstr "Pre_thodna mapa"
 
 msgid "Zoom _in"
 msgstr "_Uvećaj"
@@ -3674,7 +3674,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "! Nije moguće dohvatiti naslovnicu knjige „%s”"
 
 msgid "Folders"
-msgstr "Direktoriji"
+msgstr "Mape"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
@@ -3754,7 +3754,7 @@ msgid "! Could not scan for new books: %s"
 msgstr "! Nije moguće tražiti nove knjige: %s"
 
 msgid "Open among its fol_der's books"
-msgstr "Otvori među knjigama njegovog dir_ektorija"
+msgstr "Otvori među knjigama nj_ezine mape"
 
 msgid "Open in a new w_indow"
 msgstr "Ot_vori u novom prozoru"
@@ -3891,8 +3891,8 @@ msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
 msgstr ""
-"Odabrane knjige bit će uklonjene iz biblioteke. One u direktoriju bez smeća "
-"bit će trajno obrisane i neće se moći vratiti."
+"Odabrane knjige bit će uklonjene iz biblioteke. One u mapi bez smeća bit će "
+"trajno obrisane i neće se moći vratiti."
 
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
@@ -4226,8 +4226,8 @@ msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
-"Kaže biblioteci kamo je premješten direktorij s knjigama. Knjige zadržavaju "
-"svoje zbirke, oznake i stranice do kojih su pročitane."
+"Kaže biblioteci kamo je premještena mapa s knjigama. Knjige zadržavaju svoje "
+"zbirke, oznake i stranice do kojih su pročitane."
 
 msgid "The books were in:"
 msgstr "Knjige su bile u:"
@@ -4236,24 +4236,24 @@ msgid "They are now in:"
 msgstr "Sada su u:"
 
 msgid "Select a folder"
-msgstr "Odaberi direktorij"
+msgstr "Odaberi mapu"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "U direktoriju „%s” nije pronađena nijedna nova knjiga."
+msgstr "U mapi „%s” nije pronađena nijedna nova knjiga."
 
 msgid "No new books found in the watched folders."
-msgstr "U praćenim direktorijima nije pronađena nijedna nova knjiga."
+msgstr "U praćenim mapama nije pronađena nijedna nova knjiga."
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "Direktorij „%s” nije moguće pročitati."
+msgstr "Mapu „%s” nije moguće pročitati."
 
 msgid "Collection list"
 msgstr "Popis zbirki"
 
 msgid "_Watched folders…"
-msgstr "_Praćeni direktoriji…"
+msgstr "_Praćene mape…"
 
 msgid "Search the library"
 msgstr "Pretraži biblioteku"
@@ -4330,26 +4330,26 @@ msgstr "Traženje novih knjiga…"
 
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Dodana nova knjiga „%(bookname)s” iz direktorija „%(directory)s”."
+msgstr "Dodana nova knjiga „%(bookname)s” iz mape „%(directory)s”."
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
-msgstr[1] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
-msgstr[2] "Dodano novih knjiga: %(count)d iz direktorija „%(directory)s”."
+msgstr[0] "Dodano novih knjiga: %(count)d iz mape „%(directory)s”."
+msgstr[1] "Dodano novih knjiga: %(count)d iz mape „%(directory)s”."
+msgstr[2] "Dodano novih knjiga: %(count)d iz mape „%(directory)s”."
 
 msgid "Watched folders"
-msgstr "Praćeni direktoriji"
+msgstr "Praćene mape"
 
 msgid "_Scan now"
 msgstr "_Pretraži sada"
 
 msgid "With subfolders"
-msgstr "S poddirektorijima"
+msgstr "S podmapama"
 
 msgid "Excluded folders"
-msgstr "Izuzeti direktoriji"
+msgstr "Izuzete mape"
 
 msgid "_Exclude…"
 msgstr "_Izuzmi…"

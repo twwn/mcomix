@@ -496,7 +496,7 @@ msgstr "Buku yang terbuka tetap menyimpan perubahannya."
 
 #, python-format
 msgid "Could not show the folder: %s"
-msgstr "Tidak dapat menampilkan direktori: %s"
+msgstr "Tidak dapat menampilkan folder: %s"
 
 msgid "Save page as"
 msgstr "Simpan halaman sebagai"
@@ -507,7 +507,7 @@ msgstr "Ruang di sana tidak cukup: berkas berukuran %s."
 
 msgid "There is no trash for this folder, so it cannot be restored."
 msgstr ""
-"Direktori ini tidak memiliki Tong Sampah, jadi berkas tidak dapat dipulihkan."
+"Folder ini tidak memiliki Tong Sampah, jadi berkas tidak dapat dipulihkan."
 
 #, python-format
 msgid "Delete \"%s\"?"
@@ -600,7 +600,7 @@ msgid "Modified"
 msgstr "Dimodifikasi"
 
 msgid "Folder"
-msgstr "Direktori"
+msgstr "Folder"
 
 msgid "Search"
 msgstr "Cari"
@@ -871,10 +871,10 @@ msgid "Books in library order"
 msgstr "Buku menurut urutan perpustakaan"
 
 msgid "Next folder"
-msgstr "Direktori berikutnya"
+msgstr "Folder berikutnya"
 
 msgid "Previous folder"
-msgstr "Direktori sebelumnya"
+msgstr "Folder sebelumnya"
 
 msgid "Align bottom left"
 msgstr "Ratakan ke kiri bawah"
@@ -1151,7 +1151,7 @@ msgid "Edit archive"
 msgstr "Sunting arsip"
 
 msgid "Open containing folder"
-msgstr "Buka direktori yang memuat"
+msgstr "Buka folder yang memuat"
 
 #
 # File: src/library.py, line: 38
@@ -1363,10 +1363,10 @@ msgid "Opened before"
 msgstr "Dibuka terkini"
 
 msgid "Other folder…"
-msgstr "Direktori lain…"
+msgstr "Folder lain…"
 
 msgid "Move to folder"
-msgstr "Pindahkan ke direktori"
+msgstr "Pindahkan ke folder"
 
 #
 # File: src/bookmark.py, line: 229
@@ -1840,11 +1840,11 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"Otomatis membuka arsip berikutnya di direktori ketika melipat halaman "
-"terakhir, atau arsip sebelumnya ketika melipat halaman pertama."
+"Otomatis membuka arsip berikutnya di folder ketika melipat halaman terakhir, "
+"atau arsip sebelumnya ketika melipat halaman pertama."
 
 msgid "Go on into the next folder"
-msgstr "Buka direktori berikutnya secara otomatis"
+msgstr "Buka folder berikutnya secara otomatis"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1862,11 +1862,11 @@ msgstr ""
 "otomatis, bukan berkas terakhirnya."
 
 msgid "Open the previous folder at its first page"
-msgstr "Buka berkas pertama saat berpindah ke direktori sebelumnya"
+msgstr "Buka berkas pertama saat berpindah ke folder sebelumnya"
 
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
-"Saat berpindah ke direktori sebelumnya, membuka berkas pertamanya secara "
+"Saat berpindah ke folder sebelumnya, membuka berkas pertamanya secara "
 "otomatis, bukan berkas terakhirnya."
 
 msgid "Open a folder with the folders in it as one book"
@@ -1883,7 +1883,7 @@ msgid "File order"
 msgstr "Urutan berkas"
 
 msgid "Sort files in a folder by:"
-msgstr "Urutkan berkas dan direktori menurut:"
+msgstr "Urutkan berkas dan folder menurut:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Urutkan halaman di dalam arsip menurut:"
@@ -2999,7 +2999,7 @@ msgid "_Copy page"
 msgstr "_Salin halaman"
 
 msgid "Ope_n containing folder"
-msgstr "Buka direktori _yang memuat"
+msgstr "Buka folder _yang memuat"
 
 msgid "Save rotation to _file"
 msgstr "_Jadikan rotasi permanen di berkas"
@@ -3089,10 +3089,10 @@ msgid "Previous b_ook"
 msgstr "B_uku sebelumnya"
 
 msgid "Ne_xt folder"
-msgstr "D_irektori berikutnya"
+msgstr "Folder ber_ikutnya"
 
 msgid "Pre_vious folder"
-msgstr "_Direktori sebelumnya"
+msgstr "Fol_der sebelumnya"
 
 msgid "Zoom _in"
 msgstr "Perbesar Tamp_ilan"
@@ -3630,7 +3630,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "! Tidak dapat mengambil sampul buku \"%s\""
 
 msgid "Folders"
-msgstr "Direktori"
+msgstr "Folder"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
@@ -3708,7 +3708,7 @@ msgid "! Could not scan for new books: %s"
 msgstr "! Tidak dapat mencari buku baru: %s"
 
 msgid "Open among its fol_der's books"
-msgstr "B_uka di antara buku dalam direktorinya"
+msgstr "B_uka di antara buku dalam foldernya"
 
 msgid "Open in a new w_indow"
 msgstr "Buka dalam _Jendela Baru"
@@ -3841,7 +3841,7 @@ msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
 msgstr ""
-"Buku yang dipilih akan dikeluarkan dari perpustakaan. Buku dalam direktori "
+"Buku yang dipilih akan dikeluarkan dari perpustakaan. Buku dalam folder "
 "tanpa Tong Sampah dihapus permanen dan tidak dapat dipulihkan."
 
 msgid ""
@@ -4145,8 +4145,8 @@ msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
-"Memberi tahu perpustakaan ke mana sebuah direktori buku telah dipindahkan. "
-"Buku-buku tetap memiliki koleksi, bookmark, dan halaman terakhir yang dibaca."
+"Memberi tahu perpustakaan ke mana sebuah folder buku telah dipindahkan. Buku-"
+"buku tetap memiliki koleksi, bookmark, dan halaman terakhir yang dibaca."
 
 msgid "The books were in:"
 msgstr "Buku-buku tadinya di:"
@@ -4155,24 +4155,24 @@ msgid "They are now in:"
 msgstr "Sekarang berada di:"
 
 msgid "Select a folder"
-msgstr "Pilih direktori"
+msgstr "Pilih folder"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "Tidak ditemukan buku baru di direktori \"%s\"."
+msgstr "Tidak ditemukan buku baru di folder \"%s\"."
 
 msgid "No new books found in the watched folders."
-msgstr "Tidak ditemukan buku baru di direktori yang dipantau."
+msgstr "Tidak ditemukan buku baru di folder yang dipantau."
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "Tidak dapat membaca direktori \"%s\"."
+msgstr "Tidak dapat membaca folder \"%s\"."
 
 msgid "Collection list"
 msgstr "Daftar koleksi"
 
 msgid "_Watched folders…"
-msgstr "Direktori yang _dipantau…"
+msgstr "Folder yang _dipantau…"
 
 msgid "Search the library"
 msgstr "Cari di perpustakaan"
@@ -4249,25 +4249,24 @@ msgstr "Mencari buku baru…"
 
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr ""
-"Buku baru \"%(bookname)s\" ditambahkan dari direktori \"%(directory)s\"."
+msgstr "Buku baru \"%(bookname)s\" ditambahkan dari folder \"%(directory)s\"."
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "%(count)d buku baru ditambahkan dari direktori \"%(directory)s\"."
+msgstr[0] "%(count)d buku baru ditambahkan dari folder \"%(directory)s\"."
 
 msgid "Watched folders"
-msgstr "Direktori yang dipantau"
+msgstr "Folder yang dipantau"
 
 msgid "_Scan now"
 msgstr "_Pindai sekarang"
 
 msgid "With subfolders"
-msgstr "Dengan subdirektori"
+msgstr "Dengan subfolder"
 
 msgid "Excluded folders"
-msgstr "Direktori yang dikecualikan"
+msgstr "Folder yang dikecualikan"
 
 msgid "_Exclude…"
 msgstr "_Kecualikan…"

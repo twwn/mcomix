@@ -625,7 +625,7 @@ msgstr "Wyszukaj"
 
 #, python-format
 msgid "The folder could not be read: %s"
-msgstr "Nie można odczytać folderu: %s"
+msgstr "Nie można odczytać katalogu: %s"
 
 #, python-format
 msgid "%d page"
@@ -685,7 +685,7 @@ msgstr "Nie można wyświetlić okna wyboru plików"
 
 #, python-format
 msgid "! Could not unpack into %s; the temporary folder is used instead."
-msgstr "! Nie można rozpakować do %s; używany jest folder tymczasowy."
+msgstr "! Nie można rozpakować do %s; używany jest katalog tymczasowy."
 
 #
 # File: src/filehandler.py, line: 285
@@ -882,7 +882,7 @@ msgid "Random page"
 msgstr "Losowa strona"
 
 msgid "Random book in the folder"
-msgstr "Losowa książka w folderze"
+msgstr "Losowa książka w katalogu"
 
 msgid "Shuffle books"
 msgstr "Losowa kolejność książek"
@@ -1688,10 +1688,10 @@ msgstr ""
 "ostatnio używanych plików."
 
 msgid "Open \"Save page as…\" in the folder last saved into"
-msgstr "Otwieraj „Zapisz stronę jako…” w folderze ostatniego zapisu"
+msgstr "Otwieraj „Zapisz stronę jako…” w katalogu ostatniego zapisu"
 
 msgid "Otherwise it opens in the home folder."
-msgstr "W przeciwnym razie otwiera się w folderze domowym."
+msgstr "W przeciwnym razie otwiera się w katalogu domowym."
 
 msgid "Save an edited archive as:"
 msgstr "Zapisz edytowane archiwum jako:"
@@ -1721,16 +1721,16 @@ msgstr ""
 
 msgid "Keep empty folders and comments when repacking as ZIP"
 msgstr ""
-"Zachowuj puste foldery i komentarze przy przepakowywaniu do formatu ZIP"
+"Zachowuj puste katalogi i komentarze przy przepakowywaniu do formatu ZIP"
 
 msgid ""
 "\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
 "file, its comment and the comments of its files. The folders and comments of "
 "other formats are not read."
 msgstr ""
-"\"Przepakuj do formatu ZIP…\" przenosi z pliku ZIP lub CBZ jego foldery bez "
-"plików, jego komentarz i komentarze jego plików. Foldery i komentarze innych "
-"formatów nie są odczytywane."
+"\"Przepakuj do formatu ZIP…\" przenosi z pliku ZIP lub CBZ jego katalogi bez "
+"plików, jego komentarz i komentarze jego plików. Katalogi i komentarze "
+"innych formatów nie są odczytywane."
 
 msgid "Comment file extensions:"
 msgstr "Rozszerzenia plików z uwagami:"
@@ -1870,7 +1870,7 @@ msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
 "book; past the first, the previous one."
 msgstr ""
-"Po ostatniej książce w folderze otwiera następny sąsiedni folder z książką; "
+"Po ostatniej książce w katalogu otwiera następny sąsiedni katalog z książką; "
 "przed pierwszą – poprzedni."
 
 msgid "Open the previous book at its first page"
@@ -1890,14 +1890,14 @@ msgstr ""
 "plik zamiast ostatniego."
 
 msgid "Open a folder with the folders in it as one book"
-msgstr "Otwieraj folder wraz z folderami w nim jako jedną książkę"
+msgstr "Otwieraj katalog wraz z katalogami w nim jako jedną książkę"
 
 msgid ""
 "A folder is read with the folders in it, two levels down. The next folder is "
 "then the one beside it."
 msgstr ""
-"Folder jest czytany wraz z folderami w nim, dwa poziomy w dół. Następny "
-"folder jest wtedy sąsiednim."
+"Katalog jest czytany wraz z katalogami w nim, dwa poziomy w dół. Następny "
+"katalog jest wtedy sąsiednim."
 
 msgid "File order"
 msgstr "Kolejność plików"
@@ -2408,11 +2408,11 @@ msgid ""
 "disk. Empty, the system's temporary folder. Takes effect with the next book "
 "opened."
 msgstr ""
-"Folder, do którego archiwa są rozpakowywane podczas czytania, np. dysk RAM. "
-"Puste: folder tymczasowy systemu. Obowiązuje od następnej otwartej książki."
+"Katalog, do którego archiwa są rozpakowywane podczas czytania, np. dysk RAM. "
+"Puste: katalog tymczasowy systemu. Obowiązuje od następnej otwartej książki."
 
 msgid "The temporary folder"
-msgstr "Folder tymczasowy"
+msgstr "Katalog tymczasowy"
 
 #
 # File: src/preferences.py, line: 295
@@ -2804,7 +2804,7 @@ msgid "_Page number"
 msgstr "_Numer strony"
 
 msgid "_Book number in folder"
-msgstr "N_umer książki w folderze"
+msgstr "N_umer książki w katalogu"
 
 msgid "Page si_ze and scale"
 msgstr "_Rozmiar i skala strony"
@@ -4032,11 +4032,11 @@ msgid "Kept %d book whose folder is not there, as on a drive not connected."
 msgid_plural ""
 "Kept %d books whose folders are not there, as on a drive not connected."
 msgstr[0] ""
-"Zachowano %d książkę, której folderu brak, jak na niepodłączonym dysku."
+"Zachowano %d książkę, której katalogu brak, jak na niepodłączonym dysku."
 msgstr[1] ""
-"Zachowano %d książki, których folderów brak, jak na niepodłączonym dysku."
+"Zachowano %d książki, których katalogów brak, jak na niepodłączonym dysku."
 msgstr[2] ""
-"Zachowano %d książek, których folderów brak, jak na niepodłączonym dysku."
+"Zachowano %d książek, których katalogów brak, jak na niepodłączonym dysku."
 
 #, python-format
 msgid "Joined %d book with the book of its file."
@@ -4291,7 +4291,7 @@ msgid "Books you read are filed here, under Recent."
 msgstr "Przeczytane książki trafiają tutaj, do kolekcji Ostatnio używane."
 
 msgid "Add books and folders, or drop them here."
-msgstr "Dodaj książki i foldery albo upuść je tutaj."
+msgstr "Dodaj książki i katalogi albo upuść je tutaj."
 
 msgctxt "library, empty"
 msgid "_Open…"

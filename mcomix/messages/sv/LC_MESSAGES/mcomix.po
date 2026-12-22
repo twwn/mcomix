@@ -507,7 +507,7 @@ msgstr "Den öppna boken behåller sina ändringar."
 
 #, python-format
 msgid "Could not show the folder: %s"
-msgstr "Kunde inte visa katalogen: %s"
+msgstr "Kunde inte visa mappen: %s"
 
 #
 # File: src/library.py, line: 832
@@ -520,8 +520,7 @@ msgid "There is not enough room there: the file is %s."
 msgstr "Det finns inte tillräckligt med plats där: filen är %s."
 
 msgid "There is no trash for this folder, so it cannot be restored."
-msgstr ""
-"Den här katalogen har ingen papperskorg, så filen kan inte återställas."
+msgstr "Den här mappen har ingen papperskorg, så filen kan inte återställas."
 
 #, python-format
 msgid "Delete \"%s\"?"
@@ -619,7 +618,7 @@ msgid "Modified"
 msgstr "Modifieringstid"
 
 msgid "Folder"
-msgstr "Katalog"
+msgstr "Mapp"
 
 msgid "Search"
 msgstr "Sök"
@@ -893,10 +892,10 @@ msgid "Books in library order"
 msgstr "Böcker i bibliotekets ordning"
 
 msgid "Next folder"
-msgstr "Nästa katalog"
+msgstr "Nästa mapp"
 
 msgid "Previous folder"
-msgstr "Föregående katalog"
+msgstr "Föregående mapp"
 
 msgid "Align bottom left"
 msgstr "Rulla till nedre vänstra"
@@ -1173,7 +1172,7 @@ msgid "Edit archive"
 msgstr "Redigera arkiv"
 
 msgid "Open containing folder"
-msgstr "Öppna innehållande katalog"
+msgstr "Öppna innehållande mapp"
 
 #
 # File: src/library.py, line: 38
@@ -1388,10 +1387,10 @@ msgid "Opened before"
 msgstr "Nyligen öppnade"
 
 msgid "Other folder…"
-msgstr "Annan katalog…"
+msgstr "Annan mapp…"
 
 msgid "Move to folder"
-msgstr "Flytta till katalog"
+msgstr "Flytta till mapp"
 
 #
 # File: src/bookmark.py, line: 229
@@ -1854,11 +1853,11 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"Öppna automatiskt nästa arkiv i katalogen när vi bläddrar förbi den sista "
+"Öppna automatiskt nästa arkiv i mappen när vi bläddrar förbi den sista "
 "sidan, eller det föregående arkivet när vi bläddrar förbi den första sidan."
 
 msgid "Go on into the next folder"
-msgstr "Öppna automatiskt nästa katalog"
+msgstr "Öppna automatiskt nästa mapp"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1876,11 +1875,11 @@ msgstr ""
 "stället för dess sista fil."
 
 msgid "Open the previous folder at its first page"
-msgstr "Öppna den första filen när du går till föregående katalog"
+msgstr "Öppna den första filen när du går till föregående mapp"
 
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
-"Öppna automatiskt den första filen i föregående katalog när du går dit, i "
+"Öppna automatiskt den första filen i föregående mapp när du går dit, i "
 "stället för dess sista fil."
 
 msgid "Open a folder with the folders in it as one book"
@@ -1897,7 +1896,7 @@ msgid "File order"
 msgstr "Filordning"
 
 msgid "Sort files in a folder by:"
-msgstr "Sortera filer och kataloger efter:"
+msgstr "Sortera filer och mappar efter:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Sortera sidorna i ett arkiv efter:"
@@ -3015,7 +3014,7 @@ msgid "_Copy page"
 msgstr "Kopi_era sidan"
 
 msgid "Ope_n containing folder"
-msgstr "Öpp_na innehållande katalog"
+msgstr "Öpp_na innehållande mapp"
 
 msgid "Save rotation to _file"
 msgstr "Spara rotatio_nen i filen"
@@ -3105,10 +3104,10 @@ msgid "Previous b_ook"
 msgstr "Föregående b_ok"
 
 msgid "Ne_xt folder"
-msgstr "N_ästa katalog"
+msgstr "N_ästa mapp"
 
 msgid "Pre_vious folder"
-msgstr "För_egående katalog"
+msgstr "För_egående mapp"
 
 msgid "Zoom _in"
 msgstr "Zooma _in"
@@ -3665,7 +3664,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "! Kunde inte hämta omslag för boken \"%s\""
 
 msgid "Folders"
-msgstr "Kataloger"
+msgstr "Mappar"
 
 #
 # File: src/comment.py, line: 53
@@ -3751,7 +3750,7 @@ msgid "! Could not scan for new books: %s"
 msgstr "! Kunde inte leta efter nya böcker: %s"
 
 msgid "Open among its fol_der's books"
-msgstr "Öppna bland böckerna i dess katal_og"
+msgstr "Öppna b_land böckerna i dess mapp"
 
 msgid "Open in a new w_indow"
 msgstr "Öppna i nytt _fönster"
@@ -3888,7 +3887,7 @@ msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
 msgstr ""
-"De valda böckerna tas bort från biblioteket. Böcker i en katalog utan "
+"De valda böckerna tas bort från biblioteket. Böcker i en mapp utan "
 "papperskorg tas bort permanent och kan inte återställas."
 
 msgid ""
@@ -4208,7 +4207,7 @@ msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
-"Talar om för biblioteket vart en katalog med böcker har flyttats. Böckerna "
+"Talar om för biblioteket vart en mapp med böcker har flyttats. Böckerna "
 "behåller sina samlingar, sina bokmärken och sidorna de var lästa till."
 
 msgid "The books were in:"
@@ -4218,24 +4217,24 @@ msgid "They are now in:"
 msgstr "De ligger nu i:"
 
 msgid "Select a folder"
-msgstr "Välj en katalog"
+msgstr "Välj en mapp"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "Inga nya böcker hittades i katalogen '%s'."
+msgstr "Inga nya böcker hittades i mappen '%s'."
 
 msgid "No new books found in the watched folders."
-msgstr "Inga nya böcker hittades i de bevakade katalogerna."
+msgstr "Inga nya böcker hittades i de bevakade mapparna."
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "Det gick inte att läsa katalogen '%s'."
+msgstr "Det gick inte att läsa mappen '%s'."
 
 msgid "Collection list"
 msgstr "Samlingslista"
 
 msgid "_Watched folders…"
-msgstr "_Bevakade kataloger…"
+msgstr "_Bevakade mappar…"
 
 msgid "Search the library"
 msgstr "Sök i biblioteket"
@@ -4312,25 +4311,25 @@ msgstr "Letar efter nya böcker…"
 
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Lade till ny bok '%(bookname)s' från katalogen '%(directory)s'."
+msgstr "Lade till ny bok '%(bookname)s' från mappen '%(directory)s'."
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Lade till %(count)d nya böcker från katalogen '%(directory)s'."
-msgstr[1] "Lade till %(count)d nya böcker från katalogen '%(directory)s'."
+msgstr[0] "Lade till %(count)d nya böcker från mappen '%(directory)s'."
+msgstr[1] "Lade till %(count)d nya böcker från mappen '%(directory)s'."
 
 msgid "Watched folders"
-msgstr "Bevakade kataloger"
+msgstr "Bevakade mappar"
 
 msgid "_Scan now"
 msgstr "_Skanna nu"
 
 msgid "With subfolders"
-msgstr "Med underkataloger"
+msgstr "Med undermappar"
 
 msgid "Excluded folders"
-msgstr "Exkluderade kataloger"
+msgstr "Exkluderade mappar"
 
 msgid "_Exclude…"
 msgstr "_Exkludera…"

@@ -481,7 +481,7 @@ msgstr "کتاب باز تغییراتش را نگه می‌دارد."
 
 #, python-format
 msgid "Could not show the folder: %s"
-msgstr "نمایش شاخه ممکن نشد: %s"
+msgstr "نمایش پوشه ممکن نشد: %s"
 
 msgid "Save page as"
 msgstr "ذخیرهٔ صفحه به نام"
@@ -491,7 +491,7 @@ msgid "There is not enough room there: the file is %s."
 msgstr "آنجا فضای کافی نیست: اندازهٔ پرونده %s است."
 
 msgid "There is no trash for this folder, so it cannot be restored."
-msgstr "این شاخه زباله‌دان ندارد، پس دیگر بازیابی نمی‌شود."
+msgstr "این پوشه زباله‌دان ندارد، پس دیگر بازیابی نمی‌شود."
 
 #, python-format
 msgid "Delete \"%s\"?"
@@ -587,7 +587,7 @@ msgid "Modified"
 msgstr "آخرین تغییر"
 
 msgid "Folder"
-msgstr "شاخه"
+msgstr "پوشه"
 
 msgid "Search"
 msgstr "جست‌وجو"
@@ -853,10 +853,10 @@ msgid "Books in library order"
 msgstr "کتاب‌ها به ترتیب کتاب‌خانه"
 
 msgid "Next folder"
-msgstr "شاخهٔ بعدی"
+msgstr "پوشهٔ بعدی"
 
 msgid "Previous folder"
-msgstr "شاخهٔ پیشین"
+msgstr "پوشهٔ پیشین"
 
 msgid "Align bottom left"
 msgstr "تراز پایین چپ"
@@ -1132,7 +1132,7 @@ msgid "Edit archive"
 msgstr "ویرایش بایگانی"
 
 msgid "Open containing folder"
-msgstr "گشودن شاخهٔ دربرگیرنده"
+msgstr "گشودن پوشهٔ دربرگیرنده"
 
 #
 # File: src/library.py, line: 38
@@ -1339,10 +1339,10 @@ msgid "Opened before"
 msgstr "اخیراً گشوده‌شده"
 
 msgid "Other folder…"
-msgstr "شاخهٔ دیگر…"
+msgstr "پوشهٔ دیگر…"
 
 msgid "Move to folder"
-msgstr "انتقال به شاخه"
+msgstr "انتقال به پوشه"
 
 #
 # File: src/bookmark.py, line: 229
@@ -1779,11 +1779,11 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"هنگام گذشتن از آخرین صفحه، بایگانی بعدی همان شاخه را و هنگام بازگشت از "
+"هنگام گذشتن از آخرین صفحه، بایگانی بعدی همان پوشه را و هنگام بازگشت از "
 "نخستین صفحه، بایگانی پیشین را به‌طور خودکار می‌گشاید."
 
 msgid "Go on into the next folder"
-msgstr "گشودن خودکار شاخهٔ بعدی"
+msgstr "گشودن خودکار پوشهٔ بعدی"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1801,11 +1801,11 @@ msgstr ""
 "خودکار می‌گشاید."
 
 msgid "Open the previous folder at its first page"
-msgstr "گشودن نخستین پرونده هنگام رفتن به شاخهٔ پیشین"
+msgstr "گشودن نخستین پرونده هنگام رفتن به پوشهٔ پیشین"
 
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
-"هنگام رفتن به شاخهٔ پیشین، به جای آخرین پرونده، نخستین پروندهٔ آن را به‌طور "
+"هنگام رفتن به پوشهٔ پیشین، به جای آخرین پرونده، نخستین پروندهٔ آن را به‌طور "
 "خودکار می‌گشاید."
 
 msgid "Open a folder with the folders in it as one book"
@@ -1822,7 +1822,7 @@ msgid "File order"
 msgstr "ترتیب پرونده‌ها"
 
 msgid "Sort files in a folder by:"
-msgstr "مرتب‌سازی پرونده‌ها و شاخه‌ها بر پایهٔ:"
+msgstr "مرتب‌سازی پرونده‌ها و پوشه‌ها بر پایهٔ:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "مرتب‌سازی صفحه‌های درون بایگانی بر پایهٔ:"
@@ -2916,7 +2916,7 @@ msgid "_Copy page"
 msgstr "ر_ونوشت صفحه"
 
 msgid "Ope_n containing folder"
-msgstr "گشودن _شاخهٔ دربرگیرنده"
+msgstr "گشودن پو_شهٔ دربرگیرنده"
 
 msgid "Save rotation to _file"
 msgstr "ذخیرهٔ چرخش در _پرونده"
@@ -3007,10 +3007,10 @@ msgid "Previous b_ook"
 msgstr "کتاب _پیشین"
 
 msgid "Ne_xt folder"
-msgstr "شاخ_هٔ بعدی"
+msgstr "پوش_هٔ بعدی"
 
 msgid "Pre_vious folder"
-msgstr "_شاخهٔ پیشین"
+msgstr "پو_شهٔ پیشین"
 
 msgid "Zoom _in"
 msgstr "_بزرگنمایی"
@@ -3555,7 +3555,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "! گرفتن جلد کتاب «%s» ممکن نشد"
 
 msgid "Folders"
-msgstr "شاخه‌ها"
+msgstr "پوشه‌ها"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
@@ -3631,7 +3631,7 @@ msgid "! Could not scan for new books: %s"
 msgstr "! پویش کتاب‌های تازه ممکن نشد: %s"
 
 msgid "Open among its fol_der's books"
-msgstr "گشودن میان کتاب‌های _شاخهٔ آن"
+msgstr "گشودن میان کتاب‌های پو_شهٔ آن"
 
 msgid "Open in a new w_indow"
 msgstr "گشودن _در پنجرهٔ جدید"
@@ -3762,7 +3762,7 @@ msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
 msgstr ""
-"کتاب‌های برگزیده از کتاب‌خانه برداشته می‌شوند. هر کدام که در شاخه‌ای بی زباله‌دان "
+"کتاب‌های برگزیده از کتاب‌خانه برداشته می‌شوند. هر کدام که در پوشه‌ای بی زباله‌دان "
 "باشد برای همیشه پاک می‌شود و دیگر بازیابی نمی‌شود."
 
 msgid ""
@@ -4079,7 +4079,7 @@ msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
-"به کتاب‌خانه می‌گوید شاخه‌ای از کتاب‌ها به کجا منتقل شده است. کتاب‌ها مجموعه‌ها، "
+"به کتاب‌خانه می‌گوید پوشه‌ای از کتاب‌ها به کجا منتقل شده است. کتاب‌ها مجموعه‌ها، "
 "نشانک‌ها و صفحه‌هایی را که تا آن‌جا خوانده شده‌اند نگه می‌دارند."
 
 msgid "The books were in:"
@@ -4089,24 +4089,24 @@ msgid "They are now in:"
 msgstr "اکنون این‌جا هستند:"
 
 msgid "Select a folder"
-msgstr "شاخه‌ای را برگزنید"
+msgstr "پوشه‌ای را برگزنید"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "هیچ کتاب تازه‌ای در شاخهٔ «%s» یافت نشد."
+msgstr "هیچ کتاب تازه‌ای در پوشهٔ «%s» یافت نشد."
 
 msgid "No new books found in the watched folders."
-msgstr "هیچ کتاب تازه‌ای در شاخه‌های زیر نظر یافت نشد."
+msgstr "هیچ کتاب تازه‌ای در پوشه‌های زیر نظر یافت نشد."
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "شاخهٔ «%s» خوانده نشد."
+msgstr "پوشهٔ «%s» خوانده نشد."
 
 msgid "Collection list"
 msgstr "فهرست مجموعه‌ها"
 
 msgid "_Watched folders…"
-msgstr "شاخه‌های _زیر نظر…"
+msgstr "پوشه‌های _زیر نظر…"
 
 msgid "Search the library"
 msgstr "جست‌وجو در کتاب‌خانه"
@@ -4183,25 +4183,25 @@ msgstr "پویش کتاب‌های تازه…"
 
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "کتاب تازهٔ «%(bookname)s» از شاخهٔ «%(directory)s» افزوده شد."
+msgstr "کتاب تازهٔ «%(bookname)s» از پوشهٔ «%(directory)s» افزوده شد."
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "%(count)d کتاب تازه از شاخهٔ «%(directory)s» افزوده شد."
-msgstr[1] "%(count)d کتاب تازه از شاخهٔ «%(directory)s» افزوده شد."
+msgstr[0] "%(count)d کتاب تازه از پوشهٔ «%(directory)s» افزوده شد."
+msgstr[1] "%(count)d کتاب تازه از پوشهٔ «%(directory)s» افزوده شد."
 
 msgid "Watched folders"
-msgstr "شاخه‌های زیر نظر"
+msgstr "پوشه‌های زیر نظر"
 
 msgid "_Scan now"
 msgstr "_پویش کن"
 
 msgid "With subfolders"
-msgstr "همراه با زیرشاخه‌ها"
+msgstr "همراه با زیرپوشه‌ها"
 
 msgid "Excluded folders"
-msgstr "شاخه‌های مستثنا"
+msgstr "پوشه‌های مستثنا"
 
 msgid "_Exclude…"
 msgstr "_مستثنا کردن…"

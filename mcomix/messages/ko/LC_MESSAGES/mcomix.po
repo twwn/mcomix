@@ -428,7 +428,7 @@ msgstr "열린 책은 변경 사항을 그대로 유지합니다."
 
 #, python-format
 msgid "Could not show the folder: %s"
-msgstr "디렉토리를 표시할 수 없습니다: %s"
+msgstr "폴더를 표시할 수 없습니다: %s"
 
 msgid "Save page as"
 msgstr "페이지를 다른 이름으로 저장"
@@ -438,7 +438,7 @@ msgid "There is not enough room there: the file is %s."
 msgstr "공간이 부족합니다: 파일 크기는 %s입니다."
 
 msgid "There is no trash for this folder, so it cannot be restored."
-msgstr "이 디렉토리에는 휴지통이 없으므로 복원할 수 없습니다."
+msgstr "이 폴더에는 휴지통이 없으므로 복원할 수 없습니다."
 
 #, python-format
 msgid "Delete \"%s\"?"
@@ -525,7 +525,7 @@ msgid "Modified"
 msgstr "마지막 수정"
 
 msgid "Folder"
-msgstr "디렉토리"
+msgstr "폴더"
 
 msgid "Search"
 msgstr "검색"
@@ -577,7 +577,7 @@ msgstr "! %s에 압축을 풀 수 없어 임시 폴더를 사용합니다."
 
 #, python-format
 msgid "No images in '%s'"
-msgstr "다음 디렉토리에 파일이 없습니다: '%s'"
+msgstr "다음 폴더에 파일이 없습니다: '%s'"
 
 #, python-format
 msgid "Could not open %s: No such file."
@@ -736,10 +736,10 @@ msgid "Books in library order"
 msgstr "라이브러리 순서로 책 열기"
 
 msgid "Next folder"
-msgstr "다음 디렉토리"
+msgstr "다음 폴더"
 
 msgid "Previous folder"
-msgstr "이전 디렉토리"
+msgstr "이전 폴더"
 
 msgid "Align bottom left"
 msgstr "왼쪽 아래로 스크롤"
@@ -961,7 +961,7 @@ msgid "Edit archive"
 msgstr "압축파일 편집"
 
 msgid "Open containing folder"
-msgstr "포함하는 디렉토리 열기"
+msgstr "포함하는 폴더 열기"
 
 msgid "Library"
 msgstr "라이브러리"
@@ -1160,10 +1160,10 @@ msgid "Opened before"
 msgstr "최근에 연 위치"
 
 msgid "Other folder…"
-msgstr "다른 디렉토리…"
+msgstr "다른 폴더…"
 
 msgid "Move to folder"
-msgstr "디렉토리로 이동"
+msgstr "폴더로 이동"
 
 msgid "_Edit commands…"
 msgstr "명령 편집(_E)…"
@@ -1581,10 +1581,10 @@ msgid ""
 "the previous one."
 msgstr ""
 "압축 파일의 처음과 끝에서 이전/다음으로 페이지를 넘기면\\n이전/다음 압축파일"
-"을 불러옵니다.\\n같은 디렉토리 안에만 적용됩니다."
+"을 불러옵니다.\\n같은 폴더 안에만 적용됩니다."
 
 msgid "Go on into the next folder"
-msgstr "자동으로 다음 디렉토리 열기"
+msgstr "자동으로 다음 폴더 열기"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1601,11 +1601,10 @@ msgstr ""
 "이전 압축 파일로 이동할 때 그 마지막 파일 대신 첫 파일을 자동으로 엽니다."
 
 msgid "Open the previous folder at its first page"
-msgstr "이전 디렉터리로 이동할 때 첫 파일 열기"
+msgstr "이전 폴더로 이동할 때 첫 파일 열기"
 
 msgid "Open the previous folder at its first page rather than at its last."
-msgstr ""
-"이전 디렉터리로 이동할 때 그 마지막 파일 대신 첫 파일을 자동으로 엽니다."
+msgstr "이전 폴더로 이동할 때 그 마지막 파일 대신 첫 파일을 자동으로 엽니다."
 
 msgid "Open a folder with the folders in it as one book"
 msgstr "폴더를 그 안의 폴더들과 함께 한 권의 책으로 열기"
@@ -1621,7 +1620,7 @@ msgid "File order"
 msgstr "파일 순서"
 
 msgid "Sort files in a folder by:"
-msgstr "파일과 디렉토리를 다음에 따라 정렬:"
+msgstr "파일과 폴더를 다음에 따라 정렬:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "압축파일 안의 페이지 정렬방식:"
@@ -2608,7 +2607,7 @@ msgid "_Copy page"
 msgstr "쪽 복사(_P)"
 
 msgid "Ope_n containing folder"
-msgstr "포함하는 디렉토리 열기(_N)"
+msgstr "포함하는 폴더 열기(_N)"
 
 msgid "Save rotation to _file"
 msgstr "회전을 파일에 저장(_S)"
@@ -2690,10 +2689,10 @@ msgid "Previous b_ook"
 msgstr "이전 책(_O)"
 
 msgid "Ne_xt folder"
-msgstr "다음 디렉토리(_X)"
+msgstr "다음 폴더(_X)"
 
 msgid "Pre_vious folder"
-msgstr "이전 디렉토리(_V)"
+msgstr "이전 폴더(_V)"
 
 msgid "Zoom _in"
 msgstr "확대(_I)"
@@ -3164,7 +3163,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "! 다음 책의 커버 이미지를 얻지 못했습니다: \"%s\""
 
 msgid "Folders"
-msgstr "디렉토리"
+msgstr "폴더"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
@@ -3237,7 +3236,7 @@ msgid "! Could not scan for new books: %s"
 msgstr "! 새 책을 검색할 수 없습니다: %s"
 
 msgid "Open among its fol_der's books"
-msgstr "디렉토리의 책 사이에서 열기(_D)"
+msgstr "폴더의 책 사이에서 열기(_D)"
 
 msgid "Open in a new w_indow"
 msgstr "새 창에서 열기(_I)"
@@ -3364,8 +3363,8 @@ msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
 msgstr ""
-"선택한 책은 라이브러리에서 제거됩니다. 휴지통이 없는 디렉토리에 있는 책은 영"
-"구히 삭제되며 복원할 수 없습니다."
+"선택한 책은 라이브러리에서 제거됩니다. 휴지통이 없는 폴더에 있는 책은 영구히 "
+"삭제되며 복원할 수 없습니다."
 
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
@@ -3633,8 +3632,8 @@ msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
-"책이 든 디렉토리가 어디로 옮겨졌는지 라이브러리에 알려 줍니다. 책의 모음집, "
-"책갈피, 읽던 페이지는 그대로 유지됩니다."
+"책이 든 폴더가 어디로 옮겨졌는지 라이브러리에 알려 줍니다. 책의 모음집, 책갈"
+"피, 읽던 페이지는 그대로 유지됩니다."
 
 msgid "The books were in:"
 msgstr "책이 있던 곳:"
@@ -3643,24 +3642,24 @@ msgid "They are now in:"
 msgstr "지금 있는 곳:"
 
 msgid "Select a folder"
-msgstr "디렉토리 선택"
+msgstr "폴더 선택"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "디렉토리 '%s'에서 새 책을 찾지 못했습니다."
+msgstr "폴더 '%s'에서 새 책을 찾지 못했습니다."
 
 msgid "No new books found in the watched folders."
-msgstr "감시 중인 디렉토리에서 새 책을 찾지 못했습니다."
+msgstr "감시 중인 폴더에서 새 책을 찾지 못했습니다."
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "디렉토리 '%s'을(를) 읽을 수 없습니다."
+msgstr "폴더 '%s'을(를) 읽을 수 없습니다."
 
 msgid "Collection list"
 msgstr "모음집 목록"
 
 msgid "_Watched folders…"
-msgstr "감시 중인 디렉토리(_W)…"
+msgstr "감시 중인 폴더(_W)…"
 
 msgid "Search the library"
 msgstr "라이브러리 검색"
@@ -3738,24 +3737,24 @@ msgstr "새 책 검색…"
 
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "새 책 '%(bookname)s'을 디렉토리 '%(directory)s'에서 추가했습니다."
+msgstr "새 책 '%(bookname)s'을 폴더 '%(directory)s'에서 추가했습니다."
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "새 책 %(count)d 권을 디렉토리 '%(directory)s'에서 추가했습니다."
+msgstr[0] "새 책 %(count)d 권을 폴더 '%(directory)s'에서 추가했습니다."
 
 msgid "Watched folders"
-msgstr "감시 중인 디렉토리"
+msgstr "감시 중인 폴더"
 
 msgid "_Scan now"
 msgstr "지금 검색(_S)"
 
 msgid "With subfolders"
-msgstr "하위 디렉토리 포함"
+msgstr "하위 폴더 포함"
 
 msgid "Excluded folders"
-msgstr "제외된 디렉토리"
+msgstr "제외된 폴더"
 
 msgid "_Exclude…"
 msgstr "제외(_E)…"

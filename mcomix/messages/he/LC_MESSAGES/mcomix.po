@@ -432,7 +432,7 @@ msgstr "הספר הפתוח שומר על השינויים שלו."
 
 #, python-format
 msgid "Could not show the folder: %s"
-msgstr "לא ניתן להציג את המדור: %s"
+msgstr "לא ניתן להציג את התיקייה: %s"
 
 msgid "Save page as"
 msgstr "שמירת עמוד בשם"
@@ -442,7 +442,7 @@ msgid "There is not enough room there: the file is %s."
 msgstr "אין שם מספיק מקום: גודל הקובץ הוא %s."
 
 msgid "There is no trash for this folder, so it cannot be restored."
-msgstr "למדור זה אין אשפה, ולכן לא ניתן יהיה לשחזר את הקובץ."
+msgstr "לתיקייה זו אין אשפה, ולכן לא ניתן יהיה לשחזר את הקובץ."
 
 #, python-format
 msgid "Delete \"%s\"?"
@@ -534,7 +534,7 @@ msgid "Modified"
 msgstr "שונה לאחרונה"
 
 msgid "Folder"
-msgstr "מדור"
+msgstr "תיקייה"
 
 msgid "Search"
 msgstr "חיפוש"
@@ -747,10 +747,10 @@ msgid "Books in library order"
 msgstr "חוברות בסדר הספרייה"
 
 msgid "Next folder"
-msgstr "מדור הבא"
+msgstr "התיקייה הבאה"
 
 msgid "Previous folder"
-msgstr "מדור קודם"
+msgstr "התיקייה הקודמת"
 
 msgid "Align bottom left"
 msgstr "גלילה אל שמאל תחתון"
@@ -976,7 +976,7 @@ msgid "Edit archive"
 msgstr "עריכת ארכיון"
 
 msgid "Open containing folder"
-msgstr "פתיחת המדור המכיל"
+msgstr "פתיחת התיקייה המכילה"
 
 msgid "Library"
 msgstr "ספרייה"
@@ -1176,10 +1176,10 @@ msgid "Opened before"
 msgstr "נפתחו לאחרונה"
 
 msgid "Other folder…"
-msgstr "מדור אחר…"
+msgstr "תיקייה אחרת…"
 
 msgid "Move to folder"
-msgstr "העברה אל מדור"
+msgstr "העברה אל תיקייה"
 
 msgid "_Edit commands…"
 msgstr "_עריכת פקודות…"
@@ -1231,7 +1231,7 @@ msgstr "זוהי פקודת־דמה של מפריד."
 
 #, python-format
 msgid "\"%s\" does not have a valid working directory."
-msgstr "ל־\"%s\" אין מדור עבודה תקין."
+msgstr "ל־\"%s\" אין תיקיית עבודה תקינה."
 
 #, python-format
 msgid "\"%s\" does not appear to have a valid executable."
@@ -1255,7 +1255,7 @@ msgid "Label"
 msgstr "תווית"
 
 msgid "Working directory"
-msgstr "מדור עבודה"
+msgstr "תיקיית עבודה"
 
 msgid "Disabled in archives"
 msgstr "מנוטרל בארכיונים"
@@ -1594,11 +1594,11 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"פתח אוטומטית את הארכיון הבא שבמדור הקבצים בעת דפדוף מעבר לעמוד האחרון, או של "
-"הארכיון הקודם בעת דפדוף מעבר לעמוד הראשון."
+"פתח אוטומטית את הארכיון הבא שבתיקיית הקבצים בעת דפדוף מעבר לעמוד האחרון, או "
+"של הארכיון הקודם בעת דפדוף מעבר לעמוד הראשון."
 
 msgid "Go on into the next folder"
-msgstr "פתח את המדור הבא אוטומטית"
+msgstr "פתח את התיקייה הבאה אוטומטית"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1615,11 +1615,11 @@ msgstr ""
 "בעת מעבר לארכיון הקודם ייפתח אוטומטית הקובץ הראשון שבו, במקום הקובץ האחרון."
 
 msgid "Open the previous folder at its first page"
-msgstr "פתיחת הקובץ הראשון בעת מעבר למדור הקודם"
+msgstr "פתיחת הקובץ הראשון בעת מעבר לתיקייה הקודמת"
 
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
-"בעת מעבר למדור הקודם ייפתח אוטומטית הקובץ הראשון שבו, במקום הקובץ האחרון."
+"בעת מעבר לתיקייה הקודמת ייפתח אוטומטית הקובץ הראשון שבה, במקום הקובץ האחרון."
 
 msgid "Open a folder with the folders in it as one book"
 msgstr "פתיחת תיקייה עם התיקיות שבתוכה כספר אחד"
@@ -1635,7 +1635,7 @@ msgid "File order"
 msgstr "מסדר קבצים"
 
 msgid "Sort files in a folder by:"
-msgstr "סדר קבצים ומדורים לפי:"
+msgstr "סדר קבצים ותיקיות לפי:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "סדר עמודים בתוך ארכיון לפי:"
@@ -2629,7 +2629,7 @@ msgid "_Copy page"
 msgstr "העת_קת עמוד"
 
 msgid "Ope_n containing folder"
-msgstr "פ_תיחת המדור המכיל"
+msgstr "פ_תיחת התיקייה המכילה"
 
 msgid "Save rotation to _file"
 msgstr "שמירת הסיבוב _לקובץ"
@@ -2659,7 +2659,7 @@ msgid "_Next page"
 msgstr "עמוד ה_בא"
 
 msgid "_Previous page"
-msgstr "עמוד _קודם"
+msgstr "עמוד קוד_ם"
 
 msgid "_First page"
 msgstr "עמוד _ראשון"
@@ -2711,10 +2711,10 @@ msgid "Previous b_ook"
 msgstr "ה_חוברת הקודמת"
 
 msgid "Ne_xt folder"
-msgstr "מד_ור הבא"
+msgstr "התי_קייה הבאה"
 
 msgid "Pre_vious folder"
-msgstr "מדור קוד_ם"
+msgstr "התיקייה הק_ודמת"
 
 msgid "Zoom _in"
 msgstr "זום _פנימה"
@@ -3268,7 +3268,7 @@ msgid "! Could not scan for new books: %s"
 msgstr "! לא ניתן לסרוק חוברות חדשות: %s"
 
 msgid "Open among its fol_der's books"
-msgstr "פתיחה בין הספרים במ_דור שלו"
+msgstr "פתיחה בין הספ_רים בתיקייה שלו"
 
 msgid "Open in a new w_indow"
 msgstr "פתיחה ב_חלון חדש"
@@ -3399,7 +3399,7 @@ msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
 msgstr ""
-"החוברות הנבחרות יוסרו מן הספרייה. חוברות במדור ללא אשפה יימחקו לצמיתות ולא "
+"החוברות הנבחרות יוסרו מן הספרייה. חוברות בתיקייה ללא אשפה יימחקו לצמיתות ולא "
 "ניתן יהיה לשחזר אותן."
 
 msgid ""
@@ -3690,34 +3690,34 @@ msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
-"מודיע לספרייה לאן הועבר מדור של חוברות. החוברות שומרות על האוספים, על "
+"מודיע לספרייה לאן הועברה תיקייה של חוברות. החוברות שומרות על האוספים, על "
 "הסימניות ועל העמודים שעד אליהם נקראו."
 
 msgid "The books were in:"
-msgstr "החוברות היו במדור:"
+msgstr "החוברות היו בתיקייה:"
 
 msgid "They are now in:"
-msgstr "כעת הן במדור:"
+msgstr "כעת הן בתיקייה:"
 
 msgid "Select a folder"
-msgstr "בחירת מדור"
+msgstr "בחירת תיקייה"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "לא נמצאו חוברות חדשות במדור '%s'."
+msgstr "לא נמצאו חוברות חדשות בתיקייה '%s'."
 
 msgid "No new books found in the watched folders."
-msgstr "לא נמצאו חוברות חדשות במדורים הנצפים."
+msgstr "לא נמצאו חוברות חדשות בתיקיות הנצפות."
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "לא ניתן לקרוא את המדור '%s'."
+msgstr "לא ניתן לקרוא את התיקייה '%s'."
 
 msgid "Collection list"
 msgstr "רשימת אוספים"
 
 msgid "_Watched folders…"
-msgstr "מדורים _נצפים…"
+msgstr "תיקיות _נצפות…"
 
 msgid "Search the library"
 msgstr "חיפוש בספרייה"
@@ -3794,25 +3794,25 @@ msgstr "סורק כעת עבור חוברות חדשות…"
 
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "התווספה חוברת חדשה '%(bookname)s' מן המדור '%(directory)s'."
+msgstr "התווספה חוברת חדשה '%(bookname)s' מן התיקייה '%(directory)s'."
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "התווספו %(count)d חוברות חדשות מן המדור '%(directory)s'."
-msgstr[1] "התווספו %(count)d חוברות חדשות מן המדור '%(directory)s'."
+msgstr[0] "התווספו %(count)d חוברות חדשות מן התיקייה '%(directory)s'."
+msgstr[1] "התווספו %(count)d חוברות חדשות מן התיקייה '%(directory)s'."
 
 msgid "Watched folders"
-msgstr "מדורים נצפים"
+msgstr "תיקיות נצפות"
 
 msgid "_Scan now"
 msgstr "_סרוק עכשיו"
 
 msgid "With subfolders"
-msgstr "עם מדורי משנה"
+msgstr "עם תיקיות משנה"
 
 msgid "Excluded folders"
-msgstr "מדורים מוחרגים"
+msgstr "תיקיות מוחרגות"
 
 msgid "_Exclude…"
 msgstr "_החרג…"

@@ -454,7 +454,7 @@ msgstr "Das geöffnete Buch behält seine Änderungen."
 
 #, python-format
 msgid "Could not show the folder: %s"
-msgstr "Konnte Verzeichnis nicht anzeigen: %s"
+msgstr "Konnte Ordner nicht anzeigen: %s"
 
 msgid "Save page as"
 msgstr "Seite speichern unter"
@@ -465,7 +465,7 @@ msgstr "Dort ist nicht genug Platz: die Datei ist %s groß."
 
 msgid "There is no trash for this folder, so it cannot be restored."
 msgstr ""
-"Für dieses Verzeichnis gibt es keinen Papierkorb, daher lässt sich die Datei "
+"Für diesen Ordner gibt es keinen Papierkorb, daher lässt sich die Datei "
 "nicht wiederherstellen."
 
 #, python-format
@@ -564,7 +564,7 @@ msgid "Modified"
 msgstr "Geändert"
 
 msgid "Folder"
-msgstr "Verzeichnis"
+msgstr "Ordner"
 
 msgid "Search"
 msgstr "Suchen"
@@ -776,10 +776,10 @@ msgid "Books in library order"
 msgstr "Bücher in Reihenfolge der Bibliothek"
 
 msgid "Next folder"
-msgstr "Nächstes Verzeichnis"
+msgstr "Nächster Ordner"
 
 msgid "Previous folder"
-msgstr "Vorheriges Verzeichnis"
+msgstr "Vorheriger Ordner"
 
 msgid "Align bottom left"
 msgstr "Unten links ausrichten"
@@ -1002,7 +1002,7 @@ msgid "Edit archive"
 msgstr "Archiv bearbeiten"
 
 msgid "Open containing folder"
-msgstr "Enthaltendes Verzeichnis öffnen"
+msgstr "Enthaltenden Ordner öffnen"
 
 msgid "Library"
 msgstr "Bibliothek"
@@ -1203,10 +1203,10 @@ msgid "Opened before"
 msgstr "Zuletzt geöffnet"
 
 msgid "Other folder…"
-msgstr "Anderes Verzeichnis…"
+msgstr "Anderer Ordner…"
 
 msgid "Move to folder"
-msgstr "In Verzeichnis verschieben"
+msgstr "In Ordner verschieben"
 
 msgid "_Edit commands…"
 msgstr "_Externe Programme bearbeiten…"
@@ -1644,12 +1644,12 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"Automatisch das nächste Archiv im Verzeichnis öffnen, wenn nach der letzten "
-"Seite umgeblättert wird oder das vorherige Archiv, wenn über die erste Seite "
+"Automatisch das nächste Archiv im Ordner öffnen, wenn nach der letzten Seite "
+"umgeblättert wird oder das vorherige Archiv, wenn über die erste Seite "
 "geblättert wird."
 
 msgid "Go on into the next folder"
-msgstr "Automatisch nächstes Verzeichnis öffnen"
+msgstr "Automatisch nächsten Ordner öffnen"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1667,13 +1667,12 @@ msgstr ""
 "gewechselt wird. Ansonsten wird die letzte Datei des Archives geöffnet."
 
 msgid "Open the previous folder at its first page"
-msgstr "Erste Datei öffnen, wenn zum vorherigen Verzeichnis gewechselt wird"
+msgstr "Erste Datei öffnen, wenn zum vorherigen Ordner gewechselt wird"
 
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
-"Die erste Datei des vorherigen Verzeichnisses wird automatisch geöffnet, "
-"wenn dorthin gewechselt wird. Ansonsten wird die letzte Datei im Verzeichnis "
-"geöffnet."
+"Die erste Datei des vorherigen Ordners wird automatisch geöffnet, wenn "
+"dorthin gewechselt wird. Ansonsten wird die letzte Datei im Ordner geöffnet."
 
 msgid "Open a folder with the folders in it as one book"
 msgstr "Einen Ordner mit den Ordnern darin als ein Buch öffnen"
@@ -1689,7 +1688,7 @@ msgid "File order"
 msgstr "Datei-Reihenfolge"
 
 msgid "Sort files in a folder by:"
-msgstr "Sortiere Dateien und Verzeichnisse nach:"
+msgstr "Sortiere Dateien und Ordner nach:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Seiten in einem Archiv sortieren nach:"
@@ -2714,7 +2713,7 @@ msgid "_Copy page"
 msgstr "Seite ko_pieren"
 
 msgid "Ope_n containing folder"
-msgstr "_Enthaltendes Verzeichnis öffnen"
+msgstr "_Enthaltenden Ordner öffnen"
 
 msgid "Save rotation to _file"
 msgstr "Drehung in _Datei speichern"
@@ -2796,10 +2795,10 @@ msgid "Previous b_ook"
 msgstr "Vorheriges B_uch"
 
 msgid "Ne_xt folder"
-msgstr "N_ächstes Verzeichnis"
+msgstr "N_ächster Ordner"
 
 msgid "Pre_vious folder"
-msgstr "Vor_heriges Verzeichnis"
+msgstr "Vor_heriger Ordner"
 
 msgid "Zoom _in"
 msgstr "_Heranzoomen"
@@ -3290,7 +3289,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "! Konnte Deckblatt für Buch \"%s\" nicht laden"
 
 msgid "Folders"
-msgstr "Verzeichnisse"
+msgstr "Ordner"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
@@ -3370,7 +3369,7 @@ msgid "! Could not scan for new books: %s"
 msgstr "! Suche nach neuen Büchern fehlgeschlagen: %s"
 
 msgid "Open among its fol_der's books"
-msgstr "Unter den Büchern seines Ver_zeichnisses öffnen"
+msgstr "Unter den Büc_hern seines Ordners öffnen"
 
 msgid "Open in a new w_indow"
 msgstr "_In neuem Fenster öffnen"
@@ -3500,7 +3499,7 @@ msgid ""
 "trash is deleted permanently and cannot be restored."
 msgstr ""
 "Die ausgewählten Bücher werden aus der Bibliothek entfernt. Bücher in einem "
-"Verzeichnis ohne Papierkorb werden endgültig gelöscht und lassen sich nicht "
+"Ordner ohne Papierkorb werden endgültig gelöscht und lassen sich nicht "
 "wiederherstellen."
 
 msgid ""
@@ -3797,9 +3796,9 @@ msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
-"Teilt der Bibliothek mit, wohin ein Verzeichnis mit Büchern verschoben "
-"wurde. Die Bücher behalten ihre Sammlungen, ihre Lesezeichen und die Seiten, "
-"bis zu denen sie gelesen wurden."
+"Teilt der Bibliothek mit, wohin ein Ordner mit Büchern verschoben wurde. Die "
+"Bücher behalten ihre Sammlungen, ihre Lesezeichen und die Seiten, bis zu "
+"denen sie gelesen wurden."
 
 msgid "The books were in:"
 msgstr "Die Bücher waren in:"
@@ -3808,24 +3807,24 @@ msgid "They are now in:"
 msgstr "Sie sind jetzt in:"
 
 msgid "Select a folder"
-msgstr "Ein Verzeichnis auswählen"
+msgstr "Einen Ordner auswählen"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "Keine neuen Bücher im Verzeichnis '%s' gefunden."
+msgstr "Keine neuen Bücher im Ordner '%s' gefunden."
 
 msgid "No new books found in the watched folders."
-msgstr "Keine neuen Bücher in den überwachten Verzeichnissen gefunden."
+msgstr "Keine neuen Bücher in den überwachten Ordnern gefunden."
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "Verzeichnis '%s' konnte nicht gelesen werden."
+msgstr "Ordner '%s' konnte nicht gelesen werden."
 
 msgid "Collection list"
 msgstr "Sammlungsliste"
 
 msgid "_Watched folders…"
-msgstr "Überwachte _Verzeichnisse…"
+msgstr "Überwachte _Ordner…"
 
 msgid "Search the library"
 msgstr "In der Bibliothek suchen"
@@ -3904,30 +3903,27 @@ msgstr "Suche nach neuen Büchern…"
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
 msgstr ""
-"Neues Buch '%(bookname)s' wurde aus dem Verzeichnis '%(directory)s' "
-"hinzugefügt."
+"Neues Buch '%(bookname)s' wurde aus dem Ordner '%(directory)s' hinzugefügt."
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
 msgstr[0] ""
-"Es wurden %(count)d neue Bücher aus dem Verzeichnis '%(directory)s' "
-"hinzugefügt."
+"Es wurden %(count)d neue Bücher aus dem Ordner '%(directory)s' hinzugefügt."
 msgstr[1] ""
-"Es wurden %(count)d neue Bücher aus dem Verzeichnis '%(directory)s' "
-"hinzugefügt."
+"Es wurden %(count)d neue Bücher aus dem Ordner '%(directory)s' hinzugefügt."
 
 msgid "Watched folders"
-msgstr "Überwachte Verzeichnisse"
+msgstr "Überwachte Ordner"
 
 msgid "_Scan now"
 msgstr "Jetzt _suchen"
 
 msgid "With subfolders"
-msgstr "Mit Unterverzeichnissen"
+msgstr "Mit Unterordnern"
 
 msgid "Excluded folders"
-msgstr "Ausgeschlossene Verzeichnisse"
+msgstr "Ausgeschlossene Ordner"
 
 msgid "_Exclude…"
 msgstr "_Ausschließen…"

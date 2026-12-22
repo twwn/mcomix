@@ -601,7 +601,7 @@ msgid "Modified"
 msgstr "Modificat"
 
 msgid "Folder"
-msgstr "Directori"
+msgstr "Carpeta"
 
 msgid "Search"
 msgstr "Cerca"
@@ -873,10 +873,10 @@ msgid "Books in library order"
 msgstr "Llibres en l'ordre de la biblioteca"
 
 msgid "Next folder"
-msgstr "Directori següent"
+msgstr "Carpeta següent"
 
 msgid "Previous folder"
-msgstr "Directori anterior"
+msgstr "Carpeta anterior"
 
 msgid "Align bottom left"
 msgstr "Alinea a baix a l'esquerra"
@@ -1844,11 +1844,11 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"Obre automàticament el següent arxiu del directori quan passem de l'última "
+"Obre automàticament el següent arxiu de la carpeta quan passem de l'última "
 "pàgina, o l'arxiu anterior si girem la primera pàgina."
 
 msgid "Go on into the next folder"
-msgstr "Obre automàticament el directori següent"
+msgstr "Obre automàticament la carpeta següent"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1866,11 +1866,11 @@ msgstr ""
 "comptes del darrer."
 
 msgid "Open the previous folder at its first page"
-msgstr "Obre el primer fitxer en anar al directori anterior"
+msgstr "Obre el primer fitxer en anar a la carpeta anterior"
 
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
-"En anar al directori anterior, obre automàticament el seu primer fitxer en "
+"En anar a la carpeta anterior, obre automàticament el seu primer fitxer en "
 "comptes del darrer."
 
 msgid "Open a folder with the folders in it as one book"
@@ -1887,7 +1887,7 @@ msgid "File order"
 msgstr "Ordre dels fitxers"
 
 msgid "Sort files in a folder by:"
-msgstr "Ordena els fitxers i directoris per:"
+msgstr "Ordena els fitxers i les carpetes per:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Ordena les pàgines dins d'un arxiu per:"
@@ -3104,10 +3104,10 @@ msgid "Previous b_ook"
 msgstr "Llibre _anterior"
 
 msgid "Ne_xt folder"
-msgstr "Dire_ctori següent"
+msgstr "Carpeta se_güent"
 
 msgid "Pre_vious folder"
-msgstr "_Directori anterior"
+msgstr "_Carpeta anterior"
 
 msgid "Zoom _in"
 msgstr "_Amplia"
@@ -3657,7 +3657,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "! No s'ha pogut obtenir la coberta del llibre «%s»"
 
 msgid "Folders"
-msgstr "Directoris"
+msgstr "Carpetes"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
@@ -4215,20 +4215,20 @@ msgstr "Selecciona una carpeta"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "No s'ha trobat cap llibre nou al directori «%s»."
+msgstr "No s'ha trobat cap llibre nou a la carpeta «%s»."
 
 msgid "No new books found in the watched folders."
-msgstr "No s'ha trobat cap llibre nou als directoris vigilats."
+msgstr "No s'ha trobat cap llibre nou a les carpetes vigilades."
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "No s'ha pogut llegir el directori «%s»."
+msgstr "No s'ha pogut llegir la carpeta «%s»."
 
 msgid "Collection list"
 msgstr "Llista de col·leccions"
 
 msgid "_Watched folders…"
-msgstr "Directoris _vigilats…"
+msgstr "Carpetes _vigilades…"
 
 msgid "Search the library"
 msgstr "Cerca a la biblioteca"
@@ -4307,25 +4307,25 @@ msgstr "S'estan cercant llibres nous…"
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
 msgstr ""
-"S'ha afegit el llibre nou «%(bookname)s» del directori «%(directory)s»."
+"S'ha afegit el llibre nou «%(bookname)s» de la carpeta «%(directory)s»."
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "S'han afegit %(count)d llibres nous del directori «%(directory)s»."
-msgstr[1] "S'han afegit %(count)d llibres nous del directori «%(directory)s»."
+msgstr[0] "S'han afegit %(count)d llibres nous de la carpeta «%(directory)s»."
+msgstr[1] "S'han afegit %(count)d llibres nous de la carpeta «%(directory)s»."
 
 msgid "Watched folders"
-msgstr "Directoris vigilats"
+msgstr "Carpetes vigilades"
 
 msgid "_Scan now"
 msgstr "_Explora ara"
 
 msgid "With subfolders"
-msgstr "Amb subdirectoris"
+msgstr "Amb subcarpetes"
 
 msgid "Excluded folders"
-msgstr "Directoris exclosos"
+msgstr "Carpetes excloses"
 
 msgid "_Exclude…"
 msgstr "E_xclou…"

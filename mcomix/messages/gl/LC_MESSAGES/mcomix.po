@@ -438,7 +438,7 @@ msgstr "O libro aberto conserva os seus cambios."
 
 #, python-format
 msgid "Could not show the folder: %s"
-msgstr "Non foi posible mostrar o directorio: %s"
+msgstr "Non foi posible mostrar o cartafol: %s"
 
 msgid "Save page as"
 msgstr "Gardar a páxina como"
@@ -448,7 +448,7 @@ msgid "There is not enough room there: the file is %s."
 msgstr "Non hai espazo abondo: o ficheiro ocupa %s."
 
 msgid "There is no trash for this folder, so it cannot be restored."
-msgstr "Este directorio non ten lixo, así que non se poderá recuperar."
+msgstr "Este cartafol non ten lixo, así que non se poderá recuperar."
 
 #, python-format
 msgid "Delete \"%s\"?"
@@ -539,7 +539,7 @@ msgid "Modified"
 msgstr "Modificado"
 
 msgid "Folder"
-msgstr "Directorio"
+msgstr "Cartafol"
 
 msgid "Search"
 msgstr "Buscar"
@@ -751,10 +751,10 @@ msgid "Books in library order"
 msgstr "Libros na orde da biblioteca"
 
 msgid "Next folder"
-msgstr "Directorio seguinte"
+msgstr "Cartafol seguinte"
 
 msgid "Previous folder"
-msgstr "Directorio anterior"
+msgstr "Cartafol anterior"
 
 msgid "Align bottom left"
 msgstr "Aliñar abaixo á esquerda"
@@ -976,7 +976,7 @@ msgid "Edit archive"
 msgstr "Editar arquivo"
 
 msgid "Open containing folder"
-msgstr "Abrir o directorio contedor"
+msgstr "Abrir o cartafol contedor"
 
 msgid "Library"
 msgstr "Biblioteca"
@@ -1176,10 +1176,10 @@ msgid "Opened before"
 msgstr "Abertos recentemente"
 
 msgid "Other folder…"
-msgstr "Outro directorio…"
+msgstr "Outro cartafol…"
 
 msgid "Move to folder"
-msgstr "Mover ao directorio"
+msgstr "Mover ao cartafol"
 
 msgid "_Edit commands…"
 msgstr "_Editar as ordes…"
@@ -1608,12 +1608,12 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"Abre o próximo arquivo do directorio automaticamente cando se pase a "
+"Abre o próximo arquivo do cartafol automaticamente cando se pase a "
 "derradeira páxina, ou o arquivo anterior cando se pase atrás antes da "
 "primeira páxina."
 
 msgid "Go on into the next folder"
-msgstr "Abrir automaticamente o directorio seguinte"
+msgstr "Abrir automaticamente o cartafol seguinte"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1631,12 +1631,12 @@ msgstr ""
 "lugar do último."
 
 msgid "Open the previous folder at its first page"
-msgstr "Abrir o primeiro ficheiro ao ir ao directorio anterior"
+msgstr "Abrir o primeiro ficheiro ao ir ao cartafol anterior"
 
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
-"Ao ir ao directorio anterior, abre automaticamente o seu primeiro ficheiro "
-"en lugar do último."
+"Ao ir ao cartafol anterior, abre automaticamente o seu primeiro ficheiro en "
+"lugar do último."
 
 msgid "Open a folder with the folders in it as one book"
 msgstr "Abrir un cartafol cos cartafoles que contén como un só libro"
@@ -1652,7 +1652,7 @@ msgid "File order"
 msgstr "Orde dos ficheiros"
 
 msgid "Sort files in a folder by:"
-msgstr "Ordenar os ficheiros e directorios por:"
+msgstr "Ordenar os ficheiros e cartafoles por:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Ordenar as páxinas dun arquivo por:"
@@ -2663,7 +2663,7 @@ msgid "_Copy page"
 msgstr "_Copiar páxina"
 
 msgid "Ope_n containing folder"
-msgstr "Abrir o directorio co_ntedor"
+msgstr "Abrir o cartafol co_ntedor"
 
 msgid "Save rotation to _file"
 msgstr "Gar_dar o xiro no ficheiro"
@@ -2745,10 +2745,10 @@ msgid "Previous b_ook"
 msgstr "_Libro anterior"
 
 msgid "Ne_xt folder"
-msgstr "Dir_ectorio seguinte"
+msgstr "Cartafol s_eguinte"
 
 msgid "Pre_vious folder"
-msgstr "_Directorio anterior"
+msgstr "Carta_fol anterior"
 
 msgid "Zoom _in"
 msgstr "_Ampliar"
@@ -3231,7 +3231,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "! Non foi posible obter a portada do libro «%s»"
 
 msgid "Folders"
-msgstr "Directorios"
+msgstr "Cartafoles"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
@@ -3307,7 +3307,7 @@ msgid "! Could not scan for new books: %s"
 msgstr "! Non foi posible buscar libros novos: %s"
 
 msgid "Open among its fol_der's books"
-msgstr "Abrir entre os libros do se_u directorio"
+msgstr "Abrir entre os libros do se_u cartafol"
 
 msgid "Open in a new w_indow"
 msgstr "Abrir nunha nova _xanela"
@@ -3436,7 +3436,7 @@ msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
 msgstr ""
-"Os libros escollidos retiraranse da biblioteca. Os que estean nun directorio "
+"Os libros escollidos retiraranse da biblioteca. Os que estean nun cartafol "
 "sen lixo eliminaranse definitivamente e non se poderán recuperar."
 
 msgid ""
@@ -3727,9 +3727,8 @@ msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
-"Dille á biblioteca onde se moveu un directorio de libros. Os libros "
-"conservan as súas coleccións, os seus favoritos e as páxinas ata onde se "
-"leron."
+"Dille á biblioteca onde se moveu un cartafol de libros. Os libros conservan "
+"as súas coleccións, os seus favoritos e as páxinas ata onde se leron."
 
 msgid "The books were in:"
 msgstr "Os libros estaban en:"
@@ -3738,24 +3737,24 @@ msgid "They are now in:"
 msgstr "Agora están en:"
 
 msgid "Select a folder"
-msgstr "Seleccione un directorio"
+msgstr "Seleccione un cartafol"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "Non se atopou ningún libro novo no directorio «%s»."
+msgstr "Non se atopou ningún libro novo no cartafol «%s»."
 
 msgid "No new books found in the watched folders."
-msgstr "Non se atopou ningún libro novo nos directorios vixiados."
+msgstr "Non se atopou ningún libro novo nos cartafoles vixiados."
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "Non se puido ler o directorio «%s»."
+msgstr "Non se puido ler o cartafol «%s»."
 
 msgid "Collection list"
 msgstr "Lista de coleccións"
 
 msgid "_Watched folders…"
-msgstr "Directorios _vixiados…"
+msgstr "Cartafoles _vixiados…"
 
 msgid "Search the library"
 msgstr "Buscar na biblioteca"
@@ -3833,25 +3832,25 @@ msgstr "Buscando libros novos…"
 
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Engadiuse o libro novo «%(bookname)s» do directorio «%(directory)s»."
+msgstr "Engadiuse o libro novo «%(bookname)s» do cartafol «%(directory)s»."
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Engadíronse %(count)d libros novos do directorio «%(directory)s»."
-msgstr[1] "Engadíronse %(count)d libros novos do directorio «%(directory)s»."
+msgstr[0] "Engadíronse %(count)d libros novos do cartafol «%(directory)s»."
+msgstr[1] "Engadíronse %(count)d libros novos do cartafol «%(directory)s»."
 
 msgid "Watched folders"
-msgstr "Directorios vixiados"
+msgstr "Cartafoles vixiados"
 
 msgid "_Scan now"
 msgstr "E_xaminar agora"
 
 msgid "With subfolders"
-msgstr "Con subdirectorios"
+msgstr "Con subcartafoles"
 
 msgid "Excluded folders"
-msgstr "Directorios excluídos"
+msgstr "Cartafoles excluídos"
 
 msgid "_Exclude…"
 msgstr "_Excluír…"

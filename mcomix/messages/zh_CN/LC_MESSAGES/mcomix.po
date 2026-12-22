@@ -438,7 +438,7 @@ msgstr "打开的书仍保留其更改。"
 
 #, python-format
 msgid "Could not show the folder: %s"
-msgstr "无法显示目录：%s"
+msgstr "无法显示文件夹：%s"
 
 msgid "Save page as"
 msgstr "页面另存为"
@@ -448,7 +448,7 @@ msgid "There is not enough room there: the file is %s."
 msgstr "那里空间不足：文件大小为 %s。"
 
 msgid "There is no trash for this folder, so it cannot be restored."
-msgstr "此目录没有回收站，删除后无法恢复。"
+msgstr "此文件夹没有回收站，删除后无法恢复。"
 
 #, python-format
 msgid "Delete \"%s\"?"
@@ -535,7 +535,7 @@ msgid "Modified"
 msgstr "修改"
 
 msgid "Folder"
-msgstr "目录"
+msgstr "文件夹"
 
 msgid "Search"
 msgstr "搜索"
@@ -744,10 +744,10 @@ msgid "Books in library order"
 msgstr "按收藏库顺序打开书籍"
 
 msgid "Next folder"
-msgstr "下一个目录"
+msgstr "下一个文件夹"
 
 msgid "Previous folder"
-msgstr "上一个目录"
+msgstr "上一个文件夹"
 
 msgid "Align bottom left"
 msgstr "滚动至底部左侧"
@@ -969,7 +969,7 @@ msgid "Edit archive"
 msgstr "编辑文件包"
 
 msgid "Open containing folder"
-msgstr "打开所在目录"
+msgstr "打开所在文件夹"
 
 msgid "Library"
 msgstr "收藏库"
@@ -1172,10 +1172,10 @@ msgid "Opened before"
 msgstr "最近打开过"
 
 msgid "Other folder…"
-msgstr "其他目录…"
+msgstr "其他文件夹…"
 
 msgid "Move to folder"
-msgstr "移动到目录"
+msgstr "移动到文件夹"
 
 msgid "_Edit commands…"
 msgstr "编辑命令(_E)…"
@@ -1426,7 +1426,7 @@ msgid "Open \"Save page as…\" in the folder last saved into"
 msgstr "在上次保存的文件夹中打开“页面另存为…”"
 
 msgid "Otherwise it opens in the home folder."
-msgstr "否则在主文件夹中打开。"
+msgstr "否则在主目录中打开。"
 
 msgid "Save an edited archive as:"
 msgstr "编辑后的归档保存为："
@@ -1567,11 +1567,11 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"当翻过最后一页时，自动打开当前目录的下一个文件包；或翻过第一页时，自动打开上"
-"一个文件包。"
+"当翻过最后一页时，自动打开当前文件夹的下一个文件包；或翻过第一页时，自动打开"
+"上一个文件包。"
 
 msgid "Go on into the next folder"
-msgstr "自动打开下一个目录"
+msgstr "自动打开下一个文件夹"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1587,10 +1587,10 @@ msgid "Open the previous book at its first page rather than at its last."
 msgstr "转到上一个文件包时自动打开它的第一个文件，而不是最后一个文件。"
 
 msgid "Open the previous folder at its first page"
-msgstr "打开上一个目录的时候，打开第一个文件"
+msgstr "打开上一个文件夹的时候，打开第一个文件"
 
 msgid "Open the previous folder at its first page rather than at its last."
-msgstr "转到上一个目录时自动打开它的第一个文件，而不是最后一个文件。"
+msgstr "转到上一个文件夹时自动打开它的第一个文件，而不是最后一个文件。"
 
 msgid "Open a folder with the folders in it as one book"
 msgstr "将文件夹及其中的文件夹作为一本书打开"
@@ -1605,7 +1605,7 @@ msgid "File order"
 msgstr "文件顺序"
 
 msgid "Sort files in a folder by:"
-msgstr "文件和目录排序依据："
+msgstr "文件和文件夹排序依据："
 
 msgid "Sort pages inside an archive by:"
 msgstr "文件包内页面排序依据："
@@ -1921,7 +1921,7 @@ msgstr "删除最近打开的文件的信息？"
 msgid ""
 "This will remove all entries from the \"Recent\" menu, and clear information "
 "about last read pages."
-msgstr "这将删除所有“最近打开的文件”目录下记录，并清除相应的最后阅读页信息。"
+msgstr "这将删除所有“最近打开的文件”菜单中的记录，并清除相应的最后阅读页信息。"
 
 msgid "_Delete"
 msgstr "删除(_D)"
@@ -2556,7 +2556,7 @@ msgid "_Copy page"
 msgstr "复制页面(_P)"
 
 msgid "Ope_n containing folder"
-msgstr "打开所在目录(_N)"
+msgstr "打开所在文件夹(_N)"
 
 msgid "Save rotation to _file"
 msgstr "将旋转保存到文件(_S)"
@@ -2638,10 +2638,10 @@ msgid "Previous b_ook"
 msgstr "上一本书(_O)"
 
 msgid "Ne_xt folder"
-msgstr "下一个目录(_X)"
+msgstr "下一个文件夹(_X)"
 
 msgid "Pre_vious folder"
-msgstr "上一个目录(_V)"
+msgstr "上一个文件夹(_V)"
 
 msgid "Zoom _in"
 msgstr "放大(_I)"
@@ -3108,7 +3108,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "！ 无法获取“%s”的封页"
 
 msgid "Folders"
-msgstr "目录"
+msgstr "文件夹"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
@@ -3179,7 +3179,7 @@ msgid "! Could not scan for new books: %s"
 msgstr "！ 无法扫描新书：%s"
 
 msgid "Open among its fol_der's books"
-msgstr "在所在目录的书中打开(_D)"
+msgstr "在所在文件夹的书中打开(_D)"
 
 msgid "Open in a new w_indow"
 msgstr "在新窗口中打开(_I)"
@@ -3308,7 +3308,7 @@ msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
 msgstr ""
-"这些书将从该收藏库删除。位于没有回收站的目录中的书将被永久删除，无法恢复。"
+"这些书将从该收藏库删除。位于没有回收站的文件夹中的书将被永久删除，无法恢复。"
 
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
@@ -3570,7 +3570,7 @@ msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
-"告诉收藏库某个存放书的目录已移动到哪里。这些书会保留其收藏、书签和已读到的"
+"告诉收藏库某个存放书的文件夹已移动到哪里。这些书会保留其收藏、书签和已读到的"
 "页。"
 
 msgid "The books were in:"
@@ -3580,24 +3580,24 @@ msgid "They are now in:"
 msgstr "现在位于："
 
 msgid "Select a folder"
-msgstr "选择目录"
+msgstr "选择文件夹"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "在 %s 目录下没有找到新书。"
+msgstr "在 %s 文件夹下没有找到新书。"
 
 msgid "No new books found in the watched folders."
-msgstr "在监视的目录下没有找到新书。"
+msgstr "在监视的文件夹下没有找到新书。"
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "无法读取目录 %s。"
+msgstr "无法读取文件夹 %s。"
 
 msgid "Collection list"
 msgstr "收藏列表"
 
 msgid "_Watched folders…"
-msgstr "监视的目录(_W)…"
+msgstr "监视的文件夹(_W)…"
 
 msgid "Search the library"
 msgstr "搜索收藏库"
@@ -3672,24 +3672,24 @@ msgstr "正在扫描新书…"
 
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "已从 %(directory)s 目录下添加新书 %(bookname)s。"
+msgstr "已从 %(directory)s 文件夹下添加新书 %(bookname)s。"
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "已从 %(directory)s 目录下添加 %(count)d 本新书。"
+msgstr[0] "已从 %(directory)s 文件夹下添加 %(count)d 本新书。"
 
 msgid "Watched folders"
-msgstr "监视的目录"
+msgstr "监视的文件夹"
 
 msgid "_Scan now"
 msgstr "立即扫描(_S)"
 
 msgid "With subfolders"
-msgstr "包含子目录"
+msgstr "包含子文件夹"
 
 msgid "Excluded folders"
-msgstr "排除的目录"
+msgstr "排除的文件夹"
 
 msgid "_Exclude…"
 msgstr "排除(_E)…"

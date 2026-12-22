@@ -1632,11 +1632,11 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"Apre automaticamente l'archivio successivo nella directory, dopo aver "
+"Apre automaticamente l'archivio successivo nella cartella, dopo aver "
 "visualizzato l'ultima pagina o l'archivio precedente dopo la prima pagina."
 
 msgid "Go on into the next folder"
-msgstr "Apri automaticamente la directory successiva"
+msgstr "Apri automaticamente la cartella successiva"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1654,11 +1654,11 @@ msgstr ""
 "passa, invece del suo ultimo file."
 
 msgid "Open the previous folder at its first page"
-msgstr "Apri il primo file quando si passa alla directory precedente"
+msgstr "Apri il primo file quando si passa alla cartella precedente"
 
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
-"Apre automaticamente il primo file della directory precedente quando vi si "
+"Apre automaticamente il primo file della cartella precedente quando vi si "
 "passa, invece del suo ultimo file."
 
 msgid "Open a folder with the folders in it as one book"
@@ -1675,7 +1675,7 @@ msgid "File order"
 msgstr "Ordine dei file"
 
 msgid "Sort files in a folder by:"
-msgstr "Ordina file e directory per:"
+msgstr "Ordina file e cartelle per:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Ordina le pagine di un archivio per:"
@@ -3785,14 +3785,14 @@ msgstr "Seleziona una cartella"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "Non ci sono nuovi libri nella directory '%s'."
+msgstr "Non ci sono nuovi libri nella cartella '%s'."
 
 msgid "No new books found in the watched folders."
-msgstr "Non ci sono nuovi libri nelle directory sorvegliate."
+msgstr "Non ci sono nuovi libri nelle cartelle sorvegliate."
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "Impossibile leggere la directory '%s'."
+msgstr "Impossibile leggere la cartella '%s'."
 
 msgid "Collection list"
 msgstr "Elenco delle collezioni"
@@ -3876,14 +3876,13 @@ msgstr "Ricerca di nuovi libri in corso…"
 
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr ""
-"Aggiunto un nuovo libro '%(bookname)s' dalla directory '%(directory)s'."
+msgstr "Aggiunto un nuovo libro '%(bookname)s' dalla cartella '%(directory)s'."
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "Aggiunti %(count)d nuovi libri dalla directory '%(directory)s'."
-msgstr[1] "Aggiunti %(count)d nuovi libri dalla directory '%(directory)s'."
+msgstr[0] "Aggiunti %(count)d nuovi libri dalla cartella '%(directory)s'."
+msgstr[1] "Aggiunti %(count)d nuovi libri dalla cartella '%(directory)s'."
 
 msgid "Watched folders"
 msgstr "Cartelle sorvegliate"
@@ -3892,7 +3891,7 @@ msgid "_Scan now"
 msgstr "Cerca ade_sso"
 
 msgid "With subfolders"
-msgstr "Con le sottodirectory"
+msgstr "Con le sottocartelle"
 
 msgid "Excluded folders"
 msgstr "Cartelle escluse"

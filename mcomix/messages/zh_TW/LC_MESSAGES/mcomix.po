@@ -426,7 +426,7 @@ msgstr "開啟的書仍保留其變更。"
 
 #, python-format
 msgid "Could not show the folder: %s"
-msgstr "無法顯示目錄：%s"
+msgstr "無法顯示資料夾：%s"
 
 msgid "Save page as"
 msgstr "頁面另存為"
@@ -436,7 +436,7 @@ msgid "There is not enough room there: the file is %s."
 msgstr "那裡空間不足：檔案大小為 %s。"
 
 msgid "There is no trash for this folder, so it cannot be restored."
-msgstr "此目錄沒有垃圾桶，刪除後無法復原。"
+msgstr "此資料夾沒有垃圾桶，刪除後無法復原。"
 
 #, python-format
 msgid "Delete \"%s\"?"
@@ -523,7 +523,7 @@ msgid "Modified"
 msgstr "修改時間"
 
 msgid "Folder"
-msgstr "目錄"
+msgstr "資料夾"
 
 msgid "Search"
 msgstr "搜尋"
@@ -732,10 +732,10 @@ msgid "Books in library order"
 msgstr "按書庫順序開啟書籍"
 
 msgid "Next folder"
-msgstr "下一個目錄"
+msgstr "下一個資料夾"
 
 msgid "Previous folder"
-msgstr "上一個目錄"
+msgstr "上一個資料夾"
 
 msgid "Align bottom left"
 msgstr "捲動到底部左側"
@@ -957,7 +957,7 @@ msgid "Edit archive"
 msgstr "編輯壓縮檔"
 
 msgid "Open containing folder"
-msgstr "開啟所在目錄"
+msgstr "開啟所在資料夾"
 
 msgid "Library"
 msgstr "書庫"
@@ -1156,10 +1156,10 @@ msgid "Opened before"
 msgstr "最近開啟過"
 
 msgid "Other folder…"
-msgstr "其他目錄…"
+msgstr "其他資料夾…"
 
 msgid "Move to folder"
-msgstr "移動到目錄"
+msgstr "移動到資料夾"
 
 msgid "_Edit commands…"
 msgstr "編輯指令(_E)…"
@@ -1551,11 +1551,11 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"當在目前壓縮檔翻頁離開最後一頁時，自動開啟目錄中的下一個壓縮檔；當翻頁跳出第"
-"一頁時，則自動開啟上一個壓縮檔。"
+"當在目前壓縮檔翻頁離開最後一頁時，自動開啟資料夾中的下一個壓縮檔；當翻頁跳出"
+"第一頁時，則自動開啟上一個壓縮檔。"
 
 msgid "Go on into the next folder"
-msgstr "自動開啟下一個目錄"
+msgstr "自動開啟下一個資料夾"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1571,10 +1571,10 @@ msgid "Open the previous book at its first page rather than at its last."
 msgstr "移到上一個壓縮檔時，自動開啟它的第一個檔案，而不是最後一個檔案。"
 
 msgid "Open the previous folder at its first page"
-msgstr "移到上一個目錄時開啟第一個檔案"
+msgstr "移到上一個資料夾時開啟第一個檔案"
 
 msgid "Open the previous folder at its first page rather than at its last."
-msgstr "移到上一個目錄時，自動開啟它的第一個檔案，而不是最後一個檔案。"
+msgstr "移到上一個資料夾時，自動開啟它的第一個檔案，而不是最後一個檔案。"
 
 msgid "Open a folder with the folders in it as one book"
 msgstr "將資料夾及其中的資料夾作為一本書開啟"
@@ -1589,7 +1589,7 @@ msgid "File order"
 msgstr "檔案順序"
 
 msgid "Sort files in a folder by:"
-msgstr "檔案與目錄排序："
+msgstr "檔案與資料夾排序："
 
 msgid "Sort pages inside an archive by:"
 msgstr "壓縮檔內頁面排序："
@@ -2545,7 +2545,7 @@ msgid "_Copy page"
 msgstr "複製頁面(_P)"
 
 msgid "Ope_n containing folder"
-msgstr "開啟所在目錄(_N)"
+msgstr "開啟所在資料夾(_N)"
 
 msgid "Save rotation to _file"
 msgstr "將旋轉儲存到檔案(_S)"
@@ -2627,10 +2627,10 @@ msgid "Previous b_ook"
 msgstr "上一本書(_O)"
 
 msgid "Ne_xt folder"
-msgstr "下一個目錄(_X)"
+msgstr "下一個資料夾(_X)"
 
 msgid "Pre_vious folder"
-msgstr "上一個目錄(_V)"
+msgstr "上一個資料夾(_V)"
 
 msgid "Zoom _in"
 msgstr "放大(_I)"
@@ -3095,7 +3095,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "！ 無法取得 %s 的封面"
 
 msgid "Folders"
-msgstr "目錄"
+msgstr "資料夾"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
@@ -3166,7 +3166,7 @@ msgid "! Could not scan for new books: %s"
 msgstr "！ 無法掃描新書：%s"
 
 msgid "Open among its fol_der's books"
-msgstr "在所在目錄的書中開啟(_D)"
+msgstr "在所在資料夾的書中開啟(_D)"
 
 msgid "Open in a new w_indow"
 msgstr "在新視窗中開啟(_I)"
@@ -3293,7 +3293,7 @@ msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
 msgstr ""
-"這些書將從書庫中移除。位於沒有垃圾桶之目錄中的書將被永久刪除，無法復原。"
+"這些書將從書庫中移除。位於沒有垃圾桶之資料夾中的書將被永久刪除，無法復原。"
 
 msgid ""
 "The selected books will be removed from the library and moved to the trash."
@@ -3556,7 +3556,7 @@ msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
-"告訴書庫某個存放書的目錄已移動到哪裡。這些書會保留其書集、書籤和已讀到的頁"
+"告訴書庫某個存放書的資料夾已移動到哪裡。這些書會保留其書集、書籤和已讀到的頁"
 "面。"
 
 msgid "The books were in:"
@@ -3566,24 +3566,24 @@ msgid "They are now in:"
 msgstr "現在位於："
 
 msgid "Select a folder"
-msgstr "選取一個目錄"
+msgstr "選取一個資料夾"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "在 %s 目錄裏沒有找到新書。"
+msgstr "在 %s 資料夾裏沒有找到新書。"
 
 msgid "No new books found in the watched folders."
-msgstr "在監視的目錄裏沒有找到新書。"
+msgstr "在監視的資料夾裏沒有找到新書。"
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "無法讀取目錄 %s。"
+msgstr "無法讀取資料夾 %s。"
 
 msgid "Collection list"
 msgstr "書集清單"
 
 msgid "_Watched folders…"
-msgstr "監視的目錄(_W)…"
+msgstr "監視的資料夾(_W)…"
 
 msgid "Search the library"
 msgstr "搜尋書庫"
@@ -3658,24 +3658,24 @@ msgstr "正在掃描新書…"
 
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "已經將新書「%(bookname)s」從 %(directory)s 目錄加到書庫了。"
+msgstr "已經將新書「%(bookname)s」從 %(directory)s 資料夾加到書庫了。"
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "已經從 %(directory)s 目錄新增 %(count)d 本新書了。"
+msgstr[0] "已經從 %(directory)s 資料夾新增 %(count)d 本新書了。"
 
 msgid "Watched folders"
-msgstr "監視的目錄"
+msgstr "監視的資料夾"
 
 msgid "_Scan now"
 msgstr "立即掃描(_S)"
 
 msgid "With subfolders"
-msgstr "含子目錄"
+msgstr "含子資料夾"
 
 msgid "Excluded folders"
-msgstr "排除的目錄"
+msgstr "排除的資料夾"
 
 msgid "_Exclude…"
 msgstr "排除(_E)…"

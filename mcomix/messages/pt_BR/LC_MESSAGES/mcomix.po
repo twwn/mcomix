@@ -445,7 +445,7 @@ msgstr "O livro aberto mantém suas alterações."
 
 #, python-format
 msgid "Could not show the folder: %s"
-msgstr "Não foi possível mostrar o diretório: %s"
+msgstr "Não foi possível mostrar a pasta: %s"
 
 msgid "Save page as"
 msgstr "Salvar página como"
@@ -455,8 +455,7 @@ msgid "There is not enough room there: the file is %s."
 msgstr "Não há espaço suficiente: o arquivo ocupa %s."
 
 msgid "There is no trash for this folder, so it cannot be restored."
-msgstr ""
-"Este diretório não tem lixeira, então o arquivo não poderá ser restaurado."
+msgstr "Esta pasta não tem lixeira, então o arquivo não poderá ser restaurado."
 
 #, python-format
 msgid "Delete \"%s\"?"
@@ -549,7 +548,7 @@ msgid "Modified"
 msgstr "Modificado"
 
 msgid "Folder"
-msgstr "Diretório"
+msgstr "Pasta"
 
 msgid "Search"
 msgstr "Pesquisar"
@@ -761,10 +760,10 @@ msgid "Books in library order"
 msgstr "Livros na ordem da biblioteca"
 
 msgid "Next folder"
-msgstr "Próximo diretório"
+msgstr "Próxima pasta"
 
 msgid "Previous folder"
-msgstr "Diretório anterior"
+msgstr "Pasta anterior"
 
 msgid "Align bottom left"
 msgstr "Alinhar embaixo à esquerda"
@@ -986,7 +985,7 @@ msgid "Edit archive"
 msgstr "Editar arquivo"
 
 msgid "Open containing folder"
-msgstr "Abrir o diretório do arquivo"
+msgstr "Abrir a pasta do arquivo"
 
 msgid "Library"
 msgstr "Biblioteca"
@@ -1186,10 +1185,10 @@ msgid "Opened before"
 msgstr "Abertos recentemente"
 
 msgid "Other folder…"
-msgstr "Outro diretório…"
+msgstr "Outra pasta…"
 
 msgid "Move to folder"
-msgstr "Mover para o diretório"
+msgstr "Mover para a pasta"
 
 msgid "_Edit commands…"
 msgstr "_Editar os comandos…"
@@ -1618,11 +1617,11 @@ msgid ""
 "Past the last page, open the next book in the folder; past the first page, "
 "the previous one."
 msgstr ""
-"Abre o próximo arquivo do diretório automaticamente quando virar após a "
-"última página, ou o arquivo anterior quando virar antes da primeira página."
+"Abre o próximo arquivo da pasta automaticamente quando virar após a última "
+"página, ou o arquivo anterior quando virar antes da primeira página."
 
 msgid "Go on into the next folder"
-msgstr "Abrir automaticamente o próximo diretório"
+msgstr "Abrir automaticamente a próxima pasta"
 
 msgid ""
 "Past the last book in a folder, open the next folder beside it that holds a "
@@ -1640,12 +1639,12 @@ msgstr ""
 "em vez do último."
 
 msgid "Open the previous folder at its first page"
-msgstr "Abrir o primeiro arquivo ao ir para o diretório anterior"
+msgstr "Abrir o primeiro arquivo ao ir para a pasta anterior"
 
 msgid "Open the previous folder at its first page rather than at its last."
 msgstr ""
-"Ao ir para o diretório anterior, abre automaticamente o primeiro arquivo "
-"dele em vez do último."
+"Ao ir para a pasta anterior, abre automaticamente o primeiro arquivo dela em "
+"vez do último."
 
 msgid "Open a folder with the folders in it as one book"
 msgstr "Abrir uma pasta com as pastas dentro dela como um só livro"
@@ -1661,7 +1660,7 @@ msgid "File order"
 msgstr "Ordem dos arquivos"
 
 msgid "Sort files in a folder by:"
-msgstr "Ordenar arquivos e diretórios por:"
+msgstr "Ordenar arquivos e pastas por:"
 
 msgid "Sort pages inside an archive by:"
 msgstr "Ordenar as páginas de um arquivo compactado por:"
@@ -2675,7 +2674,7 @@ msgid "_Copy page"
 msgstr "C_opiar página"
 
 msgid "Ope_n containing folder"
-msgstr "Abrir o diret_ório do arquivo"
+msgstr "Abrir a pasta do arqui_vo"
 
 msgid "Save rotation to _file"
 msgstr "_Gravar rotação no arquivo"
@@ -2757,10 +2756,10 @@ msgid "Previous b_ook"
 msgstr "Livro an_terior"
 
 msgid "Ne_xt folder"
-msgstr "Pr_óximo diretório"
+msgstr "Pr_óxima pasta"
 
 msgid "Pre_vious folder"
-msgstr "_Diretório anterior"
+msgstr "Pasta ant_erior"
 
 msgid "Zoom _in"
 msgstr "_Ampliar"
@@ -2899,7 +2898,7 @@ msgid "_Invert smart scroll"
 msgstr "Inver_são da rolagem inteligente"
 
 msgid "_Shuffle books"
-msgstr "_Embaralhar livros"
+msgstr "Embaral_har livros"
 
 msgid "Books in library o_rder"
 msgstr "Livros na ordem da _biblioteca"
@@ -3243,7 +3242,7 @@ msgid "! Could not get cover for book \"%s\""
 msgstr "! Não foi possível obter a capa do livro \"%s\""
 
 msgid "Folders"
-msgstr "Diretórios"
+msgstr "Pastas"
 
 #, python-format
 msgid "! Could not add book \"%s\" to the library"
@@ -3320,7 +3319,7 @@ msgid "! Could not scan for new books: %s"
 msgstr "! Não foi possível procurar novos livros: %s"
 
 msgid "Open among its fol_der's books"
-msgstr "Abrir entre os livros do seu dire_tório"
+msgstr "Abrir entre os livros da sua pas_ta"
 
 msgid "Open in a new w_indow"
 msgstr "Abrir em nova _janela"
@@ -3449,8 +3448,8 @@ msgid ""
 "The selected books will be removed from the library. Any in a folder with no "
 "trash is deleted permanently and cannot be restored."
 msgstr ""
-"Os livros escolhidos serão removidos da biblioteca. Os que estiverem num "
-"diretório sem lixeira serão excluídos permanentemente e não poderão ser "
+"Os livros escolhidos serão removidos da biblioteca. Os que estiverem numa "
+"pasta sem lixeira serão excluídos permanentemente e não poderão ser "
 "restaurados."
 
 msgid ""
@@ -3743,7 +3742,7 @@ msgid ""
 "Tells the library where a folder of books has been moved to. The books keep "
 "their collections, their bookmarks and the pages they were read to."
 msgstr ""
-"Informa à biblioteca para onde um diretório de livros foi movido. Os livros "
+"Informa à biblioteca para onde uma pasta de livros foi movida. Os livros "
 "mantêm suas coleções, seus favoritos e as páginas até onde foram lidos."
 
 msgid "The books were in:"
@@ -3753,24 +3752,24 @@ msgid "They are now in:"
 msgstr "Agora estão em:"
 
 msgid "Select a folder"
-msgstr "Selecione um diretório"
+msgstr "Selecione uma pasta"
 
 #, python-format
 msgid "No new books found in folder '%s'."
-msgstr "Nenhum livro novo encontrado no diretório \"%s\"."
+msgstr "Nenhum livro novo encontrado na pasta \"%s\"."
 
 msgid "No new books found in the watched folders."
-msgstr "Nenhum livro novo encontrado nos diretórios observados."
+msgstr "Nenhum livro novo encontrado nas pastas observadas."
 
 #, python-format
 msgid "Could not read folder '%s'."
-msgstr "Não foi possível ler o diretório \"%s\"."
+msgstr "Não foi possível ler a pasta \"%s\"."
 
 msgid "Collection list"
 msgstr "Lista de coleções"
 
 msgid "_Watched folders…"
-msgstr "_Diretórios observados…"
+msgstr "Pastas observa_das…"
 
 msgid "Search the library"
 msgstr "Pesquisar na biblioteca"
@@ -3847,25 +3846,25 @@ msgstr "Procurando novos livros…"
 
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
-msgstr "Novo livro \"%(bookname)s\" adicionado do diretório \"%(directory)s\"."
+msgstr "Novo livro \"%(bookname)s\" adicionado da pasta \"%(directory)s\"."
 
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."
-msgstr[0] "%(count)d novos livros adicionados do diretório \"%(directory)s\"."
-msgstr[1] "%(count)d novos livros adicionados do diretório \"%(directory)s\"."
+msgstr[0] "%(count)d novos livros adicionados da pasta \"%(directory)s\"."
+msgstr[1] "%(count)d novos livros adicionados da pasta \"%(directory)s\"."
 
 msgid "Watched folders"
-msgstr "Diretórios observados"
+msgstr "Pastas observadas"
 
 msgid "_Scan now"
 msgstr "_Verificar agora"
 
 msgid "With subfolders"
-msgstr "Com subdiretórios"
+msgstr "Com subpastas"
 
 msgid "Excluded folders"
-msgstr "Diretórios excluídos"
+msgstr "Pastas excluídas"
 
 msgid "_Exclude…"
 msgstr "E_xcluir…"

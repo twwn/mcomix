@@ -720,6 +720,41 @@ class TermTest(unittest.TestCase):
                     self.assertEqual([], [text for text in translations
                                           if spelling in text])
 
+    #: What each catalogue called a folder before it took the word GTK's
+    #: own catalogue has, as the beginning its forms share.  Polish and
+    #: Italian had it the other way round: most of their messages said
+    #: katalog and cartella, as GTK does.
+    OLD_FOLDER = {
+        'ca': 'directori', 'cs': 'adresář', 'de': 'verzeichnis',
+        'el': 'κατάλογο|καταλόγ', 'fa': 'شاخه', 'fr': 'répertoire',
+        'gl': 'directorio', 'he': 'מדור', 'hr': 'direktorij',
+        'id': 'direktori', 'it': 'directory', 'ja': 'ディレクトリ',
+        'ko': '디렉토리|디렉터리', 'pl': 'folder', 'pt_BR': 'diretório',
+        'ru': 'каталог|директори', 'sv': 'katalog', 'uk': 'каталог',
+        'zh_CN': '目录', 'zh_TW': '目錄',
+    }
+
+    #: The messages that keep that word: a command's working directory, and
+    #: the home folder, which GTK names with it in Chinese.
+    DIRECTORIES = {
+        'Working directory', '"%s" does not have a valid working directory.',
+        'Home', 'Otherwise it opens in the home folder.',
+    }
+
+    def test_a_folder_is_named_one_way(self):
+        """Twenty catalogues said both: the German Go menu had "Nächstes
+        Verzeichnis" and "Zufälliges Buch im Ordner"."""
+        slips = []
+        for language, word in self.OLD_FOLDER.items():
+            for msgid, text in read_catalogue(language).items():
+                if msgid in self.DIRECTORIES:
+                    continue
+                # A placeholder's name is not the reader's.
+                shown = re.sub(r'%\(\w+\)', '', text).replace('_', '')
+                if re.search(word, shown, re.IGNORECASE):
+                    slips.append((language, text))
+        self.assertEqual([], slips)
+
 
 class SlipTest(unittest.TestCase):
 
