@@ -163,10 +163,10 @@ class ThumbnailSidebar(Gtk.ScrolledWindow, widgets.Releasable):
         was.  They are deprecated in GTK4 anyway.
         """
         if visible:
-            self.load_thumbnails()
-            # Before the rows come on screen, not after: the sidebar
-            # is loaded while it is hidden - a page change does it - so
-            # a stopped view would turn away every thumbnail its cells
+            self._load()
+            # Before the rows come on screen, not after: rows loaded
+            # before the sidebar was hidden are still there, and a
+            # stopped view would turn away every thumbnail its cells
             # ask for as they bind.  refresh() rather than only clearing
             # the flag, because hiding the sidebar does not unbind the
             # cells that were on screen: those are asked again here, or
@@ -277,8 +277,18 @@ class ThumbnailSidebar(Gtk.ScrolledWindow, widgets.Releasable):
         return self._thumbnail_size + 2 * prefs['thumbnail border width']
 
     def load_thumbnails(self) -> None:
-        """Load the thumbnails, if it is appropriate to do so."""
+        """Load the thumbnails, if the sidebar is there to show them.
 
+        A list never put on screen binds some two hundred rows at once
+        and asks for all their thumbnails, so a hidden sidebar had them
+        made for every step of an Enhance slider.  set_visible() loads
+        them when it is shown.
+        """
+        if self.get_visible():
+            self._load()
+
+    def _load(self) -> None:
+        """Fill the list with the open book's pages, if it is not filled."""
         if (not self._window.filehandler.file_loaded or
                 self._window.imagehandler.get_number_of_pages() == 0 or
                 self._loaded):

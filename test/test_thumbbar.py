@@ -31,6 +31,9 @@ class ThumbnailSidebarTest(MComixTest):
         prefs['show thumbnails'] = True
         self.open_main_window_on_a_book()
         self.sidebar = self.window.thumbnailsidebar
+        # The first draw of the page shows it, and a hidden one loads
+        # nothing.
+        self.assertTrue(wait_for(self.sidebar.get_visible))
 
     def tearDown(self):
         # Only terminate_program() stops the worker threads, and a GTK4
@@ -272,15 +275,37 @@ class ThumbnailSidebarTest(MComixTest):
         # Room for three digits and a space.
         self.assertEqual(4, self.sidebar._list._label_width)
 
+    def test_a_hidden_sidebar_makes_no_thumbnails(self):
+        """Every step of an Enhance slider had up to two hundred pages
+        read again for a sidebar that was not shown, and the page itself
+        waited for the one being read."""
+        prefs['show thumbnails'] = False
+        self.window.draw_image()
+        pump()
+        self.assertFalse(self.sidebar.get_visible())
+        self.window.enhancer.signal_update()
+        pump()
+        self.assertEqual([], self._items())
+
+        prefs['show thumbnails'] = True
+        self.window.draw_image()
+        pump()
+        self.assertEqual(self._pages(), len(self._items()))
+        self.assertEqual(self.window.imagehandler.get_current_page(),
+                         self.sidebar._get_selected_page())
+        self.assertTrue(wait_for(
+            lambda: any(item.thumbnail is not None
+                        for item in self._items()), seconds=20))
+
     def test_a_sidebar_shown_after_the_file_makes_its_thumbnails(self):
         """Hiding the sidebar stops it making thumbnails, and showing it
         again has to start it.
 
-        The rows are set while it is hidden - a page change does that -
-        so load_thumbnails() has nothing left to do and never cleared
-        the flag, and hiding does not unbind the cells that were on
-        screen, so nothing ever asked for their thumbnails again. The
-        sidebar stayed empty until the next archive was opened.
+        The rows are still there from before it was hidden, so there is
+        nothing left to load, which never cleared the flag, and hiding
+        does not unbind the cells that were on screen, so nothing ever
+        asked for their thumbnails again. The sidebar stayed empty until
+        the next archive was opened.
 
         The preference is what the redraw reads to decide whether the
         sidebar is shown, which is how the user reaches this.
@@ -686,7 +711,9 @@ class ThumbnailSidebarTest(MComixTest):
 
     def _generated(self, scale, frame):
         """Page 1's thumbnail made at <scale> with a frame of <frame>:
-        the answer, and what the image handler was asked for."""
+        the answer, and what the image handler was asked for.  The
+        sidebar's own worker, which would ask the same, is stopped."""
+        self.sidebar._list.stop_update()
         prefs['thumbnail border width'] = frame
         self.sidebar._list.device_scale = scale
         made = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, True, 8, 10, 10)
@@ -714,6 +741,7 @@ class ThumbnailSidebarTest(MComixTest):
         self.assertEqual(10 + 2 * 2, result.get_width())
 
     def test_a_thumbnail_without_a_frame_is_left_as_it_is(self):
+        self.sidebar._list.stop_update()
         with unittest.mock.patch.object(thumbbar.image_tools,
                                         'add_border') as bordered:
             result, made, asked, enhanced = self._generated(1, 0)

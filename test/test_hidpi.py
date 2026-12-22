@@ -100,6 +100,9 @@ class ThumbnailScaleTest(MComixTest):
                 'Pepper-and-Carrot_E01_The-Potion-of-Flight.cbz'))
         self.sidebar = self.window.thumbnailsidebar
         self.wait_for_pages()
+        # The first draw of the page shows it, and a hidden one loads
+        # nothing.
+        self.assertTrue(wait_for(self.sidebar.get_visible))
 
     def tearDown(self):
         self.close_main_window(2000)
