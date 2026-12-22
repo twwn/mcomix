@@ -91,32 +91,35 @@ class LastReadPage:
         adding the book to the library if it is not there yet and filing
         it in the "Recent" collection either way.  Raises ValueError
         when the book cannot be added, which is what a file that has
-        gone away comes to. """
+        gone away comes to.  A library that refuses to be written is
+        only logged, as by clear_page(): both run as a book closes. """
         if not self.enabled:
             return
 
         full_path = os.path.abspath(path)
-        book = self.backend.get_book_of_file(full_path)
-
-        if not book:
-            self.backend.add_book(full_path, self._recent_collection_id())
+        with self.backend.refusal_logged():
             book = self.backend.get_book_of_file(full_path)
 
             if not book:
-                raise ValueError("Book doesn't exist")
-        else:
-            self.backend.add_book_to_collection(
-                book.id, self._recent_collection_id())
+                self.backend.add_book(full_path, self._recent_collection_id())
+                book = self.backend.get_book_of_file(full_path)
 
-        book.set_last_read_page(page, member=member)
+                if not book:
+                    raise ValueError("Book doesn't exist")
+            else:
+                self.backend.add_book_to_collection(
+                    book.id, self._recent_collection_id())
+
+            book.set_last_read_page(page, member=member)
 
     def clear_page(self, path: str) -> None:
         """ Forgets the page stored for the book at <path>.  The book
         keeps its row in the library and its place in the "Recent"
         collection; only the stored page goes. """
-        book = self._book(path)
-        if book:
-            book.set_last_read_page(None)
+        with self.backend.refusal_logged():
+            book = self._book(path)
+            if book:
+                book.set_last_read_page(None)
 
     def clear_all(self) -> None:
         """ Empties the "Recent" collection and the stored pages that go

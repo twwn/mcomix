@@ -104,10 +104,11 @@ def _forget_replaced_book(book: str, target: str) -> None:
     replaced = library.get_book_by_path(target)
     if replaced is None or replaced.id is None:
         return
-    if library.get_book_by_path(book) is None:
-        library.book_rewritten(target)
-    else:
-        library.remove_book(replaced.id)
+    with library.refusal_logged():
+        if library.get_book_by_path(book) is None:
+            library.book_rewritten(target)
+        else:
+            library.remove_book(replaced.id)
 
 
 #: Moves a book again where its name was taken, given the name to take
@@ -134,13 +135,14 @@ def follow_pages(book: str, renamed: "Mapping[str, str]") -> None:
     page_rotations.rename_pages(book, renamed, pages)
     bookmark_backend.BookmarksStore.rename_members(book, renamed)
     library = backend.LibraryBackend()
-    cover = library.get_chosen_cover(book)
-    if cover is not None and renamed.get(cover) != cover:
-        # Back to the guessed one where the page chosen was taken
-        # out: its name is the next page's to be given.
-        library.set_chosen_cover(book, renamed.get(cover))
-    library.rename_last_read_member(book, renamed)
-    library.book_rewritten(book)
+    with library.refusal_logged():
+        cover = library.get_chosen_cover(book)
+        if cover is not None and renamed.get(cover) != cover:
+            # Back to the guessed one where the page chosen was taken
+            # out: its name is the next page's to be given.
+            library.set_chosen_cover(book, renamed.get(cover))
+        library.rename_last_read_member(book, renamed)
+        library.book_rewritten(book)
 
 
 def _same_file_recased(path: str, target: str) -> bool:

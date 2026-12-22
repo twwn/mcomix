@@ -19,11 +19,12 @@ from PIL import Image
 
 from . import (MComixTest, MainWindowLaterTest, MainWindowOpenTest, NORMAL_ZIP,
                close_a_main_window, copy_rar_set, get_testfile_path,
-               prompts_over, pump, remove_when_let_go, skip_unless_rar_reads,
-               wait_for)
+               library_refusing_writes, prompts_over, pump,
+               remove_when_let_go, skip_unless_rar_reads, wait_for)
 
 from mcomix import archive_extractor
 from mcomix import constants
+from mcomix import file_actions
 from mcomix import file_handler
 from mcomix import file_provider
 from mcomix import main
@@ -1610,6 +1611,64 @@ class ABookOpenedAtItsEndInDoublePageTest(_WindowTest):
                     (100, 150)])
         self.assertEqual(5, self.window.imagehandler.get_current_page())
         self.assertEqual(1, self.window.displayed_page_count())
+
+
+class AReadOnlyLibraryTest(_RememberingTest):
+
+    """The library can only be read, or another program holds it: the
+    page a book was left at cannot be stored.  The error stopped
+    whatever closed the book, so no other opened, and quitting stopped
+    short of its threads, which kept the process alive."""
+
+    def setUp(self):
+        super().setUp()
+        self.books = [os.path.join(self.tmp_dir, name)
+                      for name in ('one.zip', 'two.zip')]
+        for book in self.books:
+            shutil.copy(NORMAL_ZIP, book)
+        self._open_remembering()
+        self.library = self.handler.last_read_page.backend
+        self._open(self.books[0], 2)
+        # The library holds the book from here on.
+        self.handler.update_last_read_page()
+        self.enterContext(library_refusing_writes(self.library))
+
+    def _open(self, book, page):
+        self.assertTrue(self.handler.open_file(book, page))
+        self.assertTrue(wait_for(lambda: self.handler.file_loaded))
+        pump()
+
+    def _refusal_logged(self):
+        return self.assertLogs('mcomix', 'ERROR')
+
+    def test_another_book_opens(self):
+        with self._refusal_logged() as logged:
+            self._open(self.books[1], 1)
+        self.assertEqual(self.books[1], self.handler.get_path_to_base())
+        self.assertIn('Could not change the library', logged.output[0])
+
+    def test_from_the_first_page_too(self):
+        self.window.set_page(1)
+        with self._refusal_logged():
+            self._open(self.books[1], 1)
+        self.assertEqual(self.books[1], self.handler.get_path_to_base())
+
+    def test_quitting_ends_every_thread(self):
+        with self._refusal_logged():
+            self.window.terminate_program()
+        self.assertEqual([], [
+            thread.name for thread in threading.enumerate()
+            if thread is not threading.current_thread()
+            and not thread.daemon])
+
+    def test_a_book_written_again_is_followed_to_the_end(self):
+        """After a save, and after a book was moved over another."""
+        self.library.get_chosen_cover = lambda book: '01.png'
+        self.addCleanup(vars(self.library).pop, 'get_chosen_cover')
+        with self._refusal_logged() as logged:
+            file_actions.follow_pages(self.books[0], {'01.png': '02.png'})
+            file_actions._forget_replaced_book(self.books[1], self.books[0])
+        self.assertEqual(2, len(logged.output))
 
 
 class ABookWithNoPagesTest(_RememberingTest):

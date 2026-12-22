@@ -65,6 +65,7 @@ import gc
 import io
 import json
 import shutil
+import sqlite3
 import stat
 import tempfile
 import threading
@@ -634,6 +635,19 @@ def wait_for_deletions():
         if thread.name.endswith(('-delete', '-preview-details',
                                  '-preview-folder', '-thumbnailer')):
             thread.join(10)
+
+
+@contextlib.contextmanager
+def library_refusing_writes(backend):
+    """Have SQLite refuse each write to the library <backend> keeps, as
+    it does where the file, or the share it is on, can only be read."""
+    backend.execute('pragma query_only = on')
+    try:
+        yield
+    finally:
+        # Closed where MComix quit meanwhile.
+        with contextlib.suppress(sqlite3.ProgrammingError):
+            backend.execute('pragma query_only = off')
 
 
 def refuse_passwords(test):

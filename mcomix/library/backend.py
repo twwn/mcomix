@@ -1758,6 +1758,18 @@ class _LibraryBackend:
             self.end_transaction()
 
     @contextlib.contextmanager
+    def refusal_logged(self) -> Iterator[None]:
+        """Log a write in the block that SQLite refuses, rather than raise
+        it: for what the library is told of a book on the way to
+        something else.  A library that can only be read, or that another
+        program holds, may miss the page a book was left at, but the book
+        has to close all the same."""
+        try:
+            yield
+        except dbapi2.Error as error:
+            log.error('Could not change the library: %s', error)
+
+    @contextlib.contextmanager
     def _migration(self) -> Iterator[None]:
         """Run one upgrade step as an all-or-nothing transaction.
 
