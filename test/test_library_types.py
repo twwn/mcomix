@@ -337,7 +337,7 @@ class BookmarksCollectionTest(OpenLibraryTest):
     def test_the_filter_and_the_reading_state_narrow_it(self):
         for path in self.books:
             self._mark(path)
-        self.assertEqual([self.books[0]], self._shown('one'))
+        self.assertEqual([self.books[0]], self._shown('one.cbz'))
         self.assertEqual([], self._shown(None, backend_types.ReadState.FINISHED))
         self.assertEqual(self.books, self._shown(None, backend_types.ReadState.UNREAD))
 
