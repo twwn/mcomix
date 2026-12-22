@@ -1272,6 +1272,20 @@ class CleanCollectionTransactionTest(OpenLibraryTest):
         self.assertEqual(1, len(told))
         self.assertNotIn(book, self.library.get_books_in_collection(1))
 
+    def test_books_removed_together_tell_the_views_once(self):
+        """Joining books, and a folder's scan, removed them one at a
+        time, and each view drew all its covers again for each."""
+        told = []
+        self.library.books_removed += lambda: told.append(True)
+        books = self.library.get_books_in_collection(1)
+        self.assertEqual(2, self.library.join_books([books[:2], books[2:4]]))
+        self.assertEqual(1, len(told))
+        self.library.remove_books([])
+        self.assertEqual(1, len(told), 'told of nothing removed')
+        self.library.remove_books(self.library.get_books_in_collection(1))
+        self.assertEqual(2, len(told))
+        self.assertEqual([], self.library.get_books_in_collection(1))
+
     def test_a_caller_may_hold_the_transaction_itself(self):
         # collection_area does not, but the helpers do not nest, so the
         # sweep has to leave an outer one alone rather than commit it.

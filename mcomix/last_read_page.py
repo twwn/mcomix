@@ -153,12 +153,9 @@ class LastReadPage:
 
         # The connection is in auto-commit mode, so without a transaction
         # around them each of the statements below is committed on its
-        # own, three per book removed.  _BookArea's two bulk removals
-        # and the library's bulk add wrap their loops for the same
-        # reason.
+        # own.
         with self.backend.transaction():
-            for book in books:
-                self.backend.remove_book(book)
+            self.backend.remove_books(books)
             self.backend.execute("""DELETE FROM recent""")
             self.backend.execute(
                 """DELETE FROM contain WHERE collection = ?""",

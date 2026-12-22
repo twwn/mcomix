@@ -1228,8 +1228,8 @@ class _LibraryBackend:
 
     @callback.Callback
     def books_removed(self) -> None:
-        """Called when books have left the library, by remove_book() or
-        clean_collection(), so that each library view on show draws the
+        """Called when books have left the library, by remove_books()
+        or clean_collection(), so that each library view on show draws the
         books it shows again.  The body does nothing: the listeners the
         Callback decorator runs afterwards do the work."""
         pass
@@ -1515,7 +1515,7 @@ class _LibraryBackend:
         for it, and the page last read where that was set later than
         its own; then the others leave the library.  Returns how many
         left."""
-        joined = 0
+        left: list[int] = []
         with self.transaction():
             for kept, *others in books:
                 for other in others:
@@ -1533,9 +1533,9 @@ class _LibraryBackend:
                             (select 1 from Recent where book = ?
                              and time_set >= later.time_set)''',
                                  (kept, other, kept))
-                    self.remove_book(other)
-                    joined += 1
-        return joined
+                    left.append(other)
+            self.remove_books(left)
+        return len(left)
 
     def books_missing_from(
             self, folder: str,
@@ -1597,8 +1597,16 @@ class _LibraryBackend:
     def remove_book(self, book: int) -> None:
         """Remove the <book> from the library, and tell the views on show
         (books_removed())."""
-        self._remove_book_rows(book)
-        self.books_removed()
+        self.remove_books((book,))
+
+    def remove_books(self, books: Sequence[int]) -> None:
+        """Remove <books> from the library, as one transaction, and tell
+        the views on show once: each draws the covers it shows again."""
+        with self.transaction():
+            for book in books:
+                self._remove_book_rows(book)
+        if books:
+            self.books_removed()
 
     def _remove_book_rows(self, book: int) -> None:
         """Remove the <book> from the tables, without telling the views:

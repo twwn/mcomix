@@ -1590,8 +1590,7 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             with self._library.backend.transaction():
                 self._removing = True
                 try:
-                    for book in book_ids:
-                        self._library.backend.remove_book(book)
+                    self._library.backend.remove_books(book_ids)
                 finally:
                     self._removing = False
                 self.drop_books(wanted)

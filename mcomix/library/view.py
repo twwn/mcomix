@@ -1377,8 +1377,7 @@ class LibraryView(page_panel.PagePanel):
                 else:
                     removing.extend(book for book, path, gone in books
                                     if gone)
-            for book in removing:
-                self.backend.remove_book(book)
+            self.backend.remove_books(removing)
         if removing:
             GLib.idle_add(self.book_area.display_covers,
                           self.collection_area.get_current_collection())

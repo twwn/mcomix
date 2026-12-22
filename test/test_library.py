@@ -1352,6 +1352,24 @@ class LibraryScanCursorTest(_LibraryWindowTest):
         dialog._scan_finished()
         self.assertIsNone(self._cursor_name(dialog))
 
+    def test_a_scan_that_finds_many_books_gone_tells_the_views_once(self):
+        """Each view drew all its covers again for each book: 1.9 s for
+        200 gone of 1,200."""
+        dialog = self._open()
+        folder = os.path.join(self.tmp_dir, 'watched')
+        os.mkdir(folder)
+        shutil.copy(NORMAL_ZIP, os.path.join(folder, 'kept.cbz'))
+        for number in range(3):
+            path = os.path.join(folder, '%d.cbz' % number)
+            shutil.copy(NORMAL_ZIP, path)
+            dialog.backend.add_book(path)
+            os.remove(path)
+        told = []
+        dialog.backend.books_removed += lambda: told.append(True)
+        entry = types.SimpleNamespace(directory=folder, recursive=False)
+        self.assertEqual(([], 3), dialog._follow_and_remove([], entry))
+        self.assertEqual(1, len(told))
+
     def test_a_finish_with_no_scan_running_leaves_the_pointer_alone(self):
         """The count cannot go negative: a stray finish would otherwise
         owe the next scan an extra one before the pointer came back."""
@@ -1640,7 +1658,7 @@ class ReadOnlyLibraryTest(_OneBookTest):
 
     def test_a_book_not_removed_says_so_and_stays(self):
         book = self._item().uid
-        with self._refused('remove_book'):
+        with self._refused('remove_books'):
             self.dialog.book_area.remove_from_library([book])
         self.assertEqual(self.SAID, self._status())
         self.assertEqual([book], [item.uid for item in

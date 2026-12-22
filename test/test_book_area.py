@@ -82,15 +82,15 @@ class _Backend:
     book_files_changed = _Event()
 
     def __init__(self):
-        #: The book ids remove_book() was given.
+        #: The book ids remove_books() was given.
         self.removed = []
 
     @contextlib.contextmanager
     def transaction(self):
         yield
 
-    def remove_book(self, book):
-        self.removed.append(book)
+    def remove_books(self, books):
+        self.removed.extend(books)
 
     def reading_statistics(self, books):
         # No book was read.
@@ -1188,10 +1188,10 @@ class _RecordingBackend(_Backend):
     def end_transaction(self):
         self.ended += 1
 
-    def remove_book(self, uid):
+    def remove_books(self, books):
         if self._refuse:
             raise sqlite3.OperationalError('database is locked')
-        self.removed.append(uid)
+        self.removed.extend(books)
 
     def remove_book_from_collection(self, uid, collection):
         if self._refuse:
