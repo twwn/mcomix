@@ -721,7 +721,61 @@ class TermTest(unittest.TestCase):
                                           if spelling in text])
 
 
-# vim: expandtab:sw=4:ts=4
+class SlipTest(unittest.TestCase):
+
+    """What a translation lost of its English message, or says by other
+    words than the program does."""
+
+    @staticmethod
+    def _bare(label):
+        """<label> as a message quotes it: without the mnemonic and the
+        punctuation at its end."""
+        return re.sub(r'\(_?\w\)', '', label).replace('_', '').rstrip(
+            ' .:\u2026\uff1a\u3002').lower()
+
+    def test_a_label_is_quoted_as_it_reads(self):
+        """A message that sends the reader to an option or a menu names
+        it by the words it carries: the tooltip of "Where a click lands"
+        named "Flip pages with a left click" by words of its own in 18
+        catalogues."""
+        slips = []
+        checked = 0
+        for language in languages():
+            labels = {}
+            messages = {}
+            for msgid, text in read_catalogue(language).items():
+                if isinstance(msgid, str):
+                    msgid = msgid.rpartition('\x04')[2]
+                    labels.setdefault(self._bare(msgid), set()).add(
+                        self._bare(text))
+                    messages[msgid] = text.replace('_', '').lower()
+            for msgid, text in messages.items():
+                for quoted in re.findall(r'"([^"]+)"', msgid):
+                    says = labels.get(self._bare(quoted))
+                    if says:
+                        checked += 1
+                        if not any(label in text for label in says):
+                            slips.append((language, quoted, sorted(says)))
+        self.assertGreater(checked, 24, 'no quoted label was found')
+        self.assertEqual([], slips)
+
+    def test_a_translation_ends_as_its_message_does(self):
+        """A colon before a field and the ellipsis of an item that asks
+        for more stay, wherever the language puts its mnemonic, and no
+        sentence stops at a comma or a blank."""
+        slips = []
+        for language in languages():
+            for msgid, text in read_catalogue(language).items():
+                if not isinstance(msgid, str):
+                    continue
+                text = re.sub(r'\s*\(_?\w\)$', '', text)
+                if (msgid.endswith(':')
+                        and not text.endswith((':', '\uff1a'))
+                        or msgid.endswith('\u2026') and '\u2026' not in text
+                        or not msgid.endswith((' ', ','))
+                        and text.endswith((' ', ','))):
+                    slips.append((language, msgid, text))
+        self.assertEqual([], slips)
 
 
 class CompilerTest(MComixTest):
@@ -815,3 +869,6 @@ msgstr ""
                      '"stray"\n', 'msgid "a"\nmsgstr "\\q"\n'):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 catalogues.parse(text)
+
+
+# vim: expandtab:sw=4:ts=4

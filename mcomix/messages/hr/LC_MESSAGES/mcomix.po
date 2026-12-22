@@ -2305,7 +2305,7 @@ msgid ""
 "turns back and the right one forward; the middle third enters or leaves "
 "fullscreen. In manga mode left and right change places."
 msgstr ""
-"Uz „Okreći stranice lijevim klikom”: lijeva polovica ili trećina stranice "
+"Uz „Okreni stranicu lijevim klikom”: lijeva polovica ili trećina stranice "
 "vraća natrag, a desna ide naprijed; srednja trećina uključuje ili isključuje "
 "cijeli zaslon. U manga načinu lijevo i desno zamijene mjesta."
 

@@ -2267,7 +2267,7 @@ msgid ""
 "turns back and the right one forward; the middle third enters or leaves "
 "fullscreen. In manga mode left and right change places."
 msgstr ""
-"Με το «Γύρισμα σελίδων με αριστερό κλικ»: το αριστερό μισό ή τρίτο της "
+"Με το «Αλλαγή σελίδας με αριστερό κλικ»: το αριστερό μισό ή τρίτο της "
 "σελίδας γυρίζει πίσω και το δεξί μπροστά· το μεσαίο τρίτο μπαίνει ή βγαίνει "
 "από την πλήρη οθόνη. Σε λειτουργία manga αριστερά και δεξιά αλλάζουν θέση."
 
@@ -3040,7 +3040,7 @@ msgid "_Faster"
 msgstr "_Γρηγορότερα"
 
 msgid "_Slower"
-msgstr "_Αργότερα"
+msgstr "_Βραδύτερα"
 
 msgid "Random boo_k"
 msgstr "Τυ_χαίο βιβλίο"

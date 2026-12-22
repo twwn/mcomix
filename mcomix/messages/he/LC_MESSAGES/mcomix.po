@@ -2015,7 +2015,7 @@ msgid ""
 "turns back and the right one forward; the middle third enters or leaves "
 "fullscreen. In manga mode left and right change places."
 msgstr ""
-"עם „הפיכת עמודים בלחיצה שמאלית”: החצי או השליש השמאלי של העמוד חוזר אחורה "
+"עם „דפדף עמודים בלחיצה שמאלית”: החצי או השליש השמאלי של העמוד חוזר אחורה "
 "והימני מתקדם; השליש האמצעי נכנס למסך מלא או יוצא ממנו. במצב מנגה שמאל וימין "
 "מתחלפים."
 
@@ -3156,7 +3156,7 @@ msgid "The archive is password-protected:"
 msgstr "הארכיון מוגן בסיסמה:"
 
 msgid "Please enter the password to continue:"
-msgstr "נא להזין את הסיסמא כדי להמשיך."
+msgstr "נא להזין את הסיסמא כדי להמשיך:"
 
 #, python-format
 msgid "Extraction of %(archivefile)s might have failed: %(error)s"

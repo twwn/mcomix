@@ -553,14 +553,14 @@ msgstr "모든 압축파일"
 
 #, python-format
 msgid "%s archives"
-msgstr "%s archives"
+msgstr "%s 압축파일"
 
 msgid "All images"
 msgstr "모든 이미지"
 
 #, python-format
 msgid "%s images"
-msgstr "%s images"
+msgstr "%s 이미지"
 
 msgid "Add books"
 msgstr "책 추가"
@@ -1186,10 +1186,10 @@ msgid "Incomplete quote sequence. For a literal '\"', use '%\"'."
 msgstr "불완전한 인용 시퀀스. '\"' 대신 '%\"' 를 사용하십시오."
 
 msgid "File-related variables can only be used for files."
-msgstr "File-related variables can only be used for files."
+msgstr "파일 관련 변수는 파일에만 사용할 수 있습니다."
 
 msgid "Archive-related variables can only be used for archives."
-msgstr "Archive-related variables can only be used for archives."
+msgstr "압축파일 관련 변수는 압축파일에만 사용할 수 있습니다."
 
 #, python-format
 msgid "Invalid escape sequence: %%%s"
@@ -1342,10 +1342,10 @@ msgid "Show page numbers on thumbnails"
 msgstr "미리보기 페이지 번호 보기"
 
 msgid "Thumbnail size (in pixels):"
-msgstr "미리보기 크기(픽셀)"
+msgstr "미리보기 크기(픽셀):"
 
 msgid "Thumbnail border width (in pixels):"
-msgstr "미리보기 테두리 두께(픽셀)"
+msgstr "미리보기 테두리 두께(픽셀):"
 
 msgid ""
 "The frame round the thumbnails of pages, and round the covers of the "
@@ -1498,7 +1498,7 @@ msgstr ""
 "원래 크기로 보기 혹은 수동 줌 조절일 경우에만 동작합니다."
 
 msgid "Space key step (in percent of the page):"
-msgstr "스페이스 키로 스크롤 할 부분 (퍼센트)"
+msgstr "스페이스 키로 스크롤 할 부분 (퍼센트):"
 
 msgid ""
 "Sets the percentage by which the page will be scrolled down or up when the "
@@ -1627,10 +1627,10 @@ msgid "Sort pages inside an archive by:"
 msgstr "압축파일 안의 페이지 정렬방식:"
 
 msgid "Slideshow delay (in seconds):"
-msgstr "슬라이드쇼 지연시간(초)"
+msgstr "슬라이드쇼 지연시간(초):"
 
 msgid "Slideshow step (in pixels):"
-msgstr "슬라이드쇼 단계(픽셀)"
+msgstr "슬라이드쇼 단계(픽셀):"
 
 msgid ""
 "Specify the number of pixels to scroll while in slideshow mode. A positive "
@@ -1741,7 +1741,7 @@ msgid "Rendering intent:"
 msgstr "렌더링 목적:"
 
 msgid "Lens size (in pixels):"
-msgstr "돋보기 크기(픽셀)"
+msgstr "돋보기 크기(픽셀):"
 
 msgid ""
 "Set the size of the magnifying lens. It is a square with a side of this many "
@@ -2894,7 +2894,7 @@ msgid "_Keyboard shortcuts"
 msgstr "키보드 바로 가기(_K)"
 
 msgid "_Open…"
-msgstr "열기(_O)"
+msgstr "열기(_O)…"
 
 msgid "_Edit archive"
 msgstr "압축파일 편집(_E)"
@@ -3440,7 +3440,7 @@ msgid "Collections"
 msgstr "모음집"
 
 msgid "_Add…"
-msgstr "추가(_A)"
+msgstr "추가(_A)…"
 
 msgid "Ne_w collection…"
 msgstr "새 모음집(_W)…"
@@ -3682,7 +3682,7 @@ msgstr "책과 폴더를 추가하거나 여기에 끌어다 놓으세요."
 
 msgctxt "library, empty"
 msgid "_Open…"
-msgstr "열기(_O)"
+msgstr "열기(_O)…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr ""

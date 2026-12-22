@@ -2039,7 +2039,7 @@ msgid ""
 "turns back and the right one forward; the middle third enters or leaves "
 "fullscreen. In manga mode left and right change places."
 msgstr ""
-"Con «Pasar páxinas cun clic esquerdo»: a metade ou o terzo esquerdo da "
+"Con «Pasar de páxina cun clic esquerdo»: a metade ou o terzo esquerdo da "
 "páxina vai atrás e o dereito adiante; o terzo central entra ou sae da "
 "pantalla completa. No modo manga esquerda e dereita cambian de lado."
 

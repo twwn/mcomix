@@ -2018,9 +2018,9 @@ msgid ""
 "turns back and the right one forward; the middle third enters or leaves "
 "fullscreen. In manga mode left and right change places."
 msgstr ""
-"「左クリックでページをめくる」と組み合わせて使います。ページの左半分または左 "
-"3 分の 1 で戻り、右側で進みます。中央の 3 分の 1 は全画面表示を切り替えます。"
-"漫画モードでは左右が入れ替わります。"
+"「左クリックでページを送る」と組み合わせて使います。ページの左半分または左 3 "
+"分の 1 で戻り、右側で進みます。中央の 3 分の 1 は全画面表示を切り替えます。漫"
+"画モードでは左右が入れ替わります。"
 
 msgid "A ZIP, where it is one; others through Save as"
 msgstr "ZIP なら ZIP、それ以外は「名前を付けて保存」で"
@@ -2921,7 +2921,7 @@ msgid "_Keyboard shortcuts"
 msgstr "キーボードショートカット(_K)"
 
 msgid "_Open…"
-msgstr "開く(_O)"
+msgstr "開く(_O)…"
 
 msgid "_Edit archive"
 msgstr "アーカイブファイルを編集(_E)"
@@ -3713,7 +3713,7 @@ msgstr "本とフォルダーを追加するか、ここにドロップしてく
 
 msgctxt "library, empty"
 msgid "_Open…"
-msgstr "開く(_O)"
+msgstr "開く(_O)…"
 
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr ""

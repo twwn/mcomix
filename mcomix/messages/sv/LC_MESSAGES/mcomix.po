@@ -2309,7 +2309,7 @@ msgid ""
 "turns back and the right one forward; the middle third enters or leaves "
 "fullscreen. In manga mode left and right change places."
 msgstr ""
-"Med ”Bläddra med vänsterklick”: sidans vänstra halva eller tredjedel "
+"Med ”Vänd blad med ett vänsterklick”: sidans vänstra halva eller tredjedel "
 "bläddrar bakåt och den högra framåt; den mittersta tredjedelen växlar "
 "helskärmsläge. I mangaläge byter vänster och höger plats."
 

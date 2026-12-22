@@ -1880,7 +1880,7 @@ msgid ""
 "prompt's \"Do not ask again\" box sets."
 msgstr ""
 "Atsakymas, kurį MComix pateikia į šį klausimą, užuot jį uždavęs. Būtent tai "
-"nustato paties klausimo langelis „Daugiau neklausti.“."
+"nustato paties klausimo langelis „Daugiau nebeklausti“."
 
 msgid "Auto-detect (default)"
 msgstr "Nustatyti automatiškai (numatytoji)"
