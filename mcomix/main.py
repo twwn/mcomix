@@ -3280,6 +3280,18 @@ class MainWindow(Gtk.Window):
         default_width, default_height = self.get_default_size()
         return (default_width, default_height)
 
+    def _unmaximized_size(self) -> tuple[int, int]:
+        """Return the size the window has when it is not maximized.
+
+        GTK keeps that of a maximized window as its default size, and
+        goes back to it.
+        """
+        if self.is_maximized():
+            width, height = self.get_default_size()
+            if width > 0 and height > 0:
+                return (width, height)
+        return self.get_window_size()
+
     def save_window_geometry(self) -> None:
         """Remember how large the window is, for the next start.
 
@@ -3289,11 +3301,12 @@ class MainWindow(Gtk.Window):
         Both callers can reach this with a fullscreen window - quitting
         out of fullscreen, and a fullscreen toggle arriving before the
         one before it has taken effect - so the guard is here rather than
-        at each of them.
+        at each of them.  Nor is a maximized window's size saved as such,
+        but the one it goes back to.
         """
         if self.is_fullscreen():
             return
-        width, height = self.get_window_size()
+        width, height = self._unmaximized_size()
         prefs['window width'] = width
         prefs['window height'] = height
         prefs['window maximized'] = self.is_maximized()
@@ -3302,19 +3315,18 @@ class MainWindow(Gtk.Window):
         """Give the window the size it had, and say whether that changed it.
 
         Where the window is is not the program's to say: GTK4 has no way
-        to place one, so only the size and whether it was maximised are
-        remembered.
+        to place one, so only the size and whether it was maximized are
+        remembered.  A maximized window is given its size too, to go back
+        to when it is not maximized any more.
         """
-        if self.get_window_size() == (prefs['window width'],
-                                      prefs['window height']) \
+        if self._unmaximized_size() == (prefs['window width'],
+                                        prefs['window height']) \
            and self.is_maximized() == prefs['window maximized']:
             return False
 
+        self.set_default_size(prefs['window width'], prefs['window height'])
         if prefs['window maximized']:
             self.maximize()
-        else:
-            self.set_default_size(prefs['window width'],
-                                  prefs['window height'])
         return True
 
     def restore_window_geometry_soon(self) -> None:

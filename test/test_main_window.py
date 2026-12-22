@@ -4926,6 +4926,27 @@ class MainWindowTest(MComixTest):
             self.assertTrue(self.window.restore_window_geometry())
         maximize.assert_called_once_with()
 
+    def test_a_maximized_window_keeps_the_size_it_goes_back_to(self):
+        """The quit wrote the maximized size over the window's own, and
+        the next start gave a maximized window no size at all: made
+        smaller, it had only its natural one to go back to."""
+        self.window.set_default_size(700, 500)
+        with unittest.mock.patch.multiple(
+                type(self.window), is_maximized=lambda window: True,
+                get_width=lambda window: 1280,
+                get_height=lambda window: 1024):
+            self.window.save_window_geometry()
+            self.assertFalse(self.window.restore_window_geometry(),
+                             'the window has its size already')
+        self.assertEqual((700, 500, True),
+                         (prefs['window width'], prefs['window height'],
+                          prefs['window maximized']))
+        self.window.set_default_size(300, 200)
+        with unittest.mock.patch.object(self.window, 'maximize') as maximize:
+            self.assertTrue(self.window.restore_window_geometry())
+        maximize.assert_called_once_with()
+        self.assertEqual((700, 500), tuple(self.window.get_default_size()))
+
     def test_a_window_that_has_its_size_already_is_left_alone(self):
         prefs['window width'], prefs['window height'] = \
             self.window.get_window_size()
