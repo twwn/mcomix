@@ -54,7 +54,7 @@ from mcomix import log
 from mcomix import widgets
 from mcomix.transform import Matrix, Transform
 from mcomix.i18n import _
-from mcomix.dialog import Response
+from mcomix.dialog import Response, WorkDialog
 
 from collections.abc import Callable, Iterable, Sequence
 from typing import TypeVar, cast
@@ -3514,6 +3514,14 @@ class MainWindow(Gtk.Window):
         # have found is found again at the next start: it is stopped
         # rather than waited for, which on a slow share took seconds.
         backend_types.stop_scans()
+        # So is the work of a window that shows how far it is.  These
+        # windows go with this one only once it is disposed of, after
+        # the wait below, which went through every book still to be
+        # read or written with nothing on screen.  The book being
+        # written stays as it was, as after Stop.
+        for window in Gtk.Window.list_toplevels():
+            if isinstance(window, WorkDialog):
+                window.destroy()
         for thread in threading.enumerate():
             if thread is threading.current_thread() or thread.daemon:
                 continue

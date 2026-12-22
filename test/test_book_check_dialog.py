@@ -171,3 +171,23 @@ class BookCheckDialogTest(_LibraryWindowTest):
         found._thread.join(10)
         self.assertFalse(found._thread.is_alive())
 
+
+    def test_quitting_stops_the_check_rather_than_waiting_for_it(self):
+        """Quitting waited for the thread before the window went, so
+        every book was read to the end with nothing on screen."""
+        self.enterContext(unittest.mock.patch.dict(prefs,
+                                                   {'max threads': 1}))
+        reads = []
+        told = []
+
+        def check(path, stop):
+            reads.append(path)
+            told.append(stop.wait(2))
+            raise book_check.Stopped()
+        self.enterContext(unittest.mock.patch.object(book_check, 'check',
+                                                     check))
+        self._started(self.damaged, self.sound, self.encrypted)
+        self.assertTrue(wait_for(lambda: reads))
+        self.window.terminate_program()
+        self.assertEqual([self.damaged], reads)
+        self.assertEqual([True], told)

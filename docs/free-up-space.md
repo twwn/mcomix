@@ -32,7 +32,7 @@ While it runs, it shows:
 - how many books it has stored and the room saved
 - after a few seconds, about how long is left
 
-Stop, or closing the window, keeps every book already done.
+Stop, closing the window or quitting MComix keeps every book already done.
 The book being written is left as it was.
 
 The summary counts the books left as they were, by reason:
