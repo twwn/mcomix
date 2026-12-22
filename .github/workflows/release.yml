@@ -549,13 +549,17 @@ jobs:
       # attestation ("gh attestation verify <file> --repo <this
       # repository> --bundle mcomix-<version>.sigstore.json"), and so
       # that the release says it is signed to those who look for a
-      # signature beside its files, as OpenSSF Scorecard does.
+      # signature beside its files, as OpenSSF Scorecard does.  The
+      # provenance goes out a second time as *.intoto.jsonl, the same
+      # bytes under the name SLSA provenance is looked for by: the
+      # bundle is one line of JSON, so it is a JSON Lines file as well.
       - name: The attestations, as files of the release
         env:
           PROVENANCE: ${{ steps.provenance.outputs.bundle-path }}
           SBOM_ATTESTATION: ${{ steps.sbom.outputs.bundle-path }}
         run: |
           cp "$PROVENANCE" "release/mcomix-$TAG.sigstore.json"
+          cp "$PROVENANCE" "release/mcomix-$TAG.intoto.jsonl"
           cp "$SBOM_ATTESTATION" "release/sbom-win64-$TAG.sigstore.json"
       - name: Publish the release, in place of a draft of it
         env:
