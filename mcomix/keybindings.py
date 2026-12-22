@@ -26,6 +26,7 @@ from typing import Any, TYPE_CHECKING
 
 from mcomix import constants
 from mcomix import log
+from mcomix import message_dialog
 from mcomix import preferences
 from mcomix import tools
 from mcomix.i18n import _
@@ -355,7 +356,13 @@ class _KeybindingManager:
                 continue
             moved = True
         if moved:
-            self.save()
+            # Nothing the reader did, and no window to say it over yet:
+            # raised, MComix did not start.  The keys have moved for
+            # this session, and move again at the next start.
+            try:
+                self.save()
+            except OSError as error:
+                self._log_not_saved(error)
 
     def announce_accelerator(self, name: str, accelerator: str) -> None:
         """Tell the menus which key <name> answers to.
@@ -418,7 +425,7 @@ class _KeybindingManager:
                 self.announce_accelerator(
                     changed,
                     Gtk.accelerator_name(*bindings[0]) if bindings else '')
-        self.save()
+        self.save_change()
         return old_action_with_nb
 
     def clear_accel(self, name: str, binding: str) -> None:
@@ -429,7 +436,7 @@ class _KeybindingManager:
         self._action_to_bindings[name].remove(ob)
         self._binding_to_action.pop(ob)
 
-        self.save()
+        self.save_change()
 
     def reset_action(self, name: str) -> list[str]:
         """Give the action <name> back the keys it was registered with,
@@ -458,7 +465,7 @@ class _KeybindingManager:
         bindings = self._action_to_bindings[name]
         self.announce_accelerator(
             name, Gtk.accelerator_name(*bindings[0]) if bindings else '')
-        self.save()
+        self.save_change()
         return changed
 
     def clear_all(self) -> None:
@@ -505,6 +512,23 @@ class _KeybindingManager:
         }
         with tools.atomic_write(constants.KEYBINDINGS_CONF_PATH) as fp:
             json.dump(action_to_keys, fp, indent=2)
+
+    def save_change(self) -> None:
+        """save() for a change the reader made, which says so when the
+        file cannot be written: the change then holds until MComix
+        quits."""
+        try:
+            self.save()
+        except OSError as error:
+            self._log_not_saved(error)
+            message_dialog.tell_not_saved(
+                self._window, constants.KEYBINDINGS_CONF_PATH, error)
+
+    @staticmethod
+    def _log_not_saved(error: OSError) -> None:
+        """Log that the keys could not be written."""
+        log.error('Could not save the keyboard shortcuts to %s: %s',
+                  constants.KEYBINDINGS_CONF_PATH, error)
 
     def _initialize(self) -> None:
         """Restore the keybindings stored in keybindings.conf.

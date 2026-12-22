@@ -3235,13 +3235,7 @@ class MainWindow(Gtk.Window):
     def _preferences_not_written(self, error: OSError) -> None:
         """Say that a changed preference could not be written, so that
         a setting gone at the next start does not look kept."""
-        directory, name = os.path.split(constants.PREFERENCE_PATH)
-        dialog = message_dialog.MessageDialog(
-            self, buttons=Gtk.ButtonsType.CLOSE)
-        dialog.set_text(_('Could not save "%(file)s" to "%(directory)s"')
-                        % {'file': name, 'directory': directory},
-                        error.strerror or str(error))
-        dialog.run_async(lambda response: None)
+        message_dialog.tell_not_saved(self, constants.PREFERENCE_PATH, error)
 
     def write_config_files(self) -> None:
         """Write out everything that is kept between sessions.

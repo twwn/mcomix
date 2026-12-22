@@ -9,6 +9,7 @@ import ast
 import json
 import os
 import re
+from unittest import mock
 
 from gi.repository import Gtk
 
@@ -16,6 +17,7 @@ from . import MComixTest
 
 from mcomix import constants
 from mcomix import keybindings
+from mcomix import message_dialog
 from mcomix import preferences
 import mcomix.event
 
@@ -158,6 +160,42 @@ class StoredKeybindingsTest(MComixTest):
 
     def _press(self, manager, accelerator):
         manager.execute(keybindings.parse_accelerator(accelerator))
+
+    @staticmethod
+    def _refused():
+        """The settings folder taking no file, for a with block."""
+        return mock.patch.object(
+            keybindings.tools, 'atomic_write',
+            side_effect=PermissionError(13, 'Permission denied'))
+
+    def test_moved_keys_that_cannot_be_saved_do_not_stop_the_start(self):
+        """The error left the window half built, and MComix did not
+        start after an update with a settings folder it may only read."""
+        with self._refused(), self.assertLogs('mcomix', level='ERROR'), \
+                mock.patch.object(message_dialog, 'tell_not_saved') as told:
+            manager = self._stored_manager(
+                {}, (('close', '<Control>W'), ('quit', '<Control>Q')),
+                moves=[('quit', '<Control>W', None)])
+        self._press(manager, '<Control>W')
+        self.assertEqual(['quit'], self.fired)
+        told.assert_not_called()
+
+    def test_a_changed_key_that_cannot_be_saved_says_so(self):
+        """It raised, and the list of shortcuts said nothing."""
+        manager = self._manager({})
+        for name, change in (
+                ('edited', lambda: manager.edit_accel('quit', 'F8', '')),
+                ('cleared', lambda: manager.clear_accel('quit', 'F8')),
+                ('reset', lambda: manager.reset_action('quit'))):
+            with self.subTest(name), self._refused(), \
+                    self.assertLogs('mcomix', level='ERROR'), \
+                    mock.patch.object(message_dialog,
+                                      'tell_not_saved') as told:
+                change()
+                told.assert_called_once_with(
+                    self.window, constants.KEYBINDINGS_CONF_PATH, mock.ANY)
+        self.assertEqual([keybindings.parse_accelerator('<Control>Q')],
+                         manager.get_bindings_for_action('quit'))
 
     def test_a_first_start_without_the_file_logs_no_error(self):
         """A new profile has no keybindings.conf, and every first start

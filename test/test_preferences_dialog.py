@@ -767,6 +767,24 @@ class PreferencesDialogTest(MainWindowOpenTest):
         self.assertEqual(0, self.window.filehandler.last_read_page.count())
         self.assertFalse(prefs['store recent file info'])
 
+    def test_keys_reset_that_cannot_be_saved_say_so(self):
+        self._open()
+        with unittest.mock.patch.object(
+                keybindings.tools, 'atomic_write',
+                side_effect=PermissionError(13, 'Permission denied')), \
+                self.assertLogs('mcomix', level='ERROR'):
+            self.dialog._reset_keys()
+            pump()
+        said, = visible_prompts()
+        self.assertEqual(
+            'Could not save "%s" to "%s"' % (
+                os.path.basename(constants.KEYBINDINGS_CONF_PATH),
+                os.path.dirname(constants.KEYBINDINGS_CONF_PATH)),
+            said._primary.get_text())
+        self.assertEqual('Permission denied', said._secondary.get_text())
+        said.destroy()
+        pump()
+
     def test_a_library_that_refuses_to_forget_them_says_so(self):
         _recent, questions = self._never_store_recent(2)
         with library_refusing_writes(

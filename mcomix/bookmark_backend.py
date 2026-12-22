@@ -5,8 +5,6 @@ import pickle
 import operator
 import datetime
 
-from gi.repository import Gtk
-
 from mcomix import constants
 from mcomix import log
 from mcomix import bookmark_menu_item
@@ -489,14 +487,8 @@ class _BookmarksStore:
         directory, name = os.path.split(path)
         log.error(_('! Could not save %(file)s to %(directory)s: %(error)s'),
                   {'file': name, 'directory': directory, 'error': error})
-        if self._window is None:
-            return
-        dialog = message_dialog.MessageDialog(
-            self._window, buttons=Gtk.ButtonsType.CLOSE)
-        dialog.set_text(_('Could not save "%(file)s" to "%(directory)s"')
-                        % {'file': name, 'directory': directory},
-                        error.strerror or str(error))
-        dialog.run_async(lambda response: None)
+        if self._window is not None:
+            message_dialog.tell_not_saved(self._window, path, error)
 
     def show_replace_bookmark_dialog(self,
                                      old_bookmarks: list[bookmark_menu_item._Bookmark],

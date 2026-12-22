@@ -672,7 +672,7 @@ class _PreferencesDialog(Dialog):
         km = keybindings.keybinding_manager(self._window)
         km.clear_all()
         self._window.event_handler.register_key_events()
-        km.save()
+        km.save_change()
         self.shortcuts.refresh_model()
 
     def _response(self, dialog: Dialog, response: int) -> None:

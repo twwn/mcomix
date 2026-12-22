@@ -14,6 +14,7 @@ from mcomix.dialog import Response
 
 from collections.abc import Callable
 from enum import StrEnum
+import os
 from typing import NamedTuple
 
 #: What each Gtk.ButtonsType asks for, as label and response. There is
@@ -300,6 +301,17 @@ class MessageDialog(Dialog):
         self.set_visible(True)
         # Prevent checkbox from grabbing focus by only enabling it after show
         self.remember_checkbox.set_can_focus(True)
+
+
+def tell_not_saved(parent: Gtk.Window, path: str, error: OSError) -> None:
+    """Say over <parent> that the file at <path> was not saved, for
+    <error>."""
+    directory, name = os.path.split(path)
+    dialog = MessageDialog(parent, buttons=Gtk.ButtonsType.CLOSE)
+    dialog.set_text(_('Could not save "%(file)s" to "%(directory)s"')
+                    % {'file': name, 'directory': directory},
+                    error.strerror or str(error))
+    dialog.run_async(lambda response: None)
 
 
 def ask_first(parent: Gtk.Window, primary: str, secondary: str, act: str,
