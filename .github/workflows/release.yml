@@ -187,7 +187,7 @@ jobs:
           persist-credentials: false
       # The packages docs/releasing.md lists, at MSYS2's newest; the path
       # is inherited so that WiX, fetched below, is found.
-      - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
+      - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2.35.0
         with:
           msystem: UCRT64
           update: true
@@ -446,7 +446,7 @@ jobs:
     # volume there, which Docker fills from the image when the container
     # starts, puts the installation on the runner's own file system.
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions@sha256:78d969b18225ae107ca29497bf09c4a3f791e5f1838a9a912a529d0024fb6210
+      image: ghcr.io/flathub-infra/flatpak-github-actions@sha256:054452fe719c80961f921376e429917d9134e5068c3e011a0204a7a6f153cc3c
       options: --privileged
       volumes:
         - flatpak-system:/var/lib/flatpak

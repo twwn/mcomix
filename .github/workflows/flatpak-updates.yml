@@ -62,7 +62,7 @@ jobs:
       TOKEN: ${{ secrets.FLATPAK_UPDATES_TOKEN }}
       # The checker's image, pinned as the actions are: a digest of
       # ghcr.io/flathub/flatpak-external-data-checker:latest.
-      CHECKER: ghcr.io/flathub/flatpak-external-data-checker@sha256:36f9d912709af3e40e6c7f3075a1a4c0a1c0e7b68cebbd6b9f1e5c449dd32536
+      CHECKER: ghcr.io/flathub/flatpak-external-data-checker@sha256:92ce22cc39d2ce53709e7f23fa3f9a61e10563955a2ea0065a808fd79164b0f1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
