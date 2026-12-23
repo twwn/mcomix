@@ -4,11 +4,15 @@
 # version in a comment beside it, so that a tag moved upstream changes
 # nothing here; Dependabot moves the commit and the comment together.
 #
-# And the tools the workflows install with pip - build, twine, zizmor -
-# pinned with their hashes in .github/requirements/*.txt, which
-# "uv pip compile --universal --python-version 3.12 --generate-hashes"
-# writes from the .in file beside each.  pyproject.toml's floors are
-# not Dependabot's to raise, and nothing here points it there.
+# And what the workflows install with pip - what the tests run with,
+# build, twine, zizmor, Atheris - pinned with their hashes in
+# .github/requirements/*.txt; docs/development.md says how they are
+# written.  Weekly, since this pull request is where the suite meets a
+# new release.  The ecosystem is uv, not pip: pip's updater runs
+# pip-compile, which knows no --universal and dropped the markers that
+# make one file serve every Python the tests run on.  The floors, in
+# pyproject.toml and .github/floors/, are not Dependabot's to raise, and
+# nothing here points it there.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -22,10 +26,10 @@ updates:
     groups:
       actions:
         patterns: ["*"]
-  - package-ecosystem: pip
+  - package-ecosystem: uv
     directory: /.github/requirements
     schedule:
-      interval: monthly
+      interval: weekly
     cooldown:
       default-days: 7
     groups:

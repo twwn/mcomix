@@ -182,7 +182,7 @@ The oldest library versions MComix supports, and what raising them would change.
 The oldest versions MComix runs with are in `pyproject.toml` and [Requirements](install.md#requirements), and the CI's `floors` job runs the suite with them.
 They are what Ubuntu 24.04 ships, the oldest of the current Debian, Ubuntu LTS and Fedora releases: Python 3.12, GTK 4.14, GLib 2.80, PyGObject 3.48.2, pycairo 1.25.1 and Pillow 10.2.0, and libadwaita 1.5.
 The job runs on Ubuntu 24.04, with its GTK and GLib.
-When the oldest supported Ubuntu LTS changes, the floors follow it.
+When the oldest supported Ubuntu LTS changes, the floors follow it, in `pyproject.toml` and in `.github/floors/floors.in`, whose [lock file](#continuous-integration) is then written again.
 
 Code that a higher floor would change says so in a comment beginning "Dependency floor:". Each such change is listed here; once its floor is raised, make it and take out its line.
 Where a check of the version or of what the library can do gives users of a newer one the change, that comes first.
@@ -290,4 +290,13 @@ Workflow | Runs | Does
 `scorecard.yml` | A push to `main` that changes `.github/`, Mondays | [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/twwn/mcomix)'s supply-chain checks. Findings are under the Security tab; the result is behind the badge on the front page.
 `fuzz.yml` | A push to `main` or a pull request that changes a fuzzed reader or `fuzz/`; by hand | The [fuzz targets](#fuzzing), a minute each from the corpus the last run grew; ten when run by hand. A failing input is kept as the run's artifact.
 `flatpak-updates.yml` | Mondays, by hand | Checks the Flatpak's modules against their newest releases: see [Releasing](releasing.md#flatpak).
-Dependabot | Monthly | Pull requests updating the actions the workflows use, and the tools they install with pip (build, twine, zizmor), pinned with their hashes in `.github/requirements/`.
+Dependabot | Weekly for Python packages, monthly for actions | A pull request updating the Python packages the workflows install, and one updating the actions they use, each to releases at least a week old.
+
+What the workflows install with pip comes only from lock files, which name each version with its hashes. `.github/requirements/` has one each for the tests, the fuzzing, the release tools and zizmor; `.github/floors/` has the [dependency floors](#dependency-floors), which Dependabot leaves alone.
+To add a package, or take every newest version, edit the `.in` file and write the `.txt` beside it again, in its folder:
+
+```bash
+uv pip compile --upgrade --universal --python-version 3.12 --generate-hashes --output-file tests.txt tests.in
+```
+
+`test/test_ci_requirements.py` fails when a lock no longer fits `pyproject.toml`, or a workflow installs without one.

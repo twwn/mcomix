@@ -1,0 +1,16 @@
+# What the gates in tests.yml and the manual's checks in docs.yml install:
+# MComix's dependencies, pyproject.toml's fileformats extra, and the tools
+# the checks run.  test/test_ci_requirements.py holds the first two to
+# pyproject.toml.
+PyGObject
+pycairo
+Pillow
+chardet
+pymupdf-lite
+pytest
+pytest-xdist
+flake8
+mypy
+pygobject-stubs
+# Builds MComix itself, installed with --no-build-isolation.
+setuptools

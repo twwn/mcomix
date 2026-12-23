@@ -1,0 +1,18 @@
+# What the floors job in tests.yml installs: the lowest version of each
+# dependency pyproject.toml allows, and for PDF the oldest PyMuPDF the
+# reader takes, not the pymupdf-lite pip installs: distributions ship
+# PyMuPDF.  test/test_ci_requirements.py holds them to pyproject.toml and
+# to PYMUPDF_VERSION_REQUIRED in mcomix/archive/pdf_multi.py.
+#
+# Not beside the other locks, and without "requirements" in its name:
+# Dependabot would raise the floors, and OpenSSF Scorecard's
+# Vulnerabilities check would count what is known of these old versions.
+PyGObject==3.48.2
+pycairo==1.25.1
+Pillow==10.2.0
+chardet
+PyMuPDF==1.24.7
+pytest
+pytest-xdist
+# Builds MComix itself, installed with --no-build-isolation.
+setuptools

@@ -61,7 +61,7 @@ jobs:
         with:
           python-version: "3.x"
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: .github/requirements/tests.txt
       # What PyGObject builds against, and a display for the GTK the
       # tests import.
       - name: Install GTK 4
@@ -78,8 +78,11 @@ jobs:
             if [ "$attempt" = 3 ]; then exit 1; fi
             sleep 60
           done
+      # As the gates in tests.yml do.
       - name: Install MComix and pytest
-        run: python -m pip install -e '.[dev]'
+        run: |
+          python -m pip install --require-hashes -r .github/requirements/tests.txt
+          python -m pip install --no-deps --no-build-isolation -e .
       - name: pytest
         run: >-
           xvfb-run -a python -m pytest test/test_wiki.py test/test_keybindings.py
