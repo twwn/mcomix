@@ -25,8 +25,8 @@ from PIL import Image
 
 from . import (FileDialogStub, MComixTest, MainWindowLaterTest, NORMAL_ZIP,
                children,
-               close_a_main_window, closing_offers, copy_rar_set, descendants,
-               drawn_page,
+               close_a_main_window, closing_offers, closing_prompts,
+               copy_rar_set, descendants, drawn_page,
                encoded,
                fresh_bookmarks_store, get_testfile_path,
                held_by_another_process, hold_open, line_art_png, menu_keys,
@@ -4405,6 +4405,40 @@ class MainWindowTest(MComixTest):
                              'the close waited for an answer of its own')
         finally:
             self._close_prompts()
+
+    def test_a_save_that_fails_on_the_way_out_keeps_the_book_open(self):
+        """On a full disk the book closed all the same and its changes
+        were lost, under a message that said the open book keeps them.
+        The next close asks even where Save is remembered, which could
+        otherwise never be left."""
+        self._ready()
+        self._swap_the_first_two()
+        self._remember_answer(Response.YES)
+        closed = []
+        full = OSError(errno.ENOSPC, os.strerror(errno.ENOSPC))
+        try:
+            with unittest.mock.patch.object(
+                    file_actions.archive_packer, 'write_archive',
+                    side_effect=full) as write:
+                self.window.file_actions.before_closing(
+                    lambda: closed.append('failed'))
+                self._pump()
+            write.assert_called_once()
+            self.assertEqual([], closed, 'the book closed, its changes lost')
+            self.assertTrue(self.window.file_actions.has_unsaved_changes())
+
+            self.window.file_actions.before_closing(
+                lambda: closed.append('let go'))
+            self._pump()
+            prompts = closing_prompts()
+            self.assertEqual(1, len(prompts), 'the remembered Save was tried')
+            prompts[0].emit('response', Response.NO)
+            self._pump()
+            self.assertEqual(['let go'], closed)
+        finally:
+            for dialog in prompts_over(self.window):
+                dialog.destroy()
+            self._pump()
 
     def test_a_close_asked_for_meanwhile_waits_for_the_same_answer(self):
         """Next archive pressed twice came in ahead of the answer and

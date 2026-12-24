@@ -187,6 +187,8 @@ class FileActions:
         self._waiting_close: "Callable[[], None] | None" = None
         #: Whether the last save_archive() was stopped by the reader.
         self._save_stopped = False
+        #: Whether the save before the last close asked for failed.
+        self._closing_failed = False
         #: The pages and their given names as the last save wrote them,
         #: which is what the archive on disk holds since; None before
         #: the book has been saved.
@@ -213,6 +215,7 @@ class FileActions:
         self._turns_written.clear()
         self._close_offer_answered = False
         self._waiting_close = None
+        self._closing_failed = False
         self._written_as = None
         self._saved_as = None
         # Another book can be opened with the offer up, handed over by
@@ -1096,8 +1099,13 @@ class FileActions:
         assert path is not None  # has_unsaved_changes() answered for it
         dialog = message_dialog.MessageDialog(
             self._window, modal=True, buttons=Gtk.ButtonsType.NONE)
-        dialog.set_should_remember_choice(
-            message_dialog.RememberedDialog.SAVE_BEFORE_CLOSING)
+        # After a save that failed the question is put whatever answer is
+        # remembered: a remembered Save that cannot be done would keep
+        # the book open, and MComix running, for good.
+        if not self._closing_failed:
+            dialog.set_should_remember_choice(
+                message_dialog.RememberedDialog.SAVE_BEFORE_CLOSING)
+        self._closing_failed = False
         dialog.set_text(
             _('Write "%s" again before closing it?') % os.path.basename(path),
             _('The book has changes that the archive on disk does not '
@@ -1126,9 +1134,9 @@ class FileActions:
 
         Only Close without saving closes without writing: Go on editing,
         Escape and the window's close button keep the book open, and the
-        next close asks again.  A save the reader stops stops the close
-        as well: they have just said to keep the archive as it was, and
-        closing would throw away the changes they asked to have written.
+        next close asks again.  A save that fails, or that the reader
+        stops, stops the close as well: closing would throw away the
+        changes they asked to have written.
         """
         if response == Response.YES:
             self.save_archive_asking(
@@ -1140,10 +1148,11 @@ class FileActions:
 
     def _closing_saved(self, saved: bool,
                        then: "Callable[[], None]") -> None:
-        if not saved and self._save_stopped:
-            self._close_called_off()
+        if saved:
+            then()
             return
-        then()
+        self._closing_failed = not self._save_stopped
+        self._close_called_off()
 
     def _close_called_off(self) -> None:
         """The close is off, and the next one asks again."""

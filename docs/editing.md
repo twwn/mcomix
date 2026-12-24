@@ -112,6 +112,7 @@ CTRL+E again closes it, as "Close" does, and keeps its changes.
 - Nothing is asked when every change was undone, when the book was saved after its last change, or when MComix deleted the archive.
 - An archive another program has written since the book was opened is not written over unasked: what that program changed would be lost. "Cancel" leaves it as it is, and on the way out keeps the book open.
 - A save that takes more than half a second shows its progress. "Cancel" leaves the archive on disk as it was and the changes to be written later; on the way out it also keeps the book open.
+- A save that fails, as on a full disk, says so and leaves the changes to be written later; on the way out it also keeps the book open, and the next close asks even where the question was answered for good.
 - A book closed or opened during a save waits for it.
 - Deleting the open file takes it out of the recent files and the library. Bookmarks in it are asked about first.
 - A RAR book in volumes is deleted, moved or renamed whole: name.part1.rar and every volume after it. A new name keeps the numbering: "New" renames the set New.part1.rar, New.part2.rar, …
