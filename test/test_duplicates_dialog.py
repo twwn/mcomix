@@ -285,6 +285,39 @@ class FindDuplicatesTest(_LibraryWindowTest):
         self.assertIsNone(self.library.backend.get_book_by_path(self.first))
         self.assertEqual([], found.ticked())
 
+    def test_the_last_copy_is_not_deleted(self):
+        """The copy to keep went from the disk while the window was
+        open, and "Delete permanently" deleted the ones ticked, the last
+        there were."""
+        for response in (duplicates_dialog._TRASH, duplicates_dialog._DELETE):
+            with self.subTest(response):
+                found = self._found(self.first, self.same, self.longer)
+                ticked = {self._id(self.first), self._id(self.same)}
+                self.assertEqual(ticked, set(found.ticked()))
+                away = self.longer + '.away'
+                os.rename(self.longer, away)
+                found.response(response)
+                pump()
+                self.assertEqual([], visible_prompts())
+                self.assertEqual([], found.ticked())
+                self.assertIn(self.longer, found._status.get_text())
+                os.rename(away, self.longer)
+                found.destroy()
+                pump()
+
+    def test_every_copy_ticked_by_hand_is_deleted(self):
+        """Also where one was deleted from the window before."""
+        found = self._found(self.first, self.same)
+        for path in (self.first, self.same):
+            found.untick_all()
+            found._ticks[self._id(path)].set_active(True)
+            found.response(duplicates_dialog._DELETE)
+            pump()
+            prompt, = visible_prompts()
+            prompt.response(Response.OK)
+            pump()
+            self.assertFalse(os.path.exists(path))
+
     def test_a_library_without_copies(self):
         found = self._found(self.first, self.other)
         self.assertEqual({}, found._ticks)

@@ -157,6 +157,8 @@ class DuplicatesDialog(WorkDialog):
         self._stopped = ''
         #: The books gone from the library while the window was open.
         self._left: set[int] = set()
+        #: Those of them whose files were deleted from here.
+        self._deleted: set[int] = set()
         #: "Tick Recommended" and "Untick All", and the groups listed,
         #: once there are any.
         self._ticking_buttons: Gtk.Widget | None = None
@@ -289,6 +291,30 @@ class DuplicatesDialog(WorkDialog):
         if changed:
             self._gone(changed)
 
+    def _keep_last_copies(self) -> None:
+        """Untick the books of every group whose copies not ticked are
+        not on the disk any more, deleted or on a drive pulled out while
+        the window was open, and say which those are: the books ticked
+        would be the last ones.  A group with every copy ticked is one
+        the reader wants gone."""
+        ticked = set(self.ticked())
+        kept: list[int] = []
+        missing: list[int] = []
+        for members in self._members:
+            others = [book for book in members
+                      if book not in ticked and book not in self._deleted]
+            if others and not ticked.isdisjoint(members) and not any(
+                    os.path.isfile(self._books[book]) for book in others):
+                kept.extend(ticked.intersection(members))
+                missing.extend(others)
+        if kept:
+            self._set_ticks(lambda place, book:
+                            book in ticked and book not in kept)
+            self._status.set_text('%s: %s' % (
+                _('Books whose file is not there'),
+                ', '.join(i18n.to_display_string(self._books[book])
+                          for book in missing)))
+
     def _collect(self) -> None:
         """Put every book still listed, ticked or not, into the
         collection "Duplicates", made where there is none, so the copies
@@ -338,13 +364,18 @@ class DuplicatesDialog(WorkDialog):
 
     def _ask_to_delete(self, response: int) -> None:
         """Remove the books ticked from the library, and their files to
-        the trash or, with _DELETE, for good, asked as the covers ask."""
+        the trash or, with _DELETE, for good, asked as the covers ask;
+        none that is the last copy left (_keep_last_copies())."""
+        self._keep_last_copies()
         books = self.ticked()
         if not books:
             return
         ask = self._trash if response == _TRASH else self._delete
-        ask({book: self._books[book] for book in books}, self,
-            lambda: self._gone(books))
+
+        def removed() -> None:
+            self._deleted.update(books)
+            self._gone(books)
+        ask({book: self._books[book] for book in books}, self, removed)
 
     def _gone(self, books: Sequence[int]) -> None:
         """Take <books>, gone from the library, out of what can be

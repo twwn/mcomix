@@ -69,4 +69,6 @@ The "Remove" button's menu holds the covers' own three removals:
 - "Remove and move to the trash" moves their files to the trash as well.
 - "Delete permanently" deletes them for good.
 
+Neither of the last two takes the last copy: where the copies of a group left unticked are not on the disk any more, its ticks are cleared and the window names the missing files. A group with every copy ticked is deleted whole.
+
 The rows of the books removed are grayed out.
