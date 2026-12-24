@@ -553,7 +553,8 @@ def check_room_for(files: "Iterable[str]", archive_path: str) -> None:
 
 def _add_comic_info(image_files: Sequence[str],
                     carried_files: "dict[str, str]",
-                    directory: str) -> "tuple[str, bytes | None] | None":
+                    directory: str, only_repair: bool = False
+                    ) -> "tuple[str, bytes | None] | None":
     """Put the ComicInfo.xml an archive of <image_files> wants into
     <carried_files>, and answer with the path it was written to and
     the file it was made from, the one the archive carried (None where
@@ -570,6 +571,9 @@ def _add_comic_info(image_files: Sequence[str],
     the archive had it under, so that a book whose metadata sat
     somewhere other than the root keeps it there.
 
+    <only_repair> writes none but one an earlier save left unreadable,
+    repaired and otherwise as it was.
+
     The temporary file goes beside the archive, where the archive's own
     temporary file goes, and the caller removes it.
     """
@@ -583,7 +587,10 @@ def _add_comic_info(image_files: Sequence[str],
             # Carried but unreadable, which is not the same as absent:
             # a file whose contents cannot be read is one to write again.
             existing = b''
-    document = comicinfo.for_pages(image_files, existing)
+    if only_repair:
+        document = comicinfo.repaired(existing or b'')
+    else:
+        document = comicinfo.for_pages(image_files, existing)
     if document is None:
         return None
     fd, path = tempfile.mkstemp(suffix='.%s' % comicinfo.NAME,
@@ -644,8 +651,9 @@ def write_archive(archive_path: str, image_files: Sequence[str],
     for <webp_pages>.
 
     <add_comic_info> False carries what the book holds as it is,
-    without writing or updating a ComicInfo.xml: for a rewrite that
-    changes no page and should add nothing the reader did not ask for.
+    without writing or updating a ComicInfo.xml, but for repairing one
+    an earlier save left unreadable: for a rewrite that changes no page
+    and should add nothing the reader did not ask for.
 
     <waiting>, where it is given, is called with the Packer once it
     has started, and returns when it likes: what it does in the
@@ -679,8 +687,8 @@ def write_archive(archive_path: str, image_files: Sequence[str],
     written = False
     try:
         comic_info = _add_comic_info(image_files, carried_files,
-                                     os.path.dirname(archive_path)) \
-            if add_comic_info else None
+                                     os.path.dirname(archive_path),
+                                     only_repair=not add_comic_info)
         if comic_info is not None:
             comic_info_path = comic_info[0]
         check_room_for(list(image_files) + list(comment_files)
@@ -703,7 +711,7 @@ def write_archive(archive_path: str, image_files: Sequence[str],
                         comment_names=comment_names,
                         webp_pages=webp_pages,
                         only_converted=only_converted,
-                        comic_info=comic_info,
+                        comic_info=comic_info if add_comic_info else None,
                         shrink=shrink)
         packer.pack()
         try:

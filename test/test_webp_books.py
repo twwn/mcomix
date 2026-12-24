@@ -17,6 +17,7 @@ from PIL import Image
 
 from mcomix import archive_packer
 from mcomix import archive_tools
+from mcomix import comicinfo
 from mcomix import constants
 from mcomix import tools
 from mcomix import webp_books
@@ -28,6 +29,7 @@ from mcomix.preferences import prefs
 from . import (MComixTest, copy_rar_set, damage_member, drawn_page, encoded,
                get_testfile_path, line_art_png, refuse_passwords,
                sample_pages, skip_unless_rar_reads)
+from .test_comicinfo import DECLARED_TWICE
 
 
 def pixels(data):
@@ -191,6 +193,25 @@ class ConvertTest(_BookTest):
         path = self.zip_book({'01.png': line_art_png()})
         self.convert(path)
         self.assertEqual({'01.webp'}, set(self._contents(path)))
+
+    def test_a_comicinfo_an_earlier_save_broke_is_repaired(self):
+        """And nothing else in it changes, a page count that is not
+        the book's either; one that can be read stays byte for byte."""
+        repaired = comicinfo.repaired(DECLARED_TWICE)
+        for command, options in (
+                ('lossless', {}), ('repack', {'repack': True}),
+                ('shrink', {'shrink': Shrink(600, 80), 'trash': False})):
+            for before in (DECLARED_TWICE, repaired):
+                with self.subTest(command, broken=before != repaired):
+                    path = self.zip_book({
+                        '01.png': encoded(drawn_page(1, (1000, 1500)), 'PNG'),
+                        'meta/ComicInfo.xml': before})
+                    webp_books.convert(path, self.stop, **options)
+                    contents = self._contents(path)
+                    self.assertEqual(2, len(contents), msg=contents.keys())
+                    self.assertEqual(repaired, contents['meta/ComicInfo.xml'])
+                    # Nothing is left beside the book.
+                    self.assertEqual(['book.cbz'], os.listdir(self.directory))
 
     def test_a_tar_stays_a_tar(self):
         page = line_art_png()

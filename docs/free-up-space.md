@@ -20,6 +20,7 @@ It does so only where every pixel is kept and the page gets smaller (the same te
 - Nothing else changes: every other file stays as it was.
 - A page keeps its name but for the extension.
 - No ComicInfo.xml is added, and a CBZ stays a CBZ.
+- A ComicInfo.xml that an earlier MComix [left unreadable](editing.md#comicinfoxml) is repaired, here and by the two commands below.
 - Bookmarks, page marks and turns, the chosen cover and the page a book was left at follow the renamed pages.
 - It is offered where at least one selected book is in a format MComix can write.
 

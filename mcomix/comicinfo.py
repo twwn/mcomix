@@ -299,6 +299,14 @@ def _parse(existing: bytes) -> "ElementTree.Element | None":
     return root if root.tag == 'ComicInfo' else None
 
 
+def repaired(document: bytes) -> "bytes | None":
+    """The ComicInfo.xml <document> as it can be read, where an earlier
+    save left it unreadable (_declared_once()); None for any other,
+    which is to stay as it is."""
+    once = _declared_once(document)
+    return None if once == document or _parse(once) is None else once
+
+
 def _read(path: str) -> "ElementTree.Element | None":
     """The root of the ComicInfo.xml at <path>, or None for a file that
     cannot be read, is larger than LARGEST or is not a ComicInfo.xml."""
@@ -418,7 +426,7 @@ def for_pages(image_files: Sequence[str],
     bookmark, who drew it - is worth more than a rewrite that could only
     guess at it.  One that an earlier save left unreadable is the
     exception: it is given back repaired, and the same otherwise
-    (_declared_once()).
+    (repaired()).
 
     Where the count no longer holds, PageCount and Pages are written
     again from the pages actually being saved and every other element is
@@ -429,8 +437,7 @@ def for_pages(image_files: Sequence[str],
     root = None if existing is None else _parse(existing)
     if (existing is not None and root is not None
             and _describes(root, len(image_files))):
-        repaired = _declared_once(existing)
-        return None if repaired == existing else repaired
+        return repaired(existing)
     if root is None:
         root = ElementTree.Element('ComicInfo')
 
