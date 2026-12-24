@@ -3,7 +3,6 @@ import operator
 import sys
 import os
 import re
-import subprocess
 from gi.repository import Gdk, Gtk, Pango
 
 from mcomix.dialog import Dialog
@@ -132,6 +131,19 @@ class OpenWithManager:
                 for stored in prefs['openwith commands']]
 
 
+def _quote_if_necessary(arg: str) -> str:
+    """ Quotes a command line argument if necessary. """
+    if arg == "":
+        return '""'
+    # simplified version of
+    # http://www.gnu.org/software/bash/manual/bashref.html#Double-Quotes
+    arg = arg.replace('\\', '\\\\')
+    arg = arg.replace('"', '\\"')
+    if " " in arg:
+        return '"' + arg + '"'
+    return arg
+
+
 class OpenWithCommand:
     def __init__(self, label: str, command: str, cwd: str,
                  disabled_for_archives: bool) -> None:
@@ -212,18 +224,35 @@ class OpenWithCommand:
         """ Check if a name is executable. This name can be either
         a relative path, when the executable is in PATH, or an
         absolute path. """
+        return self._find_program(window, self.parse(window)) is not None
+
+    def shown_line(self, window: 'main.MainWindow') -> str:
+        """The command as it would run on what <window> shows, in one
+        line that can be displayed."""
         args = self.parse(window)
+        if sys.platform == 'win32':
+            # What process.Win32Popen() hands CreateProcessW.
+            try:
+                line = process.windows_command_line(
+                    args, self._find_program(window, args))
+            except ValueError as error:
+                raise OpenWithException(str(error)) from error
+        else:
+            line = ' '.join(map(_quote_if_necessary, args))
+        return i18n.to_display_string(line)
+
+    def _find_program(self, window: 'main.MainWindow',
+                      args: Sequence[str]) -> str | None:
+        """The path of the program that <args> would start."""
         if not args:
-            return False
+            return None
 
         if self.is_valid_workdir(window):
             workdir = self.parse(window, text=self.get_cwd())[0]
         else:
             workdir = os.getcwd()
 
-        exe = process.find_executable((args[0],), workdir=workdir)
-
-        return exe is not None
+        return process.find_executable((args[0],), workdir=workdir)
 
     def is_valid_workdir(self, window: 'main.MainWindow',
                          allow_empty: bool = False) -> bool:
@@ -522,8 +551,7 @@ class OpenWithEditor(Dialog):
             return
 
         try:
-            args = list(map(self._quote_if_necessary, command.parse(self._window)))
-            self._test_field.set_text(" ".join(map(i18n.to_display_string, args)))
+            self._test_field.set_text(command.shown_line(self._window))
             self._run_button.set_sensitive(True)
 
             if not command.is_valid_workdir(self._window, allow_empty=True):
@@ -796,23 +824,6 @@ class OpenWithEditor(Dialog):
         after the reader has answered, not before.
         """
         return True
-
-    def _quote_if_necessary(self, arg: str) -> str:
-        """ Quotes a command line argument if necessary. """
-        if arg == "":
-            return '""'
-        if sys.platform == 'win32':
-            # What process.Win32Popen() hands CreateProcessW, by the
-            # rules of the Microsoft C runtime.
-            return subprocess.list2cmdline([arg])
-        else:
-            # simplified version of
-            # http://www.gnu.org/software/bash/manual/bashref.html#Double-Quotes
-            arg = arg.replace('\\', '\\\\')
-            arg = arg.replace('"', '\\"')
-            if " " in arg:
-                return '"' + arg + '"'
-            return arg
 
 
 # vim: expandtab:sw=4:ts=4

@@ -2,9 +2,11 @@
 import ast
 import contextlib
 import importlib.machinery
+import json
 import os
 import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 import types
@@ -62,6 +64,29 @@ class ProcessTest(MComixTest):
         self.enterContext(contextlib.chdir(root_dir))
         self.assertEqual(os.path.join(root_dir, 'path', '7z.exe'),
                          process.find_executable(('7z',)))
+
+    def test_on_windows_a_batch_file_is_found_by_its_own_name(self):
+        """It was looked for with '.exe' added, and one that runs was
+        called no valid executable."""
+        root_dir = os.path.abspath(tempfile.mkdtemp(dir=self.tmp_dir))
+        _create_tree(root_dir, (
+            ('here.bat', 'rx'), ('path/one.bat', 'rx'), ('path/two.CMD', 'rx'),
+            ('path/three.exe', 'rx')))
+        self.enterContext(unittest.mock.patch.object(sys, 'platform', 'win32'))
+        self.enterContext(unittest.mock.patch.object(
+            process, '_exe_dir', os.path.join(root_dir, 'mcomix'),
+            create=True))
+        self.enterContext(unittest.mock.patch.dict(
+            os.environ, PATH=os.path.join(root_dir, 'path')))
+        self.enterContext(contextlib.chdir(root_dir))
+        for name in ('one.bat', 'two.CMD'):
+            with self.subTest(name):
+                self.assertEqual(os.path.join(root_dir, 'path', name),
+                                 process.find_executable((name,)))
+        self.assertIsNone(process.find_executable(('one',)))
+        self.assertIsNone(process.find_executable(('three.bat',)))
+        # Not out of the working directory, as no program is.
+        self.assertIsNone(process.find_executable(('here.bat',)))
 
     def test_find_executable(self):
         root_dir = os.path.abspath(tempfile.mkdtemp(dir=self.tmp_dir))
@@ -204,6 +229,101 @@ _REPORTER = ("import os, sys; sys.stdout.write(os.getcwd() + '|' + "
              "sys.stderr.write('complaint')")
 
 
+#: Names a page can have on Windows that cmd.exe would act on, and
+#: arguments a reader can type.
+_NAMES_FOR_A_BATCH_FILE = (
+    'a&echo.INJECTED>hit.txt&.jpg', 'a&calc.jpg', '100%.jpg',
+    '%PATH%.jpg', '%PATH:~0,3%&echo.INJECTED>hit.txt&.jpg', '%1%%cd%.jpg',
+    '!PATH!.jpg', '^&^.jpg', "(a) 'b', c=d; e.jpg", 'two words & more.jpg',
+    'C:\\some & folder\\', '\u732b & \u72ac.jpg', '--size=1,2', 'plain.jpg', '')
+
+
+class WindowsCommandLineTest(MComixTest):
+
+    """The line a command of "Open with" is run by on Windows."""
+
+    def test_a_program_is_given_the_line_subprocess_writes(self):
+        cmd = ['x', 'a&b.jpg', 'two words', 'say "hi"', 'end\\', '']
+        for exe in ('/bin/x.exe', None):
+            with self.subTest(exe):
+                self.assertEqual(subprocess.list2cmdline(cmd),
+                                 process.windows_command_line(cmd, exe))
+
+    def test_a_batch_file_is_told_by_its_name(self):
+        for name in ('x.bat', 'X.BAT', 'x.cmd', 'x.exe.Cmd', 'x.bat. .'):
+            with self.subTest(name):
+                self.assertTrue(process.is_batch_file(name))
+        for name in ('x', 'x.exe', 'bat', 'x.bat.exe', 'x.bat/y', 'x.bats'):
+            with self.subTest(name):
+                self.assertFalse(process.is_batch_file(name))
+
+    def test_what_a_batch_file_is_handed_is_quoted_for_the_shell(self):
+        script = os.path.abspath(os.path.join('a & %b%', 'x.bat'))
+        line = process.windows_command_line(
+            ['x.bat', 'plain-1.jpg', 'a&b.jpg', '%PATH%', '', 'say "hi"',
+             'back\\"slash', 'C:\\end\\', 'C:\\in\\side', 'a\u00a0b'],
+            script)
+        self.assertEqual(
+            'cmd.exe /e:ON /v:OFF /c ""%s" plain-1.jpg "a&b.jpg" '
+            '"%%%%cd:~,%%PATH%%%%cd:~,%%" "" "say ""hi""" '
+            '"back\\\\""slash" "C:\\end\\\\" C:\\in\\side "a\u00a0b""'
+            % script.replace('%', '%%cd:~,%'), line)
+
+    def test_a_line_break_is_refused(self):
+        """cmd.exe ends the line at one."""
+        for arg in ('a\nb', 'a\rb', 'a\0b'):
+            with self.subTest(arg), self.assertRaises(ValueError):
+                process.windows_command_line(['x.bat', arg], 'x.bat')
+
+    @unittest.skipUnless(sys.platform == 'win32', 'cmd.exe is Windows only')
+    def test_no_name_runs_or_is_replaced_in_a_batch_file(self):
+        folder = tempfile.mkdtemp(prefix='a & %PATH% ', dir=self.tmp_dir)
+        reporter = os.path.join(folder, 'report.py')
+        with open(reporter, 'w', encoding='utf-8') as stream:
+            stream.write('import json, sys\n'
+                         'with open("part", "w") as stream:\n'
+                         '    json.dump(sys.argv[1:], stream)\n')
+        script = os.path.join(folder, 'handed on.bat')
+        with open(script, 'w', encoding='ascii') as stream:
+            stream.write('@"%s" "%%~dp0report.py" %%*\n'
+                         '@move /y part done >nul\n' % sys.executable)
+        done = os.path.join(folder, 'done')
+        for name in _NAMES_FOR_A_BATCH_FILE:
+            with self.subTest(name):
+                process.Win32Popen([script, '-x', name, 'last'], folder)
+                self.assertTrue(wait_for(
+                    lambda: os.path.isfile(done), seconds=20))
+                with open(done) as stream:
+                    self.assertEqual(['-x', name, 'last'], json.load(stream))
+                self.assertTrue(wait_for(lambda: _removed(done), seconds=20))
+        self.assertEqual({'report.py', 'handed on.bat'},
+                         set(os.listdir(folder)))
+        self.assertTrue(wait_for(lambda: _removed(folder), seconds=20))
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Win32Popen is Windows only')
+    def test_a_batch_file_beside_the_book_is_not_run(self):
+        """Windows itself looks in the working directory, which is the
+        book's folder when Explorer opened it."""
+        folder = tempfile.mkdtemp(dir=self.tmp_dir)
+        with open(os.path.join(folder, 'mcomix-tool.bat'), 'w') as stream:
+            stream.write('@echo ran>ran\n')
+        with contextlib.chdir(folder), \
+                self.assertRaises(FileNotFoundError):
+            process.Win32Popen(['mcomix-tool.bat'])
+
+
+def _removed(path):
+    """Remove <path>, which Windows keeps while a process uses it."""
+    try:
+        if os.path.isdir(path):
+            shutil.rmtree(path)
+        else:
+            os.remove(path)
+    except OSError:
+        return False
+    return True
+
+
 class StreamsTest(MComixTest):
 
     """call() and popen() hand the child the streams, the folder and
@@ -252,15 +372,7 @@ class StreamsTest(MComixTest):
                                  and os.path.getsize(started) > 0, seconds=20))
         with open(started) as stream:
             self.assertEqual('%d two words' % pid, stream.read())
-
-        def removed():
-            # Windows keeps a folder that a process runs in.
-            try:
-                shutil.rmtree(folder)
-            except OSError:
-                return False
-            return True
-        self.assertTrue(wait_for(removed, seconds=20))
+        self.assertTrue(wait_for(lambda: _removed(folder), seconds=20))
 
     def test_call_says_whether_the_child_succeeded(self):
         self.assertTrue(process.call([sys.executable, '-c', 'pass']))

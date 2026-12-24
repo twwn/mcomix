@@ -6,7 +6,9 @@ editor closes: it owns that itself, because it is the only thing that
 knows whether the question about unsaved changes has been answered.
 """
 
-import subprocess
+import os
+import sys
+import tempfile
 from unittest import mock
 
 from gi.repository import Gdk, Gtk
@@ -17,6 +19,7 @@ from . import (MComixTest, StubFileHandler, descendants, pump, wait_for,
 from mcomix import callback
 from mcomix import column_list
 from mcomix import openwith
+from mcomix import process
 from mcomix.dialog import Response
 from mcomix.preferences import prefs
 
@@ -181,7 +184,8 @@ class OpenWithEditorTest(MComixTest):
         self.editor._add_row(openwith.column_list.Row(
             label=label, command=command, cwd=cwd, disabled=False,
             editable=True))
-        self.editor._command_list.select_only(len(self.COMMANDS))
+        self.editor._command_list.select_only(
+            len(self.editor.get_commands()) - 1)
         self.editor.test_command()
         return (self.editor._test_field.get_text(),
                 self.editor._exec_label.get_text())
@@ -202,14 +206,28 @@ class OpenWithEditorTest(MComixTest):
         self.assertTrue(self.editor._run_button.get_sensitive())
 
     def test_on_windows_the_command_is_shown_as_windows_is_given_it(self):
-        """process.Win32Popen() joins the arguments with
-        subprocess.list2cmdline(); the preview quoted them by a copy of
-        its rules that left a tab unquoted."""
-        args = ['C:\\Program Files\\x.exe', 'a\tb', 'say "hi"', 'end\\',
-                'sp ace\\', '']
-        with mock.patch.object(openwith.sys, 'platform', 'win32'):
-            shown = ' '.join(map(self.editor._quote_if_necessary, args))
-        self.assertEqual(subprocess.list2cmdline(args), shown)
+        """process.Win32Popen() writes the line by
+        process.windows_command_line(); the preview quoted the arguments
+        by a copy of its rules that left a tab unquoted."""
+        folder = os.path.abspath(tempfile.mkdtemp(dir=self.tmp_dir))
+        for name in ('tool.exe', 'tool.bat'):
+            path = os.path.join(folder, name)
+            with open(path, 'w'):
+                pass
+            os.chmod(path, 0o755)
+        self.enterContext(mock.patch.dict(os.environ, PATH=folder))
+        self.enterContext(mock.patch.object(
+            process, '_exe_dir', folder, create=True))
+        self.enterContext(mock.patch.object(sys, 'platform', 'win32'))
+        for name in ('tool', 'tool.bat'):
+            args = [name, 'a\tb', 'a&b', 'end\\', 'sp ace\\', '']
+            command = ' '.join('"%s"' % arg for arg in args)
+            with self.subTest(name):
+                exe = process.find_executable((name,))
+                self.assertIsNotNone(exe)
+                self.assertEqual(
+                    (process.windows_command_line(args, exe), ''),
+                    self._tried('Tool', command, ''))
 
     def test_a_working_directory_that_is_not_there_is_pointed_out(self):
         missing = self.tmp_dir + '/not-there'

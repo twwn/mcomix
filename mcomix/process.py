@@ -1,6 +1,9 @@
 """process.py - Process spawning module."""
 
+import ctypes
+import errno
 import os
+import re
 import subprocess
 import sys
 from collections.abc import Callable, Iterable, Mapping, Sequence
@@ -67,7 +70,8 @@ def find_executable(candidates: Iterable[str], workdir: str | None = None,
 
     On Windows:
 
-    - '.exe' will be appended to each candidate if not already
+    - '.exe' will be appended to each candidate if not already, except
+      to the name of a batch file, which is found as it is
 
     - MComix executable directory is prepended to the path on Windows
       (to support embedded tools/executables in the distribution).
@@ -104,9 +108,9 @@ def find_executable(candidates: Iterable[str], workdir: str | None = None,
 
     for name in candidates:
 
-        # On Windows, must end with '.exe'
+        # On Windows, must end with '.exe', or name a batch file
         if sys.platform == 'win32':
-            if not name.endswith('.exe'):
+            if not name.endswith('.exe') and not is_batch_file(name):
                 name = name + '.exe'
 
         # Absolute path?
@@ -131,9 +135,65 @@ def find_executable(candidates: Iterable[str], workdir: str | None = None,
     return None
 
 
+def is_batch_file(path: str) -> bool:
+    """Whether Windows runs <path> through cmd.exe.
+
+    It drops dots and spaces from the end of a name before it opens the
+    file, so "tool.bat ." is a batch file as well.
+    """
+    return path.rstrip('. ').lower().endswith(('.bat', '.cmd'))
+
+
+#: An argument cmd.exe reads as it is, without quotes.
+_PLAIN_ARGUMENT = re.compile(r'[\w#$*+\-./:?@\\]+')
+
+#: What cmd.exe replaces by nothing: the empty part of the variable "cd",
+#: which is always set.  Before a "%", it keeps that one from beginning
+#: the name of a variable; between quotes nothing else does.
+_NO_VARIABLE = '%%cd:~,'
+
+
+def _batch_argument(arg: str) -> str:
+    """Write <arg> so that cmd.exe hands it to a batch file as text."""
+    if any(c in arg for c in '\r\n\0'):
+        raise ValueError('a line break cannot be passed to a batch file')
+    if _PLAIN_ARGUMENT.fullmatch(arg) and not arg.endswith('\\'):
+        return arg
+    # A quotation mark is doubled, and the backslashes before one, the
+    # closing one included, are too, for the programs the file runs.
+    arg = re.sub(r'(\\*)"', r'\1\1""', arg)
+    arg = re.sub(r'(\\+)$', r'\1\1', arg)
+    return '"%s"' % arg.replace('%', _NO_VARIABLE + '%')
+
+
+def windows_command_line(cmd: Sequence[str], exe: str | None) -> str:
+    """The line Windows is given to run <cmd>, whose program
+    find_executable() found at <exe>.
+
+    Windows runs a batch file through cmd.exe, which reads the line by
+    rules of its own: with the quotes subprocess.list2cmdline() writes,
+    "&" in the name of a page began a second command, and "%NAME%" was
+    replaced.  So the line for cmd.exe is written here, the way Rust's
+    standard library does it.
+    """
+    if exe is None or not is_batch_file(exe):
+        return subprocess.list2cmdline(cmd)
+    # The outermost quotes are the ones "/c" takes off.  The switches
+    # turn on what _NO_VARIABLE needs, and turn off "!NAME!".
+    script = os.path.abspath(exe).replace('%', _NO_VARIABLE + '%')
+    return 'cmd.exe /e:ON /v:OFF /c "%s"' % ' '.join(
+        ['"%s"' % script, *map(_batch_argument, cmd[1:])])
+
+
 if sys.platform == 'win32':
 
     _exe_dir = os.path.dirname(os.path.abspath(sys.argv[0]))
+
+    def _command_prompt() -> str:
+        """The path of Windows' own cmd.exe."""
+        folder = ctypes.create_unicode_buffer(260)
+        ctypes.windll.kernel32.GetSystemDirectoryW(folder, len(folder))
+        return os.path.join(folder.value, 'cmd.exe')
 
     def Win32Popen(cmd: Sequence[str], workdir: str | None = None) -> int:
         """Start <cmd> on its own, in <workdir> if one is given, and
@@ -145,11 +205,22 @@ if sys.platform == 'win32':
         asks for and none of MComix' handles, where popen() hides the
         console and redirects the standard streams.  With no stream
         redirected, subprocess hands the new process no handle at all.
+
+        A batch file that is not found is an error here: Windows would
+        look for it in MComix' working directory too, which may be the
+        folder of a downloaded book, and would run it without the
+        quoting of windows_command_line().
         """
         exe = find_executable((cmd[0],), workdir=workdir)
+        line = windows_command_line(cmd, exe)
+        if is_batch_file(exe or cmd[0]):
+            if exe is None:
+                raise FileNotFoundError(
+                    errno.ENOENT, os.strerror(errno.ENOENT), cmd[0])
+            exe = _command_prompt()
         # Not CREATIONFLAGS: a console program the reader runs, such as
         # a script, shows its console.
-        return subprocess.Popen(cmd, executable=exe, cwd=workdir,
+        return subprocess.Popen(line, executable=exe, cwd=workdir,
                                 creationflags=0).pid
 
 

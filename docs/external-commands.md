@@ -25,6 +25,12 @@ Each command has four fields:
 
 A path a variable puts in stays in one argument, spaces and all: it needs no quotes.
 
+A downloaded file's name can hold characters that a shell acts on, such as `&` and `$`.
+
+- Don't put a variable into a line for a shell, such as `sh -c "…"` or `cmd /c …`: part of a name could run as a command. Run a script and hand it the variable as an argument.
+- In the script, keep the argument in quotes: `"$1"` in a shell script, `"%~1"` in a Windows batch file.
+- Name a batch file with its extension, `.bat` or `.cmd`.
+
 Examples:
 
 Label | Command | Disabled in archives
