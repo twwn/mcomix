@@ -198,3 +198,4 @@ A RAR, 7z, tar or LHA book is written as a ZIP when its changes are saved: Book.
 - Every archive MComix saves carries a ComicInfo.xml, the metadata file comic readers agree on.
 - MComix writes two fields: PageCount and Pages, the number of pages and the size of each, so other readers can lay the book out before decoding it. Pages marks the first page as the front cover.
 - An archive's existing ComicInfo.xml keeps every other field.
+- MComix 26.12.1 and earlier could leave one no program can read, with xmlns:xsi declared twice. MComix reads it, and the next save of the book repairs it.

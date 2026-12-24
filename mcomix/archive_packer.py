@@ -561,7 +561,8 @@ def _add_comic_info(image_files: Sequence[str],
 
     None where there is nothing to write, which is the usual case for a
     book saved with its pages untouched: the file it already carries
-    still counts them, and is carried on as it is.
+    still counts them, and is carried on as it is unless an earlier
+    save left it unreadable.
 
     <carried_files> is changed in place, and the file that was there is
     replaced rather than added beside: both would go into the archive

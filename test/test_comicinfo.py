@@ -16,6 +16,18 @@ from . import MComixTest, get_testfile_path, sample_pages
 from mcomix import archive_tools
 from mcomix import comicinfo
 
+XSI = 'http://www.w3.org/2001/XMLSchema-instance'
+XSD = 'http://www.w3.org/2001/XMLSchema'
+
+#: What MComix 26.12.1 wrote over a file whose root named its schema.
+DECLARED_TWICE = (
+    '<?xml version=\'1.0\' encoding=\'utf-8\'?>\n'
+    '<ComicInfo xmlns:xsi="%s" '
+    'xsi:noNamespaceSchemaLocation="ComicInfo.xsd" '
+    'xmlns:xsi="%s" xmlns:xsd="%s">\n'
+    '  <Title>The Title</Title>\n  <Series>The Series</Series>\n'
+    '  <PageCount>2</PageCount>\n</ComicInfo>' % (XSI, XSI, XSD)).encode()
+
 
 class ForPagesTest(MComixTest):
 
@@ -60,6 +72,61 @@ class ForPagesTest(MComixTest):
         document = comicinfo.for_pages(self.pages)
         self.assertIn(b'http://www.w3.org/2001/XMLSchema-instance', document)
         self.assertIn(b'http://www.w3.org/2001/XMLSchema', document)
+
+    def test_a_namespace_the_old_file_uses_is_declared_once(self):
+        """ElementTree declares a namespace in use by itself, and the
+        second declaration made a file no parser reads."""
+        declared = ('xmlns:xsi="%s" xmlns:xsd="%s"' % (XSI, XSD))
+        for case, root, name in (
+                ('none', '<ComicInfo %s>', None),
+                ('xsi on the root',
+                 '<ComicInfo %s xsi:noNamespaceSchemaLocation="C.xsd">',
+                 '{%s}noNamespaceSchemaLocation' % XSI),
+                ('xsd on the root', '<ComicInfo %s xsd:mark="C.xsd">',
+                 '{%s}mark' % XSD),
+                ('xsi further in',
+                 '<ComicInfo %s><Year xsi:nil="true"/>', None),
+                ('xsi on a page that goes',
+                 '<ComicInfo %s><Pages><Page xsi:nil="true"/></Pages>',
+                 None)):
+            with self.subTest(case):
+                document = comicinfo.for_pages(self.pages, (
+                    root % declared + '<Title>T</Title>'
+                    '<PageCount>9</PageCount></ComicInfo>').encode())
+                written = ElementTree.fromstring(document)
+                self.assertEqual('T', written.findtext('Title'))
+                self.assertEqual('3', written.findtext('PageCount'))
+                if name is not None:
+                    self.assertEqual('C.xsd', written.get(name))
+                for prefix, address in (('xsi', XSI), ('xsd', XSD)):
+                    self.assertEqual(1, document.count(
+                        ('xmlns:%s="%s"' % (prefix, address)).encode()))
+                    self.assertEqual(1, document.count(
+                        ('"%s"' % address).encode()))
+
+    def test_one_an_earlier_save_broke_keeps_its_fields(self):
+        root = self._written(DECLARED_TWICE)
+        self.assertEqual('The Title', root.findtext('Title'))
+        self.assertEqual('The Series', root.findtext('Series'))
+        self.assertEqual('3', root.findtext('PageCount'))
+        self.assertEqual('ComicInfo.xsd', root.get(
+            '{%s}noNamespaceSchemaLocation' % XSI))
+
+    def test_one_an_earlier_save_broke_is_repaired_where_it_counts(self):
+        """The count holds, so nothing but the second declaration goes:
+        the entries of the pages stay."""
+        document = DECLARED_TWICE.replace(
+            b'<PageCount>2</PageCount>',
+            b'<PageCount>3</PageCount>\n  <Pages><Page Image="0" />'
+            b'<Page Image="1" Bookmark="Two" />'
+            b'<Page Image="2" Type="FrontCover" /></Pages>')
+        repaired = comicinfo.for_pages(self.pages, document)
+        ElementTree.fromstring(repaired)
+        second = b' xmlns:xsi="%s"' % XSI.encode()
+        first, found, rest = document.partition(second)
+        self.assertEqual(first + found + rest.replace(second, b''), repaired)
+        # Written once, it is carried on as it is.
+        self.assertIsNone(comicinfo.for_pages(self.pages, repaired))
 
     def test_one_that_already_counts_these_pages_is_left_alone(self):
         """Everything in it beyond the count is worth more than a rewrite
@@ -289,6 +356,24 @@ class DescribeTest(MComixTest):
     def test_the_page_list_is_not_something_to_describe(self):
         self.assertEqual([], self._describe(comicinfo.for_pages(
             [get_testfile_path('images', '01-JPG-Indexed.jpg')])))
+
+    def test_a_file_an_earlier_save_broke_is_read(self):
+        """It declares xmlns:xsi twice, which no parser reads."""
+        self.assertEqual([('Series', 'The Series'), ('Title', 'The Title')],
+                         self._describe(DECLARED_TWICE))
+
+    def test_any_other_attribute_twice_describes_nothing(self):
+        second = b' xmlns:xsi="%s" xmlns:xsd' % XSI.encode()
+        self.assertIn(second, DECLARED_TWICE)
+        for case, document in (
+                ('another address', DECLARED_TWICE.replace(
+                    second, b' xmlns:xsi="urn:other" xmlns:xsd')),
+                ('another attribute', DECLARED_TWICE.replace(
+                    second, b' a="1" a="1" xmlns:xsd')),
+                ('not as MComix writes it', DECLARED_TWICE.replace(
+                    b"<?xml version='1.0' encoding='utf-8'?>\n", b''))):
+            with self.subTest(case):
+                self.assertEqual([], self._describe(document))
 
     def test_a_file_that_is_not_xml_describes_nothing(self):
         self.assertEqual([], self._describe('<ComicInfo><Series>Broken'))

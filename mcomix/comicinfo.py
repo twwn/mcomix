@@ -77,9 +77,17 @@ _FRONT_COVER = 'FrontCover'
 #: puts them on the root element whether or not anything uses them, and
 #: some readers are unhappy without them.
 _NAMESPACES = {
-    'xmlns:xsi': 'http://www.w3.org/2001/XMLSchema-instance',
-    'xmlns:xsd': 'http://www.w3.org/2001/XMLSchema',
+    'xsi': 'http://www.w3.org/2001/XMLSchema-instance',
+    'xsd': 'http://www.w3.org/2001/XMLSchema',
 }
+# ElementTree would call the second one xs.
+for _prefix, _address in _NAMESPACES.items():
+    ElementTree.register_namespace(_prefix, _address)
+
+#: How a document for_pages() wrote begins, up to the end of the root's
+#: start tag.  ElementTree escapes a quote or a > in an attribute.
+_WRITTEN_ROOT = re.compile(
+    rb"<\?xml version='1\.0' encoding='utf-8'\?>\n<ComicInfo [^<>]*>")
 
 
 def of_book(title: str | None, year: str | None, writers: Sequence[str],
@@ -253,6 +261,25 @@ def _fromstring(document: bytes) -> ElementTree.Element:
         return ElementTree.fromstring(text)
 
 
+def _declared_once(document: bytes) -> bytes:
+    """<document> with each of _NAMESPACES declared once on its root.
+
+    MComix up to 26.12.1 declared one twice where an attribute of the
+    file it rewrote used it, which no parser reads.  Only a document
+    that begins as MComix writes one is changed, and only a repeated
+    declaration of the same address is taken out.
+    """
+    written = _WRITTEN_ROOT.match(document)
+    if written is None:
+        return document
+    start = written.group()
+    for prefix, address in _NAMESPACES.items():
+        declaration = f' xmlns:{prefix}="{address}"'.encode('ascii')
+        before, found, after = start.partition(declaration)
+        start = before + found + after.replace(declaration, b'')
+    return start + document[written.end():]
+
+
 def _parse(existing: bytes) -> "ElementTree.Element | None":
     """The root of <existing>, or None if it is not a ComicInfo.xml.
 
@@ -261,7 +288,7 @@ def _parse(existing: bytes) -> "ElementTree.Element | None":
     whatever it was, it was not saying how many pages the book has.
     """
     try:
-        root = _fromstring(existing)
+        root = _fromstring(_declared_once(existing))
     except (ElementTree.ParseError, LookupError, ValueError):
         # LookupError: the document declares an encoding Python's codecs
         # have no name for, which expat hands on rather than refusing.
@@ -389,7 +416,9 @@ def for_pages(image_files: Sequence[str],
     these pages is left exactly as it is, because everything it holds
     beyond the count - which page is the cover, which carries a
     bookmark, who drew it - is worth more than a rewrite that could only
-    guess at it.
+    guess at it.  One that an earlier save left unreadable is the
+    exception: it is given back repaired, and the same otherwise
+    (_declared_once()).
 
     Where the count no longer holds, PageCount and Pages are written
     again from the pages actually being saved and every other element is
@@ -398,12 +427,12 @@ def for_pages(image_files: Sequence[str],
     that are left is the one an entry was written for.
     """
     root = None if existing is None else _parse(existing)
-    if root is not None and _describes(root, len(image_files)):
-        return None
+    if (existing is not None and root is not None
+            and _describes(root, len(image_files))):
+        repaired = _declared_once(existing)
+        return None if repaired == existing else repaired
     if root is None:
         root = ElementTree.Element('ComicInfo')
-    for name, value in _NAMESPACES.items():
-        root.set(name, value)
 
     pages = root.find('Pages')
     count = root.find('PageCount')
@@ -427,6 +456,14 @@ def for_pages(image_files: Sequence[str],
         pages.clear()
     pages.extend(_page_element(number, path)
                  for number, path in enumerate(image_files))
+
+    # ElementTree declares by itself a namespace that a name in the
+    # document uses; declared here as well, it would be there twice.
+    names = [name for element in root.iter()
+             for name in (element.tag, *element.attrib)]
+    for prefix, address in _NAMESPACES.items():
+        if not any(name.startswith('{%s}' % address) for name in names):
+            root.set('xmlns:' + prefix, address)
 
     ElementTree.indent(root)
     # tostring() is overloaded on the encoding and typed as returning
