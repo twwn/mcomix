@@ -7,6 +7,7 @@ import os
 import pickle
 import shutil
 import sys
+import tarfile
 import threading
 import unittest
 import time
@@ -20,7 +21,8 @@ from PIL import Image
 from . import (MComixTest, MainWindowLaterTest, MainWindowOpenTest, NORMAL_ZIP,
                close_a_main_window, copy_rar_set, get_testfile_path,
                library_refusing_writes, prompts_over, pump,
-               remove_when_let_go, skip_unless_rar_reads, wait_for)
+               remove_when_let_go, sample_pages, skip_unless_rar_reads,
+               wait_for)
 
 from mcomix import archive_extractor
 from mcomix import constants
@@ -1246,6 +1248,48 @@ class RememberedResumeAnswerTest(_RememberingTest):
         self.handler.close_file()
         pump()
         self.assertEqual([], prompts_over(self.window))
+
+
+class ASolidBookGoneBackToTest(_RememberingTest):
+
+    """A solid archive opened again while its unpacked pages are still
+    kept, with nothing left to unpack."""
+
+    def _open(self, book):
+        self.assertTrue(self.handler.open_file(book))
+        self.assertTrue(wait_for(
+            lambda: self.handler.file_loaded
+            and self.handler._extractor.get_files() == []
+            and self.window.imagehandler.page_is_available(), seconds=20))
+        pump()
+
+    def test_it_opens_to_the_end(self):
+        """The empty batch raised inside the callback that finishes an
+        open, which skipped the rest of it: the archive stayed open,
+        nothing asked where to resume, and the book was not moved to the
+        top of the recent files."""
+        self._open_remembering()
+        books = []
+        for name in ('1.tar', '2.tar'):
+            books.append(os.path.join(self.tmp_dir, name))
+            with tarfile.open(books[-1], 'w') as book:
+                for page in sample_pages(3):
+                    book.add(page, os.path.basename(page))
+        self._open(books[0])
+        kept = self.handler._tmp_dir
+        self.window.set_page(2)
+        self._open(books[1])
+        self.assertEqual([], prompts_over(self.window))
+
+        # The list's order is by whole seconds, so the call is watched.
+        with mock.patch.object(self.window.uimanager.recent,
+                               'add_path') as listed:
+            self._open(books[0])
+        self.assertEqual(kept, self.handler._tmp_dir)
+        self.assertIsNone(self.handler._extractor._archive)
+        self.assertEqual(1, len(prompts_over(self.window)),
+                         'nothing asked where to resume')
+        listed.assert_called_once_with(books[0])
 
 
 class ExtractionOrderTest(_RememberingTest):

@@ -229,6 +229,11 @@ class Extractor:
                 self._extract_started = True
             else:
                 self._extract_thread.clear_orders()
+            if not self._files:
+                # All of them are there already, kept from the last time
+                # the archive was open.  A batch of none has no first
+                # element to be told apart by.
+                return
             if self._opened_archive.is_solid():
                 # One order for the batch, sorted: the worker thread
                 # tells two orders apart by their first element, so the
