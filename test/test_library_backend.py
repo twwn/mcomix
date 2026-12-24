@@ -2,11 +2,13 @@
 
 import dataclasses
 import datetime
+import errno
 import inspect
 import io
 import os
 import re
 import shutil
+import sys
 import tempfile
 import threading
 import time
@@ -1513,6 +1515,36 @@ class MissingBooksByVolumeTest(OpenLibraryTest):
             os.remove(self.books['series/one.zip'])
             self.assertEqual(['other/four.zip', 'other/three.zip',
                               'series/two.zip'], self._left())
+
+    def test_the_books_of_a_folder_that_cannot_be_looked_into_stay(self):
+        """A folder whose permission to enter was taken away, or a share
+        with a fault that stays mounted, was taken for one whose books
+        had been deleted."""
+        os.remove(self.books['series/two.zip'])
+        real = os.stat
+        for number in (errno.EACCES, errno.EIO):
+            def refused(path, *args, number=number, **kwargs):
+                if path == self.books['series/one.zip']:
+                    raise OSError(number, os.strerror(number), path)
+                return real(path, *args, **kwargs)
+            with self.subTest(errno.errorcode[number]), \
+                    unittest.mock.patch.object(backend.os, 'stat', refused):
+                self.assertEqual(
+                    {self.books['series/one.zip']: False,
+                     self.books['series/two.zip']: True},
+                    {path: gone for book, path, size, gone in
+                     self.library.books_missing_from(self.drive, True)})
+        with unittest.mock.patch.object(backend.os, 'stat', refused):
+            self.assertEqual(['other/three.zip', 'series/one.zip'],
+                             self._left())
+
+    @unittest.skipIf(sys.platform == 'win32' or os.geteuid() == 0,
+                     'needs a folder this user may not enter')
+    def test_the_books_of_a_folder_this_user_may_not_enter_stay(self):
+        folder = os.path.join(self.drive, 'series')
+        os.chmod(folder, 0)
+        self.addCleanup(os.chmod, folder, 0o755)
+        self.assertEqual(sorted(self.books), self._left())
 
     def test_a_watched_folder_emptied_has_its_books_gone(self):
         folder = os.path.join(self.drive, 'series')

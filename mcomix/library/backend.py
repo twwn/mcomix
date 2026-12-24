@@ -113,7 +113,8 @@ def _stored(device: int) -> int:
 
 
 def _device_of(path: str) -> int | None:
-    """The device of the file at <path>, or None if no file is there.
+    """The device of the file at <path>, or None if no file is there or
+    it cannot be looked for: _no_file_at() tells the two apart.
     On Windows it is the serial number of the volume, which stays with
     the drive; elsewhere the number of the device it is mounted from,
     which a drive plugged in again may be given anew.  As the database
@@ -123,6 +124,21 @@ def _device_of(path: str) -> int | None:
     except (OSError, ValueError):
         return None
     return _stored(status.st_dev) if stat.S_ISREG(status.st_mode) else None
+
+
+def _no_file_at(path: str) -> bool:
+    """Whether the system says that there is no file at <path>.
+
+    Not where it cannot tell: a folder MComix may not enter, or a share
+    that answers with an error while it stays mounted, holds its books
+    all the same.
+    """
+    try:
+        return not stat.S_ISREG(os.stat(path).st_mode)
+    except (FileNotFoundError, NotADirectoryError):
+        return True
+    except (OSError, ValueError):
+        return False
 
 
 def _device_of_folder(folder: str) -> int | None:
@@ -1429,8 +1445,9 @@ class _LibraryBackend:
         removed, and how many were kept as possibly on a drive not
         connected.
 
-        A book is gone when the volume the library last found it on is
-        connected (_Volumes.there()), whatever is left of its folder.
+        A book is gone when the system says so (_no_file_at()) and the
+        volume the library last found it on is connected
+        (_Volumes.there()), whatever is left of its folder.
         It is kept while that volume is not: the books on a drive left
         unplugged were all removed, with their collections, covers and
         the pages they were left at.  A book never found since the
@@ -1458,7 +1475,9 @@ class _LibraryBackend:
                     volumes.found(id, path, found)
             volumes.write()
             for id, path, volume, device in missing:
-                if volume is not None:
+                if not _no_file_at(path):
+                    gone = False
+                elif volume is not None:
                     gone = volumes.there(volume, device)
                 else:
                     folder = os.path.dirname(path)
@@ -1546,8 +1565,9 @@ class _LibraryBackend:
 
         None while <folder> is not there: a watched folder renamed is
         followed by "Relocate...", and its books would otherwise all be
-        gone.  A book is gone when the volume the library last found it
-        on is connected (_Volumes.there()).  One never found since the
+        gone.  A book is gone when the system says so (_no_file_at())
+        and the volume the library last found it on is connected
+        (_Volumes.there()).  One never found since the
         library began recording volumes is judged by its folder: gone
         when the nearest folder above it that is there holds anything,
         so that a subfolder deleted takes its books with it, and not
@@ -1579,7 +1599,9 @@ class _LibraryBackend:
         volumes.write()
         judged = []
         for book, path, size, volume, device in missing:
-            if volume is not None:
+            if not _no_file_at(path):
+                gone = False
+            elif volume is not None:
                 gone = volumes.there(volume, device)
             elif not reached[folder]:
                 gone = False
