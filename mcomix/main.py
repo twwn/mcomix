@@ -3483,6 +3483,12 @@ class MainWindow(Gtk.Window):
         """Run clean-up tasks and exit the program."""
 
         self._terminated = True
+        # Before the library is taken off the window below: GTK keeps a
+        # focused widget that is removed, to move the focus once the main
+        # loop turns, which it no longer does.  A cover kept that way was
+        # freed as Python shut down, and its "unbind" handler, already
+        # gone, crashed the program.
+        self.set_focus(None)
         self.set_visible(False)
 
         if _main_loop.is_running():

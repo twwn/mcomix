@@ -190,6 +190,30 @@ class LibraryDialogTest(_LibraryWindowTest):
         closed.assert_called_once_with()
         self.assertIsNone(self.window.built_panel(library_view.LibraryView))
 
+    def test_quitting_frees_the_covers_with_the_focus_among_them(self):
+        """GTK keeps a focused widget that is removed until the main loop
+        next turns, which it does not after a quit: a cover was freed as
+        Python shut down, and MComix ended with a crash."""
+        self.window.filehandler.close_file()
+        dialog = self._open_all()
+        for archive in (NORMAL_ZIP, get_testfile_path('archives', 'Flat.zip')):
+            dialog.backend.add_book(archive)
+        dialog.collection_area.display_collections()
+        self._covers_drawn(dialog)
+        dialog.book_area.focus_covers()
+        self.assertTrue(wait_for(
+            lambda: self.window.get_focus() is not None
+            and self.window.get_focus().is_ancestor(dialog.book_area)))
+        cells = [widget for widget in descendants(dialog.book_area)
+                 if widget.get_name() == 'GtkListItemWidget']
+        self.assertGreater(len(cells), 1)
+        expected = ['freed'] * len(cells)
+        freed = []
+        while cells:
+            cells.pop().weak_ref(freed.append, 'freed')
+        self.window.terminate_program()
+        self.assertEqual(expected, freed)
+
     def test_quitting_stops_a_scan_rather_than_waiting_for_it(self):
         """The scan thread is one quitting waits for, and a watched
         folder on a slow share was walked to its end after the window
