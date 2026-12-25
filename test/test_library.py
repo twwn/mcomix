@@ -3166,7 +3166,9 @@ class OpenWithTest(_OneBookTest):
         patcher = unittest.mock.patch.object(openwith.process, 'popen')
         self.popen = patcher.start()
         self.addCleanup(patcher.stop)
-        platform = unittest.mock.patch.object(openwith.sys, 'platform', 'linux')
+        # openwith's alone: the library asks which system it is on too.
+        platform = unittest.mock.patch.object(
+            openwith, 'sys', types.SimpleNamespace(platform='linux'))
         platform.start()
         self.addCleanup(platform.stop)
         prefs['openwith commands'] = self.COMMANDS
