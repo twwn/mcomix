@@ -6,7 +6,6 @@ import signal
 import sys
 import threading
 import time
-import types
 from typing import TYPE_CHECKING
 
 
@@ -23,6 +22,7 @@ from mcomix import (
     log,
     portability,
     preferences,
+    process,
 )
 from mcomix.version_tools import Version
 
@@ -422,17 +422,7 @@ def run() -> None:
         instance.serve(window.open_from_outside, window.present)
 
     if sys.platform != 'win32':
-        # Add a SIGCHLD handler to reap zombie processes. Signals coalesce,
-        # so one delivery can stand for several children having exited;
-        # reap until there is nothing left to collect.
-        def on_sigchld(signum: int, frame: "types.FrameType | None") -> None:
-            try:
-                while os.waitpid(-1, os.WNOHANG)[0] != 0:
-                    pass
-            except OSError:
-                # No children left to wait for.
-                pass
-        signal.signal(signal.SIGCHLD, on_sigchld)
+        signal.signal(signal.SIGCHLD, process.collect_ended)
 
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, lambda signum, stack: GLib.idle_add(window.terminate_program))

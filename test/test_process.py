@@ -360,6 +360,26 @@ class StreamsTest(MComixTest):
             stderr.seek(0)
             self._assert_reported(folder, stdout.read(), stderr.read())
 
+    @unittest.skipIf(sys.platform == 'win32', 'no SIGCHLD there')
+    def test_only_the_programs_left_running_are_collected(self):
+        """The handler of SIGCHLD took every child that had ended: one
+        another thread was about to wait for was gone when it asked, and
+        subprocess calls that a success.  A 7z, unrar or mutool that
+        failed was taken to have worked."""
+        waited_for, left = (process.popen([sys.executable, '-c', 'exit(3)'],
+                                          stdout=process.NULL)
+                            for _number in range(2))
+        process.leave_running(left)
+        for child in (waited_for, left):
+            # Ended, and left there to be collected.
+            with contextlib.suppress(ChildProcessError):
+                os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOWAIT)
+        process.collect_ended()
+        self.assertEqual(3, left.returncode)
+        self.assertEqual([], process._left_running)
+        self.assertIsNone(waited_for.returncode)
+        self.assertEqual(3, waited_for.wait(timeout=60))
+
     @unittest.skipUnless(sys.platform == 'win32', 'Win32Popen is Windows only')
     def test_on_windows_a_program_starts_on_its_own_in_its_folder(self):
         folder = tempfile.mkdtemp(dir=self.tmp_dir)
@@ -388,10 +408,12 @@ class LaunchTest(MComixTest):
     def setUp(self):
         super().setUp()
         self.spawned = []
-        patch = unittest.mock.patch.object(
-            process, 'popen',
-            side_effect=lambda command, **kwargs: self.spawned.append(
-                list(command)))
+
+        def popen(command, **kwargs):
+            self.spawned.append(list(command))
+            return unittest.mock.Mock()
+        patch = unittest.mock.patch.object(process, 'popen',
+                                           side_effect=popen)
         patch.start()
         self.addCleanup(patch.stop)
 

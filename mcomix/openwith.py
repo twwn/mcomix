@@ -208,13 +208,13 @@ class OpenWithCommand:
             workdir = self._parse(subject, self.get_cwd())[0] \
                 if self._valid_workdir(subject) else None
 
-            # The command runs on its own from here; on Unix the SIGCHLD
-            # handler installed in run.py collects it once it exits.
+            # The command runs on its own from here.
             args = self._parse(subject)
             if sys.platform == 'win32':
                 process.Win32Popen(args, workdir)
             else:
-                process.popen(args, stdout=process.NULL, workdir=workdir)
+                process.leave_running(process.popen(
+                    args, stdout=process.NULL, workdir=workdir))
 
         except Exception as e:
             report(_("Could not run command %(cmdlabel)s: %(exception)s") %

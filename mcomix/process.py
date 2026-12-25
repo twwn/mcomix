@@ -53,6 +53,30 @@ def popen(args: Sequence[str | bytes], stdin: Redirect = NULL,
                             env=env, creationflags=CREATIONFLAGS)
 
 
+#: The programs started and left to run on their own, until each has
+#: ended and been collected.
+_left_running: list[subprocess.Popen[bytes]] = []
+
+
+def leave_running(program: subprocess.Popen[bytes]) -> None:
+    """Have <program>, which nothing waits for, collected once it ends."""
+    _left_running.append(program)
+    # It may have ended already, its signal come and gone.
+    collect_ended()
+
+
+def collect_ended(*_signal: object) -> None:
+    """Collect the programs left running that have ended, which would
+    stay zombies otherwise: run.py's handler of SIGCHLD.
+
+    Each is asked after by itself.  os.waitpid(-1) would take any child
+    there is, also one another thread is just waiting for: subprocess
+    then finds none and reports success, whatever the program said.
+    """
+    _left_running[:] = [program for program in _left_running
+                        if program.poll() is None]
+
+
 def find_executable(candidates: Iterable[str], workdir: str | None = None,
                     is_valid_candidate: Callable[[str], bool] | None = None) -> str | None:
     """ Find executable in path.
@@ -267,12 +291,11 @@ def launch_mcomix(path: "str | None" = None, page: int = 0,
         if member is not None:
             command += ['--page-member', member]
         command.append(path)
-    # It runs on its own from here; on Unix the SIGCHLD handler
-    # installed in run.py collects it once it exits.
+    # It runs on its own from here.
     if sys.platform == 'win32':
         Win32Popen(command)
     else:
-        popen(command, stdout=NULL)
+        leave_running(popen(command, stdout=NULL))
 
 
 # vim: expandtab:sw=4:ts=4
