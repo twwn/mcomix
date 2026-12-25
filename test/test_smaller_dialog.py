@@ -637,6 +637,35 @@ class BooksAtOnceTest(MComixTest):
         once the first is."""
         self.assertTrue(self._waits(5, repack=True, lossless=True))
 
+    def test_a_book_done_is_handed_over_while_one_before_it_goes_on(self):
+        """Kept back, a book repacked had its new name on the disk and
+        its old one in the library for as long as the one before it took,
+        and a scan of its folder took it for deleted."""
+        release = threading.Event()
+        self.addCleanup(release.set)
+        handed = []
+
+        def convert(path, *args):
+            if path == self.books[0]:
+                release.wait(10)
+            return webp_books.Converted({}, 100, 50, path + '.cbz')
+        with unittest.mock.patch.object(webp_dialog.webp_books, 'convert',
+                                        convert):
+            progress = webp_dialog._ProgressDialog(
+                self.parent, list(self.books),
+                webp_dialog.Steps(repack=True),
+                lambda path, converted: handed.append(path))
+            self.addCleanup(progress.destroy)
+            self.assertTrue(wait_for(lambda: len(handed) == 2, seconds=5))
+            self.assertEqual(self.books[1:], sorted(handed))
+            progress._show_progress()
+            self.assertEqual('1 / 3 · 0.cbr', progress._book.get_text())
+            self.assertAlmostEqual(2 / 3, progress._bar.get_fraction())
+            release.set()
+            self.assertTrue(wait_for(lambda: progress.finished, seconds=10))
+        self.assertEqual(self.books,
+                         [path for path, _converted in progress._stored])
+
     def test_books_are_begun_only_while_they_fit_in_the_unpack_folder(self):
         with unittest.mock.patch.object(
                 webp_dialog._ProgressDialog, '_unpack_room',

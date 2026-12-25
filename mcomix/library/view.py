@@ -327,11 +327,15 @@ class LibraryView(page_panel.PagePanel):
         #: the finish of the scan.
         self._scan_adding = 0
         #: The books added that are still to be made smaller
-        #: ('added books smaller'), and whether some are being written.
+        #: ('added books smaller').
         self._to_make_smaller: list[str] = []
-        self._writing_added = False
-        #: Whether a scan was asked for meanwhile, to run after it.
+        #: Whether books of the library are being written again, by it or
+        #: by a command of "Free up space" (hold_scans()).
+        self._writing_books = False
+        #: Whether a scan was asked for meanwhile, to run after it, and
+        #: whether one was running as it began, which tells nothing.
         self._scan_wanted = False
+        self._scan_stale = False
         #: Watches the watched folders, once the library has been shown.
         self._watcher = folder_watcher.FolderWatcher(self.scan_for_new_files)
 
@@ -1193,23 +1197,38 @@ class LibraryView(page_panel.PagePanel):
         """Make the books added smaller, once no scan is running and
         nothing is being added: a scan of several folders ends in one
         run, not one for each."""
-        if self._writing_added or self._scans_running or self._adding \
+        if self._writing_books or self._scans_running or self._adding \
                 or not self._to_make_smaller:
             return
         books, self._to_make_smaller = self._to_make_smaller, []
-        self._writing_added = True
-        self.book_area.make_added_smaller(books, self._added_written)
+        self.hold_scans()
+        self.book_area.make_added_smaller(books, self.release_scans)
 
-    def _added_written(self) -> None:
-        """The books added have been written, or Stop was pressed: go on
-        with what waited for it."""
-        self._writing_added = False
+    def hold_scans(self) -> None:
+        """Books of the library are about to be written again: scan for
+        nothing until release_scans().  A scan meanwhile would find a
+        .cbz the library does not know yet, take the .cbr it was made
+        from for deleted, and part the book from its collections and
+        bookmarks.  One that is running already is run again after."""
+        self._writing_books = True
+        if self._scans_running:
+            self._scan_stale = self._scan_wanted = True
+
+    def release_scans(self) -> None:
+        """The books have been written, or Stop was pressed: go on with
+        what waited for it."""
+        self._writing_books = False
         if self._closed:
             return
-        if self._scan_wanted:
+        self._scan_again()
+        self._make_added_smaller()
+
+    def _scan_again(self) -> None:
+        """Run the scan that had to wait, once nothing holds it."""
+        if self._scan_wanted and not (self._writing_books
+                                      or self._scan_stale):
             self._scan_wanted = False
             self.scan_for_new_files()
-        self._make_added_smaller()
 
     def clean_collection(self, collection: int | None) -> None:
         """Take the books of <collection> whose files have gone out of
@@ -1247,12 +1266,9 @@ class LibraryView(page_panel.PagePanel):
     # The watched folders.
 
     def scan_for_new_files(self) -> None:
-        """Start scanning for new files from the watch list; once the
-        books added have been written, where they are being.  A scan
-        meanwhile would find a .cbz the library does not know yet, take
-        the .cbr it was made from for deleted, and part the book from its
-        collections and bookmarks."""
-        if self._writing_added:
+        """Start scanning for new files from the watch list; later,
+        where books are being written again (hold_scans())."""
+        if self._writing_books:
             self._scan_wanted = True
             return
         if self.backend.watchlist.get_watchlist():
@@ -1286,10 +1302,13 @@ class LibraryView(page_panel.PagePanel):
         so after books were added from one folder the next said it held
         nothing new.
         """
-        self._scan_report.unread.extend(unread)
+        if not self._scan_stale:
+            self._scan_report.unread.extend(unread)
         self._scans_running = max(0, self._scans_running - 1)
         if not self._scans_running:
             self.set_busy(False)
+            self._scan_stale = False
+            self._scan_again()
         self._report_scan()
         self._make_added_smaller()
 
@@ -1314,6 +1333,8 @@ class LibraryView(page_panel.PagePanel):
         followed, what was deleted from it removed, what is new added;
         the status bar says what came of it once the scans are over.
         """
+        if self._scan_stale:
+            return
         report = self._scan_report
         report.folders.append(watchentry.directory)
         try:
@@ -1381,6 +1402,8 @@ class LibraryView(page_panel.PagePanel):
         and while its old folder was empty, the library kept it as on a
         drive not connected, beside the book added anew.
         """
+        if self._scan_stale:
+            return
         self._followed = set()
         found = _by_name_and_size(filelist)
         # One transaction for the lot, as in _follow_and_remove().

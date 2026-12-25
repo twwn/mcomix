@@ -15,7 +15,7 @@ It keeps one width whatever the name of the book being written, and
 the summary wraps and scrolls, so that neither a long name nor a long
 list of failures pushes the window, and its buttons, off the screen.
 
-The books are written one at a time on a thread of their own, each
+The books are written a few at a time on threads of their own, each
 with its pages encoded in parallel (mcomix.webp_books).  What is kept
 by the name of a page - bookmarks, marks, turns, the chosen cover, the
 page a book was left at - is the caller's to bring along, on the main
@@ -23,7 +23,6 @@ thread as soon as each book is written, so a stop or a crash later loses
 none of it.
 """
 
-import collections
 import concurrent.futures
 import math
 import os
@@ -243,7 +242,7 @@ class _ProgressDialog(WorkDialog):
         self._told = told
         # Written by the thread, read by the tick; a read between two
         # writes is a moment out of date, nothing worse.
-        #: The books handed over, and how far each book is.
+        #: The first book not yet done, and how far each book is.
         self._index = 0
         self._fractions = [0.0] * len(books)
         # Kept on the main thread, from what the thread hands over.
@@ -316,15 +315,21 @@ class _ProgressDialog(WorkDialog):
 
     def _run(self) -> None:
         """Write the books, _books_at_once() at a time while they fit in
-        _unpack_room(), and hand each over in the order given; on the
-        thread.  The next book is begun as soon as any is done, so that
-        a large one does not hold the others up."""
+        _unpack_room(), and hand each over as soon as it is done; on the
+        thread.  The next book is begun then too, so that a large one
+        does not hold the others up.
+
+        A book repacked has another name on the disk, and the library
+        still the old one until it is handed over.  Kept back until the
+        books before it were done, it was taken by a scan of the watched
+        folders for one deleted and another added, and lost its
+        collections and bookmarks.
+        """
         books = iter(enumerate(self._books))
         at_once = self._books_at_once()
         room = self._unpack_room()
-        writing: collections.deque[
-            tuple[str, int, "concurrent.futures.Future[_Written | None]"]] \
-            = collections.deque()
+        writing: list[tuple[
+            int, str, int, "concurrent.futures.Future[_Written | None]"]] = []
         drawn: "tuple[int, str] | None" = None
         with concurrent.futures.ThreadPoolExecutor(
                 max(1, min(at_once, len(self._books))),
@@ -335,9 +340,7 @@ class _ProgressDialog(WorkDialog):
                 # after are left unread.
                 nonlocal drawn
                 while not (self._stop.is_set() or self._disk_full):
-                    running = [(size, future) for _path, size, future
-                               in writing if not future.done()]
-                    if len(running) >= at_once:
+                    if len(writing) >= at_once:
                         return
                     if drawn is None:
                         drawn = next(books, None)
@@ -349,30 +352,28 @@ class _ProgressDialog(WorkDialog):
                     except OSError:
                         size = 0
                     # One book is begun however large it is.
-                    if running and room is not None \
-                            and sum(taken for taken, _future in running) \
-                            + size > room:
+                    if writing and room is not None \
+                            and sum(taken for _index, _path, taken, _future
+                                    in writing) + size > room:
                         return
-                    writing.append((path, size,
+                    writing.append((index, path, size,
                                     pool.submit(self._write, index, path)))
                     drawn = None
 
             begin_more()
             while writing:
-                running = [future for _path, _size, future in writing
-                           if not future.done()]
-                if not writing[0][2].done():
-                    concurrent.futures.wait(
-                        running, return_when=concurrent.futures.FIRST_COMPLETED)
-                while writing and writing[0][2].done():
-                    path, _size, future = writing.popleft()
-                    written = future.result()
-                    self._index += 1
+                done, _running = concurrent.futures.wait(
+                    [future for _index, _path, _size, future in writing],
+                    return_when=concurrent.futures.FIRST_COMPLETED)
+                for _index, path, _size, future in writing:
                     # A book written beside the one stopped is handed
                     # over all the same: it is no longer what it was.
-                    if written is not None:
+                    if future in done and (written := future.result()):
                         GLib.idle_add(self._book_done, path, *written)
+                writing = [book for book in writing if book[3] not in done]
                 begin_more()
+                if writing:
+                    self._index = writing[0][0]
         GLib.idle_add(self._finished)
 
     def _write(self, index: int, path: str) -> "_Written | None":
@@ -511,13 +512,11 @@ class _ProgressDialog(WorkDialog):
 
     def _show_progress(self) -> bool:
         count = len(self._books)
-        handed = self._index
-        # Named: the first book not yet done.
-        index = min(handed, count - 1)
+        index = self._index
         self._book.set_text('%d / %d · %s' % (
             index + 1, count, i18n.to_display_string(
                 os.path.basename(self._books[index]))))
-        done = (handed + sum(self._fractions[handed:])) / count
+        done = sum(self._fractions) / count
         self._bar.set_fraction(done)
         status = self._done_line()
         elapsed = time.monotonic() - self._started
@@ -542,6 +541,12 @@ class _ProgressDialog(WorkDialog):
         """Put the summary up in the progress' place, once the thread
         is done."""
         self._ended()
+        # Told in the order given, whichever was done first.
+        place = {path: index for index, path in enumerate(self._books)}
+        self._stored.sort(key=lambda stored: place[stored[0]])
+        self._failed.sort(key=lambda failed: place[failed[0]])
+        for left_alone in self._left.values():
+            left_alone.sort(key=place.__getitem__)
         if self._told is not None and not self.faulty() \
                 and not self._disk_full:
             self.finished = True

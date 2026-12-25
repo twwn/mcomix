@@ -351,6 +351,7 @@ Trash folders among the subfolders are passed over.
 - Later searches pass over those until the file changes or MComix starts again.
 - It follows a book moved or renamed within the folder, or moved into it from elsewhere, found by its name and size. The book keeps its collections, cover, bookmarks and the page it was left at.
 - It removes a book deleted from the folder.
+- While ["Make books smaller…"](free-up-space.md) writes books again, a search waits until it is done.
 - Books on a drive not connected are kept.
 - With "Make books smaller when they are added to the library" on, the books added are made smaller once every folder has been searched; those moved are not (see [Books added to the library](free-up-space.md#books-added-to-the-library)).
 - A watched folder that is not there is left alone, for "Relocate…" to follow.

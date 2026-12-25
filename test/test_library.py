@@ -4299,7 +4299,7 @@ class AddedBooksSmallerTest(_LibraryWindowTest):
     def _over(self):
         """Whether nothing is being added or repacked any more."""
         return not (self.dialog._adding or self.dialog._scans_running
-                    or self.dialog._writing_added
+                    or self.dialog._writing_books
                     or self.dialog._to_make_smaller)
 
     def _add(self, *paths, collection=None):
@@ -4587,6 +4587,112 @@ class AddedBooksSmallerTest(_LibraryWindowTest):
         self.assertIn('1 book left as it was: ', progress._status.get_text())
         with open(damaged, 'rb') as book:
             self.assertEqual(before, book.read())
+
+
+class ScanWhileBooksAreWrittenTest(_LibraryWindowTest):
+
+    """A scan of the watched folders and "Make books smaller", which
+    puts a .cbz in the place of a .cbt before the library
+    knows of it."""
+
+    def setUp(self):
+        super().setUp()
+        self.dialog = self._open_all()
+        self.backend = self.dialog.backend
+        folder = os.path.join(self.tmp_dir, 'watched')
+        os.mkdir(folder)
+        self.backend.watchlist.add_directory(folder)
+        self.book = os.path.join(folder, 'strip.cbt')
+        _write_tar(self.book, {'01.png': line_art_png()})
+        self.shelf = self.backend.add_collection('Shelf')
+        self.backend.add_book(self.book, self.shelf)
+        self.dialog.book_area.display_covers(self.shelf)
+        self._covers_drawn(self.dialog)
+        self.dialog.book_area._covers.select_all()
+        self.scans = self.enterContext(unittest.mock.patch.object(
+            self.backend.watchlist, 'scan_for_new_files',
+            wraps=self.backend.watchlist.scan_for_new_files))
+
+    def _repack(self, meanwhile):
+        """Repack the book by the command, and call <meanwhile> once it
+        is written and the library not yet told."""
+        convert = webp_books.convert
+        written, go_on = threading.Event(), threading.Event()
+        self.addCleanup(go_on.set)
+
+        def converted(*args):
+            result = convert(*args)
+            written.set()
+            go_on.wait(10)
+            return result
+        with unittest.mock.patch.object(webp_books, 'convert', converted):
+            self._smaller_asked(self.dialog, lossless=False,
+                                repack=True).response(Response.OK)
+            self.assertTrue(wait_for(written.is_set, seconds=10))
+            self.assertFalse(os.path.exists(self.book))
+            meanwhile()
+            go_on.set()
+            self.assertTrue(wait_for(
+                lambda: not (self.dialog._writing_books
+                             or self.dialog._scans_running
+                             or self.dialog._adding), seconds=20))
+        progress, = [window for window in Gtk.Window.list_toplevels()
+                     if isinstance(window, webp_dialog._ProgressDialog)]
+        progress.destroy()
+
+    def _assert_kept(self):
+        self.assertIsNone(self.backend.get_book_by_path(self.book))
+        book = self.backend.get_book_by_path(self.book[:-1] + 'z')
+        self.assertEqual([(self.shelf, book.id)], self.backend.fetchall(
+            'select collection, book from Contain'))
+
+    def test_a_scan_meanwhile_waits_until_the_books_are_written(self):
+        def scan():
+            self.dialog.scan_for_new_files()
+            self.assertEqual(0, self.scans.call_count)
+        self._repack(scan)
+        self.assertEqual(1, self.scans.call_count)
+        self._assert_kept()
+
+    def test_what_a_scan_running_already_finds_is_left_to_another(self):
+        """It reports a folder half written, whichever is over first."""
+        def reports():
+            entry, = self.backend.watchlist.get_watchlist()
+            found = [self.book[:-1] + 'z']
+            self.dialog._follow_moved(found)
+            self.dialog._new_files_found(found, entry)
+            self.dialog._scan_finished([entry.directory])
+
+        for first in ('scan', 'books'):
+            with self.subTest(first=first):
+                self.scans.reset_mock()
+                self.dialog._scans_running = 1
+                if first == 'scan':
+                    self._repack(reports)
+                else:
+                    # The second time over, the book is a .cbz already.
+                    self.dialog.hold_scans()
+                    self.dialog.release_scans()
+                    self.assertEqual(0, self.scans.call_count)
+                    reports()
+                    self.assertTrue(wait_for(
+                        lambda: not self.dialog._scans_running, seconds=10))
+                self.assertEqual(1, self.scans.call_count)
+                self.assertFalse(self.dialog._scan_stale)
+                self.assertNotIn('Could not read', self._told())
+                self._assert_kept()
+
+    def test_the_question_holds_no_scans_until_it_is_answered(self):
+        with unittest.mock.patch.object(book_area.smaller_dialog,
+                                        'SmallerDialog') as asked:
+            self.dialog.book_area.make_smaller()
+        self.assertFalse(self.dialog._writing_books)
+        held = []
+        asked.call_args.kwargs['start'](
+            lambda: held.append(self.dialog._writing_books))
+        self.assertEqual([True], held)
+        asked.call_args.kwargs['finished']()
+        self.assertFalse(self.dialog._writing_books)
 
 
 class FileFromTheCoversMenuTest(_LibraryWindowTest):

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 26.12.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-25 02:30+0100\n"
+"POT-Creation-Date: 2026-12-25 02:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -126,7 +126,7 @@ msgstr ""
 #: mcomix/bookmark_dialog.py:34 mcomix/comment_dialog.py:29
 #: mcomix/message_dialog.py:27 mcomix/preferences_dialog.py:130
 #: mcomix/properties_dialog.py:37 mcomix/smaller_dialog.py:459
-#: mcomix/webp_dialog.py:579 mcomix/library/book_check_dialog.py:166
+#: mcomix/webp_dialog.py:584 mcomix/library/book_check_dialog.py:166
 #: mcomix/library/book_properties.py:80 mcomix/library/duplicates_dialog.py:458
 #: mcomix/library/watchlist.py:42
 msgid "_Close"
@@ -353,9 +353,9 @@ msgid "Enhance image"
 msgstr ""
 
 #: mcomix/enhance_panel.py:106 mcomix/enhance_panel.py:107
-#: mcomix/keybindings.py:167 mcomix/library/view.py:603
-#: mcomix/library/view.py:604 mcomix/library/view.py:656
-#: mcomix/library/view.py:658
+#: mcomix/keybindings.py:167 mcomix/library/view.py:607
+#: mcomix/library/view.py:608 mcomix/library/view.py:660
+#: mcomix/library/view.py:662
 msgid "Close"
 msgstr ""
 
@@ -548,13 +548,13 @@ msgstr ""
 msgid "Saved as %s"
 msgstr ""
 
-#: mcomix/file_actions.py:1410 mcomix/webp_dialog.py:407
+#: mcomix/file_actions.py:1410 mcomix/webp_dialog.py:408
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr ""
 
 #: mcomix/file_actions.py:1419 mcomix/file_actions.py:1814
-#: mcomix/message_dialog.py:311 mcomix/webp_dialog.py:642
+#: mcomix/message_dialog.py:311 mcomix/webp_dialog.py:647
 #, python-format
 msgid "Could not save \"%(file)s\" to \"%(directory)s\""
 msgstr ""
@@ -685,8 +685,8 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: mcomix/file_browser.py:1277 mcomix/webp_dialog.py:564
-#: mcomix/webp_dialog.py:616
+#: mcomix/file_browser.py:1277 mcomix/webp_dialog.py:569
+#: mcomix/webp_dialog.py:621
 #, python-format
 msgid "Could not be written: %s"
 msgstr ""
@@ -717,7 +717,7 @@ msgstr ""
 #: mcomix/file_chooser_base_dialog.py:68 mcomix/file_chooser_base_dialog.py:601
 #: mcomix/properties_dialog.py:136 mcomix/library/backend_types.py:201
 #: mcomix/library/book_properties.py:115
-#: mcomix/library/duplicates_dialog.py:588 mcomix/library/view.py:1001
+#: mcomix/library/duplicates_dialog.py:588 mcomix/library/view.py:1005
 #, python-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -1245,7 +1245,7 @@ msgstr ""
 msgid "Thumbnails"
 msgstr ""
 
-#: mcomix/keybindings.py:145 mcomix/library/view.py:839
+#: mcomix/keybindings.py:145 mcomix/library/view.py:843
 msgid "Hide all"
 msgstr ""
 
@@ -1958,7 +1958,7 @@ msgstr ""
 msgid "Ask _every prompt again"
 msgstr ""
 
-#: mcomix/preferences_dialog.py:358 mcomix/webp_dialog.py:232
+#: mcomix/preferences_dialog.py:358 mcomix/webp_dialog.py:231
 msgid "Making books smaller"
 msgstr ""
 
@@ -3063,7 +3063,7 @@ msgstr ""
 msgid "Delete the originals permanently"
 msgstr ""
 
-#: mcomix/smaller_dialog.py:350 mcomix/webp_dialog.py:264
+#: mcomix/smaller_dialog.py:350 mcomix/webp_dialog.py:263
 #: mcomix/library/add_progress_dialog.py:74
 #: mcomix/library/book_check_dialog.py:60
 #: mcomix/library/duplicates_dialog.py:169
@@ -3857,78 +3857,78 @@ msgstr ""
 msgid "no PNG, GIF or JPEG pages"
 msgstr ""
 
-#: mcomix/webp_dialog.py:156
+#: mcomix/webp_dialog.py:155
 msgid "shrinking its pages would save too little"
 msgstr ""
 
-#: mcomix/webp_dialog.py:205
+#: mcomix/webp_dialog.py:204
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
 msgid_plural "%(count)d books left as they were: %(reason)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/webp_dialog.py:213
+#: mcomix/webp_dialog.py:212
 #, python-format
 msgid "Stopped with %d book not yet looked at"
 msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/webp_dialog.py:446
+#: mcomix/webp_dialog.py:447
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
 msgstr ""
 
-#: mcomix/webp_dialog.py:448
+#: mcomix/webp_dialog.py:449
 msgid "The disk is full."
 msgstr ""
 
-#: mcomix/webp_dialog.py:455
+#: mcomix/webp_dialog.py:456
 #, python-format
 msgid "%(count)d book written again, %(size)s larger"
 msgid_plural "%(count)d books written again, %(size)s larger"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/webp_dialog.py:459
+#: mcomix/webp_dialog.py:460
 #, python-format
 msgid "%(count)d book written again, %(size)s smaller"
 msgid_plural "%(count)d books written again, %(size)s smaller"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/webp_dialog.py:473
+#: mcomix/webp_dialog.py:474
 #, python-format
 msgid "%d book stored without its damaged files"
 msgid_plural "%d books stored without their damaged files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/webp_dialog.py:487
+#: mcomix/webp_dialog.py:488
 #, python-format
 msgid "%(count)d original moved to %(folder)s"
 msgid_plural "%(count)d originals moved to %(folder)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/webp_dialog.py:527
+#: mcomix/webp_dialog.py:526
 #, python-format
 msgid "About %d minute left"
 msgid_plural "About %d minutes left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mcomix/webp_dialog.py:582
+#: mcomix/webp_dialog.py:587
 msgid "_Save log…"
 msgstr ""
 
-#: mcomix/webp_dialog.py:584
+#: mcomix/webp_dialog.py:589
 msgid "Collect books with _errors"
 msgstr ""
 
-#: mcomix/webp_dialog.py:630
+#: mcomix/webp_dialog.py:635
 msgid "Save the log as"
 msgstr ""
 
@@ -4293,11 +4293,11 @@ msgstr ""
 msgid "Open with"
 msgstr ""
 
-#: mcomix/library/book_area.py:2361
+#: mcomix/library/book_area.py:2368
 msgid "Books with errors"
 msgstr ""
 
-#: mcomix/library/book_area.py:2368 mcomix/library/collection_area.py:849
+#: mcomix/library/book_area.py:2375 mcomix/library/collection_area.py:849
 #: mcomix/library/duplicates_dialog.py:332
 #, python-format
 msgid "Could not add a new collection called '%s'."
@@ -4352,13 +4352,13 @@ msgstr[1] ""
 msgid "damaged"
 msgstr ""
 
-#: mcomix/library/book_properties.py:132 mcomix/library/view.py:386
+#: mcomix/library/book_properties.py:132 mcomix/library/view.py:390
 #: mcomix/library/watchlist.py:58
 msgid "Collection"
 msgstr ""
 
-#: mcomix/library/book_properties.py:162 mcomix/library/view.py:981
-#: mcomix/library/view.py:988
+#: mcomix/library/book_properties.py:162 mcomix/library/view.py:985
+#: mcomix/library/view.py:992
 #, python-format
 msgid "%d book"
 msgid_plural "%d books"
@@ -4369,8 +4369,8 @@ msgstr[1] ""
 msgid "Collections"
 msgstr ""
 
-#: mcomix/library/collection_area.py:166 mcomix/library/view.py:368
-#: mcomix/library/view.py:469
+#: mcomix/library/collection_area.py:166 mcomix/library/view.py:372
+#: mcomix/library/view.py:473
 msgid "_Add…"
 msgstr ""
 
@@ -4637,113 +4637,113 @@ msgstr ""
 msgid "Could not read folder '%s'."
 msgstr ""
 
-#: mcomix/library/view.py:363
+#: mcomix/library/view.py:367
 msgid "Collection list"
 msgstr ""
 
-#: mcomix/library/view.py:369 mcomix/library/view.py:473
+#: mcomix/library/view.py:373 mcomix/library/view.py:477
 msgid "_Watched folders…"
 msgstr ""
 
-#: mcomix/library/view.py:378 mcomix/library/view.py:380
-#: mcomix/library/view.py:636
+#: mcomix/library/view.py:382 mcomix/library/view.py:384
+#: mcomix/library/view.py:640
 msgid "Search the library"
 msgstr ""
 
-#: mcomix/library/view.py:387
+#: mcomix/library/view.py:391
 msgid "Reading state"
 msgstr ""
 
-#: mcomix/library/view.py:398 mcomix/library/view.py:400
+#: mcomix/library/view.py:402 mcomix/library/view.py:404
 msgid "View options"
 msgstr ""
 
-#: mcomix/library/view.py:442
+#: mcomix/library/view.py:446
 msgid "The library is empty"
 msgstr ""
 
-#: mcomix/library/view.py:448
+#: mcomix/library/view.py:452
 msgid "Books you read are filed here, under Recent."
 msgstr ""
 
-#: mcomix/library/view.py:452
+#: mcomix/library/view.py:456
 msgid "Add books and folders, or drop them here."
 msgstr ""
 
-#: mcomix/library/view.py:465
+#: mcomix/library/view.py:469
 msgctxt "library, empty"
 msgid "_Open…"
 msgstr ""
 
-#: mcomix/library/view.py:520
+#: mcomix/library/view.py:524
 msgid "Drag covers onto its name in the list, or drop files here."
 msgstr ""
 
-#: mcomix/library/view.py:527
+#: mcomix/library/view.py:531
 msgid "_Show all books"
 msgstr ""
 
-#: mcomix/library/view.py:554
+#: mcomix/library/view.py:558
 msgid "No books match"
 msgstr ""
 
-#: mcomix/library/view.py:555
+#: mcomix/library/view.py:559
 msgid "No books in this collection"
 msgstr ""
 
-#: mcomix/library/view.py:583
+#: mcomix/library/view.py:587
 msgctxt "reading state"
 msgid "All"
 msgstr ""
 
-#: mcomix/library/view.py:585
+#: mcomix/library/view.py:589
 msgid "Unread"
 msgstr ""
 
-#: mcomix/library/view.py:586
+#: mcomix/library/view.py:590
 msgid "Started"
 msgstr ""
 
-#: mcomix/library/view.py:587
+#: mcomix/library/view.py:591
 msgid "Finished"
 msgstr ""
 
-#: mcomix/library/view.py:641
+#: mcomix/library/view.py:645
 msgid ""
 "Shows the books whose name or path contains every word typed, whatever the "
 "case."
 msgstr ""
 
-#: mcomix/library/view.py:830
+#: mcomix/library/view.py:834
 msgctxt "Library covers menu"
 msgid "_Back to the book"
 msgstr ""
 
-#: mcomix/library/view.py:834
+#: mcomix/library/view.py:838
 msgctxt "Library covers menu"
 msgid "Leave _fullscreen"
 msgstr ""
 
-#: mcomix/library/view.py:1006
+#: mcomix/library/view.py:1010
 #, python-format
 msgid "Finished reading on %(date)s, %(time)s"
 msgstr ""
 
-#: mcomix/library/view.py:1237
+#: mcomix/library/view.py:1256
 #, python-format
 msgid "Books relocated: %d"
 msgstr ""
 
-#: mcomix/library/view.py:1259
+#: mcomix/library/view.py:1275
 msgid "Scanning for new books…"
 msgstr ""
 
-#: mcomix/library/view.py:1355
+#: mcomix/library/view.py:1376
 #, python-format
 msgid "Added new book '%(bookname)s' from folder '%(directory)s'."
 msgstr ""
 
-#: mcomix/library/view.py:1362
+#: mcomix/library/view.py:1383
 #, python-format
 msgid "Added %(count)d new book from folder '%(directory)s'."
 msgid_plural "Added %(count)d new books from folder '%(directory)s'."

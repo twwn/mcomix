@@ -2243,7 +2243,8 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             self._library.window, [item.path for item in items],
             [item.format for item in items], self._stored_as_webp,
             open_book=self._library.main_window.filehandler.get_path_to_base,
-            select=self._collect_faulty)
+            select=self._collect_faulty, start=self._with_scans_held,
+            finished=self._library.release_scans)
 
     def make_added_smaller(self, books: list[str],
                            finished: Callable[[], None]) -> None:
@@ -2256,6 +2257,12 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
             self._stored_as_webp,
             self._library.main_window.filehandler.get_path_to_base,
             finished, self._collect_faulty, self._library.tell)
+
+    def _with_scans_held(self, run: Callable[[], None]) -> None:
+        """<run>, which writes books again, with no scan of the watched
+        folders until it is over (LibraryView.hold_scans())."""
+        self._library.hold_scans()
+        run()
 
     def find_duplicates(self, *args: object) -> None:
         """Look for copies among the books on show: see
