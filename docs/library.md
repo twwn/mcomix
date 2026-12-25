@@ -109,7 +109,7 @@ Right-click a collection for:
 "Clean up" drops books whose files are gone from a drive that is connected, even where their whole folder was deleted.
 
 - Books on a drive not connected are kept. The status line says how many.
-- A drive is known by where it is mounted (on Windows, its letter) and by the books MComix last found on it. Another drive under the same letter takes nothing.
+- A drive is known by where it is mounted (on Windows, its letter) and by the books MComix last found on it. Another drive under the same letter takes nothing, also where it holds books of the library itself.
 - A folder moved away is gone too: use "Relocate…" first.
 - Where the library holds a book twice, through a link added before links were taken for their books, it offers to join the two. The path added first stays, with the collections of both and the later page read.
 

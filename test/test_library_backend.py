@@ -1479,6 +1479,61 @@ class MissingBooksByVolumeTest(OpenLibraryTest):
         os.remove(self.books['series/one.zip'])
         self.assertEqual(['other/three.zip', 'series/two.zip'], self._left())
 
+    def _another_drive_with_a_book(self):
+        """Another drive in the place of the one the library's books
+        were found on, holding a book of the library of its own."""
+        self._with_device(self._device() + 1)
+        for path in self.books.values():
+            os.remove(path)
+        fourth = os.path.join(self.drive, 'series', 'four.zip')
+        shutil.copy(NORMAL_ZIP, fourth)
+        self.assertTrue(self.library.add_book(fourth))
+        self.books['series/four.zip'] = fourth
+
+    def test_another_drive_with_books_of_its_own_takes_nothing(self):
+        """Two sticks used in turn under one drive letter or folder:
+        the one plugged in was taken for the other because a book of the
+        library was on it, and the other's books were all removed."""
+        self._another_drive_with_a_book()
+        self.assertEqual(sorted(self.books), self._left())
+        self.assertEqual(sorted(self.books), self._left(), 'the second time')
+
+    def test_a_watched_folder_on_another_drive_has_its_books_kept(self):
+        self._another_drive_with_a_book()
+        folder = os.path.join(self.drive, 'series')
+        self.assertEqual(
+            [(self.books['series/one.zip'], False),
+             (self.books['series/two.zip'], False)],
+            sorted((path, gone) for book, path, size, gone
+                   in self.library.books_missing_from(folder, True)))
+
+    def test_a_drive_is_known_again_by_a_book_the_look_leaves_out(self):
+        """Clean up over one collection, or a scan of one folder, looks
+        at some of the books alone; the others of the drive tell it as
+        well."""
+        self._with_device(self._device() + 1)
+        os.remove(self.books['series/one.zip'])
+        os.remove(self.books['series/two.zip'])
+        self.assertEqual(
+            [True, True],
+            [gone for book, path, size, gone in
+             self.library.books_missing_from(
+                 os.path.join(self.drive, 'series'), True)])
+
+    def test_a_drive_known_again_is_so_for_its_missing_books_too(self):
+        """The books found take the drive's new number.  One missing kept
+        the old one: with no book left under it, nothing could tell that
+        it was the same drive, and it stayed for good."""
+        self._with_device(self._device() + 1)
+        os.remove(self.books['series/one.zip'])
+        self.library.books_missing_from(os.path.join(self.drive, 'other'),
+                                        True)
+        self.library.books_missing_from(os.path.join(self.drive, 'series'),
+                                        True)
+        self.assertEqual({self._device()}, set(self.library._con.execute(
+            'select device from book')))
+        self.assertEqual(['other/three.zip', 'series/two.zip'], self._left())
+
     def test_a_book_found_records_the_device_it_is_on_now(self):
         self._with_device(self._device() + 1)
         self.library.clean_collection()
@@ -1570,11 +1625,15 @@ class MissingBooksByVolumeTest(OpenLibraryTest):
             set(self.library._con.execute('select volume from book')))
 
     def test_a_volume_is_read_from_its_books_by_the_index(self):
-        plan = self._plan(self.library._con,
-                          'select path from Book where volume = ?',
-                          (self.drive,))
-        self.assertNotIn('SCAN', plan)
-        self.assertIn('book_volume', plan)
+        for statement, values in (
+                ('select path from Book where volume = ? and device = ?',
+                 (self.drive, 1)),
+                ('update Book set device = ? where volume = ? and device = ?',
+                 (2, self.drive, 1))):
+            with self.subTest(statement):
+                plan = self._plan(self.library._con, statement, values)
+                self.assertNotIn('SCAN', plan)
+                self.assertIn('book_volume', plan)
 
 
 class RemoveCollectionTest(OpenLibraryTest):

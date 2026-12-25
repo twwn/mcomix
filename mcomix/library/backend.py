@@ -168,24 +168,42 @@ class _Volumes:
         self._library = library
         self._of: dict[str, str] = {}
         self._devices: dict[str, int | None] = {}
-        self._held: dict[str, bool] = {}
+        self._held: dict[tuple[str, int | None], bool] = {}
         self._found: list[tuple[str, int, int]] = []
+        #: The device each drive plugged in again under a new number has
+        #: now, by the volume and the device its books are recorded on.
+        self._renumbered: dict[tuple[str, int], int] = {}
 
-    def found(self, book: int, path: str, device: int) -> None:
+    def found(self, book: int, path: str, device: int,
+              volume: str | None, recorded: int | None) -> None:
         """Note the volume of <book>, whose file was found at <path> on
-        <device>, for write() to record."""
-        self._found.append((_volume_of(path, self._of), device, book))
+        <device>, for write() to record.  The library has it on <volume>
+        and <recorded>: found on that volume under another device, it
+        tells that the drive has a new number."""
+        now = _volume_of(path, self._of)
+        if volume == now and recorded is not None:
+            self._renumbered[volume, recorded] = device
+        else:
+            self._found.append((now, device, book))
 
     def write(self) -> None:
         """Record the volumes found() was told of, in one transaction.
 
         After the upgrade that added the columns every book is found
-        anew, and so is every book of a drive given a new device number:
-        one commit a book, an fsync each, took 140 s over 17,000 books.
+        anew: one commit a book, an fsync each, took 140 s over 17,000
+        books.  A drive with a new device number has every book recorded
+        on it moved to that number, the missing ones as well: left under
+        the old one, with no book found under it any more, they could
+        not be told from the books of a drive that is away.
         """
-        if not self._found:
+        if not self._found and not self._renumbered:
             return
         with self._library.transaction():
+            for (volume, recorded), device in self._renumbered.items():
+                self._library.execute(
+                    'update Book set device = ? '
+                    'where volume = ? and device = ?',
+                    (device, volume, recorded))
             for row in self._found:
                 self._library.execute(
                     'update Book set volume = ?, device = ? where id = ?',
@@ -199,9 +217,12 @@ class _Volumes:
         Something has to be mounted at <volume>, and be that drive and
         not another mounted in its place, as drive letters and fixed
         mount points take whichever drive comes: either its device is
-        still <device>, or it holds another book the library found on
-        it.  A drive plugged in again under a new device number, whose
-        every book is gone, counts as away: the safe answer.
+        still <device>, or it holds another book the library last found
+        on <device> there.  A book recorded on some other device says
+        nothing: two drives used in turn in one place each hold books of
+        the library.  A drive plugged in again under a new device
+        number, whose every book is gone, counts as away: the safe
+        answer.
         """
         if volume not in self._devices:
             self._devices[volume] = (
@@ -212,12 +233,19 @@ class _Volumes:
             return False
         if there == device:
             return True
-        if volume not in self._held:
-            self._held[volume] = any(
+        drive = (volume, device)
+        if drive not in self._held:
+            # The books this look has found are recorded under the new
+            # number by now (write()); the ones left are those it was
+            # not over.
+            self._held[drive] = (
+                device is not None
+                and self._renumbered.get((volume, device)) == there) or any(
                 _device_of(path) == there
                 for path in self._library.fetchall(
-                    'select path from Book where volume = ?', (volume,)))
-        return self._held[volume]
+                    'select path from Book where volume = ? and device = ?',
+                    drive))
+        return self._held[drive]
 
 
 class _LibraryBackend:
@@ -1485,7 +1513,7 @@ class _LibraryBackend:
                 if found is None:
                     missing.append((id, path, volume, device))
                 elif volume is None or found != device:
-                    volumes.found(id, path, found)
+                    volumes.found(id, path, found, volume, device)
             volumes.write()
             for id, path, volume, device in missing:
                 if not _no_file_at(path):
@@ -1606,7 +1634,7 @@ class _LibraryBackend:
             if found is None:
                 missing.append((book, path, size, volume, device))
             elif volume is None or found != device:
-                volumes.found(book, path, found)
+                volumes.found(book, path, found, volume, device)
         # Before the books missing are judged: there() reads the books
         # recorded on a volume.
         volumes.write()
