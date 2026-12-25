@@ -220,6 +220,13 @@ for i in range(1, 10):
 UNREADABLE: Binding = (0, Gdk.ModifierType(0))
 
 
+#: The entry of keybindings.conf that lists the actions left without a
+#: key although they have default ones.  Their own empty list does not
+#: say so: every action without a key has one, and an action given its
+#: first default key by a later MComix is to take it.
+_WITHOUT_KEYS = 'without keys'
+
+
 def parse_accelerator(accelerator: str) -> Binding:
     """Return the (key, modifiers) <accelerator> stands for.
 
@@ -252,6 +259,9 @@ class _KeybindingManager:
         #: action name => the accelerators it was registered with, which
         #: reset_action() gives back
         self._defaults: dict[str, list[str]] = {}
+        #: The actions whose keys the reader has all removed, as the
+        #: file had them: they do not take their defaults.
+        self._without_keys: set[str] = set()
 
         self._initialize()
 
@@ -267,7 +277,7 @@ class _KeybindingManager:
         <bindings> are the accelerators the action answers to by
         default, written the way Gtk.accelerator_parse() reads them, and
         they are used only where the reader's keybindings file held none
-        for this action.  <args> and <kwargs> are passed to the callback
+        for this action and does not say that it is to have none.  <args> and <kwargs> are passed to the callback
         whenever it runs; the key that was pressed is not, so an action
         bound to several keys cannot tell which of them reached it.
 
@@ -291,8 +301,9 @@ class _KeybindingManager:
         # stored ones already, so the loop below has only the defaults
         # left to take; the copy keeps it off the list it appends to
         # should that ever stop being true.
-        keycodes = list(self._action_to_bindings[name]) or \
-            [parse_accelerator(binding) for binding in bindings]
+        keycodes = list(self._action_to_bindings[name])
+        if not keycodes and name not in self._without_keys:
+            keycodes = [parse_accelerator(binding) for binding in bindings]
 
         for keycode in keycodes:
             if keycode in self._binding_to_action:
@@ -474,6 +485,7 @@ class _KeybindingManager:
         self._action_to_callback = {}
         self._action_to_bindings = defaultdict(list)
         self._binding_to_action = {}
+        self._without_keys = set()
 
     def action_for(self, keybinding: Binding) -> str | None:
         """The name of the action <keybinding> is bound to, or None."""
@@ -510,6 +522,9 @@ class _KeybindingManager:
                      for keyval, modifiers in bindings]
             for action, bindings in self._action_to_bindings.items()
         }
+        action_to_keys[_WITHOUT_KEYS] = [
+            action for action, defaults in self._defaults.items()
+            if defaults and not self._action_to_bindings[action]]
         with tools.atomic_write(constants.KEYBINDINGS_CONF_PATH) as fp:
             json.dump(action_to_keys, fp, indent=2)
 
@@ -583,6 +598,11 @@ class _KeybindingManager:
             tools.keep_broken(constants.KEYBINDINGS_CONF_PATH,
                               'keybindings file')
             stored_action_bindings = {}
+
+        without_keys = stored_action_bindings.get(_WITHOUT_KEYS)
+        if isinstance(without_keys, list):
+            self._without_keys = {action for action in without_keys
+                                  if isinstance(action, str)}
 
         for action in BINDING_INFO:
             bindings = []

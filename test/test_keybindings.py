@@ -231,6 +231,38 @@ class StoredKeybindingsTest(MComixTest):
                 with open(constants.KEYBINDINGS_CONF_PATH) as fp:
                     self.assertIn('Escape', json.load(fp)['quit'])
 
+    def test_a_function_whose_keys_were_removed_stays_without(self):
+        """Its default keys were back at the next start: the file had an
+        empty list for it, as for every function without a key."""
+        manager = self._manager({})
+        with mock.patch.object(message_dialog, 'tell_not_saved'):
+            manager.clear_accel('close', '<Control>W')
+        # A key taken for another function leaves the one it came off
+        # without any as well.
+        manager.edit_accel('extract_page', '<Control>Q', '')
+        for start in ('next', 'the one after'):
+            with self.subTest(start):
+                with open(constants.KEYBINDINGS_CONF_PATH) as fp:
+                    manager = self._manager(json.load(fp))
+                self._press(manager, '<Control>W')
+                self.assertEqual([], self.fired)
+                self.assertEqual([], manager.get_bindings_for_action('quit'))
+                self.assertNotIn('close', self.window.uimanager.accelerators)
+                manager.save()
+        manager.reset_action('close')
+        with open(constants.KEYBINDINGS_CONF_PATH) as fp:
+            manager = self._manager(json.load(fp))
+        self._press(manager, '<Control>W')
+        self.assertEqual(['close'], self.fired)
+
+    def test_all_functions_reset_have_their_default_keys(self):
+        manager = self._manager({'close': [], 'without keys': ['close', 7]})
+        self.assertEqual([], manager.get_bindings_for_action('close'))
+        manager.clear_all()
+        manager.register('close', ['<Control>W'], lambda: None)
+        self.assertEqual([keybindings.parse_accelerator('<Control>W')],
+                         manager.get_bindings_for_action('close'))
+
     def test_the_menus_show_the_first_key_each_action_holds(self):
         """The menus read the key beside an action from what the manager
         tells them; an action holding none is not mentioned."""
