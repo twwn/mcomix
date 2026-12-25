@@ -937,12 +937,18 @@ class FileActions:
         Where the reader has asked for every archive to be saved as a
         ZIP, any archive of files is written as one, which then takes
         the place of a RAR, 7z or tar under the name zip_name() gives
-        it - save_archive() sees to that.  A book in volumes, or one
-        reached through a symbolic link that a new name would break, is
-        written as before.
+        it - save_archive() sees to that.  One reached through a
+        symbolic link that a new name would break is written as before.
+
+        A book in volumes is never written over: the whole of it would
+        go into its first volume, and the later ones would stay beside
+        it as they were.
         """
         archive_type = self._window.filehandler.archive_type
-        if archive_type is None:
+        path = self._window.filehandler.get_path_to_base()
+        if archive_type is None or path is None \
+                or archive_tools.is_later_volume(path) \
+                or len(archive_tools.volume_set(path)) > 1:
             return None
         chosen = prefs['save archive format']
         if chosen == constants.SAVE_ALL_AS_ZIP \
@@ -963,9 +969,7 @@ class FileActions:
             return False
         if archive_type in (constants.ZIP, constants.ZIP_EXTERNAL):
             return True
-        return not os.path.islink(path) \
-            and not archive_tools.is_later_volume(path) \
-            and len(archive_tools.volume_set(path)) == 1
+        return not os.path.islink(path)
 
     def has_unsaved_changes(self) -> bool:
         """Whether the book on screen differs from the archive on disk.

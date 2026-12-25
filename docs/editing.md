@@ -175,6 +175,7 @@ With "Keep the original dates when saving an archive", the saved file gets the m
 "Always a ZIP, replacing other formats" | A ZIP that takes its place.
 
 Only the last two write a book other than a ZIP over its own file.
+Under any of them, a RAR in volumes is saved as a new file through "Save as".
 
 ### Always a ZIP
 
@@ -185,7 +186,7 @@ A RAR, 7z, tar or LHA book is written as a ZIP when its changes are saved: Book.
 - Otherwise the old file is removed and a notice says "Saved as" the new name.
 - The book is then read from the ZIP, at the same page; the library, bookmarks and the page it was left at follow it.
 - A book whose new name another file holds is not saved, and MComix says so.
-- A RAR in volumes, and a book reached through a symbolic link, are saved as before.
+- A book reached through a symbolic link is saved as before.
 
 ### Save as in the archive editor
 

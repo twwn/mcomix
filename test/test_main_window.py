@@ -34,6 +34,7 @@ from . import (FileDialogStub, MComixTest, MainWindowLaterTest, NORMAL_ZIP,
                windows_refusal)
 
 from mcomix import archive_packer
+from mcomix import archive_tools
 from mcomix import bookmark_backend
 from mcomix import column_list
 from mcomix import constants
@@ -3751,18 +3752,21 @@ class MainWindowTest(MComixTest):
         self.assertTrue(os.path.exists(source))
         self.assertEqual(source, self.window.filehandler.get_path_to_base())
 
-    def test_a_book_in_volumes_is_not_saved_as_a_zip(self):
-        """Only its first volume would be replaced."""
+    def test_a_book_in_volumes_is_not_written_over(self):
+        """Only its first volume would be replaced, by a ZIP or, kept in
+        its format, by a RAR of the whole book, the later volumes left
+        beside it as they were."""
+        _folder, volumes = self._volume_set()
         self._ready()
-        prefs['save archive format'] = constants.SAVE_ALL_AS_ZIP
-        with unittest.mock.patch.object(self.window.filehandler,
-                                        'archive_type', constants.RAR), \
-                unittest.mock.patch.object(
-                    file_actions.archive_tools, 'volume_set',
-                    return_value=['a.part1.rar', 'a.part2.rar']), \
-                unittest.mock.patch.object(archive_packer, 'rar_executable',
-                                           return_value=None):
-            self.assertIsNone(self.window.file_actions.writeable_archive_type())
+        self.assertTrue(archive_tools.is_later_volume(volumes[1]))
+        with unittest.mock.patch.object(archive_packer, 'rar_executable',
+                                        return_value='rar'):
+            for chosen in (constants.SAVE_ALL_AS_ZIP,
+                           constants.SAVE_KEEP_FORMAT):
+                with self.subTest(chosen):
+                    prefs['save archive format'] = chosen
+                    self.assertIsNone(
+                        self.window.file_actions.writeable_archive_type())
 
     def test_a_remembered_save_does_not_write_the_book_opened_after_it(self):
         """A remembered answer comes back from the idle queue, and a key
