@@ -1042,6 +1042,22 @@ class RepackTest(_BookTest):
                          for info in book.infolist()})
                     self.assertIsNone(book.testzip())
 
+    def test_a_zip_with_comments_keeps_its_date_where_asked(self):
+        """Its comments and empty folders are put in once it is written,
+        and that gave it a new date."""
+        for keep in (True, False):
+            prefs['keep dates when saving'] = keep
+            for steps in ({}, {'shrink': Shrink(limit=100, quality=80)},
+                          {'repack': True}):
+                with self.subTest(keep=keep, **steps):
+                    path = self._with_extras()
+                    os.utime(path, (1_000_000_000, 1_100_000_000))
+                    webp_books.convert(path, self.stop, **steps)
+                    with zipfile.ZipFile(path) as book:
+                        self.assertEqual(b'scanned by someone', book.comment)
+                    self.assertEqual(
+                        keep, int(os.stat(path).st_mtime) == 1_100_000_000)
+
     def test_comments_and_empty_folders_are_dropped_when_unwanted(self):
         self.enterContext(unittest.mock.patch.dict(
             prefs, {'repack keeps folders and comments': False}))

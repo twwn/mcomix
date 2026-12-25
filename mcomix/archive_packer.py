@@ -860,9 +860,11 @@ def add_zip_extras(path: str, extras: "zip_archive.Extras") -> None:
     they were listed under, the comments and empty folders of <extras>,
     taken from the ZIP it was made from.  zipfile writes the ZIP's
     directory again at the end, with the comments; the files stay where
-    they were written."""
+    they were written.  With the preference 'keep dates when saving' the
+    ZIP keeps the dates write_archive() gave it."""
     if not extras:
         return
+    written = os.stat(path)
     with zipfile.ZipFile(path, 'a') as book:
         for info in book.infolist():
             comment = extras.comments.get(info.filename)
@@ -879,6 +881,8 @@ def add_zip_extras(path: str, extras: "zip_archive.Extras") -> None:
         # Set even when empty: it is also what has zipfile write the
         # directory again, where only the files' comments changed.
         book.comment = extras.comment
+    if prefs['keep dates when saving']:
+        _set_dates(path, written)
 
 
 def zip_written_alike(book: zipfile.ZipFile, length: int,
