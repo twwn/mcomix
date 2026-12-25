@@ -291,7 +291,21 @@ def move_to_trash(path: str) -> None:
     go to a trash - a file system that has none, a folder that cannot
     be written - GLib.Error is raised and the file stays where it is;
     it is not deleted for good instead, which is not what was asked.
+
+    Windows refuses a file that something has open, such as the library
+    drawing the book's cover, so it is waited for, for up to a second.
+    A rename of the file onto itself is refused for as long.
     """
+    if sys.platform == 'win32':
+        # portability imports constants.
+        from mcomix import portability
+        with contextlib.suppress(OSError):
+            portability.once_closed(lambda: os.rename(path, path))
+    _give_to_trash(path)
+
+
+def _give_to_trash(path: str) -> None:
+    """move_to_trash(), without the wait for who has the file open."""
     Gio.File.new_for_path(path).trash(None)
 
 

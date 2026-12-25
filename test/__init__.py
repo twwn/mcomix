@@ -537,7 +537,7 @@ def _move_to_test_trash(path: str) -> None:
         raise GLib.Error(str(error))
 
 
-tools.move_to_trash = _move_to_test_trash
+tools._give_to_trash = _move_to_test_trash
 
 #: tools.trash_refuses() as MComix has it, for the tests of it.
 real_trash_refuses = tools.trash_refuses

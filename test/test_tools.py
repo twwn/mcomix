@@ -16,6 +16,8 @@ import unittest.mock
 import warnings
 from unittest import mock
 
+from gi.repository import GLib
+
 from . import (held_by_another_process, junction, pump, replace_held_once,
                windows_refusal)
 
@@ -1019,6 +1021,57 @@ class TestRemoveTree(unittest.TestCase):
             tools.remove_tree(tree)
         self.assertEqual([], refusals)
         self.assertFalse(os.path.exists(tree))
+
+    def test_a_book_held_open_for_a_moment_goes_to_the_trash(self):
+        """Windows' trash refuses a file something has open: a book the
+        library's covers were being drawn from was refused."""
+        path = os.path.join(self.folder, 'book.cbz')
+        refusals = [held_by_another_process(), held_by_another_process()]
+
+        def held_for_a_moment(_source, _target):
+            if refusals:
+                raise refusals.pop()
+
+        def trash(trashed):
+            self.assertEqual(path, trashed)
+            self.assertEqual([], refusals, 'trashed while it was held')
+
+        windows = types.SimpleNamespace(platform='win32')
+        with unittest.mock.patch.object(tools, 'sys', windows), \
+                unittest.mock.patch('os.rename', held_for_a_moment), \
+                unittest.mock.patch.object(
+                    tools, '_give_to_trash', side_effect=trash) as given:
+            tools.move_to_trash(path)
+        given.assert_called_once()
+
+    def test_a_book_held_for_long_is_the_trash_s_to_refuse(self):
+        windows = types.SimpleNamespace(platform='win32')
+        with unittest.mock.patch.object(tools, 'sys', windows), \
+                unittest.mock.patch('mcomix.portability.time.sleep'), \
+                unittest.mock.patch('os.rename',
+                                    side_effect=held_by_another_process()), \
+                unittest.mock.patch.object(
+                    tools, '_give_to_trash',
+                    side_effect=GLib.Error('in use')) as given:
+            with self.assertRaises(GLib.Error):
+                tools.move_to_trash('book.cbz')
+        given.assert_called_once()
+
+    @unittest.skipUnless(sys.platform == 'win32',
+                         'only Windows refuses to move an open file')
+    def test_on_windows_a_book_held_open_is_trashed_once_closed(self):
+        path = os.path.join(self.folder, 'book.cbz')
+        book = open(path, 'wb')
+        self.addCleanup(book.close)
+        closing = threading.Timer(0.05, book.close)
+        closing.start()
+        self.addCleanup(closing.join)
+        trashed = os.path.join(self.folder, 'trashed.cbz')
+        with unittest.mock.patch.object(
+                tools, '_give_to_trash',
+                lambda given: os.rename(given, trashed)):
+            tools.move_to_trash(path)
+        self.assertTrue(os.path.exists(trashed))
 
     @unittest.skipUnless(sys.platform == 'win32',
                          'only Windows refuses to remove an open file')
