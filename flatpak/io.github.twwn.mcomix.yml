@@ -28,6 +28,9 @@ finish-args:
   - --filesystem=xdg-desktop
   - --filesystem=/media
   - --filesystem=/run/media
+  # udev's records, which tell one exFAT or NTFS drive from another:
+  # portability.filesystem_id().
+  - --filesystem=/run/udev:ro
 
 cleanup:
   - /include

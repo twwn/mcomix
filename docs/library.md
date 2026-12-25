@@ -110,7 +110,7 @@ Right-click a collection for:
 
 - Books on a drive not connected are kept. The status line says how many.
 - A drive is known by where it is mounted (on Windows, its letter) and by its serial number or UUID. Another drive under the same letter or folder takes nothing, also where it holds books of the library itself.
-- Where Linux does not tell the UUID, as for exFAT and NTFS drives in the Flatpak, a drive is known by its device number and the books last found on it. Two such drives used in turn at the same place can then be taken for one another.
+- Where Linux does not tell the UUID, as for exFAT and NTFS drives on a system without udev, a drive is known by its device number and the books last found on it. Two such drives used in turn at the same place can then be taken for one another.
 - A folder moved away is gone too: use "Relocate…" first.
 - Where the library holds a book twice, through a link added before links were taken for their books, it offers to join the two. The path added first stays, with the collections of both and the later page read.
 

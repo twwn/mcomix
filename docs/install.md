@@ -73,6 +73,7 @@ flatpak run io.github.twwn.mcomix
 
 - It brings 7-Zip, UnRAR, DjVuLibre, jxrlib, PyMuPDF and chardet along: every format opens.
 - It sees the Documents, Downloads, Pictures and Desktop folders and removable media; more with `flatpak override --user --filesystem=<folder> io.github.twwn.mcomix`.
+- It reads udev's records of the drives (`/run/udev`), to tell one exFAT or NTFS drive from another.
 - Its preferences and library are kept apart, in `~/.var/app/io.github.twwn.mcomix`.
 - Uninstall: `flatpak uninstall --user io.github.twwn.mcomix`. Add `--delete-data` to remove its settings too.
 

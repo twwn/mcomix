@@ -120,6 +120,11 @@ _GET_FILESYSTEM_UUID = 0x80111500
 _GET_FAT_VOLUME_ID = 0x80047213
 #: Where udev links each block device by the UUID of what is on it.
 _DEVICES_BY_UUID = '/dev/disk/by-uuid'
+#: Where udev keeps what it knows of each device, a block device in
+#: b<major>:<minor>: a line for each property, E:<name>=<value>.
+_UDEV_RECORDS = '/run/udev/data'
+#: The property udev names the link after.
+_UUID_PROPERTY = b'E:ID_FS_UUID_ENC='
 
 
 def filesystem_id(path: str) -> str | None:
@@ -129,9 +134,10 @@ def filesystem_id(path: str) -> str | None:
 
     None elsewhere, where the system does not tell, and for a file
     system without a block device of its own: a tmpfs has a new UUID
-    each time it is mounted.  The kernel is asked first, since a sandbox
-    such as Flatpak's has no /dev/disk; it knows no answer for exFAT and
-    NTFS, which only the links there tell.
+    each time it is mounted.  The kernel is asked first, since it
+    answers in any sandbox; it knows no answer for exFAT and NTFS, which
+    only udev tells: by its links in /dev/disk or, in Flatpak's sandbox,
+    which has none, by its records, which the manifest lets MComix read.
     """
     if not sys.platform.startswith('linux'):
         return None
@@ -141,7 +147,9 @@ def filesystem_id(path: str) -> str | None:
         return None
     if os.major(device) == 0:
         return None
-    return _filesystem_id_from_kernel(path) or _filesystem_id_from_udev(device)
+    return (_filesystem_id_from_kernel(path)
+            or _filesystem_id_from_udev_links(device)
+            or _filesystem_id_from_udev_record(device))
 
 
 def _filesystem_id_from_kernel(path: str) -> str | None:
@@ -173,7 +181,7 @@ def _filesystem_id_from_kernel(path: str) -> str | None:
         os.close(opened)
 
 
-def _filesystem_id_from_udev(device: int) -> str | None:
+def _filesystem_id_from_udev_links(device: int) -> str | None:
     """filesystem_id() as udev's links name block device <device>, or
     None."""
     try:
@@ -187,6 +195,21 @@ def _filesystem_id_from_udev(device: int) -> str | None:
         except OSError:
             # Unplugged since the folder was read.
             continue
+    return None
+
+
+def _filesystem_id_from_udev_record(device: int) -> str | None:
+    """filesystem_id() as udev's record of block device <device> has it,
+    or None."""
+    record = f'b{os.major(device)}:{os.minor(device)}'
+    try:
+        with open(os.path.join(_UDEV_RECORDS, record), 'rb') as lines:
+            for line in lines:
+                if line.startswith(_UUID_PROPERTY):
+                    return os.fsdecode(
+                        line.removeprefix(_UUID_PROPERTY).strip()) or None
+    except OSError:
+        pass
     return None
 
 

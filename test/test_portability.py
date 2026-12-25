@@ -348,6 +348,8 @@ class FilesystemIdTest(unittest.TestCase):
         self.book = os.path.join(folder, 'book.cbz')
         self.links = os.path.join(folder, 'by-uuid')
         os.mkdir(self.links)
+        self.records = os.path.join(folder, 'udev')
+        os.mkdir(self.records)
         for path in (self.book, os.path.join(self.links, '7BE7-F4C0'),
                      os.path.join(self.links, 'C0047691047689E4')):
             with open(path, 'wb'):
@@ -359,6 +361,8 @@ class FilesystemIdTest(unittest.TestCase):
         self.answers = {}
         self.enterContext(unittest.mock.patch.object(
             portability, '_DEVICES_BY_UUID', self.links))
+        self.enterContext(unittest.mock.patch.object(
+            portability, '_UDEV_RECORDS', self.records))
         self.enterContext(unittest.mock.patch.object(
             portability.os, 'stat', self._stat))
         self.enterContext(unittest.mock.patch('fcntl.ioctl', self._ioctl))
@@ -401,6 +405,30 @@ class FilesystemIdTest(unittest.TestCase):
     def test_the_links_tell_of_a_folder_that_cannot_be_opened(self):
         self.book += '.missing'
         self.assertEqual('C0047691047689E4', self._id())
+
+    def _record(self, name, content):
+        with open(os.path.join(self.records, name), 'wb') as record:
+            record.write(content)
+
+    def test_a_sandbox_without_the_links_reads_udev_s_record(self):
+        """The Flatpak has no /dev/disk, and is let read /run/udev."""
+        os.rename(self.links, self.links + '.away')
+        self._record('b8:1', b'E:ID_FS_UUID_ENC=7BE7-F4C0\n')
+        self._record('c8:17', b'E:ID_FS_UUID_ENC=7529-E9B4\n')
+        self.assertIsNone(self._id(), 'other devices')
+        self._record('b8:17',
+                     b'S:disk/by-uuid/C0047691047689E4\nI:3745689\n'
+                     b'E:ID_FS_LABEL=\xff\nE:ID_FS_UUID=other\n'
+                     b'E:ID_FS_UUID_ENC=C0047691047689E4\nV:1\n')
+        self.assertEqual('C0047691047689E4', self._id())
+
+    def test_a_record_of_a_drive_without_a_uuid_tells_nothing(self):
+        self.linked.clear()
+        for record in (b'', b'E:ID_FS_TYPE=exfat\nV:1\n',
+                       b'E:ID_FS_UUID_ENC=\n'):
+            with self.subTest(record):
+                self._record('b8:17', record)
+                self.assertIsNone(self._id())
 
     def test_nothing_tells(self):
         self.linked.clear()
