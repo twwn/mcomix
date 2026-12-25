@@ -188,6 +188,7 @@ Ticked, it writes such books without those files instead.
 - The summary counts such books, and the saved log names each file left out.
 - The choice is kept for the next time.
 - A full disk or a refused folder fails the book either way.
+- "Shrink oversized pages…" has no such tick. It writes the book without the damaged files where the book as it was goes to the trash, and leaves it alone where the original would be deleted permanently.
 - For "Repack as ZIP…", the ZIP is written without the damaged files, and the old archive, which still holds what can be got out of it, is removed.
 
 ## Books with no trash

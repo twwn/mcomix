@@ -289,7 +289,7 @@ def convert(path: str, stop: threading.Event,
 
     A book with a file that cannot be read, being damaged, is left
     alone (Skipped, damaged): the archive written over or removed would
-    take with it what can still be got out of the file.  A shrink, whose
+    take with it what can still be got out of the file.  A shrink whose
     old archive goes to the trash, or a call with <without_damaged>,
     leaves the file out instead, names it in what is answered, and
     writes the rest of the book.  A shrink with <trash> false replaces
@@ -350,11 +350,11 @@ def convert(path: str, stop: threading.Event,
                 extras = archive.extras()
         finally:
             archive.close()
-        if left_out and shrink is None and not without_damaged:
+        if left_out and replaced and not without_damaged:
             # Written over, or removed once the ZIP takes its place, the
             # archive would take with it what could still be got out of
             # a damaged file.  A shrunk book's old archive goes to the
-            # trash, which keeps it.
+            # trash, which keeps it, unless it is to be deleted.
             # TRANSLATORS: Why a book was left as it was, as the others.
             raise Skipped(_('a file in it could not be read, and would be '
                             'lost'), damaged=True)

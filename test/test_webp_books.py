@@ -331,6 +331,26 @@ class DamagedTest(_BookTest):
             self.assertEqual(before, book.read())
         self.assertEqual(['book.cbz'], os.listdir(self.directory))
 
+    def test_a_shrink_that_deletes_the_book_leaves_a_damaged_one(self):
+        """Nothing kept the damaged file then: asked for, or where the
+        trash refuses the book and it is to be deleted instead."""
+        path = self.damaged_book()
+        with open(path, 'rb') as book:
+            before = book.read()
+        for how, refuses in (
+                ({'trash': False}, False),
+                ({'refused': webp_books.Refused.DELETE}, True)):
+            with self.subTest(**how), \
+                    unittest.mock.patch.object(tools, 'trash_refuses',
+                                               return_value=refuses), \
+                    self.assertRaises(webp_books.Skipped) as skipped:
+                webp_books.convert(path, self.stop, shrink=self.SHRINK,
+                                   **how)
+            self.assertTrue(skipped.exception.damaged)
+            with open(path, 'rb') as book:
+                self.assertEqual(before, book.read())
+        self.assertEqual(['book.cbz'], os.listdir(self.directory))
+
     def test_asked_to_the_book_is_written_without_the_damaged_page(self):
         for repack in (False, True):
             with self.subTest(repack=repack):
