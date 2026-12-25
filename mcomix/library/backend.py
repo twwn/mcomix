@@ -26,6 +26,7 @@ from mcomix import archive_tools
 from mcomix import tools
 from mcomix.archive import password as archive_password
 from mcomix import constants
+from mcomix import portability
 from mcomix import thumbnail_tools
 from mcomix import log
 from mcomix import callback
@@ -155,36 +156,52 @@ class _Volumes:
     """What one look through the library learns of the volumes its
     books lie on.
 
-    The library records the volume of a book, and its device, whenever
-    it finds the book's file, so that a book whose file is not there
-    can be told apart: gone, from a drive that is connected, or on a
-    drive that is not.  Its folder alone cannot tell: a folder deleted
-    and a drive unplugged both leave the path missing, and a folder
-    emptied of its last book looks like an empty folder a drive is
-    mounted on.
+    The library records the volume of a book, its device and its file
+    system (portability.filesystem_id()), whenever it finds the book's
+    file, so that a book whose file is not there can be told apart:
+    gone, from a drive that is connected, or on a drive that is not.
+    Its folder alone cannot tell: a folder deleted and a drive unplugged
+    both leave the path missing, and a folder emptied of its last book
+    looks like an empty folder a drive is mounted on.
     """
 
     def __init__(self, library: '_LibraryBackend') -> None:
         self._library = library
         self._of: dict[str, str] = {}
         self._devices: dict[str, int | None] = {}
-        self._held: dict[tuple[str, int | None], bool] = {}
-        self._found: list[tuple[str, int, int]] = []
+        #: The file system on each device met.
+        self._filesystems: dict[int, str | None] = {}
+        self._held: dict[tuple[str, int | None, str | None], bool] = {}
+        self._found: list[tuple[str, int, str | None, int]] = []
         #: The device each drive plugged in again under a new number has
-        #: now, by the volume and the device its books are recorded on.
-        self._renumbered: dict[tuple[str, int], int] = {}
+        #: now, by the volume, the device and the file system its books
+        #: are recorded on.
+        self._renumbered: dict[tuple[str, int, str | None], int] = {}
 
-    def found(self, book: int, path: str, device: int,
-              volume: str | None, recorded: int | None) -> None:
+    def _filesystem(self, path: str, device: int) -> str | None:
+        """The file system of <path>, which lies on <device>."""
+        if device not in self._filesystems:
+            self._filesystems[device] = portability.filesystem_id(path)
+        return self._filesystems[device]
+
+    def found(self, book: int, path: str, device: int, volume: str | None,
+              recorded: int | None, filesystem: str | None) -> None:
         """Note the volume of <book>, whose file was found at <path> on
-        <device>, for write() to record.  The library has it on <volume>
-        and <recorded>: found on that volume under another device, it
-        tells that the drive has a new number."""
+        <device>, for write() to record where it is news.  The library
+        has it on <volume>, <recorded> and <filesystem>: found on that
+        volume under another device, it tells that the drive has a new
+        number, unless the file system is another."""
+        there = self._filesystem(path, device)
+        if volume is not None and recorded == device \
+                and there in (None, filesystem):
+            return
         now = _volume_of(path, self._of)
-        if volume == now and recorded is not None:
-            self._renumbered[volume, recorded] = device
-        else:
-            self._found.append((now, device, book))
+        if volume == now and recorded not in (None, device) \
+                and (there is None or filesystem in (None, there)):
+            self._renumbered[volume, recorded, filesystem] = device
+            if there == filesystem:
+                return
+        self._found.append((now, device, there, book))
 
     def write(self) -> None:
         """Record the volumes found() was told of, in one transaction.
@@ -199,30 +216,35 @@ class _Volumes:
         if not self._found and not self._renumbered:
             return
         with self._library.transaction():
-            for (volume, recorded), device in self._renumbered.items():
+            for (volume, recorded, filesystem), device \
+                    in self._renumbered.items():
                 self._library.execute(
                     'update Book set device = ? '
-                    'where volume = ? and device = ?',
-                    (device, volume, recorded))
+                    'where volume = ? and device = ? and filesystem is ?',
+                    (device, volume, recorded, filesystem))
             for row in self._found:
                 self._library.execute(
-                    'update Book set volume = ?, device = ? where id = ?',
-                    row)
+                    'update Book set volume = ?, device = ?, filesystem = ? '
+                    'where id = ?', row)
         self._found.clear()
 
-    def there(self, volume: str, device: int | None) -> bool:
-        """Whether the drive a book was last found on, at <volume> and
-        on <device>, is connected.
+    def there(self, volume: str, device: int | None,
+              filesystem: str | None) -> bool:
+        """Whether the drive a book was last found on, at <volume>, on
+        <device> and with <filesystem>, is connected.
 
         Something has to be mounted at <volume>, and be that drive and
         not another mounted in its place, as drive letters and fixed
-        mount points take whichever drive comes: either its device is
-        still <device>, or it holds another book the library last found
-        on <device> there.  A book recorded on some other device says
-        nothing: two drives used in turn in one place each hold books of
-        the library.  A drive plugged in again under a new device
-        number, whose every book is gone, counts as away: the safe
-        answer.
+        mount points take whichever drive comes.  Its file system tells,
+        where it is known now and was then: Linux numbers the slot
+        rather than the drive, so two sticks used in turn can have one
+        device number.  Where it is not known, either the device is
+        still <device>, or the volume holds another book the library
+        last found on <device>.  A book recorded on some other device
+        says nothing: two drives used in turn in one place each hold
+        books of the library.  A drive plugged in again under a new
+        device number, whose every book is gone, counts as away: the
+        safe answer.
         """
         if volume not in self._devices:
             self._devices[volume] = (
@@ -231,19 +253,25 @@ class _Volumes:
         there = self._devices[volume]
         if there is None:
             return False
+        if filesystem is not None:
+            mounted = self._filesystem(volume, there)
+            if mounted is not None:
+                return mounted == filesystem
         if there == device:
             return True
-        drive = (volume, device)
+        drive = (volume, device, filesystem)
         if drive not in self._held:
             # The books this look has found are recorded under the new
             # number by now (write()); the ones left are those it was
             # not over.
             self._held[drive] = (
                 device is not None
-                and self._renumbered.get((volume, device)) == there) or any(
+                and self._renumbered.get(
+                    (volume, device, filesystem)) == there) or any(
                 _device_of(path) == there
                 for path in self._library.fetchall(
-                    'select path from Book where volume = ? and device = ?',
+                    'select path from Book '
+                    'where volume = ? and device = ? and filesystem is ?',
                     drive))
         return self._held[drive]
 
@@ -260,7 +288,7 @@ class _LibraryBackend:
 
     #: Current version of the library database structure.
     # See method _upgrade_database() for changes between versions.
-    DB_VERSION = 16
+    DB_VERSION = 17
 
     def __init__(self) -> None:
         #: Held from running a statement to closing its cursor.  Threads
@@ -1042,11 +1070,13 @@ class _LibraryBackend:
         try:
             volume = _volume_of(path, {})
             device = _device_of(path)
+            filesystem = portability.filesystem_id(path)
             if old is not None:
                 self.execute('''update Book set
                     name = ?, pages = ?, format = ?, size = ?, volume = ?,
-                    device = ? where path = ?''', (
-                        name, pages, format, size, volume, device, path))
+                    device = ?, filesystem = ? where path = ?''', (
+                        name, pages, format, size, volume, device,
+                        filesystem, path))
                 book_id, added = old
                 book = backend_types._Book(book_id, name, path, pages,
                                            format, size, added)
@@ -1057,10 +1087,11 @@ class _LibraryBackend:
                 # in sqlite's, so the library sorted a book by "Date
                 # added" against a date no other book had.
                 book_id, added = self.fetchone('''insert into Book
-                    (name, path, pages, format, size, volume, device)
-                    values (?, ?, ?, ?, ?, ?, ?)
+                    (name, path, pages, format, size, volume, device,
+                     filesystem)
+                    values (?, ?, ?, ?, ?, ?, ?, ?)
                     returning id, added''', (name, path, pages, format, size,
-                                             volume, device))
+                                             volume, device, filesystem))
                 book = backend_types._Book(book_id, name, path, pages,
                                            format, size, added)
                 self.book_added(book)
@@ -1098,7 +1129,8 @@ class _LibraryBackend:
             # The volume is found again by the next look that finds
             # the file.
             changed = self.execute('''update Book set path = ?, name = ?,
-                volume = null, device = null where path = ?''', (
+                volume = null, device = null, filesystem = null
+                where path = ?''', (
                     new_path, os.path.basename(new_path), old_path))
         except dbapi2.Error:
             log.error(_('! Could not move book "%s" in the library'), old_path)
@@ -1253,7 +1285,7 @@ class _LibraryBackend:
                     target = new + path[len(old):]
                     if self.execute(
                             '''update or ignore Book set path = ?,
-                            volume = null, device = null
+                            volume = null, device = null, filesystem = null
                             where id = ?''', (target, book)):
                         followed.append((path, target))
                 self.execute(
@@ -1497,8 +1529,8 @@ class _LibraryBackend:
         """
         # The paths come back with the ids rather than being looked up
         # one at a time, which was a statement per book in the library.
-        books = self._books_in_collection('id, path, volume, device',
-                                          collection)
+        books = self._books_in_collection(
+            'id, path, volume, device, filesystem', collection)
         volumes = _Volumes(self)
         reached: dict[str, bool] = {}
         deleted = kept = 0
@@ -1506,20 +1538,20 @@ class _LibraryBackend:
         # makes thousands of times; take the lot as one transaction.
         with self.transaction():
             missing = []
-            for id, path, volume, device in books:
+            for id, path, volume, device, filesystem in books:
                 if not path:
                     continue
                 found = _device_of(path)
                 if found is None:
-                    missing.append((id, path, volume, device))
-                elif volume is None or found != device:
-                    volumes.found(id, path, found, volume, device)
+                    missing.append((id, path, volume, device, filesystem))
+                else:
+                    volumes.found(id, path, found, volume, device, filesystem)
             volumes.write()
-            for id, path, volume, device in missing:
+            for id, path, volume, device, filesystem in missing:
                 if not _no_file_at(path):
                     gone = False
                 elif volume is not None:
-                    gone = volumes.there(volume, device)
+                    gone = volumes.there(volume, device, filesystem)
                 else:
                     folder = os.path.dirname(path)
                     if folder not in reached:
@@ -1622,28 +1654,29 @@ class _LibraryBackend:
         # path answers, ended by the separator's successor.
         end = prefix[:-1] + chr(ord(prefix[-1]) + 1)
         books = self.fetchall(
-            '''select id, path, size, volume, device from Book
+            '''select id, path, size, volume, device, filesystem from Book
             where path >= ? and path < ?''', (prefix, end))
         volumes = _Volumes(self)
         reached: dict[str, bool] = {folder: _holds_anything(folder)}
         missing = []
-        for book, path, size, volume, device in books:
+        for book, path, size, volume, device, filesystem in books:
             if not recursive and os.sep in path[len(prefix):]:
                 continue
             found = _device_of(path)
             if found is None:
-                missing.append((book, path, size, volume, device))
-            elif volume is None or found != device:
-                volumes.found(book, path, found, volume, device)
+                missing.append((book, path, size, volume, device,
+                                filesystem))
+            else:
+                volumes.found(book, path, found, volume, device, filesystem)
         # Before the books missing are judged: there() reads the books
         # recorded on a volume.
         volumes.write()
         judged = []
-        for book, path, size, volume, device in missing:
+        for book, path, size, volume, device, filesystem in missing:
             if not _no_file_at(path):
                 gone = False
             elif volume is not None:
-                gone = volumes.there(volume, device)
+                gone = volumes.there(volume, device, filesystem)
             elif not reached[folder]:
                 gone = False
             else:
@@ -2161,6 +2194,10 @@ class _LibraryBackend:
                 # runs again, harmless, once this one opens the file.
                 self._create_table_watchlist_exclusion()
 
+            if 16 in upgrades:
+                # The file system a book was found on.
+                self._add_columns_book_volume()
+
             self._con.execute('''update info set value = ? where key = 'version' ''',
                               (str(_LibraryBackend.DB_VERSION),))
 
@@ -2175,7 +2212,8 @@ class _LibraryBackend:
             added datetime default current_timestamp,
             cover text,
             volume text,
-            device integer)''')
+            device integer,
+            filesystem text)''')
 
     def _create_index_book_size(self) -> None:
         """Index the size of each book's file, by which the books that
@@ -2191,8 +2229,8 @@ class _LibraryBackend:
             on book (volume)''')
 
     def _add_columns_book_volume(self) -> None:
-        """Add the volume and the device each book was last found on
-        (_Volumes), which tell a book deleted from one on a drive not
+        """Add the volume, the device and the file system each book was
+        last found on (_Volumes), which tell a book deleted from one on a drive not
         connected; null until the book is next found.  As with the
         columns of the steps before, each is added only where it is
         missing, so that the step can run twice."""
@@ -2203,6 +2241,9 @@ class _LibraryBackend:
         if 'device' not in columns:
             self._con.execute(
                 '''alter table book add column device integer''')
+        if 'filesystem' not in columns:
+            self._con.execute(
+                '''alter table book add column filesystem text''')
         self._create_index_book_volume()
 
     def _create_table_collection(self) -> None:

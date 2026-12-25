@@ -1,9 +1,12 @@
 """ The parts of portability.py that differ between desktops. """
 
+import errno
 import locale
 import os
 import sys
+import tempfile
 import unittest.mock
+import uuid
 
 from gi.repository import Gio, GLib
 
@@ -331,5 +334,91 @@ class DescribeDesktopTest(MComixTest):
             type(window.get_display()).__name__)
         self.assertTrue(any(line.endswith(expected) for line in logs.output),
                         logs.output)
+
+
+@unittest.skipUnless(sys.platform.startswith('linux'), 'Linux tells it')
+class FilesystemIdTest(unittest.TestCase):
+
+    """What a file system is known by, as blkid writes it."""
+
+    _UUID = '9133dc95-d1e0-48ac-adbd-ac490304275c'
+
+    def setUp(self):
+        folder = self.enterContext(tempfile.TemporaryDirectory())
+        self.book = os.path.join(folder, 'book.cbz')
+        self.links = os.path.join(folder, 'by-uuid')
+        os.mkdir(self.links)
+        for path in (self.book, os.path.join(self.links, '7BE7-F4C0'),
+                     os.path.join(self.links, 'C0047691047689E4')):
+            with open(path, 'wb'):
+                pass
+        self.device = os.makedev(8, 17)
+        self.linked = {'7BE7-F4C0': os.makedev(8, 1),
+                       'C0047691047689E4': os.makedev(8, 17)}
+        #: What the kernel answers each question with; None: it does not.
+        self.answers = {}
+        self.enterContext(unittest.mock.patch.object(
+            portability, '_DEVICES_BY_UUID', self.links))
+        self.enterContext(unittest.mock.patch.object(
+            portability.os, 'stat', self._stat))
+        self.enterContext(unittest.mock.patch('fcntl.ioctl', self._ioctl))
+
+    def _stat(self, path, **kwargs):
+        return unittest.mock.Mock(
+            st_dev=self.device,
+            st_rdev=self.linked.get(os.path.basename(path), 0))
+
+    def _ioctl(self, opened, question, answer):
+        given = self.answers.get(question)
+        if given is None:
+            raise OSError(errno.ENOTTY, os.strerror(errno.ENOTTY))
+        answer[:] = given
+        return 0
+
+    def _id(self):
+        return portability.filesystem_id(self.book)
+
+    def test_the_kernel_tells_the_uuid(self):
+        self.answers[portability._GET_FILESYSTEM_UUID] = \
+            b'\x10' + uuid.UUID(self._UUID).bytes
+        self.assertEqual(self._UUID, self._id())
+
+    def test_the_kernel_tells_the_serial_number_of_a_fat_drive(self):
+        for serial, expected in ((0x7529E9B4, '7529-E9B4'),
+                                 (0x0000000A, '0000-000A')):
+            with self.subTest(expected):
+                self.answers[portability._GET_FAT_VOLUME_ID] = \
+                    serial.to_bytes(4, sys.byteorder)
+                self.assertEqual(expected, self._id())
+
+    def test_the_links_tell_what_the_kernel_does_not(self):
+        """exFAT and NTFS; and a UUID or a number of zeros is none."""
+        self.assertEqual('C0047691047689E4', self._id())
+        self.answers[portability._GET_FILESYSTEM_UUID] = b'\x10' + bytes(16)
+        self.answers[portability._GET_FAT_VOLUME_ID] = bytes(4)
+        self.assertEqual('C0047691047689E4', self._id())
+
+    def test_the_links_tell_of_a_folder_that_cannot_be_opened(self):
+        self.book += '.missing'
+        self.assertEqual('C0047691047689E4', self._id())
+
+    def test_nothing_tells(self):
+        self.linked.clear()
+        self.assertIsNone(self._id())
+        os.rename(self.links, self.links + '.away')
+        self.assertIsNone(self._id(), 'in a sandbox')
+
+    def test_a_file_system_without_a_device_has_none(self):
+        """A tmpfs has a new UUID at each start of the system: a book
+        deleted from it would be kept for good."""
+        self.device = os.makedev(0, 49)
+        self.answers[portability._GET_FILESYSTEM_UUID] = \
+            b'\x10' + uuid.UUID(self._UUID).bytes
+        self.assertIsNone(self._id())
+
+    def test_a_file_that_is_not_there_has_none(self):
+        with unittest.mock.patch.object(portability.os, 'stat',
+                                        side_effect=FileNotFoundError):
+            self.assertIsNone(self._id())
 
 # vim: expandtab:sw=4:ts=4

@@ -193,6 +193,10 @@ class LibraryDatabaseTest(unittest.TestCase):
                 'insert into collection (id, name) values (?, ?)',
                 (constants.COLLECTION_RECENT,
                  'RECENT' if version >= 7 else 'Recent'))
+        # Version 16 added the folders left out of a watched one.
+        if version >= 16:
+            connection.execute(
+                'create table watchlist_exclusion (path text primary key)')
         # One book on one shelf, and one watched directory, so that the
         # steps which rebuild a table have rows to carry across.
         connection.execute(
@@ -857,6 +861,16 @@ class UpgradeFromEveryVersionTest(LibraryDatabaseTest):
                 self.assertIn('member', columns)
                 self._done(library)
 
+    def test_every_version_can_record_the_file_system_of_a_book(self):
+        """Version 17 added the column."""
+        for version in self._versions():
+            with self.subTest(version=version):
+                library = self._upgraded(version)
+                columns = [row[1] for row in library._con.execute(
+                    'pragma table_info(book)').fetchall()]
+                self.assertEqual(1, columns.count('filesystem'))
+                self._done(library)
+
     def _reopened_by_an_older_mcomix(self, library, version):
         """Write <version> over the library's own, as an older MComix
         that opened the file does, close it, and open it again."""
@@ -1410,6 +1424,11 @@ class MissingBooksByVolumeTest(OpenLibraryTest):
         super().setUp()
         self.drive = os.path.join(self.tmp_dir, 'drive')
         self.mounts = self.enterContext(mounted_at(self.drive))
+        #: The file system the drive has, None where it is not known.
+        self.filesystem = None
+        self.enterContext(unittest.mock.patch.object(
+            backend.portability, 'filesystem_id',
+            lambda path: self.filesystem))
         self.books = {}
         for name in ('series/one.zip', 'series/two.zip', 'other/three.zip'):
             path = os.path.join(self.drive, *name.split('/'))
@@ -1497,6 +1516,113 @@ class MissingBooksByVolumeTest(OpenLibraryTest):
         self._another_drive_with_a_book()
         self.assertEqual(sorted(self.books), self._left())
         self.assertEqual(sorted(self.books), self._left(), 'the second time')
+
+    def _filesystems(self):
+        """The file system each book is recorded on, by its name."""
+        return {name: self.library._con.execute(
+            'select filesystem from book where path = ?',
+            (path,)).fetchone() for name, path in self.books.items()}
+
+    def _on_filesystem(self, filesystem):
+        """Have the library hold every book as found on <filesystem>,
+        which the drive has."""
+        self.filesystem = filesystem
+        self.library._con.execute('update book set filesystem = ?',
+                                  (filesystem,))
+
+    def test_a_drive_with_the_same_device_number_takes_nothing(self):
+        """Linux numbers the slot, not the drive: two sticks used in
+        turn are both 8:17, and the books of the one away were removed.
+        The file system tells them apart."""
+        self._on_filesystem('AAAA-0001')
+        for path in self.books.values():
+            os.remove(path)
+        self.filesystem = 'BBBB-0002'
+        fourth = os.path.join(self.drive, 'series', 'four.zip')
+        shutil.copy(NORMAL_ZIP, fourth)
+        self.assertTrue(self.library.add_book(fourth))
+        self.books['series/four.zip'] = fourth
+        self.assertEqual('BBBB-0002', self._filesystems()['series/four.zip'])
+        self.assertEqual(sorted(self.books), self._left())
+        # Back in turn, the first is the one whose books are gone.
+        self.filesystem = 'AAAA-0001'
+        os.remove(fourth)
+        self.assertEqual(['series/four.zip'], self._left())
+
+    def test_a_book_both_drives_hold_tells_nothing_of_the_others(self):
+        """Another drive, under another number, that holds a book at the
+        path the first has it at: that was read as the first drive with
+        a new number."""
+        self._on_filesystem('AAAA-0001')
+        self._with_device(self._device() + 1)
+        away = self.books['series/one.zip']
+        os.remove(away)
+        self.filesystem = 'BBBB-0002'
+        self.assertEqual(sorted(self.books), self._left())
+        self.assertEqual(
+            [self._device() + 1], list(self.library._con.execute(
+                'select device from book where path = ?', (away,))),
+            'the other drive gave it its number')
+        self.assertEqual({'series/one.zip': 'AAAA-0001',
+                          'series/two.zip': 'BBBB-0002',
+                          'other/three.zip': 'BBBB-0002'},
+                         self._filesystems())
+
+    def test_a_drive_is_known_by_its_file_system_with_no_book_left(self):
+        """Under a new device number too, where nothing else tells."""
+        self._on_filesystem('AAAA-0001')
+        self._with_device(self._device() + 1)
+        for path in self.books.values():
+            os.remove(path)
+        self.assertEqual([], self._left())
+
+    def test_a_drive_with_a_new_number_leaves_the_other_its_own(self):
+        """Books of two drives recorded under one number: the one found
+        under a new number moves its own books alone."""
+        self._on_filesystem('AAAA-0001')
+        old = self._device() + 1
+        self._with_device(old)
+        away = self.books['series/one.zip']
+        os.remove(away)
+        self.library._con.execute(
+            'update book set filesystem = ? where path = ?',
+            ('BBBB-0002', away))
+        self.assertEqual(sorted(self.books), self._left())
+        self.assertEqual(
+            [old], list(self.library._con.execute(
+                'select device from book where path = ?', (away,))))
+
+    def test_a_book_of_a_known_file_system_says_nothing_of_the_rest(self):
+        """Books recorded before the library knew file systems, under a
+        number another drive has had since: a book of that drive does
+        not make them its own."""
+        self._with_device(self._device() + 1)
+        self.filesystem = 'BBBB-0002'
+        self.library._con.execute(
+            'update book set filesystem = ? where path = ?',
+            ('BBBB-0002', self.books['other/three.zip']))
+        os.remove(self.books['series/one.zip'])
+        os.remove(self.books['series/two.zip'])
+        self.assertEqual(
+            [False, False],
+            [gone for book, path, size, gone in
+             self.library.books_missing_from(
+                 os.path.join(self.drive, 'series'), True)])
+
+    def test_where_the_file_system_is_not_told_the_device_number_does(self):
+        """A library written outside a sandbox that hides it, say."""
+        self._on_filesystem('AAAA-0001')
+        self.filesystem = None
+        os.remove(self.books['series/one.zip'])
+        self.assertEqual(['other/three.zip', 'series/two.zip'], self._left())
+        self.assertEqual('AAAA-0001', self._filesystems()['other/three.zip'])
+
+    def test_a_book_found_records_its_file_system(self):
+        """As after the upgrade that added the column."""
+        self.filesystem = 'AAAA-0001'
+        self.assertEqual({None}, set(self._filesystems().values()))
+        self.library.clean_collection()
+        self.assertEqual({'AAAA-0001'}, set(self._filesystems().values()))
 
     def test_a_watched_folder_on_another_drive_has_its_books_kept(self):
         self._another_drive_with_a_book()
@@ -1626,10 +1752,12 @@ class MissingBooksByVolumeTest(OpenLibraryTest):
 
     def test_a_volume_is_read_from_its_books_by_the_index(self):
         for statement, values in (
-                ('select path from Book where volume = ? and device = ?',
-                 (self.drive, 1)),
-                ('update Book set device = ? where volume = ? and device = ?',
-                 (2, self.drive, 1))):
+                ('select path from Book '
+                 'where volume = ? and device = ? and filesystem is ?',
+                 (self.drive, 1, None)),
+                ('update Book set device = ? '
+                 'where volume = ? and device = ? and filesystem is ?',
+                 (2, self.drive, 1, None))):
             with self.subTest(statement):
                 plan = self._plan(self.library._con, statement, values)
                 self.assertNotIn('SCAN', plan)

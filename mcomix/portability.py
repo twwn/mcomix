@@ -6,6 +6,7 @@ import os
 import platform
 import sys
 import time
+import uuid
 from collections.abc import Callable
 
 from mcomix import constants
@@ -109,6 +110,84 @@ def name_process(name: str) -> None:
             comm.write(name)
     except OSError:
         pass
+
+
+#: The kernel's questions for the UUID of a file system
+#: (FS_IOC_GETFSUUID, <linux/fs.h>: a length and 16 bytes) and for the
+#: serial number of a FAT one (FAT_IOCTL_GET_VOLUME_ID,
+#: <linux/msdos_fs.h>: 32 bits).
+_GET_FILESYSTEM_UUID = 0x80111500
+_GET_FAT_VOLUME_ID = 0x80047213
+#: Where udev links each block device by the UUID of what is on it.
+_DEVICES_BY_UUID = '/dev/disk/by-uuid'
+
+
+def filesystem_id(path: str) -> str | None:
+    """What the file system <path> lies on is known by wherever it is
+    plugged in, on Linux: its UUID, or the serial number FAT, exFAT and
+    NTFS have in its place, as blkid writes them.
+
+    None elsewhere, where the system does not tell, and for a file
+    system without a block device of its own: a tmpfs has a new UUID
+    each time it is mounted.  The kernel is asked first, since a sandbox
+    such as Flatpak's has no /dev/disk; it knows no answer for exFAT and
+    NTFS, which only the links there tell.
+    """
+    if not sys.platform.startswith('linux'):
+        return None
+    try:
+        device = os.stat(path).st_dev
+    except (OSError, ValueError):
+        return None
+    if os.major(device) == 0:
+        return None
+    return _filesystem_id_from_kernel(path) or _filesystem_id_from_udev(device)
+
+
+def _filesystem_id_from_kernel(path: str) -> str | None:
+    """filesystem_id() as the kernel tells it, or None."""
+    if not sys.platform.startswith('linux'):
+        return None
+    import fcntl
+    try:
+        opened = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC)
+    except OSError:
+        return None
+    try:
+        answer = bytearray(17)
+        try:
+            fcntl.ioctl(opened, _GET_FILESYSTEM_UUID, answer)
+        except OSError:
+            pass
+        else:
+            if answer[0] == 16 and any(answer[1:]):
+                return str(uuid.UUID(bytes=bytes(answer[1:])))
+        answer = bytearray(4)
+        try:
+            fcntl.ioctl(opened, _GET_FAT_VOLUME_ID, answer)
+        except OSError:
+            return None
+        serial = int.from_bytes(answer, sys.byteorder)
+        return '%04X-%04X' % divmod(serial, 1 << 16) if serial else None
+    finally:
+        os.close(opened)
+
+
+def _filesystem_id_from_udev(device: int) -> str | None:
+    """filesystem_id() as udev's links name block device <device>, or
+    None."""
+    try:
+        names = os.listdir(_DEVICES_BY_UUID)
+    except OSError:
+        return None
+    for name in names:
+        try:
+            if os.stat(os.path.join(_DEVICES_BY_UUID, name)).st_rdev == device:
+                return name
+        except OSError:
+            # Unplugged since the folder was read.
+            continue
+    return None
 
 
 def seconds_since_process_start() -> float | None:
