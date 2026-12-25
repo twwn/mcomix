@@ -882,9 +882,10 @@ def cancel_scheduled_write() -> None:
 def _stored_preferences() -> dict[str, object]:
     """Whatever is in the preferences file now, or nothing.
 
-    Nothing is also the answer for a file that cannot be read: writing
-    this instance's own preferences over it is then the best that can be
-    done, and is what MComix always did.
+    Nothing is also the answer for a file that cannot be read.  What is
+    about to be written in its place is only what this instance changed,
+    so the file is kept beside it under another name, as the start does
+    with one that will not parse.
 
     What comes back is brought forward to the current format, because it
     is what the preferences are about to be written into: a value this
@@ -894,9 +895,13 @@ def _stored_preferences() -> dict[str, object]:
     try:
         with open(constants.PREFERENCE_PATH, 'r') as config_file:
             stored = json.load(config_file)
-    except (OSError, ValueError):
+        if not isinstance(stored, dict):
+            raise ValueError('%s where preferences belong'
+                             % type(stored).__name__)
+    except FileNotFoundError:
         return {}
-    if not isinstance(stored, dict):
+    except (OSError, ValueError) as error:
+        _move_corrupt_file_aside(constants.PREFERENCE_PATH, error)
         return {}
     _migrate_preferences(stored)
     _take_pillow_scaling(stored)

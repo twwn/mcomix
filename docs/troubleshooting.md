@@ -96,6 +96,7 @@ A book's covers go when it leaves the library, and its thumbnails when MComix de
 Once a day, as MComix starts, it also removes the covers that belong to no book and are more than a day old, and what older versions left in the data folder: `library_covers_sized`, and on Windows `.thumbnails`.
 
 Preferences MComix cannot read (`preferences.conf`) are renamed `preferences.conf.broken`, and the defaults are used.
+Where the file is damaged while MComix runs, it is renamed at the next save, and the new one holds only what was changed since the start.
 Preferences from an older version are copied to `preferences.conf.v<N>` before they are converted, `<N>` being the old format's number.
 
 A library MComix cannot read (`library.db`) is renamed `library.db.broken`, and an empty one is started.

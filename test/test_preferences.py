@@ -637,18 +637,6 @@ class DamagedFilesTest(MComixTest):
                 self.assertEqual(list(preferences.DEFAULT_BG_COLOUR),
                                  prefs['bg colour'])
 
-    def test_a_file_of_something_else_is_written_over(self) -> None:
-        """What another instance left in the file is kept on writing;
-        a file holding JSON that is not preferences has nothing to
-        keep, and is written over with this instance's."""
-        with open(constants.PREFERENCE_PATH, 'w') as config_file:
-            json.dump(['not', 'preferences'], config_file)
-        prefs['lens size'] = 222
-        preferences.write_preferences_file()
-        with open(constants.PREFERENCE_PATH) as config_file:
-            stored = json.load(config_file)
-        self.assertEqual(222, stored['lens size'])
-
 
 class WritePreferencesFileTest(MComixTest):
 
@@ -775,15 +763,22 @@ class WritePreferencesFileTest(MComixTest):
         self.assertEqual(stored['thumbnail size'], 120)
         self.assertEqual(stored['lens size'], 333)
 
-    def test_a_file_that_cannot_be_read_is_written_over(self) -> None:
-        """There is nothing to merge with, and this instance's own
-        preferences are a better answer than none."""
-        with open(constants.PREFERENCE_PATH, 'w') as config_file:
-            config_file.write('this is not json')
-        prefs['lens size'] = 333
-        preferences.write_preferences_file()
-        with open(constants.PREFERENCE_PATH, 'r') as config_file:
-            self.assertEqual(json.load(config_file)['lens size'], 333)
+    def test_a_file_that_cannot_be_read_is_kept_beside_the_new_one(
+            self) -> None:
+        """There is nothing to merge with, and what this instance changed
+        is all that is written: a comma too many, typed while MComix ran,
+        cost every other preference in the file."""
+        for damaged in ('{"thumbnail size": 250,}', '["not", "preferences"]'):
+            with self.subTest(damaged):
+                with open(constants.PREFERENCE_PATH, 'w') as config_file:
+                    config_file.write(damaged)
+                prefs['lens size'] += 1
+                preferences.write_preferences_file()
+                with open(constants.PREFERENCE_PATH) as config_file:
+                    self.assertEqual(prefs['lens size'],
+                                     json.load(config_file)['lens size'])
+                with open(constants.PREFERENCE_PATH + '.broken') as kept:
+                    self.assertEqual(damaged, kept.read())
 
     def test_an_instance_that_read_nothing_writes_nothing(self) -> None:
         """Nothing in this module makes the file be read before it is
