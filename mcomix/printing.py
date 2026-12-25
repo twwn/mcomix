@@ -86,6 +86,17 @@ class _Job:
         #: The sheet last turned and its picture, which its drawing
         #: comes for next.
         self.picture: tuple[int, GdkPixbuf.Pixbuf] | None = None
+        #: The book printed and its pages, as they were when the print
+        #: was asked for: the window stays in use between two sheets.
+        self.book: str | None = None
+        self.pages: list[str] = []
+        #: Whether that book was closed since, or opened anew.
+        self.closed = False
+        #: Whether a page went with the book before it was printed.
+        self.lost = False
+
+    def book_closed(self) -> None:
+        self.closed = True
 
 
 class Printer:
@@ -158,12 +169,16 @@ class Printer:
         if self._settings is not None:
             operation.set_print_settings(self._settings)
         job = _Job(pixbuf, self._fitted(self.choice))
+        job.book = self._window.filehandler.get_path_to_base()
+        job.pages = self._window.imagehandler.get_image_files()
+        job.sheets = self.sheets(job.choice)
+        self._window.filehandler.file_closed += job.book_closed
         operation.set_default_page_setup(self.page_setup(
-            self.sheet_pixbuf(self.sheets(job.choice)[0], pixbuf)))
+            self.sheet_pixbuf(job.sheets[0], pixbuf)))
         operation.connect('begin-print', self._begin_print, job)
         operation.connect('request-page-setup', self._turn_sheet, job)
         operation.connect('draw-page', self._draw_page, job)
-        operation.connect('done', self._done)
+        operation.connect('done', self._done, job)
         return operation
 
     def _fitted(self, choice: Choice) -> Choice:
@@ -207,13 +222,14 @@ class Printer:
         return (not self._window.is_double_page
                 or self._window.imagehandler.get_virtual_double_page(page))
 
-    def sheet_pixbuf(self, sheet: Sheet, view: GdkPixbuf.Pixbuf
-                     ) -> GdkPixbuf.Pixbuf:
+    def sheet_pixbuf(self, sheet: Sheet, view: GdkPixbuf.Pixbuf,
+                     job: _Job | None = None) -> GdkPixbuf.Pixbuf:
         """The picture printed on <sheet>: <view>, one page, or two
-        side by side, the first on the right in manga mode."""
+        side by side, the first on the right in manga mode; the pages
+        those of <job>'s book, where one is given."""
         if not sheet:
             return view
-        pixbufs = [self._page(page) for page in sheet]
+        pixbufs = [self._page(page, job) for page in sheet]
         if len(pixbufs) == 1:
             return pixbufs[0]
         left, right = pixbufs
@@ -221,26 +237,41 @@ class Printer:
             left, right = right, left
         return image_tools.combine_pixbufs(left, right)
 
-    def _page(self, page: int) -> GdkPixbuf.Pixbuf:
-        """The picture of <page>, read once it has been extracted."""
-        path = self._window.imagehandler.get_path_to_page(page)
-        self._window.filehandler.wait_on_file(path)
+    def _still_open(self, job: _Job) -> bool:
+        """Whether the book <job> prints is the one open."""
+        return not job.closed \
+            and self._window.filehandler.get_path_to_base() == job.book
+
+    def _page(self, page: int, job: _Job | None = None) -> GdkPixbuf.Pixbuf:
+        """The picture of <page>, read once it has been extracted.
+
+        With a <job> it is a page of the book that one prints, which is
+        not always the one open by now.  An archive's pages may still be
+        on the disk after it was closed; where they are not, <job> is
+        lost.
+        """
+        path = (self._window.imagehandler.get_path_to_page(page)
+                if job is None else job.pages[page - 1])
+        if job is None or self._still_open(job):
+            self._window.filehandler.wait_on_file(path)
         if path is None:
             return image_tools.missing_page()
         try:
             return image_tools.load_pixbuf(path)
         except Exception:
+            if job is not None and not self._still_open(job):
+                job.lost = True
             return image_tools.missing_page()
 
     def _begin_print(self, operation: Gtk.PrintOperation,
                      context: Gtk.PrintContext, job: _Job) -> None:
         """Count the sheets of what the Print window chose."""
-        choice = self._fitted(job.choice)
-        if choice.what == What.RANGE and choice.per_sheet == PerSheet.SPREAD:
+        choice = job.choice
+        if choice.what == What.RANGE and choice.per_sheet == PerSheet.SPREAD \
+                and self._window.imagehandler.get_image_files() == job.pages:
             for page in range(choice.first, choice.last + 1):
-                self._window.filehandler.wait_on_file(
-                    self._window.imagehandler.get_path_to_page(page))
-        job.sheets = self.sheets(choice)
+                self._window.filehandler.wait_on_file(job.pages[page - 1])
+            job.sheets = self.sheets(choice)
         operation.set_n_pages(len(job.sheets))
         job.wide = _wide(self._picture(job, 0))
 
@@ -248,7 +279,7 @@ class Printer:
         """The picture of sheet <page_number> of <job>."""
         if job.picture is None or job.picture[0] != page_number:
             job.picture = (page_number, self.sheet_pixbuf(
-                job.sheets[page_number], job.view))
+                job.sheets[page_number], job.view, job))
         return job.picture[1]
 
     def _turn_sheet(self, operation: Gtk.PrintOperation,
@@ -266,13 +297,20 @@ class Printer:
                    context: Gtk.PrintContext, page_number: int,
                    job: _Job) -> None:
         pixbuf = self._picture(job, page_number)
+        if job.lost:
+            operation.cancel()
+            return
         paint(context.get_cairo_context(), context.get_width(),
               context.get_height(), surface(pixbuf), job.choice.fit)
 
     def _done(self, operation: Gtk.PrintOperation,
-              result: Gtk.PrintOperationResult) -> None:
-        """Keep what the reader chose, or say why nothing was printed."""
-        if result == Gtk.PrintOperationResult.APPLY:
+              result: Gtk.PrintOperationResult, job: _Job) -> None:
+        """Keep what the reader chose, or say why nothing was printed,
+        or not all."""
+        self._window.filehandler.file_closed -= job.book_closed
+        if job.lost:
+            self._not_printed(None)
+        elif result == Gtk.PrintOperationResult.APPLY:
             self._settings = operation.get_print_settings()
             self._page_setup = operation.get_default_page_setup()
         elif result == Gtk.PrintOperationResult.ERROR:
@@ -281,10 +319,13 @@ class Printer:
                 reason = None
             except GLib.Error as error:
                 reason = error.message
-            dialog = message_dialog.MessageDialog(
-                self._window, buttons=Gtk.ButtonsType.CLOSE)
-            dialog.set_text(_('The page could not be printed.'), reason)
-            dialog.run_async(lambda response: None)
+            self._not_printed(reason)
+
+    def _not_printed(self, reason: str | None) -> None:
+        dialog = message_dialog.MessageDialog(
+            self._window, buttons=Gtk.ButtonsType.CLOSE)
+        dialog.set_text(_('The page could not be printed.'), reason)
+        dialog.run_async(lambda response: None)
 
 
 class PrintDialog(Dialog):

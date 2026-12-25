@@ -8,8 +8,8 @@ import zlib
 import cairo
 from gi.repository import GLib, Gtk
 
-from . import (MComixTest, label_texts, pump, prompts_over, solid_pixbuf,
-               wait_for)
+from . import (MComixTest, get_testfile_path, label_texts, pump,
+               prompts_over, solid_pixbuf, wait_for)
 
 from mcomix import constants
 from mcomix import image_tools
@@ -236,7 +236,7 @@ class PrintTest(MComixTest):
         red, blue = (solid_pixbuf(10, 10, colour)
                      for colour in (0xff0000ff, 0x0000ffff))
         with unittest.mock.patch.object(
-                self.printer, '_page', side_effect=lambda page:
+                self.printer, '_page', side_effect=lambda page, _job=None:
                 red if page == 1 else blue):
             for manga, left in ((False, (255, 0, 0)), (True, (0, 0, 255))):
                 with self.subTest(manga=manga):
@@ -264,7 +264,8 @@ class PrintTest(MComixTest):
         sizes = {1: (20, 30), 2: (60, 30), 3: (20, 30)}
         with unittest.mock.patch.object(
                 self.printer, '_page',
-                side_effect=lambda page: solid_pixbuf(*sizes[page], 0)):
+                side_effect=lambda page, _job=None: solid_pixbuf(
+                    *sizes[page], 0)):
             operation = self.printer.operation(solid_pixbuf(20, 30, 0))
             operation.set_export_filename(target)
             operation.run(Gtk.PrintOperationAction.EXPORT, self.window)
@@ -443,15 +444,81 @@ class PrintTest(MComixTest):
                     self.window.filehandler, 'wait_on_file') as wait:
                 job = printing._Job(solid_pixbuf(20, 30, 0), Choice(
                     What.RANGE, 2, 4, per_sheet))
+                job.book = self.window.filehandler.get_path_to_base()
+                job.pages = handler.get_image_files()
                 self.printer._begin_print(unittest.mock.Mock(), None, job)
                 waited = [call.args[0] for call in wait.call_args_list]
                 self.assertEqual(waits, last in waited, waited)
+
+    def _printed_while(self, meanwhile):
+        """Print the four pages of the book, <meanwhile> run between the
+        first sheet and the second; the files printed, and whether the
+        print says it failed."""
+        self.printer.choice = Choice(What.RANGE, 1, 4)
+        operation = self.printer.operation(solid_pixbuf(20, 30, 0))
+        operation.set_export_filename(os.path.join(self.tmp_dir, 'book.pdf'))
+        printed = []
+
+        def load_pixbuf(path):
+            pixbuf = image_tools.load_pixbuf(path)
+            printed.append(path)
+            return pixbuf
+
+        def drawn(_operation, _context, number):
+            # Not from an idle callback: closing a book runs the main
+            # loop, and the sheets left would be drawn before it ends.
+            if number == 0:
+                meanwhile()
+        operation.connect('draw-page', drawn)
+        # In printing alone: the window's threads read pages as well.
+        with unittest.mock.patch.object(
+                printing, 'image_tools',
+                unittest.mock.Mock(wraps=image_tools,
+                                   load_pixbuf=load_pixbuf)):
+            operation.run(Gtk.PrintOperationAction.EXPORT, self.window)
+        pump()
+        failed = prompts_over(self.window)
+        for dialog in failed:
+            self.assertEqual('The page could not be printed.',
+                             dialog._primary.get_text())
+            dialog.destroy()
+        return printed, bool(failed)
+
+    def test_another_book_opened_between_two_sheets_is_not_printed(self):
+        """The pages were looked up by number in the book open when each
+        sheet was drawn: the sheets left were the other book's, or
+        missing pages."""
+        pages = self.window.imagehandler.get_image_files()
+        printed, failed = self._printed_while(
+            lambda: self.window.filehandler.open_file(
+                get_testfile_path('archives', '02-TAR-Normal.tar')))
+        self.assertEqual(pages[:len(printed)], printed)
+        self.assertEqual(len(printed) < len(pages), failed)
+
+    def test_a_print_whose_pages_are_gone_ends_and_says_so(self):
+        pages = self.window.imagehandler.get_image_files()
+
+        def closed():
+            self.window.filehandler.close_file()
+            for page in pages:
+                os.remove(page)
+        printed, failed = self._printed_while(closed)
+        self.assertEqual(1, len(printed))
+        self.assertTrue(failed)
+
+    def test_a_page_taken_out_between_two_sheets_is_printed(self):
+        pages = self.window.imagehandler.get_image_files()
+        printed, failed = self._printed_while(
+            lambda: self.window.pages_replaced(pages[:1] + pages[2:], 1))
+        self.assertEqual(pages, printed)
+        self.assertFalse(failed)
 
     def test_a_failed_print_without_a_reason_says_so_alone(self):
         """GTK can end a print in error without one to give."""
         operation = unittest.mock.Mock()
         operation.get_error.return_value = None
-        self.printer._done(operation, Gtk.PrintOperationResult.ERROR)
+        self.printer._done(operation, Gtk.PrintOperationResult.ERROR,
+                           printing._Job(solid_pixbuf(20, 30, 0), Choice()))
         pump()
         dialog, = prompts_over(self.window)
         self.addCleanup(dialog.destroy)
@@ -462,7 +529,8 @@ class PrintTest(MComixTest):
     def test_a_failed_print_says_why(self):
         operation = unittest.mock.Mock()
         operation.get_error.side_effect = GLib.Error('The printer is gone')
-        self.printer._done(operation, Gtk.PrintOperationResult.ERROR)
+        self.printer._done(operation, Gtk.PrintOperationResult.ERROR,
+                           printing._Job(solid_pixbuf(20, 30, 0), Choice()))
         pump()
         dialogs = prompts_over(self.window)
         self.assertEqual(1, len(dialogs))
