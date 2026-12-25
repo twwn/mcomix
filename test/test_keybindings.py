@@ -231,6 +231,21 @@ class StoredKeybindingsTest(MComixTest):
                 with open(constants.KEYBINDINGS_CONF_PATH) as fp:
                     self.assertIn('Escape', json.load(fp)['quit'])
 
+    def test_the_keys_of_three_commands_reach_the_one_they_became(self):
+        """26.12.1 had a command for each way to make a book smaller."""
+        manager = self._stored_manager(
+            {'store_webp': ['<Control>1'], 'shrink_pages': [],
+             'repack_book': ['<Control>3'], 'make_smaller': ['<Control>4']},
+            [('make_smaller', None)])
+        for accelerator in ('<Control>1', '<Control>3', '<Control>4'):
+            self._press(manager, accelerator)
+        self.assertEqual(['make_smaller'] * 3, self.fired)
+        manager.save()
+        with open(constants.KEYBINDINGS_CONF_PATH) as fp:
+            stored = json.load(fp)
+        self.assertEqual(3, len(stored['make_smaller']))
+        self.assertNotIn('store_webp', stored)
+
     def test_a_function_whose_keys_were_removed_stays_without(self):
         """Its default keys were back at the next start: the file had an
         empty list for it, as for every function without a key."""

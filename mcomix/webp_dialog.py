@@ -1,15 +1,15 @@
-"""webp_dialog.py - "Make pages smaller without loss...", in the library and
-the main window's File menu.
+"""webp_dialog.py - Writing books again, smaller: how far it is, and the
+summary (mcomix.smaller_dialog asks what is to be done).
 
-The library's command may be given a few books or the whole of a large library,
-which takes hours.  So it asks first, saying how many books will be
-written again; shows how far it is over all of them and within the one
-being written, how much room it has saved and about how long is left;
-can be stopped, which keeps every book already done and leaves the one
-being written as it was; and ends with a summary that counts the books
-left alone by reason rather than naming thousands of them.  "Save Log"
-then writes out every book by what became of it, with the files left
-out of a book for being damaged and why each failure failed.
+The library's command may be given a few books or the whole of a large
+library, which takes hours.  So this shows how far it is over all of
+them and within the one being written, how much room it has saved and
+about how long is left; can be stopped, which keeps every book already
+done and leaves the one being written as it was; and ends with a summary
+that counts the books left alone by reason rather than naming thousands
+of them.  "Save Log" then writes out every book by what became of it,
+with the files left out of a book for being damaged and why each failure
+failed.
 
 It keeps one width whatever the name of the book being written, and
 the summary wraps and scrolls, so that neither a long name nor a long
@@ -29,13 +29,13 @@ import math
 import os
 import shutil
 import tempfile
+import threading
 import time
 
 from gi.repository import GLib, Gtk, Pango
 
 from mcomix import archive_packer
 from mcomix import archive_tools
-from mcomix import constants
 from mcomix import file_dialogs
 from mcomix import i18n
 from mcomix import log
@@ -48,7 +48,8 @@ from mcomix.dialog import Dialog, Response, WorkDialog
 from mcomix.i18n import _
 from mcomix.preferences import prefs
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable
+from dataclasses import dataclass
 
 #: How long the books must have been worked on before a time left is
 #: guessed, in seconds: the first books say little about the rest.
@@ -91,122 +92,111 @@ _SAVE_LOG = Response.APPLY
 _SELECT = Response.ACCEPT
 
 
-def offer(parent: Gtk.Window, books: Sequence[str],
+@dataclass(frozen=True)
+class Steps:
+
+    """What is done to each book in the one pass over it: the ticks of
+    "Make books smaller" (mcomix.smaller_dialog), or as kept from it for
+    the books added to the library."""
+
+    #: Whether the pages are made smaller without loss, those a shrink
+    #: leaves among them.
+    lossless: bool = False
+    #: Whether the book is written as a ZIP.
+    repack: bool = False
+    #: Whether a book with damaged files is written without them.
+    without_damaged: bool = False
+    #: The limit the pages over it are shrunk to, or None for no shrink.
+    shrink: "page_shrink.Shrink | None" = None
+    #: The books to shrink, as picked from the list of those found; the
+    #: rest get the other steps.  None has each book judged as it is
+    #: reached, by <least>.
+    shrunk: "frozenset[str] | None" = None
+    #: The share of a book, in percent, a shrink has to save where no
+    #: list was picked from.
+    least: int = 0
+    #: Whether a book shrunk goes to the trash as it was, and what
+    #: becomes of it where the trash refuses it (webp_books.convert()).
+    trash: bool = True
+    refused: webp_books.Refused = webp_books.Refused.LEAVE
+
+    @property
+    def any(self) -> bool:
+        """Whether there is anything to do."""
+        return self.lossless or self.repack or self.shrink is not None
+
+    def take(self, archive_type: "int | None") -> bool:
+        """Whether a book of <archive_type> can be written again: in its
+        own format, unless each becomes a ZIP, which MComix writes
+        without another program."""
+        if self.repack:
+            return webp_books.can_repack(archive_type)
+        return self.any and archive_packer.can_write(archive_type)
+
+    def shrink_of(self, path: str, stop: threading.Event
+                  ) -> "page_shrink.Shrink | None":
+        """The limit to shrink the book at <path> to, or None where it
+        gets the other steps alone; raises webp_books.Skipped, with why,
+        where there are none.  On a thread of the pool."""
+        if self.shrink is None or (self.shrunk is not None
+                                   and path in self.shrunk):
+            return self.shrink
+        if self.shrunk is not None:
+            return None
+        try:
+            if tools.trash_refuses(tools.replaced_path(path)):
+                # Nobody was asked what is to become of the original.
+                raise webp_books.Skipped(webp_books.no_trash())
+            surveyed = webp_books.survey(path, self.shrink, stop,
+                                         self.repack)
+            if not surveyed.worth(self.least):
+                # TRANSLATORS: Why a book was left as it was, after "3
+                # books left as they were: ".
+                raise webp_books.Skipped(
+                    _('shrinking its pages would save too little'))
+        except webp_books.Skipped:
+            if not (self.lossless or self.repack):
+                raise
+            return None
+        return self.shrink
+
+
+def steps_for_added_books() -> Steps:
+    """What is done to the books added to the library: the options the
+    question kept, shrunk only where Preferences says so."""
+    return Steps(
+        lossless=prefs['smaller without loss'],
+        repack=prefs['smaller as zip'],
+        without_damaged=prefs['write without damaged files'],
+        shrink=page_shrink.Shrink(prefs['shrink page height'],
+                                  prefs['shrink page quality'])
+        if prefs['added books shrink'] else None,
+        least=prefs['shrink least share'])
+
+
+def write(parent: Gtk.Window, books: list[str], steps: Steps,
           written: "Callable[[str, webp_books.Converted], None]",
           open_book: Callable[[], "str | None"] = lambda: None,
-          start: "Callable[[Callable[[], None]], None]" = lambda run: run(),
           finished: Callable[[], None] = lambda: None,
           select: "Callable[[list[str]], None] | None" = None,
-          repack: bool = False, chain: bool = False) -> None:
-    """Ask whether to store the PNG pages of <books> as WebP, and do it
-    if the reader says yes; with <repack>, whether to write each of them
-    again as a ZIP instead (webp_books.convert()).
+          told: "Callable[[str], None] | None" = None) -> None:
+    """Write <books> again, doing <steps> to each, in a window that
+    shows how far it is.
 
     <written> is called on the main thread with the path of each book
     written again and what was done to it.  <open_book> answers with
     the path of a book to leave alone - the one the main window reads,
-    where the library asks.  Once the reader has said yes, <start> is
-    given what starts the work, to call when the books are ready to be
-    read, or never.  <finished> is called on the main thread once the
-    work has ended, however it ended.  Where <select> is given, the
-    summary offers to show the books it found faults in, and it is
+    where the library asks.  <finished> is called on the main thread
+    once the work has ended, however it ended.  Where <select> is given,
+    the summary offers to show the books it found faults in, and it is
     called with their paths.
 
-    With <chain>, as the library asks, the question offers the other
-    step too: repacking as a ZIP besides making pages smaller without
-    loss, or that besides repacking, ticked to begin with where the
-    preference that does it when saving is on, for this run only.
-    """
-    count = len(books)
-    if not count:
-        return
-    dialog = message_dialog.MessageDialog(parent, modal=True)
-    ngettext = i18n.get_translation().ngettext
-    if repack:
-        dialog.set_text(
-            ngettext('Repack %d book as a ZIP?',
-                     'Repack %d books as ZIP?', count) % count,
-            _('Each book is written again as a ZIP, with every file in it '
-              'as it was: pages already compressed are stored, the rest '
-              'compressed. A RAR, 7z or tar book is replaced by the ZIP, '
-              'named .cbz in place of .cbr, .cb7 or .cbt, and .zip in place '
-              'of any other extension. A ZIP is replaced where that makes it '
-              'smaller or faster to read.'))
-        do = _('_Repack')
-    else:
-        dialog.set_text(
-            ngettext('Make the pages of %d book smaller?',
-                     'Make the pages of %d books smaller?', count) % count,
-            _('Each book is written again, with every PNG or GIF page that '
-              'is smaller as a lossless WebP and every JPEG page optimized '
-              'without loss. Some other comic readers cannot show WebP '
-              'pages.'))
-        do = _('_Make smaller')
-    # Left alone by default: the archive written over, or removed for its
-    # ZIP, would take with it what can still be got out of the file.
-    without_damaged = Gtk.CheckButton(
-        label=_('Also write books that have damaged files, leaving those '
-                'files out'),
-        active=prefs['write without damaged files'])
-    dialog.get_content_area().append(without_damaged)
-    other = None
-    if chain:
-        other = lossless_tick() if repack else repack_tick()
-        dialog.get_content_area().append(other)
-    dialog.add_confirmation_buttons(_('_Cancel'), Response.CANCEL,
-                                    do, Response.OK)
-    chained = False
-
-    def run() -> None:
-        _ProgressDialog(parent, list(books), open_book, written, finished,
-                        select, repack=repack or chained,
-                        without_damaged=prefs['write without damaged files'],
-                        lossless=not repack or chained)
-
-    def answered(response: int) -> None:
-        nonlocal chained
-        if response == Response.OK:
-            prefs['write without damaged files'] = without_damaged.get_active()
-            chained = other is not None and other.get_active()
-            start(run)
-    dialog.run_async(answered)
-
-
-def lossless_tick() -> Gtk.CheckButton:
-    """"Also make the pages smaller without loss", ticked where saving
-    does it ('png pages as webp when saving')."""
-    return Gtk.CheckButton(
-        label=_('Also make the pages smaller without loss'),
-        active=prefs['png pages as webp when saving'])
-
-
-def repack_tick() -> Gtk.CheckButton:
-    """"Also repack each book as a ZIP", ticked where saving does it
-    ('save archive format' always a ZIP)."""
-    return Gtk.CheckButton(
-        label=_('Also repack each book as a ZIP'),
-        active=prefs['save archive format'] == constants.SAVE_ALL_AS_ZIP)
-
-
-def write(parent: Gtk.Window, books: list[str],
-          open_book: Callable[[], "str | None"],
-          written: "Callable[[str, webp_books.Converted], None]",
-          finished: Callable[[], None],
-          select: "Callable[[list[str]], None] | None" = None,
-          shrink: "page_shrink.Shrink | None" = None,
-          trash: bool = True, lossless: bool = False,
-          repack: bool = False,
-          refused: webp_books.Refused = webp_books.Refused.LEAVE) -> None:
-    """Write <books> again, showing how far it is, as offer() does once
-    the reader has said yes; with the pages over the limit of <shrink>
-    shrunk, where it is given (mcomix.shrink_dialog), instead of made
-    smaller without loss, and with <lossless> and <repack> the other
-    pages made smaller without loss and the book repacked as a ZIP too.
-    <refused> is as webp_books.convert() takes it."""
-    _ProgressDialog(parent, books, open_book, written, finished, select,
-                    shrink, repack=repack, trash=trash,
-                    lossless=lossless if shrink is not None else None,
-                    refused=refused)
+    <told> is for work nobody asked for just now: the window goes by
+    itself once the books are done, and <told> is called with the
+    summary's first line where any was written; it stays, with its
+    summary, where a book was found at fault or the disk is full."""
+    _ProgressDialog(parent, books, steps, written, open_book, finished,
+                    select, told)
 
 
 def left_line(reason: str, count: int) -> str:
@@ -232,33 +222,25 @@ class _ProgressDialog(WorkDialog):
     stays_until_destroyed = True
 
     def __init__(self, parent: Gtk.Window, books: list[str],
-                 open_book: Callable[[], "str | None"],
+                 steps: Steps,
                  written: "Callable[[str, webp_books.Converted], None]",
-                 finished: Callable[[], None],
+                 open_book: Callable[[], "str | None"] = lambda: None,
+                 finished: Callable[[], None] = lambda: None,
                  select: "Callable[[list[str]], None] | None" = None,
-                 shrink: "page_shrink.Shrink | None" = None,
-                 repack: bool = False,
-                 without_damaged: bool = False,
-                 trash: bool = True,
-                 lossless: "bool | None" = None,
-                 refused: webp_books.Refused = webp_books.Refused.LEAVE
+                 told: "Callable[[str], None] | None" = None
                  ) -> None:
-        super().__init__(title=_('Shrinking pages') if shrink is not None
-                         else _('Repacking books as ZIP') if repack
-                         else _('Making pages smaller'),
+        super().__init__(title=_('Making books smaller'),
                          transient_for=parent, modal=True,
                          destroy_with_parent=True)
-        self._shrink = shrink
-        self._repack = repack
-        self._lossless = lossless
-        self._without_damaged = without_damaged
-        self._trash = trash
-        self._refused = refused
+        self._steps = steps
         self._books = books
         self._open_book = open_book
         self._written = written
         self._finished_with = finished
         self._select = select
+        #: Given what was done in place of a summary nobody asked for
+        #: (write()); None where the summary is always shown.
+        self._told = told
         # Written by the thread, read by the tick; a read between two
         # writes is a moment out of date, nothing worse.
         #: The books handed over, and how far each book is.
@@ -315,7 +297,8 @@ class _ProgressDialog(WorkDialog):
         a time took 11.4 s, two 5.5 s, four 3.0 s and eight 1.7 s; from
         RAR 10.3, 5.1, 2.9 and 2.0 s.  Anything else makes pages, a
         thread for each processor already: _BOOKS_AT_ONCE."""
-        if self._shrink is None and self._repack and not self._lossless:
+        if self._steps.repack and not self._steps.lossless \
+                and self._steps.shrink is None:
             return tools.thread_count(0)
         return _BOOKS_AT_ONCE
 
@@ -406,11 +389,12 @@ class _ProgressDialog(WorkDialog):
             self._fractions[index] = fraction
         try:
             webp_books.skip_if_open(path, self._open_book())
+            steps = self._steps
             outcome = webp_books.convert(path, self._stop, progress,
-                                         self._shrink, self._repack,
-                                         self._without_damaged,
-                                         self._trash, self._lossless,
-                                         self._refused)
+                                         steps.shrink_of(path, self._stop),
+                                         steps.repack, steps.without_damaged,
+                                         steps.trash, steps.lossless,
+                                         steps.refused)
         except archive_packer.Cancelled:
             return None
         except webp_books.Skipped as reason:
@@ -456,7 +440,8 @@ class _ProgressDialog(WorkDialog):
 
     def _disk_full_line(self) -> str:
         """Why the books stopped, and what makes room."""
-        if self._shrink is not None and self._trash and self._stored:
+        if self._steps.shrink is not None and self._steps.trash \
+                and self._stored:
             # A book moved to the trash keeps its room on the disk.
             return _('The disk is full. The books as they were are in the '
                      'trash, which holds their room until it is emptied.')
@@ -465,26 +450,17 @@ class _ProgressDialog(WorkDialog):
     def _done_line(self) -> str:
         count = len(self._stored)
         ngettext = i18n.get_translation().ngettext
-        if self._shrink is None and self._repack and self._saved < 0:
+        if self._saved < 0:
             # A 7z, say, compresses better than a ZIP of the same files.
-            line = ngettext('%(count)d book repacked as ZIP, %(size)s larger',
-                            '%(count)d books repacked as ZIP, %(size)s larger',
-                            count)
-            return line % {'count': count,
-                           'size': GLib.format_size(-self._saved)}
-        if self._shrink is not None:
-            line = ngettext('%(count)d book shrunk, %(size)s smaller',
-                            '%(count)d books shrunk, %(size)s smaller', count)
-        elif self._repack:
-            line = ngettext('%(count)d book repacked as ZIP, %(size)s smaller',
-                            '%(count)d books repacked as ZIP, %(size)s smaller',
+            line = ngettext('%(count)d book written again, %(size)s larger',
+                            '%(count)d books written again, %(size)s larger',
                             count)
         else:
-            line = ngettext(
-                '%(count)d book stored with WebP pages, %(size)s smaller',
-                '%(count)d books stored with WebP pages, %(size)s smaller',
-                count)
-        return line % {'count': count, 'size': GLib.format_size(self._saved)}
+            line = ngettext('%(count)d book written again, %(size)s smaller',
+                            '%(count)d books written again, %(size)s smaller',
+                            count)
+        return line % {'count': count,
+                       'size': GLib.format_size(abs(self._saved))}
 
     def _damaged(self) -> list[tuple[str, webp_books.Converted]]:
         """The books written without the files in them that could not
@@ -566,6 +542,14 @@ class _ProgressDialog(WorkDialog):
         """Put the summary up in the progress' place, once the thread
         is done."""
         self._ended()
+        if self._told is not None and not self.faulty() \
+                and not self._disk_full:
+            self.finished = True
+            if self._stored:
+                self._told(self._done_line())
+            self.destroy()
+            self._finished_with()
+            return GLib.SOURCE_REMOVE
         lines = [self._done_line()]
         damaged = self._damaged()
         if damaged:
@@ -645,10 +629,7 @@ class _ProgressDialog(WorkDialog):
             self, file_dialogs.SAVE, lambda paths: self.save_log(paths[0]),
             title=_('Save the log as'),
             folder=prefs['path of last saved in filechooser'],
-            name=time.strftime(
-                'mcomix-shrink-%Y-%m-%d-%H%M.txt' if self._shrink is not None
-                else 'mcomix-repack-%Y-%m-%d-%H%M.txt' if self._repack
-                else 'mcomix-webp-%Y-%m-%d-%H%M.txt'))
+            name=time.strftime('mcomix-smaller-%Y-%m-%d-%H%M.txt'))
 
     def save_log(self, path: str) -> None:
         """Write log_text() to <path>, or say why it could not be."""

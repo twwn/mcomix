@@ -119,17 +119,10 @@ Where a file of that name is there already, the message offers "Rename" and "Rep
 
 ### Free up space
 
-"File → Free up space" has the three commands of [Free up space](free-up-space.md), done to the open archive.
+"File → Free up space…" makes the open book smaller, as [Free up space](free-up-space.md) says: its pages without loss, the oversized ones shrunk, or the book repacked as ZIP.
 
-Command | Offered for
---------|------------
-"Make pages smaller without loss…" | An archive MComix can write back in its own format that has PNG or GIF pages, or JPEG pages where jpegtran is installed
-"Shrink oversized pages…" | An archive MComix can write back
-"Repack as ZIP…" | Any archive of files, a RAR or 7z too, which becomes a .cbz
-
-- None is offered for a book opened with a password or split into volumes.
-- A command not offered is left out of the menu, and the whole submenu where none is. It is left out too while the library or the archive editor has the pages' place.
-- The three can be done in one go, through the ticks in their questions, as in the library.
+- It is offered for any archive of files, a RAR or 7z too, but not for a book opened with a password or split into volumes.
+- Where it is not offered it is left out of the menu, as it is while the library or the archive editor has the pages' place.
 - Changes to the book's pages not yet written are offered to be saved first.
 - The book is then opened again at the page being read.
 - Its bookmarks, marks and turns follow the renamed pages.

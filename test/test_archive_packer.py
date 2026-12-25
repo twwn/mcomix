@@ -412,7 +412,7 @@ class CheckZipTest(_PackingTest):
         archive_packer.check_zip(self.archive, ['01.png'])
 
     def test_a_name_in_a_folder_is_found_as_windows_writes_it(self):
-        """"Repack as ZIP..." refused every book with a folder in it on
+        """"Repack as ZIP" refused every book with a folder in it on
         Windows: it asked for sub\\02.png, and the ZIP lists sub/02.png."""
         with zipfile.ZipFile(self.archive, 'a') as made:
             made.writestr('sub/02.png', self.DATA)

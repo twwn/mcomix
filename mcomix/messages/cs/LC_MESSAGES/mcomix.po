@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 15:33+0100\n"
+"POT-Creation-Date: 2026-12-25 02:24+0100\n"
 "PO-Revision-Date: 2009-01-25 21:54+0100\n"
 "Last-Translator: Jan Nekvasil <jan.nekvasil@gmail.com>\n"
 "Language-Team: \n"
@@ -71,10 +71,6 @@ msgstr "! Nepodařilo se zpracovat soubor záložek %s"
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! Nepodařilo se uložit %(file)s do %(directory)s: %(error)s"
-
-#, python-format
-msgid "Could not save \"%(file)s\" to \"%(directory)s\""
-msgstr "Nepodařilo se uložit „%(file)s“ do „%(directory)s“"
 
 #, python-format
 msgid "Replace existing bookmark on page %s?"
@@ -494,6 +490,10 @@ msgstr "Uloženo jako %s"
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Nepodařilo se uložit archiv %(archivefile)s: %(error)s"
+
+#, python-format
+msgid "Could not save \"%(file)s\" to \"%(directory)s\""
+msgstr "Nepodařilo se uložit „%(file)s“ do „%(directory)s“"
 
 msgid "The open book keeps its changes."
 msgstr "Otevřená kniha si změny ponechává."
@@ -1100,14 +1100,8 @@ msgstr "Smazat"
 msgid "Delete permanently"
 msgstr "Smazat trvale"
 
-msgid "Make pages smaller without loss"
-msgstr "Zmenšit stránky bez ztráty"
-
-msgid "Shrink oversized pages"
-msgstr "Zmenšit příliš velké stránky"
-
-msgid "Repack as ZIP"
-msgstr "Přebalit do formátu ZIP"
+msgid "Free up space"
+msgstr "Uvolnit místo"
 
 msgid "Undo"
 msgstr "Zpět"
@@ -1716,11 +1710,11 @@ msgid "Keep empty folders and comments when repacking as ZIP"
 msgstr "Při přebalení do formátu ZIP zachovat prázdné složky a komentáře"
 
 msgid ""
-"\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
+"\"Repack as ZIP\" carries over from a ZIP or CBZ its folders that hold no "
 "file, its comment and the comments of its files. The folders and comments of "
 "other formats are not read."
 msgstr ""
-"„Přebalit do formátu ZIP…“ převezme ze ZIP nebo CBZ jeho složky, které "
+"„Přebalit do formátu ZIP“ převezme ze ZIP nebo CBZ jeho složky, které "
 "neobsahují žádný soubor, jeho komentář a komentáře jeho souborů. Složky a "
 "komentáře jiných formátů se nečtou."
 
@@ -1732,6 +1726,61 @@ msgstr "Dotazy zodpovězené jednou provždy"
 
 msgid "Ask _every prompt again"
 msgstr "Znovu se _zeptat na každý dotaz"
+
+msgid "Making books smaller"
+msgstr "Zmenšování knih"
+
+msgid "Make pages smaller without loss"
+msgstr "Zmenšit stránky bez ztráty"
+
+msgid ""
+"PNG and GIF pages become WebP, JPEG pages are optimized. Some other comic "
+"readers cannot show WebP."
+msgstr ""
+"Stránky PNG a GIF se převedou na WebP, stránky JPEG se optimalizují. Některé "
+"jiné čtečky komiksů WebP zobrazit neumí."
+
+msgid "Repack as ZIP"
+msgstr "Přebalit do formátu ZIP"
+
+msgid "Every book becomes a ZIP: a CBR, CB7 or CBT is replaced by a CBZ."
+msgstr "Z každé knihy se stane ZIP: CBR, CB7 nebo CBT nahradí CBZ."
+
+msgid "Also write books that have damaged files, leaving those files out"
+msgstr "Zapsat i knihy s poškozenými soubory, bez těchto souborů"
+
+msgid "Page _height limit, in pixels:"
+msgstr "_Limit výšky stránky v pixelech:"
+
+#
+# File: src/preferences.py, line: 143
+msgid "WebP _quality:"
+msgstr "_Kvalita WebP:"
+
+msgid "_Least saving to shrink a book, in percent:"
+msgstr "Nejmenší _úspora pro zmenšení knihy, v procentech:"
+
+msgid "Make books smaller when they are added to the library"
+msgstr "Zmenšit knihy při přidání do knihovny"
+
+msgid ""
+"The options above, also set by \"Make books smaller…\", are used without "
+"asking on each archive new to the library. A book only moved to another "
+"folder is left as it is."
+msgstr ""
+"Volby výše, které nastavuje i „Zmenšit knihy…“, se bez dotazu použijí na "
+"každý archiv, který je v knihovně nový. Kniha, která se jen přesunula do "
+"jiné složky, zůstane, jak je."
+
+msgid "Shrink the oversized pages of those books too"
+msgstr "Zmenšit i příliš velké stránky těchto knih"
+
+msgid ""
+"Pages over a height limit lose detail. The original books go to the trash. A "
+"book with no trash is not shrunk."
+msgstr ""
+"Stránky nad limitem výšky ztratí detaily. Původní knihy se přesunou do koše. "
+"Kniha, pro kterou není koš, se nezmenší."
 
 #
 # File: src/preferences.py, line: 169
@@ -2645,35 +2694,46 @@ msgstr "V systému nebyla nalezena žádná verze Python Imaging Library."
 msgid "Writing \"%s\""
 msgstr "Zapisuje se „%s“"
 
-msgid ""
-"Each page taller than the limit is made as high as the limit and stored as a "
-"WebP at the quality set here. Such pages lose detail. A long strip, far "
-"higher than wide, is judged by its width alone. Each book written goes to "
-"the trash as it was, from where it can be put back."
-msgstr ""
-"Každá stránka vyšší než limit se zmenší na výšku limitu a uloží jako WebP v "
-"zde nastavené kvalitě. Takové stránky ztratí detaily. Dlouhý pás, mnohem "
-"vyšší než široký, se posuzuje jen podle šířky. Každá zapsaná kniha se v "
-"původní podobě přesune do koše, odkud ji lze vrátit."
-
-msgid "Page _height limit, in pixels:"
-msgstr "_Limit výšky stránky v pixelech:"
+#
+# File: src/preferences.py, line: 279
+msgid "Stop slideshow"
+msgstr "Zastavit promítání"
 
 #
-# File: src/preferences.py, line: 143
-msgid "WebP _quality:"
-msgstr "_Kvalita WebP:"
+# File: src/preferences.py, line: 279
+msgid "Start slideshow"
+msgstr "Spustit promítání"
 
-msgid "_Least saving to tick a book, in percent:"
-msgstr "Nejmenší _úspora pro zaškrtnutí knihy, v procentech:"
+#, python-format
+msgid "Make %d book smaller?"
+msgid_plural "Make %d books smaller?"
+msgstr[0] "Zmenšit %d knihu?"
+msgstr[1] "Zmenšit %d knihy?"
+msgstr[2] "Zmenšit %d knih?"
 
-msgid "Also make the other pages smaller without loss"
-msgstr "Také zmenšit ostatní stránky bez ztráty"
+msgid "Shrink oversized pages"
+msgstr "Zmenšit příliš velké stránky"
+
+msgid ""
+"Pages over a height limit lose detail. The original books go to the trash."
+msgstr ""
+"Stránky nad limitem výšky ztratí detaily. Původní knihy se přesunou do koše."
 
 #
 # File: src/library.py, line: 910
 msgid "_Find books"
 msgstr "_Najít knihy"
+
+msgid "_Make smaller"
+msgstr "_Zmenšit"
+
+#, python-format
+msgid "%d book cannot be written in its format, and stays as it is."
+msgid_plural ""
+"%d books cannot be written in their format, and stay as they are."
+msgstr[0] "%d knihu nelze zapsat v jejím formátu a zůstane, jak je."
+msgstr[1] "%d knihy nelze zapsat v jejich formátu a zůstanou, jak jsou."
+msgstr[2] "%d knih nelze zapsat v jejich formátu a zůstanou, jak jsou."
 
 #, python-format
 msgid "There is no trash for %d of these books."
@@ -2713,9 +2773,6 @@ msgid ""
 msgstr ""
 "Zmenšení ušetří menší část knihy, než je nastavené minimum pro zaškrtnutí."
 
-msgid "_Shrink"
-msgstr "Z_menšit"
-
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
@@ -2723,6 +2780,13 @@ msgid_plural ""
 msgstr[0] "%(count)d kniha má stránky nad limitem, ušetří se asi %(size)s"
 msgstr[1] "%(count)d knihy mají stránky nad limitem, ušetří se asi %(size)s"
 msgstr[2] "%(count)d knih má stránky nad limitem, ušetří se asi %(size)s"
+
+#, python-format
+msgid "%d other book is written without shrinking its pages"
+msgid_plural "%d other books are written without shrinking their pages"
+msgstr[0] "%d další kniha se zapíše bez zmenšení stránek"
+msgstr[1] "%d další knihy se zapíšou bez zmenšení stránek"
+msgstr[2] "%d dalších knih se zapíše bez zmenšení stránek"
 
 #, python-format
 msgid "%d original will be deleted permanently"
@@ -2747,16 +2811,6 @@ msgstr ""
 
 msgid "_Delete originals permanently"
 msgstr "_Smazat originály trvale"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Stop slideshow"
-msgstr "Zastavit promítání"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Start slideshow"
-msgstr "Spustit promítání"
 
 #. TRANSLATORS: The status bar's scale of a page that was stretched
 #. out of its proportions to match the other page's size, such as
@@ -3011,14 +3065,8 @@ msgstr "_Uložit otočení do souboru"
 msgid "Rename arc_hive…"
 msgstr "Přejmenovat ar_chiv…"
 
-msgid "Make pages smaller _without loss…"
-msgstr "Zmenšit stránk_y bez ztráty…"
-
-msgid "Shrin_k oversized pages…"
-msgstr "Zmenšit příl_iš velké stránky…"
-
-msgid "Repack as _ZIP…"
-msgstr "Přebalit do _formátu ZIP…"
+msgid "Free _up space…"
+msgstr "Uvolnit _místo…"
 
 msgid "_Delete page"
 msgstr "S_mazat stránku"
@@ -3196,9 +3244,6 @@ msgstr "_Zobrazit"
 
 msgid "_Image"
 msgstr "_Obrázek"
-
-msgid "Free _up space"
-msgstr "Uvolnit _místo"
 
 #
 # File: src/ui.py, line: 70
@@ -3449,56 +3494,8 @@ msgstr "obsahuje další archivy"
 msgid "no PNG, GIF or JPEG pages"
 msgstr "žádné stránky PNG, GIF ani JPEG"
 
-#, python-format
-msgid "Repack %d book as a ZIP?"
-msgid_plural "Repack %d books as ZIP?"
-msgstr[0] "Přebalit %d knihu jako ZIP?"
-msgstr[1] "Přebalit %d knihy jako ZIP?"
-msgstr[2] "Přebalit %d knih jako ZIP?"
-
-msgid ""
-"Each book is written again as a ZIP, with every file in it as it was: pages "
-"already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
-"replaced by the ZIP, named .cbz in place of .cbr, .cb7 or .cbt, and .zip in "
-"place of any other extension. A ZIP is replaced where that makes it smaller "
-"or faster to read."
-msgstr ""
-"Každá kniha se zapíše znovu jako ZIP, se všemi soubory, jak byly: již "
-"komprimované stránky se uloží beze změny, zbytek se zkomprimuje. Kniha RAR, "
-"7z nebo tar se nahradí ZIPem s příponou .cbz místo .cbr, .cb7 či .cbt a .zip "
-"místo jakékoli jiné přípony. ZIP se nahradí, pokud tím vyjde menší nebo "
-"rychlejší ke čtení."
-
-msgid "_Repack"
-msgstr "_Přebalit"
-
-#, python-format
-msgid "Make the pages of %d book smaller?"
-msgid_plural "Make the pages of %d books smaller?"
-msgstr[0] "Zmenšit stránky %d knihy?"
-msgstr[1] "Zmenšit stránky %d knih?"
-msgstr[2] "Zmenšit stránky %d knih?"
-
-msgid ""
-"Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimized without loss. Some other comic "
-"readers cannot show WebP pages."
-msgstr ""
-"Každá kniha se zapíše znovu: každá stránka PNG nebo GIF, která je tak menší, "
-"jako bezeztrátové WebP a každá stránka JPEG bezeztrátově optimalizovaná. "
-"Některé jiné čtečky komiksů stránky WebP zobrazit neumí."
-
-msgid "_Make smaller"
-msgstr "_Zmenšit"
-
-msgid "Also write books that have damaged files, leaving those files out"
-msgstr "Zapsat i knihy s poškozenými soubory, bez těchto souborů"
-
-msgid "Also make the pages smaller without loss"
-msgstr "Také zmenšit stránky bez ztráty"
-
-msgid "Also repack each book as a ZIP"
-msgstr "Také každou knihu přebalit jako ZIP"
+msgid "shrinking its pages would save too little"
+msgstr "zmenšení stránek by ušetřilo příliš málo"
 
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
@@ -3514,15 +3511,6 @@ msgstr[0] "Zastaveno, %d kniha ještě neprohlédnuta"
 msgstr[1] "Zastaveno, %d knihy ještě neprohlédnuty"
 msgstr[2] "Zastaveno, %d knih ještě neprohlédnuto"
 
-msgid "Shrinking pages"
-msgstr "Zmenšování velkých stránek"
-
-msgid "Repacking books as ZIP"
-msgstr "Přebalování knih jako ZIP"
-
-msgid "Making pages smaller"
-msgstr "Zmenšování stránek"
-
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -3534,32 +3522,18 @@ msgid "The disk is full."
 msgstr "Disk je plný."
 
 #, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s larger"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
-msgstr[0] "%(count)d kniha přebalena jako ZIP, o %(size)s větší"
-msgstr[1] "%(count)d knihy přebaleny jako ZIP, o %(size)s větší"
-msgstr[2] "%(count)d knih přebaleno jako ZIP, o %(size)s větší"
+msgid "%(count)d book written again, %(size)s larger"
+msgid_plural "%(count)d books written again, %(size)s larger"
+msgstr[0] "%(count)d kniha zapsána znovu, o %(size)s větší"
+msgstr[1] "%(count)d knihy zapsány znovu, o %(size)s větší"
+msgstr[2] "%(count)d knih zapsáno znovu, o %(size)s větší"
 
 #, python-format
-msgid "%(count)d book shrunk, %(size)s smaller"
-msgid_plural "%(count)d books shrunk, %(size)s smaller"
-msgstr[0] "%(count)d kniha zmenšena, o %(size)s menší"
-msgstr[1] "%(count)d knihy zmenšeny, o %(size)s menší"
-msgstr[2] "%(count)d knih zmenšeno, o %(size)s menší"
-
-#, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s smaller"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
-msgstr[0] "%(count)d kniha přebalena jako ZIP, o %(size)s menší"
-msgstr[1] "%(count)d knihy přebaleny jako ZIP, o %(size)s menší"
-msgstr[2] "%(count)d knih přebaleno jako ZIP, o %(size)s menší"
-
-#, python-format
-msgid "%(count)d book stored with WebP pages, %(size)s smaller"
-msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
-msgstr[0] "%(count)d kniha uložena se stránkami WebP, o %(size)s menší"
-msgstr[1] "%(count)d knihy uloženy se stránkami WebP, o %(size)s menší"
-msgstr[2] "%(count)d knih uloženo se stránkami WebP, o %(size)s menší"
+msgid "%(count)d book written again, %(size)s smaller"
+msgid_plural "%(count)d books written again, %(size)s smaller"
+msgstr[0] "%(count)d kniha zapsána znovu, o %(size)s menší"
+msgstr[1] "%(count)d knihy zapsány znovu, o %(size)s menší"
+msgstr[2] "%(count)d knih zapsáno znovu, o %(size)s menší"
 
 #, python-format
 msgid "%d book stored without its damaged files"
@@ -3764,6 +3738,9 @@ msgstr "Odebrat a přes_unout do koše"
 
 msgid "Clean _up"
 msgstr "_Vyčistit"
+
+msgid "M_ake books smaller…"
+msgstr "Zmenšit kni_hy…"
 
 msgid "Find _duplicates"
 msgstr "Najít _duplicity"
@@ -4340,6 +4317,143 @@ msgstr "_Zahrnout"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
 
+#~ msgid ""
+#~ "\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold "
+#~ "no file, its comment and the comments of its files. The folders and "
+#~ "comments of other formats are not read."
+#~ msgstr ""
+#~ "„Přebalit do formátu ZIP…“ převezme ze ZIP nebo CBZ jeho složky, které "
+#~ "neobsahují žádný soubor, jeho komentář a komentáře jeho souborů. Složky a "
+#~ "komentáře jiných formátů se nečtou."
+
+#~ msgid "Repack books as ZIP when they are added to the library"
+#~ msgstr "Přebalit knihy do formátu ZIP při přidání do knihovny"
+
+#~ msgid ""
+#~ "\"Repack as ZIP…\" runs without asking on each archive new to the "
+#~ "library, with the options its question would have ticked. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP. A book only moved to another folder is "
+#~ "left as it is."
+#~ msgstr ""
+#~ "„Přebalit do formátu ZIP…“ se spustí bez dotazu pro každý archiv, který "
+#~ "je v knihovně nový, s volbami, které by jeho dotaz měl zaškrtnuté. Kniha "
+#~ "RAR, 7z nebo tar se nahradí ZIPem. Kniha, která se jen přesunula do jiné "
+#~ "složky, zůstane, jak je."
+
+#~ msgid ""
+#~ "Each page taller than the limit is made as high as the limit and stored "
+#~ "as a WebP at the quality set here. Such pages lose detail. A long strip, "
+#~ "far higher than wide, is judged by its width alone. Each book written "
+#~ "goes to the trash as it was, from where it can be put back."
+#~ msgstr ""
+#~ "Každá stránka vyšší než limit se zmenší na výšku limitu a uloží jako WebP "
+#~ "v zde nastavené kvalitě. Takové stránky ztratí detaily. Dlouhý pás, "
+#~ "mnohem vyšší než široký, se posuzuje jen podle šířky. Každá zapsaná kniha "
+#~ "se v původní podobě přesune do koše, odkud ji lze vrátit."
+
+#~ msgid "_Least saving to tick a book, in percent:"
+#~ msgstr "Nejmenší _úspora pro zaškrtnutí knihy, v procentech:"
+
+#~ msgid "Also make the other pages smaller without loss"
+#~ msgstr "Také zmenšit ostatní stránky bez ztráty"
+
+#~ msgid "_Shrink"
+#~ msgstr "Z_menšit"
+
+#~ msgid "Make pages smaller _without loss…"
+#~ msgstr "Zmenšit stránk_y bez ztráty…"
+
+#~ msgid "Shrin_k oversized pages…"
+#~ msgstr "Zmenšit příl_iš velké stránky…"
+
+#~ msgid "Repack as _ZIP…"
+#~ msgstr "Přebalit do _formátu ZIP…"
+
+#~ msgid "Free _up space"
+#~ msgstr "Uvolnit _místo"
+
+#, python-format
+#~ msgid "Repack %d book as a ZIP?"
+#~ msgid_plural "Repack %d books as ZIP?"
+#~ msgstr[0] "Přebalit %d knihu jako ZIP?"
+#~ msgstr[1] "Přebalit %d knihy jako ZIP?"
+#~ msgstr[2] "Přebalit %d knih jako ZIP?"
+
+#~ msgid ""
+#~ "Each book is written again as a ZIP, with every file in it as it was: "
+#~ "pages already compressed are stored, the rest compressed. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP, named .cbz in place of .cbr, .cb7 "
+#~ "or .cbt, and .zip in place of any other extension. A ZIP is replaced "
+#~ "where that makes it smaller or faster to read."
+#~ msgstr ""
+#~ "Každá kniha se zapíše znovu jako ZIP, se všemi soubory, jak byly: již "
+#~ "komprimované stránky se uloží beze změny, zbytek se zkomprimuje. Kniha "
+#~ "RAR, 7z nebo tar se nahradí ZIPem s příponou .cbz místo .cbr, .cb7 "
+#~ "či .cbt a .zip místo jakékoli jiné přípony. ZIP se nahradí, pokud tím "
+#~ "vyjde menší nebo rychlejší ke čtení."
+
+#~ msgid "_Repack"
+#~ msgstr "_Přebalit"
+
+#, python-format
+#~ msgid "Make the pages of %d book smaller?"
+#~ msgid_plural "Make the pages of %d books smaller?"
+#~ msgstr[0] "Zmenšit stránky %d knihy?"
+#~ msgstr[1] "Zmenšit stránky %d knih?"
+#~ msgstr[2] "Zmenšit stránky %d knih?"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimized without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "Každá kniha se zapíše znovu: každá stránka PNG nebo GIF, která je tak "
+#~ "menší, jako bezeztrátové WebP a každá stránka JPEG bezeztrátově "
+#~ "optimalizovaná. Některé jiné čtečky komiksů stránky WebP zobrazit neumí."
+
+#~ msgid "Also make the pages smaller without loss"
+#~ msgstr "Také zmenšit stránky bez ztráty"
+
+#~ msgid "Also repack each book as a ZIP"
+#~ msgstr "Také každou knihu přebalit jako ZIP"
+
+#~ msgid "Shrinking pages"
+#~ msgstr "Zmenšování velkých stránek"
+
+#~ msgid "Repacking books as ZIP"
+#~ msgstr "Přebalování knih jako ZIP"
+
+#~ msgid "Making pages smaller"
+#~ msgstr "Zmenšování stránek"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s larger"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
+#~ msgstr[0] "%(count)d kniha přebalena jako ZIP, o %(size)s větší"
+#~ msgstr[1] "%(count)d knihy přebaleny jako ZIP, o %(size)s větší"
+#~ msgstr[2] "%(count)d knih přebaleno jako ZIP, o %(size)s větší"
+
+#, python-format
+#~ msgid "%(count)d book shrunk, %(size)s smaller"
+#~ msgid_plural "%(count)d books shrunk, %(size)s smaller"
+#~ msgstr[0] "%(count)d kniha zmenšena, o %(size)s menší"
+#~ msgstr[1] "%(count)d knihy zmenšeny, o %(size)s menší"
+#~ msgstr[2] "%(count)d knih zmenšeno, o %(size)s menší"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s smaller"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
+#~ msgstr[0] "%(count)d kniha přebalena jako ZIP, o %(size)s menší"
+#~ msgstr[1] "%(count)d knihy přebaleny jako ZIP, o %(size)s menší"
+#~ msgstr[2] "%(count)d knih přebaleno jako ZIP, o %(size)s menší"
+
+#, python-format
+#~ msgid "%(count)d book stored with WebP pages, %(size)s smaller"
+#~ msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
+#~ msgstr[0] "%(count)d kniha uložena se stránkami WebP, o %(size)s menší"
+#~ msgstr[1] "%(count)d knihy uloženy se stránkami WebP, o %(size)s menší"
+#~ msgstr[2] "%(count)d knih uloženo se stránkami WebP, o %(size)s menší"
+
 #~ msgctxt "Library covers menu"
 #~ msgid "_Watched folders…"
 #~ msgstr "_Sledované adresáře…"
@@ -4499,9 +4613,6 @@ msgstr "_Hledat nové knihy při prvním zobrazení knihovny"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Sledované adresáře…"
-
-#~ msgid "Free up space"
-#~ msgstr "Uvolnit místo"
 
 #~ msgid "Select books"
 #~ msgstr "Vybrat knihy"

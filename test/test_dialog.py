@@ -98,11 +98,12 @@ class DialogTest(MComixTest):
         self.dialog.stays_until_destroyed = True
         self.assertTrue(self.dialog.emit('close-request'))
         self.assertEqual([Response.DELETE_EVENT] * 2, self.answers)
-        from mcomix import save_progress, webp_dialog
+        from mcomix import save_progress, smaller_dialog, webp_dialog
         from mcomix.library import book_check_dialog, duplicates_dialog
         for over_a_thread in (book_check_dialog.BookCheckDialog,
                               duplicates_dialog.DuplicatesDialog,
                               save_progress._SaveProgressDialog,
+                              smaller_dialog.SmallerDialog,
                               webp_dialog._ProgressDialog):
             with self.subTest(over_a_thread.__name__):
                 self.assertTrue(over_a_thread.stays_until_destroyed)
@@ -358,7 +359,7 @@ class MessageDialogTest(MComixTest):
 
     def test_a_long_text_wraps_rather_than_widening_the_window(self):
         """A wrapping label asks for the width of its text on one line:
-        the question of "Repack as ZIP..." asked for 2115 pixels, and
+        the question of "Make books smaller..." asked for 2115 pixels, and
         the window took the whole width of the screen.  Twice the text
         now takes twice the lines, not twice the width, on either line."""
         sentence = 'Each book is written again with every page in it. '

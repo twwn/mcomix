@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 15:33+0100\n"
+"POT-Creation-Date: 2026-12-25 02:24+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Marcelo Góes <vanquirius@gentoo.org>\n"
 "Language-Team: \n"
@@ -65,10 +65,6 @@ msgstr "! Non foi posible analizar o ficheiro de favoritos %s"
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! Non foi posible gardar %(file)s en %(directory)s: %(error)s"
-
-#, python-format
-msgid "Could not save \"%(file)s\" to \"%(directory)s\""
-msgstr "Non foi posible gardar «%(file)s» en «%(directory)s»"
 
 #, python-format
 msgid "Replace existing bookmark on page %s?"
@@ -432,6 +428,10 @@ msgstr "Gardado como %s"
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Non foi posible gardar o arquivo %(archivefile)s: %(error)s"
+
+#, python-format
+msgid "Could not save \"%(file)s\" to \"%(directory)s\""
+msgstr "Non foi posible gardar «%(file)s» en «%(directory)s»"
 
 msgid "The open book keeps its changes."
 msgstr "O libro aberto conserva os seus cambios."
@@ -927,14 +927,8 @@ msgstr "Eliminar"
 msgid "Delete permanently"
 msgstr "Eliminar permanentemente"
 
-msgid "Make pages smaller without loss"
-msgstr "Optimizar as páxinas sen perda"
-
-msgid "Shrink oversized pages"
-msgstr "Reducir as páxinas demasiado grandes"
-
-msgid "Repack as ZIP"
-msgstr "Reempaquetar como ZIP"
+msgid "Free up space"
+msgstr "Liberar espazo"
 
 msgid "Undo"
 msgstr "Desfacer"
@@ -1479,11 +1473,11 @@ msgstr ""
 "Conservar os cartafoles baleiros e os comentarios ao reempaquetar como ZIP"
 
 msgid ""
-"\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
+"\"Repack as ZIP\" carries over from a ZIP or CBZ its folders that hold no "
 "file, its comment and the comments of its files. The folders and comments of "
 "other formats are not read."
 msgstr ""
-"«Reempaquetar como ZIP…» conserva dun ZIP ou CBZ os seus cartafoles que non "
+"«Reempaquetar como ZIP» conserva dun ZIP ou CBZ os seus cartafoles que non "
 "conteñen ningún ficheiro, o seu comentario e os comentarios dos seus "
 "ficheiros. Os cartafoles e os comentarios doutros formatos non se len."
 
@@ -1495,6 +1489,60 @@ msgstr "Preguntas resoltas dunha vez por todas"
 
 msgid "Ask _every prompt again"
 msgstr "Volver a _preguntar cada pregunta"
+
+msgid "Making books smaller"
+msgstr "Facendo os libros máis pequenos"
+
+msgid "Make pages smaller without loss"
+msgstr "Optimizar as páxinas sen perda"
+
+msgid ""
+"PNG and GIF pages become WebP, JPEG pages are optimized. Some other comic "
+"readers cannot show WebP."
+msgstr ""
+"As páxinas PNG e GIF pasan a WebP e as JPEG optimízanse. Algúns outros "
+"lectores de cómics non poden mostrar WebP."
+
+msgid "Repack as ZIP"
+msgstr "Reempaquetar como ZIP"
+
+msgid "Every book becomes a ZIP: a CBR, CB7 or CBT is replaced by a CBZ."
+msgstr ""
+"Cada libro pasa a ser un ZIP: un CBR, CB7 ou CBT substitúese por un CBZ."
+
+msgid "Also write books that have damaged files, leaving those files out"
+msgstr "Escribir tamén os libros con ficheiros danados, sen eses ficheiros"
+
+msgid "Page _height limit, in pixels:"
+msgstr "_Límite de altura da páxina, en píxeles:"
+
+msgid "WebP _quality:"
+msgstr "Calidade _WebP:"
+
+msgid "_Least saving to shrink a book, in percent:"
+msgstr "_Aforro mínimo para reducir un libro, en porcentaxe:"
+
+msgid "Make books smaller when they are added to the library"
+msgstr "Facer os libros máis pequenos ao engadilos á biblioteca"
+
+msgid ""
+"The options above, also set by \"Make books smaller…\", are used without "
+"asking on each archive new to the library. A book only moved to another "
+"folder is left as it is."
+msgstr ""
+"As opcións de arriba, que tamén se fixan con «Facer os libros máis "
+"pequenos…», aplícanse sen preguntar a cada arquivo novo na biblioteca. Un "
+"libro que só se moveu a outro cartafol déixase como está."
+
+msgid "Shrink the oversized pages of those books too"
+msgstr "Reducir tamén as páxinas demasiado grandes deses libros"
+
+msgid ""
+"Pages over a height limit lose detail. The original books go to the trash. A "
+"book with no trash is not shrunk."
+msgstr ""
+"As páxinas que superan un límite de altura perden detalle. Os libros "
+"orixinais van ao lixo. Un libro sen lixo non se reduce."
 
 msgid "Use smart scrolling"
 msgstr "Usar o desprazamento intelixente"
@@ -2374,31 +2422,39 @@ msgstr "Non se atopou ningunha versión de Python Imaging Library no sistema."
 msgid "Writing \"%s\""
 msgstr "Escribindo «%s»"
 
+msgid "Stop slideshow"
+msgstr "Deter a presentación"
+
+msgid "Start slideshow"
+msgstr "Iniciar a presentación"
+
+#, python-format
+msgid "Make %d book smaller?"
+msgid_plural "Make %d books smaller?"
+msgstr[0] "Facer máis pequeno %d libro?"
+msgstr[1] "Facer máis pequenos %d libros?"
+
+msgid "Shrink oversized pages"
+msgstr "Reducir as páxinas demasiado grandes"
+
 msgid ""
-"Each page taller than the limit is made as high as the limit and stored as a "
-"WebP at the quality set here. Such pages lose detail. A long strip, far "
-"higher than wide, is judged by its width alone. Each book written goes to "
-"the trash as it was, from where it can be put back."
+"Pages over a height limit lose detail. The original books go to the trash."
 msgstr ""
-"Cada páxina máis alta ca o límite faise tan alta coma o límite e gárdase "
-"como WebP coa calidade escollida aquí. Esas páxinas perden detalle. Unha "
-"tira longa, moito máis alta ca ancha, xúlgase só polo seu ancho. Cada libro "
-"escrito vai ao lixo tal como era, desde onde se pode recuperar."
-
-msgid "Page _height limit, in pixels:"
-msgstr "_Límite de altura da páxina, en píxeles:"
-
-msgid "WebP _quality:"
-msgstr "Calidade _WebP:"
-
-msgid "_Least saving to tick a book, in percent:"
-msgstr "_Aforro mínimo para marcar un libro, en porcentaxe:"
-
-msgid "Also make the other pages smaller without loss"
-msgstr "Reducir tamén as demais páxinas sen perda"
+"As páxinas que superan un límite de altura perden detalle. Os libros "
+"orixinais van ao lixo."
 
 msgid "_Find books"
 msgstr "_Buscar libros"
+
+msgid "_Make smaller"
+msgstr "_Reducir"
+
+#, python-format
+msgid "%d book cannot be written in its format, and stays as it is."
+msgid_plural ""
+"%d books cannot be written in their format, and stay as they are."
+msgstr[0] "%d libro non se pode escribir no seu formato e queda como está."
+msgstr[1] "%d libros non se poden escribir no seu formato e quedan como están."
 
 #, python-format
 msgid "There is no trash for %d of these books."
@@ -2437,9 +2493,6 @@ msgid ""
 msgstr ""
 "Reducilo aforra unha parte do libro menor que o mínimo fixado para marcalo."
 
-msgid "_Shrink"
-msgstr "_Reducir"
-
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
@@ -2448,6 +2501,12 @@ msgstr[0] ""
 "%(count)d libro ten páxinas por riba do límite, uns %(size)s que aforrar"
 msgstr[1] ""
 "%(count)d libros teñen páxinas por riba do límite, uns %(size)s que aforrar"
+
+#, python-format
+msgid "%d other book is written without shrinking its pages"
+msgid_plural "%d other books are written without shrinking their pages"
+msgstr[0] "%d libro máis escríbese sen reducir as súas páxinas"
+msgstr[1] "%d libros máis escríbense sen reducir as súas páxinas"
 
 #, python-format
 msgid "%d original will be deleted permanently"
@@ -2472,12 +2531,6 @@ msgstr ""
 
 msgid "_Delete originals permanently"
 msgstr "_Eliminar os orixinais permanentemente"
-
-msgid "Stop slideshow"
-msgstr "Deter a presentación"
-
-msgid "Start slideshow"
-msgstr "Iniciar a presentación"
 
 #. TRANSLATORS: The status bar's scale of a page that was stretched
 #. out of its proportions to match the other page's size, such as
@@ -2671,14 +2724,8 @@ msgstr "Gar_dar o xiro no ficheiro"
 msgid "Rename arc_hive…"
 msgstr "Renomear ar_quivo…"
 
-msgid "Make pages smaller _without loss…"
-msgstr "Optimi_zar as páxinas sen perda…"
-
-msgid "Shrin_k oversized pages…"
-msgstr "Reducir as páxinas demasiado _grandes…"
-
-msgid "Repack as _ZIP…"
-msgstr "Reempa_quetar como ZIP…"
+msgid "Free _up space…"
+msgstr "Liberar es_pazo…"
 
 msgid "_Delete page"
 msgstr "Elimi_nar páxina"
@@ -2828,9 +2875,6 @@ msgstr "E_xhibir"
 
 msgid "_Image"
 msgstr "I_maxe"
-
-msgid "Free _up space"
-msgstr "Liberar es_pazo"
 
 msgid "_Help"
 msgstr "Ax_uda"
@@ -3043,54 +3087,8 @@ msgstr "contén outros arquivos"
 msgid "no PNG, GIF or JPEG pages"
 msgstr "ningunha páxina PNG, GIF ou JPEG"
 
-#, python-format
-msgid "Repack %d book as a ZIP?"
-msgid_plural "Repack %d books as ZIP?"
-msgstr[0] "Reempaquetar %d libro como ZIP?"
-msgstr[1] "Reempaquetar %d libros como ZIP?"
-
-msgid ""
-"Each book is written again as a ZIP, with every file in it as it was: pages "
-"already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
-"replaced by the ZIP, named .cbz in place of .cbr, .cb7 or .cbt, and .zip in "
-"place of any other extension. A ZIP is replaced where that makes it smaller "
-"or faster to read."
-msgstr ""
-"Cada libro escríbese de novo como ZIP, con cada ficheiro tal como estaba: as "
-"páxinas xa comprimidas gárdanse tal cal e o resto comprímese. Un libro RAR, "
-"7z ou tar substitúese polo ZIP, con .cbz en lugar de .cbr, .cb7 ou .cbt, "
-"e .zip en lugar de calquera outra extensión. Un ZIP substitúese se así queda "
-"máis pequeno ou máis rápido de ler."
-
-msgid "_Repack"
-msgstr "_Reempaquetar"
-
-#, python-format
-msgid "Make the pages of %d book smaller?"
-msgid_plural "Make the pages of %d books smaller?"
-msgstr[0] "Reducir as páxinas de %d libro?"
-msgstr[1] "Reducir as páxinas de %d libros?"
-
-msgid ""
-"Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimized without loss. Some other comic "
-"readers cannot show WebP pages."
-msgstr ""
-"Cada libro escríbese de novo: cada páxina PNG ou GIF que así é máis pequena, "
-"como WebP sen perda, e cada páxina JPEG, optimizada sen perda. Algúns outros "
-"lectores de cómics non poden mostrar páxinas WebP."
-
-msgid "_Make smaller"
-msgstr "_Reducir"
-
-msgid "Also write books that have damaged files, leaving those files out"
-msgstr "Escribir tamén os libros con ficheiros danados, sen eses ficheiros"
-
-msgid "Also make the pages smaller without loss"
-msgstr "Reducir tamén as páxinas sen perda"
-
-msgid "Also repack each book as a ZIP"
-msgstr "Reempaquetar tamén cada libro como ZIP"
+msgid "shrinking its pages would save too little"
+msgstr "reducir as súas páxinas aforraría demasiado pouco"
 
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
@@ -3104,15 +3102,6 @@ msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] "Detido con %d libro aínda sen revisar"
 msgstr[1] "Detido con %d libros aínda sen revisar"
 
-msgid "Shrinking pages"
-msgstr "Reducindo as páxinas grandes"
-
-msgid "Repacking books as ZIP"
-msgstr "Reempaquetando libros como ZIP"
-
-msgid "Making pages smaller"
-msgstr "Reducindo as páxinas"
-
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -3124,28 +3113,16 @@ msgid "The disk is full."
 msgstr "O disco está cheo."
 
 #, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s larger"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
-msgstr[0] "%(count)d libro reempaquetado como ZIP, %(size)s máis grande"
-msgstr[1] "%(count)d libros reempaquetados como ZIP, %(size)s máis grandes"
+msgid "%(count)d book written again, %(size)s larger"
+msgid_plural "%(count)d books written again, %(size)s larger"
+msgstr[0] "%(count)d libro escrito de novo, %(size)s máis grande"
+msgstr[1] "%(count)d libros escritos de novo, %(size)s máis grandes"
 
 #, python-format
-msgid "%(count)d book shrunk, %(size)s smaller"
-msgid_plural "%(count)d books shrunk, %(size)s smaller"
-msgstr[0] "%(count)d libro reducido, %(size)s menos"
-msgstr[1] "%(count)d libros reducidos, %(size)s menos"
-
-#, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s smaller"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
-msgstr[0] "%(count)d libro reempaquetado como ZIP, %(size)s máis pequeno"
-msgstr[1] "%(count)d libros reempaquetados como ZIP, %(size)s máis pequenos"
-
-#, python-format
-msgid "%(count)d book stored with WebP pages, %(size)s smaller"
-msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
-msgstr[0] "%(count)d libro gardado con páxinas WebP, %(size)s máis pequeno"
-msgstr[1] "%(count)d libros gardados con páxinas WebP, %(size)s máis pequenos"
+msgid "%(count)d book written again, %(size)s smaller"
+msgid_plural "%(count)d books written again, %(size)s smaller"
+msgstr[0] "%(count)d libro escrito de novo, %(size)s máis pequeno"
+msgstr[1] "%(count)d libros escritos de novo, %(size)s máis pequenos"
 
 #, python-format
 msgid "%d book stored without its damaged files"
@@ -3335,6 +3312,9 @@ msgstr "_Retirar e mover ao lixo"
 
 msgid "Clean _up"
 msgstr "_Limpar"
+
+msgid "M_ake books smaller…"
+msgstr "_Facer os libros máis pequenos…"
 
 msgid "Find _duplicates"
 msgstr "Ac_har duplicados"
@@ -3861,6 +3841,138 @@ msgstr "_Incluír"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Buscar libros novos a primeira vez que se mostra a biblioteca"
 
+#~ msgid ""
+#~ "\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold "
+#~ "no file, its comment and the comments of its files. The folders and "
+#~ "comments of other formats are not read."
+#~ msgstr ""
+#~ "«Reempaquetar como ZIP…» conserva dun ZIP ou CBZ os seus cartafoles que "
+#~ "non conteñen ningún ficheiro, o seu comentario e os comentarios dos seus "
+#~ "ficheiros. Os cartafoles e os comentarios doutros formatos non se len."
+
+#~ msgid "Repack books as ZIP when they are added to the library"
+#~ msgstr "Reempaquetar os libros como ZIP ao engadilos á biblioteca"
+
+#~ msgid ""
+#~ "\"Repack as ZIP…\" runs without asking on each archive new to the "
+#~ "library, with the options its question would have ticked. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP. A book only moved to another folder is "
+#~ "left as it is."
+#~ msgstr ""
+#~ "«Reempaquetar como ZIP…» execútase sen preguntar con cada arquivo novo na "
+#~ "biblioteca, coas opcións que a súa pregunta tería marcadas. Un libro RAR, "
+#~ "7z ou tar substitúese polo ZIP. Un libro que só se moveu a outro cartafol "
+#~ "déixase como está."
+
+#~ msgid ""
+#~ "Each page taller than the limit is made as high as the limit and stored "
+#~ "as a WebP at the quality set here. Such pages lose detail. A long strip, "
+#~ "far higher than wide, is judged by its width alone. Each book written "
+#~ "goes to the trash as it was, from where it can be put back."
+#~ msgstr ""
+#~ "Cada páxina máis alta ca o límite faise tan alta coma o límite e gárdase "
+#~ "como WebP coa calidade escollida aquí. Esas páxinas perden detalle. Unha "
+#~ "tira longa, moito máis alta ca ancha, xúlgase só polo seu ancho. Cada "
+#~ "libro escrito vai ao lixo tal como era, desde onde se pode recuperar."
+
+#~ msgid "_Least saving to tick a book, in percent:"
+#~ msgstr "_Aforro mínimo para marcar un libro, en porcentaxe:"
+
+#~ msgid "Also make the other pages smaller without loss"
+#~ msgstr "Reducir tamén as demais páxinas sen perda"
+
+#~ msgid "_Shrink"
+#~ msgstr "_Reducir"
+
+#~ msgid "Make pages smaller _without loss…"
+#~ msgstr "Optimi_zar as páxinas sen perda…"
+
+#~ msgid "Shrin_k oversized pages…"
+#~ msgstr "Reducir as páxinas demasiado _grandes…"
+
+#~ msgid "Repack as _ZIP…"
+#~ msgstr "Reempa_quetar como ZIP…"
+
+#~ msgid "Free _up space"
+#~ msgstr "Liberar es_pazo"
+
+#, python-format
+#~ msgid "Repack %d book as a ZIP?"
+#~ msgid_plural "Repack %d books as ZIP?"
+#~ msgstr[0] "Reempaquetar %d libro como ZIP?"
+#~ msgstr[1] "Reempaquetar %d libros como ZIP?"
+
+#~ msgid ""
+#~ "Each book is written again as a ZIP, with every file in it as it was: "
+#~ "pages already compressed are stored, the rest compressed. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP, named .cbz in place of .cbr, .cb7 "
+#~ "or .cbt, and .zip in place of any other extension. A ZIP is replaced "
+#~ "where that makes it smaller or faster to read."
+#~ msgstr ""
+#~ "Cada libro escríbese de novo como ZIP, con cada ficheiro tal como estaba: "
+#~ "as páxinas xa comprimidas gárdanse tal cal e o resto comprímese. Un libro "
+#~ "RAR, 7z ou tar substitúese polo ZIP, con .cbz en lugar de .cbr, .cb7 "
+#~ "ou .cbt, e .zip en lugar de calquera outra extensión. Un ZIP substitúese "
+#~ "se así queda máis pequeno ou máis rápido de ler."
+
+#~ msgid "_Repack"
+#~ msgstr "_Reempaquetar"
+
+#, python-format
+#~ msgid "Make the pages of %d book smaller?"
+#~ msgid_plural "Make the pages of %d books smaller?"
+#~ msgstr[0] "Reducir as páxinas de %d libro?"
+#~ msgstr[1] "Reducir as páxinas de %d libros?"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimized without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "Cada libro escríbese de novo: cada páxina PNG ou GIF que así é máis "
+#~ "pequena, como WebP sen perda, e cada páxina JPEG, optimizada sen perda. "
+#~ "Algúns outros lectores de cómics non poden mostrar páxinas WebP."
+
+#~ msgid "Also make the pages smaller without loss"
+#~ msgstr "Reducir tamén as páxinas sen perda"
+
+#~ msgid "Also repack each book as a ZIP"
+#~ msgstr "Reempaquetar tamén cada libro como ZIP"
+
+#~ msgid "Shrinking pages"
+#~ msgstr "Reducindo as páxinas grandes"
+
+#~ msgid "Repacking books as ZIP"
+#~ msgstr "Reempaquetando libros como ZIP"
+
+#~ msgid "Making pages smaller"
+#~ msgstr "Reducindo as páxinas"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s larger"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
+#~ msgstr[0] "%(count)d libro reempaquetado como ZIP, %(size)s máis grande"
+#~ msgstr[1] "%(count)d libros reempaquetados como ZIP, %(size)s máis grandes"
+
+#, python-format
+#~ msgid "%(count)d book shrunk, %(size)s smaller"
+#~ msgid_plural "%(count)d books shrunk, %(size)s smaller"
+#~ msgstr[0] "%(count)d libro reducido, %(size)s menos"
+#~ msgstr[1] "%(count)d libros reducidos, %(size)s menos"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s smaller"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
+#~ msgstr[0] "%(count)d libro reempaquetado como ZIP, %(size)s máis pequeno"
+#~ msgstr[1] "%(count)d libros reempaquetados como ZIP, %(size)s máis pequenos"
+
+#, python-format
+#~ msgid "%(count)d book stored with WebP pages, %(size)s smaller"
+#~ msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
+#~ msgstr[0] "%(count)d libro gardado con páxinas WebP, %(size)s máis pequeno"
+#~ msgstr[1] ""
+#~ "%(count)d libros gardados con páxinas WebP, %(size)s máis pequenos"
+
 #~ msgctxt "Library covers menu"
 #~ msgid "_Watched folders…"
 #~ msgstr "Di_rectorios vixiados…"
@@ -3996,9 +4108,6 @@ msgstr "_Buscar libros novos a primeira vez que se mostra a biblioteca"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Directorios vixiados…"
-
-#~ msgid "Free up space"
-#~ msgstr "Liberar espazo"
 
 #~ msgid "Select books"
 #~ msgstr "Seleccionar libros"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 15:33+0100\n"
+"POT-Creation-Date: 2026-12-25 02:24+0100\n"
 "PO-Revision-Date: 2009-01-28 13:36+0800\n"
 "Last-Translator: Xie Yanbo <xieyanbo@gmail.com>\n"
 "Language-Team: Xie Yanbo <xieyanbo@gmail.com>\n"
@@ -75,10 +75,6 @@ msgstr "！ 无法解析书签文件 %s"
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! 无法将 %(file)s 保存到 %(directory)s：%(error)s"
-
-#, python-format
-msgid "Could not save \"%(file)s\" to \"%(directory)s\""
-msgstr "无法将 \"%(file)s\" 保存到 \"%(directory)s\""
 
 #, python-format
 msgid "Replace existing bookmark on page %s?"
@@ -432,6 +428,10 @@ msgstr "已另存为 %s"
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! 无法保存文件包 %(archivefile)s：%(error)s"
+
+#, python-format
+msgid "Could not save \"%(file)s\" to \"%(directory)s\""
+msgstr "无法将 \"%(file)s\" 保存到 \"%(directory)s\""
 
 msgid "The open book keeps its changes."
 msgstr "打开的书仍保留其更改。"
@@ -920,14 +920,8 @@ msgstr "删除"
 msgid "Delete permanently"
 msgstr "永久删除"
 
-msgid "Make pages smaller without loss"
-msgstr "无损缩小页面"
-
-msgid "Shrink oversized pages"
-msgstr "缩小过大的页面"
-
-msgid "Repack as ZIP"
-msgstr "重新打包为 ZIP"
+msgid "Free up space"
+msgstr "释放空间"
 
 msgid "Undo"
 msgstr "撤消"
@@ -1454,11 +1448,11 @@ msgid "Keep empty folders and comments when repacking as ZIP"
 msgstr "重新打包为 ZIP 时保留空文件夹和注释"
 
 msgid ""
-"\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
+"\"Repack as ZIP\" carries over from a ZIP or CBZ its folders that hold no "
 "file, its comment and the comments of its files. The folders and comments of "
 "other formats are not read."
 msgstr ""
-"\"重新打包为 ZIP…\"会从 ZIP 或 CBZ 中保留不含文件的文件夹、归档注释及其中文件"
+"\"重新打包为 ZIP\"会从 ZIP 或 CBZ 中保留不含文件的文件夹、归档注释及其中文件"
 "的注释。其他格式的文件夹和注释不会读取。"
 
 msgid "Comment file extensions:"
@@ -1469,6 +1463,58 @@ msgstr "已一劳永逸回答的提问"
 
 msgid "Ask _every prompt again"
 msgstr "全部改回每次都询问(_A)"
+
+msgid "Making books smaller"
+msgstr "正在缩小书籍"
+
+msgid "Make pages smaller without loss"
+msgstr "无损缩小页面"
+
+msgid ""
+"PNG and GIF pages become WebP, JPEG pages are optimized. Some other comic "
+"readers cannot show WebP."
+msgstr ""
+"PNG 和 GIF 页面转为 WebP，JPEG 页面会得到优化。有些其他漫画阅读器无法显示 "
+"WebP。"
+
+msgid "Repack as ZIP"
+msgstr "重新打包为 ZIP"
+
+msgid "Every book becomes a ZIP: a CBR, CB7 or CBT is replaced by a CBZ."
+msgstr "每本书都会变成 ZIP：CBR、CB7 或 CBT 会被 CBZ 取代。"
+
+msgid "Also write books that have damaged files, leaving those files out"
+msgstr "也写入含有损坏文件的书，去掉这些文件"
+
+msgid "Page _height limit, in pixels:"
+msgstr "页面高度上限（像素）(_H)："
+
+msgid "WebP _quality:"
+msgstr "WebP 质量(_Q)："
+
+msgid "_Least saving to shrink a book, in percent:"
+msgstr "缩小书籍所需的最低节省比例（百分比）(_L)："
+
+msgid "Make books smaller when they are added to the library"
+msgstr "书籍加入收藏库时缩小"
+
+msgid ""
+"The options above, also set by \"Make books smaller…\", are used without "
+"asking on each archive new to the library. A book only moved to another "
+"folder is left as it is."
+msgstr ""
+"以上选项也可由\"缩小书籍…\"设置，会不经询问应用于收藏库中的每个新压缩包。仅移"
+"动到其他文件夹的书保持原样。"
+
+msgid "Shrink the oversized pages of those books too"
+msgstr "同时缩小这些书籍中过大的页面"
+
+msgid ""
+"Pages over a height limit lose detail. The original books go to the trash. A "
+"book with no trash is not shrunk."
+msgstr ""
+"超过高度上限的页面会损失细节。原书会移到回收站。没有回收站可用的书籍不会缩"
+"小。"
 
 msgid "Use smart scrolling"
 msgstr "使用智能滚动"
@@ -2281,30 +2327,35 @@ msgstr "在您的系统上找不到任何版本的 Python Imaging Library。"
 msgid "Writing \"%s\""
 msgstr "正在写入“%s”"
 
+msgid "Stop slideshow"
+msgstr "停止幻灯片放映"
+
+msgid "Start slideshow"
+msgstr "开始幻灯片放映"
+
+#, python-format
+msgid "Make %d book smaller?"
+msgid_plural "Make %d books smaller?"
+msgstr[0] "要缩小 %d 本书吗？"
+
+msgid "Shrink oversized pages"
+msgstr "缩小过大的页面"
+
 msgid ""
-"Each page taller than the limit is made as high as the limit and stored as a "
-"WebP at the quality set here. Such pages lose detail. A long strip, far "
-"higher than wide, is judged by its width alone. Each book written goes to "
-"the trash as it was, from where it can be put back."
-msgstr ""
-"高于上限的每一页都会缩小到上限的高度，并以此处设置的质量保存为 WebP。这样的页"
-"面会丢失细节。远高于其宽度的长条漫画只按宽度判断。写入的每本书会以原样移到回"
-"收站，可以从那里恢复。"
-
-msgid "Page _height limit, in pixels:"
-msgstr "页面高度上限（像素）(_H)："
-
-msgid "WebP _quality:"
-msgstr "WebP 质量(_Q)："
-
-msgid "_Least saving to tick a book, in percent:"
-msgstr "勾选书籍所需的最低节省比例（百分比）(_L)："
-
-msgid "Also make the other pages smaller without loss"
-msgstr "同时无损缩小其他页面"
+"Pages over a height limit lose detail. The original books go to the trash."
+msgstr "超过高度上限的页面会损失细节。原书会移到回收站。"
 
 msgid "_Find books"
 msgstr "查找书籍(_F)"
+
+msgid "_Make smaller"
+msgstr "缩小(_S)"
+
+#, python-format
+msgid "%d book cannot be written in its format, and stays as it is."
+msgid_plural ""
+"%d books cannot be written in their format, and stay as they are."
+msgstr[0] "%d 本书无法以其格式写入，将保持原样。"
 
 #, python-format
 msgid "There is no trash for %d of these books."
@@ -2336,14 +2387,16 @@ msgid ""
 "to be ticked."
 msgstr "缩小它所节省的比例低于勾选书籍所设的最低值。"
 
-msgid "_Shrink"
-msgstr "缩小(_S)"
-
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
 "%(count)d books have pages over the limit, about %(size)s to save"
 msgstr[0] "%(count)d 本书有超过上限的页面，约可节省 %(size)s"
+
+#, python-format
+msgid "%d other book is written without shrinking its pages"
+msgid_plural "%d other books are written without shrinking their pages"
+msgstr[0] "另外 %d 本书写入时不缩小页面"
 
 #, python-format
 msgid "%d original will be deleted permanently"
@@ -2365,12 +2418,6 @@ msgstr ""
 
 msgid "_Delete originals permanently"
 msgstr "永久删除原书(_D)"
-
-msgid "Stop slideshow"
-msgstr "停止幻灯片放映"
-
-msgid "Start slideshow"
-msgstr "开始幻灯片放映"
 
 #. TRANSLATORS: The status bar's scale of a page that was stretched
 #. out of its proportions to match the other page's size, such as
@@ -2564,14 +2611,8 @@ msgstr "将旋转保存到文件(_S)"
 msgid "Rename arc_hive…"
 msgstr "重命名文件包(_I)…"
 
-msgid "Make pages smaller _without loss…"
-msgstr "无损缩小页面(_B)…"
-
-msgid "Shrin_k oversized pages…"
-msgstr "缩小过大的页面(_K)…"
-
-msgid "Repack as _ZIP…"
-msgstr "重新打包为 ZIP(_G)…"
+msgid "Free _up space…"
+msgstr "释放空间(_U)…"
 
 msgid "_Delete page"
 msgstr "删除页面(_D)"
@@ -2723,9 +2764,6 @@ msgstr "查看(_V)"
 
 msgid "_Image"
 msgstr "图像(_I)"
-
-msgid "Free _up space"
-msgstr "释放空间(_U)"
 
 msgid "_Help"
 msgstr "帮助(_H)"
@@ -2938,49 +2976,8 @@ msgstr "包含其他归档"
 msgid "no PNG, GIF or JPEG pages"
 msgstr "没有 PNG、GIF 或 JPEG 页面"
 
-#, python-format
-msgid "Repack %d book as a ZIP?"
-msgid_plural "Repack %d books as ZIP?"
-msgstr[0] "要将 %d 本书重新打包为 ZIP 吗？"
-
-msgid ""
-"Each book is written again as a ZIP, with every file in it as it was: pages "
-"already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
-"replaced by the ZIP, named .cbz in place of .cbr, .cb7 or .cbt, and .zip in "
-"place of any other extension. A ZIP is replaced where that makes it smaller "
-"or faster to read."
-msgstr ""
-"每本书都会重新写为 ZIP，其中每个文件保持原样：已压缩的页面直接存储，其余的压"
-"缩。RAR、7z 或 tar 格式的书会被 ZIP 取代，扩展名 .cbr、.cb7 或 .cbt 改"
-"为 .cbz，其他扩展名改为 .zip。ZIP 格式的书只有在变小或读取更快时才会被取代。"
-
-msgid "_Repack"
-msgstr "重新打包(_R)"
-
-#, python-format
-msgid "Make the pages of %d book smaller?"
-msgid_plural "Make the pages of %d books smaller?"
-msgstr[0] "是否缩小 %d 本书的页面？"
-
-msgid ""
-"Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimized without loss. Some other comic "
-"readers cannot show WebP pages."
-msgstr ""
-"每本书都会重新写入：更小的 PNG 或 GIF 页面存为无损 WebP，JPEG 页面无损优化。"
-"有些其他漫画阅读器无法显示 WebP 页面。"
-
-msgid "_Make smaller"
-msgstr "缩小(_S)"
-
-msgid "Also write books that have damaged files, leaving those files out"
-msgstr "也写入含有损坏文件的书，去掉这些文件"
-
-msgid "Also make the pages smaller without loss"
-msgstr "同时无损缩小页面"
-
-msgid "Also repack each book as a ZIP"
-msgstr "同时将每本书重新打包为 ZIP"
+msgid "shrinking its pages would save too little"
+msgstr "缩小其页面节省的空间太少"
 
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
@@ -2992,15 +2989,6 @@ msgid "Stopped with %d book not yet looked at"
 msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] "已停止，还有 %d 本书未查看"
 
-msgid "Shrinking pages"
-msgstr "正在缩小大页面"
-
-msgid "Repacking books as ZIP"
-msgstr "正在将书重新打包为 ZIP"
-
-msgid "Making pages smaller"
-msgstr "正在缩小页面"
-
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -3010,24 +2998,14 @@ msgid "The disk is full."
 msgstr "磁盘已满。"
 
 #, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s larger"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
-msgstr[0] "已将 %(count)d 本书重新打包为 ZIP，增大 %(size)s"
+msgid "%(count)d book written again, %(size)s larger"
+msgid_plural "%(count)d books written again, %(size)s larger"
+msgstr[0] "已重新写入 %(count)d 本书，增大 %(size)s"
 
 #, python-format
-msgid "%(count)d book shrunk, %(size)s smaller"
-msgid_plural "%(count)d books shrunk, %(size)s smaller"
-msgstr[0] "已缩小 %(count)d 本书，减小 %(size)s"
-
-#, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s smaller"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
-msgstr[0] "已将 %(count)d 本书重新打包为 ZIP，减小 %(size)s"
-
-#, python-format
-msgid "%(count)d book stored with WebP pages, %(size)s smaller"
-msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
-msgstr[0] "%(count)d 本书已存为 WebP 页面，减小了 %(size)s"
+msgid "%(count)d book written again, %(size)s smaller"
+msgid_plural "%(count)d books written again, %(size)s smaller"
+msgstr[0] "已重新写入 %(count)d 本书，减小 %(size)s"
 
 #, python-format
 msgid "%d book stored without its damaged files"
@@ -3209,6 +3187,9 @@ msgstr "删除并移动到回收站(_R)"
 
 msgid "Clean _up"
 msgstr "清除(_U)"
+
+msgid "M_ake books smaller…"
+msgstr "缩小书籍(_B)…"
 
 msgid "Find _duplicates"
 msgstr "查找重复(_F)"
@@ -3700,6 +3681,126 @@ msgstr "包含(_I)"
 msgid "_Look for new books when the library is first shown"
 msgstr "首次显示收藏库时查找新书(_L)"
 
+#~ msgid ""
+#~ "\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold "
+#~ "no file, its comment and the comments of its files. The folders and "
+#~ "comments of other formats are not read."
+#~ msgstr ""
+#~ "\"重新打包为 ZIP…\"会从 ZIP 或 CBZ 中保留不含文件的文件夹、归档注释及其中"
+#~ "文件的注释。其他格式的文件夹和注释不会读取。"
+
+#~ msgid "Repack books as ZIP when they are added to the library"
+#~ msgstr "书籍加入收藏库时重新打包为 ZIP"
+
+#~ msgid ""
+#~ "\"Repack as ZIP…\" runs without asking on each archive new to the "
+#~ "library, with the options its question would have ticked. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP. A book only moved to another folder is "
+#~ "left as it is."
+#~ msgstr ""
+#~ "对收藏库中每个新的归档，不经询问即运行\"重新打包为 ZIP…\"，并采用其询问窗"
+#~ "口中会勾选的选项。RAR、7z 或 tar 格式的书会被 ZIP 取代。仅移动到其他文件夹"
+#~ "的书保持原样。"
+
+#~ msgid ""
+#~ "Each page taller than the limit is made as high as the limit and stored "
+#~ "as a WebP at the quality set here. Such pages lose detail. A long strip, "
+#~ "far higher than wide, is judged by its width alone. Each book written "
+#~ "goes to the trash as it was, from where it can be put back."
+#~ msgstr ""
+#~ "高于上限的每一页都会缩小到上限的高度，并以此处设置的质量保存为 WebP。这样"
+#~ "的页面会丢失细节。远高于其宽度的长条漫画只按宽度判断。写入的每本书会以原样"
+#~ "移到回收站，可以从那里恢复。"
+
+#~ msgid "_Least saving to tick a book, in percent:"
+#~ msgstr "勾选书籍所需的最低节省比例（百分比）(_L)："
+
+#~ msgid "Also make the other pages smaller without loss"
+#~ msgstr "同时无损缩小其他页面"
+
+#~ msgid "_Shrink"
+#~ msgstr "缩小(_S)"
+
+#~ msgid "Make pages smaller _without loss…"
+#~ msgstr "无损缩小页面(_B)…"
+
+#~ msgid "Shrin_k oversized pages…"
+#~ msgstr "缩小过大的页面(_K)…"
+
+#~ msgid "Repack as _ZIP…"
+#~ msgstr "重新打包为 ZIP(_G)…"
+
+#~ msgid "Free _up space"
+#~ msgstr "释放空间(_U)"
+
+#, python-format
+#~ msgid "Repack %d book as a ZIP?"
+#~ msgid_plural "Repack %d books as ZIP?"
+#~ msgstr[0] "要将 %d 本书重新打包为 ZIP 吗？"
+
+#~ msgid ""
+#~ "Each book is written again as a ZIP, with every file in it as it was: "
+#~ "pages already compressed are stored, the rest compressed. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP, named .cbz in place of .cbr, .cb7 "
+#~ "or .cbt, and .zip in place of any other extension. A ZIP is replaced "
+#~ "where that makes it smaller or faster to read."
+#~ msgstr ""
+#~ "每本书都会重新写为 ZIP，其中每个文件保持原样：已压缩的页面直接存储，其余的"
+#~ "压缩。RAR、7z 或 tar 格式的书会被 ZIP 取代，扩展名 .cbr、.cb7 或 .cbt 改"
+#~ "为 .cbz，其他扩展名改为 .zip。ZIP 格式的书只有在变小或读取更快时才会被取"
+#~ "代。"
+
+#~ msgid "_Repack"
+#~ msgstr "重新打包(_R)"
+
+#, python-format
+#~ msgid "Make the pages of %d book smaller?"
+#~ msgid_plural "Make the pages of %d books smaller?"
+#~ msgstr[0] "是否缩小 %d 本书的页面？"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimized without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "每本书都会重新写入：更小的 PNG 或 GIF 页面存为无损 WebP，JPEG 页面无损优"
+#~ "化。有些其他漫画阅读器无法显示 WebP 页面。"
+
+#~ msgid "Also make the pages smaller without loss"
+#~ msgstr "同时无损缩小页面"
+
+#~ msgid "Also repack each book as a ZIP"
+#~ msgstr "同时将每本书重新打包为 ZIP"
+
+#~ msgid "Shrinking pages"
+#~ msgstr "正在缩小大页面"
+
+#~ msgid "Repacking books as ZIP"
+#~ msgstr "正在将书重新打包为 ZIP"
+
+#~ msgid "Making pages smaller"
+#~ msgstr "正在缩小页面"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s larger"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
+#~ msgstr[0] "已将 %(count)d 本书重新打包为 ZIP，增大 %(size)s"
+
+#, python-format
+#~ msgid "%(count)d book shrunk, %(size)s smaller"
+#~ msgid_plural "%(count)d books shrunk, %(size)s smaller"
+#~ msgstr[0] "已缩小 %(count)d 本书，减小 %(size)s"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s smaller"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
+#~ msgstr[0] "已将 %(count)d 本书重新打包为 ZIP，减小 %(size)s"
+
+#, python-format
+#~ msgid "%(count)d book stored with WebP pages, %(size)s smaller"
+#~ msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
+#~ msgstr[0] "%(count)d 本书已存为 WebP 页面，减小了 %(size)s"
+
 #~ msgctxt "Library covers menu"
 #~ msgid "_Watched folders…"
 #~ msgstr "监视的目录(_W)…"
@@ -3822,9 +3923,6 @@ msgstr "首次显示收藏库时查找新书(_L)"
 
 #~ msgid "Watched folders…"
 #~ msgstr "监视的目录…"
-
-#~ msgid "Free up space"
-#~ msgstr "释放空间"
 
 #~ msgid "Select books"
 #~ msgstr "选择书籍"

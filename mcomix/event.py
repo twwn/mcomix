@@ -405,19 +405,10 @@ class EventHandler:
                          ['<Shift>F2'],
                          self._window.file_actions.rename_book)
 
-        # No key until given one, as the File menu's other commands that
-        # write the whole book again have none.
-        manager.register('store_webp',
+        # No key until given one: it writes the whole book again.
+        manager.register('make_smaller',
                          [],
-                         self._window.file_actions.store_pages_as_webp)
-
-        manager.register('shrink_pages',
-                         [],
-                         self._window.file_actions.shrink_pages)
-
-        manager.register('repack_book',
-                         [],
-                         self._window.file_actions.repack_book)
+                         self._window.file_actions.make_smaller)
 
         manager.register('save_book',
                          ['<Control>S'],

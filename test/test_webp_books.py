@@ -314,42 +314,27 @@ class DamagedTest(_BookTest):
         return path
 
     def shrunk(self, path):
-        return webp_books.convert(path, self.stop, shrink=self.SHRINK)
+        return webp_books.convert(path, self.stop, shrink=self.SHRINK,
+                                  without_damaged=True)
 
     def test_a_book_with_a_damaged_page_is_left_as_it_was(self):
-        """Converted or repacked: the repack replaces a ZIP in place,
-        or removes the old archive once the ZIP takes its place."""
+        """Converted, repacked or shrunk: one tick asks about damaged
+        files, whatever is done to the book and whether or not the trash
+        takes it as it was."""
         path = self.damaged_book()
         with open(path, 'rb') as book:
             before = book.read()
-        for repack in (False, True):
-            with self.subTest(repack=repack), \
+        for options in ({}, {'repack': True}, {'shrink': self.SHRINK},
+                        {'shrink': self.SHRINK, 'repack': True},
+                        {'shrink': self.SHRINK, 'trash': False}):
+            with self.subTest(**options), \
                     self.assertRaises(webp_books.Skipped) as skipped:
-                webp_books.convert(path, self.stop, repack=repack)
+                webp_books.convert(path, self.stop, **options)
             self.assertTrue(skipped.exception.damaged)
         with open(path, 'rb') as book:
             self.assertEqual(before, book.read())
         self.assertEqual(['book.cbz'], os.listdir(self.directory))
-
-    def test_a_shrink_that_deletes_the_book_leaves_a_damaged_one(self):
-        """Nothing kept the damaged file then: asked for, or where the
-        trash refuses the book and it is to be deleted instead."""
-        path = self.damaged_book()
-        with open(path, 'rb') as book:
-            before = book.read()
-        for how, refuses in (
-                ({'trash': False}, False),
-                ({'refused': webp_books.Refused.DELETE}, True)):
-            with self.subTest(**how), \
-                    unittest.mock.patch.object(tools, 'trash_refuses',
-                                               return_value=refuses), \
-                    self.assertRaises(webp_books.Skipped) as skipped:
-                webp_books.convert(path, self.stop, shrink=self.SHRINK,
-                                   **how)
-            self.assertTrue(skipped.exception.damaged)
-            with open(path, 'rb') as book:
-                self.assertEqual(before, book.read())
-        self.assertEqual(['book.cbz'], os.listdir(self.directory))
+        self.assertFalse(os.path.exists(self.trash_dir), 'trashed')
 
     def test_asked_to_the_book_is_written_without_the_damaged_page(self):
         for repack in (False, True):
@@ -1104,6 +1089,20 @@ class RepackTest(_BookTest):
         self.assertEqual(['Flat.zip'], os.listdir(self.directory))
         with zipfile.ZipFile(converted.moved_to) as book:
             self.assertEqual(sorted(names), sorted(book.namelist()))
+
+    def test_a_rar_to_be_repacked_is_surveyed_without_rar(self):
+        """It was left out of the books to shrink as one MComix cannot
+        write, though the repack makes a ZIP of it."""
+        skip_unless_rar_reads(self)
+        path = os.path.join(self.directory, 'Flat.rar')
+        shutil.copy(get_testfile_path('archives', 'Flat.rar'), path)
+        shrink = Shrink(0, 80)  # Its page is a single pixel.
+        with unittest.mock.patch.object(archive_packer, 'rar_executable',
+                                        return_value=None):
+            with self.assertRaises(webp_books.Skipped):
+                webp_books.survey(path, shrink, self.stop)
+            self.assertGreater(
+                webp_books.survey(path, shrink, self.stop, True).pages, 0)
 
     def test_a_zip_is_replaced_where_it_comes_out_smaller(self):
         members = {'01.png': line_art_png(), 'notes.txt': self.TEXT}

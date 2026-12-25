@@ -18,6 +18,7 @@ from mcomix import constants
 from mcomix import file_dialogs
 from mcomix import image_tools
 from mcomix import osd
+from mcomix import smaller_dialog
 from mcomix import tools
 from mcomix import message_dialog
 from mcomix import keybindings
@@ -324,10 +325,12 @@ class _PreferencesDialog(Dialog):
         page.add_row(self._create_pref_check_button(
             _('Keep empty folders and comments when repacking as ZIP'),
             'repack keeps folders and comments',
-            _('"Repack as ZIP…" carries over from a ZIP or CBZ its folders that hold no file, its comment and the comments of its files. The folders and comments of other formats are not read.')))
+            _('"Repack as ZIP" carries over from a ZIP or CBZ its folders that hold no file, its comment and the comments of its files. The folders and comments of other formats are not read.')))
 
         page.add_row(Gtk.Label(label=_('Comment file extensions:')),
                      self._create_extensions_entry())
+
+        self._add_smaller_section(page)
 
         page.new_section(_('Prompts answered for good'))
 
@@ -346,6 +349,45 @@ class _PreferencesDialog(Dialog):
         page.add_row(self.ask_again_button)
 
         return page
+
+    def _add_smaller_section(
+            self, page: preferences_page._PreferencePage) -> None:
+        """The options "Make books smaller..." begins with
+        (mcomix.smaller_dialog), and whether they are used, without
+        asking, on the books added to the library."""
+        page.new_section(_('Making books smaller'))
+
+        for text, prefkey, tooltip in (
+                (_('Make pages smaller without loss'), 'smaller without loss',
+                 _('PNG and GIF pages become WebP, JPEG pages are optimized. Some other comic readers cannot show WebP.')),
+                (_('Repack as ZIP'), 'smaller as zip',
+                 _('Every book becomes a ZIP: a CBR, CB7 or CBT is replaced by a CBZ.')),
+                (_('Also write books that have damaged files, leaving those files out'),
+                 'write without damaged files', None)):
+            page.add_row(self._create_pref_check_button(
+                text, prefkey, tooltip))
+        for text, prefkey, lower, upper, step_incr in (
+                (_('Page _height limit, in pixels:'), 'shrink page height',
+                 smaller_dialog.LEAST_LIMIT, smaller_dialog.MOST_LIMIT, 100),
+                (_('WebP _quality:'), 'shrink page quality', 1, 100, 1),
+                (_('_Least saving to shrink a book, in percent:'),
+                 'shrink least share', 0, 99, 1)):
+            page.add_row(
+                Gtk.Label(label=widgets.without_mnemonic(text)),
+                self._create_pref_spinner(prefkey, 1, lower, upper, step_incr,
+                                          10 * step_incr, 0, None))
+
+        added = self._create_pref_check_button(
+            _('Make books smaller when they are added to the library'),
+            'added books smaller',
+            _('The options above, also set by "Make books smaller…", are used without asking on each archive new to the library. A book only moved to another folder is left as it is.'))
+        shrink = self._create_pref_check_button(
+            _('Shrink the oversized pages of those books too'),
+            'added books shrink',
+            _('Pages over a height limit lose detail. The original books go to the trash. A book with no trash is not shrunk.'))
+        page.add_row(added)
+        page.add_row(shrink)
+        _applies_while(added, 'active', added.get_active, shrink)
 
     def _init_navigation_tab(self) -> preferences_page._PreferencePage:
         # ----------------------------------------------------------------

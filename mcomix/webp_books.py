@@ -1,6 +1,6 @@
 """webp_books.py - Storing the PNG pages of books as lossless WebP.
 
-The library's "Make pages smaller without loss..." writes each book it is given
+"Make pages smaller without loss" writes each book it is given
 again, with every PNG page a lossless WebP where
 archive_packer.webp_instead() finds one smaller and the same pixel for
 pixel.  Everything else in the archive goes back as it was, under the
@@ -8,12 +8,12 @@ name it had, and a page made a WebP changes only its extension.  That
 is where it differs from a save, which numbers the pages anew and adds
 a ComicInfo.xml: here nothing changes that the reader did not ask for.
 
-"Shrink oversized pages..." writes books again the same way, with each
+"Shrink oversized pages" writes books again the same way, with each
 page over the limit shrunk (mcomix.page_shrink) instead, and moves the
 book as it was to the trash: that one loses detail.  survey() first
 tells which books it would change, and by how much.
 
-"Repack as ZIP..." writes each book again as a ZIP, every file in it
+"Repack as ZIP" writes each book again as a ZIP, every file in it
 as it was and with its date, stored where it is compressed already and
 deflated where that pays (archive_packer._ZipWriter); a RAR, 7z or tar
 is replaced by the ZIP, which takes its name but for the extension.
@@ -144,6 +144,15 @@ class Surveyed:
     size: int
     saved: int
 
+    @property
+    def share(self) -> float:
+        """The share of the archive's size shrinking would save."""
+        return self.saved / self.size if self.size else 0.0
+
+    def worth(self, least: int) -> bool:
+        """Whether that is anything, and at least <least> percent."""
+        return self.saved > 0 and self.share >= least / 100
+
 
 #: How many of a book's pages over the limit survey() shrinks to tell
 #: what shrinking all of them would save: the first, the last and one
@@ -199,16 +208,18 @@ def _opened(path: str, repack: bool = False
     return archive, archive_type, unwritable
 
 
-def survey(path: str, shrink: page_shrink.Shrink, stop: threading.Event
-           ) -> Surveyed:
+def survey(path: str, shrink: page_shrink.Shrink, stop: threading.Event,
+           repack: bool = False) -> Surveyed:
     """How many pages of the archive at <path> are over the limit of
     <shrink>, and roughly how much room shrinking them would save, told
     by shrinking a few of them (_SAMPLES).  Nothing is written.
+    <repack> says that the book is to be written as a ZIP, so one in a
+    format only another program writes is read too.
 
     For a thread of its own, as convert(), and raising what it raises
     but OSError for a write; Skipped too for a book with no page over
     the limit."""
-    archive, _archive_type, unwritable = _opened(path)
+    archive, _archive_type, unwritable = _opened(path, repack)
     directory = tempfile.mkdtemp(prefix='mcomix-shrink-survey.',
                                  dir=archive_packer.working_folder())
     book = os.path.join(directory, 'book')
@@ -289,13 +300,13 @@ def convert(path: str, stop: threading.Event,
 
     A book with a file that cannot be read, being damaged, is left
     alone (Skipped, damaged): the archive written over or removed would
-    take with it what can still be got out of the file.  A shrink whose
-    old archive goes to the trash, or a call with <without_damaged>,
-    leaves the file out instead, names it in what is answered, and
-    writes the rest of the book.  A shrink with <trash> false replaces
-    the book as it was in place instead of moving it to the trash, for
-    a disk that has no room left to keep both; <refused> says what
-    becomes of it where the trash takes no files from its folder.
+    take with it what can still be got out of the file.  A call with
+    <without_damaged> leaves the file out instead, names it in what is
+    answered, and writes the rest of the book.  A shrink with <trash>
+    false replaces the book as it was in place instead of moving it to
+    the trash, for a disk that has no room left to keep both; <refused>
+    says what becomes of it where the trash takes no files from its
+    folder.
 
     <lossless> has the pages made smaller without loss as well, those a
     shrink leaves among them, before a repack; left None, it is true
@@ -350,11 +361,12 @@ def convert(path: str, stop: threading.Event,
                 extras = _zip_extras(path, archive)
         finally:
             archive.close()
-        if left_out and replaced and not without_damaged:
+        if left_out and not without_damaged:
             # Written over, or removed once the ZIP takes its place, the
             # archive would take with it what could still be got out of
             # a damaged file.  A shrunk book's old archive goes to the
-            # trash, which keeps it, unless it is to be deleted.
+            # trash, but the trash is emptied, and the reader is asked
+            # one question for every step.
             # TRANSLATORS: Why a book was left as it was, as the others.
             raise Skipped(_('a file in it could not be read, and would be '
                             'lost'), damaged=True)

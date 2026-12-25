@@ -35,11 +35,10 @@ from mcomix import reading_directions
 from mcomix import portability
 from mcomix import rename_dialog
 from mcomix import save_progress
-from mcomix import shrink_dialog
+from mcomix import smaller_dialog
 from mcomix import thumbnail_tools
 from mcomix import tools
 from mcomix import webp_books
-from mcomix import webp_dialog
 from mcomix.archive import password as archive_password
 from mcomix.dialog import Response
 from mcomix.i18n import _
@@ -63,9 +62,9 @@ class _PagesState(NamedTuple):
     comments: tuple[tuple[str, str], ...]
 
 #: What a command that writes the open book again is given, as
-#: webp_dialog.offer() takes them: the book's path, what to call for
-#: each book written, what starts the work, and what to call once it
-#: has ended.
+#: smaller_dialog.SmallerDialog takes them: the book's path, what to
+#: call for each book written, what starts the work, and what to call
+#: once it has ended.
 _Begin = Callable[
     [str, Callable[[str, webp_books.Converted], None],
      Callable[[Callable[[], None]], None], Callable[[], None]], object]
@@ -1517,66 +1516,33 @@ class FileActions:
             return None
         return path
 
-    def can_store_pages_as_webp(self) -> bool:
-        """Whether "Make pages smaller without loss..." applies to the open book.
-
-        To an archive MComix can write back in its own format
-        (_rewritable_book()) that has a PNG, GIF or JPEG page.  What else
-        it leaves alone - a book of archives, one none of whose pages is
-        smaller - is found only by reading the book, and the summary
-        says so.
-        """
+    def can_make_smaller(self) -> bool:
+        """Whether "Free up space..." applies to the open book: to an
+        archive of files, in any format MComix reads, since a ZIP can be
+        made of it where its own format cannot be written.  Whether there
+        is anything to gain - a page that gets smaller, a ZIP not packed
+        this way already - is found only by reading the book, and the
+        summary says so."""
+        archive_type = self._window.filehandler.archive_type
         return self._rewritable_book() is not None \
-            and archive_packer.can_write(self._window.filehandler.archive_type) \
-            and any(archive_packer.may_shrink(page)
-                    for page in self._window.imagehandler.get_image_files())
+            and webp_books.can_repack(archive_type)
 
-    def can_shrink_pages(self) -> bool:
-        """Whether "Shrink oversized pages..." applies to the open book:
-        to an archive MComix can write back in its own format.  Which
-        pages are over the limit the window finds by reading it."""
-        return self._rewritable_book() is not None \
-            and archive_packer.can_write(self._window.filehandler.archive_type)
-
-    def can_repack_book(self) -> bool:
-        """Whether "Repack as ZIP..." applies to the open book: to an
-        archive of files, in any format MComix reads."""
-        return self._rewritable_book() is not None \
-            and webp_books.can_repack(self._window.filehandler.archive_type)
-
-    def store_pages_as_webp(self, *args: object) -> None:
-        """Offer to store the open book's PNG pages as WebP, as the
-        library does for the books selected there (mcomix.webp_dialog)."""
-        if self.can_store_pages_as_webp():
-            self._write_book_again(
-                lambda path, written, start, finished: webp_dialog.offer(
-                    self._window, [path], written, start=start,
-                    finished=finished, chain=True))
-
-    def repack_book(self, *args: object) -> None:
-        """Offer to write the open book again as a ZIP, as the library
-        does for the books selected there (mcomix.webp_dialog)."""
-        if self.can_repack_book():
-            self._write_book_again(
-                lambda path, written, start, finished: webp_dialog.offer(
-                    self._window, [path], written, start=start,
-                    finished=finished, repack=True, chain=True))
-
-    def shrink_pages(self, *args: object) -> None:
-        """Offer to shrink the open book's pages that are over a limit,
-        as the library does for the books selected there
-        (mcomix.shrink_dialog)."""
-        if self.can_shrink_pages():
+    def make_smaller(self, *args: object) -> None:
+        """Ask what is to be done to the open book to make it smaller, and
+        do it, as the library does for the books selected there
+        (mcomix.smaller_dialog)."""
+        if self.can_make_smaller():
+            archive_type = self._window.filehandler.archive_type
             self._write_book_again(
                 lambda path, written, start, finished:
-                    shrink_dialog.ShrinkDialog(
-                        self._window, [path], written, start=start,
-                        finished=finished))
+                    smaller_dialog.SmallerDialog(
+                        self._window, [path], [archive_type], written,
+                        start=start, finished=finished))
 
     def _write_book_again(self, begin: _Begin) -> None:
         """Have <begin> ask about writing the open book again and do it,
         given the book's path and the <written>, <start> and <finished>
-        webp_dialog.offer() takes.
+        smaller_dialog.SmallerDialog takes.
 
         The archive is written again, so the book is closed first, as for
         a move: changes not yet written are offered to be saved, and its

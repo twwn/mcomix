@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix-4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 15:33+0100\n"
+"POT-Creation-Date: 2026-12-25 02:24+0100\n"
 "PO-Revision-Date: 2008-12-13 21:23+0700\n"
 "Last-Translator: Andhika Padmawan <andhika.padmawan@gmail.com>\n"
 "Language-Team: Indonesia <id@li.org>\n"
@@ -74,10 +74,6 @@ msgstr "! Tidak dapat mengurai berkas bookmark %s"
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! Tidak dapat menyimpan %(file)s ke %(directory)s: %(error)s"
-
-#, python-format
-msgid "Could not save \"%(file)s\" to \"%(directory)s\""
-msgstr "Tidak dapat menyimpan \"%(file)s\" ke \"%(directory)s\""
 
 #, python-format
 msgid "Replace existing bookmark on page %s?"
@@ -490,6 +486,10 @@ msgstr "Disimpan sebagai %s"
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Tidak dapat menyimpan arsip %(archivefile)s: %(error)s"
+
+#, python-format
+msgid "Could not save \"%(file)s\" to \"%(directory)s\""
+msgstr "Tidak dapat menyimpan \"%(file)s\" ke \"%(directory)s\""
 
 msgid "The open book keeps its changes."
 msgstr "Buku yang terbuka tetap menyimpan perubahannya."
@@ -1088,14 +1088,8 @@ msgstr "Hapus"
 msgid "Delete permanently"
 msgstr "Hapus permanen"
 
-msgid "Make pages smaller without loss"
-msgstr "Perkecil halaman tanpa kehilangan"
-
-msgid "Shrink oversized pages"
-msgstr "Perkecil halaman yang terlalu besar"
-
-msgid "Repack as ZIP"
-msgstr "Kemas ulang sebagai ZIP"
+msgid "Free up space"
+msgstr "Kosongkan ruang"
 
 msgid "Undo"
 msgstr "Tak jadi"
@@ -1709,11 +1703,11 @@ msgid "Keep empty folders and comments when repacking as ZIP"
 msgstr "Pertahankan folder kosong dan komentar saat mengemas ulang sebagai ZIP"
 
 msgid ""
-"\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
+"\"Repack as ZIP\" carries over from a ZIP or CBZ its folders that hold no "
 "file, its comment and the comments of its files. The folders and comments of "
 "other formats are not read."
 msgstr ""
-"\"Kemas ulang sebagai ZIP…\" membawa dari ZIP atau CBZ folder-foldernya yang "
+"\"Kemas ulang sebagai ZIP\" membawa dari ZIP atau CBZ folder-foldernya yang "
 "tidak berisi berkas, komentarnya, dan komentar berkas-berkasnya. Folder dan "
 "komentar format lain tidak dibaca."
 
@@ -1725,6 +1719,61 @@ msgstr "Pertanyaan yang sudah dijawab untuk seterusnya"
 
 msgid "Ask _every prompt again"
 msgstr "Tanya _lagi setiap pertanyaan"
+
+msgid "Making books smaller"
+msgstr "Memperkecil buku"
+
+msgid "Make pages smaller without loss"
+msgstr "Perkecil halaman tanpa kehilangan"
+
+msgid ""
+"PNG and GIF pages become WebP, JPEG pages are optimized. Some other comic "
+"readers cannot show WebP."
+msgstr ""
+"Halaman PNG dan GIF menjadi WebP, halaman JPEG dioptimalkan. Beberapa "
+"pembaca komik lain tidak dapat menampilkan WebP."
+
+msgid "Repack as ZIP"
+msgstr "Kemas ulang sebagai ZIP"
+
+msgid "Every book becomes a ZIP: a CBR, CB7 or CBT is replaced by a CBZ."
+msgstr "Setiap buku menjadi ZIP: CBR, CB7, atau CBT diganti dengan CBZ."
+
+msgid "Also write books that have damaged files, leaving those files out"
+msgstr "Tulis juga buku yang berisi berkas rusak, tanpa berkas itu"
+
+msgid "Page _height limit, in pixels:"
+msgstr "Batas tinggi _halaman, dalam piksel:"
+
+#
+# File: src/preferences.py, line: 143
+msgid "WebP _quality:"
+msgstr "_Kualitas WebP:"
+
+msgid "_Least saving to shrink a book, in percent:"
+msgstr "Penghematan _minimum untuk memperkecil buku, dalam persen:"
+
+msgid "Make books smaller when they are added to the library"
+msgstr "Perkecil buku saat ditambahkan ke perpustakaan"
+
+msgid ""
+"The options above, also set by \"Make books smaller…\", are used without "
+"asking on each archive new to the library. A book only moved to another "
+"folder is left as it is."
+msgstr ""
+"Opsi di atas, yang juga diatur oleh \"Perkecil buku…\", dipakai tanpa "
+"bertanya untuk setiap arsip yang baru di perpustakaan. Buku yang hanya "
+"dipindahkan ke folder lain dibiarkan apa adanya."
+
+msgid "Shrink the oversized pages of those books too"
+msgstr "Perkecil juga halaman yang terlalu besar dari buku itu"
+
+msgid ""
+"Pages over a height limit lose detail. The original books go to the trash. A "
+"book with no trash is not shrunk."
+msgstr ""
+"Halaman di atas batas tinggi kehilangan detail. Buku aslinya masuk ke tong "
+"sampah. Buku tanpa tong sampah tidak diperkecil."
 
 #
 # File: src/preferences.py, line: 169
@@ -2646,36 +2695,44 @@ msgstr "Tidak ditemukan versi Python Imaging Library apa pun pada sistem Anda."
 msgid "Writing \"%s\""
 msgstr "Menulis \"%s\""
 
-msgid ""
-"Each page taller than the limit is made as high as the limit and stored as a "
-"WebP at the quality set here. Such pages lose detail. A long strip, far "
-"higher than wide, is judged by its width alone. Each book written goes to "
-"the trash as it was, from where it can be put back."
-msgstr ""
-"Setiap halaman yang lebih tinggi dari batas dibuat setinggi batas dan "
-"disimpan sebagai WebP dengan kualitas yang diatur di sini. Halaman seperti "
-"itu kehilangan detail. Strip panjang, yang jauh lebih tinggi daripada "
-"lebarnya, dinilai dari lebarnya saja. Setiap buku yang ditulis dipindahkan "
-"ke Tong Sampah seperti semula, dan dapat dipulihkan dari sana."
-
-msgid "Page _height limit, in pixels:"
-msgstr "Batas tinggi _halaman, dalam piksel:"
+#
+# File: src/preferences.py, line: 279
+msgid "Stop slideshow"
+msgstr "Hentikan presentasi"
 
 #
-# File: src/preferences.py, line: 143
-msgid "WebP _quality:"
-msgstr "_Kualitas WebP:"
+# File: src/preferences.py, line: 279
+msgid "Start slideshow"
+msgstr "Mulai presentasi"
 
-msgid "_Least saving to tick a book, in percent:"
-msgstr "Penghematan _minimum untuk mencentang buku, dalam persen:"
+#, python-format
+msgid "Make %d book smaller?"
+msgid_plural "Make %d books smaller?"
+msgstr[0] "Perkecil %d buku?"
 
-msgid "Also make the other pages smaller without loss"
-msgstr "Juga perkecil halaman lainnya tanpa kehilangan"
+msgid "Shrink oversized pages"
+msgstr "Perkecil halaman yang terlalu besar"
+
+msgid ""
+"Pages over a height limit lose detail. The original books go to the trash."
+msgstr ""
+"Halaman di atas batas tinggi kehilangan detail. Buku aslinya masuk ke tong "
+"sampah."
 
 #
 # File: src/library.py, line: 910
 msgid "_Find books"
 msgstr "_Cari buku"
+
+msgid "_Make smaller"
+msgstr "_Perkecil"
+
+#, python-format
+msgid "%d book cannot be written in its format, and stays as it is."
+msgid_plural ""
+"%d books cannot be written in their format, and stay as they are."
+msgstr[0] ""
+"%d buku tidak dapat ditulis dalam formatnya dan tetap seperti semula."
 
 #, python-format
 msgid "There is no trash for %d of these books."
@@ -2711,15 +2768,17 @@ msgstr ""
 "Memperkecilnya menghemat bagian buku yang lebih kecil daripada minimum yang "
 "ditetapkan agar buku dicentang."
 
-msgid "_Shrink"
-msgstr "_Perkecil"
-
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
 "%(count)d books have pages over the limit, about %(size)s to save"
 msgstr[0] ""
 "%(count)d buku memiliki halaman di atas batas, sekitar %(size)s dapat dihemat"
+
+#, python-format
+msgid "%d other book is written without shrinking its pages"
+msgid_plural "%d other books are written without shrinking their pages"
+msgstr[0] "%d buku lain ditulis tanpa memperkecil halamannya"
 
 #, python-format
 msgid "%d original will be deleted permanently"
@@ -2743,16 +2802,6 @@ msgstr ""
 
 msgid "_Delete originals permanently"
 msgstr "_Hapus Aslinya Secara Permanen"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Stop slideshow"
-msgstr "Hentikan presentasi"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Start slideshow"
-msgstr "Mulai presentasi"
 
 #. TRANSLATORS: The status bar's scale of a page that was stretched
 #. out of its proportions to match the other page's size, such as
@@ -3007,14 +3056,8 @@ msgstr "_Jadikan rotasi permanen di berkas"
 msgid "Rename arc_hive…"
 msgstr "Ganti nama _file arsip…"
 
-msgid "Make pages smaller _without loss…"
-msgstr "Perke_cil halaman tanpa kehilangan…"
-
-msgid "Shrin_k oversized pages…"
-msgstr "Perkecil halaman _yang terlalu besar…"
-
-msgid "Repack as _ZIP…"
-msgstr "Kemas ulang sebagai _ZIP…"
+msgid "Free _up space…"
+msgstr "K_osongkan ruang…"
 
 msgid "_Delete page"
 msgstr "Hapus _halaman"
@@ -3192,9 +3235,6 @@ msgstr "_Tampilan"
 
 msgid "_Image"
 msgstr "_Gambar"
-
-msgid "Free _up space"
-msgstr "K_osongkan ruang"
 
 #
 # File: src/ui.py, line: 70
@@ -3445,53 +3485,8 @@ msgstr "berisi arsip lain"
 msgid "no PNG, GIF or JPEG pages"
 msgstr "tidak ada halaman PNG, GIF, atau JPEG"
 
-#, python-format
-msgid "Repack %d book as a ZIP?"
-msgid_plural "Repack %d books as ZIP?"
-msgstr[0] "Kemas ulang %d buku sebagai ZIP?"
-
-msgid ""
-"Each book is written again as a ZIP, with every file in it as it was: pages "
-"already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
-"replaced by the ZIP, named .cbz in place of .cbr, .cb7 or .cbt, and .zip in "
-"place of any other extension. A ZIP is replaced where that makes it smaller "
-"or faster to read."
-msgstr ""
-"Setiap buku ditulis ulang sebagai ZIP, dengan setiap berkas di dalamnya "
-"seperti semula: halaman yang sudah terkompresi disimpan apa adanya, sisanya "
-"dikompresi. Buku RAR, 7z, atau tar diganti dengan ZIP, dengan .cbz sebagai "
-"ganti .cbr, .cb7, atau .cbt, dan .zip sebagai ganti ekstensi lain. ZIP "
-"diganti bila hasilnya lebih kecil atau lebih cepat dibaca."
-
-msgid "_Repack"
-msgstr "_Kemas Ulang"
-
-#, python-format
-msgid "Make the pages of %d book smaller?"
-msgid_plural "Make the pages of %d books smaller?"
-msgstr[0] "Perkecil halaman dari %d buku?"
-
-msgid ""
-"Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimized without loss. Some other comic "
-"readers cannot show WebP pages."
-msgstr ""
-"Setiap buku ditulis ulang: setiap halaman PNG atau GIF yang dengan begitu "
-"lebih kecil sebagai WebP lossless, dan setiap halaman JPEG dioptimalkan "
-"tanpa kehilangan. Beberapa pembaca komik lain tidak dapat menampilkan "
-"halaman WebP."
-
-msgid "_Make smaller"
-msgstr "_Perkecil"
-
-msgid "Also write books that have damaged files, leaving those files out"
-msgstr "Tulis juga buku yang berisi berkas rusak, tanpa berkas itu"
-
-msgid "Also make the pages smaller without loss"
-msgstr "Juga perkecil halaman tanpa kehilangan"
-
-msgid "Also repack each book as a ZIP"
-msgstr "Juga kemas ulang setiap buku sebagai ZIP"
+msgid "shrinking its pages would save too little"
+msgstr "memperkecil halamannya hanya menghemat terlalu sedikit"
 
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
@@ -3502,15 +3497,6 @@ msgstr[0] "%(count)d buku dibiarkan seperti semula: %(reason)s"
 msgid "Stopped with %d book not yet looked at"
 msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] "Dihentikan dengan %d buku belum diperiksa"
-
-msgid "Shrinking pages"
-msgstr "Memperkecil halaman besar"
-
-msgid "Repacking books as ZIP"
-msgstr "Mengemas ulang buku sebagai ZIP"
-
-msgid "Making pages smaller"
-msgstr "Memperkecil halaman"
 
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
@@ -3523,24 +3509,14 @@ msgid "The disk is full."
 msgstr "Disk penuh."
 
 #, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s larger"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
-msgstr[0] "%(count)d buku dikemas ulang sebagai ZIP, %(size)s lebih besar"
+msgid "%(count)d book written again, %(size)s larger"
+msgid_plural "%(count)d books written again, %(size)s larger"
+msgstr[0] "%(count)d buku ditulis ulang, %(size)s lebih besar"
 
 #, python-format
-msgid "%(count)d book shrunk, %(size)s smaller"
-msgid_plural "%(count)d books shrunk, %(size)s smaller"
-msgstr[0] "%(count)d buku diperkecil, %(size)s lebih kecil"
-
-#, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s smaller"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
-msgstr[0] "%(count)d buku dikemas ulang sebagai ZIP, %(size)s lebih kecil"
-
-#, python-format
-msgid "%(count)d book stored with WebP pages, %(size)s smaller"
-msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
-msgstr[0] "%(count)d buku disimpan dengan halaman WebP, %(size)s lebih kecil"
+msgid "%(count)d book written again, %(size)s smaller"
+msgid_plural "%(count)d books written again, %(size)s smaller"
+msgstr[0] "%(count)d buku ditulis ulang, %(size)s lebih kecil"
 
 #, python-format
 msgid "%d book stored without its damaged files"
@@ -3738,6 +3714,9 @@ msgstr "_Hapus dan pindahkan ke Tong Sampah"
 
 msgid "Clean _up"
 msgstr "B_ersihkan"
+
+msgid "M_ake books smaller…"
+msgstr "_Perkecil buku…"
 
 msgid "Find _duplicates"
 msgstr "Te_mukan duplikat"
@@ -4277,6 +4256,135 @@ msgstr "_Sertakan"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
 
+#~ msgid ""
+#~ "\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold "
+#~ "no file, its comment and the comments of its files. The folders and "
+#~ "comments of other formats are not read."
+#~ msgstr ""
+#~ "\"Kemas ulang sebagai ZIP…\" membawa dari ZIP atau CBZ folder-foldernya "
+#~ "yang tidak berisi berkas, komentarnya, dan komentar berkas-berkasnya. "
+#~ "Folder dan komentar format lain tidak dibaca."
+
+#~ msgid "Repack books as ZIP when they are added to the library"
+#~ msgstr "Kemas ulang buku sebagai ZIP saat ditambahkan ke perpustakaan"
+
+#~ msgid ""
+#~ "\"Repack as ZIP…\" runs without asking on each archive new to the "
+#~ "library, with the options its question would have ticked. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP. A book only moved to another folder is "
+#~ "left as it is."
+#~ msgstr ""
+#~ "\"Kemas ulang sebagai ZIP…\" berjalan tanpa bertanya untuk setiap arsip "
+#~ "yang baru di perpustakaan, dengan opsi yang akan tercentang dalam "
+#~ "pertanyaannya. Buku RAR, 7z, atau tar diganti dengan ZIP. Buku yang hanya "
+#~ "dipindahkan ke folder lain dibiarkan apa adanya."
+
+#~ msgid ""
+#~ "Each page taller than the limit is made as high as the limit and stored "
+#~ "as a WebP at the quality set here. Such pages lose detail. A long strip, "
+#~ "far higher than wide, is judged by its width alone. Each book written "
+#~ "goes to the trash as it was, from where it can be put back."
+#~ msgstr ""
+#~ "Setiap halaman yang lebih tinggi dari batas dibuat setinggi batas dan "
+#~ "disimpan sebagai WebP dengan kualitas yang diatur di sini. Halaman "
+#~ "seperti itu kehilangan detail. Strip panjang, yang jauh lebih tinggi "
+#~ "daripada lebarnya, dinilai dari lebarnya saja. Setiap buku yang ditulis "
+#~ "dipindahkan ke Tong Sampah seperti semula, dan dapat dipulihkan dari sana."
+
+#~ msgid "_Least saving to tick a book, in percent:"
+#~ msgstr "Penghematan _minimum untuk mencentang buku, dalam persen:"
+
+#~ msgid "Also make the other pages smaller without loss"
+#~ msgstr "Juga perkecil halaman lainnya tanpa kehilangan"
+
+#~ msgid "_Shrink"
+#~ msgstr "_Perkecil"
+
+#~ msgid "Make pages smaller _without loss…"
+#~ msgstr "Perke_cil halaman tanpa kehilangan…"
+
+#~ msgid "Shrin_k oversized pages…"
+#~ msgstr "Perkecil halaman _yang terlalu besar…"
+
+#~ msgid "Repack as _ZIP…"
+#~ msgstr "Kemas ulang sebagai _ZIP…"
+
+#~ msgid "Free _up space"
+#~ msgstr "K_osongkan ruang"
+
+#, python-format
+#~ msgid "Repack %d book as a ZIP?"
+#~ msgid_plural "Repack %d books as ZIP?"
+#~ msgstr[0] "Kemas ulang %d buku sebagai ZIP?"
+
+#~ msgid ""
+#~ "Each book is written again as a ZIP, with every file in it as it was: "
+#~ "pages already compressed are stored, the rest compressed. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP, named .cbz in place of .cbr, .cb7 "
+#~ "or .cbt, and .zip in place of any other extension. A ZIP is replaced "
+#~ "where that makes it smaller or faster to read."
+#~ msgstr ""
+#~ "Setiap buku ditulis ulang sebagai ZIP, dengan setiap berkas di dalamnya "
+#~ "seperti semula: halaman yang sudah terkompresi disimpan apa adanya, "
+#~ "sisanya dikompresi. Buku RAR, 7z, atau tar diganti dengan ZIP, "
+#~ "dengan .cbz sebagai ganti .cbr, .cb7, atau .cbt, dan .zip sebagai ganti "
+#~ "ekstensi lain. ZIP diganti bila hasilnya lebih kecil atau lebih cepat "
+#~ "dibaca."
+
+#~ msgid "_Repack"
+#~ msgstr "_Kemas Ulang"
+
+#, python-format
+#~ msgid "Make the pages of %d book smaller?"
+#~ msgid_plural "Make the pages of %d books smaller?"
+#~ msgstr[0] "Perkecil halaman dari %d buku?"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimized without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "Setiap buku ditulis ulang: setiap halaman PNG atau GIF yang dengan begitu "
+#~ "lebih kecil sebagai WebP lossless, dan setiap halaman JPEG dioptimalkan "
+#~ "tanpa kehilangan. Beberapa pembaca komik lain tidak dapat menampilkan "
+#~ "halaman WebP."
+
+#~ msgid "Also make the pages smaller without loss"
+#~ msgstr "Juga perkecil halaman tanpa kehilangan"
+
+#~ msgid "Also repack each book as a ZIP"
+#~ msgstr "Juga kemas ulang setiap buku sebagai ZIP"
+
+#~ msgid "Shrinking pages"
+#~ msgstr "Memperkecil halaman besar"
+
+#~ msgid "Repacking books as ZIP"
+#~ msgstr "Mengemas ulang buku sebagai ZIP"
+
+#~ msgid "Making pages smaller"
+#~ msgstr "Memperkecil halaman"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s larger"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
+#~ msgstr[0] "%(count)d buku dikemas ulang sebagai ZIP, %(size)s lebih besar"
+
+#, python-format
+#~ msgid "%(count)d book shrunk, %(size)s smaller"
+#~ msgid_plural "%(count)d books shrunk, %(size)s smaller"
+#~ msgstr[0] "%(count)d buku diperkecil, %(size)s lebih kecil"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s smaller"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
+#~ msgstr[0] "%(count)d buku dikemas ulang sebagai ZIP, %(size)s lebih kecil"
+
+#, python-format
+#~ msgid "%(count)d book stored with WebP pages, %(size)s smaller"
+#~ msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
+#~ msgstr[0] ""
+#~ "%(count)d buku disimpan dengan halaman WebP, %(size)s lebih kecil"
+
 #~ msgctxt "Library covers menu"
 #~ msgid "_Watched folders…"
 #~ msgstr "Dir_ektori yang dipantau…"
@@ -4440,9 +4548,6 @@ msgstr "_Cari buku baru saat perpustakaan pertama kali ditampilkan"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Direktori yang dipantau…"
-
-#~ msgid "Free up space"
-#~ msgstr "Kosongkan ruang"
 
 #~ msgid "Select books"
 #~ msgstr "Pilih buku"

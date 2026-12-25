@@ -554,26 +554,22 @@ class LibraryViewTest(_ViewWindowTest):
         self.assertTrue(thumbnails.get_sensitive())
 
     def test_free_up_space_is_left_out_over_it(self):
-        """docs/library.md called "Free up space" greyed over the
-        library with the rest of what acts on the book out of sight;
-        the File menu leaves it out while it is disabled, as for a book
-        none of its commands applies to, since its entries leave
-        themselves out the same way and it would open empty."""
+        """With the rest of what acts on the book out of sight; the File
+        menu leaves it out while it is disabled, as for a book it does
+        not apply to."""
         self._window()
-        free_space = self.window.actiongroup.get_action('menu_free_space')
+        smaller = self.window.actiongroup.get_action('make_smaller')
         self.window.filehandler.open_file(self.books[0])
         self.assertTrue(wait_for(lambda: self.window.filehandler.file_loaded))
-        self.assertTrue(free_space.get_sensitive())
+        self.assertTrue(smaller.get_sensitive())
         self.window.show_library()
         pump()
         self.assertTrue(self._shown())
-        self.assertFalse(free_space.get_sensitive())
-        for name in ('menu_free_space', 'store_webp', 'shrink_pages',
-                     'repack_book'):
-            self.assertIn(name, ui.MainUI._HIDDEN_WHILE_DISABLED)
+        self.assertFalse(smaller.get_sensitive())
+        self.assertIn('make_smaller', ui.MainUI._HIDDEN_WHILE_DISABLED)
         self.window.leave_library()
         pump()
-        self.assertTrue(free_space.get_sensitive())
+        self.assertTrue(smaller.get_sensitive())
 
     def test_the_collection_list_button_shows_the_key_that_toggles_it(self):
         self._window()

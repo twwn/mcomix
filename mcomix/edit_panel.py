@@ -97,7 +97,7 @@ class EditPanel(page_panel.PagePanel):
 
     greys = page_panel.COVERED_GREYS | frozenset((
         'zoom_in', 'zoom_out', 'zoom_original', 'rename_book',
-        'store_webp', 'shrink_pages', 'repack_book', 'menu_free_space'))
+        'make_smaller'))
 
     #: The key actions that do nothing while the editor has the pages'
     #: place: those of the greyed entries, and the keys that turn and

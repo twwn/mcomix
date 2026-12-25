@@ -22,9 +22,12 @@ from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
 from .test_library_view import press_over_library
 from . import (FolderDialogStub, MComixTest, NORMAL_ZIP, children,
-               descendants, file_dialog_standing,
+               damage_member, descendants, drawn_page, encoded,
+               file_dialog_standing,
                get_testfile_path, library_refusing_writes, line_art_png,
                mounted_at, pixel, prompts_over, pump, solid_pixbuf, visible_prompts, wait_for, wait_frames)
+
+from PIL import Image
 
 from mcomix import archive_packer
 from mcomix import archive_tools
@@ -39,8 +42,11 @@ from mcomix import last_read_page
 from mcomix import openwith
 from mcomix import page_marks
 from mcomix import page_rotations
+from mcomix import page_shrink
 from mcomix import reading_directions
+from mcomix import smaller_dialog
 from mcomix import thumbnail_list
+from mcomix import tools
 from mcomix import webp_books
 from mcomix import widgets
 from mcomix.dialog import Response
@@ -56,6 +62,16 @@ from mcomix.library import view as library_view
 from mcomix.library import watchlist
 from mcomix import webp_dialog
 from mcomix.preferences import prefs
+
+
+def _write_tar(path, members, mode='w'):
+    """Write a tar at <path>, opened with <mode>, that holds the files
+    of <members>, the data of each by its name."""
+    with tarfile.open(path, mode) as book:
+        for name, data in members.items():
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            book.addfile(info, io.BytesIO(data))
 
 
 class _LibraryWindowTest(MComixTest):
@@ -80,6 +96,19 @@ class _LibraryWindowTest(MComixTest):
         self.addCleanup(progress.destroy)
         self.assertTrue(wait_for(lambda: progress.finished, seconds=20))
         return progress
+
+    def _smaller_asked(self, dialog, **ticks):
+        """Select every cover of <dialog>, give "Make books smaller..."
+        and set its <ticks>, by name; answer with its window."""
+        dialog.book_area._covers.select_all()
+        dialog.book_area.make_smaller()
+        pump()
+        asked, = [window for window in Gtk.Window.list_toplevels()
+                  if isinstance(window, smaller_dialog.SmallerDialog)]
+        self.addCleanup(asked.destroy)
+        for name, ticked in ticks.items():
+            getattr(asked, '_' + name).set_active(ticked)
+        return asked
 
     def tearDown(self):
         self.close_main_window()
@@ -3820,8 +3849,8 @@ class RelocateBooksTest(_LibraryWindowTest):
 
 class StorePagesAsWebpTest(_LibraryWindowTest):
 
-    """"Make pages smaller without loss..." on the books selected, from the
-    question it asks to the summary it ends with."""
+    """"Make books smaller..." on the books selected, without a shrink, from
+    the question it asks to the summary it ends with."""
 
     def setUp(self):
         super().setUp()
@@ -3831,30 +3860,22 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
             book.writestr('01.png', line_art_png())
             book.writestr('02.png', line_art_png(size=(200, 300)))
 
-    #: Whether "Also repack each book as a ZIP" is ticked.
-    repack = False
-
-    def _store(self, *paths, response=Response.OK, done=True, damaged=None):
+    def _store(self, *paths, response=Response.OK, done=True, damaged=None,
+               repack=False):
         """Hold <paths> in the library, select every cover, give the
-        command and answer its question with <response>, its check
-        button for books with damaged files set to <damaged> where that
-        is not None; answer with the progress dialog, once it is <done>
-        where that is True, or None where there is none."""
+        command and answer its question with <response>, its tick for
+        books with damaged files set to <damaged> where that is not
+        None; answer with the progress dialog, once it is <done> where
+        that is True, or None where there is none."""
         self._held(self.dialog, *paths)
-        self.dialog.book_area._covers.select_all()
-        self.dialog.book_area.store_pages_as_webp()
-        pump()
-        prompt, = visible_prompts()
-        check, repack = [widget for widget in descendants(prompt)
-                         if isinstance(widget, Gtk.CheckButton)
-                         and widget.get_visible()]
-        self.assertFalse(repack.get_active(), 'repacked unasked')
-        repack.set_active(self.repack)
-        self.assertFalse(check.get_active() and damaged is None,
-                         'books with damaged files are written unasked')
-        if damaged is not None:
-            check.set_active(damaged)
-        prompt.response(response)
+        asked = self._smaller_asked(self.dialog, repack=repack)
+        self.assertTrue(asked._lossless.get_active())
+        if damaged is None:
+            self.assertFalse(asked._without_damaged.get_active(),
+                             'books with damaged files are written unasked')
+        else:
+            asked._without_damaged.set_active(damaged)
+        asked.response(response)
         pump()
         progress = [window for window in Gtk.Window.list_toplevels()
                     if isinstance(window, webp_dialog._ProgressDialog)]
@@ -3896,7 +3917,7 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         progress = self._store(self.book)
         self.assertEqual(['01.webp', '02.webp'], self._names(self.book))
         self.assertTrue(progress._status.get_text().startswith(
-            '1 book stored with WebP pages'))
+            '1 book written again, '))
         stored = self.dialog.backend.get_book_by_path(self.book)
         self.assertEqual(os.path.getsize(self.book), stored.size)
 
@@ -3924,37 +3945,13 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
                 info = tarfile.TarInfo(name)
                 info.size = len(data)
                 book.addfile(info, io.BytesIO(data))
-        self.repack = True
-        progress = self._store(tar_book)
+        progress = self._store(tar_book, repack=True)
         zip_book = os.path.join(self.tmp_dir, 'strip.cbz')
         self.assertFalse(os.path.exists(tar_book))
         self.assertEqual(['01.webp', '02.webp'], self._names(zip_book))
         self.assertTrue(progress._status.get_text().startswith(
-            '1 book repacked as ZIP, '))
+            '1 book written again, '))
         self.assertIsNotNone(self.dialog.backend.get_book_by_path(zip_book))
-
-    def test_a_repack_ticks_lossless_as_saving_does(self):
-        tar_book = os.path.join(self.tmp_dir, 'strip.cbt')
-        data = line_art_png()
-        with tarfile.open(tar_book, 'w') as book:
-            info = tarfile.TarInfo('01.png')
-            info.size = len(data)
-            book.addfile(info, io.BytesIO(data))
-        self._held(self.dialog, tar_book)
-        self.dialog.book_area._covers.select_all()
-        with unittest.mock.patch.dict(
-                prefs, {'png pages as webp when saving': True}):
-            self.dialog.book_area.repack_as_zip()
-        pump()
-        prompt, = visible_prompts()
-        damaged, lossless = [widget for widget in descendants(prompt)
-                             if isinstance(widget, Gtk.CheckButton)
-                             and widget.get_visible()]
-        self.assertFalse(damaged.get_active())
-        self.assertTrue(lossless.get_active())
-        self._written(prompt)
-        with zipfile.ZipFile(os.path.join(self.tmp_dir, 'strip.cbz')) as book:
-            self.assertEqual(['01.webp'], book.namelist())
 
     def _repack(self, path, mode='w', members=None):
         """A tar at <path>, written with <mode>, of <members> or of two
@@ -3963,21 +3960,14 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         if members is None:
             members = {'01.png': line_art_png(),
                        '02.png': line_art_png(size=(200, 300))}
-        with tarfile.open(path, mode) as book:
-            for name, data in members.items():
-                info = tarfile.TarInfo(name)
-                info.size = len(data)
-                book.addfile(info, io.BytesIO(data))
+        _write_tar(path, members, mode)
         self._held(self.dialog, path)
         self.dialog.backend.set_chosen_cover(path, sorted(members)[-1])
-        self.dialog.book_area._covers.select_all()
-        self.dialog.book_area.repack_as_zip()
-        pump()
-        prompt, = visible_prompts()
-        return self._written(prompt)
+        return self._written(self._smaller_asked(
+            self.dialog, lossless=False, repack=True))
 
     def test_a_tar_repacked_as_a_zip_keeps_its_library_book(self):
-        """"Repack as ZIP...": the book takes the ZIP's name, and what the
+        """"Repack as ZIP": the book takes the ZIP's name, and what the
         library kept by the old one follows it there."""
         tar_book = os.path.join(self.tmp_dir, 'strip.cbt')
         progress = self._repack(tar_book)
@@ -3985,7 +3975,7 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         self.assertFalse(os.path.exists(tar_book))
         self.assertEqual(['01.png', '02.png'], self._names(zip_book))
         self.assertTrue(progress._status.get_text().startswith(
-            '1 book repacked as ZIP, '))
+            '1 book written again, '))
         self.assertTrue(progress._status.get_text().split('\n')[0]
                         .endswith(' smaller'))
         backend = self.dialog.backend
@@ -4001,7 +3991,7 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
             os.path.join(self.tmp_dir, 'notes.tar.xz'), 'w:xz',
             {'01.png': line_art_png(), 'notes.txt': b' '.join(words)})
         line = progress._status.get_text().split('\n')[0]
-        self.assertTrue(line.startswith('1 book repacked as ZIP, '), line)
+        self.assertTrue(line.startswith('1 book written again, '), line)
         self.assertTrue(line.endswith(' larger'), line)
         self.assertTrue(os.path.exists(
             os.path.join(self.tmp_dir, 'notes.zip')))
@@ -4183,7 +4173,7 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         with open(log_path, encoding='utf-8') as log_file:
             sections = log_file.read().split('\n\n')
         self.assertTrue(sections[0].startswith(
-            '2 books stored with WebP pages'))
+            '2 books written again, '))
         # In the order the library holds them.
         self.assertEqual(sorted(['  ' + self.book, '  ' + damaged]),
                          sorted(sections[0].splitlines()[1:]))
@@ -4211,7 +4201,7 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
                 pump()
                 chooser = file_dialog_standing()
                 self.assertRegex(chooser.save_name,
-                                 r'^mcomix-webp-\d{4}-\d\d-\d\d-\d{4}\.txt$')
+                                 r'^mcomix-smaller-\d{4}-\d\d-\d\d-\d{4}\.txt$')
                 chooser.files_chosen([os.path.join(folder, 'webp.txt')])
                 pump()
                 prompts = prompts_over(progress)
@@ -4283,6 +4273,320 @@ class StorePagesAsWebpTest(_LibraryWindowTest):
         progress = self._store(self.book)
         self.assertIsNone(
             progress.get_widget_for_response(webp_dialog._SELECT))
+
+
+class AddedBooksSmallerTest(_LibraryWindowTest):
+
+    """The option that makes the books added to the library smaller,
+    without asking: here repacked as ZIP."""
+
+    def setUp(self):
+        super().setUp()
+        prefs['added books smaller'] = prefs['smaller as zip'] = True
+        prefs['smaller without loss'] = False
+        self.dialog = self._open_all()
+        self.backend = self.dialog.backend
+
+    def _book(self, name='strip.cbt', folder=''):
+        """A tar of one PNG page, in <folder> of the test's own."""
+        directory = os.path.join(self.tmp_dir, folder)
+        os.makedirs(directory, exist_ok=True)
+        path = os.path.join(directory, name)
+        _write_tar(path, {'01.png': line_art_png(),
+                          'name.txt': name.encode()})
+        return path
+
+    def _over(self):
+        """Whether nothing is being added or repacked any more."""
+        return not (self.dialog._adding or self.dialog._scans_running
+                    or self.dialog._writing_added
+                    or self.dialog._to_make_smaller)
+
+    def _add(self, *paths, collection=None):
+        """Add <paths> to the library, and wait until they are in and
+        repacked."""
+        self.dialog.add_books(paths, collection)
+        self.assertTrue(wait_for(self._over, seconds=20))
+
+    def _windows(self):
+        return [window for window in Gtk.Window.list_toplevels()
+                if isinstance(window, webp_dialog._ProgressDialog)
+                and window.get_visible()]
+
+    def _runs(self):
+        """Stand in for the repacking, which ends at once: the books it
+        was asked to repack, a list for each run."""
+        runs = []
+
+        def repack(books, finished):
+            runs.append(sorted(books))
+            finished()
+        self.enterContext(unittest.mock.patch.object(
+            self.dialog.book_area, 'make_added_smaller', repack))
+        return runs
+
+    def test_a_book_added_is_repacked_and_stays_the_same_book(self):
+        comics = self.backend.add_collection('Comics')
+        path = self._book()
+        self._add(path, collection=comics)
+        repacked = os.path.join(self.tmp_dir, 'strip.cbz')
+        self.assertFalse(os.path.exists(path))
+        with zipfile.ZipFile(repacked) as book:
+            self.assertEqual(['01.png', 'name.txt'], sorted(book.namelist()))
+        self.assertIsNone(self.backend.get_book_by_path(path))
+        book = self.backend.get_book_by_path(repacked)
+        self.assertEqual([(comics, book.id)], self.backend.fetchall(
+            'select collection, book from Contain'))
+        self.assertEqual([], self._windows(),
+                         'a summary nobody asked for was left standing')
+        self.assertTrue(self._told().startswith('1 book written again, '),
+                        self._told())
+
+    def test_nothing_is_repacked_with_the_option_off(self):
+        prefs['added books smaller'] = False
+        runs = self._runs()
+        self._add(self._book())
+        self.assertEqual([], runs)
+
+    def test_the_options_are_those_kept_from_the_question(self):
+        """But for the shrink, whose tick the question does not keep."""
+        prefs['write without damaged files'] = True
+        prefs['shrink page height'] = 2000
+        prefs['shrink page quality'] = 80
+        prefs['shrink least share'] = 10
+        steps = webp_dialog.Steps(repack=True, without_damaged=True, least=10)
+        self.assertEqual(steps, webp_dialog.steps_for_added_books())
+        prefs['added books shrink'] = True
+        self.assertEqual(
+            dataclasses.replace(steps, shrink=page_shrink.Shrink(2000, 80)),
+            webp_dialog.steps_for_added_books())
+
+    def _large(self, name='large.cbz'):
+        """A book of a page over a limit of 600 and one under it."""
+        path = os.path.join(self.tmp_dir, name)
+        with zipfile.ZipFile(path, 'w') as book:
+            book.writestr('01.jpg', encoded(drawn_page(3, (1000, 1500)),
+                                            'JPEG', quality=95))
+            book.writestr('02.png', line_art_png())
+        return path
+
+    def _page_size(self, path):
+        with zipfile.ZipFile(path) as book:
+            name, = [name for name in book.namelist()
+                     if name.startswith('01.')]
+            with book.open(name) as member, Image.open(member) as page:
+                return page.size
+
+    def _shrinks(self, least=25):
+        prefs['smaller as zip'] = False
+        prefs['added books shrink'] = True
+        prefs['shrink page height'] = 600
+        prefs['shrink least share'] = least
+
+    def test_a_book_added_is_shrunk_and_goes_to_the_trash_as_it_was(self):
+        self._shrinks()
+        path = self._large()
+        self._add(path)
+        self.assertEqual((400, 600), self._page_size(path))
+        self.assertEqual(1, len(os.listdir(self.trash_dir)))
+        self.assertEqual([], self._windows())
+
+    def test_a_book_the_shrink_would_save_little_of_keeps_its_detail(self):
+        """It gets the other steps, where there are any."""
+        self._shrinks(least=99)
+        path = self._large()
+        for lossless, name in ((False, '02.png'), (True, '02.webp')):
+            with self.subTest(lossless=lossless):
+                prefs['smaller without loss'] = lossless
+                over = unittest.mock.Mock()
+                self.dialog.book_area.make_added_smaller([path], over)
+                self.assertTrue(wait_for(lambda: over.called, seconds=20))
+                self.assertEqual((1000, 1500), self._page_size(path))
+                with zipfile.ZipFile(path) as book:
+                    self.assertIn(name, book.namelist())
+        self.assertFalse(os.path.exists(self.trash_dir), 'trashed')
+
+    def test_a_book_the_trash_refuses_is_not_shrunk_unasked(self):
+        """Nobody was asked whether to delete it instead.  It gets the
+        other steps, where there are any."""
+        self._shrinks()
+        path = self._large()
+        with open(path, 'rb') as book:
+            before = book.read()
+        self.enterContext(unittest.mock.patch.object(
+            tools, 'trash_refuses', return_value=True))
+        self._add(path)
+        with open(path, 'rb') as book:
+            self.assertEqual(before, book.read())
+        prefs['smaller without loss'] = True
+        other = self._large('other.cbz')
+        self._add(other)
+        self.assertEqual((1000, 1500), self._page_size(other))
+        with zipfile.ZipFile(other) as book:
+            self.assertIn('02.webp', book.namelist())
+
+    def test_a_book_held_already_or_moved_is_not_repacked(self):
+        held, moved = self._book('held.cbt'), self._book('moved.cbt')
+        for path in (held, moved):
+            self.assertTrue(self.backend.add_book(path))
+        elsewhere = os.path.join(self.tmp_dir, 'elsewhere')
+        os.mkdir(elsewhere)
+        target = os.path.join(elsewhere, 'moved.cbt')
+        os.rename(moved, target)
+        runs = self._runs()
+        new = self._book('new.cbt')
+        self._add(held, target, new)
+        self.assertIsNotNone(self.backend.get_book_by_path(target))
+        self.assertEqual([[new]], runs)
+
+    def test_a_book_read_before_it_is_added_is_new(self):
+        """A book in "Recent" alone was opened, not collected.  Left
+        there, by a folder watched into no collection, it is found by
+        every scan, and repacked by none."""
+        comics = self.backend.add_collection('Comics')
+        path = self._book()
+        self.assertTrue(self.backend.add_book(
+            path, constants.COLLECTION_RECENT))
+        runs = self._runs()
+        self._add(path)
+        self.assertEqual([], runs)
+        self._add(path, collection=comics)
+        self.assertEqual([[path]], runs)
+
+    def test_a_link_to_a_book_held_is_not_repacked(self):
+        path = self._book()
+        self.assertTrue(self.backend.add_book(path))
+        link = os.path.join(self.tmp_dir, 'link.cbt')
+        try:
+            os.link(path, link)
+        except OSError as error:
+            self.skipTest('no hard links here: %s' % error)
+        runs = self._runs()
+        self._add(link)
+        self.assertEqual([], runs)
+
+    def test_only_an_archive_of_files_is_repacked(self):
+        runs = self._runs()
+        with unittest.mock.patch.object(webp_books, 'can_repack',
+                                        return_value=False):
+            self._add(self._book())
+        self.assertEqual([], runs)
+
+    def test_a_scan_of_two_folders_is_one_run(self):
+        self._watch('first', 'second')
+        first = self._book('one.cbt', 'first')
+        second = self._book('two.cbt', 'second')
+        runs = self._runs()
+        self.dialog.scan_for_new_files()
+        self.assertTrue(wait_for(lambda: runs and self._over(), seconds=20))
+        self.assertEqual([sorted([first, second])], runs)
+
+    def _moved(self, path, folder):
+        """Move the book at <path> into <folder>, outside MComix;
+        its path there."""
+        directory = os.path.join(self.tmp_dir, folder)
+        os.makedirs(directory, exist_ok=True)
+        return shutil.move(path, os.path.join(directory,
+                                              os.path.basename(path)))
+
+    def _scan(self):
+        self.dialog.scan_for_new_files()
+        self.assertTrue(wait_for(self._over, seconds=20))
+
+    def _watch(self, *folders):
+        for folder in folders:
+            directory = os.path.join(self.tmp_dir, folder)
+            os.makedirs(directory, exist_ok=True)
+            self.backend.watchlist.add_directory(directory)
+
+    def test_a_scan_repacks_no_book_moved_into_a_watched_folder(self):
+        """Neither from a folder that is not watched nor from one that
+        is: the library follows the book, and only the one that came
+        with it is new."""
+        self._watch('from', 'to')
+        for origin in ('unwatched', 'from'):
+            with self.subTest(origin=origin):
+                path = self._book('%s.cbt' % origin, origin)
+                self.assertTrue(self.backend.add_book(path))
+                held = self.backend.get_book_by_path(path)
+                target = self._moved(path, 'to')
+                new = self._book('new-to-%s.cbt' % origin, 'to')
+                with unittest.mock.patch.object(
+                        self.dialog.book_area, 'make_added_smaller',
+                        side_effect=lambda books, finished: finished()
+                        ) as repack:
+                    self._scan()
+                self.assertEqual([[new]], [call.args[0] for call
+                                           in repack.call_args_list])
+                self.assertIsNone(self.backend.get_book_by_path(path))
+                self.assertEqual(
+                    held.id, self.backend.get_book_by_path(target).id)
+
+    def test_a_scan_repacks_no_moved_book_it_cannot_tell_from_another(self):
+        """Two books of one name and size moved at once: which is where
+        cannot be told, so they are added anew, and are not new."""
+        self._watch('from-a', 'from-b', 'to-a', 'to-b')
+        targets = []
+        for side in ('a', 'b'):
+            path = self._book('01.cbt', 'from-' + side)
+            self.assertTrue(self.backend.add_book(path))
+            targets.append(self._moved(path, 'to-' + side))
+        runs = self._runs()
+        self._scan()
+        self.assertEqual(
+            sorted(targets),
+            sorted(self.backend.get_paths_of_books_outside_recent()))
+        self.assertEqual([], runs)
+
+    def test_nothing_is_repacked_while_a_scan_goes_on(self):
+        """A scan that adds from one folder has others still to walk."""
+        runs = self._runs()
+        self.dialog._scans_running += 1
+        path = self._book()
+        self.dialog.add_books([path])
+        self.assertTrue(wait_for(lambda: not self.dialog._adding, seconds=20))
+        self.assertEqual([], runs)
+        self.dialog._scan_finished()
+        self.assertEqual([[path]], runs)
+
+    def test_a_scan_waits_for_the_repacking_and_finds_nothing_new(self):
+        """The new file and the old one gone would else be taken for a
+        book added and another deleted."""
+        self._watch('watched')
+        path = self._book('strip.cbt', 'watched')
+        scans = self.enterContext(unittest.mock.patch.object(
+            self.backend.watchlist, 'scan_for_new_files',
+            wraps=self.backend.watchlist.scan_for_new_files))
+        repack = self.dialog.book_area.make_added_smaller
+
+        def scanned_meanwhile(books, finished):
+            repack(books, finished)
+            self.dialog.scan_for_new_files()
+            self.assertEqual(1, scans.call_count)
+        with unittest.mock.patch.object(self.dialog.book_area,
+                                        'make_added_smaller', scanned_meanwhile):
+            self.dialog.scan_for_new_files()
+            self.assertTrue(wait_for(
+                lambda: scans.call_count == 2 and self._over(), seconds=20))
+        self.assertEqual(
+            [os.path.join(os.path.dirname(path), 'strip.cbz')],
+            self.backend.get_paths_of_books_outside_recent())
+
+    def test_a_book_at_fault_leaves_the_summary_standing(self):
+        damaged = os.path.join(self.tmp_dir, 'damaged.cbz')
+        with zipfile.ZipFile(damaged, 'w') as book:
+            book.writestr('01.png', line_art_png())
+            book.writestr('02.png', line_art_png(size=(200, 300)))
+        damage_member(damaged, '02.png')
+        with open(damaged, 'rb') as book:
+            before = book.read()
+        self._add(damaged, self._book())
+        progress, = self._windows()
+        self.addCleanup(progress.destroy)
+        self.assertEqual([damaged], progress.faulty())
+        self.assertIn('1 book left as it was: ', progress._status.get_text())
+        with open(damaged, 'rb') as book:
+            self.assertEqual(before, book.read())
 
 
 class FileFromTheCoversMenuTest(_LibraryWindowTest):

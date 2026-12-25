@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: comix 4.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 15:33+0100\n"
+"POT-Creation-Date: 2026-12-25 02:24+0100\n"
 "PO-Revision-Date: 2008-12-13 18:00+0100\n"
 "Last-Translator: Adrian C. <anrxc@sysphere.org>\n"
 "Language-Team: Croatian\n"
@@ -72,10 +72,6 @@ msgstr "! Nije moguće obraditi datoteku oznaka %s"
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! Nije moguće spremiti %(file)s u %(directory)s: %(error)s"
-
-#, python-format
-msgid "Could not save \"%(file)s\" to \"%(directory)s\""
-msgstr "Nije moguće spremiti „%(file)s” u „%(directory)s”"
 
 #, python-format
 msgid "Replace existing bookmark on page %s?"
@@ -496,6 +492,10 @@ msgstr "Spremljeno kao %s"
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Nije moguće spremiti arhivu %(archivefile)s: %(error)s"
+
+#, python-format
+msgid "Could not save \"%(file)s\" to \"%(directory)s\""
+msgstr "Nije moguće spremiti „%(file)s” u „%(directory)s”"
 
 msgid "The open book keeps its changes."
 msgstr "Otvorena knjiga zadržava svoje promjene."
@@ -1102,14 +1102,8 @@ msgstr "Obriši"
 msgid "Delete permanently"
 msgstr "Obriši trajno"
 
-msgid "Make pages smaller without loss"
-msgstr "Smanji stranice bez gubitka"
-
-msgid "Shrink oversized pages"
-msgstr "Smanji prevelike stranice"
-
-msgid "Repack as ZIP"
-msgstr "Ponovno pakiraj u format ZIP"
+msgid "Free up space"
+msgstr "Oslobodi prostor"
 
 msgid "Undo"
 msgstr "Poništi"
@@ -1716,11 +1710,11 @@ msgid "Keep empty folders and comments when repacking as ZIP"
 msgstr "Zadrži prazne mape i komentare pri ponovnom pakiranju u ZIP"
 
 msgid ""
-"\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
+"\"Repack as ZIP\" carries over from a ZIP or CBZ its folders that hold no "
 "file, its comment and the comments of its files. The folders and comments of "
 "other formats are not read."
 msgstr ""
-"„Ponovno pakiraj u format ZIP…” prenosi iz ZIP-a ili CBZ-a njegove mape bez "
+"„Ponovno pakiraj u format ZIP” prenosi iz ZIP-a ili CBZ-a njegove mape bez "
 "datoteka, njegov komentar i komentare njegovih datoteka. Mape i komentari "
 "drugih formata ne čitaju se."
 
@@ -1732,6 +1726,61 @@ msgstr "Pitanja odgovorena jednom zauvijek"
 
 msgid "Ask _every prompt again"
 msgstr "Ponovno _pitaj svako pitanje"
+
+msgid "Making books smaller"
+msgstr "Smanjivanje knjiga"
+
+msgid "Make pages smaller without loss"
+msgstr "Smanji stranice bez gubitka"
+
+msgid ""
+"PNG and GIF pages become WebP, JPEG pages are optimized. Some other comic "
+"readers cannot show WebP."
+msgstr ""
+"PNG i GIF stranice postaju WebP, a JPEG stranice se optimiziraju. Neki drugi "
+"čitači stripova ne mogu prikazati WebP."
+
+msgid "Repack as ZIP"
+msgstr "Ponovno pakiraj u format ZIP"
+
+msgid "Every book becomes a ZIP: a CBR, CB7 or CBT is replaced by a CBZ."
+msgstr "Svaka knjiga postaje ZIP: CBR, CB7 ili CBT zamjenjuje se CBZ-om."
+
+msgid "Also write books that have damaged files, leaving those files out"
+msgstr "Zapiši i knjige s oštećenim datotekama, bez tih datoteka"
+
+msgid "Page _height limit, in pixels:"
+msgstr "Ograničenje _visine stranice, u pikselima:"
+
+#
+# File: src/preferences.py, line: 143
+msgid "WebP _quality:"
+msgstr "_Kvaliteta WebP-a:"
+
+msgid "_Least saving to shrink a book, in percent:"
+msgstr "Najmanja _ušteda za smanjivanje knjige, u postocima:"
+
+msgid "Make books smaller when they are added to the library"
+msgstr "Smanji knjige pri dodavanju u biblioteku"
+
+msgid ""
+"The options above, also set by \"Make books smaller…\", are used without "
+"asking on each archive new to the library. A book only moved to another "
+"folder is left as it is."
+msgstr ""
+"Gornje opcije, koje postavlja i „Smanji knjige…”, primjenjuju se bez pitanja "
+"na svaku arhivu koja je nova u biblioteci. Knjiga koja je samo premještena u "
+"drugu mapu ostaje kakva jest."
+
+msgid "Shrink the oversized pages of those books too"
+msgstr "Smanji i prevelike stranice tih knjiga"
+
+msgid ""
+"Pages over a height limit lose detail. The original books go to the trash. A "
+"book with no trash is not shrunk."
+msgstr ""
+"Stranice iznad ograničenja visine gube detalje. Izvorne knjige idu u smeće. "
+"Knjiga za koju nema smeća ne smanjuje se."
 
 #
 # File: src/preferences.py, line: 169
@@ -2654,35 +2703,46 @@ msgstr "Na sustavu nije pronađena nijedna inačica Python Imaging Libraryja."
 msgid "Writing \"%s\""
 msgstr "Zapisivanje „%s“"
 
-msgid ""
-"Each page taller than the limit is made as high as the limit and stored as a "
-"WebP at the quality set here. Such pages lose detail. A long strip, far "
-"higher than wide, is judged by its width alone. Each book written goes to "
-"the trash as it was, from where it can be put back."
-msgstr ""
-"Svaka stranica viša od ograničenja smanjuje se na visinu ograničenja i "
-"sprema kao WebP u ovdje postavljenoj kvaliteti. Takve stranice gube detalje. "
-"Duga traka, mnogo viša nego šira, procjenjuje se samo po širini. Svaka "
-"zapisana knjiga ide u smeće kakva je bila, odakle se može vratiti."
-
-msgid "Page _height limit, in pixels:"
-msgstr "Ograničenje _visine stranice, u pikselima:"
+#
+# File: src/preferences.py, line: 279
+msgid "Stop slideshow"
+msgstr "Zaustavi prezentaciju"
 
 #
-# File: src/preferences.py, line: 143
-msgid "WebP _quality:"
-msgstr "_Kvaliteta WebP-a:"
+# File: src/preferences.py, line: 279
+msgid "Start slideshow"
+msgstr "Pokreni prezentaciju"
 
-msgid "_Least saving to tick a book, in percent:"
-msgstr "Najmanja _ušteda za označavanje knjige, u postocima:"
+#, python-format
+msgid "Make %d book smaller?"
+msgid_plural "Make %d books smaller?"
+msgstr[0] "Smanjiti %d knjigu?"
+msgstr[1] "Smanjiti %d knjige?"
+msgstr[2] "Smanjiti %d knjiga?"
 
-msgid "Also make the other pages smaller without loss"
-msgstr "Također smanji ostale stranice bez gubitka"
+msgid "Shrink oversized pages"
+msgstr "Smanji prevelike stranice"
+
+msgid ""
+"Pages over a height limit lose detail. The original books go to the trash."
+msgstr ""
+"Stranice iznad ograničenja visine gube detalje. Izvorne knjige idu u smeće."
 
 #
 # File: src/library.py, line: 910
 msgid "_Find books"
 msgstr "_Pronađi knjige"
+
+msgid "_Make smaller"
+msgstr "_Smanji"
+
+#, python-format
+msgid "%d book cannot be written in its format, and stays as it is."
+msgid_plural ""
+"%d books cannot be written in their format, and stay as they are."
+msgstr[0] "%d knjiga ne može se zapisati u svom formatu i ostaje kakva jest."
+msgstr[1] "%d knjige ne mogu se zapisati u svom formatu i ostaju kakve jesu."
+msgstr[2] "%d knjiga ne može se zapisati u svom formatu i ostaju kakve jesu."
 
 #, python-format
 msgid "There is no trash for %d of these books."
@@ -2726,9 +2786,6 @@ msgstr ""
 "Smanjivanje štedi manji dio knjige od najmanjeg postavljenog za označavanje "
 "knjige."
 
-msgid "_Shrink"
-msgstr "_Smanji"
-
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
@@ -2739,6 +2796,13 @@ msgstr[1] ""
 "%(count)d knjige imaju stranice iznad ograničenja, oko %(size)s uštede"
 msgstr[2] ""
 "%(count)d knjiga ima stranice iznad ograničenja, oko %(size)s uštede"
+
+#, python-format
+msgid "%d other book is written without shrinking its pages"
+msgid_plural "%d other books are written without shrinking their pages"
+msgstr[0] "Još %d knjiga zapisuje se bez smanjivanja stranica"
+msgstr[1] "Još %d knjige zapisuju se bez smanjivanja stranica"
+msgstr[2] "Još %d knjiga zapisuje se bez smanjivanja stranica"
 
 #, python-format
 msgid "%d original will be deleted permanently"
@@ -2764,16 +2828,6 @@ msgstr ""
 
 msgid "_Delete originals permanently"
 msgstr "_Obriši izvornike trajno"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Stop slideshow"
-msgstr "Zaustavi prezentaciju"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Start slideshow"
-msgstr "Pokreni prezentaciju"
 
 #. TRANSLATORS: The status bar's scale of a page that was stretched
 #. out of its proportions to match the other page's size, such as
@@ -3028,14 +3082,8 @@ msgstr "Spremi okretan_je u datoteku"
 msgid "Rename arc_hive…"
 msgstr "Preimenuj ar_hivu…"
 
-msgid "Make pages smaller _without loss…"
-msgstr "Smanji stranice bez _gubitka…"
-
-msgid "Shrin_k oversized pages…"
-msgstr "S_manji prevelike stranice…"
-
-msgid "Repack as _ZIP…"
-msgstr "Ponovno pakiraj u _format ZIP…"
+msgid "Free _up space…"
+msgstr "Oslobo_di prostor…"
 
 msgid "_Delete page"
 msgstr "Izbri_ši stranicu"
@@ -3213,9 +3261,6 @@ msgstr "_Prikaz"
 
 msgid "_Image"
 msgstr "_Slika"
-
-msgid "Free _up space"
-msgstr "Oslobo_di prostor"
 
 #
 # File: src/ui.py, line: 70
@@ -3466,56 +3511,8 @@ msgstr "sadrži druge arhive"
 msgid "no PNG, GIF or JPEG pages"
 msgstr "nema PNG, GIF ni JPEG stranica"
 
-#, python-format
-msgid "Repack %d book as a ZIP?"
-msgid_plural "Repack %d books as ZIP?"
-msgstr[0] "Ponovno pakirati %d knjigu kao ZIP?"
-msgstr[1] "Ponovno pakirati %d knjige kao ZIP?"
-msgstr[2] "Ponovno pakirati %d knjiga kao ZIP?"
-
-msgid ""
-"Each book is written again as a ZIP, with every file in it as it was: pages "
-"already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
-"replaced by the ZIP, named .cbz in place of .cbr, .cb7 or .cbt, and .zip in "
-"place of any other extension. A ZIP is replaced where that makes it smaller "
-"or faster to read."
-msgstr ""
-"Svaka se knjiga ponovno zapisuje kao ZIP, sa svakom datotekom kakva je bila: "
-"već sažete stranice spremaju se nepromijenjene, ostalo se sažima. Knjiga "
-"RAR, 7z ili tar zamjenjuje se ZIP-om, s .cbz umjesto .cbr, .cb7 ili .cbt "
-"i .zip umjesto svakog drugog nastavka. ZIP se zamjenjuje ako time ispadne "
-"manji ili brži za čitanje."
-
-msgid "_Repack"
-msgstr "_Pakiraj"
-
-#, python-format
-msgid "Make the pages of %d book smaller?"
-msgid_plural "Make the pages of %d books smaller?"
-msgstr[0] "Smanjiti stranice %d knjige?"
-msgstr[1] "Smanjiti stranice %d knjige?"
-msgstr[2] "Smanjiti stranice %d knjiga?"
-
-msgid ""
-"Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimized without loss. Some other comic "
-"readers cannot show WebP pages."
-msgstr ""
-"Svaka se knjiga ponovno zapisuje: svaka PNG ili GIF stranica koja je tako "
-"manja kao WebP bez gubitka, a svaka JPEG stranica optimizirana bez gubitka. "
-"Neki drugi čitači stripova ne mogu prikazati WebP stranice."
-
-msgid "_Make smaller"
-msgstr "_Smanji"
-
-msgid "Also write books that have damaged files, leaving those files out"
-msgstr "Zapiši i knjige s oštećenim datotekama, bez tih datoteka"
-
-msgid "Also make the pages smaller without loss"
-msgstr "Također smanji stranice bez gubitka"
-
-msgid "Also repack each book as a ZIP"
-msgstr "Također prepakiraj svaku knjigu kao ZIP"
+msgid "shrinking its pages would save too little"
+msgstr "smanjivanje stranica uštedjelo bi premalo"
 
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
@@ -3531,15 +3528,6 @@ msgstr[0] "Zaustavljeno, %d knjiga još nije pregledana"
 msgstr[1] "Zaustavljeno, %d knjige još nisu pregledane"
 msgstr[2] "Zaustavljeno, %d knjiga još nije pregledano"
 
-msgid "Shrinking pages"
-msgstr "Smanjivanje velikih stranica"
-
-msgid "Repacking books as ZIP"
-msgstr "Ponovno pakiranje knjiga kao ZIP"
-
-msgid "Making pages smaller"
-msgstr "Smanjivanje stranica"
-
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -3551,32 +3539,18 @@ msgid "The disk is full."
 msgstr "Disk je pun."
 
 #, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s larger"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
-msgstr[0] "%(count)d knjiga pakirana kao ZIP, %(size)s veća"
-msgstr[1] "%(count)d knjige pakirane kao ZIP, %(size)s veće"
-msgstr[2] "%(count)d knjiga pakirano kao ZIP, %(size)s veće"
+msgid "%(count)d book written again, %(size)s larger"
+msgid_plural "%(count)d books written again, %(size)s larger"
+msgstr[0] "%(count)d knjiga ponovno zapisana, %(size)s veća"
+msgstr[1] "%(count)d knjige ponovno zapisane, %(size)s veće"
+msgstr[2] "%(count)d knjiga ponovno zapisano, %(size)s veće"
 
 #, python-format
-msgid "%(count)d book shrunk, %(size)s smaller"
-msgid_plural "%(count)d books shrunk, %(size)s smaller"
-msgstr[0] "%(count)d knjiga smanjena, %(size)s manje"
-msgstr[1] "%(count)d knjige smanjene, %(size)s manje"
-msgstr[2] "%(count)d knjiga smanjeno, %(size)s manje"
-
-#, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s smaller"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
-msgstr[0] "%(count)d knjiga pakirana kao ZIP, %(size)s manja"
-msgstr[1] "%(count)d knjige pakirane kao ZIP, %(size)s manje"
-msgstr[2] "%(count)d knjiga pakirano kao ZIP, %(size)s manje"
-
-#, python-format
-msgid "%(count)d book stored with WebP pages, %(size)s smaller"
-msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
-msgstr[0] "%(count)d knjiga spremljena s WebP stranicama, %(size)s manja"
-msgstr[1] "%(count)d knjige spremljene s WebP stranicama, %(size)s manje"
-msgstr[2] "%(count)d knjiga spremljeno s WebP stranicama, %(size)s manje"
+msgid "%(count)d book written again, %(size)s smaller"
+msgid_plural "%(count)d books written again, %(size)s smaller"
+msgstr[0] "%(count)d knjiga ponovno zapisana, %(size)s manja"
+msgstr[1] "%(count)d knjige ponovno zapisane, %(size)s manje"
+msgstr[2] "%(count)d knjiga ponovno zapisano, %(size)s manje"
 
 #, python-format
 msgid "%d book stored without its damaged files"
@@ -3784,6 +3758,9 @@ msgstr "Ukloni i _premjesti u smeće"
 
 msgid "Clean _up"
 msgstr "Očis_ti"
+
+msgid "M_ake books smaller…"
+msgstr "S_manji knjige…"
 
 msgid "Find _duplicates"
 msgstr "Pronađi d_uplikate"
@@ -4360,6 +4337,143 @@ msgstr "U_ključi"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
 
+#~ msgid ""
+#~ "\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold "
+#~ "no file, its comment and the comments of its files. The folders and "
+#~ "comments of other formats are not read."
+#~ msgstr ""
+#~ "„Ponovno pakiraj u format ZIP…” prenosi iz ZIP-a ili CBZ-a njegove mape "
+#~ "bez datoteka, njegov komentar i komentare njegovih datoteka. Mape i "
+#~ "komentari drugih formata ne čitaju se."
+
+#~ msgid "Repack books as ZIP when they are added to the library"
+#~ msgstr "Ponovno pakiraj knjige u ZIP pri dodavanju u biblioteku"
+
+#~ msgid ""
+#~ "\"Repack as ZIP…\" runs without asking on each archive new to the "
+#~ "library, with the options its question would have ticked. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP. A book only moved to another folder is "
+#~ "left as it is."
+#~ msgstr ""
+#~ "„Ponovno pakiraj u format ZIP…” pokreće se bez pitanja za svaku arhivu "
+#~ "koja je nova u biblioteci, s opcijama koje bi u njegovu pitanju bile "
+#~ "označene. Knjiga RAR, 7z ili tar zamjenjuje se ZIP-om. Knjiga koja je "
+#~ "samo premještena u drugu mapu ostaje kakva jest."
+
+#~ msgid ""
+#~ "Each page taller than the limit is made as high as the limit and stored "
+#~ "as a WebP at the quality set here. Such pages lose detail. A long strip, "
+#~ "far higher than wide, is judged by its width alone. Each book written "
+#~ "goes to the trash as it was, from where it can be put back."
+#~ msgstr ""
+#~ "Svaka stranica viša od ograničenja smanjuje se na visinu ograničenja i "
+#~ "sprema kao WebP u ovdje postavljenoj kvaliteti. Takve stranice gube "
+#~ "detalje. Duga traka, mnogo viša nego šira, procjenjuje se samo po širini. "
+#~ "Svaka zapisana knjiga ide u smeće kakva je bila, odakle se može vratiti."
+
+#~ msgid "_Least saving to tick a book, in percent:"
+#~ msgstr "Najmanja _ušteda za označavanje knjige, u postocima:"
+
+#~ msgid "Also make the other pages smaller without loss"
+#~ msgstr "Također smanji ostale stranice bez gubitka"
+
+#~ msgid "_Shrink"
+#~ msgstr "_Smanji"
+
+#~ msgid "Make pages smaller _without loss…"
+#~ msgstr "Smanji stranice bez _gubitka…"
+
+#~ msgid "Shrin_k oversized pages…"
+#~ msgstr "S_manji prevelike stranice…"
+
+#~ msgid "Repack as _ZIP…"
+#~ msgstr "Ponovno pakiraj u _format ZIP…"
+
+#~ msgid "Free _up space"
+#~ msgstr "Oslobo_di prostor"
+
+#, python-format
+#~ msgid "Repack %d book as a ZIP?"
+#~ msgid_plural "Repack %d books as ZIP?"
+#~ msgstr[0] "Ponovno pakirati %d knjigu kao ZIP?"
+#~ msgstr[1] "Ponovno pakirati %d knjige kao ZIP?"
+#~ msgstr[2] "Ponovno pakirati %d knjiga kao ZIP?"
+
+#~ msgid ""
+#~ "Each book is written again as a ZIP, with every file in it as it was: "
+#~ "pages already compressed are stored, the rest compressed. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP, named .cbz in place of .cbr, .cb7 "
+#~ "or .cbt, and .zip in place of any other extension. A ZIP is replaced "
+#~ "where that makes it smaller or faster to read."
+#~ msgstr ""
+#~ "Svaka se knjiga ponovno zapisuje kao ZIP, sa svakom datotekom kakva je "
+#~ "bila: već sažete stranice spremaju se nepromijenjene, ostalo se sažima. "
+#~ "Knjiga RAR, 7z ili tar zamjenjuje se ZIP-om, s .cbz umjesto .cbr, .cb7 "
+#~ "ili .cbt i .zip umjesto svakog drugog nastavka. ZIP se zamjenjuje ako "
+#~ "time ispadne manji ili brži za čitanje."
+
+#~ msgid "_Repack"
+#~ msgstr "_Pakiraj"
+
+#, python-format
+#~ msgid "Make the pages of %d book smaller?"
+#~ msgid_plural "Make the pages of %d books smaller?"
+#~ msgstr[0] "Smanjiti stranice %d knjige?"
+#~ msgstr[1] "Smanjiti stranice %d knjige?"
+#~ msgstr[2] "Smanjiti stranice %d knjiga?"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimized without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "Svaka se knjiga ponovno zapisuje: svaka PNG ili GIF stranica koja je tako "
+#~ "manja kao WebP bez gubitka, a svaka JPEG stranica optimizirana bez "
+#~ "gubitka. Neki drugi čitači stripova ne mogu prikazati WebP stranice."
+
+#~ msgid "Also make the pages smaller without loss"
+#~ msgstr "Također smanji stranice bez gubitka"
+
+#~ msgid "Also repack each book as a ZIP"
+#~ msgstr "Također prepakiraj svaku knjigu kao ZIP"
+
+#~ msgid "Shrinking pages"
+#~ msgstr "Smanjivanje velikih stranica"
+
+#~ msgid "Repacking books as ZIP"
+#~ msgstr "Ponovno pakiranje knjiga kao ZIP"
+
+#~ msgid "Making pages smaller"
+#~ msgstr "Smanjivanje stranica"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s larger"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
+#~ msgstr[0] "%(count)d knjiga pakirana kao ZIP, %(size)s veća"
+#~ msgstr[1] "%(count)d knjige pakirane kao ZIP, %(size)s veće"
+#~ msgstr[2] "%(count)d knjiga pakirano kao ZIP, %(size)s veće"
+
+#, python-format
+#~ msgid "%(count)d book shrunk, %(size)s smaller"
+#~ msgid_plural "%(count)d books shrunk, %(size)s smaller"
+#~ msgstr[0] "%(count)d knjiga smanjena, %(size)s manje"
+#~ msgstr[1] "%(count)d knjige smanjene, %(size)s manje"
+#~ msgstr[2] "%(count)d knjiga smanjeno, %(size)s manje"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s smaller"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
+#~ msgstr[0] "%(count)d knjiga pakirana kao ZIP, %(size)s manja"
+#~ msgstr[1] "%(count)d knjige pakirane kao ZIP, %(size)s manje"
+#~ msgstr[2] "%(count)d knjiga pakirano kao ZIP, %(size)s manje"
+
+#, python-format
+#~ msgid "%(count)d book stored with WebP pages, %(size)s smaller"
+#~ msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
+#~ msgstr[0] "%(count)d knjiga spremljena s WebP stranicama, %(size)s manja"
+#~ msgstr[1] "%(count)d knjige spremljene s WebP stranicama, %(size)s manje"
+#~ msgstr[2] "%(count)d knjiga spremljeno s WebP stranicama, %(size)s manje"
+
 #~ msgctxt "Library covers menu"
 #~ msgid "_Watched folders…"
 #~ msgstr "Pra_ćeni direktoriji…"
@@ -4519,9 +4633,6 @@ msgstr "_Traži nove knjige pri prvom prikazu biblioteke"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Praćeni direktoriji…"
-
-#~ msgid "Free up space"
-#~ msgstr "Oslobodi prostor"
 
 #~ msgid "Select books"
 #~ msgstr "Odaberi knjige"

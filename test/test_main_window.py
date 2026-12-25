@@ -21,7 +21,6 @@ import time
 import unittest.mock
 
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk
-from PIL import Image
 
 from . import (FileDialogStub, MComixTest, MainWindowLaterTest, NORMAL_ZIP,
                children,
@@ -55,7 +54,7 @@ from mcomix import file_provider
 from mcomix import main
 from mcomix import message_dialog
 from mcomix import rename_dialog
-from mcomix import shrink_dialog
+from mcomix import smaller_dialog
 from mcomix import thumbnail_tools
 from mcomix import tools
 from mcomix import ui
@@ -6209,14 +6208,22 @@ class MainWindowTest(MComixTest):
                               'art/02.png': line_art_png(size=(200, 300)),
                               '03.png': line_art_png(size=(220, 300))})
 
-    def _store_as_webp(self, response=Response.OK, action='store_webp'):
-        """Give the File menu's command <action> and answer its question
-        with <response>; answer with the progress dialog once it is
-        done, or None where there is none."""
-        self.window.actiongroup.get_action(action).activate()
+    def _smaller_asked(self, **ticks):
+        """Give the File menu's "Free up space..." and set its
+        <ticks>, by name; answer with its window."""
+        self.window.actiongroup.get_action('make_smaller').activate()
         self._pump()
-        prompt, = visible_prompts()
-        prompt.response(response)
+        asked, = [window for window in Gtk.Window.list_toplevels()
+                  if isinstance(window, smaller_dialog.SmallerDialog)]
+        self.addCleanup(asked.destroy)
+        for name, ticked in ticks.items():
+            getattr(asked, '_' + name).set_active(ticked)
+        return asked
+
+    def _make_smaller(self, response=Response.OK, **ticks):
+        """The same, answered with <response>; answer with the progress
+        dialog once it is done, or None where there is none."""
+        self._smaller_asked(**ticks).response(response)
         self._pump()
         return self._progress_done()
 
@@ -6250,34 +6257,24 @@ class MainWindowTest(MComixTest):
             return hidden
         raise KeyError(action)
 
-    def test_storing_pages_as_webp_is_offered_only_where_it_applies(self):
-        """For an archive with PNG pages it can write back, and left out
-        of the File menu otherwise rather than greyed."""
-        store = self.window.actiongroup.get_action('store_webp')
+    def test_making_a_book_smaller_is_offered_only_where_it_applies(self):
+        """For an archive of files, and left out of the File menu
+        otherwise rather than greyed."""
+        smaller = self.window.actiongroup.get_action('make_smaller')
         self.assertEqual('action-disabled',
-                         self._menu_bar_item('win.store-webp'))
-        self._png_book()
-        self.assertTrue(store.get_sensitive())
-        picture = io.BytesIO()
-        Image.new('RGB', (64, 64), 'white').save(picture, 'WEBP')
-        self._book_of({'01.webp': picture.getvalue()}, 'Photos.cbz')
-        self.assertFalse(store.get_sensitive(), 'offered with no PNG page')
-        picture = io.BytesIO()
-        Image.new('P', (64, 64)).save(picture, 'GIF')
-        self._book_of({'01.gif': picture.getvalue()}, 'Drawn.cbz')
-        self.assertTrue(store.get_sensitive(), 'not offered for a GIF page')
-        picture = io.BytesIO()
-        Image.new('RGB', (64, 64), 'white').save(picture, 'JPEG')
-        self._book_of({'01.jpg': picture.getvalue()}, 'Scans.cbz')
-        # Only where jpegtran is there to optimise it.
-        self.assertEqual(archive_packer._optimises_jpegs(),
-                         store.get_sensitive())
-        # Nor for a book opened with a password: the command asks for none.
+                         self._menu_bar_item('win.make-smaller'))
         path = self._png_book()
+        self.assertTrue(smaller.get_sensitive())
+        with unittest.mock.patch.object(self.window.filehandler,
+                                        'archive_type', constants.PDF):
+            self.window.uimanager.set_sensitivities()
+            self.assertFalse(smaller.get_sensitive(), 'offered for a PDF')
+        # Nor for a book opened with a password: the command asks for none.
         archive_password.remember(path, 'secret')
         self.addCleanup(archive_password.forget, path)
         self.window.uimanager.set_sensitivities()
-        self.assertFalse(store.get_sensitive(), 'offered for an encrypted book')
+        self.assertFalse(smaller.get_sensitive(),
+                         'offered for an encrypted book')
 
     def test_storing_pages_as_webp_goes_on_at_the_page_being_read(self):
         """The book is opened again where it was read, though the page
@@ -6289,10 +6286,10 @@ class MainWindowTest(MComixTest):
         bookmark_backend.BookmarksStore.add_current_to_bookmarks()
         self._pump()
 
-        progress = self._store_as_webp()
+        progress = self._make_smaller()
 
         self.assertTrue(progress._status.get_text().startswith(
-            '1 book stored with WebP pages'))
+            '1 book written again, '))
         with zipfile.ZipFile(path) as book:
             self.assertEqual(['01.webp', '03.webp', 'art/02.webp'],
                              sorted(book.namelist()))
@@ -6321,10 +6318,8 @@ class MainWindowTest(MComixTest):
         self._pump()
         self.window.set_page(2)
         self._pump()
-        repack = self.window.actiongroup.get_action('repack_book')
-        self.assertTrue(repack.get_sensitive())
-
-        self.assertIsNotNone(self._store_as_webp(action='repack_book'))
+        self.assertIsNotNone(self._make_smaller(
+            lossless=False, repack=True))
 
         zipped = os.path.join(self.tmp_dir, 'Pictures.cbz')
         self.assertTrue(zipfile.is_zipfile(zipped))
@@ -6335,14 +6330,10 @@ class MainWindowTest(MComixTest):
             seconds=20), 'the book did not come back at the page read')
 
     def _shrink_asked(self, path):
-        """Choose Shrink pages, have the dialog look, and answer with
+        """Tick the shrink alone, have the dialog look, and answer with
         the dialog once it offers the book at <path> alone."""
-        self.window.actiongroup.get_action('shrink_pages').activate()
-        self._pump()
-        asked, = [window for window in Gtk.Window.list_toplevels()
-                  if isinstance(window, shrink_dialog.ShrinkDialog)]
-        self.addCleanup(asked.destroy)
-        asked.response(shrink_dialog._FIND)
+        asked = self._smaller_asked(lossless=False, shrink=True)
+        asked.response(smaller_dialog._FIND)
         self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
         self._pump()
         self.assertEqual([path], asked.ticked())
@@ -6408,7 +6399,7 @@ class MainWindowTest(MComixTest):
         path = self._png_book()
         with open(path, 'rb') as book:
             before = book.read()
-        self.assertIsNone(self._store_as_webp(Response.CANCEL))
+        self.assertIsNone(self._make_smaller(Response.CANCEL))
         with open(path, 'rb') as book:
             self.assertEqual(before, book.read())
 
@@ -6418,7 +6409,7 @@ class MainWindowTest(MComixTest):
         path = self._png_book()
         self._swap_the_first_two()
         self._remember_answer(Response.YES)
-        self._store_as_webp()
+        self._make_smaller()
         with zipfile.ZipFile(path) as book:
             names = book.namelist()
         self.assertTrue(names, names)

@@ -22,6 +22,7 @@ from . import (MComixTest, NORMAL_ZIP, children, copy_rar_set,
                wait_frames)
 from .test_theme import background_of
 
+from mcomix import archive_packer
 from mcomix import bookmark_backend
 from mcomix import bookmark_menu_item
 from mcomix import constants
@@ -2054,38 +2055,33 @@ class MenuOrderTest(_FourCoversTest):
         self.assertIsNone(section.get_item_link(0, Gio.MENU_LINK_SUBMENU))
 
 
-class StorePagesAsWebpEntryTest(_FourCoversTest):
+class MakeSmallerEntryTest(_FourCoversTest):
 
-    def test_offered_only_for_a_book_mcomix_can_write_back(self):
-        """A PDF, or a RAR where no rar is installed, would only be
-        counted as left alone after the question and the pass."""
+    def test_offered_for_a_book_a_zip_can_be_made_of(self):
+        """Which needs nothing installed, a RAR without rar among them;
+        only a book whose pages are not files in it, a PDF, is left
+        out."""
         self.library.collection_area = _CollectionArea()
         self.library.main_window = _main_window()
-        actions = [self.area._popup_actions.lookup_action(name)
-                   for name in ('store-webp', 'shrink-pages')]
+        action = self.area._popup_actions.lookup_action('make-smaller')
         self.area._covers.get_item(0).format = constants.PDF
         self.area._covers.get_item(1).format = constants.RAR
         with unittest.mock.patch.object(book_area.widgets, 'popup_at'), \
                 unittest.mock.patch.object(
-                    book_area.archive_packer, 'rar_executable',
-                    return_value=None):
-            for selected, offered in (([0], False), ([0, 1], False),
-                                      ([0, 1, 2], True), ([3], True),
+                    archive_packer, 'rar_executable', return_value=None):
+            for selected, offered in (([0], False), ([1], True),
+                                      ([0, 1], True), ([3], True),
                                       ([], False)):
                 with self.subTest(selected=selected):
                     self.area._covers.select_positions(selected)
                     self.area.popup_book_menu()
-                    self.assertEqual([offered, offered],
-                                     [action.get_enabled()
-                                      for action in actions])
+                    self.assertEqual(offered, action.get_enabled())
 
     def test_it_has_a_section_of_its_own(self):
         """It writes every book selected again; it sat among Rename and
-        Properties, which only name or describe one.  "Shrink oversized
-        pages" beside it does too, and "Find duplicates" goes through
-        many books."""
-        self.assertEqual([['books.store-webp', 'books.shrink-pages',
-                           'books.repack-zip'], ['books.find-duplicates']],
+        Properties, which only name or describe one.  "Find duplicates"
+        goes through many books."""
+        self.assertEqual([['books.make-smaller'], ['books.find-duplicates']],
                          _section_actions(_submenu(
                              self.area._book_menu.get_menu_model(),
                              'Free up space')))
@@ -2102,27 +2098,8 @@ class StorePagesAsWebpEntryTest(_FourCoversTest):
             _section_actions(_submenu(model, 'Remove')))
         top = [action for section in _section_actions(model)
                for action in section]
-        for name in ('books.cleanup', 'books.store-webp'):
+        for name in ('books.cleanup', 'books.make-smaller'):
             self.assertNotIn(name, top)
-
-    def test_repacking_is_offered_for_a_rar_without_rar(self):
-        """A ZIP is what it writes, which needs nothing installed; only
-        a book whose pages are not files in it, a PDF, is left out."""
-        self.library.collection_area = _CollectionArea()
-        self.library.main_window = _main_window()
-        action = self.area._popup_actions.lookup_action('repack-zip')
-        self.area._covers.get_item(0).format = constants.PDF
-        self.area._covers.get_item(1).format = constants.RAR
-        with unittest.mock.patch.object(book_area.widgets, 'popup_at'), \
-                unittest.mock.patch.object(
-                    book_area.archive_packer, 'rar_executable',
-                    return_value=None):
-            for selected, offered in (([0], False), ([1], True),
-                                      ([0, 1], True), ([], False)):
-                with self.subTest(selected=selected):
-                    self.area._covers.select_positions(selected)
-                    self.area.popup_book_menu()
-                    self.assertEqual(offered, action.get_enabled())
 
 
 class BooksOnShowEntriesTest(_FourCoversTest):
@@ -2178,7 +2155,7 @@ class BooksOnShowEntriesTest(_FourCoversTest):
 
     def test_neither_promises_a_question(self):
         """Both ended in an ellipsis, which says the item asks for more
-        before it acts, as "Repack as ZIP…" asks where to: each starts
+        before it acts, as "Make books smaller…" asks what to do: each starts
         its work as its window opens."""
         labels = self._labels()
         for name in self.ACTIONS:

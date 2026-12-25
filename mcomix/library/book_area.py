@@ -39,8 +39,7 @@ from mcomix import openwith
 from mcomix import openwith_menu
 from mcomix import tools
 from mcomix import file_actions
-from mcomix import archive_packer
-from mcomix import shrink_dialog
+from mcomix import smaller_dialog
 from mcomix import sorting
 from mcomix import thumbnail_tools
 from mcomix import webp_books
@@ -521,14 +520,10 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         ), (
             ('cleanup', _('Clean _up'), self._clean_up),
         )),
-        # The three that write each book selected again, and the search
-        # that finds books to remove.
+        # What writes each book selected again, and the search that finds
+        # books to remove.
         'smaller': ((
-            ('store-webp', _('Make pages smaller _without loss…'),
-             self.store_pages_as_webp),
-            ('shrink-pages', _('Shrin_k oversized pages…'),
-             self.shrink_pages),
-            ('repack-zip', _('Repack as _ZIP…'), self.repack_as_zip),
+            ('make-smaller', _('M_ake books smaller…'), self.make_smaller),
         ), (
             # Of the books on show, not those selected: what it finds
             # is selected afterwards.  No ellipsis: it asks nothing
@@ -2070,14 +2065,9 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         # It looks among the books on show, whatever is selected.
         self._set_sensitive('find-duplicates',
                             any(True for _item in self._each_item()))
-        # Only where a book selected could be written back: a PDF, a
-        # RAR without rar, would only be counted as left alone.  Whether
-        # it has PNG pages is found only by reading it.
-        writable = any(archive_packer.can_write(archive_type)
-                       for archive_type in {item.format for item in selected})
-        self._set_sensitive('store-webp', writable)
-        self._set_sensitive('shrink-pages', writable)
-        self._set_sensitive('repack-zip', any(
+        # Only where a book selected could be written again: a PDF would
+        # only be counted as left alone.
+        self._set_sensitive('make-smaller', any(
             webp_books.can_repack(archive_type)
             for archive_type in {item.format for item in selected}))
 
@@ -2242,39 +2232,30 @@ class _BookArea(Gtk.ScrolledWindow, widgets.Releasable, LibraryPart):
         for item in self._selected_items():
             command.execute_on_book(item.path, self._library.tell_error)
 
-    def store_pages_as_webp(self, *args: object) -> None:
-        """Offer to store the PNG pages of the selected books as WebP:
-        see mcomix.webp_dialog.  The book the main window reads is left
-        alone."""
-        webp_dialog.offer(
-            self._library.window,
-            [item.path for item in self._selected_items()],
-            self._stored_as_webp,
-            open_book=self._library.main_window.filehandler.get_path_to_base,
-            select=self._collect_faulty, chain=True)
-
-    def repack_as_zip(self, *args: object) -> None:
-        """Offer to write the selected books again as ZIP: see
-        mcomix.webp_dialog.  The book the main window reads is left
-        alone."""
-        webp_dialog.offer(
-            self._library.window,
-            [item.path for item in self._selected_items()],
-            self._stored_as_webp,
-            open_book=self._library.main_window.filehandler.get_path_to_base,
-            select=self._collect_faulty, repack=True, chain=True)
-
-    def shrink_pages(self, *args: object) -> None:
-        """Offer to shrink the pages of the selected books that are over
-        a limit: see mcomix.shrink_dialog.  The book the main window
-        reads is left alone."""
-        books = [item.path for item in self._selected_items()]
-        if not books:
+    def make_smaller(self, *args: object) -> None:
+        """Ask what is to be done to the selected books to make them
+        smaller, and do it: see mcomix.smaller_dialog.  The book the main
+        window reads is left alone."""
+        items = self._selected_items()
+        if not items:
             return
-        shrink_dialog.ShrinkDialog(
-            self._library.window, books, self._stored_as_webp,
+        smaller_dialog.SmallerDialog(
+            self._library.window, [item.path for item in items],
+            [item.format for item in items], self._stored_as_webp,
             open_book=self._library.main_window.filehandler.get_path_to_base,
             select=self._collect_faulty)
+
+    def make_added_smaller(self, books: list[str],
+                           finished: Callable[[], None]) -> None:
+        """Do to <books>, just added to the library, what Preferences says,
+        without asking, and call <finished> once that is over: see
+        mcomix.webp_dialog.  The book the main window reads is left
+        alone."""
+        webp_dialog.write(
+            self._library.window, books, webp_dialog.steps_for_added_books(),
+            self._stored_as_webp,
+            self._library.main_window.filehandler.get_path_to_base,
+            finished, self._collect_faulty, self._library.tell)
 
     def find_duplicates(self, *args: object) -> None:
         """Look for copies among the books on show: see

@@ -96,7 +96,7 @@ CTRL+E again closes it, as "Close" does, and keeps its changes.
 ### The main window meanwhile
 
 - What would act on the page under the editor waits, in the menus and by its key: turning, scrolling, rotating and flipping it, Back and Forward, its right-click menu, "Copy", "Save page as…", "Print…", "Delete", "Move to", the lens, zoom and "Invert image colors".
-- So does "Rename archive…", which would rename the archive under the editor's changes. "Free up space", which would rewrite it, is left out of "File".
+- So does "Rename archive…", which would rename the archive under the editor's changes. "Free up space…", which would rewrite it, is left out of "File".
 - The book's "Properties", comments, "Open with" and "Open containing folder" stay, and the window's other keys work as usual, such as F11 or CTRL+Q.
 - "Edit → Undo", "Undo all" and "Redo" act on the editor's changes; "Undo all" asks first as the editor's does.
 - The editor's keys for undoing, renaming (F2), removing (Delete), copying (CTRL+C) and saving a page (CTRL+SHIFT+S) are the main window's keys for "Undo", "Redo", "Rename page", "Delete", "Copy" and "Save page as", as the Shortcuts tab names them. A key given one of those in Preferences works in the editor too, and the editor's menus show it.
@@ -193,7 +193,7 @@ A RAR, 7z, tar or LHA book is written as a ZIP when its changes are saved: Book.
 - "Save as" writes a ZIP and offers the name it takes as one: a ZIP keeps its own name, Book.cbr is offered as Book.cbz, Book.rar as Book.zip.
 - Saved under that name, where no file has it, the ZIP replaces the book, as a save from the window does.
 - Under any other name the book stays.
-- The library's "Repack as ZIP…" does the same for books without changes: see [Repack as ZIP…](free-up-space.md#repack-as-zip).
+- "Repack as ZIP" under "Free up space" does the same for books without changes: see [Repack as ZIP](free-up-space.md#repack-as-zip).
 
 ## ComicInfo.xml
 

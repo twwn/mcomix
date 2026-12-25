@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 15:33+0100\n"
+"POT-Creation-Date: 2026-12-25 02:24+0100\n"
 "PO-Revision-Date: 2018-05-10 22:46+0900\n"
 "Last-Translator: Minho Jeung <jeungmh@gmail.com>\n"
 "Language-Team: \n"
@@ -68,10 +68,6 @@ msgstr "! 책갈피 파일 %s를 해석할 수 없습니다"
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! %(file)s을(를) %(directory)s(으)로 저장할 수 없습니다: %(error)s"
-
-#, python-format
-msgid "Could not save \"%(file)s\" to \"%(directory)s\""
-msgstr "\"%(file)s\"을(를) \"%(directory)s\"(으)로 저장할 수 없습니다"
 
 #, python-format
 msgid "Replace existing bookmark on page %s?"
@@ -422,6 +418,10 @@ msgstr "%s(으)로 저장함"
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! 압축 파일 %(archivefile)s을(를) 저장할 수 없습니다: %(error)s"
+
+#, python-format
+msgid "Could not save \"%(file)s\" to \"%(directory)s\""
+msgstr "\"%(file)s\"을(를) \"%(directory)s\"(으)로 저장할 수 없습니다"
 
 msgid "The open book keeps its changes."
 msgstr "열린 책은 변경 사항을 그대로 유지합니다."
@@ -912,14 +912,8 @@ msgstr "삭제"
 msgid "Delete permanently"
 msgstr "영구히 삭제"
 
-msgid "Make pages smaller without loss"
-msgstr "페이지를 손실 없이 줄이기"
-
-msgid "Shrink oversized pages"
-msgstr "너무 큰 페이지 줄이기"
-
-msgid "Repack as ZIP"
-msgstr "ZIP으로 다시 묶기"
+msgid "Free up space"
+msgstr "공간 확보"
 
 msgid "Undo"
 msgstr "실행 취소"
@@ -1451,11 +1445,11 @@ msgid "Keep empty folders and comments when repacking as ZIP"
 msgstr "ZIP으로 다시 묶을 때 빈 폴더와 주석 유지"
 
 msgid ""
-"\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
+"\"Repack as ZIP\" carries over from a ZIP or CBZ its folders that hold no "
 "file, its comment and the comments of its files. The folders and comments of "
 "other formats are not read."
 msgstr ""
-"\"ZIP으로 다시 묶기…\"는 ZIP 또는 CBZ에서 파일이 없는 폴더, 아카이브의 주석, "
+"\"ZIP으로 다시 묶기\"는 ZIP 또는 CBZ에서 파일이 없는 폴더, 아카이브의 주석, "
 "각 파일의 주석을 그대로 가져옵니다. 다른 형식의 폴더와 주석은 읽지 않습니다."
 
 msgid "Comment file extensions:"
@@ -1466,6 +1460,58 @@ msgstr "한 번에 정해 둔 질문"
 
 msgid "Ask _every prompt again"
 msgstr "모든 질문을 다시 묻기(_A)"
+
+msgid "Making books smaller"
+msgstr "책 크기를 줄이는 중"
+
+msgid "Make pages smaller without loss"
+msgstr "페이지를 손실 없이 줄이기"
+
+msgid ""
+"PNG and GIF pages become WebP, JPEG pages are optimized. Some other comic "
+"readers cannot show WebP."
+msgstr ""
+"PNG와 GIF 페이지는 WebP가 되고 JPEG 페이지는 최적화됩니다. 일부 다른 만화 뷰"
+"어는 WebP를 표시하지 못합니다."
+
+msgid "Repack as ZIP"
+msgstr "ZIP으로 다시 묶기"
+
+msgid "Every book becomes a ZIP: a CBR, CB7 or CBT is replaced by a CBZ."
+msgstr "모든 책이 ZIP이 됩니다. CBR, CB7, CBT는 CBZ로 바뀝니다."
+
+msgid "Also write books that have damaged files, leaving those files out"
+msgstr "손상된 파일이 있는 책도 그 파일을 빼고 쓰기"
+
+msgid "Page _height limit, in pixels:"
+msgstr "페이지 높이 한도(픽셀)(_H):"
+
+msgid "WebP _quality:"
+msgstr "WebP 품질(_Q):"
+
+msgid "_Least saving to shrink a book, in percent:"
+msgstr "책을 줄일 최소 절감률(퍼센트)(_L):"
+
+msgid "Make books smaller when they are added to the library"
+msgstr "라이브러리에 추가되는 책의 크기 줄이기"
+
+msgid ""
+"The options above, also set by \"Make books smaller…\", are used without "
+"asking on each archive new to the library. A book only moved to another "
+"folder is left as it is."
+msgstr ""
+"위 옵션은 \"책 크기 줄이기…\"에서도 설정되며, 라이브러리에 새로 들어온 각 압"
+"축 파일에 묻지 않고 적용됩니다. 다른 폴더로 옮겨지기만 한 책은 그대로 둡니다."
+
+msgid "Shrink the oversized pages of those books too"
+msgstr "그 책들의 너무 큰 페이지도 줄이기"
+
+msgid ""
+"Pages over a height limit lose detail. The original books go to the trash. A "
+"book with no trash is not shrunk."
+msgstr ""
+"높이 제한을 넘는 페이지는 세부 묘사를 잃습니다. 원본 책은 휴지통으로 갑니다. "
+"휴지통이 없는 책은 줄이지 않습니다."
 
 msgid "Use smart scrolling"
 msgstr "스마트 스크롤링 사용"
@@ -2329,31 +2375,36 @@ msgstr ""
 msgid "Writing \"%s\""
 msgstr "\"%s\" 쓰는 중"
 
+msgid "Stop slideshow"
+msgstr "슬라이드쇼"
+
+msgid "Start slideshow"
+msgstr "슬라이드쇼 시작"
+
+#, python-format
+msgid "Make %d book smaller?"
+msgid_plural "Make %d books smaller?"
+msgstr[0] "책 %d권의 크기를 줄일까요?"
+
+msgid "Shrink oversized pages"
+msgstr "너무 큰 페이지 줄이기"
+
 msgid ""
-"Each page taller than the limit is made as high as the limit and stored as a "
-"WebP at the quality set here. Such pages lose detail. A long strip, far "
-"higher than wide, is judged by its width alone. Each book written goes to "
-"the trash as it was, from where it can be put back."
+"Pages over a height limit lose detail. The original books go to the trash."
 msgstr ""
-"한도보다 높은 페이지는 한도 높이로 줄어들고 여기에서 설정한 품질의 WebP로 저"
-"장됩니다. 이런 페이지는 세부 묘사를 잃습니다. 너비보다 훨씬 높은 긴 스트립은 "
-"너비로만 판단합니다. 기록된 각 책은 원래 상태 그대로 휴지통으로 이동하며, 그"
-"곳에서 되돌릴 수 있습니다."
-
-msgid "Page _height limit, in pixels:"
-msgstr "페이지 높이 한도(픽셀)(_H):"
-
-msgid "WebP _quality:"
-msgstr "WebP 품질(_Q):"
-
-msgid "_Least saving to tick a book, in percent:"
-msgstr "책을 선택할 최소 절감률(퍼센트)(_L):"
-
-msgid "Also make the other pages smaller without loss"
-msgstr "다른 페이지도 무손실로 줄이기"
+"높이 제한을 넘는 페이지는 세부 묘사를 잃습니다. 원본 책은 휴지통으로 갑니다."
 
 msgid "_Find books"
 msgstr "책 찾기(_F)"
+
+msgid "_Make smaller"
+msgstr "줄이기(_S)"
+
+#, python-format
+msgid "%d book cannot be written in its format, and stays as it is."
+msgid_plural ""
+"%d books cannot be written in their format, and stay as they are."
+msgstr[0] "책 %d권은 원래 형식으로 쓸 수 없어 그대로 둡니다."
 
 #, python-format
 msgid "There is no trash for %d of these books."
@@ -2386,14 +2437,16 @@ msgid ""
 "to be ticked."
 msgstr "줄여도 책을 선택하도록 설정한 최솟값보다 적은 비율만 절약됩니다."
 
-msgid "_Shrink"
-msgstr "줄이기(_S)"
-
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
 "%(count)d books have pages over the limit, about %(size)s to save"
 msgstr[0] "한도를 넘는 페이지가 있는 책 %(count)d권, 약 %(size)s 절약"
+
+#, python-format
+msgid "%d other book is written without shrinking its pages"
+msgid_plural "%d other books are written without shrinking their pages"
+msgstr[0] "다른 책 %d권은 페이지를 줄이지 않고 씁니다"
 
 #, python-format
 msgid "%d original will be deleted permanently"
@@ -2416,12 +2469,6 @@ msgstr ""
 
 msgid "_Delete originals permanently"
 msgstr "원본을 영구히 삭제(_D)"
-
-msgid "Stop slideshow"
-msgstr "슬라이드쇼"
-
-msgid "Start slideshow"
-msgstr "슬라이드쇼 시작"
 
 #. TRANSLATORS: The status bar's scale of a page that was stretched
 #. out of its proportions to match the other page's size, such as
@@ -2615,14 +2662,8 @@ msgstr "회전을 파일에 저장(_S)"
 msgid "Rename arc_hive…"
 msgstr "압축파일 이름 변경(_H)…"
 
-msgid "Make pages smaller _without loss…"
-msgstr "페이지를 손실 없이 줄이기(_B)…"
-
-msgid "Shrin_k oversized pages…"
-msgstr "너무 큰 페이지 줄이기(_K)…"
-
-msgid "Repack as _ZIP…"
-msgstr "ZIP으로 다시 묶기(_G)…"
+msgid "Free _up space…"
+msgstr "공간 확보(_U)…"
 
 msgid "_Delete page"
 msgstr "쪽 삭제(_D)"
@@ -2772,9 +2813,6 @@ msgstr "보기(_V)"
 
 msgid "_Image"
 msgstr "이미지(_I)"
-
-msgid "Free _up space"
-msgstr "공간 확보(_U)"
 
 msgid "_Help"
 msgstr "도움말(_H)"
@@ -2987,51 +3025,8 @@ msgstr "안에 다른 아카이브가 있음"
 msgid "no PNG, GIF or JPEG pages"
 msgstr "PNG, GIF 또는 JPEG 페이지 없음"
 
-#, python-format
-msgid "Repack %d book as a ZIP?"
-msgid_plural "Repack %d books as ZIP?"
-msgstr[0] "책 %d권을 ZIP으로 다시 묶을까요?"
-
-msgid ""
-"Each book is written again as a ZIP, with every file in it as it was: pages "
-"already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
-"replaced by the ZIP, named .cbz in place of .cbr, .cb7 or .cbt, and .zip in "
-"place of any other extension. A ZIP is replaced where that makes it smaller "
-"or faster to read."
-msgstr ""
-"각 책을 ZIP으로 다시 쓰며, 안의 모든 파일은 그대로 둡니다. 이미 압축된 페이지"
-"는 그대로 저장하고 나머지는 압축합니다. RAR, 7z, tar 책은 ZIP으로 바뀌며, 확"
-"장자는 .cbr, .cb7, .cbt 대신 .cbz, 그 밖의 확장자 대신 .zip이 됩니다. ZIP은 "
-"더 작아지거나 더 빨리 읽힐 때 바뀝니다."
-
-msgid "_Repack"
-msgstr "다시 묶기(_R)"
-
-#, python-format
-msgid "Make the pages of %d book smaller?"
-msgid_plural "Make the pages of %d books smaller?"
-msgstr[0] "책 %d권의 페이지를 줄이시겠습니까?"
-
-msgid ""
-"Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimized without loss. Some other comic "
-"readers cannot show WebP pages."
-msgstr ""
-"각 책을 다시 씁니다. 더 작아지는 PNG 또는 GIF 페이지는 무손실 WebP로, JPEG 페"
-"이지는 손실 없이 최적화됩니다. 일부 다른 만화 뷰어는 WebP 페이지를 표시하지 "
-"못합니다."
-
-msgid "_Make smaller"
-msgstr "줄이기(_S)"
-
-msgid "Also write books that have damaged files, leaving those files out"
-msgstr "손상된 파일이 있는 책도 그 파일을 빼고 쓰기"
-
-msgid "Also make the pages smaller without loss"
-msgstr "페이지도 무손실로 줄이기"
-
-msgid "Also repack each book as a ZIP"
-msgstr "각 책을 ZIP으로도 다시 묶기"
+msgid "shrinking its pages would save too little"
+msgstr "페이지를 줄여도 절약되는 공간이 너무 적습니다"
 
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
@@ -3042,15 +3037,6 @@ msgstr[0] "책 %(count)d권은 그대로 둠: %(reason)s"
 msgid "Stopped with %d book not yet looked at"
 msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] "중지됨, 아직 살펴보지 않은 책 %d권"
-
-msgid "Shrinking pages"
-msgstr "큰 페이지를 줄이는 중"
-
-msgid "Repacking books as ZIP"
-msgstr "책을 ZIP으로 다시 묶는 중"
-
-msgid "Making pages smaller"
-msgstr "페이지를 줄이는 중"
 
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
@@ -3063,24 +3049,14 @@ msgid "The disk is full."
 msgstr "디스크가 가득 찼습니다."
 
 #, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s larger"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
-msgstr[0] "책 %(count)d권을 ZIP으로 다시 묶음, %(size)s 커짐"
+msgid "%(count)d book written again, %(size)s larger"
+msgid_plural "%(count)d books written again, %(size)s larger"
+msgstr[0] "책 %(count)d권을 다시 씀, %(size)s 커짐"
 
 #, python-format
-msgid "%(count)d book shrunk, %(size)s smaller"
-msgid_plural "%(count)d books shrunk, %(size)s smaller"
-msgstr[0] "책 %(count)d권 줄임, %(size)s 작아짐"
-
-#, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s smaller"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
-msgstr[0] "책 %(count)d권을 ZIP으로 다시 묶음, %(size)s 줄어듦"
-
-#, python-format
-msgid "%(count)d book stored with WebP pages, %(size)s smaller"
-msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
-msgstr[0] "책 %(count)d권을 WebP 페이지로 저장, %(size)s 절약"
+msgid "%(count)d book written again, %(size)s smaller"
+msgid_plural "%(count)d books written again, %(size)s smaller"
+msgstr[0] "책 %(count)d권을 다시 씀, %(size)s 절약"
 
 #, python-format
 msgid "%d book stored without its damaged files"
@@ -3264,6 +3240,9 @@ msgstr "제거하고 휴지통으로 옮기기(_R)"
 
 msgid "Clean _up"
 msgstr "정리(_U)"
+
+msgid "M_ake books smaller…"
+msgstr "책 크기 줄이기(_B)…"
 
 msgid "Find _duplicates"
 msgstr "중복 찾기(_F)"
@@ -3765,6 +3744,129 @@ msgstr "포함(_I)"
 msgid "_Look for new books when the library is first shown"
 msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
 
+#~ msgid ""
+#~ "\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold "
+#~ "no file, its comment and the comments of its files. The folders and "
+#~ "comments of other formats are not read."
+#~ msgstr ""
+#~ "\"ZIP으로 다시 묶기…\"는 ZIP 또는 CBZ에서 파일이 없는 폴더, 아카이브의 주"
+#~ "석, 각 파일의 주석을 그대로 가져옵니다. 다른 형식의 폴더와 주석은 읽지 않"
+#~ "습니다."
+
+#~ msgid "Repack books as ZIP when they are added to the library"
+#~ msgstr "라이브러리에 추가되는 책을 ZIP으로 다시 묶기"
+
+#~ msgid ""
+#~ "\"Repack as ZIP…\" runs without asking on each archive new to the "
+#~ "library, with the options its question would have ticked. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP. A book only moved to another folder is "
+#~ "left as it is."
+#~ msgstr ""
+#~ "라이브러리에 새로 들어온 각 압축 파일에 \"ZIP으로 다시 묶기…\"를 묻지 않"
+#~ "고 실행하며, 질문에서 선택되어 있을 옵션을 씁니다. RAR, 7z, tar 책은 ZIP으"
+#~ "로 바뀝니다. 다른 폴더로 옮겨지기만 한 책은 그대로 둡니다."
+
+#~ msgid ""
+#~ "Each page taller than the limit is made as high as the limit and stored "
+#~ "as a WebP at the quality set here. Such pages lose detail. A long strip, "
+#~ "far higher than wide, is judged by its width alone. Each book written "
+#~ "goes to the trash as it was, from where it can be put back."
+#~ msgstr ""
+#~ "한도보다 높은 페이지는 한도 높이로 줄어들고 여기에서 설정한 품질의 WebP로 "
+#~ "저장됩니다. 이런 페이지는 세부 묘사를 잃습니다. 너비보다 훨씬 높은 긴 스트"
+#~ "립은 너비로만 판단합니다. 기록된 각 책은 원래 상태 그대로 휴지통으로 이동"
+#~ "하며, 그곳에서 되돌릴 수 있습니다."
+
+#~ msgid "_Least saving to tick a book, in percent:"
+#~ msgstr "책을 선택할 최소 절감률(퍼센트)(_L):"
+
+#~ msgid "Also make the other pages smaller without loss"
+#~ msgstr "다른 페이지도 무손실로 줄이기"
+
+#~ msgid "_Shrink"
+#~ msgstr "줄이기(_S)"
+
+#~ msgid "Make pages smaller _without loss…"
+#~ msgstr "페이지를 손실 없이 줄이기(_B)…"
+
+#~ msgid "Shrin_k oversized pages…"
+#~ msgstr "너무 큰 페이지 줄이기(_K)…"
+
+#~ msgid "Repack as _ZIP…"
+#~ msgstr "ZIP으로 다시 묶기(_G)…"
+
+#~ msgid "Free _up space"
+#~ msgstr "공간 확보(_U)"
+
+#, python-format
+#~ msgid "Repack %d book as a ZIP?"
+#~ msgid_plural "Repack %d books as ZIP?"
+#~ msgstr[0] "책 %d권을 ZIP으로 다시 묶을까요?"
+
+#~ msgid ""
+#~ "Each book is written again as a ZIP, with every file in it as it was: "
+#~ "pages already compressed are stored, the rest compressed. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP, named .cbz in place of .cbr, .cb7 "
+#~ "or .cbt, and .zip in place of any other extension. A ZIP is replaced "
+#~ "where that makes it smaller or faster to read."
+#~ msgstr ""
+#~ "각 책을 ZIP으로 다시 쓰며, 안의 모든 파일은 그대로 둡니다. 이미 압축된 페"
+#~ "이지는 그대로 저장하고 나머지는 압축합니다. RAR, 7z, tar 책은 ZIP으로 바뀌"
+#~ "며, 확장자는 .cbr, .cb7, .cbt 대신 .cbz, 그 밖의 확장자 대신 .zip이 됩니"
+#~ "다. ZIP은 더 작아지거나 더 빨리 읽힐 때 바뀝니다."
+
+#~ msgid "_Repack"
+#~ msgstr "다시 묶기(_R)"
+
+#, python-format
+#~ msgid "Make the pages of %d book smaller?"
+#~ msgid_plural "Make the pages of %d books smaller?"
+#~ msgstr[0] "책 %d권의 페이지를 줄이시겠습니까?"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimized without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "각 책을 다시 씁니다. 더 작아지는 PNG 또는 GIF 페이지는 무손실 WebP로, "
+#~ "JPEG 페이지는 손실 없이 최적화됩니다. 일부 다른 만화 뷰어는 WebP 페이지를 "
+#~ "표시하지 못합니다."
+
+#~ msgid "Also make the pages smaller without loss"
+#~ msgstr "페이지도 무손실로 줄이기"
+
+#~ msgid "Also repack each book as a ZIP"
+#~ msgstr "각 책을 ZIP으로도 다시 묶기"
+
+#~ msgid "Shrinking pages"
+#~ msgstr "큰 페이지를 줄이는 중"
+
+#~ msgid "Repacking books as ZIP"
+#~ msgstr "책을 ZIP으로 다시 묶는 중"
+
+#~ msgid "Making pages smaller"
+#~ msgstr "페이지를 줄이는 중"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s larger"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
+#~ msgstr[0] "책 %(count)d권을 ZIP으로 다시 묶음, %(size)s 커짐"
+
+#, python-format
+#~ msgid "%(count)d book shrunk, %(size)s smaller"
+#~ msgid_plural "%(count)d books shrunk, %(size)s smaller"
+#~ msgstr[0] "책 %(count)d권 줄임, %(size)s 작아짐"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s smaller"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
+#~ msgstr[0] "책 %(count)d권을 ZIP으로 다시 묶음, %(size)s 줄어듦"
+
+#, python-format
+#~ msgid "%(count)d book stored with WebP pages, %(size)s smaller"
+#~ msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
+#~ msgstr[0] "책 %(count)d권을 WebP 페이지로 저장, %(size)s 절약"
+
 #~ msgctxt "Library covers menu"
 #~ msgid "_Watched folders…"
 #~ msgstr "감시 중인 디렉토리(_W)…"
@@ -3890,9 +3992,6 @@ msgstr "라이브러리를 처음 표시할 때 새 책 찾기(_L)"
 
 #~ msgid "Watched folders…"
 #~ msgstr "감시 중인 디렉토리…"
-
-#~ msgid "Free up space"
-#~ msgstr "공간 확보"
 
 #~ msgid "Select books"
 #~ msgstr "책 선택"

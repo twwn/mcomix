@@ -558,6 +558,19 @@ class _LibraryBackend:
                                          (constants.COLLECTION_RECENT,))
         return paths
 
+    def is_collected(self, path: str) -> bool:
+        """Whether the library holds the book at <path>, an absolute path,
+        for a reason other than having been read once
+        (get_paths_of_books_outside_recent())."""
+        if not backend_types.storable(path):
+            return False
+        return self.fetchone('''select 1 from Book where path = ?
+            and (exists (select 1 from Contain
+                         where book = Book.id and collection != ?)
+                 or not exists (select 1 from Contain
+                                where book = Book.id))''',
+                             (path, constants.COLLECTION_RECENT)) is not None
+
     def get_book_thumbnail(self, path: str,
                            size: int = constants.MAX_LIBRARY_COVER_SIZE
                            ) -> "GdkPixbuf.Pixbuf | None":

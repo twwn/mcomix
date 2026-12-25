@@ -1,16 +1,21 @@
-"""shrink_dialog.py - "Shrink oversized pages...", in the library.
+"""smaller_dialog.py - "Make books smaller...", in the library and the main
+window's File menu.
 
-Unlike "Make pages smaller without loss...", this loses detail, so it
-writes nothing the reader has not seen first.  The window asks for the
-height limit and the WebP quality, says plainly what becomes of the
-pages and of the books as they were, then reads the books
-(webp_books.survey()) and lists those with pages over the limit, with
-about how much room each would save, each ticked.  Only the books left
-ticked are written, by "Shrink", with the progress, Stop and summary of
-the lossless command (webp_dialog.write()); each goes to the trash as
-it was.  Where the trash would refuse some of the books, which is found
-before any is read, the window asks at its start what becomes of those
-(webp_books.Refused).
+One window asks what is to be done to the books: their pages made
+smaller without loss, the oversized ones shrunk, each book repacked as a
+ZIP, in any combination, and whether books with damaged files are
+written too.  Every book is written once, with the progress, Stop and
+summary of webp_dialog.write().
+
+A shrink loses detail, so it is never ticked to begin with, and writes
+nothing the reader has not seen first.  Ticked, it shows the height
+limit and the WebP quality, and the window's button finds the books
+instead: it reads them (webp_books.survey()) and lists those with pages
+over the limit, with about how much room each would save.  Only the
+books left ticked are shrunk; the others get the other steps, if any.
+A book shrunk goes to the trash as it was.  Where the trash would refuse
+some of the books, which is found before any is read, the window asks
+what becomes of those (webp_books.Refused).
 
 The books are read several at once, on threads of their own, and listed
 in the order given.  Stop, or closing the window, ends the reading; what
@@ -37,46 +42,58 @@ from mcomix.i18n import _
 from mcomix.preferences import prefs
 
 from collections.abc import Callable, Sequence
+from dataclasses import replace
 
 #: What answers "Find Books".
 _FIND = Response.APPLY
 
 #: The least the height limit can be set to, and the most: a WebP is
 #: at most 16383 pixels high.
-_LEAST_LIMIT = 600
-_MOST_LIMIT = 16383
+LEAST_LIMIT = 600
+MOST_LIMIT = 16383
 
 #: How wide the window is, in pixels, and how many characters its text
 #: asks for at most, as webp_dialog's.
 _WIDTH = 480
 _CHARACTERS = 40
 
+#: How far what belongs to a tick is set in below it, in pixels: as far
+#: as the tick's own label.
+_INDENT = 24
+
 #: How high the list of books grows before it scrolls, in pixels.
 _LIST_HEIGHT = 320
 
 
-class ShrinkDialog(WorkDialog):
+class SmallerDialog(WorkDialog):
 
-    """The limit and the quality; how far the reading is, with Stop;
-    then the books found, each ticked, and Shrink."""
+    """What is to be done; with a shrink, how far the reading is, with
+    Stop, then the books found, each ticked."""
 
     stays_until_destroyed = True
 
     def __init__(self, parent: Gtk.Window, books: Sequence[str],
+                 formats: "Sequence[int | None]",
                  written: "Callable[[str, webp_books.Converted], None]",
                  open_book: Callable[[], "str | None"] = lambda: None,
                  select: "Callable[[list[str]], None] | None" = None,
                  start: "Callable[[Callable[[], None]], None]"
                  = lambda run: run(),
                  finished: Callable[[], None] = lambda: None) -> None:
-        """<written>, <open_book>, <select>, <start> and <finished> are
-        as webp_dialog.offer() takes them: <start> is given what writes
-        the books ticked once the reader has said Shrink."""
-        super().__init__(title=_('Shrink oversized pages'),
+        """<formats> are the archive types of <books>, in their order.
+        <written>, <open_book>, <select> and <finished> are as
+        webp_dialog.write() takes them.  Once the reader has said what
+        to do, <start> is given what writes the books, to call when they
+        are ready to be read, or never."""
+        super().__init__(title=i18n.get_translation().ngettext(
+                             'Make %d book smaller?',
+                             'Make %d books smaller?',
+                             len(books)) % len(books),
                          transient_for=parent, modal=True,
                          destroy_with_parent=True)
         self._parent = parent
         self._books = list(books)
+        self._formats = list(formats)
         self._written = written
         self._open_book = open_book
         self._select = select
@@ -85,6 +102,8 @@ class ShrinkDialog(WorkDialog):
         # The book the thread waits for, written by it and read by the
         # tick; a read between two writes is a moment out of date.
         self._index = 0
+        #: Whether the books are to be repacked, for the threads.
+        self._repacking = False
         #: The books not read, the trash refusing them.
         self._left_out: frozenset[str] = frozenset()
         #: The books with pages over the limit, as the reading found
@@ -92,9 +111,9 @@ class ShrinkDialog(WorkDialog):
         self.found: list[tuple[str, webp_books.Surveyed]] = []
         #: The books left out of the list, by why.
         self._left: dict[str, list[str]] = {}
-        #: The books the trash would refuse as they were, found before
-        #: any is read.
-        self.refused = _refused_by_the_trash(self._books)
+        #: The books the trash would refuse as they were, found once a
+        #: shrink is ticked.
+        self.refused: frozenset[str] = frozenset()
         #: The tick of each book listed, by its path.
         self.ticks: dict[str, Gtk.CheckButton] = {}
         #: Whether the reading is over and what it found listed.
@@ -105,16 +124,21 @@ class ShrinkDialog(WorkDialog):
         widgets.set_border(self, 12)
         self.connect('response', self._response)
 
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        warning = self._text()
-        warning.set_text(_(
-            'Each page taller than the limit is made as high as the limit '
-            'and stored as a WebP at the quality set here. Such pages lose '
-            'detail. A long strip, far higher than wide, is judged by its '
-            'width alone. Each book written goes to the trash as it was, '
-            'from where it can be put back.'))
+        # Said by each step what it does to the books and what is lost.
+        self._lossless = Gtk.CheckButton(
+            label=_('Make pages smaller without loss'),
+            active=prefs['smaller without loss'])
+        self._shrink = Gtk.CheckButton(label=_('Shrink oversized pages'))
+        self._repack = Gtk.CheckButton(label=_('Repack as ZIP'),
+                                       active=prefs['smaller as zip'])
+        # Left alone by default: the archive written over, or removed for
+        # its ZIP, would take with it what can still be got out of the file.
+        self._without_damaged = Gtk.CheckButton(
+            label=_('Also write books that have damaged files, leaving those '
+                    'files out'),
+            active=prefs['write without damaged files'])
         self._grid = Gtk.Grid(row_spacing=6, column_spacing=12)
-        self._limit = Gtk.SpinButton.new_with_range(_LEAST_LIMIT, _MOST_LIMIT,
+        self._limit = Gtk.SpinButton.new_with_range(LEAST_LIMIT, MOST_LIMIT,
                                                     100)
         self._limit.set_value(prefs['shrink page height'])
         self._quality = Gtk.SpinButton.new_with_range(1, 100, 1)
@@ -126,24 +150,53 @@ class ShrinkDialog(WorkDialog):
         for row, (text, spin) in enumerate((
                 (_('Page _height limit, in pixels:'), self._limit),
                 (_('WebP _quality:'), self._quality),
-                (_('_Least saving to tick a book, in percent:'),
+                (_('_Least saving to shrink a book, in percent:'),
                  self._least))):
             label = Gtk.Label.new_with_mnemonic(text)
             label.set_xalign(0)
             label.set_mnemonic_widget(spin)
             self._grid.attach(label, 0, row, 1, 1)
             self._grid.attach(spin, 1, row, 1, 1)
-        # The other two steps, in the same pass over each book.
-        self._lossless = webp_dialog.lossless_tick()
-        self._lossless.set_label(
-            _('Also make the other pages smaller without loss'))
-        self._repack = webp_dialog.repack_tick()
         self._originals = self._text()
         #: What becomes of the originals the trash would refuse, by the
         #: button that picks it; never kept for the next time.
         self.choices: dict[webp_books.Refused, Gtk.CheckButton] = {}
-        if self.refused:
-            self._offer_choices()
+        #: What a shrink asks besides, shown only while it is ticked.
+        self._shrinking = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
+                                  spacing=6, margin_start=_INDENT,
+                                  visible=False)
+        self._shrinking.append(self._grid)
+        self._asked_the_trash = False
+        #: How many of the books none of the steps ticked can write.
+        self._stay = self._text()
+        self._question = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
+                                 spacing=6)
+        for tick, caption in (
+                (self._lossless,
+                 _('PNG and GIF pages become WebP, JPEG pages are optimized. '
+                   'Some other comic readers cannot show WebP.')),
+                (self._shrink,
+                 _('Pages over a height limit lose detail. The original '
+                   'books go to the trash.')),
+                (self._repack,
+                 _('Every book becomes a ZIP: a CBR, CB7 or CBT is replaced '
+                   'by a CBZ.'))):
+            said = self._text()
+            said.set_text(caption)
+            said.add_css_class('dim-label')
+            said.set_margin_start(_INDENT)
+            tick.update_property([Gtk.AccessibleProperty.DESCRIPTION],
+                                 [caption])
+            self._question.append(tick)
+            self._question.append(said)
+            if tick is self._shrink:
+                self._question.append(self._shrinking)
+            tick.connect('toggled', lambda _tick: self._steps_changed())
+        self._question.append(Gtk.Separator(margin_top=6, margin_bottom=6))
+        self._question.append(self._without_damaged)
+        self._question.append(self._stay)
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         self._book = Gtk.Label(xalign=0, max_width_chars=_CHARACTERS,
                                visible=False)
         self._book.set_ellipsize(Pango.EllipsizeMode.MIDDLE)
@@ -156,16 +209,16 @@ class ShrinkDialog(WorkDialog):
             propagate_natural_height=True, max_content_height=_LIST_HEIGHT,
             visible=False)
         self._scrolled.set_child(self._list)
-        for widget in (warning, self._originals, *self.choices.values(),
-                       self._grid, self._lossless, self._repack,
-                       self._book, self._bar,
+        for widget in (self._question, self._book, self._bar,
                        self._status, self._scrolled):
             box.append(widget)
         widgets.pack(self.get_content_area(), box, True, True, 0)
 
         self.add_buttons(_('_Cancel'), Response.CANCEL,
                          _('_Find books'), _FIND)
-        self.set_default_response(_FIND)
+        self.add_button(_('_Make smaller'), Response.OK).add_css_class(
+            'destructive-action')
+        self._steps_changed()
         self.set_visible(True)
 
     @staticmethod
@@ -173,6 +226,37 @@ class ShrinkDialog(WorkDialog):
         return Gtk.Label(xalign=0, wrap=True,
                          wrap_mode=Pango.WrapMode.WORD_CHAR,
                          max_width_chars=_CHARACTERS)
+
+    def _show(self, response: int, visible: bool) -> None:
+        button = self.get_widget_for_response(response)
+        if button is not None:
+            button.set_visible(visible)
+
+    def _steps_changed(self) -> None:
+        """Show what a shrink asks while it is ticked, and offer to go
+        on only while a step ticked can write one of the books."""
+        shrink = self._shrink.get_active()
+        if shrink and not self._asked_the_trash:
+            self._asked_the_trash = True
+            self.refused = _refused_by_the_trash(self._books)
+            if self.refused:
+                self._offer_choices()
+        self._shrinking.set_visible(shrink)
+        self._show(_FIND, shrink)
+        self._show(Response.OK, not shrink)
+        steps = self.steps
+        stay = sum(not steps.take(archive_type)
+                   for archive_type in self._formats) if steps.any else 0
+        self._stay.set_visible(stay > 0)
+        self._stay.set_text(i18n.get_translation().ngettext(
+            '%d book cannot be written in its format, and stays as it is.',
+            '%d books cannot be written in their format, and stay as they '
+            'are.', stay) % stay)
+        able = steps.any and stay < len(self._books)
+        for response in (_FIND, Response.OK):
+            self.set_response_sensitive(response, able)
+        # Enter reads the books, but writes over none.
+        self.set_default_response(_FIND if shrink else Response.CANCEL)
 
     def _offer_choices(self) -> None:
         """Say that the trash would refuse some of the books, and offer
@@ -202,6 +286,8 @@ class ShrinkDialog(WorkDialog):
         if trashes:
             self.choices[webp_books.Refused.KEEP].set_tooltip_text(
                 '\n'.join(map(i18n.to_display_string, trashes)))
+        for widget in (self._originals, *self.choices.values()):
+            self._shrinking.append(widget)
 
     @property
     def choice(self) -> webp_books.Refused:
@@ -217,11 +303,31 @@ class ShrinkDialog(WorkDialog):
         return page_shrink.Shrink(self._limit.get_value_as_int(),
                                   self._quality.get_value_as_int())
 
+    @property
+    def steps(self) -> webp_dialog.Steps:
+        """What is ticked, for every book alike."""
+        return webp_dialog.Steps(
+            lossless=self._lossless.get_active(),
+            repack=self._repack.get_active(),
+            without_damaged=self._without_damaged.get_active(),
+            shrink=self.shrink if self._shrink.get_active() else None)
+
+    def _keep_the_ticks(self) -> None:
+        """Have the next question begin with the ticks of this one, but
+        for the shrink's: what loses detail is asked for each time."""
+        steps = self.steps
+        prefs['smaller without loss'] = steps.lossless
+        prefs['smaller as zip'] = steps.repack
+        prefs['write without damaged files'] = steps.without_damaged
+
     def _response(self, dialog: Dialog, response: int) -> None:
         if response == _FIND and self._thread is None:
             self._survey()
         elif response == Response.OK and self.surveyed:
             self._write()
+        elif response == Response.OK and self._thread is None:
+            self._keep_the_ticks()
+            self._write_books(self._books, self.steps)
         else:
             self._stop_or_close()
 
@@ -232,21 +338,20 @@ class ShrinkDialog(WorkDialog):
         # still typed, and the old one was read.
         for spin in (self._limit, self._quality, self._least):
             spin.update()
+        self._keep_the_ticks()
         shrink = self.shrink
         prefs['shrink page height'] = shrink.limit
         prefs['shrink page quality'] = shrink.quality
         prefs['shrink least share'] = self._least.get_value_as_int()
         self._left_out = frozenset(
             self.refused if self.choice is webp_books.Refused.LEAVE else ())
-        for widget in (self._grid, *self.choices.values()):
-            widget.set_sensitive(False)
-        find = self.get_widget_for_response(_FIND)
-        if find is not None:
-            find.set_visible(False)
+        self._question.set_visible(False)
+        self._show(_FIND, False)
         self._relabel(Response.CANCEL, _('_Stop'))
         self.set_default_response(Response.CANCEL)
         for widget in (self._book, self._bar):
             widget.set_visible(True)
+        self._repacking = self._repack.get_active()
         self._start_work(lambda: self._run(shrink), 'shrink-survey')
 
     def _relabel(self, response: int, label: str) -> None:
@@ -284,7 +389,8 @@ class ShrinkDialog(WorkDialog):
             if path in self._left_out:
                 raise webp_books.Skipped(webp_books.no_trash())
             webp_books.skip_if_open(path, self._open_book())
-            return webp_books.survey(path, shrink, self._stop)
+            return webp_books.survey(path, shrink, self._stop,
+                                     self._repacking)
         except archive_packer.Cancelled:
             return None
         except webp_books.Skipped as reason:
@@ -316,19 +422,15 @@ class ShrinkDialog(WorkDialog):
         self._ended()
         self.surveyed = True
         ngettext = i18n.get_translation().ngettext
-        least = self._least.get_value_as_int() / 100
-
-        def share_of(found: "tuple[str, webp_books.Surveyed]") -> float:
-            surveyed = found[1]
-            return surveyed.saved / surveyed.size if surveyed.size else 0.0
+        least = self._least.get_value_as_int()
 
         # The books worth shrinking first: those that save the largest
         # share of themselves, which are the ones ticked, and among
         # them those that gain the most for the detail they lose.  A
         # list of hundreds in the order given mixed them with the rest.
-        for path, surveyed in sorted(self.found, key=share_of, reverse=True):
-            share = share_of((path, surveyed))
-            worth = share >= least and surveyed.saved > 0
+        for path, surveyed in sorted(self.found, reverse=True,
+                                     key=lambda found: found[1].share):
+            worth = surveyed.worth(least)
             tick = Gtk.CheckButton(active=worth)
             label = self._text()
             label.set_text(ngettext(
@@ -339,7 +441,7 @@ class ShrinkDialog(WorkDialog):
                     'book': i18n.to_display_string(os.path.basename(path)),
                     'pages': surveyed.pages,
                     'size': GLib.format_size(surveyed.saved),
-                    'share': round(100 * share)})
+                    'share': round(100 * surveyed.share)})
             tick.set_child(label)
             if not worth:
                 tick.set_tooltip_text(_(
@@ -353,18 +455,16 @@ class ShrinkDialog(WorkDialog):
             widget.set_visible(False)
         self._status.set_visible(True)
         self._scrolled.set_visible(bool(self.found))
-        self._relabel(Response.CANCEL, _('_Cancel') if self.found
-                      else _('_Close'))
+        more = bool(self.found or self._others())
+        self._relabel(Response.CANCEL, _('_Cancel') if more else _('_Close'))
         self.set_response_sensitive(Response.CANCEL, True)
-        if self.found:
-            self.add_button(_('_Shrink'), Response.OK).add_css_class(
-                'destructive-action')
-            self.set_response_sensitive(Response.OK, bool(self.ticked()))
+        self._show(Response.OK, more)
         return GLib.SOURCE_REMOVE
 
     def _ticks_changed(self) -> None:
-        """Say how much the books left ticked would save, and offer
-        Shrink only while there are some."""
+        """Say how much shrinking the books left ticked would save and
+        what becomes of the others, and offer to go on only while there
+        is a book to write."""
         ngettext = i18n.get_translation().ngettext
         saved = sum(surveyed.saved for path, surveyed in self.found
                     if self.ticks[path].get_active())
@@ -373,9 +473,16 @@ class ShrinkDialog(WorkDialog):
             '%(count)d books have pages over the limit, about %(size)s to '
             'save', len(self.found)) % {
                 'count': len(self.found), 'size': GLib.format_size(saved)}]
-        for reason, paths in sorted(self._left.items(),
-                                    key=lambda item: -len(item[1])):
-            lines.append(webp_dialog.left_line(reason, len(paths)))
+        others = len(self._others())
+        if others:
+            lines.append(ngettext(
+                '%d other book is written without shrinking its pages',
+                '%d other books are written without shrinking their pages',
+                others) % others)
+        else:
+            for reason, paths in sorted(self._left.items(),
+                                        key=lambda item: -len(item[1])):
+                lines.append(webp_dialog.left_line(reason, len(paths)))
         read = len(self.found) + sum(map(len, self._left.values()))
         if read < len(self._books):
             lines.append(webp_dialog.stopped_line(len(self._books) - read))
@@ -386,12 +493,24 @@ class ShrinkDialog(WorkDialog):
                 '%d originals will be deleted permanently',
                 deleted) % deleted)
         self._status.set_text('\n'.join(lines))
-        self.set_response_sensitive(Response.OK, bool(self.ticked()))
+        self.set_response_sensitive(Response.OK,
+                                    bool(self.ticked() or others))
 
     def ticked(self) -> list[str]:
         """The books listed and left ticked, in the order given."""
         return [path for path, _surveyed in self.found
                 if self.ticks[path].get_active()]
+
+    def _others(self) -> list[str]:
+        """The books read and not to be shrunk, where they get another
+        step: those over the limit but not ticked, and those left out of
+        the list.  What a stop left unread is left alone."""
+        if not (self._lossless.get_active() or self._repack.get_active()):
+            return []
+        read = {path for path, _surveyed in self.found}
+        read.update(path for paths in self._left.values() for path in paths)
+        return [path for path in self._books
+                if path in read.difference(self.ticked())]
 
     def deleted(self) -> list[str]:
         """Those of the books ticked whose originals are deleted for good,
@@ -401,18 +520,19 @@ class ShrinkDialog(WorkDialog):
         return [path for path in self.ticked() if path in self.refused]
 
     def _write(self) -> None:
-        """Shrink the books left ticked, in a window of their own; first
-        asking, where the disk has no room to keep the books as they were
-        in the trash, whether to delete them instead."""
+        """Write the books, those left ticked shrunk, in a window of
+        their own; first asking, where the disk has no room to keep the
+        books as they were in the trash, whether to delete them
+        instead."""
         books = self.ticked()
-        if not books:
+        if not (books or self._others()):
             return
         # What is deleted takes no room beside the book shrunk.
         deleted = frozenset(self.deleted())
         short = self._short_of_room(
             [path for path in books if path not in deleted])
         if short is None:
-            self._shrink_books(books, trash=True)
+            self._write_found(books, trash=True)
             return
         needed, free = short
         dialog = message_dialog.MessageDialog(self, modal=True)
@@ -430,7 +550,7 @@ class ShrinkDialog(WorkDialog):
 
         def answered(response: int) -> None:
             if response == Response.OK:
-                self._shrink_books(books, trash=False)
+                self._write_found(books, trash=False)
         dialog.run_async(answered)
 
     def _short_of_room(self, books: list[str]) -> "tuple[int, int] | None":
@@ -457,16 +577,20 @@ class ShrinkDialog(WorkDialog):
                 return needed, free
         return None
 
-    def _shrink_books(self, books: list[str], trash: bool) -> None:
-        shrink = self.shrink
-        lossless = self._lossless.get_active()
-        repack = self._repack.get_active()
-        choice = self.choice
+    def _write_found(self, shrunk: list[str], trash: bool) -> None:
+        """Write the books read, <shrunk> among them shrunk."""
+        books = {*shrunk, *self._others()}
+        self._write_books(
+            [path for path in self._books if path in books],
+            replace(self.steps, shrunk=frozenset(shrunk), trash=trash,
+                    refused=self.choice))
+
+    def _write_books(self, books: list[str], steps: webp_dialog.Steps
+                     ) -> None:
         self.destroy()
         self._start(lambda: webp_dialog.write(
-            self._parent, books, self._open_book, self._written,
-            self._finished, self._select, shrink, trash=trash,
-            lossless=lossless, repack=repack, refused=choice))
+            self._parent, books, steps, self._written, self._open_book,
+            self._finished, self._select))
 
 
 def _refused_by_the_trash(books: Sequence[str]) -> frozenset[str]:

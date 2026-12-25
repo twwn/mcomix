@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 15:33+0100\n"
+"POT-Creation-Date: 2026-12-25 02:24+0100\n"
 "PO-Revision-Date: 2006-09-27 10:18+0200\n"
 "Last-Translator: Paul Chatzidimitriou <paulmedic555@gmail.com>\n"
 "Language-Team: \n"
@@ -73,10 +73,6 @@ msgstr "! Δεν ήταν δυνατή η ανάλυση του αρχείου �
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr ""
 "! Δεν ήταν δυνατή η αποθήκευση του %(file)s στο %(directory)s: %(error)s"
-
-#, python-format
-msgid "Could not save \"%(file)s\" to \"%(directory)s\""
-msgstr "Δεν ήταν δυνατή η αποθήκευση του «%(file)s» στο «%(directory)s»"
 
 #, python-format
 msgid "Replace existing bookmark on page %s?"
@@ -481,6 +477,10 @@ msgstr "Αποθηκεύτηκε ως %s"
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Δεν ήταν δυνατή η αποθήκευση του αρχείου %(archivefile)s: %(error)s"
+
+#, python-format
+msgid "Could not save \"%(file)s\" to \"%(directory)s\""
+msgstr "Δεν ήταν δυνατή η αποθήκευση του «%(file)s» στο «%(directory)s»"
 
 msgid "The open book keeps its changes."
 msgstr "Το ανοιχτό βιβλίο διατηρεί τις αλλαγές του."
@@ -1080,14 +1080,8 @@ msgstr "Διαγραφή"
 msgid "Delete permanently"
 msgstr "Οριστική διαγραφή"
 
-msgid "Make pages smaller without loss"
-msgstr "Σμίκρυνση σελίδων χωρίς απώλειες"
-
-msgid "Shrink oversized pages"
-msgstr "Σμίκρυνση υπερμεγέθων σελίδων"
-
-msgid "Repack as ZIP"
-msgstr "Νέα συσκευασία ως ZIP"
+msgid "Free up space"
+msgstr "Απελευθέρωση χώρου"
 
 msgid "Undo"
 msgstr "Αναίρεση"
@@ -1679,11 +1673,11 @@ msgid "Keep empty folders and comments when repacking as ZIP"
 msgstr "Διατήρηση κενών φακέλων και σχολίων κατά τη νέα συσκευασία ως ZIP"
 
 msgid ""
-"\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
+"\"Repack as ZIP\" carries over from a ZIP or CBZ its folders that hold no "
 "file, its comment and the comments of its files. The folders and comments of "
 "other formats are not read."
 msgstr ""
-"«Νέα συσκευασία ως ZIP…» μεταφέρει από ένα ZIP ή CBZ τους φακέλους του που "
+"«Νέα συσκευασία ως ZIP» μεταφέρει από ένα ZIP ή CBZ τους φακέλους του που "
 "δεν περιέχουν κανένα αρχείο, το σχόλιό του και τα σχόλια των αρχείων του. Οι "
 "φάκελοι και τα σχόλια άλλων μορφών δεν διαβάζονται."
 
@@ -1695,6 +1689,61 @@ msgstr "Ερωτήσεις που απαντήθηκαν οριστικά"
 
 msgid "Ask _every prompt again"
 msgstr "Να ρωτά ξανά για κάθε _ερώτηση"
+
+msgid "Making books smaller"
+msgstr "Σμίκρυνση βιβλίων"
+
+msgid "Make pages smaller without loss"
+msgstr "Σμίκρυνση σελίδων χωρίς απώλειες"
+
+msgid ""
+"PNG and GIF pages become WebP, JPEG pages are optimized. Some other comic "
+"readers cannot show WebP."
+msgstr ""
+"Οι σελίδες PNG και GIF γίνονται WebP και οι σελίδες JPEG βελτιστοποιούνται. "
+"Ορισμένα άλλα προγράμματα ανάγνωσης κόμικ δεν μπορούν να εμφανίσουν WebP."
+
+msgid "Repack as ZIP"
+msgstr "Νέα συσκευασία ως ZIP"
+
+msgid "Every book becomes a ZIP: a CBR, CB7 or CBT is replaced by a CBZ."
+msgstr ""
+"Κάθε βιβλίο γίνεται ZIP: ένα CBR, CB7 ή CBT αντικαθίσταται από ένα CBZ."
+
+msgid "Also write books that have damaged files, leaving those files out"
+msgstr "Εγγραφή και βιβλίων με κατεστραμμένα αρχεία, χωρίς αυτά τα αρχεία"
+
+msgid "Page _height limit, in pixels:"
+msgstr "Όριο _ύψους σελίδας, σε pixel:"
+
+#
+msgid "WebP _quality:"
+msgstr "_Ποιότητα WebP:"
+
+msgid "_Least saving to shrink a book, in percent:"
+msgstr "Ελάχιστη ε_ξοικονόμηση για σμίκρυνση βιβλίου, σε ποσοστό:"
+
+msgid "Make books smaller when they are added to the library"
+msgstr "Σμίκρυνση των βιβλίων όταν προστίθενται στη βιβλιοθήκη"
+
+msgid ""
+"The options above, also set by \"Make books smaller…\", are used without "
+"asking on each archive new to the library. A book only moved to another "
+"folder is left as it is."
+msgstr ""
+"Οι παραπάνω επιλογές, που ορίζονται και από το «Σμίκρυνση βιβλίων…», "
+"εφαρμόζονται χωρίς ερώτηση σε κάθε αρχείο που είναι νέο στη βιβλιοθήκη. Ένα "
+"βιβλίο που απλώς μετακινήθηκε σε άλλον φάκελο μένει όπως είναι."
+
+msgid "Shrink the oversized pages of those books too"
+msgstr "Σμίκρυνση και των υπερμεγέθων σελίδων αυτών των βιβλίων"
+
+msgid ""
+"Pages over a height limit lose detail. The original books go to the trash. A "
+"book with no trash is not shrunk."
+msgstr ""
+"Οι σελίδες πάνω από ένα όριο ύψους χάνουν λεπτομέρεια. Τα αρχικά βιβλία "
+"πηγαίνουν στον κάδο. Οι σελίδες ενός βιβλίου χωρίς κάδο δεν σμικρύνονται."
 
 #
 msgid "Use smart scrolling"
@@ -2620,35 +2669,46 @@ msgstr "Δεν βρέθηκε καμία έκδοση της Python Imaging Libr
 msgid "Writing \"%s\""
 msgstr "Εγγραφή του «%s»"
 
-msgid ""
-"Each page taller than the limit is made as high as the limit and stored as a "
-"WebP at the quality set here. Such pages lose detail. A long strip, far "
-"higher than wide, is judged by its width alone. Each book written goes to "
-"the trash as it was, from where it can be put back."
-msgstr ""
-"Κάθε σελίδα ψηλότερη από το όριο γίνεται τόσο ψηλή όσο το όριο και "
-"αποθηκεύεται ως WebP στην ποιότητα που ορίζεται εδώ. Τέτοιες σελίδες χάνουν "
-"λεπτομέρειες. Μια μακριά λωρίδα, πολύ ψηλότερη από ό,τι φαρδιά, κρίνεται "
-"μόνο από το πλάτος της. Κάθε βιβλίο που γράφεται πηγαίνει στον κάδο "
-"απορριμμάτων όπως ήταν, από όπου μπορεί να επαναφερθεί."
-
-msgid "Page _height limit, in pixels:"
-msgstr "Όριο _ύψους σελίδας, σε pixel:"
+#
+# File: src/preferences.py, line: 279
+msgid "Stop slideshow"
+msgstr "Διακοπή προβολής εναλλαγής"
 
 #
-msgid "WebP _quality:"
-msgstr "_Ποιότητα WebP:"
+# File: src/preferences.py, line: 279
+msgid "Start slideshow"
+msgstr "Έναρξη προβολής εναλλαγής"
 
-msgid "_Least saving to tick a book, in percent:"
-msgstr "Ελάχιστη ε_ξοικονόμηση για επιλογή βιβλίου, σε ποσοστό:"
+#, python-format
+msgid "Make %d book smaller?"
+msgid_plural "Make %d books smaller?"
+msgstr[0] "Σμίκρυνση %d βιβλίου;"
+msgstr[1] "Σμίκρυνση %d βιβλίων;"
 
-msgid "Also make the other pages smaller without loss"
-msgstr "Επίσης σμίκρυνση των υπόλοιπων σελίδων χωρίς απώλειες"
+msgid "Shrink oversized pages"
+msgstr "Σμίκρυνση υπερμεγέθων σελίδων"
+
+msgid ""
+"Pages over a height limit lose detail. The original books go to the trash."
+msgstr ""
+"Οι σελίδες πάνω από ένα όριο ύψους χάνουν λεπτομέρεια. Τα αρχικά βιβλία "
+"πηγαίνουν στον κάδο."
 
 #
 # File: src/library.py, line: 910
 msgid "_Find books"
 msgstr "_Εύρεση βιβλίων"
+
+msgid "_Make smaller"
+msgstr "_Σμίκρυνση"
+
+#, python-format
+msgid "%d book cannot be written in its format, and stays as it is."
+msgid_plural ""
+"%d books cannot be written in their format, and stay as they are."
+msgstr[0] "%d βιβλίο δεν μπορεί να γραφτεί στη μορφή του και μένει ως έχει."
+msgstr[1] ""
+"%d βιβλία δεν μπορούν να γραφτούν στη μορφή τους και μένουν ως έχουν."
 
 #, python-format
 msgid "There is no trash for %d of these books."
@@ -2688,9 +2748,6 @@ msgstr ""
 "Η σμίκρυνσή του εξοικονομεί μικρότερο μέρος του βιβλίου από το ελάχιστο που "
 "έχει οριστεί για να επιλεγεί."
 
-msgid "_Shrink"
-msgstr "_Σμίκρυνση"
-
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
@@ -2700,6 +2757,12 @@ msgstr[0] ""
 msgstr[1] ""
 "%(count)d βιβλία έχουν σελίδες πάνω από το όριο, περίπου %(size)s "
 "εξοικονόμηση"
+
+#, python-format
+msgid "%d other book is written without shrinking its pages"
+msgid_plural "%d other books are written without shrinking their pages"
+msgstr[0] "%d ακόμη βιβλίο γράφεται χωρίς σμίκρυνση των σελίδων του"
+msgstr[1] "%d ακόμη βιβλία γράφονται χωρίς σμίκρυνση των σελίδων τους"
 
 #, python-format
 msgid "%d original will be deleted permanently"
@@ -2724,16 +2787,6 @@ msgstr ""
 
 msgid "_Delete originals permanently"
 msgstr "Οριστική _διαγραφή των πρωτοτύπων"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Stop slideshow"
-msgstr "Διακοπή προβολής εναλλαγής"
-
-#
-# File: src/preferences.py, line: 279
-msgid "Start slideshow"
-msgstr "Έναρξη προβολής εναλλαγής"
 
 #. TRANSLATORS: The status bar's scale of a page that was stretched
 #. out of its proportions to match the other page's size, such as
@@ -2986,14 +3039,8 @@ msgstr "Αποθήκευση περ_ιστροφής στο αρχείο"
 msgid "Rename arc_hive…"
 msgstr "Μετονομασία αρχείο_υ…"
 
-msgid "Make pages smaller _without loss…"
-msgstr "Σμίκρυνσ_η σελίδων χωρίς απώλειες…"
-
-msgid "Shrin_k oversized pages…"
-msgstr "Σμίκρυνση _υπερμεγέθων σελίδων…"
-
-msgid "Repack as _ZIP…"
-msgstr "Νέα συσκευασία ως _ZIP…"
+msgid "Free _up space…"
+msgstr "Α_πελευθέρωση χώρου…"
 
 msgid "_Delete page"
 msgstr "_Διαγραφή σελίδας"
@@ -3171,9 +3218,6 @@ msgstr "_Προβολή"
 
 msgid "_Image"
 msgstr "Ει_κόνα"
-
-msgid "Free _up space"
-msgstr "Α_πελευθέρωση χώρου"
 
 #
 # File: src/ui.py, line: 70
@@ -3426,55 +3470,8 @@ msgstr "περιέχει άλλα αρχεία"
 msgid "no PNG, GIF or JPEG pages"
 msgstr "καμία σελίδα PNG, GIF ή JPEG"
 
-#, python-format
-msgid "Repack %d book as a ZIP?"
-msgid_plural "Repack %d books as ZIP?"
-msgstr[0] "Νέα συσκευασία %d βιβλίου ως ZIP;"
-msgstr[1] "Νέα συσκευασία %d βιβλίων ως ZIP;"
-
-msgid ""
-"Each book is written again as a ZIP, with every file in it as it was: pages "
-"already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
-"replaced by the ZIP, named .cbz in place of .cbr, .cb7 or .cbt, and .zip in "
-"place of any other extension. A ZIP is replaced where that makes it smaller "
-"or faster to read."
-msgstr ""
-"Κάθε βιβλίο γράφεται ξανά ως ZIP, με κάθε αρχείο του όπως ήταν: οι ήδη "
-"συμπιεσμένες σελίδες αποθηκεύονται ως έχουν, τα υπόλοιπα συμπιέζονται. Ένα "
-"βιβλίο RAR, 7z ή tar αντικαθίσταται από το ZIP, με .cbz αντί για .cbr, .cb7 "
-"ή .cbt και .zip αντί για κάθε άλλη κατάληξη. Ένα ZIP αντικαθίσταται όπου "
-"έτσι βγαίνει μικρότερο ή πιο γρήγορο στην ανάγνωση."
-
-msgid "_Repack"
-msgstr "_Συσκευασία"
-
-#, python-format
-msgid "Make the pages of %d book smaller?"
-msgid_plural "Make the pages of %d books smaller?"
-msgstr[0] "Σμίκρυνση των σελίδων %d βιβλίου;"
-msgstr[1] "Σμίκρυνση των σελίδων %d βιβλίων;"
-
-msgid ""
-"Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimized without loss. Some other comic "
-"readers cannot show WebP pages."
-msgstr ""
-"Κάθε βιβλίο γράφεται ξανά: κάθε σελίδα PNG ή GIF που γίνεται έτσι μικρότερη "
-"ως WebP χωρίς απώλειες, και κάθε σελίδα JPEG βελτιστοποιημένη χωρίς "
-"απώλειες. Ορισμένα άλλα προγράμματα ανάγνωσης κόμικ δεν μπορούν να "
-"εμφανίσουν σελίδες WebP."
-
-msgid "_Make smaller"
-msgstr "_Σμίκρυνση"
-
-msgid "Also write books that have damaged files, leaving those files out"
-msgstr "Εγγραφή και βιβλίων με κατεστραμμένα αρχεία, χωρίς αυτά τα αρχεία"
-
-msgid "Also make the pages smaller without loss"
-msgstr "Επίσης σμίκρυνση των σελίδων χωρίς απώλειες"
-
-msgid "Also repack each book as a ZIP"
-msgstr "Επίσης επανασυσκευασία κάθε βιβλίου ως ZIP"
+msgid "shrinking its pages would save too little"
+msgstr "η σμίκρυνση των σελίδων του θα εξοικονομούσε πολύ λίγο"
 
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
@@ -3488,15 +3485,6 @@ msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] "Διακόπηκε με %d βιβλίο που δεν εξετάστηκε ακόμη"
 msgstr[1] "Διακόπηκε με %d βιβλία που δεν εξετάστηκαν ακόμη"
 
-msgid "Shrinking pages"
-msgstr "Γίνεται σμίκρυνση μεγάλων σελίδων"
-
-msgid "Repacking books as ZIP"
-msgstr "Νέα συσκευασία βιβλίων ως ZIP"
-
-msgid "Making pages smaller"
-msgstr "Σμίκρυνση σελίδων"
-
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -3508,28 +3496,16 @@ msgid "The disk is full."
 msgstr "Ο δίσκος είναι γεμάτος."
 
 #, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s larger"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
-msgstr[0] "%(count)d βιβλίο ως ZIP, %(size)s μεγαλύτερο"
-msgstr[1] "%(count)d βιβλία ως ZIP, %(size)s μεγαλύτερα"
+msgid "%(count)d book written again, %(size)s larger"
+msgid_plural "%(count)d books written again, %(size)s larger"
+msgstr[0] "%(count)d βιβλίο γράφτηκε ξανά, %(size)s μεγαλύτερο"
+msgstr[1] "%(count)d βιβλία γράφτηκαν ξανά, %(size)s μεγαλύτερα"
 
 #, python-format
-msgid "%(count)d book shrunk, %(size)s smaller"
-msgid_plural "%(count)d books shrunk, %(size)s smaller"
-msgstr[0] "%(count)d βιβλίο σμικρύνθηκε, %(size)s μικρότερο"
-msgstr[1] "%(count)d βιβλία σμικρύνθηκαν, %(size)s μικρότερα"
-
-#, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s smaller"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
-msgstr[0] "%(count)d βιβλίο ως ZIP, %(size)s μικρότερο"
-msgstr[1] "%(count)d βιβλία ως ZIP, %(size)s μικρότερα"
-
-#, python-format
-msgid "%(count)d book stored with WebP pages, %(size)s smaller"
-msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
-msgstr[0] "%(count)d βιβλίο αποθηκεύτηκε με σελίδες WebP, %(size)s μικρότερο"
-msgstr[1] "%(count)d βιβλία αποθηκεύτηκαν με σελίδες WebP, %(size)s μικρότερα"
+msgid "%(count)d book written again, %(size)s smaller"
+msgid_plural "%(count)d books written again, %(size)s smaller"
+msgstr[0] "%(count)d βιβλίο γράφτηκε ξανά, %(size)s μικρότερο"
+msgstr[1] "%(count)d βιβλία γράφτηκαν ξανά, %(size)s μικρότερα"
 
 #, python-format
 msgid "%d book stored without its damaged files"
@@ -3741,6 +3717,9 @@ msgstr "Αφαίρεση και _μετακίνηση στα απορρίμμα�
 
 msgid "Clean _up"
 msgstr "_Καθαρισμός"
+
+msgid "M_ake books smaller…"
+msgstr "Σμίκρυνσ_η βιβλίων…"
 
 msgid "Find _duplicates"
 msgstr "Εύ_ρεση διπλοτύπων"
@@ -4305,6 +4284,141 @@ msgstr "Συ_μπερίληψη"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη εμφάνιση της βιβλιοθήκης"
 
+#~ msgid ""
+#~ "\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold "
+#~ "no file, its comment and the comments of its files. The folders and "
+#~ "comments of other formats are not read."
+#~ msgstr ""
+#~ "«Νέα συσκευασία ως ZIP…» μεταφέρει από ένα ZIP ή CBZ τους φακέλους του "
+#~ "που δεν περιέχουν κανένα αρχείο, το σχόλιό του και τα σχόλια των αρχείων "
+#~ "του. Οι φάκελοι και τα σχόλια άλλων μορφών δεν διαβάζονται."
+
+#~ msgid "Repack books as ZIP when they are added to the library"
+#~ msgstr "Νέα συσκευασία των βιβλίων ως ZIP όταν προστίθενται στη βιβλιοθήκη"
+
+#~ msgid ""
+#~ "\"Repack as ZIP…\" runs without asking on each archive new to the "
+#~ "library, with the options its question would have ticked. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP. A book only moved to another folder is "
+#~ "left as it is."
+#~ msgstr ""
+#~ "«Νέα συσκευασία ως ZIP…» εκτελείται χωρίς ερώτηση για κάθε αρχείο που "
+#~ "είναι νέο στη βιβλιοθήκη, με τις επιλογές που θα είχε τσεκαρισμένες η "
+#~ "ερώτησή της. Ένα βιβλίο RAR, 7z ή tar αντικαθίσταται από το ZIP. Ένα "
+#~ "βιβλίο που απλώς μετακινήθηκε σε άλλον φάκελο μένει όπως είναι."
+
+#~ msgid ""
+#~ "Each page taller than the limit is made as high as the limit and stored "
+#~ "as a WebP at the quality set here. Such pages lose detail. A long strip, "
+#~ "far higher than wide, is judged by its width alone. Each book written "
+#~ "goes to the trash as it was, from where it can be put back."
+#~ msgstr ""
+#~ "Κάθε σελίδα ψηλότερη από το όριο γίνεται τόσο ψηλή όσο το όριο και "
+#~ "αποθηκεύεται ως WebP στην ποιότητα που ορίζεται εδώ. Τέτοιες σελίδες "
+#~ "χάνουν λεπτομέρειες. Μια μακριά λωρίδα, πολύ ψηλότερη από ό,τι φαρδιά, "
+#~ "κρίνεται μόνο από το πλάτος της. Κάθε βιβλίο που γράφεται πηγαίνει στον "
+#~ "κάδο απορριμμάτων όπως ήταν, από όπου μπορεί να επαναφερθεί."
+
+#~ msgid "_Least saving to tick a book, in percent:"
+#~ msgstr "Ελάχιστη ε_ξοικονόμηση για επιλογή βιβλίου, σε ποσοστό:"
+
+#~ msgid "Also make the other pages smaller without loss"
+#~ msgstr "Επίσης σμίκρυνση των υπόλοιπων σελίδων χωρίς απώλειες"
+
+#~ msgid "_Shrink"
+#~ msgstr "_Σμίκρυνση"
+
+#~ msgid "Make pages smaller _without loss…"
+#~ msgstr "Σμίκρυνσ_η σελίδων χωρίς απώλειες…"
+
+#~ msgid "Shrin_k oversized pages…"
+#~ msgstr "Σμίκρυνση _υπερμεγέθων σελίδων…"
+
+#~ msgid "Repack as _ZIP…"
+#~ msgstr "Νέα συσκευασία ως _ZIP…"
+
+#~ msgid "Free _up space"
+#~ msgstr "Α_πελευθέρωση χώρου"
+
+#, python-format
+#~ msgid "Repack %d book as a ZIP?"
+#~ msgid_plural "Repack %d books as ZIP?"
+#~ msgstr[0] "Νέα συσκευασία %d βιβλίου ως ZIP;"
+#~ msgstr[1] "Νέα συσκευασία %d βιβλίων ως ZIP;"
+
+#~ msgid ""
+#~ "Each book is written again as a ZIP, with every file in it as it was: "
+#~ "pages already compressed are stored, the rest compressed. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP, named .cbz in place of .cbr, .cb7 "
+#~ "or .cbt, and .zip in place of any other extension. A ZIP is replaced "
+#~ "where that makes it smaller or faster to read."
+#~ msgstr ""
+#~ "Κάθε βιβλίο γράφεται ξανά ως ZIP, με κάθε αρχείο του όπως ήταν: οι ήδη "
+#~ "συμπιεσμένες σελίδες αποθηκεύονται ως έχουν, τα υπόλοιπα συμπιέζονται. "
+#~ "Ένα βιβλίο RAR, 7z ή tar αντικαθίσταται από το ZIP, με .cbz αντί "
+#~ "για .cbr, .cb7 ή .cbt και .zip αντί για κάθε άλλη κατάληξη. Ένα ZIP "
+#~ "αντικαθίσταται όπου έτσι βγαίνει μικρότερο ή πιο γρήγορο στην ανάγνωση."
+
+#~ msgid "_Repack"
+#~ msgstr "_Συσκευασία"
+
+#, python-format
+#~ msgid "Make the pages of %d book smaller?"
+#~ msgid_plural "Make the pages of %d books smaller?"
+#~ msgstr[0] "Σμίκρυνση των σελίδων %d βιβλίου;"
+#~ msgstr[1] "Σμίκρυνση των σελίδων %d βιβλίων;"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimized without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "Κάθε βιβλίο γράφεται ξανά: κάθε σελίδα PNG ή GIF που γίνεται έτσι "
+#~ "μικρότερη ως WebP χωρίς απώλειες, και κάθε σελίδα JPEG βελτιστοποιημένη "
+#~ "χωρίς απώλειες. Ορισμένα άλλα προγράμματα ανάγνωσης κόμικ δεν μπορούν να "
+#~ "εμφανίσουν σελίδες WebP."
+
+#~ msgid "Also make the pages smaller without loss"
+#~ msgstr "Επίσης σμίκρυνση των σελίδων χωρίς απώλειες"
+
+#~ msgid "Also repack each book as a ZIP"
+#~ msgstr "Επίσης επανασυσκευασία κάθε βιβλίου ως ZIP"
+
+#~ msgid "Shrinking pages"
+#~ msgstr "Γίνεται σμίκρυνση μεγάλων σελίδων"
+
+#~ msgid "Repacking books as ZIP"
+#~ msgstr "Νέα συσκευασία βιβλίων ως ZIP"
+
+#~ msgid "Making pages smaller"
+#~ msgstr "Σμίκρυνση σελίδων"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s larger"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
+#~ msgstr[0] "%(count)d βιβλίο ως ZIP, %(size)s μεγαλύτερο"
+#~ msgstr[1] "%(count)d βιβλία ως ZIP, %(size)s μεγαλύτερα"
+
+#, python-format
+#~ msgid "%(count)d book shrunk, %(size)s smaller"
+#~ msgid_plural "%(count)d books shrunk, %(size)s smaller"
+#~ msgstr[0] "%(count)d βιβλίο σμικρύνθηκε, %(size)s μικρότερο"
+#~ msgstr[1] "%(count)d βιβλία σμικρύνθηκαν, %(size)s μικρότερα"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s smaller"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
+#~ msgstr[0] "%(count)d βιβλίο ως ZIP, %(size)s μικρότερο"
+#~ msgstr[1] "%(count)d βιβλία ως ZIP, %(size)s μικρότερα"
+
+#, python-format
+#~ msgid "%(count)d book stored with WebP pages, %(size)s smaller"
+#~ msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
+#~ msgstr[0] ""
+#~ "%(count)d βιβλίο αποθηκεύτηκε με σελίδες WebP, %(size)s μικρότερο"
+#~ msgstr[1] ""
+#~ "%(count)d βιβλία αποθηκεύτηκαν με σελίδες WebP, %(size)s μικρότερα"
+
 #~ msgctxt "Library covers menu"
 #~ msgid "_Watched folders…"
 #~ msgstr "Παρακολουθούμενοι _κατάλογοι…"
@@ -4462,9 +4576,6 @@ msgstr "_Αναζήτηση νέων βιβλίων κατά την πρώτη �
 
 #~ msgid "Watched folders…"
 #~ msgstr "Παρακολουθούμενοι κατάλογοι…"
-
-#~ msgid "Free up space"
-#~ msgstr "Απελευθέρωση χώρου"
 
 #~ msgid "Select books"
 #~ msgstr "Επιλογή βιβλίων"

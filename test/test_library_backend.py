@@ -1731,6 +1731,14 @@ class BooksOutsideRecentTest(OpenLibraryTest):
             sorted(self.library.get_paths_of_books_outside_recent()),
             'a book that is only in Recent counts as already held, or a '
             'book that is filed somewhere else does not')
+        # And asked of one book, as each is added.
+        for path in (collected, both, loose):
+            with self.subTest(path=path):
+                self.assertTrue(self.library.is_collected(path))
+        for path in ('/books/read.cbz', '/books/absent.cbz',
+                     '/books/\udcff.cbz'):
+            with self.subTest(path=ascii(path)):
+                self.assertFalse(self.library.is_collected(path))
 
 
 class BooksByIdsTest(OpenLibraryTest):

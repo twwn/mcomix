@@ -404,9 +404,7 @@ _MENUBAR = (
                    None,
                    'menu_open_with', 'open_containing_folder', None,
                    'refresh_archive', None,
-                   'rename_book', 'menu_move_to',
-                   ('menu_free_space', ('store_webp', 'shrink_pages',
-                                        'repack_book')), None,
+                   'rename_book', 'menu_move_to', 'make_smaller', None,
                    'delete', 'delete_permanently', None,
                    'close', 'save_and_quit', 'quit')),
     ('menu_edit', ('undo', 'redo', 'undo_all', None,
@@ -807,12 +805,8 @@ class MainUI:
                    window.file_actions.write_turn_popup),
             _Entry('rename_book', 'document-edit', _('Rename arc_hive…'),
                    window.file_actions.rename_book),
-            _Entry('store_webp', 'document-save', _('Make pages smaller _without loss…'),
-                   window.file_actions.store_pages_as_webp),
-            _Entry('shrink_pages', 'document-save', _('Shrin_k oversized pages…'),
-                   window.file_actions.shrink_pages),
-            _Entry('repack_book', 'document-save', _('Repack as _ZIP…'),
-                   window.file_actions.repack_book),
+            _Entry('make_smaller', 'document-save', _('Free _up space…'),
+                   window.file_actions.make_smaller),
             _Entry('delete_page_popup', 'edit-delete', _('_Delete page'),
                    window.file_actions.delete_popup_page),
             _Entry('remove_bookmark_popup', 'edit-delete', _('_Remove bookmark'),
@@ -901,9 +895,6 @@ class MainUI:
             # de, es, fr, gl, id and it).
             _Entry('menu_image_popup', 'mcomix-transform', _('Image')),
             _Entry('menu_page_popup', None, _('Page')),
-            # A msgid of its own: the library's covers' menu has "Free up
-            # space" too, among keys that leave no letter free for it.
-            _Entry('menu_free_space', None, _('Free _up space')),
             _Entry('menu_help', None, _('_Help')),
             _Entry('manual', 'help-browser', _('_Manual'),
                    _action_lambda(self._open_manual)),
@@ -1202,11 +1193,9 @@ class MainUI:
     _HIDES_DISABLED = ('menu_page_popup',)
 
     #: What the menu bar leaves out, rather than greys, while it does not
-    #: apply to the open book: the archive cannot be written again, or
-    #: has no page to make smaller (FileActions.can_store_pages_as_webp()
-    #: and its twins).
-    _HIDDEN_WHILE_DISABLED = ('store_webp', 'shrink_pages', 'repack_book',
-                              'menu_free_space',
+    #: apply to the open book: the archive cannot be written again
+    #: (FileActions.can_make_smaller()).
+    _HIDDEN_WHILE_DISABLED = ('make_smaller',
                               # The right-click menu's, while no page on
                               # screen is animated.
                               'menu_animation_popup')
@@ -1458,16 +1447,9 @@ class MainUI:
             general_sensitive
             and self._window.filehandler.get_number_of_comments() > 0)
 
-        file_actions = self._window.file_actions
-        any_applies = False
-        for name, applies in (
-                ('store_webp', file_actions.can_store_pages_as_webp),
-                ('shrink_pages', file_actions.can_shrink_pages),
-                ('repack_book', file_actions.can_repack_book)):
-            sensitive = general_sensitive and applies()
-            self._actions.get_action(name).set_sensitive(sensitive)
-            any_applies = any_applies or sensitive
-        self._actions.get_action('menu_free_space').set_sensitive(any_applies)
+        self._actions.get_action('make_smaller').set_sensitive(
+            general_sensitive
+            and self._window.file_actions.can_make_smaller())
         self.update_save()
         self.update_undo()
 

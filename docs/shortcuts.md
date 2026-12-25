@@ -143,7 +143,7 @@ These functions have no key until you give them one (see the last section):
 
 Group | Functions
 ------|----------
-File | Make pages smaller without loss, Shrink oversized pages, Repack as ZIP, Print page, Open containing folder
+File | Free up space, Print page, Open containing folder
 Edit | Undo all, Delete page, Put back pages picked out (Escape also puts them back)
 View mode | Title page alone
 User interface | Minimize, Toolbar, Menubar, Statusbar, Scrollbars

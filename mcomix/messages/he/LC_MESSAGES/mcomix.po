@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mcomix 0.99\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 15:33+0100\n"
+"POT-Creation-Date: 2026-12-25 02:24+0100\n"
 "PO-Revision-Date: 2013-01-07 22:51+0200\n"
 "Last-Translator: Isratine Citizen <genghiskhan@gmx.ca>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -72,10 +72,6 @@ msgstr "! לא ניתן לנתח את קובץ הסימניות %s"
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! לא ניתן היה לשמור את %(file)s ב־%(directory)s: %(error)s"
-
-#, python-format
-msgid "Could not save \"%(file)s\" to \"%(directory)s\""
-msgstr "לא ניתן היה לשמור את \"%(file)s\" ב־\"%(directory)s\""
 
 #, python-format
 msgid "Replace existing bookmark on page %s?"
@@ -426,6 +422,10 @@ msgstr "נשמר בשם %s"
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! לא ניתן היה לשמור את הארכיון %(archivefile)s: %(error)s"
+
+#, python-format
+msgid "Could not save \"%(file)s\" to \"%(directory)s\""
+msgstr "לא ניתן היה לשמור את \"%(file)s\" ב־\"%(directory)s\""
 
 msgid "The open book keeps its changes."
 msgstr "הספר הפתוח שומר על השינויים שלו."
@@ -927,14 +927,8 @@ msgstr "מחיקה"
 msgid "Delete permanently"
 msgstr "מחיקה לצמיתות"
 
-msgid "Make pages smaller without loss"
-msgstr "הקטנת עמודים ללא אובדן"
-
-msgid "Shrink oversized pages"
-msgstr "הקטנת עמודים גדולים מדי"
-
-msgid "Repack as ZIP"
-msgstr "אריזה מחדש כ־ZIP"
+msgid "Free up space"
+msgstr "פינוי מקום"
 
 msgid "Undo"
 msgstr "ביטול"
@@ -1473,11 +1467,11 @@ msgid "Keep empty folders and comments when repacking as ZIP"
 msgstr "שמירה על תיקיות ריקות והערות בעת אריזה מחדש כ־ZIP"
 
 msgid ""
-"\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
+"\"Repack as ZIP\" carries over from a ZIP or CBZ its folders that hold no "
 "file, its comment and the comments of its files. The folders and comments of "
 "other formats are not read."
 msgstr ""
-"\"אריזה מחדש כ־ZIP…\" מעבירה מ־ZIP או CBZ את התיקיות שאין בהן קובץ, את ההערה "
+"\"אריזה מחדש כ־ZIP\" מעבירה מ־ZIP או CBZ את התיקיות שאין בהן קובץ, את ההערה "
 "שלו ואת ההערות של הקבצים שבו. תיקיות והערות של תבניות אחרות אינן נקראות."
 
 msgid "Comment file extensions:"
@@ -1488,6 +1482,58 @@ msgstr "שאלות שנענו אחת ולתמיד"
 
 msgid "Ask _every prompt again"
 msgstr "לשאול שוב על _כל שאלה"
+
+msgid "Making books smaller"
+msgstr "הקטנת ספרים"
+
+msgid "Make pages smaller without loss"
+msgstr "הקטנת עמודים ללא אובדן"
+
+msgid ""
+"PNG and GIF pages become WebP, JPEG pages are optimized. Some other comic "
+"readers cannot show WebP."
+msgstr ""
+"עמודי PNG ו־GIF הופכים ל־WebP, ועמודי JPEG עוברים מיטוב. חלק מקוראי הקומיקס "
+"האחרים אינם יכולים להציג WebP."
+
+msgid "Repack as ZIP"
+msgstr "אריזה מחדש כ־ZIP"
+
+msgid "Every book becomes a ZIP: a CBR, CB7 or CBT is replaced by a CBZ."
+msgstr "כל ספר הופך ל־ZIP: CBR,‏ CB7 או CBT מוחלף ב־CBZ."
+
+msgid "Also write books that have damaged files, leaving those files out"
+msgstr "לכתוב גם ספרים עם קבצים פגומים, בלי הקבצים האלה"
+
+msgid "Page _height limit, in pixels:"
+msgstr "_מגבלת גובה עמוד, בפיקסלים:"
+
+msgid "WebP _quality:"
+msgstr "_איכות WebP:"
+
+msgid "_Least saving to shrink a book, in percent:"
+msgstr "חיסכון מזערי ל_הקטנת ספר, באחוזים:"
+
+msgid "Make books smaller when they are added to the library"
+msgstr "הקטנת ספרים בעת הוספתם לספרייה"
+
+msgid ""
+"The options above, also set by \"Make books smaller…\", are used without "
+"asking on each archive new to the library. A book only moved to another "
+"folder is left as it is."
+msgstr ""
+"האפשרויות שלמעלה, שגם \"הקטנת ספרים…\" קובעת אותן, מופעלות בלי לשאול על כל "
+"ארכיון חדש בספרייה. ספר שרק הועבר לתיקייה אחרת נשאר כמות שהוא."
+
+msgid "Shrink the oversized pages of those books too"
+msgstr "הקטנת העמודים הגדולים מדי גם בספרים אלה"
+
+msgid ""
+"Pages over a height limit lose detail. The original books go to the trash. A "
+"book with no trash is not shrunk."
+msgstr ""
+"עמודים מעל מגבלת הגובה מאבדים פרטים. הספרים המקוריים עוברים לאשפה. ספר שאין "
+"עבורו אשפה אינו מוקטן."
 
 # גלילה חכמה עם המקש רווח
 msgid "Use smart scrolling"
@@ -2347,30 +2393,37 @@ msgstr "לא נמצאה במערכת שום גרסה של Python Imaging Library
 msgid "Writing \"%s\""
 msgstr "כתיבת „%s”"
 
+msgid "Stop slideshow"
+msgstr "הפסק מצגת"
+
+msgid "Start slideshow"
+msgstr "התחל מצגת"
+
+#, python-format
+msgid "Make %d book smaller?"
+msgid_plural "Make %d books smaller?"
+msgstr[0] "להקטין ספר %d?"
+msgstr[1] "להקטין %d ספרים?"
+
+msgid "Shrink oversized pages"
+msgstr "הקטנת עמודים גדולים מדי"
+
 msgid ""
-"Each page taller than the limit is made as high as the limit and stored as a "
-"WebP at the quality set here. Such pages lose detail. A long strip, far "
-"higher than wide, is judged by its width alone. Each book written goes to "
-"the trash as it was, from where it can be put back."
-msgstr ""
-"כל עמוד גבוה מהמגבלה מוקטן לגובה המגבלה ונשמר כ־WebP באיכות שנקבעה כאן. "
-"עמודים כאלה מאבדים פרטים. רצועה ארוכה, גבוהה בהרבה מרוחבה, נשפטת לפי רוחבה "
-"בלבד. כל ספר שנכתב עובר לאשפה כפי שהיה, ומשם אפשר לשחזר אותו."
-
-msgid "Page _height limit, in pixels:"
-msgstr "_מגבלת גובה עמוד, בפיקסלים:"
-
-msgid "WebP _quality:"
-msgstr "_איכות WebP:"
-
-msgid "_Least saving to tick a book, in percent:"
-msgstr "חיסכון מזערי ל_סימון ספר, באחוזים:"
-
-msgid "Also make the other pages smaller without loss"
-msgstr "גם להקטין את שאר הדפים ללא אובדן"
+"Pages over a height limit lose detail. The original books go to the trash."
+msgstr "עמודים מעל מגבלת הגובה מאבדים פרטים. הספרים המקוריים עוברים לאשפה."
 
 msgid "_Find books"
 msgstr "_חיפוש ספרים"
+
+msgid "_Make smaller"
+msgstr "_הקטנה"
+
+#, python-format
+msgid "%d book cannot be written in its format, and stays as it is."
+msgid_plural ""
+"%d books cannot be written in their format, and stay as they are."
+msgstr[0] "ספר %d אינו ניתן לכתיבה בתבנית שלו ונשאר כמות שהוא."
+msgstr[1] "%d ספרים אינם ניתנים לכתיבה בתבנית שלהם ונשארים כמות שהם."
 
 #, python-format
 msgid "There is no trash for %d of these books."
@@ -2405,15 +2458,18 @@ msgid ""
 "to be ticked."
 msgstr "הקטנתו חוסכת חלק קטן יותר מהספר מהמינימום שנקבע לסימון ספר."
 
-msgid "_Shrink"
-msgstr "_הקטנה"
-
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
 "%(count)d books have pages over the limit, about %(size)s to save"
 msgstr[0] "%(count)d ספר עם עמודים מעל המגבלה, כ־%(size)s לחיסכון"
 msgstr[1] "%(count)d ספרים עם עמודים מעל המגבלה, כ־%(size)s לחיסכון"
+
+#, python-format
+msgid "%d other book is written without shrinking its pages"
+msgid_plural "%d other books are written without shrinking their pages"
+msgstr[0] "ספר %d נוסף נכתב בלי הקטנת עמודיו"
+msgstr[1] "%d ספרים נוספים נכתבים בלי הקטנת עמודיהם"
 
 #, python-format
 msgid "%d original will be deleted permanently"
@@ -2437,12 +2493,6 @@ msgstr ""
 
 msgid "_Delete originals permanently"
 msgstr "מחיקת המקוריים _לצמיתות"
-
-msgid "Stop slideshow"
-msgstr "הפסק מצגת"
-
-msgid "Start slideshow"
-msgstr "התחל מצגת"
 
 #. TRANSLATORS: The status bar's scale of a page that was stretched
 #. out of its proportions to match the other page's size, such as
@@ -2637,14 +2687,8 @@ msgstr "שמירת הסיבוב _לקובץ"
 msgid "Rename arc_hive…"
 msgstr "שינ_וי שם ארכיון…"
 
-msgid "Make pages smaller _without loss…"
-msgstr "ה_קטנת עמודים ללא אובדן…"
-
-msgid "Shrin_k oversized pages…"
-msgstr "הקטנ_ת עמודים גדולים מדי…"
-
-msgid "Repack as _ZIP…"
-msgstr "אריזה מחדש כ־_ZIP…"
+msgid "Free _up space…"
+msgstr "פינוי מ_קום…"
 
 msgid "_Delete page"
 msgstr "_מחיקת עמוד"
@@ -2795,9 +2839,6 @@ msgstr "_תצוגה"
 
 msgid "_Image"
 msgstr "ת_מונה"
-
-msgid "Free _up space"
-msgstr "פינוי מ_קום"
 
 msgid "_Help"
 msgstr "ע_זרה"
@@ -3012,53 +3053,8 @@ msgstr "מכילה ארכיונים אחרים"
 msgid "no PNG, GIF or JPEG pages"
 msgstr "אין עמודי PNG, GIF או JPEG"
 
-#, python-format
-msgid "Repack %d book as a ZIP?"
-msgid_plural "Repack %d books as ZIP?"
-msgstr[0] "לארוז מחדש ספר %d כ־ZIP?"
-msgstr[1] "לארוז מחדש %d ספרים כ־ZIP?"
-
-msgid ""
-"Each book is written again as a ZIP, with every file in it as it was: pages "
-"already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
-"replaced by the ZIP, named .cbz in place of .cbr, .cb7 or .cbt, and .zip in "
-"place of any other extension. A ZIP is replaced where that makes it smaller "
-"or faster to read."
-msgstr ""
-"כל ספר נכתב מחדש כ־ZIP, וכל קובץ בו כפי שהיה: עמודים שכבר דחוסים נשמרים כמות "
-"שהם, והשאר נדחס. ספר RAR,‏ 7z או tar מוחלף ב־ZIP, עם ‎.cbz במקום ‎.cbr,‏ ‎.cb7 או "
-"‎.cbt, ו־‎.zip במקום כל סיומת אחרת. ZIP מוחלף אם כך הוא יוצא קטן יותר או מהיר "
-"יותר לקריאה."
-
-msgid "_Repack"
-msgstr "_אריזה מחדש"
-
-#, python-format
-msgid "Make the pages of %d book smaller?"
-msgid_plural "Make the pages of %d books smaller?"
-msgstr[0] "להקטין את העמודים של %d חוברת?"
-msgstr[1] "להקטין את העמודים של %d חוברות?"
-
-msgid ""
-"Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimized without loss. Some other comic "
-"readers cannot show WebP pages."
-msgstr ""
-"כל חוברת נכתבת מחדש: כל עמוד PNG או GIF שקטן כך יותר כ־WebP ללא אובדן, וכל "
-"עמוד JPEG ממוטב ללא אובדן. חלק מקוראי הקומיקס האחרים אינם יכולים להציג עמודי "
-"WebP."
-
-msgid "_Make smaller"
-msgstr "_הקטנה"
-
-msgid "Also write books that have damaged files, leaving those files out"
-msgstr "לכתוב גם ספרים עם קבצים פגומים, בלי הקבצים האלה"
-
-msgid "Also make the pages smaller without loss"
-msgstr "גם להקטין את הדפים ללא אובדן"
-
-msgid "Also repack each book as a ZIP"
-msgstr "גם לארוז מחדש כל ספר כ־ZIP"
+msgid "shrinking its pages would save too little"
+msgstr "הקטנת עמודיו תחסוך מעט מדי"
 
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
@@ -3072,15 +3068,6 @@ msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] "נעצר, %d חוברת טרם נבדקה"
 msgstr[1] "נעצר, %d חוברות טרם נבדקו"
 
-msgid "Shrinking pages"
-msgstr "עמודים גדולים מוקטנים"
-
-msgid "Repacking books as ZIP"
-msgstr "אריזת ספרים מחדש כ־ZIP"
-
-msgid "Making pages smaller"
-msgstr "העמודים מוקטנים"
-
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -3090,28 +3077,16 @@ msgid "The disk is full."
 msgstr "הדיסק מלא."
 
 #, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s larger"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
-msgstr[0] "ספר %(count)d נארז מחדש כ־ZIP, גדול יותר ב־%(size)s"
-msgstr[1] "%(count)d ספרים נארזו מחדש כ־ZIP, גדולים יותר ב־%(size)s"
+msgid "%(count)d book written again, %(size)s larger"
+msgid_plural "%(count)d books written again, %(size)s larger"
+msgstr[0] "ספר %(count)d נכתב מחדש, גדול יותר ב־%(size)s"
+msgstr[1] "%(count)d ספרים נכתבו מחדש, גדולים יותר ב־%(size)s"
 
 #, python-format
-msgid "%(count)d book shrunk, %(size)s smaller"
-msgid_plural "%(count)d books shrunk, %(size)s smaller"
-msgstr[0] "%(count)d ספר הוקטן, קטן ב־%(size)s"
-msgstr[1] "%(count)d ספרים הוקטנו, קטנים ב־%(size)s"
-
-#, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s smaller"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
-msgstr[0] "ספר %(count)d נארז מחדש כ־ZIP, קטן יותר ב־%(size)s"
-msgstr[1] "%(count)d ספרים נארזו מחדש כ־ZIP, קטנים יותר ב־%(size)s"
-
-#, python-format
-msgid "%(count)d book stored with WebP pages, %(size)s smaller"
-msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
-msgstr[0] "%(count)d חוברת נשמרה עם עמודי WebP, קטנה ב־%(size)s"
-msgstr[1] "%(count)d חוברות נשמרו עם עמודי WebP, קטנות ב־%(size)s"
+msgid "%(count)d book written again, %(size)s smaller"
+msgid_plural "%(count)d books written again, %(size)s smaller"
+msgstr[0] "ספר %(count)d נכתב מחדש, קטן יותר ב־%(size)s"
+msgstr[1] "%(count)d ספרים נכתבו מחדש, קטנים יותר ב־%(size)s"
 
 #, python-format
 msgid "%d book stored without its damaged files"
@@ -3296,6 +3271,9 @@ msgstr "הסרה וה_עברה לאשפה"
 
 msgid "Clean _up"
 msgstr "_טיהור"
+
+msgid "M_ake books smaller…"
+msgstr "ה_קטנת ספרים…"
 
 msgid "Find _duplicates"
 msgstr "חיפוש _כפילויות"
@@ -3823,6 +3801,134 @@ msgstr "_כלול"
 msgid "_Look for new books when the library is first shown"
 msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונה"
 
+#~ msgid ""
+#~ "\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold "
+#~ "no file, its comment and the comments of its files. The folders and "
+#~ "comments of other formats are not read."
+#~ msgstr ""
+#~ "\"אריזה מחדש כ־ZIP…\" מעבירה מ־ZIP או CBZ את התיקיות שאין בהן קובץ, את "
+#~ "ההערה שלו ואת ההערות של הקבצים שבו. תיקיות והערות של תבניות אחרות אינן "
+#~ "נקראות."
+
+#~ msgid "Repack books as ZIP when they are added to the library"
+#~ msgstr "אריזת ספרים מחדש כ־ZIP בעת הוספתם לספרייה"
+
+#~ msgid ""
+#~ "\"Repack as ZIP…\" runs without asking on each archive new to the "
+#~ "library, with the options its question would have ticked. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP. A book only moved to another folder is "
+#~ "left as it is."
+#~ msgstr ""
+#~ "\"אריזה מחדש כ־ZIP…\" פועלת בלי לשאול על כל ארכיון חדש בספרייה, עם "
+#~ "האפשרויות שהיו מסומנות בשאלה שלה. ספר RAR,‏ 7z או tar מוחלף ב־ZIP. ספר שרק "
+#~ "הועבר לתיקייה אחרת נשאר כמות שהוא."
+
+#~ msgid ""
+#~ "Each page taller than the limit is made as high as the limit and stored "
+#~ "as a WebP at the quality set here. Such pages lose detail. A long strip, "
+#~ "far higher than wide, is judged by its width alone. Each book written "
+#~ "goes to the trash as it was, from where it can be put back."
+#~ msgstr ""
+#~ "כל עמוד גבוה מהמגבלה מוקטן לגובה המגבלה ונשמר כ־WebP באיכות שנקבעה כאן. "
+#~ "עמודים כאלה מאבדים פרטים. רצועה ארוכה, גבוהה בהרבה מרוחבה, נשפטת לפי "
+#~ "רוחבה בלבד. כל ספר שנכתב עובר לאשפה כפי שהיה, ומשם אפשר לשחזר אותו."
+
+#~ msgid "_Least saving to tick a book, in percent:"
+#~ msgstr "חיסכון מזערי ל_סימון ספר, באחוזים:"
+
+#~ msgid "Also make the other pages smaller without loss"
+#~ msgstr "גם להקטין את שאר הדפים ללא אובדן"
+
+#~ msgid "_Shrink"
+#~ msgstr "_הקטנה"
+
+#~ msgid "Make pages smaller _without loss…"
+#~ msgstr "ה_קטנת עמודים ללא אובדן…"
+
+#~ msgid "Shrin_k oversized pages…"
+#~ msgstr "הקטנ_ת עמודים גדולים מדי…"
+
+#~ msgid "Repack as _ZIP…"
+#~ msgstr "אריזה מחדש כ־_ZIP…"
+
+#~ msgid "Free _up space"
+#~ msgstr "פינוי מ_קום"
+
+#, python-format
+#~ msgid "Repack %d book as a ZIP?"
+#~ msgid_plural "Repack %d books as ZIP?"
+#~ msgstr[0] "לארוז מחדש ספר %d כ־ZIP?"
+#~ msgstr[1] "לארוז מחדש %d ספרים כ־ZIP?"
+
+#~ msgid ""
+#~ "Each book is written again as a ZIP, with every file in it as it was: "
+#~ "pages already compressed are stored, the rest compressed. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP, named .cbz in place of .cbr, .cb7 "
+#~ "or .cbt, and .zip in place of any other extension. A ZIP is replaced "
+#~ "where that makes it smaller or faster to read."
+#~ msgstr ""
+#~ "כל ספר נכתב מחדש כ־ZIP, וכל קובץ בו כפי שהיה: עמודים שכבר דחוסים נשמרים "
+#~ "כמות שהם, והשאר נדחס. ספר RAR,‏ 7z או tar מוחלף ב־ZIP, עם ‎.cbz במקום ‎.cbr,‏ "
+#~ "‎.cb7 או ‎.cbt, ו־‎.zip במקום כל סיומת אחרת. ZIP מוחלף אם כך הוא יוצא קטן "
+#~ "יותר או מהיר יותר לקריאה."
+
+#~ msgid "_Repack"
+#~ msgstr "_אריזה מחדש"
+
+#, python-format
+#~ msgid "Make the pages of %d book smaller?"
+#~ msgid_plural "Make the pages of %d books smaller?"
+#~ msgstr[0] "להקטין את העמודים של %d חוברת?"
+#~ msgstr[1] "להקטין את העמודים של %d חוברות?"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimized without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "כל חוברת נכתבת מחדש: כל עמוד PNG או GIF שקטן כך יותר כ־WebP ללא אובדן, "
+#~ "וכל עמוד JPEG ממוטב ללא אובדן. חלק מקוראי הקומיקס האחרים אינם יכולים "
+#~ "להציג עמודי WebP."
+
+#~ msgid "Also make the pages smaller without loss"
+#~ msgstr "גם להקטין את הדפים ללא אובדן"
+
+#~ msgid "Also repack each book as a ZIP"
+#~ msgstr "גם לארוז מחדש כל ספר כ־ZIP"
+
+#~ msgid "Shrinking pages"
+#~ msgstr "עמודים גדולים מוקטנים"
+
+#~ msgid "Repacking books as ZIP"
+#~ msgstr "אריזת ספרים מחדש כ־ZIP"
+
+#~ msgid "Making pages smaller"
+#~ msgstr "העמודים מוקטנים"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s larger"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
+#~ msgstr[0] "ספר %(count)d נארז מחדש כ־ZIP, גדול יותר ב־%(size)s"
+#~ msgstr[1] "%(count)d ספרים נארזו מחדש כ־ZIP, גדולים יותר ב־%(size)s"
+
+#, python-format
+#~ msgid "%(count)d book shrunk, %(size)s smaller"
+#~ msgid_plural "%(count)d books shrunk, %(size)s smaller"
+#~ msgstr[0] "%(count)d ספר הוקטן, קטן ב־%(size)s"
+#~ msgstr[1] "%(count)d ספרים הוקטנו, קטנים ב־%(size)s"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s smaller"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
+#~ msgstr[0] "ספר %(count)d נארז מחדש כ־ZIP, קטן יותר ב־%(size)s"
+#~ msgstr[1] "%(count)d ספרים נארזו מחדש כ־ZIP, קטנים יותר ב־%(size)s"
+
+#, python-format
+#~ msgid "%(count)d book stored with WebP pages, %(size)s smaller"
+#~ msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
+#~ msgstr[0] "%(count)d חוברת נשמרה עם עמודי WebP, קטנה ב־%(size)s"
+#~ msgstr[1] "%(count)d חוברות נשמרו עם עמודי WebP, קטנות ב־%(size)s"
+
 #~ msgctxt "Library covers menu"
 #~ msgid "_Watched folders…"
 #~ msgstr "מדו_רים נצפים…"
@@ -3953,9 +4059,6 @@ msgstr "_חפש ספרים חדשים עם הצגת הספרייה לראשונ�
 
 #~ msgid "Watched folders…"
 #~ msgstr "מדורים נצפים…"
-
-#~ msgid "Free up space"
-#~ msgstr "פינוי מקום"
 
 #~ msgid "Select books"
 #~ msgstr "בחירת חוברות"

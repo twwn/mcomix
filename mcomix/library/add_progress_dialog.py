@@ -81,6 +81,9 @@ class _AddLibraryProgressDialog(Dialog):
         self._gone_through = 0
         self._added = 0
         self._not_added: list[str] = []
+        #: The books added that the library did not hold before, or only
+        #: for having been read, by their absolute paths.
+        self.newly_held: list[str] = []
         self._timer = 0
         self.set_size_request(400, -1)
         self.set_resizable(False)
@@ -152,8 +155,16 @@ class _AddLibraryProgressDialog(Dialog):
                 while self._gone_through < len(self._paths):
                     path = self._paths[self._gone_through]
                     self._gone_through += 1
+                    # Asked inside the transaction, so that of two
+                    # MComix adding one book only one finds it new.
+                    held = os.path.abspath(path)
+                    collected = backend.is_collected(held)
                     if backend.add_book(path, self._collection):
                         self._added += 1
+                        # Still not held under this path where it leads
+                        # to a book held under another.
+                        if not collected and backend.is_collected(held):
+                            self.newly_held.append(held)
                     elif not archive_tools.is_later_volume(path):
                         # A later volume is left out on purpose: its set
                         # is read through the first, so nothing is

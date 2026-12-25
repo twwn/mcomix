@@ -142,6 +142,17 @@ class PreferencesDialogTest(MainWindowOpenTest):
         counter.set_value(osd.PageCounter.ALWAYS)
         self.assertTrue(clock.get_sensitive())
 
+    def test_added_books_are_shrunk_only_where_they_are_made_smaller(self):
+        self._open()
+        added = self._labelled(
+            'Make books smaller when they are added to the library')
+        shrink = self._labelled(
+            'Shrink the oversized pages of those books too')
+        self.assertFalse(added.get_active() or shrink.get_active())
+        self.assertFalse(shrink.get_sensitive())
+        added.set_active(True)
+        self.assertTrue(shrink.get_sensitive())
+
     def _entry(self, tooltip):
         """The entry of the open dialog whose tooltip starts <tooltip>."""
         entry, = [widget for widget in descendants(self.dialog)

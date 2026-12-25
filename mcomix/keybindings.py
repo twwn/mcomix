@@ -157,11 +157,7 @@ BINDING_INFO: "dict[str, dict[str, str]]" = {
                            'group': _('File')},
     'rename_page': {'title': _('Rename page'), 'group': _('File')},
     'rename_book': {'title': _('Rename archive'), 'group': _('File')},
-    'store_webp': {'title': _('Make pages smaller without loss'),
-                   'group': _('File')},
-    'shrink_pages': {'title': _('Shrink oversized pages'),
-                     'group': _('File')},
-    'repack_book': {'title': _('Repack as ZIP'), 'group': _('File')},
+    'make_smaller': {'title': _('Free up space'), 'group': _('File')},
     'undo': {'title': _('Undo'), 'group': _('Edit')},
     'redo': {'title': _('Redo'), 'group': _('Edit')},
     'undo_all': {'title': _('Undo all'), 'group': _('Edit')},
@@ -225,6 +221,11 @@ UNREADABLE: Binding = (0, Gdk.ModifierType(0))
 #: say so: every action without a key has one, and an action given its
 #: first default key by a later MComix is to take it.
 _WITHOUT_KEYS = 'without keys'
+
+
+#: The actions that became one, under the names an earlier MComix stored
+#: their keys by: the keys of all of them reach that one.
+_BECAME = {'make_smaller': ('store_webp', 'shrink_pages', 'repack_book')}
 
 
 def parse_accelerator(accelerator: str) -> Binding:
@@ -611,6 +612,10 @@ class _KeybindingManager:
                 log.warning('Ignoring the stored shortcuts %r for %r: '
                             'not a list', stored, action)
                 stored = []
+            for former in _BECAME.get(action, ()):
+                keys = stored_action_bindings.get(former)
+                if isinstance(keys, list):
+                    stored = stored + keys
             for keyname in stored:
                 if not isinstance(keyname, str):
                     log.warning('Ignoring the stored shortcut %r for %r: '

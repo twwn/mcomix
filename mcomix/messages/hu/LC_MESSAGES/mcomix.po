@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Comix 4.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 15:33+0100\n"
+"POT-Creation-Date: 2026-12-25 02:24+0100\n"
 "PO-Revision-Date: 2009-01-26 19:34+0100\n"
 "Last-Translator: Ernő Drabik <drerno@gmail.com>\n"
 "Language-Team: \n"
@@ -67,10 +67,6 @@ msgstr "! Nem sikerült feldolgozni a(z) %s könyvjelzőfájlt"
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr ""
 "! Nem sikerült menteni a(z) %(file)s fájlt ide: %(directory)s: %(error)s"
-
-#, python-format
-msgid "Could not save \"%(file)s\" to \"%(directory)s\""
-msgstr "Nem sikerült menteni: „%(file)s” ide: „%(directory)s”"
 
 #, python-format
 msgid "Replace existing bookmark on page %s?"
@@ -436,6 +432,10 @@ msgstr "Mentve mint %s"
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Nem sikerült menteni a(z) %(archivefile)s archívumot: %(error)s"
+
+#, python-format
+msgid "Could not save \"%(file)s\" to \"%(directory)s\""
+msgstr "Nem sikerült menteni: „%(file)s” ide: „%(directory)s”"
 
 msgid "The open book keeps its changes."
 msgstr "A megnyitott könyv megtartja a módosításait."
@@ -932,14 +932,8 @@ msgstr "Törlés"
 msgid "Delete permanently"
 msgstr "Végleges törlés"
 
-msgid "Make pages smaller without loss"
-msgstr "Oldalak kicsinyítése veszteség nélkül"
-
-msgid "Shrink oversized pages"
-msgstr "Túl nagy oldalak kicsinyítése"
-
-msgid "Repack as ZIP"
-msgstr "Újracsomagolás ZIP-ként"
+msgid "Free up space"
+msgstr "Hely felszabadítása"
 
 msgid "Undo"
 msgstr "Visszavonás"
@@ -1489,11 +1483,11 @@ msgid "Keep empty folders and comments when repacking as ZIP"
 msgstr "Üres mappák és megjegyzések megtartása ZIP-ként való újracsomagoláskor"
 
 msgid ""
-"\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
+"\"Repack as ZIP\" carries over from a ZIP or CBZ its folders that hold no "
 "file, its comment and the comments of its files. The folders and comments of "
 "other formats are not read."
 msgstr ""
-"„Újracsomagolás ZIP-ként…” átveszi a ZIP vagy CBZ fájl nélküli mappáit, "
+"„Újracsomagolás ZIP-ként” átveszi a ZIP vagy CBZ fájl nélküli mappáit, "
 "megjegyzését és fájljainak megjegyzéseit. Más formátumok mappái és "
 "megjegyzései nem kerülnek beolvasásra."
 
@@ -1505,6 +1499,60 @@ msgstr "Egyszer s mindenkorra megválaszolt kérdések"
 
 msgid "Ask _every prompt again"
 msgstr "Kérdezzen _újra mindenről"
+
+msgid "Making books smaller"
+msgstr "Könyvek kicsinyítése"
+
+msgid "Make pages smaller without loss"
+msgstr "Oldalak kicsinyítése veszteség nélkül"
+
+msgid ""
+"PNG and GIF pages become WebP, JPEG pages are optimized. Some other comic "
+"readers cannot show WebP."
+msgstr ""
+"A PNG és GIF oldalak WebP formátumúak lesznek, a JPEG oldalak optimalizálva "
+"lesznek. Néhány más képregényolvasó nem tudja megjeleníteni a WebP-t."
+
+msgid "Repack as ZIP"
+msgstr "Újracsomagolás ZIP-ként"
+
+msgid "Every book becomes a ZIP: a CBR, CB7 or CBT is replaced by a CBZ."
+msgstr "Minden könyv ZIP lesz: a CBR, CB7 vagy CBT helyére CBZ kerül."
+
+msgid "Also write books that have damaged files, leaving those files out"
+msgstr "A sérült fájlokat tartalmazó könyveket is írja, e fájlok nélkül"
+
+msgid "Page _height limit, in pixels:"
+msgstr "Oldal_magasság határa, képpontban:"
+
+msgid "WebP _quality:"
+msgstr "WebP-_minőség:"
+
+msgid "_Least saving to shrink a book, in percent:"
+msgstr "Kicsinyítéshez szükséges legkisebb megtakarítás, _százalékban:"
+
+msgid "Make books smaller when they are added to the library"
+msgstr "Könyvek kicsinyítése a könyvtárhoz adáskor"
+
+msgid ""
+"The options above, also set by \"Make books smaller…\", are used without "
+"asking on each archive new to the library. A book only moved to another "
+"folder is left as it is."
+msgstr ""
+"A fenti beállítások, amelyeket a „Könyvek kicsinyítése…” is megad, kérdés "
+"nélkül érvényesülnek minden, a könyvtárban új archívumra. A csak másik "
+"mappába áthelyezett könyv marad, ahogy van."
+
+msgid "Shrink the oversized pages of those books too"
+msgstr "E könyvek túl nagy oldalainak kicsinyítése is"
+
+msgid ""
+"Pages over a height limit lose detail. The original books go to the trash. A "
+"book with no trash is not shrunk."
+msgstr ""
+"A magassági korlát feletti oldalak részleteket veszítenek. Az eredeti "
+"könyvek a kukába kerülnek. Az a könyv, amelyhez nincs kuka, nem lesz "
+"kicsinyítve."
 
 msgid "Use smart scrolling"
 msgstr "Intelligens görgetés használata"
@@ -2386,32 +2434,39 @@ msgstr ""
 msgid "Writing \"%s\""
 msgstr "„%s” írása"
 
+msgid "Stop slideshow"
+msgstr "Diavetítés leállítása"
+
+msgid "Start slideshow"
+msgstr "Diavetítés indítása"
+
+#, python-format
+msgid "Make %d book smaller?"
+msgid_plural "Make %d books smaller?"
+msgstr[0] "%d könyv kicsinyítése?"
+msgstr[1] "%d könyv kicsinyítése?"
+
+msgid "Shrink oversized pages"
+msgstr "Túl nagy oldalak kicsinyítése"
+
 msgid ""
-"Each page taller than the limit is made as high as the limit and stored as a "
-"WebP at the quality set here. Such pages lose detail. A long strip, far "
-"higher than wide, is judged by its width alone. Each book written goes to "
-"the trash as it was, from where it can be put back."
+"Pages over a height limit lose detail. The original books go to the trash."
 msgstr ""
-"A határnál magasabb oldalak a határ magasságára kicsinyülnek, és WebP-ként "
-"mentődnek az itt beállított minőségben. Az ilyen oldalak részleteket "
-"veszítenek. A hosszú szalagot, amely jóval magasabb, mint széles, csak a "
-"szélessége alapján ítéli meg. Minden megírt könyv eredeti formájában a "
-"Kukába kerül, ahonnan visszaállítható."
-
-msgid "Page _height limit, in pixels:"
-msgstr "Oldal_magasság határa, képpontban:"
-
-msgid "WebP _quality:"
-msgstr "WebP-_minőség:"
-
-msgid "_Least saving to tick a book, in percent:"
-msgstr "Kijelöléshez szükséges legkisebb megtakarítás, _százalékban:"
-
-msgid "Also make the other pages smaller without loss"
-msgstr "A többi oldal veszteségmentes kicsinyítése is"
+"A magassági korlát feletti oldalak részleteket veszítenek. Az eredeti "
+"könyvek a kukába kerülnek."
 
 msgid "_Find books"
 msgstr "Könyvek k_eresése"
+
+msgid "_Make smaller"
+msgstr "_Kicsinyítés"
+
+#, python-format
+msgid "%d book cannot be written in its format, and stays as it is."
+msgid_plural ""
+"%d books cannot be written in their format, and stay as they are."
+msgstr[0] "%d könyv nem írható a saját formátumában, és változatlan marad."
+msgstr[1] "%d könyv nem írható a saját formátumában, és változatlan marad."
 
 #, python-format
 msgid "There is no trash for %d of these books."
@@ -2451,9 +2506,6 @@ msgstr ""
 "A kicsinyítése kisebb részt takarít meg a könyvből, mint a kijelöléshez "
 "beállított legkisebb érték."
 
-msgid "_Shrink"
-msgstr "_Kicsinyítés"
-
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
@@ -2462,6 +2514,12 @@ msgstr[0] ""
 "%(count)d könyvben vannak a határ feletti oldalak, kb. %(size)s megtakarítás"
 msgstr[1] ""
 "%(count)d könyvben vannak a határ feletti oldalak, kb. %(size)s megtakarítás"
+
+#, python-format
+msgid "%d other book is written without shrinking its pages"
+msgid_plural "%d other books are written without shrinking their pages"
+msgstr[0] "További %d könyv az oldalai kicsinyítése nélkül lesz megírva"
+msgstr[1] "További %d könyv az oldalai kicsinyítése nélkül lesz megírva"
 
 #, python-format
 msgid "%d original will be deleted permanently"
@@ -2486,12 +2544,6 @@ msgstr ""
 
 msgid "_Delete originals permanently"
 msgstr "Az eredetik _végleges törlése"
-
-msgid "Stop slideshow"
-msgstr "Diavetítés leállítása"
-
-msgid "Start slideshow"
-msgstr "Diavetítés indítása"
 
 #. TRANSLATORS: The status bar's scale of a page that was stretched
 #. out of its proportions to match the other page's size, such as
@@ -2685,14 +2737,8 @@ msgstr "Forgatás mentése a _fájlba"
 msgid "Rename arc_hive…"
 msgstr "A_rchívum átnevezése…"
 
-msgid "Make pages smaller _without loss…"
-msgstr "Oldalak ki_csinyítése veszteség nélkül…"
-
-msgid "Shrin_k oversized pages…"
-msgstr "Túl nagy o_ldalak kicsinyítése…"
-
-msgid "Repack as _ZIP…"
-msgstr "Újracsomagolás _ZIP-ként…"
+msgid "Free _up space…"
+msgstr "_Hely felszabadítása…"
 
 msgid "_Delete page"
 msgstr "Ol_dal törlése"
@@ -2842,9 +2888,6 @@ msgstr "_Nézet"
 
 msgid "_Image"
 msgstr "Ké_p"
-
-msgid "Free _up space"
-msgstr "_Hely felszabadítása"
 
 msgid "_Help"
 msgstr "_Súgó"
@@ -3057,55 +3100,8 @@ msgstr "más archívumokat tartalmaz"
 msgid "no PNG, GIF or JPEG pages"
 msgstr "nincsenek PNG-, GIF- vagy JPEG-oldalak"
 
-#, python-format
-msgid "Repack %d book as a ZIP?"
-msgid_plural "Repack %d books as ZIP?"
-msgstr[0] "%d könyv újracsomagolása ZIP-ként?"
-msgstr[1] "%d könyv újracsomagolása ZIP-ként?"
-
-msgid ""
-"Each book is written again as a ZIP, with every file in it as it was: pages "
-"already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
-"replaced by the ZIP, named .cbz in place of .cbr, .cb7 or .cbt, and .zip in "
-"place of any other extension. A ZIP is replaced where that makes it smaller "
-"or faster to read."
-msgstr ""
-"Minden könyv újra íródik ZIP-ként, minden fájlja úgy, ahogy volt: a már "
-"tömörített oldalak változatlanul tárolódnak, a többi tömörül. A RAR, 7z vagy "
-"tar könyvet a ZIP váltja fel, .cbz-vel a .cbr, .cb7 vagy .cbt helyett, "
-"és .zip-pel minden más kiterjesztés helyett. Egy ZIP akkor cserélődik, ha "
-"ettől kisebb vagy gyorsabban olvasható lesz."
-
-msgid "_Repack"
-msgstr "_Újracsomagolás"
-
-#, python-format
-msgid "Make the pages of %d book smaller?"
-msgid_plural "Make the pages of %d books smaller?"
-msgstr[0] "Kicsinyíti %d könyv oldalait?"
-msgstr[1] "Kicsinyíti %d könyv oldalait?"
-
-msgid ""
-"Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimized without loss. Some other comic "
-"readers cannot show WebP pages."
-msgstr ""
-"Minden könyv újra íródik: minden PNG- vagy GIF-oldal, amely így kisebb, "
-"veszteségmentes WebP-ként, és minden JPEG-oldal veszteség nélkül "
-"optimalizálva. Néhány más képregényolvasó nem tudja megjeleníteni a WebP-"
-"oldalakat."
-
-msgid "_Make smaller"
-msgstr "_Kicsinyítés"
-
-msgid "Also write books that have damaged files, leaving those files out"
-msgstr "A sérült fájlokat tartalmazó könyveket is írja, e fájlok nélkül"
-
-msgid "Also make the pages smaller without loss"
-msgstr "Az oldalak veszteségmentes kicsinyítése is"
-
-msgid "Also repack each book as a ZIP"
-msgstr "Minden könyv újracsomagolása ZIP-be is"
+msgid "shrinking its pages would save too little"
+msgstr "az oldalai kicsinyítése túl keveset takarítana meg"
 
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
@@ -3119,15 +3115,6 @@ msgid_plural "Stopped with %d books not yet looked at"
 msgstr[0] "Leállítva, %d könyv még nincs megvizsgálva"
 msgstr[1] "Leállítva, %d könyv még nincs megvizsgálva"
 
-msgid "Shrinking pages"
-msgstr "Nagy oldalak kicsinyítése"
-
-msgid "Repacking books as ZIP"
-msgstr "Könyvek újracsomagolása ZIP-ként"
-
-msgid "Making pages smaller"
-msgstr "Oldalak kicsinyítése"
-
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -3139,28 +3126,16 @@ msgid "The disk is full."
 msgstr "A lemez megtelt."
 
 #, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s larger"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
-msgstr[0] "%(count)d könyv ZIP-ként újracsomagolva, %(size)s-tal nagyobb"
-msgstr[1] "%(count)d könyv ZIP-ként újracsomagolva, %(size)s-tal nagyobb"
+msgid "%(count)d book written again, %(size)s larger"
+msgid_plural "%(count)d books written again, %(size)s larger"
+msgstr[0] "%(count)d könyv újraírva, %(size)s-tal nagyobb"
+msgstr[1] "%(count)d könyv újraírva, %(size)s-tal nagyobb"
 
 #, python-format
-msgid "%(count)d book shrunk, %(size)s smaller"
-msgid_plural "%(count)d books shrunk, %(size)s smaller"
-msgstr[0] "%(count)d könyv kicsinyítve, %(size)s megtakarítás"
-msgstr[1] "%(count)d könyv kicsinyítve, %(size)s megtakarítás"
-
-#, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s smaller"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
-msgstr[0] "%(count)d könyv ZIP-ként újracsomagolva, %(size)s-tal kisebb"
-msgstr[1] "%(count)d könyv ZIP-ként újracsomagolva, %(size)s-tal kisebb"
-
-#, python-format
-msgid "%(count)d book stored with WebP pages, %(size)s smaller"
-msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
-msgstr[0] "%(count)d könyv tárolva WebP-oldalakkal, megtakarítva: %(size)s"
-msgstr[1] "%(count)d könyv tárolva WebP-oldalakkal, megtakarítva: %(size)s"
+msgid "%(count)d book written again, %(size)s smaller"
+msgid_plural "%(count)d books written again, %(size)s smaller"
+msgstr[0] "%(count)d könyv újraírva, megtakarítva: %(size)s"
+msgstr[1] "%(count)d könyv újraírva, megtakarítva: %(size)s"
 
 #, python-format
 msgid "%d book stored without its damaged files"
@@ -3354,6 +3329,9 @@ msgstr "Eltávolítás és át_helyezés a Kukába"
 
 msgid "Clean _up"
 msgstr "T_isztítás"
+
+msgid "M_ake books smaller…"
+msgstr "Könyvek ki_csinyítése…"
 
 msgid "Find _duplicates"
 msgstr "_Duplikátumok keresése"
@@ -3887,6 +3865,139 @@ msgstr "_Visszavétel"
 msgid "_Look for new books when the library is first shown"
 msgstr "_Új könyvek keresése a könyvtár első megjelenítésekor"
 
+#~ msgid ""
+#~ "\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold "
+#~ "no file, its comment and the comments of its files. The folders and "
+#~ "comments of other formats are not read."
+#~ msgstr ""
+#~ "„Újracsomagolás ZIP-ként…” átveszi a ZIP vagy CBZ fájl nélküli mappáit, "
+#~ "megjegyzését és fájljainak megjegyzéseit. Más formátumok mappái és "
+#~ "megjegyzései nem kerülnek beolvasásra."
+
+#~ msgid "Repack books as ZIP when they are added to the library"
+#~ msgstr "Könyvek újracsomagolása ZIP-ként a könyvtárhoz adáskor"
+
+#~ msgid ""
+#~ "\"Repack as ZIP…\" runs without asking on each archive new to the "
+#~ "library, with the options its question would have ticked. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP. A book only moved to another folder is "
+#~ "left as it is."
+#~ msgstr ""
+#~ "Az „Újracsomagolás ZIP-ként…” kérdés nélkül lefut minden, a könyvtárban "
+#~ "új archívumra, azokkal a beállításokkal, amelyek a kérdésében be lennének "
+#~ "jelölve. A RAR, 7z vagy tar könyvet a ZIP váltja fel. A csak másik "
+#~ "mappába áthelyezett könyv marad, ahogy van."
+
+#~ msgid ""
+#~ "Each page taller than the limit is made as high as the limit and stored "
+#~ "as a WebP at the quality set here. Such pages lose detail. A long strip, "
+#~ "far higher than wide, is judged by its width alone. Each book written "
+#~ "goes to the trash as it was, from where it can be put back."
+#~ msgstr ""
+#~ "A határnál magasabb oldalak a határ magasságára kicsinyülnek, és WebP-"
+#~ "ként mentődnek az itt beállított minőségben. Az ilyen oldalak részleteket "
+#~ "veszítenek. A hosszú szalagot, amely jóval magasabb, mint széles, csak a "
+#~ "szélessége alapján ítéli meg. Minden megírt könyv eredeti formájában a "
+#~ "Kukába kerül, ahonnan visszaállítható."
+
+#~ msgid "_Least saving to tick a book, in percent:"
+#~ msgstr "Kijelöléshez szükséges legkisebb megtakarítás, _százalékban:"
+
+#~ msgid "Also make the other pages smaller without loss"
+#~ msgstr "A többi oldal veszteségmentes kicsinyítése is"
+
+#~ msgid "_Shrink"
+#~ msgstr "_Kicsinyítés"
+
+#~ msgid "Make pages smaller _without loss…"
+#~ msgstr "Oldalak ki_csinyítése veszteség nélkül…"
+
+#~ msgid "Shrin_k oversized pages…"
+#~ msgstr "Túl nagy o_ldalak kicsinyítése…"
+
+#~ msgid "Repack as _ZIP…"
+#~ msgstr "Újracsomagolás _ZIP-ként…"
+
+#~ msgid "Free _up space"
+#~ msgstr "_Hely felszabadítása"
+
+#, python-format
+#~ msgid "Repack %d book as a ZIP?"
+#~ msgid_plural "Repack %d books as ZIP?"
+#~ msgstr[0] "%d könyv újracsomagolása ZIP-ként?"
+#~ msgstr[1] "%d könyv újracsomagolása ZIP-ként?"
+
+#~ msgid ""
+#~ "Each book is written again as a ZIP, with every file in it as it was: "
+#~ "pages already compressed are stored, the rest compressed. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP, named .cbz in place of .cbr, .cb7 "
+#~ "or .cbt, and .zip in place of any other extension. A ZIP is replaced "
+#~ "where that makes it smaller or faster to read."
+#~ msgstr ""
+#~ "Minden könyv újra íródik ZIP-ként, minden fájlja úgy, ahogy volt: a már "
+#~ "tömörített oldalak változatlanul tárolódnak, a többi tömörül. A RAR, 7z "
+#~ "vagy tar könyvet a ZIP váltja fel, .cbz-vel a .cbr, .cb7 vagy .cbt "
+#~ "helyett, és .zip-pel minden más kiterjesztés helyett. Egy ZIP akkor "
+#~ "cserélődik, ha ettől kisebb vagy gyorsabban olvasható lesz."
+
+#~ msgid "_Repack"
+#~ msgstr "_Újracsomagolás"
+
+#, python-format
+#~ msgid "Make the pages of %d book smaller?"
+#~ msgid_plural "Make the pages of %d books smaller?"
+#~ msgstr[0] "Kicsinyíti %d könyv oldalait?"
+#~ msgstr[1] "Kicsinyíti %d könyv oldalait?"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimized without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "Minden könyv újra íródik: minden PNG- vagy GIF-oldal, amely így kisebb, "
+#~ "veszteségmentes WebP-ként, és minden JPEG-oldal veszteség nélkül "
+#~ "optimalizálva. Néhány más képregényolvasó nem tudja megjeleníteni a WebP-"
+#~ "oldalakat."
+
+#~ msgid "Also make the pages smaller without loss"
+#~ msgstr "Az oldalak veszteségmentes kicsinyítése is"
+
+#~ msgid "Also repack each book as a ZIP"
+#~ msgstr "Minden könyv újracsomagolása ZIP-be is"
+
+#~ msgid "Shrinking pages"
+#~ msgstr "Nagy oldalak kicsinyítése"
+
+#~ msgid "Repacking books as ZIP"
+#~ msgstr "Könyvek újracsomagolása ZIP-ként"
+
+#~ msgid "Making pages smaller"
+#~ msgstr "Oldalak kicsinyítése"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s larger"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
+#~ msgstr[0] "%(count)d könyv ZIP-ként újracsomagolva, %(size)s-tal nagyobb"
+#~ msgstr[1] "%(count)d könyv ZIP-ként újracsomagolva, %(size)s-tal nagyobb"
+
+#, python-format
+#~ msgid "%(count)d book shrunk, %(size)s smaller"
+#~ msgid_plural "%(count)d books shrunk, %(size)s smaller"
+#~ msgstr[0] "%(count)d könyv kicsinyítve, %(size)s megtakarítás"
+#~ msgstr[1] "%(count)d könyv kicsinyítve, %(size)s megtakarítás"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s smaller"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
+#~ msgstr[0] "%(count)d könyv ZIP-ként újracsomagolva, %(size)s-tal kisebb"
+#~ msgstr[1] "%(count)d könyv ZIP-ként újracsomagolva, %(size)s-tal kisebb"
+
+#, python-format
+#~ msgid "%(count)d book stored with WebP pages, %(size)s smaller"
+#~ msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
+#~ msgstr[0] "%(count)d könyv tárolva WebP-oldalakkal, megtakarítva: %(size)s"
+#~ msgstr[1] "%(count)d könyv tárolva WebP-oldalakkal, megtakarítva: %(size)s"
+
 #~ msgctxt "Library covers menu"
 #~ msgid "_Watched folders…"
 #~ msgstr "_Figyelt mappák…"
@@ -4022,9 +4133,6 @@ msgstr "_Új könyvek keresése a könyvtár első megjelenítésekor"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Figyelt mappák…"
-
-#~ msgid "Free up space"
-#~ msgstr "Hely felszabadítása"
 
 #~ msgid "Select books"
 #~ msgstr "Könyvek kijelölése"

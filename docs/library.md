@@ -7,7 +7,7 @@ A folder of images cannot be added as a book.
 - While no book is open, the main window shows the library: see [below](#while-no-book-is-open).
 - Over a book, "File → Library", CTRL+L or the toolbar's first button shows the library; the item is ticked while it is shown.
 - Escape, CTRL+L again, CTRL+W, "Back to the book" at the top of the covers' menu or a book opened gives the pages back. CTRL+W leaves the book open there.
-- Meanwhile the menu bar's commands on the book or page out of sight are grayed, their keys with them: turning and transforming the page, "Copy", "Save page as…", "Print…", "Delete", "Move to", "Rename archive…", "Properties", comments, "Open with" and "Open containing folder". "Free up space" is left out of "File", as for a book none of its commands is offered for. The covers' menu has these for the selected books.
+- Meanwhile the menu bar's commands on the book or page out of sight are grayed, their keys with them: turning and transforming the page, "Copy", "Save page as…", "Print…", "Delete", "Move to", "Rename archive…", "Properties", comments, "Open with" and "Open containing folder". "Free up space…" is left out of "File", as for a book it does not apply to. The covers' menu has these for the selected books.
 - Over the covers the F and I keys type into the search. So in fullscreen the top of the covers' menu also offers "Leave fullscreen" (F11), and while the bars are put away, "Hide all" (CTRL+M), ticked, to bring them back. F11 and CTRL+M work over the covers too.
 - In the search field, Escape first empties the search.
 
@@ -243,7 +243,7 @@ Right-click the books for these entries:
 | "Move to" | Moves the selected books into another folder: see below |
 | "Rename…" (F2 or SHIFT+F2) | Renames a single book's file: see below |
 | "Remove" | Takes books out: see below |
-| "Free up space" | "Make pages smaller without loss…", "Shrink oversized pages…", "Repack as ZIP…" and "Find duplicates": see [Free up space](free-up-space.md) and [Find duplicates](duplicates.md) |
+| "Free up space" | "Make books smaller…" and "Find duplicates": see [Free up space](free-up-space.md) and [Find duplicates](duplicates.md) |
 | "Open with" | Runs an [external command](external-commands.md) on the selected books; shown once commands are set up |
 | "Open containing folder" | Shows a single book in the file manager |
 | "Properties" (ALT+Return) | Describes the selected books: see below |
@@ -352,6 +352,7 @@ Trash folders among the subfolders are passed over.
 - It follows a book moved or renamed within the folder, or moved into it from elsewhere, found by its name and size. The book keeps its collections, cover, bookmarks and the page it was left at.
 - It removes a book deleted from the folder.
 - Books on a drive not connected are kept.
+- With "Make books smaller when they are added to the library" on, the books added are made smaller once every folder has been searched; those moved are not (see [Books added to the library](free-up-space.md#books-added-to-the-library)).
 - A watched folder that is not there is left alone, for "Relocate…" to follow.
 
 ### Scan when the library opens

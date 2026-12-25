@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MComix 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/twwn/mcomix/issues\n"
-"POT-Creation-Date: 2026-12-21 15:33+0100\n"
+"POT-Creation-Date: 2026-12-25 02:24+0100\n"
 "PO-Revision-Date: 2016-09-18 15:30+0300\n"
 "Last-Translator: Zygimantus <zygimantus@gmail.com>\n"
 "Language-Team: \n"
@@ -72,10 +72,6 @@ msgstr "! Nepavyko išnagrinėti žymelių failo %s"
 #, python-format
 msgid "! Could not save %(file)s to %(directory)s: %(error)s"
 msgstr "! Nepavyko įrašyti %(file)s į %(directory)s: %(error)s"
-
-#, python-format
-msgid "Could not save \"%(file)s\" to \"%(directory)s\""
-msgstr "Nepavyko įrašyti „%(file)s“ į „%(directory)s“"
 
 #, python-format
 msgid "Replace existing bookmark on page %s?"
@@ -443,6 +439,10 @@ msgstr "Įrašyta kaip %s"
 #, python-format
 msgid "! Could not save the archive %(archivefile)s: %(error)s"
 msgstr "! Nepavyko išsaugoti archyvo %(archivefile)s: %(error)s"
+
+#, python-format
+msgid "Could not save \"%(file)s\" to \"%(directory)s\""
+msgstr "Nepavyko įrašyti „%(file)s“ į „%(directory)s“"
 
 msgid "The open book keeps its changes."
 msgstr "Atverta knyga išlaiko savo pakeitimus."
@@ -943,14 +943,8 @@ msgstr "Ištrinti"
 msgid "Delete permanently"
 msgstr "Ištrinti negrįžtamai"
 
-msgid "Make pages smaller without loss"
-msgstr "Sumažinti puslapius be nuostolių"
-
-msgid "Shrink oversized pages"
-msgstr "Sumažinti per didelius puslapius"
-
-msgid "Repack as ZIP"
-msgstr "Perpakuoti kaip ZIP"
+msgid "Free up space"
+msgstr "Atlaisvinti vietos"
 
 msgid "Undo"
 msgstr "Atšaukti"
@@ -1494,11 +1488,11 @@ msgid "Keep empty folders and comments when repacking as ZIP"
 msgstr "Perpakuojant kaip ZIP išlaikyti tuščius aplankus ir komentarus"
 
 msgid ""
-"\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold no "
+"\"Repack as ZIP\" carries over from a ZIP or CBZ its folders that hold no "
 "file, its comment and the comments of its files. The folders and comments of "
 "other formats are not read."
 msgstr ""
-"„Perpakuoti kaip ZIP…“ perkelia iš ZIP ar CBZ jo aplankus, kuriuose nėra "
+"„Perpakuoti kaip ZIP“ perkelia iš ZIP ar CBZ jo aplankus, kuriuose nėra "
 "failų, jo komentarą ir jo failų komentarus. Kitų formatų aplankai ir "
 "komentarai neskaitomi."
 
@@ -1510,6 +1504,59 @@ msgstr "Kartą visiems laikams atsakyti klausimai"
 
 msgid "Ask _every prompt again"
 msgstr "Vėl klausti _kiekvieno klausimo"
+
+msgid "Making books smaller"
+msgstr "Mažinamos knygos"
+
+msgid "Make pages smaller without loss"
+msgstr "Sumažinti puslapius be nuostolių"
+
+msgid ""
+"PNG and GIF pages become WebP, JPEG pages are optimized. Some other comic "
+"readers cannot show WebP."
+msgstr ""
+"PNG ir GIF puslapiai tampa WebP, o JPEG puslapiai optimizuojami. Kai kurios "
+"kitos komiksų skaityklės negali rodyti WebP."
+
+msgid "Repack as ZIP"
+msgstr "Perpakuoti kaip ZIP"
+
+msgid "Every book becomes a ZIP: a CBR, CB7 or CBT is replaced by a CBZ."
+msgstr "Kiekviena knyga tampa ZIP: CBR, CB7 ar CBT pakeičiama CBZ."
+
+msgid "Also write books that have damaged files, leaving those files out"
+msgstr "Rašyti ir knygas su sugadintais failais, be tų failų"
+
+msgid "Page _height limit, in pixels:"
+msgstr "Puslapio _aukščio riba, pikseliais:"
+
+msgid "WebP _quality:"
+msgstr "WebP k_okybė:"
+
+msgid "_Least saving to shrink a book, in percent:"
+msgstr "_Mažiausias sutaupymas knygai sumažinti, procentais:"
+
+msgid "Make books smaller when they are added to the library"
+msgstr "Sumažinti knygas pridedant jas į biblioteką"
+
+msgid ""
+"The options above, also set by \"Make books smaller…\", are used without "
+"asking on each archive new to the library. A book only moved to another "
+"folder is left as it is."
+msgstr ""
+"Aukščiau esančios parinktys, kurias nustato ir „Sumažinti knygas…“, "
+"neklausiant taikomos kiekvienam bibliotekoje naujam archyvui. Knyga, kuri "
+"tik perkelta į kitą aplanką, paliekama tokia, kokia yra."
+
+msgid "Shrink the oversized pages of those books too"
+msgstr "Sumažinti ir per didelius tų knygų puslapius"
+
+msgid ""
+"Pages over a height limit lose detail. The original books go to the trash. A "
+"book with no trash is not shrunk."
+msgstr ""
+"Puslapiai, viršijantys aukščio ribą, praranda detales. Originalios knygos "
+"perkeliamos į šiukšlinę. Knyga, kuriai nėra šiukšlinės, nemažinama."
 
 msgid "Use smart scrolling"
 msgstr "Naudoti išmanų slinkimą"
@@ -2381,32 +2428,41 @@ msgstr "Sistemoje nerasta jokios Python Imaging Library versijos."
 msgid "Writing \"%s\""
 msgstr "Įrašoma „%s“"
 
+msgid "Stop slideshow"
+msgstr "Stabdyti skaidrių rodymą"
+
+msgid "Start slideshow"
+msgstr "Pradėti skaidrių rodymą"
+
+#, python-format
+msgid "Make %d book smaller?"
+msgid_plural "Make %d books smaller?"
+msgstr[0] "Sumažinti %d knygą?"
+msgstr[1] "Sumažinti %d knygas?"
+msgstr[2] "Sumažinti %d knygų?"
+
+msgid "Shrink oversized pages"
+msgstr "Sumažinti per didelius puslapius"
+
 msgid ""
-"Each page taller than the limit is made as high as the limit and stored as a "
-"WebP at the quality set here. Such pages lose detail. A long strip, far "
-"higher than wide, is judged by its width alone. Each book written goes to "
-"the trash as it was, from where it can be put back."
+"Pages over a height limit lose detail. The original books go to the trash."
 msgstr ""
-"Kiekvienas puslapis, aukštesnis už ribą, sumažinamas iki ribos aukščio ir "
-"įrašomas kaip WebP čia nustatyta kokybe. Tokie puslapiai praranda detalių. "
-"Ilga juosta, daug aukštesnė nei plati, vertinama tik pagal plotį. Kiekviena "
-"įrašyta knyga tokia, kokia buvo, perkeliama į šiukšlinę, iš kurios ją galima "
-"atkurti."
-
-msgid "Page _height limit, in pixels:"
-msgstr "Puslapio _aukščio riba, pikseliais:"
-
-msgid "WebP _quality:"
-msgstr "WebP k_okybė:"
-
-msgid "_Least saving to tick a book, in percent:"
-msgstr "_Mažiausias sutaupymas knygai pažymėti, procentais:"
-
-msgid "Also make the other pages smaller without loss"
-msgstr "Taip pat sumažinti kitus puslapius be nuostolių"
+"Puslapiai, viršijantys aukščio ribą, praranda detales. Originalios knygos "
+"perkeliamos į šiukšlinę."
 
 msgid "_Find books"
 msgstr "_Ieškoti knygų"
+
+msgid "_Make smaller"
+msgstr "_Sumažinti"
+
+#, python-format
+msgid "%d book cannot be written in its format, and stays as it is."
+msgid_plural ""
+"%d books cannot be written in their format, and stay as they are."
+msgstr[0] "%d knygos negalima įrašyti jos formatu, ji lieka tokia, kokia yra."
+msgstr[1] "%d knygų negalima įrašyti jų formatu, jos lieka tokios, kokios yra."
+msgstr[2] "%d knygų negalima įrašyti jų formatu, jos lieka tokios, kokios yra."
 
 #, python-format
 msgid "There is no trash for %d of these books."
@@ -2447,9 +2503,6 @@ msgstr ""
 "Ją sumažinus sutaupoma mažesnė knygos dalis nei nustatytas mažiausias knygai "
 "pažymėti."
 
-msgid "_Shrink"
-msgstr "_Sumažinti"
-
 #, python-format
 msgid "%(count)d book has pages over the limit, about %(size)s to save"
 msgid_plural ""
@@ -2457,6 +2510,13 @@ msgid_plural ""
 msgstr[0] "%(count)d knyga turi puslapių virš ribos, apie %(size)s sutaupymo"
 msgstr[1] "%(count)d knygos turi puslapių virš ribos, apie %(size)s sutaupymo"
 msgstr[2] "%(count)d knygų turi puslapių virš ribos, apie %(size)s sutaupymo"
+
+#, python-format
+msgid "%d other book is written without shrinking its pages"
+msgid_plural "%d other books are written without shrinking their pages"
+msgstr[0] "Dar %d knyga įrašoma nemažinant puslapių"
+msgstr[1] "Dar %d knygos įrašomos nemažinant puslapių"
+msgstr[2] "Dar %d knygų įrašoma nemažinant puslapių"
 
 #, python-format
 msgid "%d original will be deleted permanently"
@@ -2481,12 +2541,6 @@ msgstr ""
 
 msgid "_Delete originals permanently"
 msgstr "_Ištrinti originalus negrįžtamai"
-
-msgid "Stop slideshow"
-msgstr "Stabdyti skaidrių rodymą"
-
-msgid "Start slideshow"
-msgstr "Pradėti skaidrių rodymą"
 
 #. TRANSLATORS: The status bar's scale of a page that was stretched
 #. out of its proportions to match the other page's size, such as
@@ -2680,14 +2734,8 @@ msgstr "Įrašyti pasukimą į _failą"
 msgid "Rename arc_hive…"
 msgstr "Pervadinti ar_chyvą…"
 
-msgid "Make pages smaller _without loss…"
-msgstr "Sumažinti puslapius be nu_ostolių…"
-
-msgid "Shrin_k oversized pages…"
-msgstr "Su_mažinti per didelius puslapius…"
-
-msgid "Repack as _ZIP…"
-msgstr "Perpakuoti kaip _ZIP…"
+msgid "Free _up space…"
+msgstr "At_laisvinti vietos…"
 
 msgid "_Delete page"
 msgstr "Ša_linti puslapį"
@@ -2837,9 +2885,6 @@ msgstr "_Rodymas"
 
 msgid "_Image"
 msgstr "_Paveikslėlis"
-
-msgid "Free _up space"
-msgstr "At_laisvinti vietos"
 
 msgid "_Help"
 msgstr "Ž_inynas"
@@ -3052,57 +3097,8 @@ msgstr "viduje yra kitų archyvų"
 msgid "no PNG, GIF or JPEG pages"
 msgstr "nėra PNG, GIF ar JPEG puslapių"
 
-#, python-format
-msgid "Repack %d book as a ZIP?"
-msgid_plural "Repack %d books as ZIP?"
-msgstr[0] "Perpakuoti %d knygą kaip ZIP?"
-msgstr[1] "Perpakuoti %d knygas kaip ZIP?"
-msgstr[2] "Perpakuoti %d knygų kaip ZIP?"
-
-msgid ""
-"Each book is written again as a ZIP, with every file in it as it was: pages "
-"already compressed are stored, the rest compressed. A RAR, 7z or tar book is "
-"replaced by the ZIP, named .cbz in place of .cbr, .cb7 or .cbt, and .zip in "
-"place of any other extension. A ZIP is replaced where that makes it smaller "
-"or faster to read."
-msgstr ""
-"Kiekviena knyga perrašoma kaip ZIP, su kiekvienu failu tokiu, koks buvo: jau "
-"suglaudinti puslapiai laikomi nepakeisti, kiti suglaudinami. RAR, 7z ar tar "
-"knyga pakeičiama ZIP, su .cbz vietoj .cbr, .cb7 ar .cbt ir .zip vietoj bet "
-"kurio kito plėtinio. ZIP pakeičiamas tada, kai taip išeina mažesnis arba "
-"greičiau skaitomas."
-
-msgid "_Repack"
-msgstr "_Perpakuoti"
-
-#, python-format
-msgid "Make the pages of %d book smaller?"
-msgid_plural "Make the pages of %d books smaller?"
-msgstr[0] "Sumažinti %d knygos puslapius?"
-msgstr[1] "Sumažinti %d knygų puslapius?"
-msgstr[2] "Sumažinti %d knygų puslapius?"
-
-msgid ""
-"Each book is written again, with every PNG or GIF page that is smaller as a "
-"lossless WebP and every JPEG page optimized without loss. Some other comic "
-"readers cannot show WebP pages."
-msgstr ""
-"Kiekviena knyga įrašoma iš naujo: kiekvienas PNG ar GIF puslapis, kuris taip "
-"mažesnis, kaip WebP be nuostolių, o kiekvienas JPEG puslapis optimizuojamas "
-"be nuostolių. Kai kurios kitos komiksų skaityklės negali rodyti WebP "
-"puslapių."
-
-msgid "_Make smaller"
-msgstr "_Sumažinti"
-
-msgid "Also write books that have damaged files, leaving those files out"
-msgstr "Rašyti ir knygas su sugadintais failais, be tų failų"
-
-msgid "Also make the pages smaller without loss"
-msgstr "Taip pat sumažinti puslapius be nuostolių"
-
-msgid "Also repack each book as a ZIP"
-msgstr "Taip pat perpakuoti kiekvieną knygą kaip ZIP"
+msgid "shrinking its pages would save too little"
+msgstr "sumažinus puslapius būtų sutaupyta per mažai"
 
 #, python-format
 msgid "%(count)d book left as it was: %(reason)s"
@@ -3118,15 +3114,6 @@ msgstr[0] "Sustabdyta, %d knyga dar neperžiūrėta"
 msgstr[1] "Sustabdyta, %d knygos dar neperžiūrėtos"
 msgstr[2] "Sustabdyta, %d knygų dar neperžiūrėta"
 
-msgid "Shrinking pages"
-msgstr "Dideli puslapiai mažinami"
-
-msgid "Repacking books as ZIP"
-msgstr "Knygos perpakuojamos kaip ZIP"
-
-msgid "Making pages smaller"
-msgstr "Puslapiai mažinami"
-
 msgid ""
 "The disk is full. The books as they were are in the trash, which holds their "
 "room until it is emptied."
@@ -3138,32 +3125,18 @@ msgid "The disk is full."
 msgstr "Diskas pilnas."
 
 #, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s larger"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
-msgstr[0] "%(count)d knyga perpakuota kaip ZIP, %(size)s didesnė"
-msgstr[1] "%(count)d knygos perpakuotos kaip ZIP, %(size)s didesnės"
-msgstr[2] "%(count)d knygų perpakuota kaip ZIP, %(size)s didesnės"
+msgid "%(count)d book written again, %(size)s larger"
+msgid_plural "%(count)d books written again, %(size)s larger"
+msgstr[0] "%(count)d knyga įrašyta iš naujo, %(size)s daugiau"
+msgstr[1] "%(count)d knygos įrašytos iš naujo, %(size)s daugiau"
+msgstr[2] "%(count)d knygų įrašyta iš naujo, %(size)s daugiau"
 
 #, python-format
-msgid "%(count)d book shrunk, %(size)s smaller"
-msgid_plural "%(count)d books shrunk, %(size)s smaller"
-msgstr[0] "%(count)d knyga sumažinta, %(size)s mažiau"
-msgstr[1] "%(count)d knygos sumažintos, %(size)s mažiau"
-msgstr[2] "%(count)d knygų sumažinta, %(size)s mažiau"
-
-#, python-format
-msgid "%(count)d book repacked as ZIP, %(size)s smaller"
-msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
-msgstr[0] "%(count)d knyga perpakuota kaip ZIP, %(size)s mažesnė"
-msgstr[1] "%(count)d knygos perpakuotos kaip ZIP, %(size)s mažesnės"
-msgstr[2] "%(count)d knygų perpakuota kaip ZIP, %(size)s mažesnės"
-
-#, python-format
-msgid "%(count)d book stored with WebP pages, %(size)s smaller"
-msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
-msgstr[0] "%(count)d knyga laikoma su WebP puslapiais, %(size)s mažiau"
-msgstr[1] "%(count)d knygos laikomos su WebP puslapiais, %(size)s mažiau"
-msgstr[2] "%(count)d knygų laikoma su WebP puslapiais, %(size)s mažiau"
+msgid "%(count)d book written again, %(size)s smaller"
+msgid_plural "%(count)d books written again, %(size)s smaller"
+msgstr[0] "%(count)d knyga įrašyta iš naujo, %(size)s mažiau"
+msgstr[1] "%(count)d knygos įrašytos iš naujo, %(size)s mažiau"
+msgstr[2] "%(count)d knygų įrašyta iš naujo, %(size)s mažiau"
 
 #, python-format
 msgid "%d book stored without its damaged files"
@@ -3354,6 +3327,9 @@ msgstr "Pašalinti ir perkelti į _šiukšlinę"
 
 msgid "Clean _up"
 msgstr "Iš_valyti"
+
+msgid "M_ake books smaller…"
+msgstr "Su_mažinti knygas…"
 
 msgid "Find _duplicates"
 msgstr "_Ieškoti dublikatų"
@@ -3896,6 +3872,145 @@ msgstr "Įt_raukti"
 msgid "_Look for new books when the library is first shown"
 msgstr "Ieškoti naujų _knygų pirmą kartą parodžius biblioteką"
 
+#~ msgid ""
+#~ "\"Repack as ZIP…\" carries over from a ZIP or CBZ its folders that hold "
+#~ "no file, its comment and the comments of its files. The folders and "
+#~ "comments of other formats are not read."
+#~ msgstr ""
+#~ "„Perpakuoti kaip ZIP…“ perkelia iš ZIP ar CBZ jo aplankus, kuriuose nėra "
+#~ "failų, jo komentarą ir jo failų komentarus. Kitų formatų aplankai ir "
+#~ "komentarai neskaitomi."
+
+#~ msgid "Repack books as ZIP when they are added to the library"
+#~ msgstr "Perpakuoti knygas kaip ZIP pridedant jas į biblioteką"
+
+#~ msgid ""
+#~ "\"Repack as ZIP…\" runs without asking on each archive new to the "
+#~ "library, with the options its question would have ticked. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP. A book only moved to another folder is "
+#~ "left as it is."
+#~ msgstr ""
+#~ "„Perpakuoti kaip ZIP…“ vykdoma neklausiant kiekvienam bibliotekoje naujam "
+#~ "archyvui su parinktimis, kurios jos klausime būtų pažymėtos. RAR, 7z ar "
+#~ "tar knyga pakeičiama ZIP. Knyga, kuri tik perkelta į kitą aplanką, "
+#~ "paliekama tokia, kokia yra."
+
+#~ msgid ""
+#~ "Each page taller than the limit is made as high as the limit and stored "
+#~ "as a WebP at the quality set here. Such pages lose detail. A long strip, "
+#~ "far higher than wide, is judged by its width alone. Each book written "
+#~ "goes to the trash as it was, from where it can be put back."
+#~ msgstr ""
+#~ "Kiekvienas puslapis, aukštesnis už ribą, sumažinamas iki ribos aukščio ir "
+#~ "įrašomas kaip WebP čia nustatyta kokybe. Tokie puslapiai praranda "
+#~ "detalių. Ilga juosta, daug aukštesnė nei plati, vertinama tik pagal "
+#~ "plotį. Kiekviena įrašyta knyga tokia, kokia buvo, perkeliama į šiukšlinę, "
+#~ "iš kurios ją galima atkurti."
+
+#~ msgid "_Least saving to tick a book, in percent:"
+#~ msgstr "_Mažiausias sutaupymas knygai pažymėti, procentais:"
+
+#~ msgid "Also make the other pages smaller without loss"
+#~ msgstr "Taip pat sumažinti kitus puslapius be nuostolių"
+
+#~ msgid "_Shrink"
+#~ msgstr "_Sumažinti"
+
+#~ msgid "Make pages smaller _without loss…"
+#~ msgstr "Sumažinti puslapius be nu_ostolių…"
+
+#~ msgid "Shrin_k oversized pages…"
+#~ msgstr "Su_mažinti per didelius puslapius…"
+
+#~ msgid "Repack as _ZIP…"
+#~ msgstr "Perpakuoti kaip _ZIP…"
+
+#~ msgid "Free _up space"
+#~ msgstr "At_laisvinti vietos"
+
+#, python-format
+#~ msgid "Repack %d book as a ZIP?"
+#~ msgid_plural "Repack %d books as ZIP?"
+#~ msgstr[0] "Perpakuoti %d knygą kaip ZIP?"
+#~ msgstr[1] "Perpakuoti %d knygas kaip ZIP?"
+#~ msgstr[2] "Perpakuoti %d knygų kaip ZIP?"
+
+#~ msgid ""
+#~ "Each book is written again as a ZIP, with every file in it as it was: "
+#~ "pages already compressed are stored, the rest compressed. A RAR, 7z or "
+#~ "tar book is replaced by the ZIP, named .cbz in place of .cbr, .cb7 "
+#~ "or .cbt, and .zip in place of any other extension. A ZIP is replaced "
+#~ "where that makes it smaller or faster to read."
+#~ msgstr ""
+#~ "Kiekviena knyga perrašoma kaip ZIP, su kiekvienu failu tokiu, koks buvo: "
+#~ "jau suglaudinti puslapiai laikomi nepakeisti, kiti suglaudinami. RAR, 7z "
+#~ "ar tar knyga pakeičiama ZIP, su .cbz vietoj .cbr, .cb7 ar .cbt ir .zip "
+#~ "vietoj bet kurio kito plėtinio. ZIP pakeičiamas tada, kai taip išeina "
+#~ "mažesnis arba greičiau skaitomas."
+
+#~ msgid "_Repack"
+#~ msgstr "_Perpakuoti"
+
+#, python-format
+#~ msgid "Make the pages of %d book smaller?"
+#~ msgid_plural "Make the pages of %d books smaller?"
+#~ msgstr[0] "Sumažinti %d knygos puslapius?"
+#~ msgstr[1] "Sumažinti %d knygų puslapius?"
+#~ msgstr[2] "Sumažinti %d knygų puslapius?"
+
+#~ msgid ""
+#~ "Each book is written again, with every PNG or GIF page that is smaller as "
+#~ "a lossless WebP and every JPEG page optimized without loss. Some other "
+#~ "comic readers cannot show WebP pages."
+#~ msgstr ""
+#~ "Kiekviena knyga įrašoma iš naujo: kiekvienas PNG ar GIF puslapis, kuris "
+#~ "taip mažesnis, kaip WebP be nuostolių, o kiekvienas JPEG puslapis "
+#~ "optimizuojamas be nuostolių. Kai kurios kitos komiksų skaityklės negali "
+#~ "rodyti WebP puslapių."
+
+#~ msgid "Also make the pages smaller without loss"
+#~ msgstr "Taip pat sumažinti puslapius be nuostolių"
+
+#~ msgid "Also repack each book as a ZIP"
+#~ msgstr "Taip pat perpakuoti kiekvieną knygą kaip ZIP"
+
+#~ msgid "Shrinking pages"
+#~ msgstr "Dideli puslapiai mažinami"
+
+#~ msgid "Repacking books as ZIP"
+#~ msgstr "Knygos perpakuojamos kaip ZIP"
+
+#~ msgid "Making pages smaller"
+#~ msgstr "Puslapiai mažinami"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s larger"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s larger"
+#~ msgstr[0] "%(count)d knyga perpakuota kaip ZIP, %(size)s didesnė"
+#~ msgstr[1] "%(count)d knygos perpakuotos kaip ZIP, %(size)s didesnės"
+#~ msgstr[2] "%(count)d knygų perpakuota kaip ZIP, %(size)s didesnės"
+
+#, python-format
+#~ msgid "%(count)d book shrunk, %(size)s smaller"
+#~ msgid_plural "%(count)d books shrunk, %(size)s smaller"
+#~ msgstr[0] "%(count)d knyga sumažinta, %(size)s mažiau"
+#~ msgstr[1] "%(count)d knygos sumažintos, %(size)s mažiau"
+#~ msgstr[2] "%(count)d knygų sumažinta, %(size)s mažiau"
+
+#, python-format
+#~ msgid "%(count)d book repacked as ZIP, %(size)s smaller"
+#~ msgid_plural "%(count)d books repacked as ZIP, %(size)s smaller"
+#~ msgstr[0] "%(count)d knyga perpakuota kaip ZIP, %(size)s mažesnė"
+#~ msgstr[1] "%(count)d knygos perpakuotos kaip ZIP, %(size)s mažesnės"
+#~ msgstr[2] "%(count)d knygų perpakuota kaip ZIP, %(size)s mažesnės"
+
+#, python-format
+#~ msgid "%(count)d book stored with WebP pages, %(size)s smaller"
+#~ msgid_plural "%(count)d books stored with WebP pages, %(size)s smaller"
+#~ msgstr[0] "%(count)d knyga laikoma su WebP puslapiais, %(size)s mažiau"
+#~ msgstr[1] "%(count)d knygos laikomos su WebP puslapiais, %(size)s mažiau"
+#~ msgstr[2] "%(count)d knygų laikoma su WebP puslapiais, %(size)s mažiau"
+
 #~ msgctxt "Library covers menu"
 #~ msgid "_Watched folders…"
 #~ msgstr "Ste_bimi aplankai…"
@@ -4030,9 +4145,6 @@ msgstr "Ieškoti naujų _knygų pirmą kartą parodžius biblioteką"
 
 #~ msgid "Watched folders…"
 #~ msgstr "Stebimi aplankai…"
-
-#~ msgid "Free up space"
-#~ msgstr "Atlaisvinti vietos"
 
 #~ msgid "Select books"
 #~ msgstr "Pažymėti knygas"

@@ -34,6 +34,7 @@ from mcomix import page_rotations
 from mcomix import reading_directions
 from mcomix import status
 from mcomix import theme
+from mcomix import webp_dialog
 from mcomix import widgets
 from mcomix.i18n import _, pgettext
 from mcomix.preferences import prefs
@@ -73,8 +74,7 @@ MESSAGE_SECONDS = 5
 _MID_READ_GREYS = page_panel.COVERED_GREYS | frozenset((
     'properties', 'comments', 'rename_book', 'menu_open_with',
     'menu_open_with_popup', 'open_containing_folder',
-    'open_containing_folder_popup', 'store_webp', 'shrink_pages',
-    'repack_book', 'menu_free_space'))
+    'open_containing_folder_popup', 'make_smaller'))
 #: The key actions that do nothing then: the greyed entries', and the
 #: keys that turn and scroll the page on screen.
 _MID_READ_WAITS = (page_panel.COVERED_WAITS
@@ -307,6 +307,10 @@ class LibraryView(page_panel.PagePanel):
         #: The files of the scan reporting that _follow_moved() took for
         #: books moved there, which are not new.
         self._followed: set[str] = set()
+        #: The files scans found that have the name and size of a book
+        #: gone from its place, whether or not it could be told which
+        #: book is where: moved, and nothing to make smaller as new.
+        self._moved_here: set[str] = set()
         #: How many scans are walking the watch list right now.  The
         #: watch list dialog can start one while the one the library
         #: started with is still running, and the pointer goes back to
@@ -322,6 +326,12 @@ class LibraryView(page_panel.PagePanel):
         #: How many folders' books are being added, which can go on after
         #: the finish of the scan.
         self._scan_adding = 0
+        #: The books added that are still to be made smaller
+        #: ('added books smaller'), and whether some are being written.
+        self._to_make_smaller: list[str] = []
+        self._writing_added = False
+        #: Whether a scan was asked for meanwhile, to run after it.
+        self._scan_wanted = False
         #: Watches the watched folders, once the library has been shown.
         self._watcher = folder_watcher.FolderWatcher(self.scan_for_new_files)
 
@@ -1155,12 +1165,51 @@ class LibraryView(page_panel.PagePanel):
 
         def over(added: int, not_added: list[str]) -> None:
             self._adding.discard(dialog)
+            if prefs['added books smaller']:
+                self._to_make_smaller.extend(
+                    filter(self._is_to_be_made_smaller, dialog.newly_held))
             if done is not None:
                 done(added, not_added)
+            self._make_added_smaller()
 
         dialog = library_add_progress_dialog._AddLibraryProgressDialog(
             self, paths, collection, over)
         self._adding.add(dialog)
+
+    def _is_to_be_made_smaller(self, path: str) -> bool:
+        """Whether the book at <path>, just added, is an archive the
+        steps ticked in Preferences can write, and not one the library
+        held already whose file moved here: one of its name and size
+        whose file is missing, or was before the scan took it out."""
+        if path in self._moved_here:
+            self._moved_here.discard(path)
+            return False
+        book = self.backend.get_book_by_path(path)
+        return book is not None \
+            and webp_dialog.steps_for_added_books().take(book.format) \
+            and not self.backend.books_missing_named(book.name, book.size)
+
+    def _make_added_smaller(self) -> None:
+        """Make the books added smaller, once no scan is running and
+        nothing is being added: a scan of several folders ends in one
+        run, not one for each."""
+        if self._writing_added or self._scans_running or self._adding \
+                or not self._to_make_smaller:
+            return
+        books, self._to_make_smaller = self._to_make_smaller, []
+        self._writing_added = True
+        self.book_area.make_added_smaller(books, self._added_written)
+
+    def _added_written(self) -> None:
+        """The books added have been written, or Stop was pressed: go on
+        with what waited for it."""
+        self._writing_added = False
+        if self._closed:
+            return
+        if self._scan_wanted:
+            self._scan_wanted = False
+            self.scan_for_new_files()
+        self._make_added_smaller()
 
     def clean_collection(self, collection: int | None) -> None:
         """Take the books of <collection> whose files have gone out of
@@ -1198,7 +1247,14 @@ class LibraryView(page_panel.PagePanel):
     # The watched folders.
 
     def scan_for_new_files(self) -> None:
-        """Start scanning for new files from the watch list."""
+        """Start scanning for new files from the watch list; once the
+        books added have been written, where they are being.  A scan
+        meanwhile would find a .cbz the library does not know yet, take
+        the .cbr it was made from for deleted, and part the book from its
+        collections and bookmarks."""
+        if self._writing_added:
+            self._scan_wanted = True
+            return
         if self.backend.watchlist.get_watchlist():
             self.tell(_("Scanning for new books…"))
             self._scans_running += 1
@@ -1235,6 +1291,7 @@ class LibraryView(page_panel.PagePanel):
         if not self._scans_running:
             self.set_busy(False)
         self._report_scan()
+        self._make_added_smaller()
 
     def _report_scan(self) -> None:
         """Say what the scans found, once the last of them is over and
@@ -1329,11 +1386,13 @@ class LibraryView(page_panel.PagePanel):
         # One transaction for the lot, as in _follow_and_remove().
         with self.backend.transaction():
             for (name, size), targets in found.items():
-                if len(targets) != 1 \
-                        or self.backend.get_book_by_path(targets[0]):
+                if len(targets) == 1 \
+                        and self.backend.get_book_by_path(targets[0]):
                     continue
                 books = self.backend.books_missing_named(name, size)
-                if len(books) == 1:
+                if books:
+                    self._moved_here.update(map(os.path.abspath, targets))
+                if len(books) == 1 and len(targets) == 1:
                     file_actions.follow_book(books[0][1], targets[0])
                     self._followed.add(targets[0])
 

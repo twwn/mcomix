@@ -43,8 +43,16 @@ Open "Save page as…" in the folder last saved into | Otherwise it opens in the
 Save an edited archive as | "A ZIP, where it is one; others through Save as" (the default), "The format it was opened in", or "Always a ZIP, replacing other formats"; see [The format a save is written in](editing.md#the-format-a-save-is-written-in).
 Make pages smaller without loss when saving an archive | PNG and GIF pages are written as WebP where every pixel is kept; see [Make pages smaller without loss](editing.md#make-pages-smaller-without-loss). Off by default.
 Keep the original dates when saving an archive | The saved file keeps the dates of the archive it was made from; see [Keep the original dates](editing.md#keep-the-original-dates). Off by default.
-Keep empty folders and comments when repacking as ZIP | "Repack as ZIP…" carries over a ZIP's empty folders and comments; see [Repack as ZIP…](free-up-space.md#repack-as-zip). On by default.
+Keep empty folders and comments when repacking as ZIP | "Repack as ZIP" carries over a ZIP's empty folders and comments; see [Repack as ZIP](free-up-space.md#repack-as-zip). On by default.
 Comment file extensions | Which files in an archive count as comments. txt, nfo and xml by default.
+Make pages smaller without loss | A step of [Free up space](free-up-space.md), ticked in its question. This and the next five are what the question begins with, and it keeps its last answers here. On by default.
+Repack as ZIP | The same for [Repack as ZIP](free-up-space.md#repack-as-zip). Off by default.
+Also write books that have damaged files, leaving those files out | See [Damaged books](free-up-space.md#damaged-books). Off by default.
+Page height limit, in pixels | Higher pages are oversized: see [The limit](free-up-space.md#the-limit). 4320 by default.
+WebP quality | Of the pages shrunk. 90 by default.
+Least saving to shrink a book, in percent | A book that would save less keeps its pages. 25 by default.
+Make books smaller when they are added to the library | The options above are used without asking on each archive new to the library; see [Books added to the library](free-up-space.md#books-added-to-the-library). Off by default.
+Shrink the oversized pages of those books too | Loses detail, like [Shrink oversized pages](free-up-space.md#shrink-oversized-pages); the originals go to the trash. Off by default.
 Prompts answered for good | Every prompt whose answer can be remembered, with its answer. "Do not ask again" sets an answer here; "Ask every time" takes it back. "Ask every prompt again", under them, takes back all of them at once.
 
 ## Navigation tab

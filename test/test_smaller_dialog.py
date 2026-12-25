@@ -1,5 +1,5 @@
-""""Shrink oversized pages..." in the library (mcomix.shrink_dialog), from
-the limit asked for to the books written smaller."""
+""""Make books smaller..." in the library (mcomix.smaller_dialog), from
+the steps asked for to the books written smaller."""
 
 import errno
 import os
@@ -15,8 +15,10 @@ from PIL import Image
 from . import (MComixTest, children, drawn_page, encoded, pump,
                visible_prompts, wait_for)
 from .test_library import _LibraryWindowTest
+from mcomix import archive_packer
 from mcomix import constants
-from mcomix import shrink_dialog
+from mcomix import preferences
+from mcomix import smaller_dialog
 from mcomix import tools
 from mcomix import webp_books
 from mcomix import webp_dialog
@@ -36,7 +38,7 @@ class ShrinkPagesTest(_LibraryWindowTest):
         self.small = self._book('small.cbz', (400, 600))
         self.enterContext(unittest.mock.patch.dict(
             prefs, {'shrink page height': 600, 'shrink page quality': 70,
-                    'shrink least share': 25}))
+                    'shrink least share': 25, 'smaller without loss': False}))
 
     def _book(self, name, size):
         path = os.path.join(self.tmp_dir, name)
@@ -46,20 +48,26 @@ class ShrinkPagesTest(_LibraryWindowTest):
             book.writestr('02.png', encoded(drawn_page(1, (400, 600)), 'PNG'))
         return path
 
-    def _asked(self, *paths):
+    def _asked(self, *paths, shrink=True):
         """Hold <paths> in the library, select every cover and give the
-        command; answer with its window."""
+        command; answer with its window, the shrink ticked where
+        <shrink>."""
         self._held(self.library, *paths)
         self.library.book_area._covers.select_all()
-        self.library.book_area.shrink_pages()
+        self.library.book_area.make_smaller()
         asked, = [window for window in Gtk.Window.list_toplevels()
-                  if isinstance(window, shrink_dialog.ShrinkDialog)]
+                  if isinstance(window, smaller_dialog.SmallerDialog)]
         self.addCleanup(asked.destroy)
+        self.assertFalse(asked._shrink.get_active(), 'shrunk unasked')
+        asked._shrink.set_active(shrink)
         return asked
 
-    def _found(self, *paths):
+    def _found(self, *paths, lossless=False, repack=False):
+        """What the reading of <paths> found, with the steps ticked."""
         asked = self._asked(*paths)
-        asked.response(shrink_dialog._FIND)
+        asked._lossless.set_active(lossless)
+        asked._repack.set_active(repack)
+        asked.response(smaller_dialog._FIND)
         self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
         pump()
         return asked
@@ -69,7 +77,7 @@ class ShrinkPagesTest(_LibraryWindowTest):
         self.assertEqual((600, 70),
                          (asked.shrink.limit, asked.shrink.quality))
         asked._limit.set_value(800)
-        asked.response(shrink_dialog._FIND)
+        asked.response(smaller_dialog._FIND)
         self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
         self.assertEqual(800, prefs['shrink page height'])
 
@@ -80,7 +88,7 @@ class ShrinkPagesTest(_LibraryWindowTest):
         asked._limit.set_text('800')
         asked._quality.set_text('55')
         asked._least.set_text('7')
-        asked.response(shrink_dialog._FIND)
+        asked.response(smaller_dialog._FIND)
         self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
         self.assertEqual((800, 55, 7), (prefs['shrink page height'],
                                         prefs['shrink page quality'],
@@ -116,37 +124,123 @@ class ShrinkPagesTest(_LibraryWindowTest):
             self.assertEqual(before[path], os.path.getsize(path))
         self.assertEqual(1, len(os.listdir(self.trash_dir)))
         self.assertTrue(progress._status.get_text().startswith(
-            '1 book shrunk'))
+            '1 book written again, '))
 
-    def test_the_other_steps_are_ticked_as_saving_does_them(self):
-        """Lossless where PNG pages become WebP when saving, the repack
-        where an edited archive is always saved as a ZIP."""
-        with unittest.mock.patch.dict(prefs, {
-                'png pages as webp when saving': True,
-                'save archive format': constants.SAVE_KEEP_FORMAT}):
-            asked = self._asked(self.large)
-        self.assertEqual((True, False), (asked._lossless.get_active(),
-                                         asked._repack.get_active()))
-        asked.destroy()
-        with unittest.mock.patch.dict(prefs, {
-                'png pages as webp when saving': False,
-                'save archive format': constants.SAVE_ALL_AS_ZIP}):
-            other = self._asked()
-        self.assertEqual((False, True), (other._lossless.get_active(),
-                                         other._repack.get_active()))
+    def test_the_ticks_are_those_of_the_last_time_but_for_the_shrink(self):
+        """A shrink loses detail, so it is asked for each time; what was
+        ticked and cancelled is not kept."""
+        def ticks(asked):
+            return [tick.get_active() for tick in
+                    (asked._lossless, asked._repack, asked._without_damaged,
+                     asked._shrink)]
+        self.enterContext(unittest.mock.patch.object(webp_dialog, 'write'))
+        asked = self._asked(self.large, shrink=False)
+        self.assertEqual([False] * 4, ticks(asked))
+        for response, kept in ((Response.CANCEL, False), (Response.OK, True)):
+            with self.subTest(response=response):
+                asked._repack.set_active(True)
+                asked._without_damaged.set_active(True)
+                asked.response(response)
+                pump()
+                asked = self._asked(shrink=False)
+                self.assertEqual([False, kept, kept, False], ticks(asked))
+
+    def test_lossless_is_ticked_the_first_time(self):
+        self.assertTrue(preferences._DEFAULTS['smaller without loss'])
+
+    def test_what_a_shrink_asks_shows_only_while_it_is_ticked(self):
+        asked = self._asked(self.large, shrink=False)
+        find, write = (asked.get_widget_for_response(response) for response
+                       in (smaller_dialog._FIND, Response.OK))
+        for ticked in (False, True, False):
+            with self.subTest(ticked=ticked):
+                asked._shrink.set_active(ticked)
+                self.assertEqual(
+                    (ticked, ticked, not ticked),
+                    (asked._shrinking.get_visible(), find.get_visible(),
+                     write.get_visible()))
+                # Enter may read the books, not write over them.
+                self.assertIs(find if ticked else
+                              asked.get_widget_for_response(Response.CANCEL),
+                              asked.get_default_widget())
+
+    def test_nothing_ticked_offers_nothing_to_do(self):
+        asked = self._asked(self.large, shrink=False)
+        write = asked.get_widget_for_response(Response.OK)
+        self.assertFalse(write.get_sensitive())
+        self.assertFalse(asked._stay.get_visible())
+        asked._repack.set_active(True)
+        self.assertTrue(write.get_sensitive())
+
+    def test_books_no_step_can_write_are_counted(self):
+        """A RAR without rar takes only the repack, and a PDF nothing."""
+        with unittest.mock.patch.object(archive_packer, 'rar_executable',
+                                        return_value=None):
+            asked = smaller_dialog.SmallerDialog(
+                self.window, ['a.cbr', 'b.pdf', self.large],
+                [constants.RAR, constants.PDF, constants.ZIP],
+                lambda path, converted: None)
+            self.addCleanup(asked.destroy)
+            write = asked.get_widget_for_response(Response.OK)
+            asked._lossless.set_active(True)
+            self.assertTrue(asked._stay.get_text().startswith('2 books '))
+            asked._repack.set_active(True)
+            self.assertTrue(asked._stay.get_text().startswith('1 book '))
+            self.assertTrue(write.get_sensitive())
+            only = smaller_dialog.SmallerDialog(
+                self.window, ['b.pdf'], [constants.PDF],
+                lambda path, converted: None)
+            self.addCleanup(only.destroy)
+            only._repack.set_active(True)
+            self.assertFalse(
+                only.get_widget_for_response(Response.OK).get_sensitive())
+
+    def test_the_other_books_get_the_other_steps(self):
+        """Those not ticked and those under the limit: made smaller
+        without loss, every page of them as large as it was."""
+        asked = self._found(self.large, self.larger, self.small,
+                            lossless=True)
+        asked.ticks[self.larger].set_active(False)
+        self.assertIn('2 other books are written without shrinking',
+                      asked._status.get_text())
+        self._written(asked)
+        for path, size in ((self.large, (400, 600)),
+                           (self.larger, (2000, 3000)),
+                           (self.small, (400, 600))):
+            with self.subTest(path=path), zipfile.ZipFile(path) as book:
+                self.assertIn('02.webp', book.namelist())
+                page, = [name for name in book.namelist()
+                         if name.startswith('01.')]
+                with book.open(page) as member, Image.open(member) as image:
+                    self.assertEqual(size, image.size)
+        self.assertEqual(1, len(os.listdir(self.trash_dir)))
+
+    def test_with_no_book_ticked_the_other_steps_are_still_offered(self):
+        asked = self._found(self.small, repack=True)
+        self.assertEqual([], asked.ticked())
+        write = asked.get_widget_for_response(Response.OK)
+        self.assertTrue(write.get_visible() and write.get_sensitive())
+
+    def test_the_reading_knows_whether_the_books_become_zips(self):
+        """A RAR is read without the rar program only then."""
+        for repack in (False, True):
+            with self.subTest(repack=repack), \
+                    unittest.mock.patch.object(
+                        smaller_dialog.webp_books, 'survey',
+                        return_value=webp_books.Surveyed(1, 10, 5)) as survey:
+                self._found(self.large, repack=repack).destroy()
+                self.assertEqual(repack, survey.call_args.args[3])
 
     def test_the_steps_ticked_are_done_in_the_same_pass(self):
         """The page under the limit made smaller without loss, and the
         book repacked as a ZIP: still a ZIP here, of the same name."""
-        asked = self._found(self.large)
-        asked._lossless.set_active(True)
-        asked._repack.set_active(True)
+        asked = self._found(self.large, lossless=True, repack=True)
         progress = self._written(asked)
         with zipfile.ZipFile(self.large) as book:
             self.assertEqual(['01.webp', '02.webp'], sorted(book.namelist()))
         self.assertEqual(1, len(os.listdir(self.trash_dir)))
         self.assertTrue(progress._status.get_text().startswith(
-            '1 book shrunk'))
+            '1 book written again, '))
 
     def test_a_full_disk_stops_the_books_left(self):
         """Every book after the one with no room would be unpacked only
@@ -182,7 +276,7 @@ class ShrinkPagesTest(_LibraryWindowTest):
         return self._asked(*paths)
 
     def _find(self, asked):
-        asked.response(shrink_dialog._FIND)
+        asked.response(smaller_dialog._FIND)
         self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
         pump()
 
@@ -203,7 +297,7 @@ class ShrinkPagesTest(_LibraryWindowTest):
     def test_books_without_a_trash_can_be_left_out_unread(self):
         asked = self._refused_asked(self.large)
         asked.choices[webp_books.Refused.LEAVE].set_active(True)
-        with unittest.mock.patch.object(shrink_dialog.webp_books,
+        with unittest.mock.patch.object(smaller_dialog.webp_books,
                                         'survey') as survey:
             self._find(asked)
         survey.assert_not_called()
@@ -219,10 +313,10 @@ class ShrinkPagesTest(_LibraryWindowTest):
         # They take no room beside the book shrunk.
         full = types.SimpleNamespace(
             disk_usage=lambda folder: types.SimpleNamespace(free=1))
-        with unittest.mock.patch.object(shrink_dialog, 'shutil', full):
+        with unittest.mock.patch.object(smaller_dialog, 'shutil', full):
             progress = self._written(asked)
         self.assertTrue(progress._status.get_text().startswith(
-            '1 book shrunk'))
+            '1 book written again, '))
         self.assertFalse(os.path.exists(self.trash_dir), 'trashed')
 
     def test_originals_can_go_to_a_trash_mcomix_makes(self):
@@ -246,7 +340,7 @@ class ShrinkPagesTest(_LibraryWindowTest):
         with the window that found them and the question."""
         asked = self._found(self.large, self.larger)
         room = types.SimpleNamespace(free=1)
-        with unittest.mock.patch.object(shrink_dialog.shutil, 'disk_usage',
+        with unittest.mock.patch.object(smaller_dialog.shutil, 'disk_usage',
                                         return_value=room):
             asked.response(Response.OK)
         pump()
@@ -273,7 +367,7 @@ class ShrinkPagesTest(_LibraryWindowTest):
         asked, prompt = self._short_of_room()
         progress = self._written(prompt)
         self.assertTrue(progress._status.get_text().startswith(
-            '2 books shrunk'))
+            '2 books written again, '))
         self.assertFalse(os.path.exists(self.trash_dir), 'trashed')
         with zipfile.ZipFile(self.larger) as book:
             self.assertIn('01.webp', book.namelist())
@@ -295,12 +389,13 @@ class ShrinkPagesTest(_LibraryWindowTest):
             progress = self._written(asked)
         self.assertEqual([(self.large, 'a fault')], progress._failed)
         self.assertTrue(progress._status.get_text().startswith(
-            '1 book shrunk'))
+            '1 book written again, '))
 
     def test_nothing_over_the_limit_offers_only_to_close(self):
         asked = self._found(self.small)
         self.assertEqual([], asked.ticked())
-        self.assertIsNone(asked.get_widget_for_response(Response.OK))
+        self.assertFalse(
+            asked.get_widget_for_response(Response.OK).get_visible())
         asked.response(Response.CANCEL)
         pump()
         self.assertFalse(asked.get_visible())
@@ -320,9 +415,9 @@ class ShrinkPagesTest(_LibraryWindowTest):
                 second_read.set()
             return webp_books.Surveyed(1, 10, 5)
         with unittest.mock.patch.object(
-                shrink_dialog.webp_books, 'survey', survey), \
+                smaller_dialog.webp_books, 'survey', survey), \
                 unittest.mock.patch.object(
-                    shrink_dialog.webp_books, 'survey_threads',
+                    smaller_dialog.webp_books, 'survey_threads',
                     lambda count: 2):
             asked = self._found(self.large, self.larger)
         self.assertEqual([True], waited)
@@ -336,7 +431,7 @@ class ShrinkPagesTest(_LibraryWindowTest):
         def survey(path, *args):
             return webp_books.Surveyed(1, 10, saved[path])
         with unittest.mock.patch.object(
-                shrink_dialog.webp_books, 'survey', survey):
+                smaller_dialog.webp_books, 'survey', survey):
             asked = self._found(self.large, self.larger)
         listed = [row.get_child() for row in children(asked._list)]
         self.assertEqual([asked.ticks[self.larger], asked.ticks[self.large]],
@@ -345,7 +440,7 @@ class ShrinkPagesTest(_LibraryWindowTest):
         asked.ticks[self.large].set_active(True)
         self.assertEqual([self.large, self.larger], asked.ticked())
 
-    def _reading_held(self):
+    def _reading_held(self, repack=False):
         """The window reading the large and the larger book, one at a
         time, with the first held until the event answered is set."""
         started = threading.Event()
@@ -356,11 +451,12 @@ class ShrinkPagesTest(_LibraryWindowTest):
             go.wait(10)
             return webp_books.Surveyed(1, 10, 5)
         self.enterContext(unittest.mock.patch.object(
-            shrink_dialog.webp_books, 'survey', survey))
+            smaller_dialog.webp_books, 'survey', survey))
         self.enterContext(unittest.mock.patch.object(
-            shrink_dialog.webp_books, 'survey_threads', lambda count: 1))
+            smaller_dialog.webp_books, 'survey_threads', lambda count: 1))
         asked = self._asked(self.large, self.larger)
-        asked.response(shrink_dialog._FIND)
+        asked._repack.set_active(repack)
+        asked.response(smaller_dialog._FIND)
         self.assertTrue(started.wait(10))
         return asked, go
 
@@ -375,6 +471,17 @@ class ShrinkPagesTest(_LibraryWindowTest):
         self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
         self.assertIsNone(GLib.MainContext.default().find_source_by_id(
             asked._tick), 'the progress is still kept up')
+
+    def test_what_a_stop_left_unread_gets_no_step(self):
+        asked, go = self._reading_held(repack=True)
+        asked.response(Response.CANCEL)
+        go.set()
+        self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
+        pump()
+        self.assertEqual([self.large], asked.ticked())
+        self.assertEqual([], asked._others())
+        self.assertIn('Stopped with 1 book not yet looked at',
+                      asked._status.get_text())
 
     def test_the_window_destroyed_stops_the_reading(self):
         """As it is with the library, which takes it along as it goes."""
@@ -393,7 +500,7 @@ class ShrinkPagesTest(_LibraryWindowTest):
         saving = {self.large: webp_books.Surveyed(3, 40 * mib, 5 * mib),
                   self.larger: webp_books.Surveyed(9, 40 * mib, 30 * mib)}
         with unittest.mock.patch.object(
-                shrink_dialog.webp_books, 'survey',
+                smaller_dialog.webp_books, 'survey',
                 lambda path, *args: saving[path]):
             asked = self._found(self.large, self.larger)
         self.assertEqual([self.larger], asked.ticked())
@@ -419,12 +526,12 @@ class ShrinkPagesTest(_LibraryWindowTest):
         mib = 1024 * 1024
         for least, ticked in ((25, True), (26, False)):
             with self.subTest(least=least), unittest.mock.patch.object(
-                    shrink_dialog.webp_books, 'survey',
+                    smaller_dialog.webp_books, 'survey',
                     lambda path, *args: webp_books.Surveyed(
                         1, 40 * mib, 10 * mib)):
                 asked = self._asked(self.large)
                 asked._least.set_value(least)
-                asked.response(shrink_dialog._FIND)
+                asked.response(smaller_dialog._FIND)
                 self.assertTrue(wait_for(lambda: asked.surveyed, seconds=20))
                 pump()
                 self.assertEqual(least, prefs['shrink least share'])
@@ -435,7 +542,7 @@ class ShrinkPagesTest(_LibraryWindowTest):
 
     def test_shrink_is_not_offered_ticked_where_no_book_saves_anything(self):
         with unittest.mock.patch.object(
-                shrink_dialog.webp_books, 'survey',
+                smaller_dialog.webp_books, 'survey',
                 lambda path, *args: webp_books.Surveyed(1, 40 * 1024, 0)):
             asked = self._found(self.large)
         self.assertEqual([], asked.ticked())
@@ -480,8 +587,8 @@ class BooksAtOnceTest(MComixTest):
         with unittest.mock.patch.object(webp_dialog.webp_books, 'convert',
                                         convert):
             progress = webp_dialog._ProgressDialog(
-                self.parent, list(self.books), lambda: None,
-                lambda path, converted: None, lambda: None, **kwargs)
+                self.parent, list(self.books),
+                webp_dialog.Steps(**kwargs), lambda path, converted: None)
             self.addCleanup(progress.destroy)
             self.assertTrue(wait_for(lambda: progress.finished, seconds=10))
         self.assertEqual(self.books, progress._left['looked at'])
@@ -501,8 +608,9 @@ class BooksAtOnceTest(MComixTest):
         with unittest.mock.patch.object(webp_dialog.webp_books, 'convert',
                                         convert):
             progress = webp_dialog._ProgressDialog(
-                self.parent, list(self.books), lambda: None,
-                lambda path, converted: None, lambda: None, repack=True)
+                self.parent, list(self.books),
+                webp_dialog.Steps(repack=True),
+                lambda path, converted: None)
             self.addCleanup(progress.destroy)
             try:
                 self.assertTrue(wait_for(

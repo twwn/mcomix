@@ -84,10 +84,14 @@ Preferences = TypedDict('Preferences', {
     'keep dates when saving': bool,
     'repack keeps folders and comments': bool,
     'save archive format': int,
+    'smaller without loss': bool,
+    'smaller as zip': bool,
     'write without damaged files': bool,
     'shrink page height': int,
     'shrink page quality': int,
     'shrink least share': int,
+    'added books smaller': bool,
+    'added books shrink': bool,
     'auto load last file': bool,
     'open library on startup': bool,
     'show library without book': bool,
@@ -258,8 +262,12 @@ _DEFAULTS: Preferences = {
     'keep dates when saving': False,
     'repack keeps folders and comments': True,
     'save archive format': 0,  # constants.SAVE_ZIP_ONLY
+    # "Make books smaller...": the ticks it begins with, those of the last
+    # time.  That of the shrink, which loses detail, is not kept.
+    'smaller without loss': True,
+    'smaller as zip': False,
     'write without damaged files': False,
-    # "Shrink oversized pages...": twice the height of a 4K screen,
+    # Its "Shrink oversized pages": twice the height of a 4K screen,
     # which leaves room to zoom in, and a quality at
     # which a page's lines and lettering show no blocks.
     'shrink page height': 4320,
@@ -271,6 +279,10 @@ _DEFAULTS: Preferences = {
     # which would never tick a small book that halves, and tick a huge
     # one that barely changes.
     'shrink least share': 25,
+    # Whether the books added to the library are made smaller unasked, with
+    # the options above, and shrunk too: the question never keeps that tick.
+    'added books smaller': False,
+    'added books shrink': False,
     'auto load last file': False,
     'open library on startup': False,
     'show library without book': True,
