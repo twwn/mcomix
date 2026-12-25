@@ -2,6 +2,7 @@
 
 import errno
 import io
+import itertools
 import os
 import random
 import shutil
@@ -247,8 +248,9 @@ class ConvertTest(_BookTest):
         packer = _Packer(4)
         done = []
 
-        def write(*args, waiting, **kwargs):
+        def write(target, *args, waiting, **kwargs):
             waiting(packer)
+            shutil.copyfile(path, target)
             return {}
 
         def progress(value):
@@ -553,6 +555,88 @@ class SkippedTest(_BookTest):
             self.assertEqual(before, book.read())
         self.assertEqual(['book.cbz'], os.listdir(self.directory))
 
+
+
+class ReplacedTest(_BookTest):
+
+    """What takes the place of a book that is not kept in the trash."""
+
+    STEPS = {
+        'lossless': {},
+        'repack': {'repack': True},
+        'shrink': {'shrink': Shrink(limit=600, quality=80)},
+        'shrink, not trashed': {'shrink': Shrink(limit=600, quality=80),
+                                'trash': False},
+    }
+
+    def _books(self):
+        """A ZIP and a tar, each with a page every step changes."""
+        page = encoded(drawn_page(1, (1000, 1500)), 'PNG')
+        yield self.zip_book({'01.png': page, 'notes.txt': b'notes ' * 99})
+        path = os.path.join(self.directory, 'book.cbt')
+        with tarfile.open(path, 'w') as book:
+            member = tarfile.TarInfo('01.png')
+            member.size = len(page)
+            book.addfile(member, io.BytesIO(page))
+            book.addfile(tarfile.TarInfo('notes.txt'))
+        yield path
+
+    def _left(self, path, meanwhile, failure, **steps):
+        """Convert <path> with <steps>, <meanwhile> called with the file
+        written, before it takes the book's place: it is raised
+        <failure>, and nothing but the book is left."""
+        real = archive_packer.write_archive
+
+        def write_archive(target, *args, **kwargs):
+            written = real(target, *args, **kwargs)
+            meanwhile(target)
+            return written
+        with unittest.mock.patch.object(archive_packer, 'write_archive',
+                                        write_archive), \
+                self.assertRaises(failure) as raised:
+            webp_books.convert(path, self.stop, **steps)
+        self.assertEqual([os.path.basename(path)],
+                         os.listdir(self.directory))
+        self.assertFalse(os.path.exists(self.trash_dir), 'trashed')
+        return str(raised.exception)
+
+    def test_a_book_written_meanwhile_by_another_program_is_left(self):
+        """What that program had put in was replaced by the book as it
+        was before."""
+        for step, steps in self.STEPS.items():
+            for path in self._books():
+                def written_elsewhere(_target, path=path):
+                    with open(path, 'ab') as book:
+                        book.write(b'theirs')
+                with self.subTest(step=step, book=os.path.basename(path)):
+                    self.assertIn('has changed since', self._left(
+                        path, written_elsewhere, webp_books.Skipped, **steps))
+                    with open(path, 'rb') as book:
+                        self.assertTrue(book.read().endswith(b'theirs'))
+                os.remove(path)
+
+    def test_a_file_that_does_not_read_back_replaces_no_book(self):
+        def cut(target):
+            os.truncate(target, os.path.getsize(target) // 2)
+
+        def without_files(target):
+            if zipfile.is_zipfile(target):
+                zipfile.ZipFile(target, 'w').close()
+            else:
+                with tarfile.open(target, 'w') as book:
+                    book.addfile(tarfile.TarInfo('notes.txt'))
+        for step, fault in itertools.product(
+                ('lossless', 'repack', 'shrink, not trashed'),
+                (cut, without_files)):
+            for path in self._books():
+                with open(path, 'rb') as book:
+                    before = book.read()
+                with self.subTest(step=step, book=os.path.basename(path),
+                                  fault=fault.__name__):
+                    self._left(path, fault, OSError, **self.STEPS[step])
+                    with open(path, 'rb') as book:
+                        self.assertEqual(before, book.read())
+                os.remove(path)
 
 
 class ShrinkTest(_BookTest):

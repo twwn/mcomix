@@ -36,6 +36,10 @@ While it runs, it shows:
 Stop, closing the window or quitting MComix keeps every book already done.
 The book being written is left as it was.
 
+A book another program has written in the meantime is left as it was.
+Where the book as it was does not go to the trash, the new file is read back first and every file in it checked.
+One that does not read back whole replaces nothing.
+
 The summary counts the books left as they were, by reason:
 
 - no PNG, GIF or JPEG pages (as in a book of WebP pages done before)
@@ -43,6 +47,7 @@ The summary counts the books left as they were, by reason:
 - encrypted, archives inside, or split into volumes
 - damaged, or not an archive
 - a format MComix does not write, such as PDF, EPUB or LHA (named)
+- changed by another program while it was being written (named)
 - the program that writes the format not installed (rar for a RAR, 7z for a 7z)
 - open in the main window
 

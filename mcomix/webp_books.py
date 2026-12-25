@@ -28,6 +28,7 @@ page's name (file_actions.follow_pages()), on the main thread.
 import concurrent.futures
 import contextlib
 import enum
+import errno
 import os
 import tempfile
 import threading
@@ -49,6 +50,7 @@ from mcomix.archive import archive_base
 from mcomix.archive import password as archive_password
 from mcomix.archive import zip as zip_archive
 from mcomix.i18n import _
+from mcomix.library import book_check
 from mcomix.preferences import prefs
 
 from collections.abc import Callable
@@ -302,12 +304,17 @@ def convert(path: str, stop: threading.Event,
     each page written once and the container last; a shrink still sends
     the book as it was to the trash, even one also repacked.
 
+    A new file whose book is not kept in the trash is read back first,
+    and a book another program has written since this one opened it is
+    left alone.
+
     Raises Skipped for a book it leaves alone, archive_packer.Cancelled
     where <stop> was set, and OSError where reading or writing failed;
     the archive is as it was in all three.
     """
     if lossless is None:
         lossless = shrink is None and not repack
+    opened = _stamp(path)
     archive, archive_type, unwritable = _opened(path, repack)
     keep_extras = repack and prefs['repack keeps folders and comments']
     extras: "zip_archive.Extras | None" = None
@@ -331,6 +338,7 @@ def convert(path: str, stop: threading.Event,
     directory = tempfile.mkdtemp(prefix='mcomix-webp-book.',
                                  dir=archive_packer.working_folder())
     target = path
+    replaced = shrink is None or not trash
     kept_in: str | None = None
     try:
         try:
@@ -350,14 +358,12 @@ def convert(path: str, stop: threading.Event,
             # TRANSLATORS: Why a book was left as it was, as the others.
             raise Skipped(_('a file in it could not be read, and would be '
                             'lost'), damaged=True)
-        if shrink is not None or repack:
-            # Written beside the book, whose place it takes once it is
-            # whole.
-            fd, target = tempfile.mkstemp(
-                suffix=os.path.splitext(becomes)[1],
-                prefix=archive_tools.WORKING_PREFIX,
-                dir=os.path.dirname(tools.replaced_path(path)))
-            os.close(fd)
+        # Written beside the book, whose place it takes once it is whole.
+        fd, target = tempfile.mkstemp(
+            suffix=os.path.splitext(becomes)[1],
+            prefix=archive_tools.WORKING_PREFIX,
+            dir=os.path.dirname(tools.replaced_path(path)))
+        os.close(fd)
 
         def files(names: list[str]) -> dict[str, str]:
             return {os.path.join(directory, name): name for name in names}
@@ -381,26 +387,32 @@ def convert(path: str, stop: threading.Event,
                 add_comic_info=False, only_converted=not repack)
         except archive_packer.Unchanged:
             raise Skipped(_('no page made smaller')) from None
-        if repack:
-            if extras is not None:
-                archive_packer.add_zip_extras(target, extras)
-            archive_packer.check_zip(target, written.values())
+        if extras is not None:
+            archive_packer.add_zip_extras(target, extras)
+        if repack or replaced:
+            _check_written(target, constants.ZIP if repack else archive_type,
+                           [*written.values(), *others], stop)
         # Checked and renamed under the one lock: two books written at
         # once can be given the same new name, a.cbr and a.cb7 both
         # a.cbz, and the second would replace the first's.
         with _placing:
-            if repack and (shrink is None or not trash):
+            if _stamp(path) != opened:
+                # The new file holds what the book held before that.
+                raise Skipped(_('"%s" has changed since it was opened')
+                              % i18n.to_display_string(
+                                  os.path.basename(path)))
+            if repack and replaced:
                 # The archive it replaces is removed for good: it holds what
                 # the old one did, or the old one is not to be kept.
                 _repacked_in_place(path, target, becomes, before)
                 target = path
-            elif target != path and not trash:
+            elif replaced:
                 # One rename: the book as it was is gone once it is done, and
                 # still there if it fails.
                 portability.rename_once_closed(os.replace, target,
                                                tools.replaced_path(path))
                 target = path
-            elif target != path:
+            else:
                 into = book if becomes == path else becomes
                 if into != book and os.path.lexists(into):
                     # Made while the book was being written.
@@ -447,6 +459,40 @@ def convert(path: str, stop: threading.Event,
             # place.
             with contextlib.suppress(FileNotFoundError):
                 tools.remove_file(target)
+
+
+def _stamp(path: str) -> "tuple[int, int] | None":
+    """What tells whether the book at <path> has been written since."""
+    try:
+        status = os.stat(path)
+    except OSError:
+        return None
+    return status.st_mtime_ns, status.st_size
+
+
+def _check_written(path: str, archive_type: int, names: list[str],
+                   stop: threading.Event) -> None:
+    """Raise OSError unless the archive of <archive_type> written to
+    <path> holds <names> and reads back whole: the book whose place it
+    takes is gone for good then (archive_packer.check_zip())."""
+    if archive_type in (constants.ZIP, constants.ZIP_EXTERNAL):
+        archive_packer.check_zip(path, names)
+        return
+    try:
+        whole = book_check.check(path, stop) is None
+    except book_check.Stopped:
+        raise archive_packer.Cancelled() from None
+    if whole:
+        # A tar cut off between two of its files reads as a shorter one.
+        written = archive_tools.get_archive_handler(path, archive_type)
+        assert written is not None  # check() has just read it
+        try:
+            whole = len(written.list_contents()) >= len(names)
+        finally:
+            written.close()
+    if not whole:
+        raise OSError(errno.EIO, 'the archive written does not read back',
+                      path)
 
 
 def no_trash() -> str:
