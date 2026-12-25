@@ -564,6 +564,7 @@ class FileHandler:
         # While the book is being written out its pages are read from
         # where they were extracted, and only before_closing() waits.
         if (self._window.file_actions.has_unsaved_changes()
+                or self._window.file_actions.edits_pending()
                 or save_progress.saving()):
             self._window.file_actions.before_closing(open_it)
             return True

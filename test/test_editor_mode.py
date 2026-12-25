@@ -10,8 +10,10 @@ import os
 import shutil
 import unittest.mock
 
-from . import (MComixTest, closing_offers, closing_prompts, get_testfile_path,
-               pump, wait_for)
+from gi.repository import Gio
+
+from . import (NORMAL_ZIP, MComixTest, closing_offers, closing_prompts,
+               get_testfile_path, pump, skip_unless_rar_reads, wait_for)
 
 from mcomix.dialog import Response
 from mcomix.preferences import prefs
@@ -57,6 +59,65 @@ class _EditorBookTest(MComixTest):
         self.panel._image_area._grid.select_only(0)
         self.panel._image_area._remove_pages()
         pump()
+
+    def _another_book_waits(self, open_another, path):
+        """<open_another>, a way to the book at <path>, asks about the
+        changes to the open one, which cannot be written back: Go on
+        editing keeps the book with them, and Close the book opens the
+        other."""
+        pages = self.window.imagehandler.get_image_files()
+        book = self.window.imagehandler.get_real_path()
+        for answer in (Response.NO, Response.YES):
+            open_another()
+            pump()
+            self.assertEqual([], closing_offers(), 'there is no write offer')
+            prompts = closing_prompts()
+            self.assertEqual(1, len(prompts), 'the changes went unasked')
+            self.assertEqual(book, self.window.imagehandler.get_real_path())
+            self.assertEqual(pages, self.window.imagehandler.get_image_files())
+            self.assertTrue(self.window.file_actions.edits_pending())
+            prompts[0].emit('response', answer)
+            pump()
+        self.wait_for_pages()
+        self.assertEqual(path, self.window.imagehandler.get_real_path())
+        self.assertEqual([], closing_prompts())
+
+
+class NotWrittenBackTest(_EditorBookTest):
+
+    """A RAR is not written back unless the reader has asked for its
+    format to be kept: its changes are asked about as a folder's are,
+    whichever way the next book is come to."""
+
+    def setUp(self):
+        super().setUp()
+        skip_unless_rar_reads(self)
+        self.books = []
+        for name in ('a.rar', 'b.rar', 'c.rar'):
+            self.books.append(shutil.copy(
+                get_testfile_path('archives', '03-RAR-Normal.rar'),
+                os.path.join(self.tmp_dir, name)))
+        self.open_main_window(open_path=self.books[1])
+        self.wait_for_pages()
+        self.panel = self.window.show_editor()
+        self.panel.fetch()
+        pump()
+        self._take_out_a_page()
+        self.assertTrue(self.window.file_actions.edits_pending(),
+                        'the RAR can be written back: nothing to prove')
+
+    def test_the_next_archive_waits_for_the_answer(self):
+        self._another_book_waits(self.window.filehandler.next_archive,
+                                 self.books[2])
+
+    def test_the_previous_archive_waits_for_the_answer(self):
+        self._another_book_waits(self.window.filehandler.previous_archive,
+                                 self.books[0])
+
+    def test_a_recent_file_waits_for_the_answer(self):
+        uri = Gio.File.new_for_path(self.books[0]).get_uri()
+        self._another_book_waits(
+            lambda: self.window.uimanager.recent._load(uri), self.books[0])
 
 
 class EditorModeTest(_EditorBookTest):
@@ -333,6 +394,20 @@ class EditorFolderBookTest(_EditorBookTest):
         self.assertFalse(self.window.filehandler.file_loaded,
                          'Close the book kept the book open')
         self.assertFalse(self.window.editor_shown())
+
+    def test_opening_another_book_over_a_folder_with_changes_asks(self):
+        """Only a book that could be written back was asked about when
+        another was opened over it: a folder's changes went without a
+        word."""
+        self._editing_a_folder()
+        self._another_book_waits(
+            lambda: self.window.filehandler.open_file(NORMAL_ZIP), NORMAL_ZIP)
+
+    def test_reading_a_folder_with_changes_anew_asks(self):
+        self._editing_a_folder()
+        self._another_book_waits(
+            self.window.filehandler.refresh_file,
+            self.window.imagehandler.get_real_path())
 
     def test_a_folder_book_put_back_by_hand_asks_nothing(self):
         """Pages moved and moved back are the book as it was opened: no

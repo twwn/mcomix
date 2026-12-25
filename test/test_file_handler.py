@@ -1839,6 +1839,7 @@ class BusyCursorTest(MComixTest):
         # A book with changes that have not been written stops to ask
         # about them before it closes; this window holds no book.
         window.file_actions.has_unsaved_changes.return_value = False
+        window.file_actions.edits_pending.return_value = False
         window.imagehandler.get_real_path.return_value = '/book/page.png'
         window.imagehandler.get_current_page.return_value = 1
         handler = file_handler.FileHandler(window)
@@ -1914,6 +1915,10 @@ class CloseWakesWaitersTest(MComixTest):
 
         @staticmethod
         def has_unsaved_changes():
+            return False
+
+        @staticmethod
+        def edits_pending():
             return False
 
         @staticmethod

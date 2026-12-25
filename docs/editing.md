@@ -91,7 +91,7 @@ CTRL+E again closes it, as "Close" does, and keeps its changes.
 - A double-click on a page, with the left button and no CTRL, SHIFT or ALT held, shows that page in the main window and leaves the editor as "Close" does. Enter, with no CTRL, SHIFT or ALT held, does the same to the page with the keyboard focus. A drag from a page leaves the editor where it is.
 - The editor closes with its book. A book holding changes that no archive holds is asked about first:
   - a ZIP, with the offer to write it (see [Writing the changes](#writing-the-changes));
-  - a folder, with "Close the book with changes that are not saved?": "Go on editing" keeps the book open and "Close the book" lets it go with its changes. A folder is not asked about once its pages are as they were opened, or as "Save as" last wrote them.
+  - a book that cannot be written back, such as a folder, a PDF or, by default, a RAR or 7z, with "Close the book with changes that are not saved?": "Go on editing" keeps the book open and "Close the book" lets it go with its changes. It is not asked about once its pages are as they were opened, or as "Save as" last wrote them.
 
 ### The main window meanwhile
 
@@ -107,7 +107,7 @@ CTRL+E again closes it, as "Close" does, and keeps its changes.
 - While a change is not written, the window title starts with an asterisk.
 - MComix offers to write the archive after any change made to the pages in the main window, and when a book with pages picked out is left.
 - A change not yet written, one made in the archive editor too, is offered on the way out: closing the book, opening another (also by turning past the last page), and quitting.
-- That question offers "Save" (Enter), "Close without saving", and "Go on editing", which keeps the book open with its changes; Escape and closing the question do the same.
+- For a book that can be written back, that question offers "Save" (Enter), "Close without saving", and "Go on editing", which keeps the book open with its changes; Escape and closing the question do the same.
 - Each offer can be answered for good. The question on the way out has an answer of its own, so "Not now" for good after a change still asks before a change is lost. Take either back under "Prompts answered for good" in the preferences.
 - Nothing is asked when every change was undone, when the book was saved after its last change, or when MComix deleted the archive.
 - An archive another program has written since the book was opened is not written over unasked: what that program changed would be lost. "Cancel" leaves it as it is, and on the way out keeps the book open.
