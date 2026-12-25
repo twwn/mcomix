@@ -597,19 +597,16 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         """Move books dragged from the _BookArea to the target collection,
         or move some collection into another collection.
         """
-        kind, _separator, _payload = value.partition(':')
+        kind, _separator, payload = value.partition(':')
         self._library.set_status_message('')
         drop = self._drop_row_at(x, y)
         if drop is None:
             return False
         dest_row, pos = drop
-        src_collection = self.get_current_collection()
         dest_collection = dest_row.collection
         if kind == constants.LIBRARY_DRAG_COLLECTION:
-            if src_collection is None:
-                # The payload only exists for a collection that is
-                # selected, which is the one being dragged.
-                return False
+            # The one the drag began on, which need not be selected.
+            src_collection = int(payload)
             if pos != self._list.DROP_INTO:
                 dest_collection = self._library.backend.get_supercollection(
                     dest_collection)
@@ -698,14 +695,16 @@ class _CollectionArea(Gtk.ScrolledWindow, widgets.Releasable,
         if not isinstance(value, str):
             # Not read yet, or not ours at all.
             return _NO_DRAG_ACTION
-        kind, _separator, _payload = value.partition(':')
+        kind, _separator, payload = value.partition(':')
         drop = self._drop_row_at(x, y)
         src_collection = self.get_current_collection()
         if kind == constants.LIBRARY_DRAG_COLLECTION:  # Moving collection.
             if drop is None:
                 return self._refuse_drop()
             dest_row, pos = drop
-            src_row = self._list.get_selected_row()
+            src_collection = int(payload)
+            src_row = next((row for row in self._list.each_row()
+                            if row.collection == src_collection), None)
             if src_row is not None and self._list.is_above(src_row, dest_row):
                 # No cycles!
                 return self._refuse_drop()

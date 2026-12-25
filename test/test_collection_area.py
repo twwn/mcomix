@@ -749,6 +749,27 @@ class CollectionAreaTest(MComixTest):
         self.assertEqual(self.manga, self.area.get_current_collection(),
                          'the drag changed which books are on show')
 
+    def test_a_collection_not_selected_is_the_one_that_moves(self):
+        """The drop took the selected collection, whatever the drag had
+        begun on."""
+        self.area._list.expand_to(self._collection_row(self.inner))
+        self._settle()
+        self.area._list.select_row(self._row_for(self.manga))
+        dragged = '%s:%d' % (constants.LIBRARY_DRAG_COLLECTION, self.comics)
+        self.assertEqual(
+            0, self.area._drag_motion(_StubDrop(dragged),
+                                      *self._middle_of(self.inner)),
+            'a collection may go into one of its own')
+        self.assertEqual(Gdk.DragAction.MOVE, self.area._drag_motion(
+            _StubDrop(dragged), *self._middle_of(self.manga)))
+        self.assertEqual("Put the collection 'Comics' in the collection "
+                         "'Manga'.", self.library.messages[-1])
+        self.assertTrue(self.area._drag_data_received(
+            None, dragged, *self._middle_of(self.manga)))
+        self.assertEqual(self.manga,
+                         self.backend.get_supercollection(self.comics))
+        self.assertIsNone(self.backend.get_supercollection(self.manga))
+
     def test_the_picture_dragged_is_of_the_row_the_drag_began_on(self):
         self.area._list.select_row(self._row_for(self.manga))
         self.area._drag_prepare(None, *self._middle_of(self.comics))
