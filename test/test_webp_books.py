@@ -1024,6 +1024,39 @@ class RepackTest(_BookTest):
         # Written so, it is left as it is the next time.
         self.assertSkipped(path, 'a ZIP already, no smaller packed again')
 
+    def test_a_zip_only_an_outside_program_unpacks_keeps_them_as_well(self):
+        """The commands read them off the handler zipfile stands behind,
+        and 7z's names none of them."""
+        path = self._with_extras()
+        with unittest.mock.patch.object(
+                archive_tools, 'archive_mime_type',
+                return_value=constants.ZIP_EXTERNAL):
+            if archive_tools.get_archive_handler(
+                    path, constants.ZIP_EXTERNAL) is None:
+                self.skipTest('no program that unpacks a ZIP')
+            self.convert(path)
+        with zipfile.ZipFile(path) as book:
+            self.assertEqual(b'scanned by someone', book.comment)
+            self.assertEqual(b'the cover', book.getinfo('01.png').comment)
+            self.assertTrue(book.getinfo('empty/').is_dir())
+
+    def test_the_other_two_commands_keep_them(self):
+        """Also with the preference off, which is the repack's.  The
+        comment of a page goes with it to its new name."""
+        prefs['repack keeps folders and comments'] = False
+        for steps in ({}, {'shrink': Shrink(limit=100, quality=80)}):
+            with self.subTest(**steps):
+                path = self._with_extras()
+                webp_books.convert(path, self.stop, **steps)
+                with zipfile.ZipFile(path) as book:
+                    self.assertEqual(b'scanned by someone', book.comment)
+                    self.assertEqual(
+                        {'01.webp': b'the cover', 'empty/': b'',
+                         'sub/02.webp': b'', 'notes.txt': b''},
+                        {info.filename: info.comment
+                         for info in book.infolist()})
+                    self.assertIsNone(book.testzip())
+
     def test_comments_and_empty_folders_are_dropped_when_unwanted(self):
         self.enterContext(unittest.mock.patch.dict(
             prefs, {'repack keeps folders and comments': False}))

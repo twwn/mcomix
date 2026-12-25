@@ -17,7 +17,7 @@ The command writes the selected books again.
 Each PNG or GIF page becomes a lossless WebP, and each JPEG page is optimized without loss.
 It does so only where every pixel is kept and the page gets smaller (the same test as in [Saved archives](editing.md#make-pages-smaller-without-loss)).
 
-- Nothing else changes: every other file stays as it was.
+- Nothing else changes: every other file stays as it was, and so do a ZIP's comments and empty folders.
 - A page keeps its name but for the extension.
 - No ComicInfo.xml is added, and a CBZ stays a CBZ.
 - A ComicInfo.xml that an earlier MComix [left unreadable](editing.md#comicinfoxml) is repaired, here and by the two commands below.
@@ -114,7 +114,7 @@ Books left out are counted by reason, as in the summary above, with one more: no
 - Each page over the limit becomes a WebP of the same name but for the extension.
 - A page that would come out no smaller is left as it was.
 - So is an animated page, and one whose colors a WebP would not keep (CMYK, 16 bits a channel, a gamma of its own).
-- Every other file stays as it was.
+- Every other file stays as it was, and so do a ZIP's comments and empty folders.
 - Each book written goes to the trash as it was, from where it can be restored.
 
 ## Repack as ZIP…

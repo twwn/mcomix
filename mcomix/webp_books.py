@@ -17,8 +17,8 @@ tells which books it would change, and by how much.
 as it was and with its date, stored where it is compressed already and
 deflated where that pays (archive_packer._ZipWriter); a RAR, 7z or tar
 is replaced by the ZIP, which takes its name but for the extension.
-With the preference 'repack keeps folders and comments', a ZIP's
-comments and its folders that hold nothing go along as well.
+A ZIP's comments and its folders that hold nothing go along as well,
+in a repack with the preference 'repack keeps folders and comments'.
 
 Nothing here touches GTK: convert() runs on a thread of its own, and
 what it answers with is the caller's to bring to the stores kept by a
@@ -33,7 +33,7 @@ import os
 import tempfile
 import threading
 import zipfile
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from gi.repository import GLib
 
@@ -316,7 +316,7 @@ def convert(path: str, stop: threading.Event,
         lossless = shrink is None and not repack
     opened = _stamp(path)
     archive, archive_type, unwritable = _opened(path, repack)
-    keep_extras = repack and prefs['repack keeps folders and comments']
+    keep_extras = not repack or prefs['repack keeps folders and comments']
     extras: "zip_archive.Extras | None" = None
     book = tools.replaced_path(path)
     make_trash = False
@@ -346,8 +346,8 @@ def convert(path: str, stop: threading.Event,
                 archive, directory, stop, progress, unwritable,
                 any_page=(_('no page over the limit') if shrink is not None
                           else _('no pages') if repack else ''))
-            if keep_extras and isinstance(archive, zip_archive.ZipArchive):
-                extras = archive.extras()
+            if keep_extras and archive_type in _ZIP_TYPES:
+                extras = _zip_extras(path, archive)
         finally:
             archive.close()
         if left_out and replaced and not without_damaged:
@@ -387,8 +387,12 @@ def convert(path: str, stop: threading.Event,
                 add_comic_info=False, only_converted=not repack)
         except archive_packer.Unchanged:
             raise Skipped(_('no page made smaller')) from None
+        renamed = {_member(page_files[file]): _member(name)
+                   for file, name in written.items()}
         if extras is not None:
-            archive_packer.add_zip_extras(target, extras)
+            archive_packer.add_zip_extras(target, replace(extras, comments={
+                renamed.get(name, name): comment
+                for name, comment in extras.comments.items()}))
         if repack or replaced:
             _check_written(target, constants.ZIP if repack else archive_type,
                            [*written.values(), *others], stop)
@@ -447,9 +451,7 @@ def convert(path: str, stop: threading.Event,
             log.warning('Left "%s" out of "%s": it could not be read: %s',
                         i18n.to_display_string(name),
                         i18n.to_display_string(path), why)
-        return Converted({_member(page_files[file]): _member(name)
-                          for file, name in written.items()},
-                         before, os.stat(becomes).st_size, left_out,
+        return Converted(renamed, before, os.stat(becomes).st_size, left_out,
                          moved_to=becomes if becomes != path else None,
                          kept_in=kept_in)
     finally:
@@ -468,6 +470,27 @@ def _stamp(path: str) -> "tuple[int, int] | None":
     except OSError:
         return None
     return status.st_mtime_ns, status.st_size
+
+
+def _zip_extras(path: str, archive: archive_base.BaseArchive
+                ) -> "zip_archive.Extras | None":
+    """The comments and empty folders of the ZIP at <path>, whose files
+    <archive> has listed; None where zipfile cannot tell.  An outside
+    program that unpacks a ZIP packed as zipfile cannot (Deflate64,
+    PPMd) does not name them, but its directory reads all the same."""
+    if isinstance(archive, zip_archive.ZipArchive):
+        return archive.extras()
+    try:
+        listed = zip_archive.ZipArchive(path)
+    except (zipfile.BadZipFile, NotImplementedError) as error:
+        log.warning('The comments of "%s" cannot be read: %s',
+                    i18n.to_display_string(path), error)
+        return None
+    try:
+        listed.list_contents()
+        return listed.extras()
+    finally:
+        listed.close()
 
 
 def _check_written(path: str, archive_type: int, names: list[str],
