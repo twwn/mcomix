@@ -1,3 +1,56 @@
+# MComix 26.12.2
+## Release date: 2026-12-25
+
+On Windows, update if a command under "Open with" is a batch file: a name inside a downloaded book could run a command of its own.
+
+### Free up space
+
+- One command, "Make books smaller…" ("Free up space…" in the File menu), takes the place of three. It asks what to do: make pages smaller without loss, shrink oversized pages, repack as ZIP, or several at once. It begins with the ticks of the last time, but for the shrink.
+- With a shrink, the books you do not pick from the list still get the other steps.
+- "Also write books that have damaged files, leaving those files out" holds for a shrink too. Without it, a shrink now leaves such a book alone.
+- New books can be made smaller without asking: "Make books smaller when they are added to the library" (Preferences, Behavior), also for those a watched folder brings. Books that only moved to another folder are left alone. Off by default.
+- A RAR can be shrunk without the rar program where it is repacked as ZIP.
+
+### Changes
+
+- Translations: one word for a folder in each language, labels quoted as they read, missing colons, ellipses and Korean messages.
+
+### Faster
+
+- Enhance sliders on large pages, and with the thumbnail sidebar off.
+- A scan of a watched folder that finds many books gone, and joining many books, no longer hold the window for seconds.
+
+### Windows
+
+- Security: under "Open with", a page's or a book's name could run a command where the command is a batch file.
+- A batch file under "Open with" is no longer called an invalid executable.
+
+### Fixes
+
+- Going back to a solid 7z or RAR, or a tar, read just before asks whether to continue reading and moves the book up in the recent files.
+- An EPUB with one malformed reference in it opens.
+- Pages printed in the background no longer come from another book, or are left out, when another book is opened or a page deleted before the print is through.
+- On Linux and macOS, an external program that failed (7z, unrar, mutool and others) is no longer taken to have worked.
+- Saving a book whose ComicInfo.xml names its schema no longer leaves a file no program can read. Files broken this way are read, and repaired when the book is next saved or made smaller.
+- Saving a book with a page deleted or moved keeps the chapters and page types in its ComicInfo.xml with their pages.
+- A RAR in volumes saved in the format it was opened in is no longer written whole over its first volume, the others left beside it.
+- A book whose save fails on the way out, as on a full disk, stays open with its changes.
+- "Free up space" no longer replaces what another program has written into a book meanwhile, and reads every new file back before the old one is gone.
+- "Free up space" no longer drops a ZIP's comments and empty folders. Before, only a repack kept them, and not of every ZIP.
+- A book in a watched folder made smaller, or repacked, together with others no longer loses its collections and bookmarks to a scan meanwhile.
+- "Find duplicates" no longer deletes the last copy of a book where the copy to keep has gone from the disk meanwhile.
+- Clean up, and the scan of a watched folder, no longer remove books they cannot look at, as in a folder without the permission to enter it.
+- With a library that can only be read, or that another program holds, other books open and MComix quits.
+- Every library command says why the library could not be changed, books put into a collection and watched folders among them.
+- Dragging a collection that is not selected moves that one, not the selected one.
+- MComix no longer crashes as it ends when its window is closed over the library ([#106](https://github.com/twwn/mcomix/issues/106)).
+- Quitting during a book check, a duplicate search or while pages are made smaller stops that work, instead of going on unseen through every book left.
+- MComix starts where an update moved a keyboard shortcut and its settings folder can only be read; a shortcut that cannot be saved says so.
+- Preferences damaged while MComix runs are kept as `preferences.conf.broken`, not lost at its next save.
+- Settings taken over from the `preferences.pickle` of an old MComix stay after the second start.
+- A function whose keys were all removed no longer has its default keys back at the next start.
+- A window closed maximized goes back to its own size when it is made smaller after the next start.
+
 # MComix 26.12.1
 ## Release date: 2026-12-21
 
