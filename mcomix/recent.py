@@ -124,6 +124,15 @@ class RecentFilesMenu:
         return os.path.splitext(info.get_uri())[1].lower() in self._extensions
 
     @staticmethod
+    def _opened_here(info: Gtk.RecentInfo) -> bool:
+        """Whether MComix put <info> on the list, which is the whole
+        desktop's.  Gtk.RecentManager.add_item() records an entry under
+        the application name, which is the app id in the Flatpak
+        (run.program_name())."""
+        name = GLib.get_application_name()
+        return name is not None and info.has_application(name)
+
+    @staticmethod
     def _modified(info: Gtk.RecentInfo) -> int:
         """When <info> was last modified, as a number that sorts.
 
@@ -134,10 +143,11 @@ class RecentFilesMenu:
         return modified.to_unix() if modified is not None else 0
 
     def _items(self) -> list[Gtk.RecentInfo]:
-        """The entries worth offering: local files only, most recently
-        used first, as Gtk.RecentChooserMenu picked them."""
+        """The entries worth offering: local files opened in MComix,
+        most recently used first."""
         items = [info for info in self._manager.get_items()
-                 if info.is_local() and self._is_supported(info)]
+                 if info.is_local() and self._opened_here(info)
+                 and self._is_supported(info)]
         items.sort(key=self._modified, reverse=True)
         return items
 
@@ -249,8 +259,10 @@ class RecentFilesMenu:
     def remove_all(self) -> None:
         """Take every entry the menu offers off the recently-used list.
 
-        Those alone: the list is the whole desktop's, and purging it, as
-        this used to, took every other program's history with it.
+        Those alone: the list is the whole desktop's, and what only
+        other programs opened stays on it.  A file another program has
+        opened as well is one entry with MComix' own, and GTK removes it
+        for both.
         """
         for info in self._items():
             try:

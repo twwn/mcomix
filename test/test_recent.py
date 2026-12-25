@@ -2,12 +2,13 @@
 now that the chooser widget that used to do it is going away. """
 
 import os
+import shutil
 import time
 import unittest.mock
 
 from gi.repository import Gdk, Gio, GLib, Gtk
 
-from . import MComixTest, pump, session_tmp_dir, wait_for
+from . import NORMAL_ZIP, MComixTest, pump, session_tmp_dir, wait_for
 
 from mcomix import process
 from mcomix import recent
@@ -82,8 +83,9 @@ class RecentFilesMenuTest(MComixTest):
         Gtk.RecentManager.get_default = self.real_get_default
         super().tearDown()
 
-    def _add(self, name, mime_type='application/zip'):
-        """Put a file into the recent list, newest last."""
+    def _add(self, name, mime_type='application/zip', program=None):
+        """Put a file into the recent list, newest last, as recorded by
+        <program>, or by MComix."""
         path = os.path.join(self.tmp_dir, name)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w') as handle:
@@ -92,7 +94,7 @@ class RecentFilesMenuTest(MComixTest):
         data = Gtk.RecentData()
         data.display_name = os.path.basename(name)
         data.mime_type = mime_type
-        data.app_name = 'mcomix-test'
+        data.app_name = program or GLib.get_application_name()
         data.app_exec = 'mcomix %u'
         data.is_private = False
         self.manager.add_full(uri, data)
@@ -137,17 +139,43 @@ class RecentFilesMenuTest(MComixTest):
         self.assertEqual(self._labels(menu), ['book.cbz'])
 
     def test_a_remote_file_is_not(self):
-        """Another program's entry for a file on the web: picking it
-        would open nothing."""
+        """An entry for a file on the web: picking it would open
+        nothing."""
         data = Gtk.RecentData()
         data.display_name = 'comic.cbz'
         data.mime_type = 'application/zip'
-        data.app_name = 'browser'
-        data.app_exec = 'browser %u'
+        data.app_name = GLib.get_application_name()
+        data.app_exec = 'mcomix %u'
         data.is_private = False
         self.manager.add_full('https://example.com/comic.cbz', data)
         menu = recent.RecentFilesMenu(self.window)
         self.assertEqual(self._labels(menu), ['No entries found'])
+
+    def test_a_file_only_another_program_opened_is_not(self):
+        """The menu offered every picture and archive the desktop's list
+        held, whichever program had opened it."""
+        self._add('drawing.png', mime_type='image/png', program='gimp')
+        self._add('book.cbz')
+        menu = recent.RecentFilesMenu(self.window)
+        self.assertEqual(['book.cbz'], self._labels(menu))
+        self.assertEqual(1, menu.count())
+        self.assertEqual([os.path.join(self.tmp_dir, 'book.cbz')],
+                         menu.paths())
+
+    def test_a_file_mcomix_and_another_program_opened_is_offered(self):
+        path = self._add('book.cbz')
+        self.assertEqual(path, self._add('book.cbz', program='file-roller'))
+        self.assertEqual(1, len(self.manager.get_items()))
+        menu = recent.RecentFilesMenu(self.window)
+        self.assertEqual(['book.cbz'], self._labels(menu))
+
+    def test_a_file_mcomix_records_is_offered(self):
+        """Under the name GTK records it by, whatever that is here."""
+        path = os.path.join(self.tmp_dir, 'book.cbz')
+        shutil.copy(NORMAL_ZIP, path)
+        menu = recent.RecentFilesMenu(self.window)
+        menu.add_path(path)
+        self.assertTrue(wait_for(lambda: self._labels(menu) == ['book.cbz']))
 
     def test_a_book_is_told_by_its_extension_in_any_case(self):
         """Where the list holds no comic mime type for it."""
@@ -312,7 +340,7 @@ class RecentFilesMenuTest(MComixTest):
         data = Gtk.RecentData()
         data.display_name = os.path.basename(path)
         data.mime_type = 'application/zip'
-        data.app_name = 'mcomix-test'
+        data.app_name = GLib.get_application_name()
         data.app_exec = 'mcomix %u'
         self.manager.add_full(Gio.File.new_for_path(path).get_uri(), data)
         self.assertEqual(1, len(self.manager.get_items()))
@@ -342,6 +370,20 @@ class RecentFilesMenuTest(MComixTest):
             [Gio.File.new_for_path(notes).get_uri()],
             [info.get_uri() for info in self.manager.get_items()])
         self.assertEqual(0, menu.count())
+
+    def test_clearing_it_leaves_the_pictures_other_programs_opened(self):
+        """Every local file of a type MComix opens was removed, whichever
+        program had put it on the list."""
+        drawing = self._add('drawing.png', mime_type='image/png',
+                            program='gimp')
+        self._add('book.cbz')
+        menu = recent.RecentFilesMenu(self.window)
+
+        menu.remove_all()
+
+        self.assertEqual(
+            [Gio.File.new_for_path(drawing).get_uri()],
+            [info.get_uri() for info in self.manager.get_items()])
 
     def test_the_list_can_be_cleared_from_the_menu(self):
         """Clearing it took switching "Store information about recently
