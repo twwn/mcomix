@@ -159,6 +159,75 @@ class ForPagesTest(MComixTest):
         self.assertEqual(
             3, len(root.find('Pages').findall('Page')))
 
+    def _entries(self, existing, written_for):
+        """What for_pages() says of each page: its position, its chapter
+        and its type."""
+        root = ElementTree.fromstring(
+            comicinfo.for_pages(self.pages, existing, written_for))
+        self.assertEqual(str(len(self.pages)), root.findtext('PageCount'))
+        return [(page.get('Image'), page.get('Bookmark'), page.get('Type'))
+                for page in root.find('Pages')]
+
+    def test_the_entry_of_a_page_that_stays_goes_with_it(self):
+        """Every chapter and type was dropped with the first page taken
+        out, and stayed at its old number when pages changed places."""
+        one, two, three = self.pages
+        gone = os.path.join(self.tmp_dir, 'gone.png')
+        listed = (b'<Page Image="0" Type="FrontCover"/>'
+                  b'<Page Image="1" Bookmark="One" ImageSize="1"/>'
+                  b'<Page Image="2" Type="Story"/>'
+                  b'<Page Image="3" Bookmark="Two" Type="Letters"/>')
+        for case, was, entries in (
+                ('the cover out', [gone, one, two, three],
+                 [('0', 'One', 'FrontCover'), ('1', None, 'Story'),
+                  ('2', 'Two', 'Letters')]),
+                ('one in the middle out', [one, gone, two, three],
+                 [('0', None, 'FrontCover'), ('1', None, 'Story'),
+                  ('2', 'Two', 'Letters')])):
+            with self.subTest(case):
+                self.assertEqual(entries, self._entries(
+                    b'<ComicInfo><PageCount>4</PageCount><Pages>' + listed
+                    + b'</Pages></ComicInfo>', was))
+        with self.subTest('moved'):
+            self.assertEqual(
+                [('0', 'Two', None), ('1', None, 'FrontCover'),
+                 ('2', None, None)],
+                self._entries(
+                    b'<ComicInfo><Pages><Page Image="0" Type="FrontCover"/>'
+                    b'<Page Image="1"/><Page Image="2" Bookmark="Two"/>'
+                    b'</Pages></ComicInfo>', [two, three, one]))
+        with self.subTest('only the chapters listed'):
+            self.assertEqual(
+                [('0', None, 'FrontCover'), ('1', 'Two', None),
+                 ('2', None, None)],
+                self._entries(
+                    b'<ComicInfo><PageCount>4</PageCount><Pages>'
+                    b'<Page Image="2" Bookmark="Two"/></Pages></ComicInfo>',
+                    [gone, one, two, three]))
+
+    def test_entries_written_for_other_pages_are_not_believed(self):
+        for listed in (b'<PageCount>9</PageCount><Pages>'
+                       b'<Page Image="1" Bookmark="One"/></Pages>',
+                       b'<PageCount>4</PageCount><Pages>'
+                       b'<Page Image="one" Bookmark="One"/></Pages>'):
+            with self.subTest(listed):
+                self.assertEqual(
+                    [('0', None, 'FrontCover'), ('1', None, None),
+                     ('2', None, None)],
+                    self._entries(b'<ComicInfo>' + listed + b'</ComicInfo>',
+                                  ['gone.png', *self.pages]))
+
+    def test_one_whose_pages_are_where_they_were_is_left_alone(self):
+        for listed in (b'<Pages><Page Image="0"/><Page Image="1"/>'
+                       b'<Page Image="2"/></Pages>', b''):
+            self.assertIsNone(comicinfo.for_pages(
+                self.pages, b'<ComicInfo><PageCount>3</PageCount>' + listed
+                + b'</ComicInfo>', list(self.pages)))
+        # Nor is one that names no page, wherever the pages went.
+        self.assertIsNone(comicinfo.for_pages(
+            self.pages, b'<ComicInfo><PageCount>3</PageCount></ComicInfo>',
+            self.pages[::-1]))
+
     def test_everything_the_rewrite_does_not_describe_is_kept(self):
         root = self._written(
             b'<ComicInfo><Series>Sandman</Series><Number>8</Number>'

@@ -553,7 +553,8 @@ def check_room_for(files: "Iterable[str]", archive_path: str) -> None:
 
 def _add_comic_info(image_files: Sequence[str],
                     carried_files: "dict[str, str]",
-                    directory: str, only_repair: bool = False
+                    directory: str, only_repair: bool = False,
+                    written_for: "Sequence[str] | None" = None
                     ) -> "tuple[str, bytes | None] | None":
     """Put the ComicInfo.xml an archive of <image_files> wants into
     <carried_files>, and answer with the path it was written to and
@@ -572,7 +573,8 @@ def _add_comic_info(image_files: Sequence[str],
     somewhere other than the root keeps it there.
 
     <only_repair> writes none but one an earlier save left unreadable,
-    repaired and otherwise as it was.
+    repaired and otherwise as it was.  <written_for> is for
+    comicinfo.for_pages().
 
     The temporary file goes beside the archive, where the archive's own
     temporary file goes, and the caller removes it.
@@ -590,7 +592,7 @@ def _add_comic_info(image_files: Sequence[str],
     if only_repair:
         document = comicinfo.repaired(existing or b'')
     else:
-        document = comicinfo.for_pages(image_files, existing)
+        document = comicinfo.for_pages(image_files, existing, written_for)
     if document is None:
         return None
     fd, path = tempfile.mkstemp(suffix='.%s' % comicinfo.NAME,
@@ -617,7 +619,8 @@ def write_archive(archive_path: str, image_files: Sequence[str],
                   webp_pages: bool = False,
                   add_comic_info: bool = True,
                   only_converted: bool = False,
-                  shrink: "page_shrink.Shrink | None" = None
+                  shrink: "page_shrink.Shrink | None" = None,
+                  opened_pages: "Sequence[str] | None" = None
                   ) -> dict[str, str]:
     """Write an archive of those files at <archive_path>, and answer
     with the name each page was written under, by its path.
@@ -655,6 +658,10 @@ def write_archive(archive_path: str, image_files: Sequence[str],
     an earlier save left unreadable: for a rewrite that changes no page
     and should add nothing the reader did not ask for.
 
+    <opened_pages> are the pages the book had when what is in
+    <carried_files> was unpacked, in their order then: which page each
+    entry of its ComicInfo.xml is of.
+
     <waiting>, where it is given, is called with the Packer once it
     has started, and returns when it likes: what it does in the
     meantime - show how far the writing is, keep the windows drawn,
@@ -688,7 +695,8 @@ def write_archive(archive_path: str, image_files: Sequence[str],
     try:
         comic_info = _add_comic_info(image_files, carried_files,
                                      os.path.dirname(archive_path),
-                                     only_repair=not add_comic_info)
+                                     only_repair=not add_comic_info,
+                                     written_for=opened_pages)
         if comic_info is not None:
             comic_info_path = comic_info[0]
         check_room_for(list(image_files) + list(comment_files)
@@ -712,7 +720,7 @@ def write_archive(archive_path: str, image_files: Sequence[str],
                         webp_pages=webp_pages,
                         only_converted=only_converted,
                         comic_info=comic_info if add_comic_info else None,
-                        shrink=shrink)
+                        shrink=shrink, opened_pages=opened_pages)
         packer.pack()
         try:
             if waiting is not None:
@@ -1239,7 +1247,8 @@ class Packer:
                  webp_pages: bool = False,
                  only_converted: bool = False,
                  comic_info: "tuple[str, bytes | None] | None" = None,
-                 shrink: "page_shrink.Shrink | None" = None
+                 shrink: "page_shrink.Shrink | None" = None,
+                 opened_pages: "Sequence[str] | None" = None
                  ) -> None:
         """Setup a Packer object to create an archive at <archive_path>.
         All files pointed to by paths in the sequences <image_files> and
@@ -1286,6 +1295,7 @@ class Packer:
         <comic_info> is the ComicInfo.xml written for the archive, and
         the one it was made from: a page made a WebP has another size,
         so the file is written again once the WebPs are there.
+        <opened_pages> is as write_archive() has it.
         """
         self._image_files = image_files
         self._other_files = other_files
@@ -1302,6 +1312,7 @@ class Packer:
         # The WebP each page's file was made into, by the file's path.
         self._webps: dict[str, str] = {}
         self._comic_info = comic_info
+        self._opened_pages = opened_pages
         self._pack_thread: threading.Thread | None = None
         self._packing_successful = False
         self._stop = threading.Event()
@@ -1469,7 +1480,9 @@ class Packer:
         as it was before, for the pages as they are written now."""
         document = comicinfo.for_pages(
             [self._webps.get(page, page) for page in self._image_files],
-            existing)
+            existing,
+            None if self._opened_pages is None else
+            [self._webps.get(page, page) for page in self._opened_pages])
         if document is not None:
             with open(path, 'wb') as file:
                 file.write(document)

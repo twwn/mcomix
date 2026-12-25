@@ -195,8 +195,11 @@ def chapters(path: str, page_count: int) -> list[tuple[str, int]]:
     return [(title, page) for page, title in found]
 
 
-def _page_element(number: int, path: str) -> ElementTree.Element:
-    """The <Page> entry for the <number>th page, which is at <path>.
+def _page_element(number: int, path: str,
+                  entry: "ElementTree.Element | None" = None
+                  ) -> ElementTree.Element:
+    """The <Page> entry for the <number>th page, which is at <path>:
+    <entry> brought up to date, where it had one.
 
     Pages are counted from zero here, which is how the format counts
     them and not how MComix does.  A size that cannot be read is left
@@ -204,6 +207,10 @@ def _page_element(number: int, path: str) -> ElementTree.Element:
     "unknown", which is true, where a zero says the page is empty.
     """
     page = ElementTree.Element('Page')
+    if entry is not None:
+        page.attrib.update(entry.attrib)
+        for size in ('ImageSize', 'ImageWidth', 'ImageHeight'):
+            page.attrib.pop(size, None)
     page.set('Image', str(number))
     try:
         page.set('ImageSize', str(os.path.getsize(path)))
@@ -213,9 +220,29 @@ def _page_element(number: int, path: str) -> ElementTree.Element:
     if width and height:
         page.set('ImageWidth', str(width))
         page.set('ImageHeight', str(height))
-    if number == 0:
-        page.set('Type', _FRONT_COVER)
     return page
+
+
+def _entries(pages: "ElementTree.Element | None", root: ElementTree.Element,
+             listing: Sequence[str]) -> dict[str, ElementTree.Element]:
+    """The <Page> entries in <pages> by the page of <listing> each is
+    of; none where <root> counts other pages than those."""
+    if pages is None:
+        return {}
+    listed = pages.findall('Page')
+    counted = root.findtext('PageCount')
+    found: dict[str, ElementTree.Element] = {}
+    try:
+        if len(listing) != (len(listed) if counted is None
+                            else int(counted.strip())):
+            return {}
+        for entry in listed:
+            image = int(entry.get('Image', '-1'))
+            if 0 <= image < len(listing):
+                found.setdefault(listing[image], entry)
+    except ValueError:
+        return {}
+    return found
 
 
 def _describes(root: ElementTree.Element, page_count: int) -> bool:
@@ -415,7 +442,9 @@ def describe_comicbookinfo(comment: bytes) -> list[tuple[str, str]]:
 
 
 def for_pages(image_files: Sequence[str],
-              existing: "bytes | None" = None) -> "bytes | None":
+              existing: "bytes | None" = None,
+              written_for: "Sequence[str] | None" = None
+              ) -> "bytes | None":
     """The ComicInfo.xml an archive of <image_files> should hold.
 
     <existing> is what the archive being replaced carried under that
@@ -430,18 +459,25 @@ def for_pages(image_files: Sequence[str],
 
     Where the count no longer holds, PageCount and Pages are written
     again from the pages actually being saved and every other element is
-    kept where it was.  The per-page entries cannot be kept: they are
-    addressed by position, and nothing here can say which of the pages
-    that are left is the one an entry was written for.
+    kept where it was.  The per-page entries are addressed by position:
+    <written_for>, the pages of the book <existing> came with, in their
+    order, says which page each is of.  The entry of a page that is
+    still there goes with it to its new place, and with it the chapter
+    that starts there and what kind of page it is; so it does where
+    pages were only moved, or as many added as taken out.  Without
+    <written_for> the entries are written anew.
     """
     root = None if existing is None else _parse(existing)
     if (existing is not None and root is not None
-            and _describes(root, len(image_files))):
+            and _describes(root, len(image_files))
+            and (written_for is None or root.find('Pages') is None
+                 or list(written_for) == list(image_files))):
         return repaired(existing)
     if root is None:
         root = ElementTree.Element('ComicInfo')
 
     pages = root.find('Pages')
+    entries = _entries(pages, root, written_for or ())
     count = root.find('PageCount')
     if count is None:
         count = ElementTree.Element('PageCount')
@@ -461,8 +497,11 @@ def for_pages(image_files: Sequence[str],
         pages = ElementTree.SubElement(root, 'Pages')
     else:
         pages.clear()
-    pages.extend(_page_element(number, path)
+    pages.extend(_page_element(number, path, entries.get(path))
                  for number, path in enumerate(image_files))
+    if len(pages) and pages[0].get('Type') is None \
+            and not any(page.get('Type') == _FRONT_COVER for page in pages):
+        pages[0].set('Type', _FRONT_COVER)
 
     # ElementTree declares by itself a namespace that a name in the
     # document uses; declared here as well, it would be there twice.

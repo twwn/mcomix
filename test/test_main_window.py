@@ -37,6 +37,7 @@ from mcomix import archive_packer
 from mcomix import archive_tools
 from mcomix import bookmark_backend
 from mcomix import column_list
+from mcomix import comicinfo
 from mcomix import constants
 from mcomix import osd
 from mcomix import status
@@ -3868,6 +3869,30 @@ class MainWindowTest(MComixTest):
                                         'edits_pending', return_value=True):
             self.window.update_title()
             self.assertTrue(self.window.get_title().startswith('*'))
+
+    def test_a_chapter_stays_with_its_page_however_often_it_is_saved(self):
+        """What is unpacked is the ComicInfo.xml as the book was opened,
+        so the second save starts from the same entries as the first."""
+        source = os.path.join(self.tmp_dir, 'Book.cbz')
+        shutil.copy(NORMAL_ZIP, source)
+        with zipfile.ZipFile(source, 'a') as book:
+            book.writestr('ComicInfo.xml', (
+                '<ComicInfo><PageCount>4</PageCount><Pages>'
+                '<Page Image="0" Type="FrontCover"/><Page Image="1"/>'
+                '<Page Image="2"/><Page Image="3" Bookmark="Two"/>'
+                '</Pages></ComicInfo>'))
+        self.window.filehandler.open_file(source)
+        self._ready()
+        for left in (3, 2):
+            self._remove_first_page_quietly()
+            self.assertTrue(self.window.file_actions.save_archive())
+            self._pump()
+            with self.subTest(left=left), zipfile.ZipFile(source) as saved:
+                unpacked = os.path.join(self.tmp_dir, 'saved.xml')
+                with open(unpacked, 'wb') as file:
+                    file.write(saved.read('ComicInfo.xml'))
+                self.assertEqual([('Two', left)],
+                                 comicinfo.chapters(unpacked, left))
 
     def test_a_book_just_saved_has_nothing_left_to_save(self):
         """The archive on disk holds the book as it stands once it is

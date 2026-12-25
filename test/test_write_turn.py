@@ -14,6 +14,7 @@ import struct
 import unittest
 import zipfile
 from unittest import mock
+from xml.etree import ElementTree
 
 from PIL import Image, ImageOps
 
@@ -354,11 +355,13 @@ class WriteTurnTest(MComixTest):
             os.path.join(self.folder, self.JPEG))).tobytes())
         self.assertEqual(90, page_rotations.rotation(*identity))
 
-    def _zipped(self):
+    def _zipped(self, comicinfo=None):
         book = os.path.join(self.tmp_dir, 'book.cbz')
         with zipfile.ZipFile(book, 'w') as archive:
             for name in (self.JPEG, self.PNG):
                 archive.write(os.path.join(self.folder, name), name)
+            if comicinfo is not None:
+                archive.writestr('ComicInfo.xml', comicinfo)
         self._opened(book)
         return book
 
@@ -384,6 +387,26 @@ class WriteTurnTest(MComixTest):
             self.assertEqual(
                 self.original.rotate(-270, expand=True).tobytes(),
                 _shown(archive.read(first)).tobytes())
+
+    def test_a_turned_page_keeps_its_chapter(self):
+        """In ComicInfo.xml, which was written for the page unturned."""
+        book = self._zipped(
+            '<ComicInfo><PageCount>2</PageCount><Pages>'
+            '<Page Image="0" Bookmark="One"/><Page Image="1"/>'
+            '</Pages></ComicInfo>')
+        actions = self.window.file_actions
+        with mock.patch.object(actions, 'offer_to_save'):
+            for _turn in range(2):
+                self._turned_by_hand(1)
+                self.assertTrue(actions.write_turn(1))
+        actions.apply_listing(
+            self.window.imagehandler.get_image_files()[::-1])
+        self.assertTrue(actions.save_archive())
+        with zipfile.ZipFile(book) as archive:
+            pages = ElementTree.fromstring(
+                archive.read('ComicInfo.xml')).findall('Pages/Page')
+        self.assertEqual([None, 'One'],
+                         [page.get('Bookmark') for page in pages])
 
     def test_an_undo_brings_the_page_back_with_its_turn(self):
         self._zipped()

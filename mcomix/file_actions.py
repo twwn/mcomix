@@ -205,6 +205,9 @@ class FileActions:
         #: turn that page had: an undo that brings the page back as it
         #: was brings its turn back too.
         self._turns_written: dict[str, tuple[tuple[str, str], int]] = {}
+        #: The page each turned copy stands for, as the book was opened
+        #: with it, by the path of the copy.
+        self._turned_from: dict[str, str] = {}
 
     def forget_changes(self) -> None:
         """Drop the undo stack, which belongs to the book that is going."""
@@ -213,6 +216,7 @@ class FileActions:
         self._page_names.clear()
         self._comments = None
         self._turns_written.clear()
+        self._turned_from.clear()
         self._close_offer_answered = False
         self._waiting_close = None
         self._closing_failed = False
@@ -251,6 +255,16 @@ class FileActions:
         """Whether nothing has been done to the pages of the open book:
         none taken out, moved or renamed, and none of it taken back."""
         return not (self._undone or self._redone or self._page_names)
+
+    def _opened_pages(self, listing: list[str]) -> list[str]:
+        """The pages the book was opened with, in their order then, each
+        by the path of its turned copy where <listing>, the book now,
+        has that.  The files that came with them were written for these:
+        what is unpacked stays as it was, however often it is saved."""
+        turned = {self._turned_from[page]: page for page in listing
+                  if page in self._turned_from}
+        opened = self._undone[0].pages if self._undone else listing
+        return [turned.get(page, page) for page in opened]
 
     def page_names(self) -> dict[str, str]:
         """The name each renamed page is to be written under, by path."""
@@ -771,6 +785,7 @@ class FileActions:
             self._record(listing)
             self._give_name(copy, self.page_name(page))
             self._turns_written[copy] = (identity, degrees)
+            self._turned_from[copy] = self._turned_from.get(path, path)
             listing[page - 1] = copy
         else:
             # Read again: what was read of it is the picture unturned.
@@ -1352,7 +1367,8 @@ class FileActions:
                 page_names=self._page_names,
                 comment_names=self.comment_names(),
                 waiting=save_progress.waiting(self._window, target),
-                webp_pages=prefs['png pages as webp when saving'])
+                webp_pages=prefs['png pages as webp when saving'],
+                opened_pages=self._opened_pages(images))
             if replaces:
                 assert path is not None  # _replaced_by() answered for it
                 # The book at <path> is removed for good once the ZIP

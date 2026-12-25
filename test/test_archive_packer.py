@@ -541,6 +541,20 @@ class WriteArchiveTest(_PackingTest):
         self.assertEqual('The Book', root.findtext('Title'))
         self.assertEqual('3', root.findtext('PageCount'))
 
+    def test_a_page_s_entry_is_kept_when_it_becomes_a_webp(self):
+        written = archive_packer.write_archive(
+            self.archive, self.pages[1:], [], carried_files=self._carried(
+                b'<ComicInfo><PageCount>3</PageCount><Pages>'
+                b'<Page Image="0"/><Page Image="1"/>'
+                b'<Page Image="2" Bookmark="Two"/></Pages></ComicInfo>'),
+            webp_pages=True, opened_pages=self.pages)
+        name = written[self.pages[2]]
+        self.assertTrue(name.endswith('.webp'), name)
+        page = ElementTree.fromstring(self._read()).findall('Pages/Page')[1]
+        with zipfile.ZipFile(self.archive) as packed:
+            self.assertEqual(('Two', str(packed.getinfo(name).file_size)),
+                             (page.get('Bookmark'), page.get('ImageSize')))
+
     def test_an_archive_written_from_nothing_carries_a_comicinfo(self):
         self._write()
         self.assertIn('ComicInfo.xml', self._names())
