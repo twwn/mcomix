@@ -103,8 +103,12 @@ def _parse(archive: zipfile.ZipFile, name: str) -> ElementTree.Element | None:
 
 def _resolve(base: str, reference: str) -> str:
     """The member name <reference>, a URL relative to the member <base>,
-    points at: its fragment and query left out, its escapes undone."""
-    path = urllib.parse.urlsplit(reference).path
+    points at: its fragment and query left out, its escapes undone.
+    Empty for one that is no URL, such as "//[", which points nowhere."""
+    try:
+        path = urllib.parse.urlsplit(reference).path
+    except ValueError:
+        return ''
     if not path:
         return ''
     path = urllib.parse.unquote(path)

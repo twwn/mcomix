@@ -392,6 +392,26 @@ class EpubTest(MComixTest):
             archive.extract('page00001.png', out)
         self.assertEqual([], os.listdir(out))
 
+    def test_a_reference_that_is_no_url_is_passed_over(self):
+        """urlsplit() raises ValueError for one, and the book did not
+        open: for an item of the package, a picture of a page or an
+        entry of the contents alike."""
+        broken = '//['
+        book = Book().page('p1', 'a.png')
+        book.add('p2.xhtml', xhtml('<img src="%s"/><img src="images/b.png"/>'
+                                   % broken), 'application/xhtml+xml',
+                 spine=True)
+        book.add('images/b.png', picture(), 'image/png')
+        book.items.append(('broken', broken, 'image/png'))
+        book.add('nav.xhtml', xhtml(
+            '<nav epub:type="toc"><ol><li><a href="%s">Lost</a></li>'
+            '<li><a href="p2.xhtml">Two</a></li></ol></nav>' % broken),
+                 'application/xhtml+xml')
+        book.items[-1] += ('nav',)
+        self.assertEqual(['page00001.png', 'page00002.png'],
+                         self.open(book).list_contents()[:2])
+        self.assertEqual([('Two', 2)], self._chapters(book, 'again.epub'))
+
     def test_a_book_of_text_alone_has_no_pages(self):
         book = Book().add('t.xhtml', xhtml('<p>Words</p>'),
                           'application/xhtml+xml', spine=True)
