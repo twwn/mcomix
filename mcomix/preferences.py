@@ -1,6 +1,7 @@
 """ preferences.py - Contains the preferences and the functions to read and
 write them.  """
 
+import contextlib
 import copy
 import json
 import os
@@ -465,6 +466,9 @@ _write_source = 0
 #: is read, which means an instance that never read one has nothing of
 #: its own to write.
 _as_read: dict[str, object] = {}
+#: Whether what was read came from the preferences.pickle of an old
+#: MComix, which goes once it is written to the file of this one.
+_from_pickle = False
 
 
 def migrate_home_config_path() -> None:
@@ -758,7 +762,10 @@ def _store_pillow_scaling(stored: dict[str, object]) -> None:
 def read_preferences_file() -> None:
     """Read preferences data from disk."""
 
+    global _as_read, _from_pickle
     saved_prefs = None
+    _from_pickle = False
+    before = copy.deepcopy(dict(prefs))
 
     migrate_home_config_path()
 
@@ -788,9 +795,7 @@ def read_preferences_file() -> None:
             with open(constants.PREFERENCE_PICKLE_PATH, 'rb') as config_file:
                 pickle.load(config_file)  # Version record, no longer used.
                 saved_prefs = pickle.load(config_file)
-
-            # Remove legacy format preferences file
-            os.unlink(constants.PREFERENCE_PICKLE_PATH)
+            _from_pickle = True
         except Exception:
             # Gettext might not be installed yet at this point.
             print(('! Corrupt legacy preferences file "%s", ignoring…' %
@@ -815,7 +820,12 @@ def read_preferences_file() -> None:
                 continue
             set_by_name(key, saved_prefs[key])
 
-    global _as_read
+    if _from_pickle:
+        # Not in the file yet, so changed as far as that is concerned:
+        # they are written with the next save, which this asks for.
+        _as_read = before
+        changed()
+        return
     _as_read = copy.deepcopy(dict(prefs))
     # Reading is not changing, whatever the assignments above look like.
     cancel_scheduled_write()
@@ -961,8 +971,12 @@ def write_preferences_file() -> None:
     # Left at what was read, every later write carried every change ever
     # made here, over whatever another window had set since.  An instance
     # that has read nothing keeps its empty baseline, and writes nothing.
-    global _as_read
+    global _as_read, _from_pickle
     if _as_read:
         _as_read = copy.deepcopy(dict(prefs))
+    if _from_pickle:
+        _from_pickle = False
+        with contextlib.suppress(OSError):
+            os.unlink(constants.PREFERENCE_PICKLE_PATH)
 
 # vim: expandtab:sw=4:ts=4

@@ -148,13 +148,25 @@ class ReadPreferencesFileTest(MComixTest):
         self.assertTrue(os.path.isfile(self.path))
         self.assertFalse(os.path.exists(self.broken))
 
-    def test_reads_and_removes_the_legacy_pickle(self) -> None:
+    def test_the_legacy_pickle_goes_once_it_is_written_as_the_new_file(
+            self) -> None:
+        """Counted as read and not as changed, what it held lasted for
+        one session: it was in no file at the next start."""
         with open(constants.PREFERENCE_PICKLE_PATH, 'wb') as legacy:
             pickle.dump(constants.VERSION, legacy, pickle.HIGHEST_PROTOCOL)
             pickle.dump({'lens size': 321}, legacy, pickle.HIGHEST_PROTOCOL)
         preferences.read_preferences_file()
         self.assertEqual(prefs['lens size'], 321)
+        self.assertTrue(os.path.exists(constants.PREFERENCE_PICKLE_PATH))
+        # Without the reader changing anything.
+        self.assertTrue(preferences._write_source)
+        preferences._write_now()
         self.assertFalse(os.path.exists(constants.PREFERENCE_PICKLE_PATH))
+        with open(self.path) as config_file:
+            self.assertEqual(321, json.load(config_file)['lens size'])
+        prefs['lens size'] = 1
+        preferences.read_preferences_file()
+        self.assertEqual(321, prefs['lens size'])
 
 
 class MigratePreferencesTest(MComixTest):
