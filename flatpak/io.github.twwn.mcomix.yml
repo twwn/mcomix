@@ -107,8 +107,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/mircomir/jxrlib.git
-        tag: '1.4.10'
-        commit: 7aba3a4137c432ab4329de16467f8f50143783ac
+        tag: '1.5.0'
+        commit: 2eacf7269bb839f042d417fb7567ab99c1867c1b
         x-checker-data:
           type: git
           tag-pattern: ^([\d.]+)$
@@ -151,8 +151,8 @@ modules:
         --prefix=${FLATPAK_DEST} "chardet" --no-build-isolation
     sources:
       - type: file
-        url: https://files.pythonhosted.org/packages/cc/75/88a3eb36264375ff951bd2f9397c409727ab6aa6a18e1bd933851571d421/chardet-7.7.0-py3-none-any.whl
-        sha256: 11cf9b719ea3675a2a7d8a3071bbe4d7ea24b26bfe39a51588d515ddd05cacad
+        url: https://files.pythonhosted.org/packages/59/19/700d651d8c439d5558b909276bb4c957b5b0da5096b142a0ade252b7dab9/chardet-7.8.0-py3-none-any.whl
+        sha256: e3cb7e2dd1522269dc1ac66be97f7c15275d302d08038e43d1cf605fbc63bd11
         x-checker-data:
           type: pypi
           name: chardet
