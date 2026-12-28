@@ -248,6 +248,31 @@ class IonTest(unittest.TestCase):
                     continue
                 self.assertIsInstance(value, decimal.Decimal)
 
+    def test_a_number_without_an_end_is_refused_at_once(self):
+        """A VarUInt or VarInt goes on until an octet with its high bit
+        set.  Over a megabyte without one, as damage leaves, putting the
+        number together took a minute; only its first octets are read."""
+
+        class Counting(bytes):
+            read = 0
+
+            def __getitem__(self, index):
+                Counting.read += 1
+                return super().__getitem__(index)
+
+        run = b'\x41' * 10_000
+        for name, data in (('length', b'\x8e' + run), ('field', b'\xde\x4e\x90' + run),
+                           ('exponent', b'\x5e\x4e\x90' + run)):
+            Counting.read = 0
+            with self.subTest(name), self.assertRaises(IonError):
+                ion.loads(Counting(ion.VERSION_MARKER + data))
+            self.assertLess(Counting.read, 40)
+
+    def test_padded_numbers(self):
+        """Octets of zero before a number are how some writers leave room
+        for it, however many."""
+        self.assertEqual('ab', ion.loads(_stream('8e' + ' 00' * 30 + ' 82 61 62')))
+
     def test_one_value(self):
         """A stream holds exactly one value: none, two, or no version
         marker at all is refused.  Another version marker between the

@@ -165,13 +165,17 @@ class _Book:
         #: The first picture each spine document shows, by its index:
         #: where a chapter that begins with the document begins.
         starts: dict[str, int] = {}
+        #: What the spine has named so far.  Naming a document again adds
+        #: nothing, and took reading it again.
+        read: set[tuple[str, str]] = set()
         spine = package.find(_OPF + 'spine')
         for itemref in spine.iter(_OPF + 'itemref') if spine is not None else ():
             if itemref.get('linear', 'yes') == 'no':
                 continue
             path, media_type = manifest.get(itemref.get('idref', ''), ('', ''))
-            if path not in members:
+            if path not in members or (path, media_type) in read:
                 continue
+            read.add((path, media_type))
             if media_type in _DOCUMENTS:
                 document = _parse(archive, path)
                 references = [_resolve(path, reference) for reference in
@@ -222,14 +226,22 @@ class _Book:
 def _navigation(document: ElementTree.Element) -> Iterator[tuple[str, str]]:
     """The (title, reference) entries of an EPUB 3 navigation document's
     table of contents, in its order: the links of the nav element whose
-    epub:type is toc, nested lists and all."""
+    epub:type is toc, nested lists and all.
+
+    A link holds no other, in HTML: one inside another is part of its
+    title.  Listed as well, links nested by the thousand each brought
+    along the text of all those inside."""
     for nav in document.iter(_XHTML + 'nav'):
         if 'toc' not in (nav.get(_OPS + 'type') or '').split():
             continue
-        for link in nav.iter(_XHTML + 'a'):
-            reference = link.get('href')
+        remaining = [nav]
+        while remaining:
+            element = remaining.pop()
+            reference = element.get('href') if element.tag == _XHTML + 'a' else None
             if reference:
-                yield ''.join(link.itertext()), reference
+                yield ''.join(element.itertext()), reference
+            else:
+                remaining.extend(reversed(element))
         return
 
 

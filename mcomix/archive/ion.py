@@ -70,6 +70,13 @@ def loads(data: bytes) -> object:
     return values[0]
 
 
+#: Past this, a VarUInt or VarInt is refused: a length, a symbol ID or an
+#: exponent that no book has.  Putting one together takes time with the
+#: square of its octets, and a damaged book can go on for a megabyte
+#: without the bit that ends it.
+_LARGEST_VAR = 2 ** 64
+
+
 def _var_uint(data: bytes, pos: int, end: int) -> tuple[int, int]:
     """The VarUInt at <pos>, and where it ends: seven bits an octet,
     most significant first, the high bit set on the last."""
@@ -80,6 +87,8 @@ def _var_uint(data: bytes, pos: int, end: int) -> tuple[int, int]:
         octet = data[pos]
         pos += 1
         value = (value << 7) | (octet & 0x7F)
+        if value > _LARGEST_VAR:
+            raise IonError('number out of range')
         if octet & 0x80:
             return value, pos
 
@@ -99,6 +108,8 @@ def _var_int(data: bytes, pos: int, end: int) -> tuple[int, int]:
         octet = data[pos]
         pos += 1
         value = (value << 7) | (octet & 0x7F)
+        if value > _LARGEST_VAR:
+            raise IonError('number out of range')
     return (-value if negative else value), pos
 
 

@@ -302,6 +302,31 @@ class EpubTest(MComixTest):
         self.assertEqual([('Cover', 1), ('Chapter 1', 2), ('Part two', 3)],
                          self._chapters(book))
 
+    def test_a_link_inside_a_link_is_part_of_its_title(self):
+        """Links nested in each other were each a chapter with the text
+        of all those inside: 8000 took 0.6 s, and twice as many four
+        times that."""
+        book = Book().page('p1', 'a.png')
+        book.add('nav.xhtml', xhtml(
+            '<nav xmlns:epub="http://www.idpf.org/2007/ops" epub:type="toc">'
+            '<a href="p1.xhtml">One<a href="p1.xhtml"> and two</a></a></nav>'),
+            'application/xhtml+xml')
+        book.items[-1] += ('nav',)
+        self.assertEqual([('One and two', 1)], self._chapters(book))
+
+    def test_a_document_the_spine_names_again_is_read_once(self):
+        """It was read each time it was named: 400 times a page of 5000
+        paragraphs, a file of 1.3 KB, took 0.8 s to list."""
+        book = Book().page('p1', 'a.png').page('p2', 'b.png')
+        book.spine = book.spine * 50
+        archive = self.open(book)
+        with unittest.mock.patch.object(epub, '_parse', wraps=epub._parse) as parse:
+            names = archive.list_contents()
+        self.assertEqual(['page00001.png', 'page00002.png'],
+                         [name for name in names if name != comicinfo.NAME])
+        read = [call.args[1] for call in parse.call_args_list]
+        self.assertEqual(sorted(set(read)), sorted(read))
+
     def test_an_ncx_names_them_where_there_is_no_navigation_document(self):
         book = Book().page('p1', 'a.png').page('p2', 'b.png')
         book.add('toc.ncx', (

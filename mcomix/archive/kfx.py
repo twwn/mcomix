@@ -888,12 +888,11 @@ class _Book:
         """
         for source in (_DOCUMENT_DATA, _METADATA):
             orders = self.value(source, None).get(_READING_ORDERS)
-            sections: list[str] = []
+            # A dict for its order and its look-up.
+            sections: dict[str, None] = {}
             for order in orders if isinstance(orders, list) else ():
                 if isinstance(order, dict):
-                    for section in _names(order.get(_SECTIONS)):
-                        if section not in sections:
-                            sections.append(section)
+                    sections.update(dict.fromkeys(_names(order.get(_SECTIONS))))
             if sections:
                 return [picture for section in sections
                         for picture in self._section(section)]
