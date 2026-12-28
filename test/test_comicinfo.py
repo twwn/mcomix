@@ -276,6 +276,19 @@ class ForPagesTest(MComixTest):
         self.assertEqual(str(os.path.getsize(broken)),
                          pages[3].get('ImageSize'))
 
+    def test_a_second_page_list_goes_with_the_first(self):
+        """The schema has one PageCount and one Pages.  Of a file with
+        two, only the first was written again: the second went on
+        describing the pages the book had before."""
+        root = ElementTree.fromstring(comicinfo.for_pages(self.pages, (
+            b'<ComicInfo><Title>T</Title><PageCount>1</PageCount>'
+            b'<PageCount>1</PageCount><Pages><Page Image="0"/></Pages>'
+            b'<Pages><Page Image="0" Bookmark="Old"/></Pages></ComicInfo>')))
+        self.assertEqual(['Title', 'PageCount', 'Pages'],
+                         [element.tag for element in root])
+        self.assertEqual(str(len(self.pages)), root.findtext('PageCount'))
+        self.assertEqual(len(self.pages), len(root.find('Pages')))
+
 
 class CarriedTest(MComixTest):
 

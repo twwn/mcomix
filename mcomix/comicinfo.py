@@ -484,6 +484,11 @@ def for_pages(image_files: Sequence[str],
     if root is None:
         root = ElementTree.Element('ComicInfo')
 
+    # The schema has one of each.  A second one would go on describing the
+    # pages as they were.
+    for element in root.findall('Pages')[1:] + root.findall('PageCount')[1:]:
+        root.remove(element)
+
     pages = root.find('Pages')
     entries = _entries(pages, root, written_for or ())
     count = root.find('PageCount')

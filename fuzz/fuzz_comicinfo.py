@@ -47,12 +47,8 @@ def TestOneInput(data: bytes) -> None:
         written = comicinfo.for_pages(PAGES[:count], data)
         if written is not None:
             root = ElementTree.fromstring(written)
-            # The first Pages is the one MComix reads, of a file that
-            # has more than the one the format allows.
-            pages_element = root.find('Pages')
-            listed = [page.get('Image') for page in
-                      (() if pages_element is None else pages_element.iterfind('Page'))]
-            if root.findtext('PageCount') != str(count) \
+            listed = [page.get('Image') for page in root.iterfind('Pages/Page')]
+            if [each.text for each in root.iterfind('PageCount')] != [str(count)] \
                     or listed != [str(number) for number in range(count)]:
                 raise AssertionError('counts other pages: %r' % written)
             if comicinfo.for_pages(PAGES[:count], written) is not None:
