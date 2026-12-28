@@ -84,6 +84,11 @@ _NAMESPACES = {
 for _prefix, _address in _NAMESPACES.items():
     ElementTree.register_namespace(_prefix, _address)
 
+#: The characters XML has no way to write, escaped or not: the control
+#: characters other than tab and line break, lone surrogates, and U+FFFE
+#: and U+FFFF.
+_NOT_XML = re.compile('[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]')
+
 #: How a document for_pages() wrote begins, up to the end of the root's
 #: start tag.  ElementTree escapes a quote or a > in an attribute.
 _WRITTEN_ROOT = re.compile(
@@ -104,18 +109,21 @@ def of_book(title: str | None, year: str | None, writers: Sequence[str],
     carries no ComicInfo.xml of its own, since MComix reads the file for
     the book's properties, and opens a book whose file says Manga
     YesAndRightToLeft in manga mode.  The fields go in the order the
-    schema puts them in.
+    schema puts them in.  A character XML cannot hold, as a Kindle book's
+    title may, is left out: with it the whole file could not be read.
     """
     root = ElementTree.Element('ComicInfo')
     for element, text in (('Title', title),
                           ('Year', year if year and year.isdigit() else None),
                           ('Writer', ', '.join(writers)),
                           ('Publisher', publisher)):
+        text = _NOT_XML.sub('', text or '')
         if text:
             ElementTree.SubElement(root, element).text = text
     if right_to_left:
         ElementTree.SubElement(root, 'Manga').text = 'YesAndRightToLeft'
-    bookmarks = [(page, ' '.join(text.split())) for page, text in bookmarks
+    bookmarks = [(page, ' '.join(text.split())) for page, text in
+                 ((page, _NOT_XML.sub('', text)) for page, text in bookmarks)
                  if 0 <= page < page_count and text.strip()]
     if bookmarks:
         # The count is what tells a reader that the positions are this

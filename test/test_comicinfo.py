@@ -610,6 +610,20 @@ class OfBookTest(MComixTest):
         root = self._of_book(title='T', year='1998-04')
         self.assertEqual(['Title'], [element.tag for element in root])
 
+    def test_a_character_xml_cannot_hold_is_left_out(self):
+        """A Kindle book's title comes from Ion, which holds any
+        character: a NUL or a vertical tab in it made a file no parser
+        reads, and the book lost its reading direction with it."""
+        root = self._of_book(title='Night\x00 Watch\x0b', writers=('A\x1fnn',),
+                             publisher='\x01', right_to_left=True, page_count=2,
+                             bookmarks=[(0, 'On\ufffee'), (1, '\x02')])
+        self.assertEqual([('Title', 'Night Watch'), ('Writer', 'Ann'),
+                          ('Manga', 'YesAndRightToLeft'), ('PageCount', '2'),
+                          ('Pages', None)],
+                         [(element.tag, element.text) for element in root])
+        self.assertEqual([{'Image': '0', 'Bookmark': 'One'}],
+                         [page.attrib for page in root.find('Pages')])
+
     def test_a_book_that_says_nothing_has_none(self):
         self.assertIsNone(self._of_book())
         self.assertIsNone(self._of_book(title='', publisher='', year='',
