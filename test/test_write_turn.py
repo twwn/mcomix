@@ -195,6 +195,18 @@ class JpegTurnTest(MComixTest):
         with self.assertRaises(ValueError):
             jpeg_turn._set_in_place(b'XX' + tiff[2:], 0, 10, 6)
 
+    def test_a_tag_no_reader_gets_to_is_damage(self):
+        """The entry before the orientation has its text past the end of
+        the block, where Pillow stops reading: the turn was written behind
+        it, and the picture shown as before."""
+        tiff = bytes.fromhex(
+            '4d4d002a000000080002010f00020000000600a50026011200030000000100060000'
+            '000000004d616b657200')
+        data = _with_tiff(tiff)
+        self.assertEqual(1, jpeg_turn.orientation_of(data))
+        with _without_jpegtran(), self.assertRaises(ValueError):
+            jpeg_turn.turn(data, 90, follow_exif=True)
+
     def test_what_is_no_jpeg_is_refused(self):
         with self.assertRaises(ValueError):
             jpeg_turn.with_orientation(b'\x89PNG\r\n\x1a\n', 6)

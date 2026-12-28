@@ -115,7 +115,19 @@ def _segments(data: bytes) -> "list[tuple[int, int, int]]":
 
 def with_orientation(data: bytes, orientation: int) -> bytes:
     """The JPEG picture <data> with <orientation> for its Exif
-    orientation, and nothing else changed."""
+    orientation, and nothing else changed.
+
+    ValueError where the picture would not show it: a damaged Exif block
+    can have the tag behind an entry that no reader gets past.
+    """
+    changed = _with_tag(data, orientation)
+    if orientation_of(changed) != orientation:
+        raise ValueError('damaged Exif block')
+    return changed
+
+
+def _with_tag(data: bytes, orientation: int) -> bytes:
+    """<data> with the Exif orientation tag set to <orientation>."""
     segments = _segments(data)
     for marker, start, end in segments:
         if marker == 0xe1 and data[start + 4:start + 10] == _EXIF:
