@@ -270,6 +270,48 @@ class HandlerTest(MComixTest):
         for name, page in zip(names, pages):
             self.assertEqual(page.size, self._extracted(archive, name).size)
 
+    def _damaged(self, index):
+        """A TIFF of the three pages whose picture <index> has no width:
+        the tag that says it is another one."""
+        path = _write(os.path.join(self.tmp_dir, 'damaged%d.tif' % index), _pages())
+        with open(path, 'rb') as fp:
+            data = bytearray(fp.read())
+        order = '<' if data[:2] == b'II' else '>'
+        directory, = struct.unpack_from(order + 'L', data, 4)
+        for _ in range(index):
+            entries, = struct.unpack_from(order + 'H', data, directory)
+            directory, = struct.unpack_from(order + 'L', data,
+                                            directory + 2 + 12 * entries)
+        self.assertEqual(256, struct.unpack_from(order + 'H', data, directory + 2)[0])
+        struct.pack_into(order + 'H', data, directory + 2, 1)
+        with open(path, 'wb') as fp:
+            fp.write(data)
+        return path
+
+    def test_a_damaged_page_leaves_the_others(self):
+        """Pillow raises over a picture without a width, and the book was
+        not opened for it."""
+        pages = _pages()
+        for damaged in (1, 2):
+            with self.subTest(damaged=damaged):
+                archive = self._open(self._damaged(damaged))
+                names = archive.list_contents()
+                self.assertEqual(['page00001.tif', 'page00002.tif'], names)
+                left = [page for index, page in enumerate(pages) if index != damaged]
+                self.assertEqual([page.size for page in left],
+                                 [self._extracted(archive, name).size for name in names])
+
+    def test_a_directory_that_cannot_be_read_ends_the_file(self):
+        """Pillow reads the same place again when asked for the picture
+        after it, for as long as it is asked."""
+        def seek(frame):
+            self.assertLess(frame, 5, 'asked on and on')
+            if frame >= 2:
+                raise SyntaxError('damaged')
+
+        image = mock.Mock(size=(8, 8), tag_v2={}, seek=seek)
+        self.assertEqual([0, 1], tiff._page_frames(image))
+
     def test_a_name_that_was_not_listed_writes_nothing(self):
         archive = self._open(
             _write(os.path.join(self.tmp_dir, 'scan.tif'), _pages()))

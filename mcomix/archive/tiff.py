@@ -18,6 +18,7 @@ from collections.abc import Iterator
 
 from PIL import Image, features
 
+from mcomix import log
 from mcomix.archive import archive_base
 
 #: How a TIFF begins, in either byte order, and a BigTIFF after them.
@@ -92,19 +93,33 @@ def _stretch(image: Image.Image) -> tuple[float, float] | None:
 def _page_frames(image: Image.Image, at_most: int | None = None) \
         -> list[int]:
     """Which of the pictures in <image> are pages, by their position in
-    the file; no more than <at_most> of them are looked for."""
+    the file; no more than <at_most> of them are looked for.
+
+    A damaged picture is left out.  Two in a row end the file: where
+    Pillow cannot read a picture's directory it does not learn where the
+    next one is either, and fails on the same one for ever.
+    """
     frames: list[int] = []
     first: tuple[int, int] | None = None
     frame = 0
+    damaged = False
     while at_most is None or len(frames) < at_most:
         try:
             image.seek(frame)
+            if _is_page(image, first):
+                frames.append(frame)
+            if first is None:
+                first = image.size
+            damaged = False
         except EOFError:
             break
-        if _is_page(image, first):
-            frames.append(frame)
-        if first is None:
-            first = image.size
+        except Exception as error:
+            # Pillow fails on a damaged directory in many ways:
+            # SyntaxError, TypeError, KeyError and ValueError among them.
+            log.warning('TIFF picture %d: %s', frame + 1, error)
+            if damaged:
+                break
+            damaged = True
         frame += 1
     return frames
 
