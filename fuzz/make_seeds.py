@@ -20,7 +20,13 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from test import test_epub, test_ion, test_kfx, test_mobi  # noqa: E402
+from test import (  # noqa: E402
+    test_epub,
+    test_ion,
+    test_kfx,
+    test_mobi,
+    test_tiff_archive,
+)
 from test.test_ion import Annotated, dumps  # noqa: E402
 from test.test_kfx import Book, picture  # noqa: E402
 
@@ -237,7 +243,20 @@ def pictures_seeds():
         append_images=[Image.new('RGB', (16, 16))]))
 
 
+def tiff_seeds():
+    # Three pages, the second lying on its side and in oblong dots, each
+    # with its preview behind it.
+    path = os.path.join(CORPUS, 'tiff', 'pages')
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    pages = [Image.new('L', (40, 30), 200), Image.new('1', (24, 16), 1),
+             Image.new('RGB', (12, 20), 'red')]
+    test_tiff_archive._write(path, pages, tiffinfo={274: 1, 282: 204.0, 283: 98.0, 296: 2})
+    test_tiff_archive._retag(path, 274, 6, lambda index: index == 1)
+    test_tiff_archive._with_previews(os.path.join(CORPUS, 'tiff', 'previews'), pages[:2])
+
+
 if __name__ == '__main__':
+    tiff_seeds()
     mobi_seeds()
     sniff_seeds()
     ion_seeds()

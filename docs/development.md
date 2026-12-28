@@ -256,9 +256,11 @@ Fuzz the readers that parse untrusted files.
 - `fuzz_ion.py`: the Ion inside KFX books.
 - `fuzz_kfx.py`, `fuzz_epub.py`, `fuzz_mobi.py`, `fuzz_comicinfo.py`.
 - `fuzz_sniff.py`: telling a file's format, and reading RAR and KFX volume headers. Every file in a listed folder goes through it.
-- `fuzz_pictures.py`: the Exif orientation of a JPEG page that "Save rotation to file" reads and writes, and the PNG header read before a page becomes a WebP.
+- `fuzz_pictures.py`: the Exif orientation of a JPEG page that "Save rotation to file" reads and writes, and the PNG and GIF headers read before a page becomes a WebP.
+- `fuzz_tiff.py`: which pictures of a TIFF are pages, and their sizes, resolutions and orientation.
 
 Each states what its reader may raise; anything else, a hang or memory without bound is a finding.
+So is a wrong answer, such as a page listed twice: `fuzz/_checks.py` has what holds of every book.
 Atheris has wheels for Python 3.12 to 3.14.
 It needs the GTK bindings MComix imports, so use a virtual environment on the system's Python:
 
@@ -266,10 +268,12 @@ It needs the GTK bindings MComix imports, so use a virtual environment on the sy
 python3 -m venv --system-site-packages ~/fuzz-venv
 ~/fuzz-venv/bin/pip install --require-hashes -r .github/requirements/fuzz.txt
 mkdir -p /tmp/fuzz-kfx
-~/fuzz-venv/bin/python fuzz/fuzz_kfx.py /tmp/fuzz-kfx fuzz/corpus/kfx fuzz/regressions/kfx -max_total_time=300
+~/fuzz-venv/bin/python fuzz/fuzz_kfx.py /tmp/fuzz-kfx fuzz/corpus/kfx fuzz/regressions/kfx \
+    -max_total_time=300 -timeout=10 -rss_limit_mb=2048 -artifact_prefix=/tmp/fuzz-kfx/
 ```
 
 - `fuzz/corpus/<target>/` are the seeds, which `fuzz/make_seeds.py` writes from the test suite's builders.
+- A finding is a file `crash-…`, `timeout-…` or `oom-…` in the folder of `-artifact_prefix`; on GitHub, in the run's artifact `crashes-<target>`. Give the target that file alone to run it again.
 - An input that failed goes in `fuzz/regressions/<target>/` with the fix: `test/test_fuzz_targets.py` runs every target over its seeds and its regressions, without Atheris.
 
 ## Continuous integration

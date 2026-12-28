@@ -21,6 +21,7 @@ import _setup  # noqa: F401  # the path and the folders, before MComix
 import atheris
 
 with atheris.instrument_imports(include=['mcomix']):
+    import _checks
     from mcomix import archive_tools
     from mcomix.archive import kfx
 
@@ -38,8 +39,7 @@ def TestOneInput(data: bytes) -> None:
     except kfx.UnpackException:
         return
     try:
-        for name in archive.list_contents():
-            archive.extract(name, OUT)
+        _checks.unpack(archive, OUT, lambda: True)
     finally:
         archive.close()
         shutil.rmtree(OUT, ignore_errors=True)

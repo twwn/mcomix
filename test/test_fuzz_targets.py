@@ -2,7 +2,7 @@
 seeds, and over every input a fuzzing run found a failure with, which
 fuzz/regressions/ keeps.  A target raises on an input its contract does
 not allow, so a failure fixed stays fixed, and a target that no longer
-runs is found here rather than by the weekly fuzzing.
+runs is found here rather than by the next run of the fuzzing.
 """
 
 import contextlib
@@ -19,7 +19,7 @@ from mcomix.archive import kfx
 
 FUZZ = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                     'fuzz')
-TARGETS = ('ion', 'kfx', 'epub', 'comicinfo', 'mobi', 'sniff', 'pictures')
+TARGETS = ('ion', 'kfx', 'epub', 'comicinfo', 'mobi', 'sniff', 'pictures', 'tiff')
 
 
 def _load(target):
@@ -34,7 +34,8 @@ def _load(target):
         spec = importlib.util.spec_from_file_location(
             '_fuzz_' + target, os.path.join(FUZZ, 'fuzz_%s.py' % target))
         module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
+        with unittest.mock.patch.object(sys, 'path', [FUZZ, *sys.path]):
+            spec.loader.exec_module(module)
     finally:
         for name, stand_in in standing_in.items():
             if sys.modules.get(name) is stand_in:
@@ -90,6 +91,9 @@ class FuzzTargetTest(MComixTest):
     def test_pictures(self):
         inputs = self._run('pictures')
         self.assertTrue(any(name.startswith('regressions/') for name, _ in inputs))
+
+    def test_tiff(self):
+        self._run('tiff')
 
     def test_every_target_is_run_here(self):
         found = sorted(name[len('fuzz_'):-len('.py')] for name in os.listdir(FUZZ)

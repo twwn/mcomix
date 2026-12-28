@@ -17,6 +17,7 @@ import _setup  # noqa: F401  # the path and the folders, before MComix
 import atheris
 
 with atheris.instrument_imports(include=['mcomix']):
+    import _checks
     from mcomix.archive import mobi
 
 FOLDER = tempfile.mkdtemp(prefix='mcomix-fuzz-mobi-')
@@ -32,8 +33,7 @@ def TestOneInput(data: bytes) -> None:
     except mobi.UnpackException:
         return
     try:
-        for name in archive.list_contents():
-            archive.extract(name, OUT)
+        _checks.unpack(archive, OUT)
     finally:
         archive.close()
         shutil.rmtree(OUT, ignore_errors=True)

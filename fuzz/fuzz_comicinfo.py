@@ -4,8 +4,10 @@ reading the ComicBookInfo tags of a ZIP's comment.
 
 describe() and describe_comicbookinfo() answer with the fields they read
 or none, zip_comment() with bytes, reads_right_to_left() with True or
-False, whatever the file holds; for_pages() answers with
-None or a document that parses.  An exception, a hang or memory
+False, whatever the file holds; chapters() names pages the book has, in
+their order; for_pages() answers with None or a document that parses,
+counts the pages it was asked for, and is left alone when they are saved
+again.  An exception, a hang or memory
 without bound is a finding: the properties dialog and the main window
 read the file on the main thread.
 """
@@ -37,9 +39,24 @@ def TestOneInput(data: bytes) -> None:
     comicinfo.zip_comment(PATH)
     comicinfo.reads_right_to_left(PATH)
     for count in (len(PAGES), 1):
+        found = comicinfo.chapters(PATH, count)
+        pages = [page for _title, page in found]
+        if pages != sorted(pages) \
+                or not all(title and 1 <= page <= count for title, page in found):
+            raise AssertionError('chapters: %r' % found)
         written = comicinfo.for_pages(PAGES[:count], data)
         if written is not None:
-            ElementTree.fromstring(written)
+            root = ElementTree.fromstring(written)
+            # The first Pages is the one MComix reads, of a file that
+            # has more than the one the format allows.
+            pages_element = root.find('Pages')
+            listed = [page.get('Image') for page in
+                      (() if pages_element is None else pages_element.iterfind('Page'))]
+            if root.findtext('PageCount') != str(count) \
+                    or listed != [str(number) for number in range(count)]:
+                raise AssertionError('counts other pages: %r' % written)
+            if comicinfo.for_pages(PAGES[:count], written) is not None:
+                raise AssertionError('not settled: %r' % written)
 
 
 if __name__ == '__main__':

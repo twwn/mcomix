@@ -26,13 +26,14 @@ PATH = os.path.join(FOLDER, 'page.png')
 
 
 def TestOneInput(data: bytes) -> None:
-    for orientation in (1, 6):
-        try:
-            jpeg_turn.with_orientation(data, orientation)
-        except ValueError:
-            pass
+    # In the order turn() asks: a picture whose orientation cannot be read
+    # is not turned.
     try:
         jpeg_turn.orientation_of(data)
+        for orientation in (1, 6):
+            turned = jpeg_turn.with_orientation(data, orientation)
+            if jpeg_turn.orientation_of(turned) != orientation:
+                raise AssertionError('not turned to %d' % orientation)
     except ValueError:
         pass
     with open(PATH, 'wb') as fp:

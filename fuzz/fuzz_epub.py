@@ -23,6 +23,7 @@ import _setup  # noqa: F401  # the path and the folders, before MComix
 import atheris
 
 with atheris.instrument_imports(include=['mcomix']):
+    import _checks
     from mcomix.archive import epub
 
 SEPARATOR = b'\n--8<--\n'
@@ -50,8 +51,7 @@ def TestOneInput(data: bytes) -> None:
     except epub.UnpackException:
         return
     try:
-        for name in archive.list_contents():
-            archive.extract(name, OUT)
+        _checks.unpack(archive, OUT, lambda: archive._comic_info is not None)
     finally:
         archive.close()
         shutil.rmtree(OUT, ignore_errors=True)

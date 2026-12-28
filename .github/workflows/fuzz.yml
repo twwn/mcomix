@@ -3,7 +3,8 @@ name: Fuzzing
 # The fuzz targets in fuzz/ under Atheris: the readers MComix runs on
 # whatever file it is handed - Ion and KFX, EPUB, MOBI, ComicInfo.xml,
 # the sniffing of formats and volume headers every listed file goes
-# through, and the JPEG and PNG headers of a page - fed inputs libFuzzer mutates from the seeds in
+# through, the JPEG, PNG and GIF headers of a page, and the pages of a
+# TIFF - fed inputs libFuzzer mutates from the seeds in
 # fuzz/corpus/ and the inputs that failed before, in fuzz/regressions/.  An exception a target's
 # contract does not allow, a hang or memory without bound fails the
 # run, and the input is kept as its artifact: fix the reader, and put
@@ -28,11 +29,15 @@ on:
       - "mcomix/archive/epub.py"
       - "mcomix/archive/mobi.py"
       - "mcomix/archive/tiff.py"
+      - "mcomix/archive/tar.py"
+      - "mcomix/archive/zip.py"
       - "mcomix/archive/archive_base.py"
       - "mcomix/archive_tools.py"
       - "mcomix/comicinfo.py"
+      - "mcomix/image_tools.py"
       - "mcomix/jpeg_turn.py"
       - "mcomix/archive_packer.py"
+      - "mcomix/portability.py"
       - "fuzz/**"
       - ".github/requirements/fuzz.txt"
       - ".github/workflows/fuzz.yml"
@@ -44,11 +49,15 @@ on:
       - "mcomix/archive/epub.py"
       - "mcomix/archive/mobi.py"
       - "mcomix/archive/tiff.py"
+      - "mcomix/archive/tar.py"
+      - "mcomix/archive/zip.py"
       - "mcomix/archive/archive_base.py"
       - "mcomix/archive_tools.py"
       - "mcomix/comicinfo.py"
+      - "mcomix/image_tools.py"
       - "mcomix/jpeg_turn.py"
       - "mcomix/archive_packer.py"
+      - "mcomix/portability.py"
       - "fuzz/**"
       - ".github/requirements/fuzz.txt"
       - ".github/workflows/fuzz.yml"
@@ -75,7 +84,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [ion, kfx, epub, mobi, comicinfo, sniff, pictures]
+        target: [ion, kfx, epub, mobi, comicinfo, sniff, pictures, tiff]
     env:
       TARGET: ${{ matrix.target }}
       SECONDS_EACH: ${{ github.event_name == 'workflow_dispatch' && '600' || '60' }}
